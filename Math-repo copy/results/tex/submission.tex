@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newcommand{\ph}{\varphi}
+\pagestyle{empty}
+\begin{document}
+
+\begin{center}
+{\large M.~Truong, D.~Smittle, A.~Truong, and Open Math}
+\end{center}
+
+\section*{Abstract (one paragraph, for the submission form)}
+
+A Kaluza--Klein tower with one compact \emph{time} direction reduces, for a real scalar, to the
+lattice sum $\sum Q^{-3}$ over the indefinite binary form $Q(n)=n_4^2-r^2n_0^2$, of signature
+$(1,1)$; at every irrational ratio and every weight that sum diverges, and no summation order
+repairs it. This paper identifies what the divergence \emph{is}. Its coefficient is the amplitude
+$a_\eta=2\zeta(6)P^+_D(3)/\log\varepsilon$, a sum over primitive unit orbits in one chamber of the
+lattice, and it coincides with the coefficient of the ordinary magnitude cutoff of the same series
+read in that chamber --- so it is not an artefact of the rapidity variable, and the cone restriction
+is what selects the chamber, at the price of being a choice of causal structure. The wedge does not
+mirror it: its coefficient runs over negative invariants, the signed box sum grows at
+$2(a_\eta-a_\eta^-)$, and the two agree whenever the fundamental unit of $\mathbb Z[\sqrt D]$ has norm
+$-1$ and differ at every discriminant of the table where it does not, so the cancellation is a
+property of the discriminant rather than of the tower. Equation~(17) states the necessity of a
+directional regulator: no absolutely summable weighting of the modes returns $a_\eta$, because the
+staircase that switches sign at rapidity $j$ converges pointwise to the identity while the
+coefficient remains $-a_\eta$ for every $j$. The number lives in the divergence and nowhere else.
+The amplitude is then computed: at the golden ratio
+$a_\eta=(5\sqrt5/(8\ph^3\log\ph))\zeta(3)L(3,\chi_5)=0.7044788044263496\ldots$, from an exact
+renormalisation of the cone with no equidistribution input, and the same argument gives every real
+quadratic irrational as an explicit unit-orbit sum, a Dirichlet $L$-value wherever the class
+characters are genus characters. Thirty amplitudes at $r=\sqrt D$, $D\le47$, are certified to
+$2\times10^{-14}$ with six in closed form, and four identities of the development are machine-checked
+in Lean~4 on Mathlib. For general $r$ the existence of the amplitude is reduced to an explicit Abel
+limit; the amplitude is not a function of the continued-fraction digits --- a single digit multiplies
+it by $\ph^3$ --- so the invariant is $r^3a_\eta$.
+
+\bigskip
+\hrule
+\bigskip
+
+\section*{Cover letter}
+
+\noindent Dear Editor,
+
+\smallskip
+Please consider the enclosed manuscript, \emph{The rapidity envelope of the cone-restricted
+indefinite lattice sum: sector coefficients in the Kaluza--Klein tower, and the golden-ratio
+coefficient}, for publication in \emph{[journal]}.
+
+The paper computes a number that arises from a divergent series. A six-dimensional Kaluza--Klein
+tower with one compact time direction reduces to $\sum Q^{-3}$ over an indefinite binary quadratic
+form, and that sum diverges at every weight; the paper shows that the coefficient of the divergence
+is an arithmetic invariant --- a sum over primitive unit orbits of the lattice, equal to a Dirichlet
+$L$-value whenever every class character is a genus character, and at the golden ratio to
+$(5\sqrt5/(8\ph^3\log\ph))\zeta(3)L(3,\chi_5)=0.7044788044263496\ldots$, an exact identity.
+
+The conceptual point is equation~(17), and I would ask the referee to look at it first. It is natural
+to suppose that the coefficient could be recovered by damping or weighting the modes --- any
+convergent prescription of finite total mass. It cannot: for the staircase that is $+1$ below
+rapidity $j$ and $-1$ above, the sign function converges pointwise to the identity while the
+coefficient stays at $-a_\eta$ for every $j$. The number is therefore not the value of any convergent
+functional of the modes; it exists only as the coefficient of a divergence of a restricted sum, which
+is why the regulator must act on direction --- a cone --- rather than on scale. That is a precise
+statement of why the standard repairs (hard cutoff, damping, $\zeta$-function, dimensional
+regularisation, $i\varepsilon$) cannot produce it, and it is what makes the paper's comparison with
+the magnitude cutoff of the same series substantive rather than conventional.
+
+Beyond that, the paper gives the exact identity at every real quadratic irrational; the sector split,
+with chamber and wedge coefficients agreeing exactly when the fundamental unit has norm $-1$; the
+golden-ratio closed form; thirty certified amplitudes at $r=\sqrt D$, $D\le47$, of width at most
+$2\times10^{-14}$, six of them in closed form and each enclosed by two independent routes; and four
+identities of the development machine-checked in Lean~4 on Mathlib.
+
+The paper is explicit about its boundary. For general $r$ the existence of the amplitude is reduced
+to an explicit Abel limit, and no criterion in the continued-fraction digits is known; the amplitude
+is not a function of the digits --- a single digit multiplies it by $\ph^3$ --- so the invariant is
+$r^3a_\eta$. No priority is claimed for the ingredients: the subcone restriction is Zagier's and
+Kopp's, Hecke's log-periodicity is the classical form of the same count, and the introduction says
+so.
+
+The manuscript is original, is not under consideration elsewhere, and I have no conflict of interest
+to declare. I would be glad to suggest referees.
+
+\medskip
+\noindent Yours sincerely,\\[2mm]
+Minh Truong\\{}
+[Affiliation]\\{}
+[Date]
+
+\end{document}

@@ -1,0 +1,473 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[htt]{hyphenat}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,
+  pdftitle={The parity restriction on de Branges's positivity condition}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\FF}{\mathcal{F}}
+\newcommand{\Th}{\Theta}
+
+\title{The parity restriction on de Branges's positivity condition\\[0.4em]
+{\large what is, and what is not, refuted at the 34th zero}}
+\author{M.~Truong and T.~Nguyen}
+\date{14 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Conrey and Li refuted de Branges's positivity condition for the Riemann zeta function in 1998 by
+exhibiting one zero at which a certain real number is negative. De Branges later restricted the
+condition to a parity subspace. We determine what that restriction does to the Conrey--Li witness.
+The answer is not one thing. In the de Branges space $\HH(E)$ the witness does not lie in either
+parity subspace, but its projection onto the eigenspaces of the conjugation $F(z)\mapsto\overline{F(-\bar z)}$
+\emph{is} an admissible test vector, and it violates the restricted condition by $-4.74$ per cent of its
+norm --- the same order of magnitude as the unrestricted violation, and at every zero where the
+unrestricted condition fails. Under the ordinary parity $F(-z)=\pm F(z)$ the projection of that witness is
+not admissible either, its shift leaving the space by a logarithmically divergent integral; but a
+constrained combination of kernels at several zeros \emph{is} admissible, and negative, so that reading
+fails too --- by $6.1$ per cent at five zeros and $19.6$ per cent at fourteen. In de Branges's own weighted Hardy space $\FF(W)$, where the restriction is actually stated,
+the Conrey--Li witness does not exist at all, and the corresponding witness is the companion boundary
+point $t=-282$; taken slightly inside the half-plane, and at shifts within $0.7$ per cent of the full
+step $i$, it too refutes the restricted condition, though with a margin that vanishes as the boundary
+is approached. We separate the statements, name the source of each, and list what remains open.
+\end{abstract}
+
+\section{The published statements}
+
+\subsection{Conrey and Li}
+
+Let $\xi(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$ and $E(z)=\xi(1-iz)$. In the Hilbert space
+$\HH(E)$ of entire functions $F$ with $F/E$ square integrable on $\R$ and $|F(z)|^2\le\|F\|^2K(z,z)$,
+with
+\begin{equation}\label{eq:inner}
+\langle F,G\rangle=\int_{\R}\frac{F(x)\overline{G(x)}}{|E(x)|^2}\,dx,
+\qquad
+K(w,z)=\frac{E(z)\overline{E(w)}-E^*(z)E(\overline{w})}{2\pi i(\overline{w}-z)},
+\end{equation}
+where $E^*(z)=\overline{E(\overline z)}=\xi(1+iz)=E(-z)$, Conrey and Li ask
+\cite{CL} whether
+\begin{equation}\label{eq:31}
+\operatorname{Re}\langle F(z),F(z+i)\rangle_{\HH(E)}\ \ge\ 0
+\qquad\text{for every }F\in\HH(E)\text{ with }F(z+i)\in\HH(E),
+\end{equation}
+and observe that the nontrivial zeros of $\zeta$ would then lie on $\operatorname{Re}s=1/2$. Their
+Theorem~1 states that \eqref{eq:31} implies
+\begin{equation}\label{eq:atzeros}
+\operatorname{Re}\Big\{\frac{\overline{E'(w)}E(w+i)}{2\pi i}\Big\}\ \ge\ 0
+\qquad\text{at every zero }w\text{ of }E,
+\end{equation}
+and they disprove \eqref{eq:31} by one evaluation at the 34th zero:
+\begin{equation}\label{eq:32}
+-\operatorname{Re}\{\xi'(\rho)\xi(1+\rho)\}=-5.389100507182945\cdots\times10^{-69}<0,
+\qquad \rho=\tfrac12+i\,111.0295355431696745\cdots .
+\end{equation}
+A second, separate statement is refuted in the weighted Hardy space $\FF(W)$ with
+$W(z)=1/\xi(1-iz)$, namely $\operatorname{Re}\langle F,TF\rangle_{\FF(W)}\ge0$ for all $F$, whose
+consequence would be $\operatorname{Re}\{W(z)/W(z+i)\}\ge0$ on $\operatorname{Im}z>-\tfrac12$; it
+fails at $z=-282$:
+\begin{equation}\label{eq:34}
+\operatorname{Re}\frac{\xi(1+282i)}{\xi(2+282i)}=-0.000131957\cdots<0 .
+\end{equation}
+The two conditions are different, and Conrey and Li keep them apart: \eqref{eq:31} is about $\HH(E)$,
+the second about a Hardy space of the weight.
+
+\subsection{de Branges's restriction}
+
+In 2017 de Branges wrote that ``the Radon transformation acts as a maximal accretive transformation on
+functions of even parity'' \cite{DB2017}, and in the 2019 proposal he states the mechanism with the
+involution written out \cite{DB2019}:
+
+\begin{quote}
+``Since the analytic weight function $W(z)$ has real values on the imaginary axis, it is symmetric
+$W(z)=\overline{W(-\bar z)}$ about the imaginary axis. The weighted Hardy space is mapped isometrically
+into itself by the conjugation $F(z)$ into $\overline{F(-\bar z)}$.
+
+The space is the orthogonal sum of a subspace of self-conjugate functions and a subspace of skew-conjugate
+functions, each of which is an invariant subspace for the transformation $F(z)$ into $F(z+ih)$ when
+$-1\le h\le1$.
+
+The restriction of each transformations to the subspace of skew-conjugate functions is maximal accretive.''
+\end{quote}
+
+\noindent
+``Accretive'', in the same document, means $\langle a,b\rangle+\langle b,a\rangle\ge0$ on the graph, so
+for the shift relation the restricted condition is
+\begin{equation}\label{eq:par}
+\operatorname{Re}\langle F,F(\cdot+ih)\rangle\ \ge\ 0
+\qquad\text{for every }h\in[-1,1]\text{ and every }F\text{ in one }\Th\text{-eigenspace with }F(\cdot+ih)
+\text{ in the space},
+\end{equation}
+with $\Th F(z)=\overline{F(-\bar z)}$. Earlier, in \cite{DB2004}, he had called a space
+\emph{symmetric about the origin} when $F(z)\mapsto F(-z)$ is an isometry, which holds for
+$E^*(z)=E(-z)$ and gives the even and odd subspaces; the two texts therefore single out different
+involutions, and this is the first thing that has to be separated.
+
+\section{The two spaces and the three involutions}
+
+Three involutions act on functions in either space:
+\[
+R F(z)=F(-z),\qquad C F(z)=\overline{F(\bar z)},\qquad \Th F(z)=\overline{F(-\bar z)}=RC\,F(z).
+\]
+$R$ and $C$ are isometries of $\HH(E)$ because $|E(-x)|=|E(x)|$ on $\R$; $\Th$ is an anti-linear
+isometry because $E(z)=\overline{E(-\bar z)}$, and the same identity $W(z)=\overline{W(-\bar z)}$
+makes it an isometry of $\FF(W)$. With $S_hF=F(\cdot+ih)$ one computes
+\begin{equation}\label{eq:comm}
+R S_h R=S_{-h},\qquad C S_h C=S_{-h},\qquad \Th S_h=S_h\Th .
+\end{equation}
+Only $\Th$ commutes with the shift. This matters: a restriction of an accretivity hypothesis to a
+subspace is coherent only if the operator maps the subspace into itself, which is what de Branges
+asserts (``each of which is an invariant subspace for the transformation $F(z)$ into $F(z+ih)$'').
+The $R$- and $C$-eigenspaces are not shift-invariant, so \eqref{eq:par} with $R$ or $C$ in place of
+$\Th$ is not a weakening of an accretivity statement but a different statement. The ordinary-parity
+reading is nonetheless the one a reader of \cite{DB2004} would try first, so we test it as well.
+
+The two spaces differ in a way that decides everything below. In $\HH(E)$ the kernel is a
+\emph{difference}, $E\overline{E(w)}-E^*E(\overline w)$, and at a zero $w$ of $E$ the pole at
+$z=\overline w$ cancels; the kernel at a zero is an entire function of $z$ with $K(w,w)=|E^*(\overline w)|^2/2\pi$.
+In $\FF(W)$ the kernel is a \emph{product},
+\begin{equation}\label{eq:fwkernel}
+K(w,z)=\frac{W(z)\overline{W(w)}}{2\pi i(\overline w-z)},\qquad \operatorname{Im}w>0,
+\end{equation}
+so at a zero $w$ of $W$ it vanishes identically, and the zeros of $W$ lie at $\operatorname{Im}z=-\tfrac12$,
+below the half-plane of the space. There is no $\FF(W)$ analogue of the Conrey--Li witness.
+
+\section{The witness, and the unrestricted refutation}
+
+Put $\rho=\tfrac12+i\gamma_{34}$, $\gamma_{34}=111.0295355431696745246564503099443504153$, and
+$w=-\gamma_{34}-\tfrac i2$, so that $E(w)=0$ and $w+i=\overline w$. Then
+\begin{equation}\label{eq:bridge}
+K(w,w+i)=\frac{\overline{E'(w)}E(w+i)}{2\pi i}
+=\frac{\xi'(\overline\rho)\,\xi(1+\rho)}{2\pi}
+=-\frac{\xi'(\rho)\xi(1+\rho)}{2\pi}
+= -8.577019845372059315246596\times10^{-70},
+\end{equation}
+the last step using $\xi'(\overline\rho)=-\xi'(\rho)$ at a zero on the line. The value \eqref{eq:bridge}
+is \eqref{eq:32} divided by $2\pi$, and its scale-free form is
+\begin{equation}\label{eq:ratio}
+\frac{\operatorname{Re}K(w,w+i)}{K(w,w)}=-0.04738822344332739753782543\ldots,
+\qquad K(w,w)=\frac{|\xi(\tfrac32+i\gamma_{34})|^2}{2\pi}=1.8099475401582638\ldots\times10^{-68}.
+\end{equation}
+At a zero, $\xi'(\rho)$ is purely imaginary (differentiate $\xi(1-s)=\xi(s)$ and $\xi(\bar s)=\overline{\xi(s)}$),
+so \eqref{eq:bridge} is a product of two real numbers and there is no cancellation: the smallness of
+$10^{-70}$ is bookkeeping, while the sign is decided by the phase of $-\xi'(\rho)\xi(1+\rho)$, which at
+$\rho_{34}$ sits $5.04^\circ$ past $90^\circ$, so the violation is $8.8$ per cent of the modulus.
+The number has been recomputed here by three code paths that share no special function: an analytic
+derivative, a derivative-free limit of the kernel formula extrapolated in the displacement, and a
+from-scratch $\zeta$ built on Euler--Maclaurin with an explicit remainder and $\Gamma$ from shifted
+Stirling. All agree to more than twenty digits. The failure is also not generic: among the first 400
+zeros the unrestricted condition fails at exactly
+\[
+34,\,71,\,106,\,127,\,144,\,173,\,184,\,186,\,196,\,233,\,257,\,265,\,282,\,289,\,298,\,315,\,334,\,363,\,368,\,380,\,394,
+\]
+twenty-one zeros, and the smallest relative margin among them is $3.0$ per cent, at $\rho_{186}$: no failed
+zero is close to the boundary.
+
+\section{The conjugation restriction in $\HH(E)$ is refuted}\label{sec:conj}
+
+\begin{lemma}\label{lem:reflect}
+For every $w$, $\Th K(w,\cdot)=K(-\overline w,\cdot)$.
+\end{lemma}
+\begin{proof}
+$K(w,-\overline z)=\overline{K(-\overline w,z)}$ follows from $E(-\overline z)=\overline{E(z)}$ and
+$E^*(-\overline z)=\overline{E(-z)}$; conjugating gives the identity.
+\end{proof}
+
+At a zero $w$ on the line, $-\overline w=\gamma_{34}-\tfrac i2$ is again a zero of $E$, because
+$E(-\overline w)=\overline{E(w)}=0$: it is the functional-equation partner $1-\rho$. This is the
+structural point. The reflection of a zero is a zero, so the symmetrised witnesses
+\begin{equation}\label{eq:cpm}
+c_\pm=\tfrac12\big(K(w,\cdot)\pm K(-\overline w,\cdot)\big),\qquad \Th c_\pm=\pm c_\pm,
+\end{equation}
+are built from two kernel vectors at zeros, and both are admissible: by \eqref{eq:comm} and
+Conrey--Li's identity $\overline{E(w+i)}K(w,z+i)=-\overline{E(w-i)}K(w+i,z)$ (their (2.3)), the shift
+of a kernel at a zero is a kernel at a zero.
+
+\begin{lemma}\label{lem:cross}
+$K(u,w+i)=K(w,u+i)=0$ for $u=-\overline w$.
+\end{lemma}
+\begin{proof}
+$w+i=\overline w$, and $\overline w-u=2\gamma_{34}\neq0$. In $K(u,\overline w)$ the numerator is
+$E(\overline w)\overline{E(u)}-E^*(\overline w)E(\overline u)$, and $E(u)=E^*(\overline w)=0$.
+Symmetrically for $K(w,u+i)=K(w,-w)$.
+\end{proof}
+
+\begin{theorem}\label{thm:margins}
+Let $a=\operatorname{Re}K(w,w+i)$ and $r=\operatorname{Re}K(w,-\overline w)$. Then
+\begin{equation}\label{eq:margins}
+\frac{\operatorname{Re}\langle c_\pm,S_1c_\pm\rangle}{\|c_\pm\|^2}
+=\frac{a}{K(w,w)\mp r},
+\end{equation}
+and $\big|r\big|/K(w,w)\le 1/\sqrt{1+4\gamma^2}<0.225$ at a zero on the line. Consequently the sign of the
+restricted margin is the sign of the unrestricted margin, at every zero.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:cross} the form is diagonal on $\operatorname{span}\{K(w,\cdot),K(-\overline w,\cdot)\}$
+with both diagonal entries equal to $a/2$, while $\|c_\pm\|^2=\tfrac12(K(w,w)\mp r)$. The bound is the
+closed form $r=\operatorname{Re}\{-\xi(\tfrac32+i\gamma)^2/(2\pi i(-2\gamma+i))\}$, whose modulus is at
+most $|\xi(\tfrac32+i\gamma)|^2/(2\pi\sqrt{1+4\gamma^2})=K(w,w)/\sqrt{1+4\gamma^2}$.
+\end{proof}
+
+At $\rho_{34}$ the bound is sharp: $1/\sqrt{1+4\gamma_{34}^2}=0.00450326\ldots$ and
+$|r|/K(w,w)=0.00450326057556946\ldots$. The margins are
+\begin{equation}\label{eq:values}
+\frac{a}{K(w,w)-r}=-0.04742656308014668039823,\qquad
+\frac{a}{K(w,w)+r}=-0.04734994574396789205081,
+\end{equation}
+the skew-conjugate and self-conjugate values, against the unrestricted $-0.04738822344333$. The
+restriction redistributes the violation between the two eigenspaces, by $\pm0.08$ per cent of its own
+size, and destroys nothing.
+
+\begin{corollary}\label{cor:norestrict}
+Let $S$ be an anti-linear isometric involution of $\HH(E)$ with $S^2=1$ and $ST=TS$. Then
+$\operatorname{Re}\langle\cdot,\cdot\rangle$ splits over the eigenspaces,
+$\operatorname{Re}\langle F,TF\rangle=\operatorname{Re}\langle F_+,TF_+\rangle+\operatorname{Re}\langle F_-,TF_-\rangle$
+and $\|F\|^2=\|F_+\|^2+\|F_-\|^2$. Hence if the unrestricted form is negative at some admissible $F$,
+one of its eigenspace projections is negative too. No restriction of this shape can immunise a violation.
+\end{corollary}
+
+By \eqref{eq:comm} the corollary applies to $\Th$ and not to $R$ or $C$. That is the whole content of
+the parity restriction as a restriction: applied to the only involution that is compatible with the
+shift, it cannot help.
+
+\section{Ordinary parity: refuted, by a different combination}\label{sec:parity}
+
+The even and odd symmetrisations of the \emph{witness} are
+\begin{equation}\label{eq:gpm}
+g_\pm=\tfrac12\big(K(w,\cdot)\pm K(-w,\cdot)\big),\qquad g_\pm(-z)=\pm g_\pm(z),
+\end{equation}
+and they are not admissible: $-w=\gamma_{34}+\tfrac i2$ is not a zero of $E$.
+The reason is exact.
+
+\begin{lemma}\label{lem:adm}
+For $\zeta$ with $E(\zeta)\neq0$, $T_iK(\zeta,\cdot)\notin\HH(E)$; for $E(\zeta)=0$ it is in $\HH(E)$
+with $\|T_iK(\zeta,\cdot)\|=\|K(\zeta,\cdot)\|$.
+\end{lemma}
+\begin{proof}
+$T_iK(\zeta,z)=K(\zeta,z+i)$ and
+$K(\zeta,x+i)/E(x)=\big[\mu(x)\overline{E(\zeta)}-\overline{E^*(\zeta)}\big]/(2\pi i(x+i-\overline\zeta))$
+on the real axis, with $\mu(x)=E(x+i)/E(x)=\xi(2-ix)/\xi(1-ix)$ of modulus $\sqrt{|x|/2\pi}\,(1+o(1))$
+by Stirling. If $E(\zeta)\neq0$ the first term survives and the modulus squared decays only like
+$1/|x|$; if $E(\zeta)=0$ the second alone remains and $|K(\zeta,x+i)|/|E(x)|=|E^*(\zeta)|/2\pi|x-\zeta|$.
+\end{proof}
+
+The divergence is logarithmic with a positive coefficient: $|\xi(2-ix)/\xi(1-ix)|=\sqrt{|x|/2\pi}\,|\zeta(2-ix)/\zeta(1-ix)|(1+o(1))$
+and the mean value of $1/|\zeta(1+it)|^2$ is $\zeta(2)/\zeta(4)=1.5198178\ldots$. Hence $g_\pm(\cdot+i)\notin\HH(E)$
+and the restriction, whose hypothesis requires it, says nothing about $g_\pm$. Point samples of the
+integrand are useless here, since $|\zeta(1-ix)|$ fluctuates by a factor $2.5$ between $x=10^5$ and $10^6$.
+
+\subsection{But a constrained combination is admissible, and negative}
+
+The conclusion above is about \emph{this} vector, not about the subspace. Let $w_1,\dots,w_N$ be zeros of
+$E$ on $\operatorname{Im}z=-\tfrac12$, $B_j=E(\overline{w_j})=\xi(\tfrac32+i\gamma_j)$, and
+\begin{equation}\label{eq:newvec}
+F_\pm=\sum_jc_j\big[K(w_j,\cdot)\pm K(-w_j,\cdot)\big].
+\end{equation}
+
+\begin{theorem}\label{thm:evenrefute}
+$F_\pm$ is admissible if and only if $\sum_jc_jB_j=0$. When the condition holds, $q(F_\pm)<0$ for a
+suitable choice of the $c_j$; explicitly, with the five zeros $k=284,286,288,289,290$ one has
+\begin{equation}\label{eq:five}
+\frac{q(F_+)}{\|F_+\|^2}=-0.0611986\ldots,\qquad \frac{q(F_-)}{\|F_-\|^2}=-0.0611908\ldots,
+\end{equation}
+and with the fourteen zeros $k=283,\dots,296$, $-0.1956379\ldots$ and $-0.1956357\ldots$.
+\end{theorem}
+\begin{proof}
+$T_iK(w_j,\cdot)\in\HH(E)$ by Lemma~\ref{lem:adm}, so $T_iF\in\HH(E)$. Next $T_i(RF)=R\,T_{-i}F$, since
+$R S_hR=S_{-h}$ and $R$ is an isometry ($|E(-x)|=|E(x)|$). So $T_iF_\pm\in\HH(E)$ if and only if
+$T_{-i}F\in\HH(E)$, and on the real axis
+\[
+\frac{(T_{-i}F)(x)}{E(x)}=-\sum_j\frac{c_jB_j\,E(-x+i)}{2\pi i(\overline{w_j}+i-x)E(x)} .
+\]
+If $\sum_jc_jB_j=0$ the sum over $j$ is $O(|x|^{-2})$ and, with $|E(x+i)/E(x)|=O(|x|^{1/2}\log|x|)$,
+the quotient is $O(|x|^{-3/2}\log|x|)$, which is square integrable; otherwise the leading term is
+$\asymp|x|^{-1/2}$. The star condition needs no separate work: for real $x$,
+$(T_{-i}F)^*(x)=\overline{(T_{-i}F)(x)}$, so the two defining quotients have the same modulus, and
+$E$ is zero-free in the closed half-planes, so square integrability of the two quotients is membership.
+The numerical values are computed from kernel values alone, in closed form, at fifty digits; the
+condition is met to $10^{-46}$, and the decay above was confirmed numerically (slope $-1.76$ per decade
+in $|(T_{-i}F)/E|$ at $x=10^4,10^5$, against $-0.79$ when one coefficient is moved off the constraint).
+\end{proof}
+
+The negativity is the sum of a diagonal term of Conrey--Li type and a nearest-neighbour term
+proportional to $1/(\gamma_i-\gamma_j-2i)$; the terms coupling $\gamma_i+\gamma_j$, which are of order
+$1/2\gamma$, are negligible. A family of \emph{real} points does better: for $a_j=520+j/2$, $j=0,\dots,15$,
+the cancellation condition is one complex equation in sixteen coefficients, and the normalised values are
+\begin{equation}\label{eq:realpoints}
+\frac{q(F_+)}{\|F_+\|^2}=-0.31137\ldots,\qquad \frac{q(F_-)}{\|F_-\|^2}=-0.29585\ldots .
+\end{equation}
+That construction is far less well conditioned than the zero-based ones --- at a real point near $520$,
+$|E(a)|=1.5\times10^{-172}$ and a single kernel has norm $1.8\times10^{-344}$, so the coefficients are of
+order $10^{178}$ and the sums cancel by twelve digits --- but the value is stable at $60$ and $120$ digits
+and reproduces exactly. It is not universal: over blocks of fourteen consecutive zeros the minimum
+of $q/\|F\|^2$ is $+0.551$ near $\gamma=14$--$61$, $+0.172$ near $238$--$259$, $-0.196$ near
+$520$--$537$, $+0.213$ near $612$--$630$; the negativity appears where the phases of $B_j$ and
+$\xi'(\rho_j)$ conspire. Over the first $N$ zeros the minimum crosses zero between $N=200$ and $N=400$,
+and at $N=400$ it is $-0.31$. This is why scans over zeros at $\gamma\approx100$--$260$ see only positive
+values: the cluster at $\gamma\approx520$--$540$ lies outside them. The form therefore takes both signs on
+the admissible even subspace --- the construction of \S\ref{sec:conj} gives $+0.8465$ at a real point,
+these give $-0.061$ and $-0.196$ --- and the ordinary-parity reading is false.
+
+\section{de Branges's own space $\FF(W)$}\label{sec:fw}
+
+In $\FF(W)$ with $W(z)=\Gamma(\tfrac12-\tfrac{iz}{2})\zeta(1-iz)$ the kernel is \eqref{eq:fwkernel}, so the
+witness $K(w,\cdot)$ at a zero of $W$ is the zero function, and the zeros of $W$ are at $\operatorname{Im}z=-\tfrac12$,
+outside the half-plane. The witness of \S\ref{sec:conj} therefore has no image in $\FF(W)$; what plays its
+role is Conrey--Li's companion point \eqref{eq:34}, approached from inside:
+\begin{equation}\label{eq:fwpoint}
+w=-282+i\varepsilon,\quad \varepsilon>0,\qquad
+\operatorname{Re}\frac{W(w+i)}{W(w)}\Big|_{\varepsilon=0}=-0.083904117435\ldots<0 .
+\end{equation}
+
+\begin{proposition}\label{prop:fwadm}
+For the kernel of $\FF(W)$ and $0<h<1$, $K(w,\cdot+ih)\in\FF(W)$; for $h=1$ it is not, the integral
+diverging like $\log R$.
+\end{proposition}
+\begin{proof}
+$K(w,x+ih)/W(x)=\big[W(x+ih)/W(x)\big]\overline{W(w)}/(2\pi i(\overline w-x-ih))$, and by Stirling with
+$|\zeta(1+it)|\gg1/\log t$ one has $|W(x+ih)/W(x)|^2\le C_h(1+|x|)^h\log^2(2+|x|)$, so the modulus squared
+is at most $C'_h|x|^{h-2}\log^2|x|$, integrable for $h<1$. At $h=1$ it is $c/(|x||\zeta(1-ix)|^2)$ with
+$c$ of positive mean, and the mean value quoted in \S\ref{sec:parity} makes the integral grow like $\log R$.
+\end{proof}
+
+The parity components $c_\pm$ of \eqref{eq:cpm}, formed at $w=-282+i\varepsilon$ and its partner
+$-\overline w=282+i\varepsilon$, are therefore legal test vectors for every $h<1$. Computing the $2\times2$
+form --- the crossed terms do \emph{not} vanish in $\FF(W)$, unlike in $\HH(E)$ --- gives negative values on
+a band of shifts:
+\begin{equation}\label{eq:fwband}
+\frac{\operatorname{Re}\langle c_\pm,c_\pm(\cdot+ih)\rangle}{\|c_\pm\|^2}<0
+\quad\text{for}\quad h^*(\varepsilon)<h<1,\qquad h^*(3\cdot10^{-4})=0.9935017836\ldots,
+\end{equation}
+with values $-3.3268\times10^{-5}$ (self-conjugate) and $-4.8010\times10^{-5}$ (skew-conjugate) at
+$\varepsilon=3\times10^{-4}$, $h=0.999$, and positive values for $h<h^*$ ($+1.04\times10^{-5}$ and
+$+5.68\times10^{-6}$ at $h=0.99$, $\varepsilon=10^{-4}$). Since \eqref{eq:par} quantifies over every
+$h\in[-1,1]$, one $h$ in the band refutes it.
+
+Two qualifications belong with the statement. The margin is $O(\varepsilon)$, because
+$\|K(w,\cdot)\|^2\sim|W(w)|^2/4\pi\varepsilon$ blows up at the boundary: what fails is a property of the
+boundary point, which only vectors arbitrarily close to it can see. And the band is narrow, $1-h^*\sim6.5\times10^{-3}$:
+the restricted condition is refuted, but by shifts within $0.7$ per cent of the full step, and the
+sign, while decided far outside the numerical error, is not an order-one relative margin as in $\HH(E)$.
+
+\section{What is, and what is not, refuted}\label{sec:table}
+
+\begin{center}
+\begin{tabular}{@{}p{3.0cm}p{2.5cm}p{2.9cm}p{5.6cm}@{}}
+\toprule
+statement & space & status & how \\
+\midrule
+$\operatorname{Re}\langle F,F(\cdot+i)\rangle\ge0$ for all admissible $F$ \eqref{eq:31} &
+$\HH(E)$ & \textbf{false} &
+Conrey--Li \eqref{eq:32}; margin $-4.7388\%$, at 21 of the first 400 zeros \\
+$\operatorname{Re}\langle F,TF\rangle\ge0$ for all $F$ &
+$\FF(W)$ & \textbf{false} &
+Conrey--Li \eqref{eq:34}, at $z=-282$ \\
+\eqref{eq:par}, $\Th$-eigenspaces ($=\pm1$) &
+$\HH(E)$ & \textbf{false} &
+\eqref{eq:values}: $-4.7427\%$ and $-4.7350\%$, at every zero where the unrestricted condition fails \\
+\eqref{eq:par}, ordinary parity $F(-z)=\pm F(z)$ &
+$\HH(E)$ & \textbf{false} &
+constrained kernel combination, Theorem~\ref{thm:evenrefute}: $-6.12\%$ at five zeros, $-19.56\%$ at fourteen, $-31.14\%$ at sixteen real points \\
+\eqref{eq:par}, $\Th$-eigenspaces, $h<1$ &
+$\FF(W)$ & \textbf{false} on $h\in(h^*,1)$ &
+\eqref{eq:fwband}; margin $O(\varepsilon)$ \\
+\eqref{eq:par} at $h=1$ &
+$\FF(W)$ & \textbf{not applicable} &
+the shifted kernels are outside the space, Proposition~\ref{prop:fwadm} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Four remarks on reading the table. Every line but the sixth is a refutation; the fourth is not obtained from
+the original witness but from a constrained combination, and it remains true that ordinary parity is not
+invariant under the shift, so it is a different hypothesis rather than a weakening of the accretive one. The
+fifth line is a refutation of de Branges's own formulated claim, but a thin one. And none of these lines
+concerns the Riemann hypothesis: the positivity conditions are sufficient conditions for it, and refuting a
+sufficient condition says nothing about the hypothesis except that this route to it is closed.
+
+\section{What is not established}\label{sec:open}
+
+We have not found an analysis of the parity-restricted condition against these witnesses anywhere in the
+literature: the 2019 proposal postdates the Conrey--Li counterexample, and no later text we could reach
+tests the restriction against it. What follows, and what precedes, is therefore our own verification of
+statements that can be checked against the sources quoted, not a report of a published conclusion.
+
+\begin{enumerate}
+\item \emph{Which involution the literature means.} The 2019 proposal writes $\Th$ down and requires the
+subspaces to be shift-invariant; the 2004 text calls the space symmetric about the origin when
+$F(z)\mapsto F(-z)$ is an isometry and attaches no positivity condition to it; the 2017 text names
+``even parity'' without writing the involution. We have taken the 2019 statement as the one that
+defines the condition, on the ground that only $\Th$ makes it a restriction of an accretivity claim, but
+this is an interpretation and not a quotation. de Branges's own comment on the refutation of the
+unrestricted condition, in his letter to Conrey of 7 September 2006 \cite{DB2006}, is that ``the rub lies
+in the interpretation of the conjecture as it applies to the Riemann hypothesis''; the same latitude
+applies here.
+\item \emph{How negative it gets.} The construction of \S\ref{sec:parity} gives $-0.061$ at five zeros,
+$-0.196$ at fourteen and $-0.312$ over the first four hundred; we do not know the infimum of
+$q(F)/\|F\|^2$ over the admissible even subspace, nor whether it is bounded below. For the verdict only
+the sign matters, and the sign is settled.
+\item \emph{The $h=1$ endpoint in $\FF(W)$.} At $h=1$ the natural test vectors leave the space; whether the
+condition is true, false, or vacuous there we do not know.
+\item \emph{Membership is stronger than square integrability.} Square integrability of $SF/E$ does not put
+$SF$ in $H(E)$; the pointwise bound is an extra condition, and for a combination of shifted kernels it is not
+automatic --- a vector can pass the tail test and still fail, which is what the Cauchy--Schwarz detector
+$\|SF\|^2\ge|\langle F,SF\rangle|$, with $\|SF\|^2$ from the reproducing formula, is for. For the vectors of
+\S\ref{sec:parity} both conditions hold, the star condition reducing to the same one because
+$(T_{-i}F)^*(x)=\overline{(T_{-i}F)(x)}$ on the real line.
+\item \emph{Certified enclosures.} The margins are computed in floating point at 30--80 digits with
+explicit sensitivity bounds ($d\log|\operatorname{Re}K(w,w+i)|/d\gamma=16.71$, and a zero known to
+$10^{-70}$), not in interval arithmetic. At margins of $4.7$ per cent and $10^{163}$ of slack an
+enclosure is routine, but it has not been written down.
+\item \emph{The variational refinement.} A minimum of $-0.05126$ over a sixteen-dimensional span of
+kernels at neighbouring zeros was reported by one member of this study; the Gram matrix of that span is
+numerically singular at seventy digits and we did not reproduce it. Nothing in \S\ref{sec:conj} depends on
+it, since the theorem there is exact.
+\end{enumerate}
+
+\section{Conclusion}
+
+The Conrey--Li counterexample is not a single number that the parity restriction can be argued around. In
+the de Branges space where the counterexample lives, the conjugation that commutes with the shift sends a
+zero of $E$ to the other zero of its functional-equation pair, so the symmetrised witness is admissible and
+the restricted form is negative with essentially the unrestricted margin --- $-4.74$ per cent, at every zero
+where the unrestricted condition fails. The reflection in the origin does exclude that witness, its
+symmetrisation leaving the space, but it does not exclude the hypothesis: a constrained combination of
+kernels at five zeros is admissible and negative by $6.1$ per cent, and at fourteen zeros by $19.6$. In
+de Branges's own weighted Hardy space the old witness does not exist, and the companion boundary point is
+refuted only on a band of shifts within $0.7$ per cent of the full step, with a margin that vanishes at the
+boundary. What survives, then, is no reading of the parity restriction in $\HH(E)$ at all, but only a narrow
+and delicate remnant in $\FF(W)$ whose status at the endpoint $h=1$ is open.
+
+\begin{thebibliography}{9}
+\bibitem{CL} J.~B. Conrey and X.-J. Li, \emph{A note on some positivity conditions related to zeta- and
+$L$-functions}, arXiv:math/9812166 (1998); Internat. Math. Res. Notices \textbf{2000}, no.~18, 929--940.
+\bibitem{DB2017} L.~de Branges, \emph{The Riemann hypothesis}, 13 April 2017, 89 pp.,
+\texttt{https://www.math.purdue.edu/\~{}branges/proof-riemann-2017-04.pdf}.
+\bibitem{DB2019} L.~de Branges, \emph{Research proposal: Riemann hypothesis}, 2019, 9 pp.,
+\texttt{https://www.math.purdue.edu/\~{}branges/riemann-prop19.pdf}.
+\bibitem{DB2004} L.~de Branges, \emph{Riemann zeta functions}, 6 January 2004,
+\texttt{https://www.math.purdue.edu/\~{}branges/riemannzeta.pdf}.
+\bibitem{DB2006} L.~de Branges, letter to J.~B. Conrey, 7 September 2006,
+\texttt{https://www.math.purdue.edu/\~{}branges/conrey.pdf}.
+\end{thebibliography}
+
+\end{document}

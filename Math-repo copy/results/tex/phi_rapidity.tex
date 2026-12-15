@@ -1,0 +1,626 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[htt]{hyphenat}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ph}{\varphi}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+
+\title{The rapidity-envelope coefficient at the golden ratio:\\
+a machine-checked proof}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove, in full, the statements that were formalised in Lean~4 for the
+indefinite quadratic form $q(n_0,n_4)=n_4^2-\ph^2n_0^2$ at the golden ratio.
+The results are: the gap identity $\ph^k(F_{k+1}-\ph F_k)=(-1)^k$; the ratio
+limit $F_{k+1}/F_k\to\ph$; the exact error formula for
+$G_k=F_k/\ph^k$ about its limit; the exact evaluation of the limiting mass
+squared, $q_{2m}=2\ph/\sqrt5-\ph^{-4m}/\sqrt5$, with the two-sided bound
+$\lvert q_{2m}-2\ph/\sqrt5\rvert\le\ph^{-4m}$; the rapidity spacing
+$\eta_{m+1}-\eta_m\to2\log\ph$; and the exact value of the amplitude,
+$a_\eta=\frac{5\sqrt5}{8\ph^3\log\ph}\zeta(3)L(3,\chi_5)=0.7044788044\ldots$,
+obtained from the exact renormalisation of the cone by the square of the
+continued-fraction shift (no equidistribution input).
+
+The arithmetic of $\ph$ and the basic Fibonacci asymptotics are not reproved
+here for their own sake: the Lean file builds on Mathlib's \texttt{GoldenRatio}
+module and on S.~Broshi's \texttt{Fibonacci} module (2025), and quotes
+\texttt{goldenRatio\_sq},
+\texttt{inv\_goldenRatio}, \texttt{goldenRatio\_mul\_goldenConj},
+\texttt{coe\_fib\_eq} (Binet), \texttt{fib\_succ\_sub\_goldenRatio\_mul\_fib}
+and \texttt{tendsto\_fib\_succ\_div\_fib\_atTop}.  Each numbered result of
+Sections~\ref{sec:phi}--\ref{sec:spacing} corresponds to a named theorem in
+\texttt{results/lean/phi\_rapidity.lean}; that file contains no \texttt{sorry}
+and depends only on \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}.  Section~\ref{sec:amp} is proved here on paper only; its
+numerical value was obtained independently by three routes to $10^{-13}$ or
+better.
+\end{abstract}
+
+\tableofcontents
+
+\section{Setting and conventions}
+
+\begin{definition}[golden ratio]\label{def:phi}
+Let
+\[
+  \ph \;=\; \frac{1+\sqrt5}{2}\;\in\;\R .
+\]
+Let $F_0=0$, $F_1=1$, $F_{k+2}=F_{k+1}+F_k$ be the Fibonacci numbers.
+For $k\in\N$ put
+\[
+  G_k \;=\; \frac{F_k}{\ph^k},
+  \qquad
+  L \;=\; \frac{\ph^{-1}}{1+\ph^{-2}} .
+\]
+For $m\in\N$ define the mass squared of the $2m$-th Fibonacci point
+\[
+  q_{2m} \;=\; F_{2m+1}^{\,2}-\ph^2 F_{2m}^{\,2},
+\]
+and the exponential of twice its rapidity
+\[
+  E_m \;=\; \bigl(F_{2m+1}+\ph F_{2m}\bigr)\bigl(\ph^{2m}\bigr),
+  \qquad \text{so that}\quad
+  e^{2\eta_m}=E_m .
+\]
+\end{definition}
+
+The rapidity is the coordinate in which the cone $n_4>k\lvert n_0\rvert$
+becomes a rapidity window $\lvert\eta\rvert<\eta_{\max}$; see
+\cite{kk-simul}.  The point of the definitions above is that $q_{2m}$ and $E_m$
+are \emph{the same data} in two normalisations: $E_m=e^{2\eta_m}$ and
+$q_{2m}$ is the mass squared, related by $q_{2m}=E_m'(0)$ in the notation of
+Section~\ref{sec:q}.
+
+\begin{remark}[what is Mathlib's]\label{rem:mathlib}
+The proofs below are self-contained, starting from $\ph=(1+\sqrt5)/2$.  The Lean
+file is not: it imports \texttt{Mathlib.NumberTheory.Real.GoldenRatio}, which
+already contains Lemma~\ref{lem:phi-basic}, Binet's formula and the gap identity
+of Theorem~\ref{thm:gap} in the form $F_{k+1}-\ph F_k=\psi^k$
+(\texttt{fib\_succ\_sub\_goldenRatio\_mul\_fib}), together with
+$\ph\psi=-1$, $\ph+\psi=1$, $\ph-\psi=\sqrt5$ and $\ph^{-1}=-\psi$; and
+\texttt{Mathlib.Analysis.SpecificLimits.Fibonacci} (S.~Broshi, 2025), which
+contains Proposition~\ref{prop:ratio}.  What the Lean file adds is the exact
+error formula, its absolute-value form, the closed form and the bound for
+$q_{2m}$, and the spacing theorems --- the rows marked ``Lean'' in the table at
+the end.  The remaining rows are proved here on paper and are not formalised.
+\end{remark}
+
+\section{Arithmetic of \texorpdfstring{$\ph$}{phi}}\label{sec:phi}
+
+\begin{lemma}\label{lem:phi-basic}
+$\ph^2=\ph+1$, $\ph>0$, $\ph>1$, and $\ph^{-1}=\ph-1$.
+\end{lemma}
+
+\begin{proof}
+Expanding the square,
+\[
+  \ph^2=\Bigl(\frac{1+\sqrt5}{2}\Bigr)^{2}
+      =\frac{1+2\sqrt5+5}{4}=\frac{3+\sqrt5}{2}
+      =\frac{1+\sqrt5}{2}+1=\ph+1 . \tag{$\ast$}
+\]
+Positivity is clear.  From $(\ast)$, $\ph(\ph-1)=\ph^2-\ph=1$, whence
+$\ph^{-1}=\ph-1$; and $\ph>1$ follows from $\ph-1=1/\ph>0$.
+\end{proof}
+
+\begin{lemma}\label{lem:phi-gt-one}
+$\ph\ge1$ and hence $\ph^{k}\ge1$ for all $k\in\N$.
+\end{lemma}
+
+\begin{proof}
+Immediate from Lemma~\ref{lem:phi-basic} and $\ph^{k}\ge1$ for $\ph\ge1$.
+\end{proof}
+
+\section{The gap identity}
+
+\begin{theorem}[gap identity]\label{thm:gap}
+For every $k\in\N$,
+\[
+  \ph^{k}\bigl(F_{k+1}-\ph F_k\bigr)\;=\;(-1)^{k}. \tag{1}
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Base case} $k=0$: $\ph^0(F_1-\ph F_0)=1-0=1=(-1)^0$.
+
+\emph{Step.}  Using $F_{k+2}=F_{k+1}+F_k$ and $\ph-1=\ph^{-1}$
+(Lemma~\ref{lem:phi-basic}),
+\begin{align*}
+  F_{k+2}-\ph F_{k+1}
+   &= F_{k+1}+F_k-\ph F_{k+1}
+    = F_k-(\ph-1)F_{k+1}\\
+   &= F_k-\ph^{-1}F_{k+1}
+    = -\ph^{-1}\bigl(F_{k+1}-\ph F_k\bigr).
+\end{align*}
+Multiplying by $\ph^{k+1}$ and using the induction hypothesis,
+\[
+  \ph^{k+1}\bigl(F_{k+2}-\ph F_{k+1}\bigr)
+   = \ph^{k+1}\cdot\bigl(-\ph^{-1}\bigr)\bigl(F_{k+1}-\ph F_k\bigr)
+   = -\ph^{k}\bigl(F_{k+1}-\ph F_k\bigr)
+   = -(-1)^{k}=(-1)^{k+1}. \qedhere
+\]
+\end{proof}
+
+\begin{corollary}[chamber membership]\label{cor:chamber}
+$F_{k+1}>\ph F_k$ holds if and only if $k$ is even.  Consequently only the
+even indices $k=2m$ occur inside the chamber $n_4>\ph n_0$, and consecutive
+chamber points differ by $k\mapsto k+2$.
+\end{corollary}
+
+\begin{proof}
+By (1), $F_{k+1}-\ph F_k=(-1)^k\ph^{-k}$, which is positive exactly when $k$
+is even.
+\end{proof}
+
+\section{Fibonacci growth and the ratio limit}
+
+\begin{lemma}\label{lem:fib-ge}
+$F_k\ge k-1$ for every $k\in\N$ (with $k-1$ interpreted in $\N$, so $0-1=0$).
+\end{lemma}
+
+\begin{proof}
+Strong induction on $k$.  For $k=0,1,2$ the claim reads $F_0\ge0$, $F_1\ge0$,
+$F_2\ge1$, all true.  For $k\ge3$, using $F_{k-2}\ge1$ and the induction
+hypothesis on $k-1$,
+\[
+  F_k=F_{k-1}+F_{k-2}\ \ge\ (k-2)+1\ =\ k-1 . \qedhere
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:fib-tendsto}
+$F_k\to\infty$, and $F_k>0$ for $k\ge1$.
+\end{corollary}
+
+\begin{proposition}[ratio limit]\label{prop:ratio}
+$\displaystyle \frac{F_{k+1}}{F_k}\longrightarrow \ph$ as $k\to\infty$.
+\end{proposition}
+
+\begin{proof}
+Dividing (1) by $\ph^kF_k\neq0$ (valid for $k\ge1$) gives the exact identity
+\[
+  \frac{F_{k+1}}{F_k}-\ph
+  \;=\;\frac{(-1)^{k}}{\ph^{k}F_k}. \tag{2}
+\]
+By Lemma~\ref{lem:phi-gt-one} and Corollary~\ref{cor:fib-tendsto},
+$\ph^{k}F_k\ge F_k\to\infty$, hence the right side of (2) tends to $0$ in
+absolute value, and $F_{k+1}/F_k\to\ph$.
+\end{proof}
+
+\begin{corollary}\label{cor:even-ratio}
+$\displaystyle \frac{F_{2m+2}}{F_{2m}}\longrightarrow \ph^{2}$.
+\end{corollary}
+
+\begin{proof}
+Write the ratio as a product and apply Proposition~\ref{prop:ratio} to each
+factor:
+\[
+  \frac{F_{2m+2}}{F_{2m}}
+  =\frac{F_{2m+2}}{F_{2m+1}}\cdot\frac{F_{2m+1}}{F_{2m}}
+  \longrightarrow \ph\cdot\ph=\ph^{2}. \qedhere
+\]
+\end{proof}
+
+\section{The exact error about the limit}
+
+\begin{lemma}[recursion]\label{lem:G-step}
+$\displaystyle G_{k+1}=G_k+\frac{(-1)^{k}}{\ph^{2k+1}}$.
+\end{lemma}
+
+\begin{proof}
+By definition and (2),
+\[
+  G_{k+1}-G_k
+  =\frac{F_{k+1}}{\ph^{k+1}}-\frac{F_k}{\ph^{k}}
+  =\frac{F_{k+1}-\ph F_k}{\ph^{k+1}}
+  =\frac{(-1)^{k}\ph^{-k}}{\ph^{k+1}}
+  =\frac{(-1)^{k}}{\ph^{2k+1}} . \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[exact error]\label{thm:exact-error}
+For every $k\in\N$,
+\[
+  L-G_k \;=\; \frac{(-1)^{k}}{\ph^{2k+1}\bigl(1+\ph^{-2}\bigr)} .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Base case} $k=0$: $L-G_0=L-0=L=\ph^{-1}/(1+\ph^{-2})$, which is the
+right side with $k=0$.
+
+\emph{Step.}  By Lemma~\ref{lem:G-step} and the induction hypothesis,
+\begin{align*}
+  L-G_{k+1}
+   &= (L-G_k)-\frac{(-1)^{k}}{\ph^{2k+1}}\\
+   &= \frac{(-1)^{k}}{\ph^{2k+1}}\Bigl[\frac{1}{1+\ph^{-2}}-1\Bigr]
+    = \frac{(-1)^{k}}{\ph^{2k+1}}\cdot\frac{-\ph^{-2}}{1+\ph^{-2}}\\
+   &= \frac{(-1)^{k+1}}{\ph^{2k+3}\bigl(1+\ph^{-2}\bigr)} ,
+\end{align*}
+which is the claimed form with $k$ replaced by $k+1$.
+\end{proof}
+
+\begin{corollary}\label{cor:L-bound}
+$\lvert L-G_k\rvert\le \ph^{-(2k+1)}$ for every $k$.
+\end{corollary}
+
+\begin{proof}
+Since $1+\ph^{-2}\ge1$,
+$\lvert L-G_k\rvert=\ph^{-(2k+1)}/(1+\ph^{-2})\le\ph^{-(2k+1)}$.
+\end{proof}
+
+\begin{lemma}\label{lem:L-value}
+$\displaystyle L=\frac{1}{\sqrt5}$.
+\end{lemma}
+
+\begin{proof}
+Multiplying numerator and denominator by $\ph^{2}$,
+\[
+  L=\frac{\ph^{-1}}{1+\ph^{-2}}=\frac{\ph}{\ph^{2}+1}
+   =\frac{\ph}{\ph+2},
+\]
+using $\ph^{2}=\ph+1$.  Now $\ph/(\ph+2)=1/\sqrt5$ is equivalent to
+$\ph\sqrt5=\ph+2$; and indeed, with $\ph=(1+\sqrt5)/2$,
+\[
+  \ph\sqrt5=\frac{\sqrt5+5}{2}=\frac{1+\sqrt5}{2}+2=\ph+2 . \qedhere
+\]
+\end{proof}
+
+\section{The mass squared of the dominant family}\label{sec:q}
+
+\begin{lemma}\label{lem:q-formula}
+For every $m\in\N$,
+\[
+  q_{2m} \;=\; 2\ph\,G_{2m}+\ph^{-4m}.
+\]
+\end{lemma}
+
+\begin{proof}
+Evaluating (1) at the even index $2m$ gives $F_{2m+1}-\ph F_{2m}=\ph^{-2m}$,
+that is
+\[
+  F_{2m+1}=\ph F_{2m}+\ph^{-2m}.
+\]
+Substituting into $q_{2m}$,
+\begin{align*}
+  q_{2m}
+   &= \bigl(\ph F_{2m}+\ph^{-2m}\bigr)^{2}-\ph^{2}F_{2m}^{\,2}\\
+   &= 2\ph F_{2m}\ph^{-2m}+\ph^{-4m}
+    = 2\ph\,\frac{F_{2m}}{\ph^{2m}}+\ph^{-4m}
+    = 2\ph\,G_{2m}+\ph^{-4m}. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{proposition}[exact value]\label{prop:q-closed}
+For every $m\in\N$,
+\[
+  q_{2m} \;=\; \frac{2\ph}{\sqrt5}-\frac{\ph^{-4m}}{\sqrt5}
+  \;=\; \frac{2\ph}{\sqrt5}-\frac{\psi^{4m}}{\sqrt5} ,
+\]
+the second form because $4m$ is even and $\psi=-\ph^{-1}$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:q-formula}, $q_{2m}=2\ph G_{2m}+\ph^{-4m}$.  By
+Theorem~\ref{thm:exact-error} at $k=2m$ and Lemma~\ref{lem:L-value},
+\[
+  \frac{1}{\sqrt5}-G_{2m}
+  =\frac{1}{\ph^{4m+1}\bigl(1+\ph^{-2}\bigr)}
+  =\frac{1}{\ph^{4m}\sqrt5},
+\]
+because $\ph\bigl(1+\ph^{-2}\bigr)=\ph+\ph^{-1}=2\ph-1=\sqrt5$.  Hence
+$G_{2m}=1/\sqrt5-\ph^{-4m}/\sqrt5$, and
+\begin{align*}
+  q_{2m}
+   &= \frac{2\ph}{\sqrt5}-\frac{2\ph\,\ph^{-4m}}{\sqrt5}+\ph^{-4m}
+    = \frac{2\ph}{\sqrt5}+\ph^{-4m}\Bigl(1-\frac{2\ph}{\sqrt5}\Bigr)\\
+   &= \frac{2\ph}{\sqrt5}-\frac{\ph^{-4m}}{\sqrt5},
+\end{align*}
+since $1-2\ph/\sqrt5=(\sqrt5-2\ph)/\sqrt5=-1/\sqrt5$. \qedhere
+\end{proof}
+
+\begin{theorem}[two-sided bound]\label{thm:two-sided}
+For every $m\in\N$,
+\[
+  \Bigl\lvert\, q_{2m}-\frac{2\ph}{\sqrt5}\,\Bigr\rvert
+  \;=\; \frac{1}{\sqrt5\,\ph^{4m}}
+  \;\le\; \frac{1}{\ph^{4m}} .
+\]
+\end{theorem}
+
+\begin{proof}
+Immediate from Proposition~\ref{prop:q-closed} and $\sqrt5\ge1$.  The cruder
+bound $3\ph^{-4m}$ follows from the triangle inequality via
+Corollary~\ref{cor:L-bound}; the exact value is both stronger and simpler.
+\end{proof}
+
+\begin{corollary}[the limiting weight]\label{cor:weight}
+Writing $w_m=q_{2m}^{-3}$, we have
+\[
+  \Bigl\lvert q_{2m}-\frac{2\ph}{\sqrt5}\Bigr\rvert\le\frac{1}{\ph^{4m}}
+  \quad\Longrightarrow\quad
+  q_{2m}\longrightarrow\frac{2\ph}{\sqrt5},
+  \qquad
+  \text{weight}\;\longrightarrow\;
+  \Bigl(\frac{2\ph}{\sqrt5}\Bigr)^{-3}
+  =\frac{5\sqrt5}{8\ph^{3}} .
+\]
+\end{corollary}
+
+\begin{proof}
+The limit of $q_{2m}$ is immediate from Theorem~\ref{thm:two-sided}, and the
+limit of the weight follows by continuity of $x\mapsto x^{-3}$ off $x=0$.
+Directly,
+$\bigl(2\ph/\sqrt5\bigr)^{-3}=\bigl(\sqrt5/(2\ph)\bigr)^{3}
+=5\sqrt5/(8\ph^{3})$.
+\end{proof}
+
+\section{The rapidity spacing}\label{sec:spacing}
+
+\begin{theorem}[exact rapidity]\label{thm:Efib}
+For every $k\in\N$,
+\[
+  \bigl(F_{k+1}+\ph F_k\bigr)(-1)^{k}\ph^{k}
+  \;=\;(-1)^{k}\,2\,\ph^{k+1}F_k+1 .
+\]
+\end{theorem}
+
+\begin{proof}
+From (1), $F_{k+1}=\ph F_k+(-1)^{k}\ph^{-k}$, hence
+$F_{k+1}+\ph F_k=2\ph F_k+(-1)^{k}\ph^{-k}$.  Multiplying by $(-1)^{k}\ph^{k}$,
+\[
+  (-1)^{k}\ph^{k}\bigl(2\ph F_k+(-1)^{k}\ph^{-k}\bigr)
+  =(-1)^{k}\,2\,\ph^{k+1}F_k+(-1)^{2k}
+  =(-1)^{k}\,2\,\ph^{k+1}F_k+1 . \qedhere
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:E-even}
+For even $k=2m$ this reads
+\[
+  e^{2\eta_m}\;=\;E_m\;=\;2\,\ph^{2m+1}F_{2m}+1\;>\;1 ,
+\]
+so $\eta_m$ is real and positive.  Inserting
+$F_{2m}=\ph^{2m}G_{2m}$ and the exact error of Theorem~\ref{thm:exact-error}
+gives the Fibonacci-free form
+\[
+  E_m\;=\;\frac{2\ph^{4m+1}-1}{\sqrt5},
+\]
+which is the form used in the Lean proof of Theorem~\ref{thm:spacing}.
+\end{corollary}
+
+\begin{theorem}[spacing]\label{thm:spacing}
+With $E_m=2\ph^{2m+1}F_{2m}+1$ and $e^{2\eta_m}=E_m$,
+\[
+  \frac{E_{m+1}}{E_m}\longrightarrow\ph^{4},
+  \qquad\text{hence}\qquad
+  \eta_{m+1}-\eta_m\longrightarrow 2\log\ph .
+\]
+\end{theorem}
+
+\begin{proof}
+Dividing numerator and denominator by $\ph^{2m+1}F_{2m}$,
+\[
+  \frac{E_{m+1}}{E_m}
+  =\frac{2\ph^{2m+3}F_{2m+2}+1}{2\ph^{2m+1}F_{2m}+1}
+  =\frac{2\ph^{2}\dfrac{F_{2m+2}}{F_{2m}}
+          +\dfrac{1}{\ph^{2m+1}F_{2m}}}
+         {2+\dfrac{1}{\ph^{2m+1}F_{2m}}} .
+\]
+By Corollary~\ref{cor:even-ratio} the first quotient tends to $\ph^{2}$, and by
+Corollary~\ref{cor:fib-tendsto} the term $1/(\ph^{2m+1}F_{2m})$ tends to $0$.
+Hence
+\[
+  \frac{E_{m+1}}{E_m}\longrightarrow
+  \frac{2\ph^{2}\cdot\ph^{2}+0}{2+0}=\ph^{4}.
+\]
+Finally $2(\eta_{m+1}-\eta_m)=\log E_{m+1}-\log E_m=\log(E_{m+1}/E_m)\to\log\ph^{4}=4\log\ph$,
+so $\eta_{m+1}-\eta_m\to2\log\ph$.
+\end{proof}
+
+\begin{remark}[density]
+Consecutive chamber points are $2\log\ph$ apart in rapidity
+(Theorem~\ref{thm:spacing}); hence the density of near-null chamber points per
+unit rapidity is $1/(2\log\ph)$, matching the coefficient
+$a_\eta$ of the envelope up to the factor $2$ coming from the two signs of
+$n_0$.
+\end{remark}
+
+\section{The amplitude coefficient}\label{sec:amp}
+
+Section~\ref{sec:spacing} gives the density of chamber points in rapidity. What
+remains is the coefficient itself.  An earlier version of this note could bound
+it only from below and attributed the missing upper bound to the equidistribution
+of $\{n\ph\}$; that attribution was wrong.  For a quadratic irrational the
+renormalisation is exact, and the amplitude is a closed-form $L$-value.
+
+\begin{theorem}[amplitude]\label{thm:amplitude}
+Let $\mathcal C=\{n_4>\ph|n_0|\}$ be the chamber and $q(n_0,n_4)=n_4^2-\ph^2n_0^2$.
+Then
+\begin{align*}
+  a_\eta&:=\lim_{T\to\infty}\frac1T\sum_{\substack{(n_0,n_4)\in\mathcal C\\ 0<\eta<T}}q^{-3}
+  =\frac{5\sqrt5}{8\ph^3\log\ph}\,\zeta(3)L(3,\chi_5)\\
+  &=\frac{5\sqrt5}{8\ph^3\log\ph}\,\zeta_{\mathbb Q(\sqrt5)}(3)
+  =0.7044788044263496\ldots,
+\end{align*}
+where $\chi_5$ is the character of conductor~$5$.  More precisely, for the
+one-cone sum
+\[
+  \Phi(T)=\sum_{q\ge1}\ \sum_{\substack{p>\ph q\\ \eta(p,q)<T}}
+  \bigl(p^2-\ph^2q^2\bigr)^{-3},
+  \qquad \eta(p,q)=\operatorname{artanh}\frac{\ph q}{p},
+\]
+one has, with $\Sigma_*=\tfrac{5\sqrt5}{8}\zeta(3)L(3,\chi_5)=0.33900353119\ldots$,
+\[
+  \Bigl|\Phi(T)-\frac{T}{2\log\ph}\Sigma_*\Bigr|\le0.42\quad(T\ge1.1242),
+  \qquad\text{hence}\qquad
+  S(k)=\zeta(6)+a_\eta\operatorname{artanh}\frac{\ph}{k}+O(1)
+\]
+on the cone $n_4>k|n_0|$, the $O(1)$ bounded by $1.6$ for all $k>\ph$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (rays).}  Every point of the chamber with $n_0>0$ is $m(q,p)$ with
+$m\ge1$, $\gcd(p,q)=1$, $p>\ph q$; along the ray $q$ scales by $m^2$ and $\eta$ is
+unchanged, so summing over all points costs a factor $\zeta(6)=\sum_m m^{-6}$.
+The chamber $n_0<0$ is the mirror image $(p,q)\mapsto(p,-q)$, which preserves $q$
+and $\eta$, and the axis $n_0=0$ contributes
+$\sum_{n_4\ge1}n_4^{-6}=\zeta(6)$.  Since $\eta(p,q)<\operatorname{artanh}(\ph/k)
+\iff p>kq$, this gives $S(k)=\zeta(6)+2\Phi(\operatorname{artanh}(\ph/k))$.
+
+\emph{Step 2 (renormalisation).}  Let $M=\begin{pmatrix}2&1\\1&1\end{pmatrix}$ act
+by $M(p,q)=(2p+q,\,p+q)$ and put $\mathcal D=\{q\ge1,\ p\ge2q\}$.  Then
+\[
+  \mathcal C=\bigsqcup_{k\ge0}M^k(\mathcal D). \tag{8.1}
+\]
+Indeed $M\in SL_2(\mathbb Z)$ is a bijection of $\mathbb Z^2$, and
+$(P,R)=M(p,q)$ satisfies $P-\ph R=(p-\ph q)/\ph^2$, so $M$ maps $\mathcal C$ into
+itself; moreover $P\le2R-1\iff q\ge1$, so $M(\mathcal C)$ is exactly
+$\{\ph R<P\le2R-1\}=\mathcal C\setminus\mathcal D$.  Iterating $M^{-1}$ sends
+$q\mapsto2q-p<\ph^{-2}q$, so the process reaches $\mathcal D$ in at most
+$\log_{\ph^2}q$ steps.
+
+\emph{Step 3 (orbit law and counting).}  For $d=(p,q)\in\mathcal D$ put
+$x=p-\ph q$, $z=(p+\ph q)/(p-\ph q)$ and $N=p^2-pq-q^2$.  Writing
+$(p_k,q_k)=M^kd$, $x_k=p_k-\ph q_k$, $z_k=e^{2\eta_k}$, one has
+\[
+  x_k=x\ph^{-2k},\qquad
+  z_k+\frac1{\sqrt5}=\ph^{4k}\Bigl(z+\frac1{\sqrt5}\Bigr),\qquad
+  Q_k=x^2\Bigl(z+\frac1{\sqrt5}\bigl(1-\ph^{-4k}\bigr)\Bigr), \tag{8.2}
+\]
+the last because $Q_k=x_k^2z_k$.  Hence $Q_k\uparrow Q_\infty=x^2(z+1/\sqrt5)$,
+and since $N=x(p+\ph q-q)=x(p+q/\ph)$ one checks
+\[
+  Q_\infty=\frac{2\ph}{\sqrt5}\,N . \tag{8.3}
+\]
+By (8.2) the set $\{k:\eta_k<T\}$ is an initial segment, and because
+$1<z\le(2+\ph)/(2-\ph)$ for $d\in\mathcal D$,
+\[
+  \#\{k\ge0:\eta_k<T\}=\frac{T}{2\log\ph}+O(1) \tag{8.4}
+\]
+uniformly in $d$ (the error is at most $1.19$).
+
+\emph{Step 4 (summation).}  By (8.1)--(8.4), and since
+$|Q_k^{-3}-Q_\infty^{-3}|\le3(Q_\infty-Q_k)Q_k^{-4}$ is summable over $k$ and over
+$d$ with a bounded total,
+\[
+  \Phi(T)=\frac{T}{2\log\ph}\sum_{d\in\mathcal D}\frac{1}{Q_\infty(d)^3}+O(1)
+  =\frac{T}{2\log\ph}\Bigl(\frac{2\ph}{\sqrt5}\Bigr)^{-3}
+   \sum_{d\in\mathcal D}\frac1{N(d)^3}+O(1). \tag{8.5}
+\]
+
+\emph{Step 5 (arithmetic).}  For every $N\ge1$,
+\[
+  \#\{d\in\mathcal D:\ N(d)=N\}=\sum_{e\mid N}\chi_5(e). \tag{8.6}
+\]
+Here $d\mapsto p-q\ph$ identifies $\mathbb Z^2$ with $\mathbb Z[\ph]=\mathcal O_K$,
+$K=\mathbb Q(\sqrt5)$, and $N$ with the norm; $\mathcal D$ is a fundamental domain
+for the unit group $\langle\ph^2\rangle$ on the cone (Step 2), so the left side
+counts elements of norm $N$ up to units, i.e.\ ideals of norm $N$.  Since $K$ has
+class number $1$ and discriminant $5$, that count is $\sum_{e\mid N}\chi_5(e)$.
+Summing (8.6) against $N^{-3}$,
+\[
+  \sum_{d\in\mathcal D}\frac1{N(d)^3}
+  =\sum_{N\ge1}\frac{1}{N^3}\sum_{e\mid N}\chi_5(e)=\zeta(3)L(3,\chi_5). \tag{8.7}
+\]
+Combining (8.5) and (8.7) and the factor $2$ of Step 1,
+\[
+  a_\eta=\frac{2}{2\log\ph}\Bigl(\frac{2\ph}{\sqrt5}\Bigr)^{-3}\zeta(3)L(3,\chi_5)
+  =\frac{5\sqrt5}{8\ph^3\log\ph}\,\zeta(3)L(3,\chi_5). \qedhere
+\]
+\end{proof}
+
+\begin{remark}[numerical value and checks]\label{rem:ampnum}
+One computes
+\[
+  \zeta(3)L(3,\chi_5)=1.20205690315959\ldots\times0.85482476664854\ldots
+  =1.02754801174167\ldots,
+\]
+hence $a_\eta=0.7044788044263496\ldots$.  Two checks: the stratum $p=2q$ of
+$\mathcal D$ has $N=q^2$ and contributes
+$\zeta(6)(2\ph/\sqrt5)^{-3}/\log\ph=0.6974823714\ldots$, which is the lower bound
+quoted in the earlier draft, so the identity says that the whole amplitude exceeds
+the Fibonacci family by exactly the factor
+$\zeta(3)L(3,\chi_5)/\zeta(6)=1.010031\ldots$; and the same argument at
+$r=\sqrt2$, where the unit group replaces the contracting renormalisation and the
+weight is exactly invariant, reproduces the known
+$A/\log(1+\sqrt2)=1.15202784/0.8813736=1.307082$.
+\end{remark}
+
+\begin{remark}[what is genuinely used]\label{rem:noorbits}
+The weight $q$ is \emph{not} preserved by $M$: the integer automorphs of
+$x^2-\ph^2y^2$ are only $\pm I$ and $\pm\operatorname{diag}(1,-1)$, so there are no
+exact-$q$ orbits, and $T(n_0,n_4)=(n_4+n_0,n_0)$ does not scale $q$ by a constant.
+What survives is that $q$ \emph{converges} geometrically along the $M$-orbits,
+to $(2\ph/\sqrt5)N$, so the drift is summable and only shifts the $O(1)$ term.
+This is why the amplitude is computable at a quadratic irrational and why the
+Weyl input is unnecessary; for a general badly approximable $r$ no such integral
+substitution exists and the existence of the limit is open.
+\end{remark}
+
+\section{What is proved}
+
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{0.92}
+\begin{tabular}{@{}lll@{}}
+\toprule
+statement & where & Lean name \\
+\midrule
+$\ph^2=\ph+1$, $\ph^{-1}=\ph-1$ & Mathlib & \texttt{goldenRatio\_sq}, \texttt{inv\_goldenRatio}\\
+$\ph\psi=-1$, $\ph+\psi=1$, $\ph-\psi=\sqrt5$ & Mathlib & \texttt{goldenRatio\_mul\_goldenConj}, \dots\\
+Binet, $F_{k+1}-\ph F_k=\psi^k$ & Mathlib & \texttt{coe\_fib\_eq}, \texttt{fib\_succ\_sub\_goldenRatio\_mul\_fib}\\
+$F_{k+1}/F_k\to\ph$ & Mathlib & \texttt{tendsto\_fib\_succ\_div\_fib\_atTop}\\
+\midrule
+only even $k$ in the chamber & paper & ---\\
+$F_{2m+2}/F_{2m}\to\ph^2$ & paper & ---\\
+$L=1/\sqrt5$ & paper & ---\\
+$q_{2m}=2\ph G_{2m}+\ph^{-4m}$ & paper & ---\\
+$e^{2\eta_k}=(-1)^k2\ph^{k+1}F_k+1$, all $k$ & paper & \texttt{E\_eq} (even $k$)\\
+\midrule
+$1/\sqrt5-G_k$ exact & \textbf{Lean} & \texttt{sub\_G}, \texttt{abs\_sub\_G}\\
+$q_{2m}=2\ph/\sqrt5-\ph^{-4m}/\sqrt5$ & \textbf{Lean} & \texttt{qFib\_closed}\\
+$\lvert q_{2m}-2\ph/\sqrt5\rvert\le\ph^{-4m}$ & \textbf{Lean} & \texttt{qFib\_bound}\\
+$e^{2\eta_m}=2\ph^{2m+1}F_{2m}+1$ & \textbf{Lean} & \texttt{E\_eq}\\
+$e^{2\eta_m}=(2\ph^{4m+1}-1)/\sqrt5$ & \textbf{Lean} & \texttt{E\_closed}\\
+$E_{m+1}/E_m\to\ph^4$ & \textbf{Lean} & \texttt{Etwo\_ratio}\\
+$\eta_{m+1}-\eta_m\to2\log\ph$ & \textbf{Lean} & \texttt{eta\_spacing}\\
+\midrule
+$a_\eta=\frac{5\sqrt5}{8\ph^3\log\ph}\zeta(3)L(3,\chi_5)$ & paper, Thm.~\ref{thm:amplitude} & ---\\
+$M$-partition of the cone, $Q_k\to\frac{2\ph}{\sqrt5}N$ & paper, \S\ref{sec:amp} & ---\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Status of each result, and which part of it is machine-checked.}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{kk-simul} Rapidity-envelope analysis of the cone-restricted
+indefinite lattice sum, \texttt{results/kk-simul.pdf}, this project.
+\bibitem{lean} The Lean~4 development, \texttt{results/lean/phi\_rapidity.lean};
+built on Mathlib's \texttt{GoldenRatio} and \texttt{Fibonacci} modules.
+Compiles with
+\texttt{lean phi\_rapidity.lean}, no \texttt{sorry}, axioms \texttt{propext},
+\texttt{Classical.choice}, \texttt{Quot.sound} only.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,14 @@
+# scratch and caches (rebuilt by results/rebuild.sh)
+.scratch/
+__pycache__/
+*.pyc
+.ultramath/
+
+# LaTeX intermediates
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.toc
+*.synctex.gz

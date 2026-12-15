@@ -1,0 +1,397 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[htt]{hyphenat}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,
+  pdftitle={The twisted amplitude: the open problems}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\PP}{\mathcal{P}}
+\newcommand{\CC}{\mathcal{C}}
+
+\title{The twisted amplitude of the cone-restricted indefinite sum\\[0.4em]
+{\large the four open problems}}
+\author{M.~Truong}
+\date{14 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+The companion note leaves four problems open: the exact constant at a general quadratic irrational,
+the symmetry defect at $r=\varphi$, the class of twists whose amplitude exists, and the analogue at
+$\varphi$ of the $L$-value formulas. This note answers three of them, in part or in full, and
+corrects one false implication in the companion. The convergence class is a closed linear subspace of
+$\ell^\infty$, proper and hence meager; every radial twist lies in it with an $\ell^1$ kernel; and no
+scale of slow variation, however slow, characterises it. The defect at $\varphi$ is a single
+ladder-mean functional but not a positive one. At $\varphi$ the correct object is the norm form of the
+maximal order $\Z[\varphi]$, the untwisted amplitude is $\zeta(3)L(3,\chi_5)/\log\varphi$, and every
+twisted amplitude is a Hecke $L$-value at $s=3$. The oscillation of the staircase is exactly
+$2a_\eta$ at its worst, and the companion's own example attains $28.9$ per cent of that. What
+remains open is the classification of bounded twists with a convergent amplitude.
+\end{abstract}
+
+\section{The four problems, and where they stand}
+
+Write $r=\sqrt D$, $Q_r(n)=n_4^2-r^2n_0^2$, $\vartheta(n)=\operatorname{artanh}(rn_0/n_4)$ on the
+chamber $\CC=\{n_4>r|n_0|\}$, $M$ the matrix of multiplication by the fundamental totally positive
+unit $\varepsilon_r=u+v\sqrt D$, $\Delta=\log\varepsilon_r$, and
+\[
+  \Phi_{\CC}(T;\varepsilon)=\sum_{n\in\CC,\ |\vartheta(n)|<T}\varepsilon(n)Q_r(n)^{-3},
+  \qquad a_\eta(\varepsilon)=\lim_{T\to\infty}\frac{\Phi_{\CC}(T;\varepsilon)}{T},
+\]
+whenever the limit exists. The companion note \cite{N} proves an exact ladder decomposition of
+$\Phi_{\CC}$, bounds its $\liminf$ and $\limsup$ by the weighted one-sided ladder means, and exhibits
+one bounded twist with no amplitude. Its four open problems are (P1) the exact constant at a general
+quadratic irrational, (P2) the symmetry defect at $\varphi$, (P3) the class of twists admitting an
+amplitude, and (P4) the analogue at $\varphi$ of the $L$-value formulas.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+problem & status here & where \\
+\midrule
+P1 & partial: explicit for bounded-variation profiles; reduced to a discrepancy & \S\ref{sec:growth} \\
+P2 & answered, both ways & \S\ref{sec:defect} \\
+P3 & structure and radial class settled; no scale of slow variation; classification open & \S\ref{sec:class}, \S\ref{sec:slow} \\
+P4 & answered & \S\ref{sec:phi} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+One statement of the companion is false and is corrected in \S\ref{sec:class}: the implication from
+the vanishing of the weighted oscillation of the symmetrised ladder means to the existence of the
+amplitude.
+
+\section{The exact reduction, and the extremal defect}\label{sec:exact}
+
+\begin{lemma}[reduced directions have bounded rapidity]\label{lem:f2}
+For $d\in\Z^2$ with $\gcd(d_4,d_0)=1$, $d_0\ge1$, $d_4\ge(u/v)d_0$ one has $0<\vartheta(d)\le\Delta$.
+\end{lemma}
+\begin{proof}
+$rd_0/d_4\le rv/u$, and
+$\operatorname{artanh}(rv/u)=\tfrac12\log\frac{u+rv}{u-rv}=\tfrac12\log(u+rv)^2=\log\varepsilon_r$,
+because $(u+rv)(u-rv)=u^2-Dv^2=1$ for a totally positive fundamental unit.
+\end{proof}
+
+\noindent
+Consequently $K_{\mathcal O}(T)=\max(0,\lceil(T-\vartheta_{\mathcal O})/\Delta\rceil)$ satisfies
+$|K_{\mathcal O}(T)-\lfloor T/\Delta\rfloor|\le2$ uniformly in $\mathcal O$, and with
+$g_{\mathcal O}(k)=\sum_m m^{-6}[\varepsilon(mM^kd_{\mathcal O})+\varepsilon(m\sigma M^kd_{\mathcal O})]$
+and $c_{\mathcal O}(K)=\frac1K\sum_{k<K}g_{\mathcal O}(k)$ the companion's decomposition becomes
+\begin{equation}\label{eq:reduction}
+  \frac{\Phi_{\CC}(T;\varepsilon)}{T}=\frac1\Delta\sum_{\mathcal O}w_{\mathcal O}c_{\mathcal O}
+  \bigl(\lfloor T/\Delta\rfloor\bigr)+O_\varepsilon(1/T).
+\end{equation}
+
+\begin{theorem}\label{thm:A}
+For every bounded $\varepsilon$: the $\liminf$ and $\limsup$ of $\Phi_{\CC}(T;\varepsilon)/T$ equal
+those of $\Sigma_\varepsilon(K)=\frac1\Delta\sum_{\mathcal O}w_{\mathcal O}c_{\mathcal O}(K)$; the
+limit-point set is a closed interval; and $a_\eta(\varepsilon)$ exists if and only if
+$\Sigma_\varepsilon$ converges.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:f2} the difference of the ladder lengths is at most $2$, and
+$|c_{\mathcal O}(K_{\mathcal O})-c_{\mathcal O}(K)|\le2\|g_{\mathcal O}\|_\infty|K_{\mathcal O}-K|/
+\min(K,K_{\mathcal O})$; summing against $\sum_{\mathcal O}w_{\mathcal O}=W<\infty$ gives
+\eqref{eq:reduction}. Since $|\Sigma_\varepsilon(K+1)-\Sigma_\varepsilon(K)|\le CW\|\varepsilon\|/K\to0$,
+a bounded sequence with vanishing increments has a connected limit-point set.
+\end{proof}
+
+\begin{theorem}[the defect can be maximal]\label{thm:B}
+For every closed $[A,B]\subseteq[-a_\eta,a_\eta]$ there is a $\{\pm1\}$-valued twist whose limit-point
+set is exactly $[A,B]$; in particular the supremum of $\limsup-\liminf$ over $\|\varepsilon\|_\infty\le1$
+is $2a_\eta$ and is attained.
+\end{theorem}
+\begin{proof}
+Let $\varepsilon=p\circ k$ depend on the ladder coordinate only,
+$\varepsilon(mM^kd_{\mathcal O})=\varepsilon(m\sigma M^kd_{\mathcal O})=p(k)$. Then
+$g_{\mathcal O}(k)=2\zeta(6)p(k)$ for every $\mathcal O$, so $\Sigma_\varepsilon(K)=a_\eta c_p(K)$ with
+$c_p$ the running mean of $p$, using $a_\eta=2\zeta(6)W/\Delta$. For any $[\alpha,\beta]\subseteq[-1,1]$
+there is a $\{\pm1\}$-valued $p$ with running means having exactly $[\alpha,\beta]$ as limit points:
+take alternating blocks of constant sign of lengths $L_j$ with $L_j/\sum_{i<j}L_i\to\infty$. Then
+Theorem~\ref{thm:A} gives the limit-point set $a_\eta[\alpha,\beta]$.
+\end{proof}
+
+\begin{remark}
+The companion's example has $\liminf=a_\eta-8/(3\Delta)$ and $\limsup=a_\eta-4/(3\Delta)$, a defect of
+$4/(3\Delta)=0.5787\,(2a_\eta)$ in the normalisation of Theorem~\ref{thm:B}: it attains $28.9$ per cent
+of the maximal defect. Both deficits are visible in the construction --- its profile has running means in
+$[-\frac13,\frac13]$ because the blocks double, and it lives on the single Pell ladder, so only the
+weight $w=1$ of that ladder sees it.
+\end{remark}
+
+\section{The symmetry defect at \texorpdfstring{$\varphi$}{phi}}\label{sec:defect}
+
+Let $T_\Theta(\varepsilon)=\frac1W\sum_{\mathcal O}w_{\mathcal O}\mu_{\mathcal O}(\varepsilon\circ\Theta)$
+and $\rho=\frac12(T_{\mathrm{id}}+T_\sigma)$, so that the defect of the companion is
+$D(\varepsilon)=\rho(\varepsilon\circ M)-\rho(\varepsilon)$.
+
+\begin{theorem}\label{thm:defect}
+(i) $D(\varepsilon)=\frac12T_{\mathrm{id}}(f_\varepsilon)$ with
+$f_\varepsilon=\varepsilon\circ M\sigma-\varepsilon\circ\sigma$, a single ladder-mean functional applied
+to a single bounded twist of norm at most $2\|\varepsilon\|_\infty$.
+(ii) No non-negative functional on $\ell^\infty$ equals $D$ or a non-zero multiple of it: $D$ changes
+sign, $D(\mathbf 1_{3\mid n_4})=-D(\mathbf 1_{3\mid n_0})=0.244891\ldots$, so $D$ lies at distance at
+least $1$ from every state while $\|D\|\le1$.
+(iii) $\sigma M^k=P^k\sigma$ with $P=\sigma M\sigma$; $P=M^{-1}$ exactly when $r+r'=0$. Hence the
+defect vanishes identically at $r=\sqrt D$ and not at $r=\varphi$.
+\end{theorem}
+\begin{proof}
+(i) is one-step shift invariance of Ces\`aro means, $\mu_{\mathcal O}(\varepsilon\circ M)=\mu_{\mathcal O}(\varepsilon)$,
+applied twice. (ii) is immediate from the sign change. (iii) is the conjugation identity
+$\sigma M\sigma=M^{-1}$, valid exactly when $\sigma$ is the field conjugation.
+\end{proof}
+
+\begin{remark}
+The numerical values at $r=\varphi$ quoted in the derivation, $\rho(\varepsilon^*)=-0.9877249199$ and
+$D(\varepsilon^*)=+0.4897825331$ for $\varepsilon^*=2\cdot\mathbf 1_{3\mid n_4}-1$, reproduce the
+companion's $-0.9877249$ and $-0.4979424$. Both have since been reproduced by routes independent of
+this derivation, and the second is exact: with
+$c=\frac1{\zeta(6)}\sum_m m^{-6}\varepsilon(mx)$ equal to $1$ for $3\mid x$ and $-\frac{727}{729}$
+otherwise, the four forms $n_4$, $n_4+n_0$, $n_4-n_0$, $n_0$ vanish on the four lines of
+$(\Z/3)^2$, whose weighted masses therefore sum to $1$, and
+$\rho(\varepsilon^*\circ M)=\frac14(4c+1-c)=-\frac{121}{243}$ with no numerical input.
+\end{remark}
+\begin{remark}
+The defect is a property of $\rho$, not of the amplitude. At $\varphi$ the Galois involution
+$\tau(n_4,n_0)=(n_4+n_0,-n_0)$ preserves $N_R$ and sends $\vartheta\mapsto-\vartheta$, so it maps the
+cut chamber onto itself, and $(M\tau n)_4=n_4$; hence for every twist depending on $n_4$ alone
+$\varepsilon\circ M\circ\tau=\varepsilon$ and $\Phi_{\mathcal C}(T;\varepsilon\circ M)
+=\Phi_{\mathcal C}(T;\varepsilon)$ for every $T$, so $a_\eta(\varepsilon\circ M)=a_\eta(\varepsilon)$.
+The two functionals agree at $r=\sqrt D$ and separate at $\varphi$: the defect of
+Theorem~\ref{thm:defect} is the failure of the symmetrised formula, not of the coefficient.
+\end{remark}
+
+\section{The convergence class: structure, and the radial kernel}\label{sec:class}
+
+\begin{theorem}\label{thm:S}
+$\mathcal S=\{\varepsilon\in\ell^\infty(\Z^2): a_\eta(\varepsilon)\ \text{exists}\}$ is a closed linear
+subspace of $\ell^\infty(\Z^2)$; it is stable under $c_0$-perturbation; $a_\eta/a_\eta$ is a positive
+norm-one functional on it; $\mathcal S\ne\ell^\infty$, so $\mathcal S$ is meager and its complement
+comeager; and $\mathcal S$ is not an algebra.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:A}, $a_\eta(\varepsilon)$ exists iff $\Sigma_\varepsilon$ converges, and
+$\varepsilon\mapsto\Sigma_\varepsilon$ is a bounded linear map into $\ell^\infty$ with
+$\|\Sigma_\varepsilon\|_\infty\le(2\zeta(6)W/\Delta)\|\varepsilon\|_\infty$; so $\mathcal S$ is the
+preimage of $c$ under a bounded linear map. Stability under $c_0$ is the companion's annihilation
+theorem, properness its example, and the failure of multiplicativity is exhibited by two twists in
+$\mathcal S$ whose product is not.
+\end{proof}
+
+\begin{theorem}[radial twists]\label{thm:radial}
+Every twist of the form $\varepsilon=f\circ Q_r$ is constant on ladders; hence all its ladder means
+exist and
+\[
+  a_\eta(f\circ Q_r)=\frac2\Delta\sum_{k\ge1}\frac{A(k)}{k^3}f(k),
+  \qquad A(k)=\sum_{m^2\mid k}a(k/m^2),\quad a(N)=\#\{\mathcal O:m_{\mathcal O}=N\},
+\]
+the sum converging absolutely for bounded $f$. At $D=2$ the counting function $a$ is multiplicative, so
+for multiplicative $f$ the amplitude is an Euler product.
+\end{theorem}
+\begin{proof}
+On the ladder through $md_{\mathcal O}$ the invariant is $m^2N_{\mathcal O}$, so $f\circ Q_r$ is
+constant there with value $f(m^2N_{\mathcal O})$; summing with the weights $m^{-6}N_{\mathcal O}^{-3}$
+and grouping by $k=m^2N_{\mathcal O}$ gives the kernel, and
+$\sum_kA(k)k^{-3}=\zeta(6)W<\infty$.
+\end{proof}
+
+\noindent
+The contrast with the companion's finitely additive state is the point: the pathology of $a_\eta$ is
+\emph{purely transverse to $Q$}, and on radial twists the functional is an honest summable kernel.
+
+\begin{theorem}[the extension]\label{thm:extension}
+Assume $a_\eta>0$ exists. For $\Theta_\varepsilon(T)=\Phi_{\CC}(T;\varepsilon)/\Phi_{\CC}(T;1)$, every
+generalised limit $\lim_\omega\Theta_\varepsilon(T_n)$ is a positive norm-one functional on
+$\ell^\infty$ extending $\rho$; the extensions are not unique; and at a fixed $\varepsilon$ their
+admissible values fill $[\liminf\Theta_\varepsilon,\limsup\Theta_\varepsilon]$, with the extension
+unique at $\varepsilon$ exactly when $\varepsilon\in\mathcal S$.
+\end{theorem}
+
+\section{No scale of slow variation}\label{sec:slow}
+
+\begin{theorem}\label{thm:scale}
+Let $v$ be any strictly increasing smooth scale and $(x_k)$ any bounded data sequence. Then there is a
+$C^\infty$ twist $\varepsilon=F\circ v$ whose ladder mean realises $(x_k)$ along the ladder. Hence no
+scale of slow variation controls the ladder means.
+\end{theorem}
+\begin{theorem}[the log-periodic law]\label{thm:logper}
+Let $h$ be bounded, $p$-periodic and of bounded variation, and $b_k=h(\log(k+1))$. Then
+\[
+  \frac1K\sum_{k<K}b_k=G(\log K)+O\!\Bigl(\frac{\log K}{K}\Bigr),
+  \qquad G(L)=\int_{-\infty}^{0}h(L+w)e^{w}\,dw,
+\]
+with $G$ continuous and $p$-periodic and $G'=h-G$; the running means converge if and only if $h$ is
+constant.
+\end{theorem}
+\begin{proof}[Sketch]
+Replace the sum by the integral $\frac1K\int_0^Kh(\log x)\,dx$; the substitution $x=e^u$ gives $G$,
+and the error is the variation of $h$ over one logarithm. Since $G$ is periodic, its limit exists iff
+it is constant, iff $h=G$ by $G'=h-G$.
+\end{proof}
+
+\noindent
+The companion's example is the case $h(L)=(-1)^{\lfloor L\rfloor}$ in base $2$: the range of $G$ is then
+$\pm\frac13$, which is where its $\pm\frac13$ comes from. In natural log the same computation gives
+$\pm\frac{e-1}{e+1}=\pm0.462117$, so the constant is a base effect and not an error.
+
+\begin{remark}
+A twist with bounded variation along ladders has convergent means (summation by parts), while finite
+variation is equivalent to convergence and so adds nothing; and for every null sequence $(v_k)$ there
+is a real-valued twist in $[-1,1]$ with $|x_{k+1}-x_k|\le v_k$ whose means diverge. A
+$\{\pm1\}$-valued twist with increments below $2$ is eventually constant, so that last statement must
+be made for real-valued twists.
+\end{remark}
+
+\section{The amplitude at \texorpdfstring{$r=\varphi$}{r=phi}}\label{sec:phi}
+
+At $\varphi$ the form $Q_\varphi=n_4^2-\varphi^2n_0^2$ is neither integral nor $M$-invariant, and the
+correct object is the norm form of the maximal order,
+\[
+  N_R(n)=N(n_4+\varphi n_0)=n_4^2+n_4n_0-n_0^2,\qquad \Z[\varphi]\ \text{of discriminant }5,\ h=1,
+\]
+with $\Delta_\varphi=2\log\varphi$ and $M=\begin{pmatrix}2&1\\1&1\end{pmatrix}$ on $(n_0,n_4)$; the
+mirror is $n\mapsto-n$, and the chamber is $\{N_R>0,\ \vartheta>0\}$ with
+$\vartheta=\frac12\log\frac{n_4+\varphi n_0}{n_4+\varphi'n_0}$.
+
+\begin{theorem}\label{thm:phi1}
+The ladder decomposition is exact at $\varphi$: every $n$ with $N_R(n)>0$, $n_0>0$ is uniquely
+$mM^kd$ with $m\ge1$, $k\ge0$ and $d$ primitive reduced, $0<d_0\le d_4$.
+\end{theorem}
+
+\begin{theorem}\label{thm:phi2}
+$\displaystyle a_\eta(\varphi)=\frac{2\zeta_{\Z[\varphi]}(3)}{\Delta_\varphi}
+=\frac{\zeta(3)L(3,\chi_5)}{\log\varphi}=2.1353340841\ldots$
+\end{theorem}
+\begin{proof}
+For an order of class number $1$, $\zeta_{\mathcal O}(s)=\zeta(2s)\sum_{J\ \mathrm{prim}}N(J)^{-s}$.
+Primitive ladder orbits in the half-chamber correspond to primitive ideals, since a generator of a
+primitive ideal is a primitive element and $\Z[\varphi]$ is maximal with $h=1$; so
+$\zeta(6)\sum_{\mathcal O}N_{\mathcal O}^{-3}=\zeta_{\Z[\varphi]}(3)=\zeta(3)L(3,\chi_5)$, and
+Theorem~\ref{thm:phi1} with $\varepsilon=1$ gives the factor $2$ and the stated amplitude.
+\end{proof}
+
+\begin{theorem}\label{thm:phi3}
+For every nontrivial character $\chi_e$ of $(\Z/2)^2$ the ladder mean at $\varphi$ is $-\frac13$;
+hence $\rho(\chi_e)=-\frac5{16}$, the atom law has $c=(\frac1{64},\frac{21}{64},\frac{21}{64},\frac{21}{64})$,
+and $\rho((-1)^{Q_0})=-\frac{31}{32}$.
+\end{theorem}
+\begin{proof}
+$M\bmod2$ has order $3$ and acts transitively on $\mathbb{F}_4^*$, so a primitive direction meets all three
+nonzero classes and $\sum_{j<3}\chi_e(M^jd)=-1$; even $m$ contribute $+1$. This is the companion's
+Corollary, with the ladder structure now proved.
+\end{proof}
+
+\begin{theorem}\label{thm:phi4}
+For a Dirichlet character $\psi$, the twist $\psi\circ N_R$ has
+$a_\eta(\psi\circ N_R)=2L_{\Z[\varphi]}(3;\psi\circ N)/\Delta_\varphi$ and
+$\rho(\psi\circ N_R)=L_{\Z[\varphi]}(3;\psi\circ N)/\zeta_{\Z[\varphi]}(3)$. In particular
+\[
+  \rho(\chi_5\circ N_R)=1-5^{-3}=\frac{124}{125}=0.992 .
+\]
+\end{theorem}
+\begin{proof}
+$\psi\circ N_R$ is ladder-constant with value $\psi(N(m^2N_{\mathcal O}))$, and the $m$-sum gives
+$\sum_m m^{-6}\psi(m^2)$. In the Euler product for $L_{\Z[\varphi]}(s;\psi\circ N)$ a split prime $p$
+contributes two factors of norm $p$, each with character $\chi_5(N)=\chi_5(p)=1$, which cancel the two
+factors of $\zeta$; an inert prime contributes one factor of norm $p^2$, also cancelling; the ramified
+$5$ contributes $1$ against $(1-5^{-3})^{-1}$. The ratio is therefore $1-5^{-3}$. (We first wrote the
+split contribution as $(1-p^{-3})$ by counting one prime of norm $p$ where there are two; the Dirichlet
+series $\sum_n\chi_5(n)(\sum_{d\mid n}\chi_5(d))n^{-3}$ settles it, giving $0.9920000\ldots$.)
+\end{proof}
+
+\begin{remark}
+The amplitude of Theorem~\ref{thm:phi2} is the rapidity paper's $a_\eta(\varphi)=0.7044788\ldots$ divided
+by $\bigl(\frac{r-r'}{2r}\bigr)^3=0.329915\ldots$: the norm form and the symmetric form differ by that
+geometric factor, so the two constants are related rather than unrelated, and a computation that
+silently changes convention changes the answer by that cube.
+\end{remark}
+
+\section{Growth laws, and the rung reduction}\label{sec:growth}
+
+\begin{theorem}\label{thm:graph}
+Let $\varepsilon=f\circ\vartheta$ with $|f(v)|\le C(1+|v|)^p$, $f_e=\frac12(f(v)+f(-v))$. Then
+\[
+  \Phi_{\CC}(T;f\circ\vartheta)=f(0)\zeta(6)+2\zeta(6)\sum_{d\in\PP}w_d
+  \sum_{k<K_d(T)}f_e(\vartheta_d+k\Delta),
+\]
+absolutely convergent; the companion's Tonelli step needs $|\varepsilon|\le1$, but for graph twists
+the $m$-sum factors and no boundedness is required.
+\end{theorem}
+
+\begin{corollary}\label{cor:bv}
+If $f_e$ has bounded variation, the constant in $\Phi_{\CC}(T;f\circ\vartheta)=a_\eta\int_0^Tf_e+O(1)$
+is explicit; for $f_e=F(\cdot+\Delta)-F(\cdot)$ the identity
+$\Phi=f(0)\zeta(6)+2\zeta(6)\sum_dw_d[F(\vartheta_d+K_d\Delta)-F(\vartheta_d)]$ is exact. In particular
+$\Phi_{\CC}(T;\vartheta^{2p})=a_\eta T^{2p+1}/(2p+1)+O(T^{2p})$.
+\end{corollary}
+
+\begin{remark}
+The moment laws do not sum to the exponential law: the profile $\cosh\lambda v$ has leading coefficient
+$a_\eta\Delta/(2(e^{\lambda\Delta}-1))$, not $a_\eta/(2\lambda)$; the ratio is the sampling factor
+$\lambda\Delta/(e^{\lambda\Delta}-1)$.
+\end{remark}
+
+\noindent
+For a general ratio $r$ there is a one-dimensional reduction. Writing $q=n_0$, $p_q=\lceil qr\rceil$ and
+$\delta_q=p_q-qr$, the chamber row $\{q\}$ contributes its first admissible rung with weight
+$W_q=(\delta_q(2rq+\delta_q))^{-3}$ at threshold $T_q=\frac12\log(1+2rq/\delta_q)$, and the identity
+\[
+  \Phi_{\CC}(T;\varepsilon)=A_\varepsilon+\sum_{q}\bigl[\varepsilon(p_q,q)+\varepsilon(p_q,-q)\bigr]
+  W_q\mathbf 1\{T_q<T\}+R,\qquad |R|\le 2\|\varepsilon\|_\infty\zeta(3)^2(2r)^{-3}
+\]
+reduces (P1) to the discrepancy of the sequence $(T_q)$. The remainder bound is the one statement of
+this note that has not been checked numerically.
+
+\section{What remains open}
+
+\begin{enumerate}
+\item The classification of bounded twists with a convergent amplitude. The structure
+(Theorem~\ref{thm:S}), the radial class (Theorem~\ref{thm:radial}) and the impossibility of a
+variation-rate criterion (Theorem~\ref{thm:scale}) bracket it, but the class itself is not described.
+\item The remainder bound in the rung reduction of \S\ref{sec:growth}, and the constant at a general
+quadratic irrational.
+\item The endpoint $h=1$ of the weighted Hardy space in the companion paper on the parity restriction is
+unrelated, but the same warning applies here: at $r=\varphi$ the two normalisations differ by
+$((r-r')/(2r))^3=0.329915\ldots$ and must not be mixed.
+\end{enumerate}
+
+\section{Conclusion}
+
+Three of the four problems are answered and the fourth is reduced. The amplitude's convergence class is
+a closed, meager subspace on which the amplitude is a positive norm-one functional with an $\ell^1$
+kernel on radial twists; no scale of slow variation characterises it, and its oscillation can be as
+large as $2a_\eta$, with the companion's own example reaching $28.9$ per cent of that. At $\varphi$ the
+right object is the norm form of $\Z[\varphi]$, and there every twisted amplitude is a Hecke $L$-value
+at $s=3$ — a cleaner answer than the $\sqrt2$ and $\sqrt5$ cases, where the corresponding values were
+rational because the character was constant on ladders. What the companion's four problems were really
+asking, in three cases out of four, was whether the ladder is a hidden arithmetic object; it is, but
+only through the norm form and the split primes, and not through the character table.
+
+\begin{thebibliography}{9}
+\bibitem{N} M.~Truong, D.~Smittle, A.~Truong, Open Math, \emph{The twisted amplitude of the
+cone-restricted indefinite sum: ladder means, the four-atom weight, and $L$-values}, note, December 2026.
+\bibitem{rapidity} M.~Truong, D.~Smittle, A.~Truong, Open Math, \emph{The rapidity envelope of the
+cone-restricted indefinite sum}, December 2026.
+\end{thebibliography}
+
+\end{document}

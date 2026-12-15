@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newcommand{\ph}{\varphi}
+\pagestyle{empty}
+\begin{document}
+
+\begin{center}
+{\large M.~Truong, D.~Smittle, A.~Truong, and Open Math}
+\end{center}
+
+\section*{Abstract (one paragraph, for the submission form)}
+
+A Krein space is a Hilbert space with an indefinite inner product fixed by a fundamental symmetry
+$\eta=\eta^*=\eta^{-1}$. Quantum channels, complete positivity, Kraus decompositions, Stinespring
+dilations and the PPT criterion all have versions adapted to this setting and are in the literature
+for finite dimension; this paper is about what happens next, that is, which information-theoretic
+quantities survive and what the indefinite metric does to them. The organising observation is that a
+Krein state is $\rho=\eta D$ with $D\ge0$, so that $|\rho|=D$: the object carrying the probabilities
+is $D$, and $\rho$ is $D$ composed with the metric. The entropy of the normalised $D$ is
+non-negative, concave, and vanishes exactly on the pure states, and it is monotone under every
+physical channel whose $D$-picture is unital and trace preserving, up to a common positive scale.
+Neither hypothesis can be dropped: in the degenerate case $\eta=1$ the setting is ordinary quantum
+mechanics, where entropy is famously not monotone under the reset channel, and in the indefinite case
+a channel whose $D$-picture is trace preserving up to scale alone already decreases the entropy. There is no larger
+spectral class: no continuous functional of the spectrum of $\widehat D$ --- von Neumann, R\'enyi,
+Tsallis or purity --- is monotone under all physical channels, because the dephasing channel and a
+pinching channel force opposite Schur-monotonicity, so the two available directions of entropy flow
+are incompatible with a single monotone. The failure is quantifiable and the natural quantitative
+repair is false: the entropy defect is not maximised at the maximally mixed state, an explicit
+physical channel in two dimensions giving a defect of $0.1631$ against a conjectured bound of
+$0.0758$, and the entropy of an explicitly solvable pinching family leaves its initial value at an
+exactly computable parameter and decreases to zero beyond it. The metric-twisted relative entropy is
+worse than false: it is the ordinary relative entropy of unnormalised operators, and an exact
+two-term identity locates the obstruction in two logarithmic trace terms which cancel precisely when
+the $D$-picture is trace preserving, so the naive data-processing inequality holds for every pair of
+states exactly on that class and fails outside it. The paper also states which of the two trace
+conditions in the literature is the physical one and why, since the state space is the slice
+$\operatorname{Tr}\rho=1$; it notes that no maximally mixed Krein state exists when the negative
+index is at least the positive one, which covers both examples used; and it leaves the entanglement
+theory to a companion paper, recording here only that the ordinary partial trace does not preserve
+the Krein state cone. The
+indefinite-mass tower of the companion papers is treated last: its arithmetic coefficient is attached
+to the operator and to a cone rather than to any state, so it is at most an entropy density, and its
+chamber-wedge split is superselected.
+
+\bigskip
+\hrule
+\bigskip
+
+\section*{Cover letter}
+
+\noindent Dear Editor,
+
+\smallskip
+Please consider the enclosed manuscript, \emph{Quantum channels on Krein spaces: complete
+positivity, entropy, and the physical trace}, for publication in \emph{[journal]}.
+
+The paper is about a question one has to answer before any of the recent indefinite-metric
+constructions can be called information-theoretic: which quantities survive, and which fail, when the
+inner product of the state space is indefinite. The channel theory itself is not new --- complete
+positivity, Kraus forms, Stinespring dilations and the PPT criterion all have Krein versions in the
+literature, and the paper says so and cites them --- so the contribution is the layer above:
+entropy, monotonicity, and the trace condition that makes either well posed.
+
+The main result is a no-go with a sharp boundary. In ordinary quantum mechanics the von Neumann
+entropy is monotone under every unital trace-preserving map; here the relevant object is the
+$D$-picture of a channel, and a physical channel preserves the Krein trace rather than the ordinary
+one. The entropy of the normalised $D$ is monotone on the class of channels whose $D$-picture is unital
+and trace preserving, up to a common scale --- and neither hypothesis is removable, since the
+degenerate case reduces the statement to ordinary quantum mechanics --- while \emph{no} continuous
+functional of the spectrum --- not von
+Neumann's, not R\'enyi's, not Tsallis's, not the purity --- is monotone on anything larger: a
+dephasing channel forces Schur-concavity and a pinching channel forces the opposite, so the two
+monotone to a constant. That is the paper's negative result and I would ask the referee to read that
+section first.
+
+Two further points are worth the referee's attention. The natural quantitative repair --- bounding
+the entropy defect by its value at the maximally mixed state --- is false, and the paper gives an
+explicit physical channel with defect $0.1631$ against a bound of $0.0758$; the reference point is
+itself unavailable on a Krein space whose negative index is at least its positive one, which the
+paper states. And the retraction of an earlier claim is recorded in place rather than quietly
+removed: an entropy which looked monotone on a larger class is not, the sufficient condition needs
+unitality as well as trace preservation, and the degenerate case $\eta=1$ reduces the statement to
+ordinary quantum mechanics, where the same failure is classical.
+
+The paper is explicit about what it does not claim: no priority for the finite-dimensional channel
+theory, which is published; the relative entropy of the metric-twisted form is shown to be vacuous
+rather than used; and the existence of any monotone functional on the full state space is left open.
+A concluding section applies the framework to the indefinite-mass tower of two companion papers and
+shows that its arithmetic coefficient is not an entanglement quantity at all, the chamber-wedge split
+being superselected.
+
+The manuscript is original, is not under consideration elsewhere, and I have no conflict of interest
+to declare. I would be glad to suggest referees.
+
+\medskip
+\noindent Yours sincerely,\\[2mm]
+Minh Truong\\{}
+[Affiliation]\\{}
+[Date]
+
+\end{document}

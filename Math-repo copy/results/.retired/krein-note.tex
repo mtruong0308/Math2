@@ -1,0 +1,653 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,
+  pdftitle={The indefinite-operator Kaluza-Klein tower: solution theory, pseudo-Hermiticity, ghost parity}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ph}{\varphi}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\title{The indefinite-operator Kaluza--Klein tower\\[0.4em]
+{\large solution theory, pseudo-Hermiticity, ghost parity,\\ and the fate of the amplitude}}
+\author{Minh Truong, Devin Smittle, Amanda Truong, and Open Math}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent A real scalar on $\R_t\times\R^3\times T^2$ whose internal operator has the wrong sign on one
+circle, $P=-\partial_t^2+\Delta_{\R^3}+\partial_{x_4}^2-\partial_y^2+m^2$, reproduces the mode tower
+$M^2_{n_4n_0}=m^2+(2\pi/L_4)^2(n_4^2-r^2n_0^2)$ of the two-time Kaluza--Klein construction while the
+background stays causal. This note records what is and is not true of that operator. It is the
+Laplace--Beltrami operator of exactly one metric, of signature $(2,4)$, so the field propagates on a
+two-time cone whatever the background does. Its Cauchy problem is Hadamard ill posed in every Sobolev
+space and in every Gevrey class of order $>1$; the correct theory is analyticity in the wrong-sign
+circle, with the sharp horizon $\sigma L_0/2\pi$. Pseudo-Hermiticity is vacuous for $P$ (it is already
+self-adjoint with spectrum $\R$) and impossible for the Hamiltonian (non-real eigenvalues on every
+tachyonic block), so no metric, bounded or unbounded, converts the tower into a positive-energy theory.
+There are no ghosts: the kinetic term is canonical and real-frequency modes have positive norm. What
+there is, is an unbounded tachyon tower, and the only superselection that would remove it is a nonlocal
+Fourier multiplier. The one local grading that can exist is a lattice automorphism $A$ with
+$Q\circ A=-Q$, and it exists exactly when the norm form of the orbit lattice is anti-self-equivalent;
+when it does, the signed amplitude vanishes identically, which is the ghost-parity reading of the
+companion paper's criterion that the two sector coefficients agree whenever the fundamental unit has
+norm $-1$. Hence positivity, the spectral
+condition, a non-zero amplitude and locality are not jointly satisfiable, and the amplitude is a
+continued object, not an expectation value. No priority is claimed for anything here. This is
+a companion to \emph{The rapidity envelope of the cone-restricted indefinite lattice sum}
+(\texttt{rapidity.pdf}); it is about the theory that carries that amplitude, not about the
+amplitude, whose arithmetic is settled there.
+\end{abstract}
+
+\section{The model, and the geometry it forces}
+
+The field is real, $M=\R_t\times\R^3\times T^2$ with $x_4\sim x_4+L_4$, $y\sim y+L_0$, and
+\begin{equation}\label{eq:P}
+  P=-\partial_t^2+\Delta_{\R^3}+\partial_{x_4}^2-\partial_y^2+m^2,
+  \qquad
+  \omega^2=\mathbf k^2+m^2+\Bigl(\frac{2\pi}{L_4}\Bigr)^2\bigl(n_4^2-r^2n_0^2\bigr),
+\end{equation}
+with $r=L_4/L_0$. The action is
+$S=\tfrac12\int[(\partial_t\phi)^2-(\nabla\phi)^2-(\partial_{x_4}\phi)^2+(\partial_y\phi)^2-m^2\phi^2]$,
+so the canonical momentum is $\pi=\partial_t\phi$ and the energy density is
+$\mathcal H=\tfrac12[\pi^2+(\nabla\phi)^2+(\partial_{x_4}\phi)^2-(\partial_y\phi)^2+m^2\phi^2]$: the
+$y$-derivative enters with a minus. That single sign is the model.
+
+\begin{proposition}[the operator determines the metric]\label{prop:metric}
+$P$ is the Laplace--Beltrami operator of exactly one flat metric on $M$,
+\[
+  g_P=\operatorname{diag}(-1,+1,+1,+1,+1,-1),
+\]
+of signature $(2,4)$ and determinant $+1$. It is the Laplace--Beltrami operator of no metric of
+signature $(1,5)$.
+\end{proposition}
+\begin{proof}
+For constant coefficients the principal symbol is $g^{\mu\nu}\xi_\mu\xi_\nu$. Reading
+\eqref{eq:P} gives $g^{-1}=g_P^{-1}$, whose eigenvalues are four $+1$ and two $-1$: signature
+$(4,2)$, i.e.\ $g$ has signature $(2,4)$. A $(1,5)$ metric has a symbol of signature
+$(1,5)$ or $(5,1)$, and signature is invariant under linear change of coordinates, so no such metric
+gives this symbol.
+\end{proof}
+
+\begin{corollary}[two readings, one operator]\label{cor:two}
+The model admits two equivalent descriptions: (R1) a scalar on a flat $(2,4)$ background, and (R2) a
+Krein-valued scalar on a Riemannian internal $T^2$ with a wrong-sign kinetic term along $y$. They have
+identical symbols, identical spectral theory and identical mode sums. What they do not have is a
+common geometry: R1 makes the internal torus Lorentzian, and R2 makes the field non-minimally coupled
+to the (otherwise causal) background. Minimal coupling to a globally hyperbolic $(1,5)$ background is
+incompatible with the tower.
+\end{corollary}
+
+So the phrase ``Riemannian internal metric, globally hyperbolic background'' describes the background
+and not the operator. The distinction matters below, because every question about well posedness is a
+question about the operator.
+
+\begin{proposition}[no causal structure on the operator's cones]\label{prop:ctc}
+With respect to $g_P$ the $y$-circles are closed timelike curves through every point. Moreover, two
+timelike directions at a point produce a \emph{contractible} closed timelike curve through that point:
+with $e_0,e_1$ orthonormal timelike, $\gamma(\lambda)=\exp_q\bigl(\varepsilon((\cos\lambda-1)e_0+\sin\lambda\,e_1)\bigr)$
+has $g_P(\gamma',\gamma')=-\varepsilon^2+O(\varepsilon^3)$ and $\gamma(0)=\gamma(2\pi)=q$. No
+quotient, orbifold, covering or unfolding removes such curves, since they are already closed in the
+covering.
+\end{proposition}
+
+The background of R2 is globally hyperbolic and has no closed causal curve; the field does not
+inherit either property. This is the precise sense in which the tower, not the compactification, is
+responsible for the loss of causality.
+
+\section{What is not in dispute}
+
+\begin{proposition}[no ghosts]\label{prop:noghost}
+The kinetic term is canonical. For a real-frequency mode the Klein--Gordon norm is $2\omega|N|^2>0$;
+there are no negative-norm one-particle states. The modes with $Q(n)=n_4^2-r^2n_0^2<0$ have
+$\omega^2<0$: they are tachyons, with imaginary frequency, not ghosts.
+\end{proposition}
+
+\begin{proposition}[but no Fock structure on the tachyonic blocks]\label{prop:tachform}
+On a block with $a=\mathbf k^2+M_n^2<0$ there is no invariant positive-definite subspace, and the
+Klein--Gordon form is indefinite: in the basis $e^{\pm\kappa t}$, $\varphi''=\kappa^2\varphi$, its Gram
+matrix is $\begin{pmatrix}0&-2i\kappa\\2i\kappa&0\end{pmatrix}$ times the volume, of signature
+$(1,1)$. For $a>0$ the positive-frequency subspace is positive definite.
+\end{proposition}
+
+``No ghosts'' is therefore true and is not reassuring: there are no wrong-sign states because on the
+tachyonic blocks there is no canonical particle picture at all.
+
+\begin{proposition}[the amplitude lives in a Hilbert space]\label{prop:cone}
+On the cone $\mathcal C_k=\{n_4>k|n_0|\}$ with $k>r$ one has $Q\ge(k^2-r^2)n_0^2\ge0$, hence
+$M_n^2\ge m^2>0$ and $\omega^2\ge m^2$: every mode there is a positive-frequency oscillator with a
+mass gap, the mode sum over $\mathcal C_k$ converges absolutely for every $t$ and every Sobolev datum,
+and the projection $\Pi_{\mathcal C_k}$ is a bounded Fourier multiplier preserving every analytic
+class of \S\ref{sec:solution}.
+\end{proposition}
+
+The amplitude $a_\eta$ of the companion paper is the coefficient of the logarithmic growth of the
+\emph{chamber} $Q>0$ at a magnitude cutoff; by Proposition~\ref{prop:cone} it is computed entirely
+inside a region where $P$ is a positive operator. That is the sense in which $a_\eta$ is a
+Hilbert-space quantity --- and the sense in which the difficulty of the model is not where the
+amplitude is.
+
+The distinction that matters is therefore not ``indefinite metric'' but \emph{where} the indefiniteness
+sits. A wrong-sign kinetic term forces an indefinite metric and preserves the spectral property; a
+wrong-sign mass matrix need not force an indefinite metric at all, and destroys the spectral property.
+They are failures of different axioms, and only the first is a failure of the Born rule.
+
+One consequence is worth stating separately, because it is easy to state wrongly. At $r=\varphi$ the
+positive levels accumulate: $Q(F_{k+1},F_k)=(-1)^k(1+1/\sqrt5)+O(\varphi^{-2k})$, so infinitely many
+levels sit in a window around $2\varphi/\sqrt5=1.4472$. That alone does not destroy a K\"all\'en--Lehmann
+representation --- masses $m_*^2(1-2^{-n})$ with weights $2^{-n}$ accumulate and still give a positive
+measure. What fails here is that every level carries \emph{unit} weight, so the spectral density assigns
+infinite mass to a neighbourhood of the accumulation point and is not a locally finite measure at all.
+
+\section{No Cauchy theory}\label{sec:nocausty}
+
+\begin{proposition}[no hyperbolic direction]\label{prop:noHyper}
+The principal symbol $F=\tau^2-\mathbf k^2-\xi_4^2+\xi_y^2$ has signature $(4,2)$. A nondegenerate
+quadratic form with at least two negative directions is hyperbolic with respect to no covector: if
+$F(\tau_0)=1$ and $\xi$ is negative for $F$ with $B_F(\tau_0,\xi)=0$, then $F(z\tau_0+\xi)=z^2+F(\xi)$
+has the non-real roots $\pm i\sqrt{|F(\xi)|}$. Consequently $P$ has no $C^\infty$ well-posed Cauchy
+problem (Petrowsky).
+\end{proposition}
+
+\begin{proposition}[the rate is unbounded in the tower]\label{prop:rate}
+For the single mode $(\mathbf k,n_4,n_0)=(0,0,n_0)$,
+$\varphi(t)=\cosh(\kappa t)\varphi(0)+\kappa^{-1}\sinh(\kappa t)\dot\varphi(0)$ with
+$\kappa=\sqrt{c'^2n_0^2-m^2}$, $c'=2\pi/L_0$. So $H^s$-normalised data are amplified by $\cosh(\kappa t)$,
+independently of $s$, and $\kappa\to\infty$ with $n_0$. Hence $\|U(t)\|_{H^s\to H^s}=\infty$ for every
+$s\in\R$ and every $t\ne0$.
+\end{proposition}
+
+\begin{proposition}[no $C^\infty$ and no Gevrey-$s$, $s>1$, theory]\label{prop:gevrey}
+Data depending only on $y$ with Fourier coefficients $a_n=e^{-\sqrt{|n|}}$ are $C^\infty$ and Gevrey
+of order $2$, and have no solution at any $t\ne0$: the $n$-th coefficient of the would-be solution is
+$a_n\cosh(\kappa_nt)\ge\tfrac12e^{-\sqrt n+c'|n|t}\to\infty$. The same argument kills every Gevrey
+class $G^s$ with $s>1$, because subexponential coefficient decay is always beaten by $e^{c'|n|t}$.
+The Gevrey index is exactly $1$.
+\end{proposition}
+
+\section{The correct solution theory}\label{sec:solution}
+
+Write $\mathcal A_\sigma$ ($\sigma>0$) for the functions on $T_{2\pi}\ni\theta=2\pi y/L_0$ whose
+Fourier coefficients satisfy $\sup_n|a_n|e^{\sigma|n|}<\infty$, i.e.\ functions holomorphic in the
+strip $|\operatorname{Im}\theta|<\sigma$, equivalently $|\operatorname{Im}y|<\sigma L_0/2\pi$.
+
+\begin{theorem}[analytic well posedness, with a horizon]\label{thm:analytic}
+Let $\sigma>0$, $s\in\R$, and $\varphi_0,\varphi_1\in\mathcal A_\sigma(T_y;H^s(\R^3)\otimes\ell^2(\Z_{n_4}))$.
+Then $P\varphi=0$ with $\varphi(0)=\varphi_0$, $\partial_t\varphi(0)=\varphi_1$ has a unique solution
+for
+\[
+  |t|<\frac{\sigma}{c'}=\frac{\sigma L_0}{2\pi},
+\]
+given by the mode sum, with values in $\mathcal A_{\sigma-c'|t|}$ and continuous dependence on the
+data in that topology.
+\end{theorem}
+\begin{proof}
+The $n$-th coefficient is bounded by $C(1+|t|)e^{(c'|t|-\sigma)|n_0|}\|a_n\|$, using
+$T_n=\sqrt{\max(-M_n^2,0)}\le c'|n_0|$; the sum over $n_0$ converges iff $c'|t|<\sigma$, the sum over
+$n_4$ is harmless because $M^2$ increases in $n_4^2$ and the bound is uniform in $n_4$, and the
+$\mathbf k$-integral is harmless because the bound is uniform in $\mathbf k$. Termwise differentiation
+is legitimate inside the domain of absolute convergence. Uniqueness: a solution with zero data has
+every mode zero.
+\end{proof}
+
+Only $y$ needs to be analytic. No analyticity is required in $x$, $x_4$ or $t$, because the growth
+rate $T_n\le c'|n_0|$ is bounded uniformly in the $4$-momentum: large momenta make the modes more
+oscillatory, not more unstable.
+
+\begin{theorem}[the horizon is attained]\label{thm:sharp}
+Take $m=0$ and data depending only on $y$. Then $P=-\partial_t^2-\partial_y^2$ on that sector, i.e.\
+minus the two-dimensional Laplacian on $\R_t\times T_{L_0}$, and with
+$K_q(\theta)=(1-q^2)/(1-2q\cos\theta+q^2)=1+2\sum_{n\ge1}q^n\cos n\theta$, $0<q<1$, holomorphic in
+$|\operatorname{Im}\theta|<-\log q=:\sigma$, the data $\varphi(0)=K_q$, $\partial_t\varphi(0)=0$ have
+the exact solution
+\[
+  \varphi(t,\theta)=\sum_{n\in\Z}q^{|n|}\cosh(c'|n|t)e^{in\theta}
+  =\tfrac12\bigl[K_{qe^{c't}}(\theta)+K_{qe^{-c't}}(\theta)\bigr],
+\]
+holomorphic in $|\operatorname{Im}\theta|<\sigma-c't$, with poles where $\cos\theta=(1+q'^2)/(2q')$,
+$q'=qe^{c't}$, i.e.\ at $|\operatorname{Im}\theta|=\sigma-c't$. At $t=\sigma/c'$ the pole reaches the
+real circle and the solution ceases to exist, neither as a function nor as a distribution.
+\end{theorem}
+
+So the horizon in Theorem~\ref{thm:analytic} is not an artefact of the proof. On this sector the
+evolution is an imaginary shift in $y$: $\varphi(t,y)=\tfrac12[f(y+it)+f(y-it)]$, which is also the
+cleanest way to see why analyticity in $y$ and nothing weaker is the right class.
+
+One reading of the constant is worth recording. The Poisson data are the boundary values of the state
+with Boltzmann weights $e^{-\sigma|n|}=e^{-\beta\omega_n}$, $\beta=\sigma L_0/2\pi$,
+$\omega_n=2\pi|n|/L_0$: the band \emph{is} the inverse temperature of that state, and sharper bands
+are colder states. So $\sigma L_0/2\pi$ is not a bound on all states --- it is the temperature of the
+state of band $\sigma$, and the horizon is where that state's analyticity runs out. The inhomogeneous
+problem is unproblematic; there is no domain of dependence, no Huygens principle, and no causal
+propagator with the support property, since there is no cone.
+
+\section{Pseudo-Hermiticity}\label{sec:pseudo}
+
+Two operators are in play and they give different answers: the field operator $P$, and the generator
+$H=iT$ of $t$-translations on phase space, whose eigenvalues are the one-particle energies.
+
+\begin{theorem}[for the field operator the question is vacuous]\label{thm:vacuous}
+$P$ has a real constant-coefficient symbol, hence is essentially self-adjoint on $C_c^\infty(M)$ and
+its closure is multiplication by $p$ in the Fourier representation. Since $p$ is continuous and
+unbounded above and below on the connected set $\R^6$, $\sigma(P)=\R$. Hence $\eta=1$ satisfies
+$\eta P=P^*\eta$. Moreover every bounded $\eta>0$ with bounded inverse satisfying
+$\eta P=P^*\eta$ commutes with $P$, hence is $f(P)$ with $f>0$, $1/f$ bounded (the commutant of $P$ is
+$\{f(P)\}$ because $P$ is multiplicity free: multiplication by $p$ on $L^2(\R^6,dp)$ has the cyclic
+vector $e^{-|p|^2}$), and
+$\eta^{1/2}P\eta^{-1/2}=P$: the similarity is the identity on the spectrum. No such metric makes $P$
+bounded below. The same holds for unbounded $\eta$ that commute with $P$.
+\end{theorem}
+
+\begin{theorem}[for the Hamiltonian no positive metric exists]\label{thm:noeta}
+On a mode block with $a=\mathbf k^2+M_n^2$, $T=\begin{pmatrix}0&1\\-a&0\end{pmatrix}$ and $H=iT$ have
+$\sigma(H)=\{\pm\sqrt a\}$ for $a>0$ and $\sigma(H)=\{\pm i\sqrt{|a|}\}$ for $a<0$. Let $\eta>0$ be
+bounded with bounded inverse and $\eta H=H^*\eta$. Then $H$ is symmetric for the positive-definite
+inner product $\langle u,v\rangle_\eta=\langle u,\eta v\rangle$, and symmetry for a positive inner
+product forces a real spectrum: from $H\psi=\lambda\psi$ one gets
+$\lambda\|\psi\|_\eta^2=\overline{\langle H\psi,\psi\rangle_\eta}=\bar\lambda\|\psi\|_\eta^2$. But
+every tachyonic block contributes the non-real pair $\pm i\sqrt{|a|}$, and the tachyonic set is
+non-empty and infinite. Contradiction.
+\end{theorem}
+
+\begin{theorem}[the metric exists block by block, and is forced indefinite]\label{thm:blockmetric}
+Solving $\eta H=H^*\eta$ for Hermitian $\eta$ on one block gives
+$\eta=\delta\begin{pmatrix}a&0\\0&1\end{pmatrix}$, $\delta\in\R\setminus\{0\}$: the energy metric,
+unique up to scale. It is positive definite for $a>0$ and of signature $(1,1)$ for every $\delta$ when
+$a<0$. So each healthy block forces a positive metric and each tachyonic block an indefinite one, and
+no single $\eta$ serves all blocks.
+\end{theorem}
+
+\begin{corollary}[the amplitude is metric-independent]\label{cor:metric}
+Every admissible $\eta=f(P)$ is diagonal in the mode basis. Hence the tower is unchanged --- same
+modes, same masses, same growth rates --- and $a_\eta$ is unchanged: the metric cancels between a mode
+and its conjugate, and the sign of $f$ is irrelevant to the sign of the energy, which is an eigenvalue
+of $H$ and not of $\eta$.
+\end{corollary}
+
+The PT programme and the Lee--Wick programme therefore cannot start. PT needs a real spectrum to build
+its metric from, and the spectrum of $H$ is not real; Lee--Wick needs the ghost to be a
+higher-derivative state with a wrong-sign residue, whereas here the wrong sign is in the mass matrix
+and the negative part of $H$ has infinite rank. The standard statements are quoted in
+\cite{mostafazadeh,bender,mannheim,grinstein,anselmi}.
+
+\section{Ghost parity, and the arithmetic criterion}\label{sec:parity}
+
+\begin{definition}
+A \emph{grading} is a bounded self-adjoint involution $\kappa$ on the one-particle space. A
+\emph{ghost parity} is a grading that flips the sign of the energy form, $\kappa H\kappa=-H$ on the
+relevant sector; equivalently the fundamental symmetry of the indefinite energy form, which by
+Theorem~\ref{thm:blockmetric} is $\kappa_*=\operatorname{sgn}(\mathbf k^2+M_n^2)$.
+\end{definition}
+
+\begin{theorem}[no local grading]\label{thm:nolocal}
+$\kappa_*$ is a Fourier multiplier with a $0/1$ symbol, hence bounded, self-adjoint, involutive and
+commuting with $P$; it is not the symbol of any local operator on $T^2$, because its integral kernel is
+not supported on the diagonal. Conversely, every grading commuting with the local field algebra is
+trivial: the free mode algebra acts irreducibly, so its commutant is scalars (the infinite tensor
+product of type-$I$ factors is a factor; standard, not reproved here).
+\end{theorem}
+
+So a ghost parity exists, is canonical up to null sets, and is exactly as nonlocal as the truncation
+``keep $M^2\ge0$''. That is the precise content of the statement that positivity and locality, not
+positivity and the amplitude, are what conflict.
+
+\begin{theorem}[the lattice criterion]\label{thm:lattice}
+Let $Q(n)=n_4^2-Dn_0^2$ with $D=r^2>0$ irrational. There exists $A\in GL_2(\Z)$ with $Q\circ A=-Q$
+if and only if the negative Pell equation $a^2-Dc^2=-1$ is soluble; in that case
+\[
+  A=\begin{pmatrix}a&Dc\\ c&a\end{pmatrix},\qquad \det A=-1,\qquad A^{T}QA=-Q .
+\]
+\end{theorem}
+\begin{proof}
+The $(1,1)$ entry of $A^{T}QA$ is $a^2-Dc^2$, so $Q\circ A=-Q$ forces $a^2-Dc^2=-1$. Conversely the
+displayed $A$ has $(A^TQA)_{11}=a^2-Dc^2=-1$, $(A^TQA)_{12}=aDc-Dac=0$ and
+$(A^TQA)_{22}=D(Dc^2-a^2)=D$, so $A^TQA=\operatorname{diag}(-1,D)=-Q$, and $\det A=a^2-Dc^2=-1$.
+\end{proof}
+
+\begin{theorem}[a ghost parity annihilates the signed amplitude]\label{thm:vanish}
+If such an $A$ exists, then $n\mapsto An$ is a bijection of $\Z^2$ with $Q\mapsto-Q$ and
+$|Q|\mapsto|Q|$. Hence the level sets $\{Q=m\}$ and $\{Q=-m\}$ are in bijection, the sign-weighted
+spectral density of the internal operator vanishes identically, and for every function $f$ of the
+internal operator $\operatorname{Tr}(\kappa f(L))=\sum_n\operatorname{sgn}(Q(n))f(|Q(n)|)=0$. In the
+companion paper's notation this is exactly $a_\eta=a_\eta^-$: the two sector coefficients agree and the
+signed box sum does not grow.
+\end{theorem}
+
+\begin{corollary}[the two criteria are one]\label{cor:oneparity}
+The proved half of the paper's criterion --- the chamber and wedge coefficients agree when the
+fundamental unit of $\Z[\sqrt D]$ has norm $-1$ --- is Theorem~\ref{thm:lattice} read as a statement
+about ghost parity: a norm $-1$ unit is precisely a lattice automorphism with $Q\circ A=-Q$, and by
+Theorem~\ref{thm:vanish} such an automorphism forces the signed coefficient to vanish. The converse
+direction, that the coefficients differ whenever the norm is $+1$, is not a statement about gradings;
+it is proved in the paper only at the discriminants computed there. At $r=\ph$ the tower's own form
+$n_4^2-\ph^2n_0^2$ admits no such $A$ ($a^2-\ph^2c^2=-1$ forces $c=0$, $a^2=-1$), but the form that
+computes the amplitude is not the tower's form: it is the norm form $a^2+ab-b^2$ of $\Z[\ph]$, and
+there multiplication by $\ph$ is $\begin{pmatrix}0&1\\1&1\end{pmatrix}$, of determinant $-1$, with
+$N(\ph x)=-N(x)$. So the criterion does hold at $\ph$, and correspondingly $a_\eta=a_\eta^-$ there ---
+which is why the signed box sum does not grow at the golden ratio while its magnitude sum diverges
+(the companion paper's sector identity at weight $3$). At $D=k^2+1$ the tower's own form is anti-self-equivalent and the same
+vanishing holds.
+\end{corollary}
+
+\begin{proposition}[the obstruction, precisely]\label{prop:obstruction}
+If a physical sector is required to be cut out by a grading that commutes with the local field algebra,
+then there is none (Theorem~\ref{thm:nolocal}), and the state space is not positive. If locality is
+dropped, the chamber projection $\Pi_+ = 1_{Q>0}$ does the job: it is a function of
+$\partial_{x_4},\partial_y$ alone, hence $P$-invariant and independent of $\mathbf k$; it keeps every
+retained level over its full mass shell, so positivity, the spectral condition and microcausality all
+hold, with mass gap $(2\pi/L_4)^2$ above $m^2$; and it contains every mode of $a_\eta$ by
+Proposition~\ref{prop:cone}. What does \emph{not} work is the $\mathbf k$-dependent $\kappa_*$: it keeps
+antichamber modes with $\mathbf k^2>|M_n^2|$, whose $4$-momentum is spacelike, so the spectral condition
+fails, the commutator leaves the light cone, and there is no gap. Dropping a whole level preserves the
+mass shell; selecting a $\mathbf k$-dependent half of every level destroys it. Hence \emph{positivity, the spectral condition, $a_\eta\ne0$ and
+locality are not jointly satisfiable}, and the obstruction is locality rather than positivity.
+\end{proposition}
+
+\subsection{The classification of gradings}\label{sec:gradings}
+
+\begin{theorem}[all gradings, and the local ones]\label{thm:gradings}
+Every Borel $\varepsilon:\R^3\times\Z^2\to\{\pm1\}$ defines a grading $\kappa_\varepsilon$, the Fourier
+multiplier with that symbol; it is bounded, self-adjoint and involutive, and it commutes with $P$
+because both are multiplication in the Fourier representation. Hence $\kappa P=P\kappa$ imposes no
+condition, and there are $2^{2^{\aleph_0}}$ gradings. Of these, the ones whose Schwartz kernel is
+supported on the diagonal are exactly $\kappa=\pm1$.
+\end{theorem}
+\begin{proof}
+The first sentence is immediate. For the second, two arguments. On $T^2$ a kernel supported at a point
+is a finite sum of derivatives of $\delta_0$, so its Fourier coefficients are a polynomial $P(n)$; a
+$\{\pm1\}$-valued polynomial on $\Z^2$ is bounded, hence constant. On $M$, write $\kappa=M_f$ with
+$f\in L^\infty$, $|f|=1$; then $[M_f,P]=0$ read on $e^{i\omega t}v$ at two frequencies gives $f_t=0$,
+and comparing the remaining terms at $\omega=0$ gives $\Delta f=0$ and $\nabla f=0$, so $f$ is constant
+on a connected $M$.
+\end{proof}
+
+The gradings of the form $\varepsilon=f(Q)$, and the lattice-equivariant ones, are the physically
+natural classes. At irrational $D=r^2$ the automorphism group of the form is
+$O(Q;\Z)=\{\pm I,\pm\operatorname{diag}(1,-1)\}\cong(\Z/2)^2$ --- compare coefficients in
+$Q\circ A=Q$: $ab=Dcd$ forces $ab=cd=0$, and $c=0$ gives $a^2=d^2=1$ --- and no $A$ satisfies
+$Q\circ A=-Q$. So at $\varphi$ every grading is lattice-equivariant and none is local; the sign flip
+appears only on the norm form of $\Z[\varphi]$ (Corollary~\ref{cor:oneparity}). At rational $D$ the
+group is infinite and lattice-equivariance becomes the constraint that $\varepsilon$ be constant on
+the Pell orbits.
+
+An intermediate class is worth naming: a grading is \emph{pseudo-local} if its symbol is
+positive-homogeneous of degree $0$ in $(\tau,\mathbf k,n)$, i.e.\ if it is a classical
+pseudodifferential symbol of order $0$. Then
+\[
+  \text{local }(\pm1)\ \subsetneq\ \text{pseudo-local}\ \subsetneq\ \text{all gradings},
+\]
+and $\operatorname{sgn}Q$, $\operatorname{sgn}n_0$, $\operatorname{sgn}n_4$ and $\kappa_*$ all sit in
+the middle class. For $\operatorname{sgn}Q$ the singular support of the kernel is the \emph{whole} null
+cone $Q=0$: the truncation is not merely nonlocal, its nonlocality is exactly the tachyon set.
+
+\subsection{The twisted amplitude}\label{sec:twisted}
+
+Let $\Phi_{\mathcal C}(T;\varepsilon)=\sum_{n\in\mathcal C,\,|\eta(n)|<T}\varepsilon(n)Q(n)^{-3}$ be
+the $\varepsilon$-weighted chamber sum, and $a_\eta(\varepsilon)$ its coefficient of $T$; put
+$\rho(\varepsilon)=a_\eta(\varepsilon)/a_\eta$.
+
+\begin{theorem}[ladder mean]\label{thm:twisted}
+Let $r$ be a real quadratic irrational, $w_{\mathcal O}=\bigl(\frac{r-r'}{2rm_{\mathcal O}}\bigr)^{3}$
+the weight of an orbit, and $\mu_{\mathcal O}(\varepsilon)$ the Birkhoff mean of $\varepsilon$ along
+the ladder $\mathcal O=\{\pm M^k d\}$ in the chamber. Then, whenever the means exist,
+\[
+  \rho(\varepsilon)=\frac{\sum_{\mathcal O}w_{\mathcal O}\,\mu_{\mathcal O}(\varepsilon)}
+                    {\sum_{\mathcal O}w_{\mathcal O}} .
+\]
+\end{theorem}
+\begin{proof}
+Insert $\varepsilon$ into step (a) of the companion paper's Theorem 13.2: along $M^kd$ one has
+$\eta_k<T$ for $T/\log\varepsilon+O(1)$ values of $k$, uniformly in $d$, and the weight tends to
+$w_{\mathcal O}$; $\varepsilon$ is bounded, so the $O(w_{\mathcal O})$ remainders are unchanged and sum,
+because $\sum_{\mathcal O}w_{\mathcal O}<\infty$.
+\end{proof}
+
+Consequently $\rho$ factors through the ladder means: changing $\varepsilon$ on a set of lattice points
+of rapidity density zero changes nothing; the image of $\rho$ is all of $[-1,1]$; $\rho=1$ exactly when
+every ladder mean is $1$, which contains $+1$, $\operatorname{sgn}Q$, $\kappa_*$ (which is $+1$ on the
+whole chamber, since $\mathbf k^2+M_n^2>m^2$ there) and $\operatorname{sgn}(Q-c)$ for $c$ below the
+first orbit value; and $\rho=0$ exactly when the weighted mean vanishes, which contains every
+$\varepsilon$ odd under $n_0\mapsto-n_0$, the two cone halves cancelling. The exact values below are
+proved, not fitted: at $r=\varphi$ the ladder of $d$ under $M$ has length $3$ modulo $2$, so
+$\mu_d((-1)^{n_0})\in\{1,-\tfrac13\}$ and equals $1$ exactly on the even sublattice, of weight
+$2^{-6}$; and $Q_0$ is odd off that sublattice.
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+$\varepsilon$ & $\rho(\varepsilon)$ at $r=\varphi$ & $\rho$ at $r=\sqrt2$ \\
+\midrule
+$\operatorname{sgn}Q$, $\kappa_*$ & $1$ (proved) & $1$ (proved) \\
+$\operatorname{sgn}n_0$ (odd) & $0$ (proved) & $0$ (proved) \\
+$(-1)^{n_0}$ & $-5/16$ (proved) & $+0.7706456$ (computed) \\
+$(-1)^{n_4}$ & $-5/16$ (proved) & $-3/4$ (proved) \\
+$(-1)^{Q_0}$ & $-31/32$ (proved) & $-31/32$ (proved) \\
+$f(Q)=\operatorname{sgn}(Q-3)$ & $1-2/\zeta(3)L(3,\chi_5)=-0.946381$ & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The amplitude is not a local functional}\label{sec:nonlocal}
+
+The note's slogan was that the obstruction is locality. That is true but understated, and it is worth
+separating four statements, each of which fails for its own reason.
+
+\begin{enumerate}
+\item \emph{No local counterterm can carry the coefficient.} A local counterterm --- of any order, in
+  four or six dimensions --- has a coefficient that is a rational function of the moduli
+  $(m^2,L_0,L_4)$ and the background, hence finite off a finite pole set. But $a_\eta(r)$ is
+  $+\infty$ on the rationals (the chamber then contains exact null vectors, and $0^{-3}$ diverges) and
+  finite on the irrationals, so it is not such a function and cannot be produced by any local
+  counterterm. This route survives even if local counterterms of arbitrary order are granted. One
+  caveat, since a referee will raise it: the argument is about the dependence on $r$. At a single
+  irrational $r_0$ a counterterm with a \emph{free} coupling can always be tuned to match the value; what
+  is excluded is a coefficient fixed by the moduli, i.e. a local origin for the number, not a
+  fine-tuned one.
+\item \emph{$a_\eta$ is not a finite-range local functional.} It cannot be $\sum_n c(n)\varepsilon(n)$
+  with $\sum_n|c(n)|<\infty$: the staircase $\varepsilon_j=+1$ below rapidity $j$ and $-1$ above
+  converges pointwise to $1$, while $a_\eta(\varepsilon_j)=-a_\eta$ for every $j$, whereas bounded
+  convergence would force $a_\eta(\varepsilon_j)\to a_\eta$. This holds at every fixed $r$ and needs no
+  operator theory: it is the statement that the number lives in the divergence and not in any
+  convergent weighting.
+\item \emph{No heat-kernel or $\zeta$-function coefficient can equal it.} Since $\sigma(P)=\R$,
+  $e^{-tP}$ is unbounded for every $t>0$: there is no heat kernel at all, no Seeley--DeWitt expansion,
+  and $|P|^{-s}$ is not compact. (The \emph{trace} diverges in infinite volume for any field theory, so
+  the content here is the unboundedness, not the divergence of the trace.)
+\item \emph{No Birman--Krein spectral shift exists.} For a definite comparison tower $P_0$ the
+  resolvent difference is multiplication by
+  $s=2\Lambda_0^2r^2n_0^2/((p-i)(p_0-i))$; for fixed $n$ the set $\{|s|\ge\varepsilon\}$ contains a full
+  neighbourhood of the hyperboloid $\tau^2-\mathbf k^2=M_n^2$, of infinite measure in $\R^4$ and
+  extending to $|\mathbf k|\to\infty$. So $s$ does not tend to $0$ in measure, the resolvent difference
+  is not compact, and Krein's trace formula has no subject.
+\item \emph{Among local gradings only $+1$ preserves $a_\eta$} (and $-1$ reverses it), by
+  Theorem~\ref{thm:gradings}. The preserving set is huge but has exactly one local point. This is the
+  weakest of the five and is placed last for that reason: it is a statement about gradings, and the
+  preceding four show that the amplitude is nonlocal for reasons that have nothing to do with them.
+\end{enumerate}
+
+So $a_\eta$ is a singular, purely finitely-additive functional on the orbit space --- a trace-type
+object, not an integral of a local density --- and it is not local even inside the truncated theory
+where $\kappa_*=+1$ acts trivially.
+
+\subsection{The index obstruction}\label{sec:index}
+
+\begin{theorem}[negative index]\label{thm:index}
+Let $\eta$ be bounded with bounded inverse and $\eta H=H^*\eta$, and diagonalise $H$ in the mode basis,
+$He_\alpha=h_\alpha e_\alpha$. Then $\eta_{\alpha\beta}(h_\beta-\overline{h_\alpha})=0$. Hence $\eta$
+never mixes a tachyonic mode with a real one, on each tachyonic pair $\{h=\pm i\kappa\}$ it has
+determinant $-\kappa^2\alpha^2-\sigma^2<0$ and signature $(1,1)$, and
+$\operatorname{neg.ind}(\eta)\ge I_-:=\#\{\alpha:a_\alpha<0\}$, with equality attainable. In particular
+a positive-definite $\eta$ exists iff $I_-=0$ and there is no zero mode.
+\end{theorem}
+
+For the tower $I_-=\#\{(\mathbf k,n):\mathbf k^2+M_n^2<0\}=\infty$ at every fixed $\mathbf k$. So the
+obstruction is infinite-dimensional, it is invariant of the metric equation, and no grading can change
+it: a grading is not a metric. This is the quantitative form of ``the obstruction is not about
+gradings''.
+
+\begin{remark}[which axiom fails]\label{rem:axiom}
+An indefinite mass matrix violates two axioms, and the two failures have one cause. The energy is
+unbounded below, so the joint spectrum of the translations is all of $\R$ and the spectral condition
+fails; and on a tachyonic block there is no positive-frequency splitting, so the two-point function is
+not a positive functional and Wightman positivity fails as well. The common cause is that the mass
+shell of a tachyonic mode is spacelike, and the consequences are the two computed above: no positive
+metric makes $H$ self-adjoint, because similarity preserves the spectrum and the spectrum is not real
+(Theorem~\ref{thm:noeta}); the index theorem then quantifies how far every admissible metric is from
+positive definite (Theorem~\ref{thm:index}); and no local grading restores either axiom
+(Theorem~\ref{thm:gradings}). One caution about the index: an infinite negative index does not by
+itself exclude a bounded fundamental symmetry --- $\operatorname{diag}(1,-1,1,-1,\dots)$ on
+$\ell^2$ is one --- so it is the spectrum, not the cardinality, that obstructs positivity. It is worth separating the two even so, because the remedies differ: a
+wrong-sign \emph{kinetic} term can be given a local ghost parity, as in the Bateman--Turok
+construction, whereas a wrong-sign \emph{mass} cannot, the fundamental symmetry then being
+$\operatorname{sgn}P$, a non-constant function of momentum.
+\end{remark}
+
+\section{Stability, and the comparison class}\label{sec:stability}
+
+\begin{proposition}[no local potential bounds the tower]\label{prop:potential}
+For every locally bounded $V$, $\inf\sigma(P+V)=-\infty$: test with
+$\phi=A\sin(2\pi Ny/L_0)$, $A$ fixed, $N\to\infty$. For $V=\lambda\phi^4/4$ the infimum over
+$|n_0|\le N$ falls like $-cN^4$ at $A_N\sim N/\sqrt\lambda$: an infinite ultraviolet cascade, not
+condensation to a stable vacuum.
+\end{proposition}
+
+\begin{proposition}[why this is not a known tachyonic compactification]\label{prop:compare}
+With a definite internal form the internal gradient energy is $+\lambda_n^2$, so only finitely many
+modes are tachyonic ($|n|<|m|L_0/2\pi$) and condensation has an endpoint. Here the tachyonic set is
+unbounded in mass$^2$, there is no potential, and there is no endpoint. The closest known objects ---
+compactification with extra timelike dimensions \cite{matsuda1,matsuda2}, Davidson's tachyonic
+compactification \cite{davidson}, closed-string tachyonic compactification \cite{suyama}, and
+Misner-type compactified time \cite{cramerkay,hiscock} --- all have a bounded tachyonic set, or a
+condensation channel, or a chronology-protection mechanism that needs a dynamical metric. None has
+$M^2\to-\infty$ in a free theory on a fixed product.
+\end{proposition}
+
+\section{The Matsubara reading}\label{sec:matsubara}
+
+\begin{theorem}[the identity]\label{thm:matsubara}
+As meromorphic functions of $E$,
+\[
+  \sum_{n\in\Z}\frac{1}{E^2-(2\pi n/L_0)^2}=\frac{L_0}{2E}\cot\frac{L_0E}{2},
+\]
+the continuation of the thermal sum $(\beta/2E)\coth(\beta E/2)$ to $\beta=iL_0$, with poles exactly at
+the tachyon thresholds $E=2\pi n/L_0$. So the tachyon-tower sum \emph{is} the Matsubara sum at
+imaginary temperature.
+\end{theorem}
+
+\begin{theorem}[nothing survives at the level of states]\label{thm:nostate}
+At $\beta=iL_0$ the Bose occupation number is
+\[
+  n(E)=\frac{1}{e^{iL_0E}-1}=-\frac12-\frac{i}{2}\cot\frac{L_0E}{2},
+\]
+whose real part is $-\tfrac12$ for every $E$; no KMS state exists, the analyticity strip is empty, and
+the thermofield norm diverges, $\sum_m|e^{-\beta E/2}|^{2m}=+\infty$ because $|e^{-\beta E/2}|=1$.
+\end{theorem}
+
+The identity survives as a statement about propagators and one-loop determinants, and dies as a
+statement about states. What it buys for the amplitude is an exact characterisation of where $a_\eta$
+lives: on the modes with $M^2>0$, where the thermal and the tachyon descriptions coincide. It does not
+make $a_\eta$ an expectation value; $a_\eta$ is a continued object.
+
+\section{Verdicts}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}p{0.4cm}p{12.6cm}@{}}
+\toprule
+\# & verdict \\
+\midrule
+1 & \textbf{No Cauchy theory}, and none can exist: signature $(2,4)$, no hyperbolic covector, unbounded
+on every $H^s$, Gevrey index exactly $1$. The correct theory is analyticity in $y$ with the sharp
+horizon $\sigma L_0/2\pi$. \\
+2 & \textbf{No positive metric.} Vacuous for $P$ (self-adjoint, spectrum $\R$), impossible for $H$
+(non-real eigenvalues). The energy metric is forced indefinite on tachyonic blocks. $a_\eta$ is
+metric-independent. \\
+3 & \textbf{No local grading.} $\kappa_*=\operatorname{sgn}(\mathbf k^2+M^2)$ exists, is canonical and
+nonlocal; the lattice gradings are Theorem~\ref{thm:lattice}, and when one exists the signed amplitude
+vanishes. \\
+4 & \textbf{No Krein axiom system is satisfied.} Krein QFT keeps spectrality and weakens positivity;
+this model has positivity and fails spectrality. \\
+5 & \textbf{Not a known tachyonic compactification}: the tachyonic set is unbounded in mass$^2$ and no
+potential bounds it. \\
+6 & \textbf{The Matsubara identity holds; the state-level reading does not.} $a_\eta$ is continued, not
+thermal. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{What is proved, quoted, and open}
+
+\noindent\emph{Proved here} (proofs above): Propositions~\ref{prop:metric}--\ref{prop:cone},
+\ref{prop:noHyper}--\ref{prop:gevrey}, Theorems~\ref{thm:analytic}--\ref{thm:sharp},
+\ref{thm:vacuous}--\ref{thm:blockmetric}, \ref{thm:nolocal}--\ref{thm:vanish},
+\ref{thm:gradings}--\ref{thm:index}, Propositions~\ref{prop:obstruction}--\ref{prop:compare},
+Theorems~\ref{thm:matsubara}, \ref{thm:nostate}, together with the four locality obstructions of
+\S\ref{sec:nonlocal} and the exact gradient values of \S\ref{sec:twisted} (the characters there are
+evaluated in the norm-form coordinates of $\Z[\ph]$, which is where the ladder lives). The two
+arithmetic constants used are $a_\eta(\ph)=0.7044788044263496\ldots$ and
+$\zeta_K(3)=\zeta(3)L(3,\chi_5)$, both certified in the companion paper.
+
+\smallskip\noindent\emph{Quoted}: the axiomatic status of Krein-space QFT and the ghost-parity
+sufficient condition for a probabilistic reading \cite{bateman}; pseudo-Hermiticity and the
+reality of the spectrum \cite{mostafazadeh}; multiple-time ill-posedness \cite{craigweinstein}; the
+timelike-circle pathologies of Kaluza--Klein theory \cite{overduin}; the four comparison mechanisms
+\cite{grinstein,anselmi,bender,mannheim,brodsky,arkani}; the Krein--Gupta--Bleuler scheme
+\cite{gazeau}; the Kugo--Ojima setting \cite{alkofer}; two-time motivation \cite{bars}; the
+comparison class \cite{matsuda1,matsuda2,davidson,suyama,cramerkay,hiscock}; Asgeirsson's theorem
+\cite{cobos}.
+
+\smallskip\noindent\emph{Open}: whether $\ker P\cap C_c^\infty\ne0$ for $m\ne0$; the class of
+unbounded, non-commuting similarities (Theorem~\ref{thm:vacuous} covers commuting ones); whether any
+interacting completion exists beyond the four mechanisms examined; and whether the ``two readings'' of
+Corollary~\ref{cor:two} can be distinguished by any local observable, which we doubt.
+
+\begin{thebibliography}{99}
+\footnotesize
+\bibitem{bateman} S.~Bateman, N.~Turok, \emph{Escape from Ostrogradsky via Hidden Ghost Parity},
+\mbox{arXiv:2607}.00096.
+\bibitem{mostafazadeh} A.~Mostafazadeh, \emph{Pseudo-Hermiticity versus PT symmetry}, \mbox{arXiv:math-ph/0107001}.
+\bibitem{craigweinstein} W.~Craig, S.~Weinstein, \emph{On determinism and well-posedness in multiple
+time dimensions}, \mbox{arXiv:0812}.0210.
+\bibitem{overduin} J.~M.~Overduin, P.~S.~Wesson, \emph{Kaluza--Klein Gravity}, \mbox{arXiv:gr-qc/9805018}.
+\bibitem{bars} I.~Bars, C.~Kounnas, \emph{Theories with Two Times}, \mbox{arXiv:hep-th/9703060}.
+\bibitem{grinstein} B.~Grinstein, D.~O'Connell, M.~B.~Wise, \emph{The Lee--Wick Standard Model},
+\mbox{arXiv:0704}.1845.
+\bibitem{anselmi} D.~Anselmi, \emph{Purely virtual particles versus Lee--Wick ghosts}, \mbox{arXiv:2202}.10483.
+\bibitem{bender} C.~M.~Bender, P.~D.~Mannheim, \emph{No-ghost theorem for the fourth-order derivative
+Pais--Uhlenbeck oscillator model}, \mbox{arXiv:0706}.0207.
+\bibitem{mannheim} P.~D.~Mannheim, \emph{Ghost Problems from Pauli--Villars to Fourth-Order Quantum
+Gravity and their Resolution}, \mbox{arXiv:2004}.00376.
+\bibitem{brodsky} S.~J.~Brodsky, J.~R.~Hiller, G.~McCarter, \emph{Exact solutions to
+Pauli--Villars-regulated field theories}, \mbox{arXiv:hep-th/0107246}.
+\bibitem{arkani} N.~Arkani-Hamed, H.-C.~Cheng, M.~A.~Luty, S.~Mukohyama, \emph{Ghost Condensation and a
+Consistent Infrared Modification of Gravity}, \mbox{arXiv:hep-th/0312099}.
+\bibitem{gazeau} J.-P.~Gazeau, J.~Renaud, M.~V.~Takook, \emph{Gupta--Bleuler quantization for minimally
+coupled scalar fields in de Sitter space}, \mbox{arXiv:gr-qc/9904023}.
+\bibitem{alkofer} R.~Alkofer, L.~von Smekal, P.~Watson, \emph{The Kugo--Ojima Confinement Criterion from
+Dyson--Schwinger Equations}, \mbox{arXiv:hep-ph/0105142}.
+\bibitem{matsuda1} T.~Matsuda, \emph{Can the Kaluza--Klein mechanism be consistent with
+compactification of extra timelike dimensions?}, \mbox{arXiv:hep-ph/0007290}.
+\bibitem{matsuda2} T.~Matsuda, H.~Seki, \emph{Gravitational Stability and Screening Effect from $D$
+Extra Timelike Dimensions}, \mbox{arXiv:hep-th/0008216}; Nucl.\ Phys.\ B \textbf{599}, 119 (2001).
+\bibitem{davidson} A.~Davidson, \emph{Tachyonic compactification}, Phys.\ Rev.\ D \textbf{35}, 1811 (1987).
+\bibitem{suyama} T.~Suyama, \emph{Tachyons in Compact Spaces}, \mbox{arXiv:hep-th/0503073}.
+\bibitem{cramerkay} C.~R.~Cramer, B.~S.~Kay, \emph{Stress-Energy Must be Singular on the Misner Space
+Horizon even for Automorphic Fields}, \mbox{arXiv:gr-qc/9606027}; Class.\ Quant.\ Grav.\ \textbf{13}, L143 (1996).
+\bibitem{hiscock} W.~A.~Hiscock, \emph{Quantized Fields and Chronology Protection}, \mbox{arXiv:gr-qc/0009061}.
+\bibitem{cobos} G.~Cobos, B.~S.~Guilfoyle, \emph{An Extension of Asgeirsson's Mean Value Theorem for
+Solutions of the ultra-hyperbolic Equation in Dimension Four}, \mbox{arXiv:2011}.11330; Diff.\ Geom.\ Appl.\
+\textbf{79}, 101795 (2021).
+\end{thebibliography}
+
+\end{document}
