@@ -1,0 +1,5 @@
+p= 5: M_p in O(L_p) det=1, pi(M_p)=49 mod 80; Q_p solutions=[1, 31, 49, 79] (order 4); form Z/80: c=1, ell=1, s_min=1, tau=0, d(A,A)=0
+p=13: M_p in O(L_p) det=1, pi(M_p)=129 mod 208; Q_p solutions=[1, 79, 129, 207] (order 4); form Z/208: c=1, ell=1, s_min=1, tau=0, d(A,A)=0
+p=29: M_p in O(L_p) det=1, pi(M_p)=289 mod 464; Q_p solutions=[1, 175, 289, 463] (order 4); form Z/464: c=1, ell=1, s_min=1, tau=0, d(A,A)=0
+p=37: M_p in O(L_p) det=1, pi(M_p)=369 mod 592; Q_p solutions=[1, 223, 369, 591] (order 4); form Z/592: c=1, ell=1, s_min=1, tau=0, d(A,A)=0
+CERTIFIED: L_p=U+<16p> (p=5,13,29,37) has Q=V4, pi surjective via M_p, and carry profile (c,ell,s_min,tau,d(A,A))=(1,1,1,0,0).

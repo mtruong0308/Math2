@@ -1,0 +1,11 @@
+V4 [1, 2, 3] Q: {'order': 8, 'id': '[ 8, 3 ]', 'structure': 'D8', 'element_orders': {1: 1, 2: 5, 4: 2}} image: {'order': 4, 'id': '[ 4, 2 ]', 'structure': 'C2 x C2', 'element_orders': {1: 1, 2: 3}} surj False
+V4 [1, 4, 5] Q: {'order': 12, 'id': '[ 12, 4 ]', 'structure': 'D12', 'element_orders': {1: 1, 2: 7, 3: 2, 6: 2}} image: {'order': 12, 'id': '[ 12, 4 ]', 'structure': 'D12', 'element_orders': {1: 1, 2: 7, 3: 2, 6: 2}} surj True
+V4 [1, 6, 7] Q: {'order': 4, 'id': '[ 4, 2 ]', 'structure': 'C2 x C2', 'element_orders': {1: 1, 2: 3}} image: {'order': 4, 'id': '[ 4, 2 ]', 'structure': 'C2 x C2', 'element_orders': {1: 1, 2: 3}} surj True
+V4 [3, 17, 18] Q: {'order': 72, 'id': '[ 72, 40 ]', 'structure': '(S3 x S3) : C2', 'element_orders': {1: 1, 2: 21, 4: 18, 6: 24, 3: 8}} image: {'order': 72, 'id': '[ 72, 40 ]', 'structure': '(S3 x S3) : C2', 'element_orders': {1: 1, 2: 21, 4: 18, 6: 24, 3: 8}} surj True
+C4 1 Q: {'order': 2, 'id': '[ 2, 1 ]', 'structure': 'C2', 'element_orders': {1: 1, 2: 1}} image: {'order': 2, 'id': '[ 2, 1 ]', 'structure': 'C2', 'element_orders': {1: 1, 2: 1}} surj True
+C4 5 Q: {'order': 4, 'id': '[ 4, 2 ]', 'structure': 'C2 x C2', 'element_orders': {1: 1, 2: 3}} image: {'order': 4, 'id': '[ 4, 2 ]', 'structure': 'C2 x C2', 'element_orders': {1: 1, 2: 3}} surj True
+C4 6 Q: {'order': 2, 'id': '[ 2, 1 ]', 'structure': 'C2', 'element_orders': {1: 1, 2: 1}} image: {'order': 2, 'id': '[ 2, 1 ]', 'structure': 'C2', 'element_orders': {1: 1, 2: 1}} surj True
+C4 18 Q: {'order': 2, 'id': '[ 2, 1 ]', 'structure': 'C2', 'element_orders': {1: 1, 2: 1}} image: {'order': 2, 'id': '[ 2, 1 ]', 'structure': 'C2', 'element_orders': {1: 1, 2: 1}} surj True
+C4 22 Q: {'order': 4, 'id': '[ 4, 2 ]', 'structure': 'C2 x C2', 'element_orders': {1: 1, 2: 3}} image: {'order': 4, 'id': '[ 4, 2 ]', 'structure': 'C2 x C2', 'element_orders': {1: 1, 2: 3}} surj True
+C4 26 Q: {'order': 2, 'id': '[ 2, 1 ]', 'structure': 'C2', 'element_orders': {1: 1, 2: 1}} image: {'order': 2, 'id': '[ 2, 1 ]', 'structure': 'C2', 'element_orders': {1: 1, 2: 1}} surj True
+C4 99 Q: {'order': 4, 'id': '[ 4, 2 ]', 'structure': 'C2 x C2', 'element_orders': {1: 1, 2: 3}} image: {'order': 4, 'id': '[ 4, 2 ]', 'structure': 'C2 x C2', 'element_orders': {1: 1, 2: 3}} surj True

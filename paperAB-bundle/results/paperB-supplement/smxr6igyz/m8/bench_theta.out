@@ -1,0 +1,27 @@
+theta_series 3 time 0.015227556228637695 [1, 612, 48996]
+theta_series 5 time 0.5756509304046631 [1, 612, 48996, 1207680, 12573540]
+theta_series 7 time 13.708892107009888 [1, 612, 48996, 1207680, 12573540, 73617480, 318102912]
+sv length 2 time 0.01789569854736328 counts [1, 612]
+sv length 3 time 0.3616201877593994 counts [1, 612, 48996]
+sv length 4 time 10.927796363830566 counts [1, 612, 48996, 1207680]
+Traceback (most recent call last):
+  File "/opt/math/bin/sage", line 5, in <module>
+    from sage.cli.__main__ import main
+  File "/opt/math/lib/python3.12/site-packages/sage/cli/__main__.py", line 9, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/opt/math/lib/python3.12/site-packages/sage/cli/__init__.py", line 56, in main
+    return RunFileCmd(options).run()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/math/lib/python3.12/site-packages/sage/cli/run_file_cmd.py", line 50, in run
+    eval(compile(open(input_file, 'rb').read(), input_file, 'exec'), sage_globals())
+  File "/tmp/sage_mq6m86ic/bench_thetarzzu9oe5.sage.py", line 19, in <module>
+    t=time.time(); sv=Q.short_vector_list_up_to_length(L); print('sv length',L,'time',time.time()-t,'counts',[len(x) for x in sv], flush=True)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/math/lib/python3.12/site-packages/sage/quadratic_forms/quadratic_form__automorphisms.py", line 198, in short_vector_list_up_to_length
+    parilist = self.__pari__().qfminim(len_bound_pari)[2].Vec()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "cypari2/auto_gen.pxi", line 30620, in cypari2.gen.Gen_base.qfminim
+  File "cypari2/handle_error.pyx", line 211, in cypari2.handle_error._pari_err_handle
+cypari2.handle_error.PariError: the PARI stack overflows (current size: 1073741824; maximum size: 1073741824)
+You can use pari.allocatemem() to change the stack size and try again

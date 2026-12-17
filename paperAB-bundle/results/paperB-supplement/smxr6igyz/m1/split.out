@@ -1,0 +1,12 @@
+V4 [1, 2, 3] not surjective (image order 4 Q 8 )
+V4 [1, 4, 5] |G| 622080 Q 12 N 51840 splits= True comps= 79 time 1.26
+V4 [1, 6, 7] |G| 161280 Q 4 N 40320 splits= True comps= 46 time 0.71
+V4 [3, 17, 18] |G| 2654208 Q 72 N 36864 splits= True comps= 22 time 0.92
+C4 1 |G| 5806080 Q 2 N 2903040 splits= True comps= 10 time 0.68
+C4 5 |G| 1290240 Q 4 N 322560 splits= True comps= 286 time 5.12
+C4 6 |G| 92160 Q 2 N 46080 splits= True comps= 22 time 0.26
+C4 18 |G| 207360 Q 2 N 103680 splits= True comps= 10 time 0.25
+C4 22 |G| 161280 Q 4 N 40320 splits= True comps= 46 time 0.45
+C4 26 |G| 161280 Q 2 N 80640 splits= True comps= 10 time 0.21
+C4 99 |G| 184320 Q 4 N 46080 splits= True comps= 726 time 6.64
+done

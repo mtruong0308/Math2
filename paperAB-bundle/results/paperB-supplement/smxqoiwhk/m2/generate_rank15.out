@@ -1,0 +1,14 @@
+neighbor_iteration p=3 found 9 classes in 10.44 s
+class 0 nroots 182 |O| 348713164800
+class 1 nroots 190 |O| 535088332800
+class 2 nroots 270 |O| 15695924428800
+class 3 nroots 206 |O| 1426902220800
+class 4 nroots 174 |O| 237817036800
+class 5 nroots 366 |O| 2856658246041600
+class 6 nroots 302 |O| 64210599936000
+class 7 nroots 254 |O| 33710564966400
+class 8 nroots 238 |O| 29964946636800
+sum 1/|O| = 3773551/385648863215616000
+mass       = 3773551/385648863215616000
+EQUAL: True
+wrote rank15_grams.json with 9 classes

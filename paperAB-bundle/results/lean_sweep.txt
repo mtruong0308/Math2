@@ -1,0 +1,118 @@
+# Lean sweep, 2026-12-17T09:25:14Z
+# columns: file<TAB>lines<TAB>exit<TAB>sorryAx<TAB>axioms
+lean/A1_fibre_bound.lean	335	0	no	[propext, Classical.choice, Quot.sound];
+lean/A1_lem_onet.lean	633	0	no	[propext, Classical.choice, Quot.sound];
+lean/A2_summable.lean	667	0	no	[propext,;[propext, Classical.choice, Quot.sound];[propext];
+lean/A3_orbit_tail.lean	1331	0	no	[propext, Classical.choice, Quot.sound];
+lean/KreinConeTwist.lean	290	0	no	[propext, Classical.choice, Quot.sound];
+lean/PaperA_Core.lean	16839	0	no	[propext, Classical.choice, Quot.sound];
+lean/PaperA_Glueing.lean	291	0	no	[propext, Classical.choice, Quot.sound];
+lean/PaperB_Carry.lean	133	0	no	[propext, Classical.choice, Quot.sound];[propext, Quot.sound];
+lean/PaperB_Core.lean	488	0	no	[propext, Classical.choice, Quot.sound];
+lean/PaperB_FiniteMetric.lean	243	0	no	[propext, Classical.choice, Quot.sound];[propext, Quot.sound];
+lean/PaperB_Rank1.lean	393	0	no	[propext, Classical.choice, Quot.sound];
+lean/PaperB_SectionCounts.lean	1006	0	no	[propext, Classical.choice, Quot.sound];
+lean/Step4Assembly.lean	1442	0	no	[propext, Classical.choice, Quot.sound];[propext, Quot.sound];[propext];
+lean/Step4_closed.lean	1957	0	no	[propext, Classical.choice, Quot.sound];
+lean/Step4_complete.lean	2018	0	no	[propext, Classical.choice, Quot.sound];[propext, Quot.sound];[propext];
+lean/TowerVanish.lean	326	0	no	[propext, Classical.choice, Quot.sound];
+lean/abel_tauberian.lean	825	0	no	[propext, Classical.choice, Quot.sound];
+lean/amplitude_phi.lean	768	0	no	[propext, Classical.choice, Quot.sound];[propext, Quot.sound];[propext];
+lean/b3_order_zeta.lean	850	0	no	[propext, Classical.choice, Quot.sound];
+lean/block_solution_family.lean	393	0	no	[propext, Classical.choice, Quot.sound];
+lean/concavity_counterexample.lean	865	0	no	[propext, Classical.choice, Quot.sound];
+lean/converse_finite.lean	504	0	no	[propext, Classical.choice, Quot.sound];
+lean/genus_lvalue.lean	405	0	no	[propext, Classical.choice, Quot.sound];
+lean/hnf.lean	526	0	no	[propext, Classical.choice, Quot.sound];
+lean/krein_channels_trace.lean	329	0	no	[propext, Classical.choice, Quot.sound];
+lean/krein_entanglement_diag.lean	768	0	no	[propext, Classical.choice, Quot.sound];
+lean/krein_kappa_count.lean	443	0	no	[propext, Classical.choice, Quot.sound];
+lean/krein_margin.lean	260	0	no	[propext, Classical.choice, Quot.sound];
+lean/krein_marginal_spectrum.lean	484	0	no	[propext,;[propext, Classical.choice, Quot.sound];
+lean/krein_mod2_law.lean	494	0	no	[propext, Classical.choice, Quot.sound];
+lean/krein_moments_m1.lean	787	0	no	[propext, Classical.choice, Quot.sound];
+lean/krein_ppt_witness.lean	273	0	no	[propext, Classical.choice, Quot.sound];
+lean/krein_qc_core.lean	344	0	no	(none reported)
+lean/krein_states_extreme.lean	493	0	no	[propext, Classical.choice, Quot.sound];
+lean/krein_tower_arithmetic.lean	327	0	no	[propext, Classical.choice, Quot.sound];
+lean/krein_tower_lattice.lean	387	0	no	[propext, Classical.choice, Quot.sound];
+lean/krein_tower_tdual.lean	383	0	no	[propext, Classical.choice, Quot.sound];
+lean/m5_local_maps.lean	555	0	no	[propext, Classical.choice, Quot.sound];
+lean/marginal_charges.lean	829	0	no	[propext, Classical.choice, Quot.sound];
+lean/moment_identities.lean	328	0	no	[propext, Classical.choice, Quot.sound];
+lean/nonclosure.lean	661	0	no	[propext, Classical.choice, Quot.sound];
+lean/phi_rapidity.lean	276	0	no	[propext, Classical.choice, Quot.sound];
+lean/phi_reciprocity.lean	351	0	no	[propext, Classical.choice, Quot.sound];
+lean/phi_refuted.lean	418	0	no	[propext, Classical.choice, Quot.sound];
+lean/prop31_unconditional.lean	1447	0	no	[propext, Classical.choice, Quot.sound];
+lean/rapidity_kappa.lean	508	0	no	[propext, Classical.choice, Quot.sound];
+lean/rapidity_ladder.lean	870	0	no	[propext, Classical.choice, Quot.sound];
+lean/ray_zeta_step1.lean	1311	0	no	[propext, Classical.choice, Quot.sound];
+lean/rider_12_2.lean	121	0	no	[propext, Classical.choice, Quot.sound];
+lean/sparsity_reduction.lean	382	0	no	[propext, Classical.choice, Quot.sound];
+lean/step5_chi5.lean	438	0	no	[propext, Classical.choice, Quot.sound];
+lean/thm_13_4_orbit.lean	1039	0	no	[propext, Classical.choice, Quot.sound];
+lean/twisted_T1.lean	360	0	no	[propext, Classical.choice, Quot.sound];[propext, Quot.sound];[propext];
+lean/twisted_T2.lean	625	0	no	[propext, Classical.choice, Quot.sound];
+lean/twisted_T3.lean	315	0	no	[propext, Classical.choice, Quot.sound];
+lean/twisted_T4.lean	599	0	no	[propext, Classical.choice, Quot.sound];[propext, Quot.sound];[propext];
+lean/twisted_T5.lean	410	0	no	(none reported)
+lean/twisted_open_block_law.lean	1817	0	no	[propext, Classical.choice, Quot.sound];
+lean/twisted_open_cor56.lean	7064	0	no	[propext, choice, Quot.sound];
+lean/twisted_open_corAP.lean	10135	0	no	[propext, Classical.choice, Quot.sound];
+lean/twisted_open_cor_bv.lean	6233	0	no	(none reported)
+lean/twisted_open_cor_bv_real.lean	7108	0	no	[propext, choice, Quot.sound];
+lean/twisted_open_defect.lean	3068	0	no	[propext, Classical.choice, Quot.sound];[propext, Quot.sound];[propext];
+lean/twisted_open_defect_sqrt.lean	1293	0	no	[propext, choice, Quot.sound];
+lean/twisted_open_defs.lean	259	0	no	(none reported)
+lean/twisted_open_extension.lean	6296	0	no	[propext, Classical.choice, Quot.sound];
+lean/twisted_open_graph.lean	4981	0	no	[propext, choice, Quot.sound];
+lean/twisted_open_hecke_ideal.lean	6497	0	no	[propext, Classical.choice, Quot.sound];
+lean/twisted_open_lem_H.lean	1033	0	no	(none reported)
+lean/twisted_open_logper.lean	1504	0	no	(none reported)
+lean/twisted_open_o1_general.lean	4316	0	no	(none reported)
+lean/twisted_open_o1_sqrtD.lean	5279	0	no	(none reported)
+lean/twisted_open_phi1.lean	2037	0	no	(none reported)
+lean/twisted_open_phi2.lean	5589	0	no	(none reported)
+lean/twisted_open_phi2_numerics.lean	774	0	no	(none reported)
+lean/twisted_open_phi3_phi4.lean	5244	0	no	[propext, Classical.choice, Quot.sound];
+lean/twisted_open_radial.lean	4432	0	no	(none reported)
+lean/twisted_open_radial_euler.lean	6475	0	no	[propext, choice, Quot.sound];
+lean/twisted_open_rung.lean	2809	0	no	(none reported)
+lean/twisted_open_scale.lean	710	0	no	[propext, Classical.choice, Quot.sound];
+lean/twisted_open_scale_entire.lean	753	0	no	[propext, Classical.choice, Quot.sound];
+lean/twisted_open_shell.lean	4034	0	no	(none reported)
+lean/twisted_open_thm_B.lean	5732	0	no	[propext, choice, Quot.sound];
+lean/twisted_open_thm_S.lean	5415	0	no	[propext, Classical.choice, Quot.sound];
+lean/twisted_open_thm_torus.lean	9439	0	no	(none reported)
+lean/twisted_open_toolbox.lean	2173	0	no	(none reported)
+./hurwitz_anchor.lean	114	0	no	(none reported)
+./hurwitz_zeros_argp.lean	541	0	no	[propext,;[propext, Classical.choice, Quot.sound];
+./hurwitz_zeros_budget.lean	262	0	no	[propext, Classical.choice, Quot.sound];
+./hurwitz_zeros_concrete_basecounts.lean	964	0	no	[propext,;[propext, Classical.choice, Quot.sound];
+./hurwitz_zeros_concrete_count.lean	276	0	no	[propext,;[propext, Classical.choice, Quot.sound];
+./hurwitz_zeros_conj_pairing.lean	530	0	no	[propext, Classical.choice, Quot.sound];
+./hurwitz_zeros_contour_audit.lean	263	0	no	[propext, Classical.choice, Quot.sound];
+./hurwitz_zeros_em.lean	208	0	no	(none reported)
+./hurwitz_zeros_enclosure_layer.lean	260	0	no	(none reported)
+./hurwitz_zeros_eta_coszeta.lean	36	0	no	[propext, Classical.choice, Quot.sound];
+./hurwitz_zeros_eta_series.lean	178	0	no	[propext, Classical.choice, Quot.sound];
+./hurwitz_zeros_imaginary_axis.lean	156	0	no	[propext, Classical.choice, Quot.sound];
+./hurwitz_zeros_lower_bound.lean	306	0	no	[propext, Classical.choice, Quot.sound];
+./hurwitz_zeros_real_axis.lean	1118	0	no	[propext,;[propext, Classical.choice, Quot.sound];
+./hurwitz_zeros_real_sign.lean	351	0	no	[propext, Classical.choice, Quot.sound];
+./hurwitz_zeros_rectap.lean	1191	0	no	[propext, Classical.choice, Quot.sound];
+./hurwitz_zeros_right_edge.lean	200	0	no	[propext, Classical.choice, Quot.sound];
+./hurwitz_zeros_rouche_bridge.lean	1572	0	no	[propext, Classical.choice, Quot.sound];
+./hurwitz_zeros_rvm_assembly.lean	302	0	no	[propext, Classical.choice, Quot.sound];
+./hurwitz_zeros_rvm_certificate.lean	206	0	no	[propext, Classical.choice, Quot.sound];
+./hurwitz_zeros_rvm_reduction.lean	248	0	no	[propext, Classical.choice, Quot.sound];
+./hurwitz_zeros_stability.lean	1992	0	no	[propext, Classical.choice, Quot.sound];
+./hurwitz_zeros_theta.lean	296	0	no	[propext, Classical.choice, Quot.sound];
+./hurwitz_zeros_trivial_mult.lean	747	0	no	[propext,;[propext, Classical.choice, Quot.sound];
+./hurwitz_zeros_trivial_zeros.lean	459	0	no	[propext,;[propext, Classical.choice, Quot.sound];
+./hurwitz_zeros_winding.lean	319	0	no	[propext, Classical.choice, Quot.sound];
+./hurwitz_zeros_xi.lean	218	0	no	[propext, Classical.choice, Quot.sound];
+./hurwitz_zeros_zeta18.lean	1862	0	no	[propext, Classical.choice, Quot.sound];
+./hurwitz_zeros_zeta_decomposition.lean	417	0	no	[propext, Classical.choice, Quot.sound];
+./hurwitz_zeros_zeta_one.lean	310	0	no	[propext, Classical.choice, Quot.sound];

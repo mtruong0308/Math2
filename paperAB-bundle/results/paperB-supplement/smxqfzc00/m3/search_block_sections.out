@@ -1,0 +1,8 @@
+O(U) order 4
+distinct J candidates: 16
+distinct B candidates: 4
+D8 pairs: 12
+distinct (det J,sn J,det B,sn B) profiles: 3
+  (-1, -1, -1, 1) count 4
+  (-1, 1, -1, -1) count 4
+  (1, 1, 1, -1) count 4

@@ -1,0 +1,6 @@
+num involutions incl id 892
+num commuting ordered pairs 50464
+classical Hom(V4) formula check: expected =?
+num conjugacy classes of Hom(V4,W(E6)) 45
+orbit sizes distribution [(1, 1), (36, 3), (45, 3), (270, 3), (540, 15), (810, 3), (1620, 10), (3240, 7)]
+sum 50464

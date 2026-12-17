@@ -1,0 +1,9 @@
+A8 det 9 even True mass 1/645120 aut 725760 roots 72
+E6+A2 det 9 even True mass 1/1244160 aut 1244160 roots 78
+=== genus seed A8 classes 2 mass 1/645120
+0 det 9 aut 725760 roots 72 mass_recip 1/725760
+1 det 9 aut 5806080 roots 126 mass_recip 1/5806080
+sum 1/aut 1/645120 eq mass True
+=== genus seed E6+A2 classes 1 mass 1/1244160
+0 det 9 aut 1244160 roots 78 mass_recip 1/1244160
+sum 1/aut 1/1244160 eq mass True

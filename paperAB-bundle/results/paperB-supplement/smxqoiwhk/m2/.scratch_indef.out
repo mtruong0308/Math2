@@ -1,0 +1,9 @@
+=== Indefinite rank-3 base models (comparison with accepted synthesis §21) ===
+diag(2,2,-2), signature (2,1), Delta_3^1
+  invariants (2, 2, 2)  q-distribution {0: 3, 3/4: 1, 1/4: 3, 1/2: 1}
+  section matrix [(0, 1, 0), (1, 0, 0), (0, 0, 1)]  action on A_L = [0, 1, 4, 5, 2, 3, 6, 7]
+diag(2,-2,-2), signature (1,2), Delta_3^2
+  invariants (2, 2, 2)  q-distribution {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+  section matrix [(1, 0, 0), (0, 0, 1), (0, 1, 0)]  action on A_L = [0, 2, 1, 3, 4, 6, 5, 7]
+Indefinite base sections verified. By accepted synthesis §21, every indefinite genus of Delta_3^1 or Delta_3^2 is a singleton and every indefinite lattice splits; in contrast, the definite rank-15 genus below has 9 classes including one non-surjective class.
+CERTIFICATE INDEFINITE BASE OK

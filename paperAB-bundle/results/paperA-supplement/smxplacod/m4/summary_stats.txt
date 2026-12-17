@@ -1,0 +1,39 @@
+1 {"classes": 1, "real": 1, "gauss": 1, "inv": 1, "anti": 1, "cdist": {"0": 1}, "realc": {"0": 1}}
+2 {"classes": 2, "real": 0, "gauss": 0, "inv": 0, "anti": 0, "cdist": {"1": 1, "7": 1}, "realc": {}}
+3 {"classes": 2, "real": 0, "gauss": 0, "inv": 0, "anti": 0, "cdist": {"2": 1, "6": 1}, "realc": {}}
+4 {"classes": 9, "real": 3, "gauss": 3, "inv": 3, "anti": 3, "cdist": {"0": 2, "1": 1, "2": 1, "3": 1, "4": 1, "5": 1, "6": 1, "7": 1}, "realc": {"0": 2, "4": 1}}
+5 {"classes": 2, "real": 2, "gauss": 2, "inv": 0, "anti": 0, "cdist": {"0": 1, "4": 1}, "realc": {"0": 1, "4": 1}}
+6 {"classes": 4, "real": 0, "gauss": 0, "inv": 0, "anti": 0, "cdist": {"1": 1, "3": 1, "5": 1, "7": 1}, "realc": {}}
+7 {"classes": 2, "real": 0, "gauss": 0, "inv": 0, "anti": 0, "cdist": {"2": 1, "6": 1}, "realc": {}}
+8 {"classes": 12, "real": 2, "gauss": 2, "inv": 0, "anti": 0, "cdist": {"0": 1, "1": 3, "2": 1, "3": 1, "4": 1, "5": 1, "6": 1, "7": 3}, "realc": {"0": 1, "4": 1}}
+9 {"classes": 4, "real": 2, "gauss": 4, "inv": 1, "anti": 2, "cdist": {"0": 3, "4": 1}, "realc": {"0": 1, "4": 1}}
+10 {"classes": 4, "real": 0, "gauss": 0, "inv": 0, "anti": 0, "cdist": {"1": 1, "3": 1, "5": 1, "7": 1}, "realc": {}}
+11 {"classes": 2, "real": 0, "gauss": 0, "inv": 0, "anti": 0, "cdist": {"2": 1, "6": 1}, "realc": {}}
+12 {"classes": 18, "real": 0, "gauss": 4, "inv": 0, "anti": 0, "cdist": {"0": 2, "1": 2, "2": 3, "3": 2, "4": 2, "5": 2, "6": 3, "7": 2}, "realc": {}}
+13 {"classes": 2, "real": 2, "gauss": 2, "inv": 0, "anti": 0, "cdist": {"0": 1, "4": 1}, "realc": {"0": 1, "4": 1}}
+14 {"classes": 4, "real": 0, "gauss": 0, "inv": 0, "anti": 0, "cdist": {"1": 1, "3": 1, "5": 1, "7": 1}, "realc": {}}
+15 {"classes": 4, "real": 0, "gauss": 0, "inv": 0, "anti": 0, "cdist": {"2": 2, "6": 2}, "realc": {}}
+16 {"classes": 30, "real": 8, "gauss": 10, "inv": 8, "anti": 8, "cdist": {"0": 7, "1": 3, "2": 4, "3": 3, "4": 3, "5": 3, "6": 4, "7": 3}, "realc": {"0": 5, "4": 3}}
+17 {"classes": 2, "real": 2, "gauss": 2, "inv": 0, "anti": 0, "cdist": {"0": 1, "4": 1}, "realc": {"0": 1, "4": 1}}
+18 {"classes": 8, "real": 0, "gauss": 0, "inv": 0, "anti": 0, "cdist": {"1": 3, "3": 1, "5": 1, "7": 3}, "realc": {}}
+19 {"classes": 2, "real": 0, "gauss": 0, "inv": 0, "anti": 0, "cdist": {"2": 1, "6": 1}, "realc": {}}
+20 {"classes": 18, "real": 6, "gauss": 6, "inv": 0, "anti": 0, "cdist": {"0": 3, "1": 2, "2": 2, "3": 2, "4": 3, "5": 2, "6": 2, "7": 2}, "realc": {"0": 3, "4": 3}}
+21 {"classes": 4, "real": 0, "gauss": 4, "inv": 0, "anti": 0, "cdist": {"0": 2, "4": 2}, "realc": {}}
+22 {"classes": 4, "real": 0, "gauss": 0, "inv": 0, "anti": 0, "cdist": {"1": 1, "3": 1, "5": 1, "7": 1}, "realc": {}}
+23 {"classes": 2, "real": 0, "gauss": 0, "inv": 0, "anti": 0, "cdist": {"2": 1, "6": 1}, "realc": {}}
+24 {"classes": 24, "real": 0, "gauss": 4, "inv": 0, "anti": 0, "cdist": {"0": 2, "1": 4, "2": 2, "3": 4, "4": 2, "5": 4, "6": 2, "7": 4}, "realc": {}}
+25 {"classes": 4, "real": 4, "gauss": 4, "inv": 1, "anti": 4, "cdist": {"0": 3, "4": 1}, "realc": {"0": 3, "4": 1}}
+26 {"classes": 4, "real": 0, "gauss": 0, "inv": 0, "anti": 0, "cdist": {"1": 1, "3": 1, "5": 1, "7": 1}, "realc": {}}
+27 {"classes": 8, "real": 0, "gauss": 0, "inv": 0, "anti": 0, "cdist": {"2": 4, "6": 4}, "realc": {}}
+28 {"classes": 18, "real": 0, "gauss": 4, "inv": 0, "anti": 0, "cdist": {"0": 2, "1": 2, "2": 3, "3": 2, "4": 2, "5": 2, "6": 3, "7": 2}, "realc": {}}
+29 {"classes": 2, "real": 2, "gauss": 2, "inv": 0, "anti": 0, "cdist": {"0": 1, "4": 1}, "realc": {"0": 1, "4": 1}}
+30 {"classes": 8, "real": 0, "gauss": 0, "inv": 0, "anti": 0, "cdist": {"1": 2, "3": 2, "5": 2, "7": 2}, "realc": {}}
+31 {"classes": 2, "real": 0, "gauss": 0, "inv": 0, "anti": 0, "cdist": {"2": 1, "6": 1}, "realc": {}}
+32 {"classes": 48, "real": 6, "gauss": 10, "inv": 0, "anti": 0, "cdist": {"0": 5, "1": 9, "2": 5, "3": 5, "4": 5, "5": 5, "6": 5, "7": 9}, "realc": {"0": 3, "4": 3}}
+49 {"classes": 4, "real": 2, "gauss": 4, "inv": 1, "anti": 2, "cdist": {"0": 3, "4": 1}, "realc": {"0": 1, "4": 1}}
+64 {"classes": 99, "real": 17, "gauss": 29, "inv": 15, "anti": 17, "cdist": {"0": 18, "1": 11, "2": 13, "3": 11, "4": 11, "5": 11, "6": 13, "7": 11}, "realc": {"0": 10, "4": 7}, "block_multisets": 298}
+81 {"classes": 14, "real": 4, "gauss": 14, "inv": 2, "anti": 4, "cdist": {"0": 9, "4": 5}, "realc": {"0": 3, "4": 1}}
+121 {"classes": 4, "real": 2, "gauss": 4, "inv": 1, "anti": 2, "cdist": {"0": 3, "4": 1}, "realc": {"0": 1, "4": 1}}
+125 {"classes": 8, "real": 8, "gauss": 8, "inv": 0, "anti": 8, "cdist": {"0": 4, "4": 4}, "realc": {"0": 4, "4": 4}}
+128 {"classes": 150, "real": 14, "gauss": 34, "inv": 0, "anti": 14, "cdist": {"0": 17, "1": 24, "2": 17, "3": 17, "4": 17, "5": 17, "6": 17, "7": 24}, "realc": {"0": 7, "4": 7}, "block_multisets": 608}
+256 {"classes": 281, "real": 37, "gauss": 79, "inv": 30, "anti": 37, "cdist": {"0": 47, "1": 32, "2": 37, "3": 32, "4": 32, "5": 32, "6": 37, "7": 32}, "realc": {"0": 21, "4": 16}, "block_multisets": 1309}

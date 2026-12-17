@@ -1,0 +1,32 @@
+j=0: n=8 rank=15 detG=8 invariants=(2, 2, 2)
+  q(A_L) counter (Q/Z): {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+  roots=174 (expected |Phi(R_j)|=174); all roots lie in R_j
+  |Out(R_j)|=4, |Stab_Out(H_j)|=1
+  |W(R_j)|=237817036800; |O(L_j)|=|W(R_j)| by R(L_j)=R_j and trivial stabilizer
+  Sage number_of_automorphisms(L_0)=237817036800 (matches |W|)
+  h_j (simple-root coords) = (1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 1/2, 0, 1/2, 0, 1/2, 0)
+j=1: n=16 rank=23 detG=8 invariants=(2, 2, 2)
+  q(A_L) counter (Q/Z): {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+  roots=542 (expected |Phi(R_j)|=542); all roots lie in R_j
+  |Out(R_j)|=4, |Stab_Out(H_j)|=1
+  |W(R_j)|=31592354874623262720000; |O(L_j)|=|W(R_j)| by R(L_j)=R_j and trivial stabilizer
+  h_j (simple-root coords) = (1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 1/2, 0, 1/2, 0, 1/2, 0)
+j=2: n=24 rank=31 detG=8 invariants=(2, 2, 2)
+  q(A_L) counter (Q/Z): {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+  roots=1166 (expected |Phi(R_j)|=1166); all roots lie in R_j
+  |Out(R_j)|=4, |Stab_Out(H_j)|=1
+  |W(R_j)|=239832503486975979736971765350400000; |O(L_j)|=|W(R_j)| by R(L_j)=R_j and trivial stabilizer
+  h_j (simple-root coords) = (1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 1/2, 0, 1/2, 0, 1/2, 0)
+
+=== Non-isometry and non-E8-stabilization checks ===
+j=1: rank=23 distinct; roots=542 != roots(L_0)+240*j=414
+j=2: rank=31 distinct; roots=1166 != roots(L_0)+240*j=654
+Ranks 15,23,31 are distinct; root lattices R_j=D_{8+8j}+A1+D6 are irreducible D_{8+8j} plus A1+D6,
+whereas L_k+E8^(j-k) has root lattice R_k+E8^(j-k). Hence L_j is not L_0+E8^j and not any L_k+E8^(j-k).
+
+Wrote gram_matrices_j012.txt
+CERTIFICATE FAMILY OK
+
+real	0m4.003s
+user	0m1.233s
+sys	0m0.106s

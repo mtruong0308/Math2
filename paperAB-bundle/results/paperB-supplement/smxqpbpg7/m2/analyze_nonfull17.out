@@ -1,0 +1,41 @@
+=== class 4: rankL=17 rankR=16 roots=162 types?
+  types ['A5', 'A11'] W 344881152000
+  K rank 1 det 4 roots 0 GK= [4]
+  index [L:R+K] = 6
+  |A_R| 72 |A_K| 4 |H| 6 expected 36
+  quotient qdist Counter({0: 3, 1/4: 3, 1/2: 1, 3/4: 1}) Delta1 True Delta2 False
+  |Out(R)| 4 O(K) gens 1 O(K) order 2
+  |O(K) elements| 2
+  stabilizer order 4 W*stab 1379524608000 sage aut 1379524608000
+  pi_nontrivial True involution_nontrivial True
+=== class 5: rankL=17 rankR=16 roots=242 types?
+  types ['A15', 'A1'] W 41845579776000
+  K rank 1 det 16 roots 0 GK= [16]
+  index [L:R+K] = 8
+  |A_R| 32 |A_K| 16 |H| 8 expected 64
+  quotient qdist Counter({0: 3, 1/4: 3, 3/4: 1, 1/2: 1}) Delta1 True Delta2 False
+  |Out(R)| 2 O(K) gens 1 O(K) order 2
+  |O(K) elements| 2
+  stabilizer order 2 W*stab 83691159552000 sage aut 83691159552000
+  pi_nontrivial False involution_nontrivial False
+=== class 7: rankL=17 rankR=15 roots=162 types?
+  types ['E6', 'A9'] W 188116992000
+  K rank 2 det 60 roots 0 GK= [ 4  6]
+[ 6 24]
+  index [L:R+K] = 15
+  |A_R| 30 |A_K| 60 |H| 15 expected 225
+  quotient qdist Counter({0: 3, 1/4: 3, 1/2: 1, 3/4: 1}) Delta1 True Delta2 False
+  |Out(R)| 4 O(K) gens 2 O(K) order 4
+  |O(K) elements| 4
+  stabilizer order 4 W*stab 752467968000 sage aut 752467968000
+  pi_nontrivial True involution_nontrivial True
+=== class 11: rankL=17 rankR=16 roots=146 types?
+  types ['A7', 'A9'] W 146313216000
+  K rank 1 det 40 roots 0 GK= [40]
+  index [L:R+K] = 20
+  |A_R| 80 |A_K| 40 |H| 20 expected 400
+  quotient qdist Counter({0: 3, 1/4: 3, 3/4: 1, 1/2: 1}) Delta1 True Delta2 False
+  |Out(R)| 4 O(K) gens 1 O(K) order 2
+  |O(K) elements| 2
+  stabilizer order 2 W*stab 292626432000 sage aut 292626432000
+  pi_nontrivial False involution_nontrivial False

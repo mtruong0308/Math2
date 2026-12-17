@@ -1,0 +1,6 @@
+|Aut(H_3)| = 4
+|Aut(H_5)| = 8
+  d in Aut: True  S in Aut: True
+  d^4=I, S^2=I, SdS=d^{-1}: True True True
+Aut(Z/3,q=x^2/3 x Z/2,q=y^2/4) = 2 elements [(1, 1), (2, 1)]
+|Hom(D8,V4)| = 16; |Hom(H3=V4,V4)| = 4^2 = 16; |Hom(C2,V4)| = 4

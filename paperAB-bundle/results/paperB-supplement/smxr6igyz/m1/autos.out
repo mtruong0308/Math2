@@ -1,0 +1,12 @@
+V4 [1, 2, 3] |O(L)|= 368640 Q= 8 D8 image= 4 surj= False N= 92160 aut_time= 0.18
+V4 [1, 4, 5] |O(L)|= 622080 Q= 12 D12 image= 12 surj= True N= 51840 aut_time= 0.06
+V4 [1, 6, 7] |O(L)|= 161280 Q= 4 C2 x C2 image= 4 surj= True N= 40320 aut_time= 0.04
+V4 [3, 17, 18] |O(L)|= 2654208 Q= 72 (S3 x S3) : C2 image= 72 surj= True N= 36864 aut_time= 0.22
+C4 1 |O(L)|= 5806080 Q= 2 C2 image= 2 surj= True N= 2903040 aut_time= 0.25
+C4 5 |O(L)|= 1290240 Q= 4 C2 x C2 image= 4 surj= True N= 322560 aut_time= 0.14
+C4 6 |O(L)|= 92160 Q= 2 C2 image= 2 surj= True N= 46080 aut_time= 0.04
+C4 18 |O(L)|= 207360 Q= 2 C2 image= 2 surj= True N= 103680 aut_time= 0.05
+C4 22 |O(L)|= 161280 Q= 4 C2 x C2 image= 4 surj= True N= 40320 aut_time= 0.05
+C4 26 |O(L)|= 161280 Q= 2 C2 image= 2 surj= True N= 80640 aut_time= 0.05
+C4 99 |O(L)|= 184320 Q= 4 C2 x C2 image= 4 surj= True N= 46080 aut_time= 0.06
+total 2.623668670654297

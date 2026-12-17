@@ -1,0 +1,4 @@
+symbolic identities for M_p, G_p, c=10p-1, q(x)=1/(32p): OK
+M_p = Matrix([[p, -8, 16*p], [-8*(5*p/8 - 1/8)**2, 25*p, -80*p*(5*p/8 - 1/8)], [5*p/8 - 1/8, -5, 10*p - 1]])
+det M_p = 1
+M_p v = Matrix([[16*p, 10*p*(1 - 5*p), 10*p - 1]])

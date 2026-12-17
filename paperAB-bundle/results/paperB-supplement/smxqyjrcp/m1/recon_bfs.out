@@ -1,0 +1,9 @@
+seed roots 542
+class 0: roots=542 aut=89474851218338611200000 t_aut=0.20s total_t=0.4s nclasses=1
+  NEW class 1 roots=254 from 0
+class 1: roots=254 aut=163648561899110400 t_aut=2.37s total_t=2.8s nclasses=2
+  NEW class 2 roots=106 from 1
+class 2: roots=106 aut=83607552000 t_aut=1.95s total_t=4.9s nclasses=3
+  NEW class 3 roots=54 from 2
+class 3: roots=54 aut=95551488 t_aut=176.87s total_t=181.8s nclasses=4
+  NEW class 4 roots=54 from 3

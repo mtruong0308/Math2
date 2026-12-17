@@ -1,0 +1,66 @@
+=== Certificate: Q=C_2 surjective non-split lattice in genus A_1^2+ rank 18 ===
+Cartan A9 det 10 C rank 18 det 100
+lambda_1^2 = 9/10  h^2 = 18  q(h)= 0
+5h = [9, 8, 7, 6, 5, 4, 3, 2, 1, 18, 16, 14, 12, 10, 8, 6, 4, 2]
+H5 det 762939453125
+G_L det 4 even True
+G_L =
+[ 4  0  0  1 -1  0  0  0  1  0  1 -1  1 -1  0  1 -1  1]
+[ 0  2 -1  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0]
+[ 0 -1  2 -1  0  0  0  0  0  0  0  0  0  0  0  0  0  0]
+[ 1  0 -1  2 -1  0  0  0  0  0  0  0  0  0  0  0  0  0]
+[-1  0  0 -1  2 -1  0  0  0  0  0  0  0  0  0  0  0  0]
+[ 0  0  0  0 -1  2 -1  0  0  0  0  0  0  0  0  0  0  0]
+[ 0  0  0  0  0 -1  2 -1  0  0  0  0  0  0  0  0  0  0]
+[ 0  0  0  0  0  0 -1  2 -1  0  0  0  0  0  0  0  0  0]
+[ 1  0  0  0  0  0  0 -1  2  0  0  0  0  0  0  0  0  0]
+[ 0  0  0  0  0  0  0  0  0  2 -1  0  0  0  0  0  0  0]
+[ 1  0  0  0  0  0  0  0  0 -1  2 -1  0  0  0  0  0  0]
+[-1  0  0  0  0  0  0  0  0  0 -1  2 -1  0  0  0  0  0]
+[ 1  0  0  0  0  0  0  0  0  0  0 -1  2 -1  0  0  0  0]
+[-1  0  0  0  0  0  0  0  0  0  0  0 -1  2 -1  0  0  0]
+[ 0  0  0  0  0  0  0  0  0  0  0  0  0 -1  2 -1  0  0]
+[ 1  0  0  0  0  0  0  0  0  0  0  0  0  0 -1  2 -1  0]
+[-1  0  0  0  0  0  0  0  0  0  0  0  0  0  0 -1  2 -1]
+[ 1  0  0  0  0  0  0  0  0  0  0  0  0  0  0  0 -1  2]
+discriminant q distribution: {'0': 1, '1/4': 2, '1/2': 1}
+|Aut(A_L,q)| = 2
+number of roots of L: 180
+isometric to enumerated class 12: True
+|Out(A9^2)| = 8 orders: [(1, 1), (2, 5), (4, 2)]
+|H| = 5 H isotropic: True
+|H^perp| = 20
+quotient A_L q distribution: {'0': 1, '1/4': 2, '1/2': 1}
+|Stab_Out(H)| = 4
+  element order 1 quotient action (0, 1, 2, 3) trivial
+  element order 2 quotient action (0, 1, 2, 3) trivial
+  element order 4 quotient action (0, 2, 1, 3) nontrivial
+  element order 4 quotient action (0, 2, 1, 3) nontrivial
+nontrivial quotient elements: [(4, (0, 2, 1, 3)), (4, (0, 2, 1, 3))]
+=> S = C4, action on A_L has kernel of order 2 and image C2;
+   every element of S acting nontrivially has order 4: no involution section.
+Psigma order: 4
+M_sigma (basis L) integer matrix:
+[ 2  0  0  0  0  0  0  0  0  5  0  0  0  0  0  0  0  0]
+[ 0  0  0  0  0  0  0  0  0 -2  1  0  0  0  0  0  0  0]
+[-1  0  0  0  0  0  0  0  0 -3  0  1  0  0  0  0  0  0]
+[-1  0  0  0  0  0  0  0  0 -4  0  0  1  0  0  0  0  0]
+[ 0  0  0  0  0  0  0  0  0  0  0  0  0  1  0  0  0  0]
+[ 0  0  0  0  0  0  0  0  0 -1  0  0  0  0  1  0  0  0]
+[ 0  0  0  0  0  0  0  0  0 -2  0  0  0  0  0  1  0  0]
+[-1  0  0  0  0  0  0  0  0 -3  0  0  0  0  0  0  1  0]
+[-1  0  0  0  0  0  0  0  0 -4  0  0  0  0  0  0  0  1]
+[ 0  0  0  0  0  0  0  0  1 -2  0  0  0  0  0  0  0  0]
+[-1  0  0  0  0  0  0  1  0 -4  0  0  0  0  0  0  0  0]
+[ 0  0  0  0  0  0  1  0  0 -1  0  0  0  0  0  0  0  0]
+[-1  0  0  0  0  1  0  0  0 -3  0  0  0  0  0  0  0  0]
+[ 0  0  0  0  1  0  0  0  0  0  0  0  0  0  0  0  0  0]
+[ 0  0  0  1  0  0  0  0  0 -2  0  0  0  0  0  0  0  0]
+[-1  0  1  0  0  0  0  0  0 -4  0  0  0  0  0  0  0  0]
+[ 0  1  0  0  0  0  0  0  0 -1  0  0  0  0  0  0  0  0]
+[-1  0  0  0  0  0  0  0  0 -3  0  0  0  0  0  0  0  0]
+action of M_sigma on A_L perm: [0, 2, 1, 3]
+M_sigma acts nontrivially on A_L.
+action of M_sigma^2 on A_L trivial: True
+|W(R)| = 13168189440000  |O(L)| = 4|W| = 52672757760000
+ALL CLASS12 CERTIFICATE CHECKS PASSED

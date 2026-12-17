@@ -1,0 +1,19 @@
+=== Rank 17 Delta_3^1 full-root 14 orbits: independent verification ===
+parsed orbits: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+orbit 0 R [('E8', 8), ('E7', 7), ('A1', 1), ('A1', 1)] #roots 370 |Out(R)| 2 |Stab| 2 explicit involution section OK, action [0, 2, 1, 3, 4, 6, 5, 7]
+orbit 1 R [('D16', 16), ('A1', 1)] #roots 482 |Out(R)| 2 |Stab| 2 explicit involution section OK, action [0, 2, 1, 3, 7, 5, 6, 4]
+orbit 2 R [('E8', 8), ('D8', 8), ('A1', 1)] #roots 354 |Out(R)| 2 |Stab| 2 explicit involution section OK, action [0, 1, 4, 5, 2, 3, 6, 7]
+orbit 3 R [('E7', 7), ('D10', 10)] #roots 306 |Out(R)| 2 |Stab| 2 explicit involution section OK, action [0, 1, 7, 6, 4, 5, 3, 2]
+orbit 4 R [('A1', 1), ('D14', 14), ('A1', 1), ('A1', 1)] #roots 370 |Out(R)| 12 |Stab| 2 explicit involution section OK, action [0, 6, 2, 4, 3, 5, 1, 7]
+orbit 5 R [('A1', 1), ('E7', 7), ('E7', 7), ('A1', 1), ('A1', 1)] #roots 258 |Out(R)| 12 |Stab| 4 explicit involution section OK, action [0, 2, 1, 3, 4, 6, 5, 7]
+orbit 6 R [('A1', 1), ('E7', 7), ('D8', 8), ('A1', 1)] #roots 242 |Out(R)| 4 |Stab| 1 => Stab acts trivially on A_L => image pi = 1
+orbit 7 R [('D4', 4), ('D12', 12), ('A1', 1)] #roots 290 |Out(R)| 12 |Stab| 2 explicit involution section OK, action [0, 1, 3, 2, 4, 5, 7, 6]
+orbit 8 R [('D6', 6), ('D10', 10), ('A1', 1)] #roots 242 |Out(R)| 4 |Stab| 1 => Stab acts trivially on A_L => image pi = 1
+orbit 9 R [('A1', 1), ('D10', 10), ('D6', 6)] #roots 242 |Out(R)| 4 |Stab| 2 explicit involution section OK, action [0, 4, 2, 6, 1, 5, 3, 7]
+orbit 10 R [('D8', 8), ('D8', 8), ('A1', 1)] #roots 226 |Out(R)| 8 |Stab| 2 => Stab acts trivially on A_L => image pi = 1
+orbit 11 R [('E7', 7), ('D4', 4), ('D6', 6)] #roots 210 |Out(R)| 12 |Stab| 2 explicit involution section OK, action [0, 2, 1, 3, 4, 6, 5, 7]
+orbit 12 R [('A1', 1), ('D8', 8), ('A1', 1), ('D6', 6), ('A1', 1)] #roots 178 |Out(R)| 24 |Stab| 2 explicit involution section OK, action [0, 6, 5, 3, 4, 2, 1, 7]
+orbit 13 R [('A1', 1), ('D6', 6), ('D4', 4), ('D6', 6)] #roots 146 |Out(R)| 48 |Stab| 2 explicit involution section OK, action [0, 1, 2, 3, 6, 7, 4, 5]
+split orbits: [0, 1, 2, 3, 4, 5, 7, 9, 11, 12, 13] count 11
+non-surjective orbits: [6, 8, 10] count 3
+CERTIFIED: 14 full-root rank-17 classes with A_L=Delta_3^1; 11 split, 3 non-surjective (orbits 6,8,10).

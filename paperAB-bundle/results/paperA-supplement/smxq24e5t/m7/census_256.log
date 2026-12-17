@@ -1,0 +1,39 @@
+block multisets total exponent 8: 1309
+cheap buckets: 281 prep 2.56s
+  bucket 20 mods=(2, 2, 2, 2, 2, 2, 2, 2) size=13 time 55.7s elapsed 67.6s
+  bucket 21 mods=(2, 2, 2, 2, 2, 2, 2, 2) size=13 time 67.5s elapsed 135.1s
+  bucket 22 mods=(2, 2, 2, 2, 2, 2, 2, 2) size=12 time 6.7s elapsed 141.8s
+  bucket 23 mods=(2, 2, 2, 2, 2, 2, 2, 2) size=12 time 48.5s elapsed 190.2s
+dedupe done: 281 classes, 1028 isometry searches, 199.9s
+wrote order256_dedupe.json
+invariant inconsistencies across decompositions: 0
+exact Gauss sum mismatches: 0
+order 256: classes 281
+tau distribution: {0: 178, 1: 103}
+c distribution: {0: 47, 1: 32, 2: 37, 3: 32, 4: 32, 5: 32, 6: 37, 7: 32}
+# group types: 22
+group type counts: {'2x2x2x2x2x2x2x2': 6, '2x2x2x2x2x2x4': 8, '2x2x2x2x2x8': 8, '2x2x2x2x4x4': 18, '2x2x2x2x16': 24, '2x2x2x4x8': 4, '2x2x2x32': 16, '2x2x4x4x4': 12, '2x2x4x16': 16, '2x2x8x8': 31, '2x2x64': 20, '2x4x4x8': 8, '2x4x32': 16, '2x8x16': 8, '2x128': 8, '4x4x4x4': 10, '4x4x16': 20, '4x8x8': 12, '4x64': 16, '8x32': 8, '16x16': 8, '256': 4}
+boundary failures: 21
+   (('C', 2, 1), ('C', 2, 1), ('C', 2, 3), ('E', 1)) ell 5 c 5 tau 1 s_min 13
+   (('C', 2, 1), ('C', 2, 1), ('C', 2, 3), ('C', 2, 7)) ell 4 c 4 tau 1 s_min 12
+   (('C', 2, 1), ('C', 3, 1), ('C', 3, 5)) ell 3 c 3 tau 1 s_min 11
+   (('C', 2, 1), ('C', 2, 1), ('E', 1), ('F', 1)) ell 6 c 6 tau 1 s_min 14
+   (('C', 2, 1), ('C', 4, 3), ('E', 1)) ell 4 c 4 tau 1 s_min 12
+   (('C', 2, 3), ('C', 4, 1), ('E', 1)) ell 4 c 4 tau 1 s_min 12
+   (('C', 2, 1), ('C', 2, 3), ('C', 4, 7)) ell 3 c 3 tau 1 s_min 11
+   (('C', 2, 3), ('C', 2, 3), ('C', 4, 5)) ell 3 c 3 tau 1 s_min 11
+   (('C', 4, 5), ('E', 1), ('E', 1)) ell 5 c 5 tau 1 s_min 13
+   (('C', 3, 1), ('C', 3, 7), ('F', 1)) ell 4 c 4 tau 1 s_min 12
+   (('C', 2, 3), ('E', 3)) ell 3 c 3 tau 1 s_min 11
+   (('C', 3, 1), ('C', 5, 5)) ell 2 c 2 tau 1 s_min 10
+   (('C', 4, 1), ('E', 1), ('F', 1)) ell 5 c 5 tau 1 s_min 13
+   (('F', 1), ('E', 3)) ell 4 c 4 tau 1 s_min 12
+   (('E', 1), ('F', 3)) ell 4 c 4 tau 1 s_min 12
+   (('C', 6, 7), ('F', 1)) ell 3 c 3 tau 1 s_min 11
+   (('C', 6, 3), ('E', 1)) ell 3 c 3 tau 1 s_min 11
+   (('C', 4, 3), ('E', 2)) ell 3 c 3 tau 1 s_min 11
+   (('C', 2, 3), ('C', 6, 7)) ell 2 c 2 tau 1 s_min 10
+   (('C', 2, 7), ('C', 6, 3)) ell 2 c 2 tau 1 s_min 10
+   (('C', 4, 3), ('C', 4, 7)) ell 2 c 2 tau 1 s_min 10
+ell=8 classes: 6 c values: Counter({4: 2, 0: 2, 6: 1, 2: 1}) eps values: Counter({1: 5, 0: 1})
+wrote cert_order256.json, elapsed 200.6s

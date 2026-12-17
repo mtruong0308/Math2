@@ -1,0 +1,23 @@
+=== D32_Q8 f (-2, 4, 2) G ((-4, 4), (4, 4)) det -32 D 32
+  SNF A= 4 8 |Q|= 8 |img|= 8 surj True
+  Q orders Counter({2: 7, 1: 1})
+  generators:
+   M= ((-1, 0), (0, -1)) det 1 action (3, 0, 0, 7) ord 2 M^T G M=G True
+   M= ((-1, 2), (2, -5)) det 1 action (1, 2, 4, 5) ord 2 M^T G M=G True
+   M= ((1, 0), (-2, -1)) det -1 action (3, 2, 4, 5) ord 2 M^T G M=G True
+  images: [(1, 0, 0, 1), (1, 0, 0, 7), (1, 2, 4, 3), (1, 2, 4, 5), (3, 0, 0, 1), (3, 0, 0, 7), (3, 2, 4, 3), (3, 2, 4, 5)]
+=== D136_V4 f (-6, 4, 5) G ((-12, 4), (4, 10)) det -136 D 136
+  SNF A= 2 68 |Q|= 4 |img|= 4 surj True
+  Q orders Counter({2: 3, 1: 1})
+  generators:
+   M= ((-1, 0), (0, -1)) det 1 action (1, 0, 0, 67) ord 2 M^T G M=G True
+   M= ((-23, 30), (36, -47)) det 1 action (1, 0, 0, 33) ord 2 M^T G M=G True
+  images: [(1, 0, 0, 1), (1, 0, 0, 33), (1, 0, 0, 35), (1, 0, 0, 67)]
+=== D105_V4rank3? f (2, 7, -7) G ((4, 7), (7, -14)) det -105 D 105
+  SNF A= 1 105 |Q|= 8 |img|= 8 surj True
+  Q orders Counter({2: 7, 1: 1})
+  generators:
+   M= ((-1, 0), (0, -1)) det 1 action (0, 0, 0, 104) ord 2 M^T G M=G True
+   M= ((13, 56), (16, 69)) det 1 action (0, 0, 0, 41) ord 2 M^T G M=G True
+   M= ((1, 0), (1, -1)) det -1 action (0, 0, 0, 76) ord 2 M^T G M=G True
+  images: [(0, 0, 0, 1), (0, 0, 0, 29), (0, 0, 0, 34), (0, 0, 0, 41), (0, 0, 0, 64), (0, 0, 0, 71), (0, 0, 0, 76), (0, 0, 0, 104)]

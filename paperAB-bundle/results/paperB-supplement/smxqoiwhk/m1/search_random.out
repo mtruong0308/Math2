@@ -1,0 +1,6 @@
+('done', ('A1', 'A1', 'A1', 'A1', 'A1', 'D5', 'D5'), 512, 8, 960, 512, {'fail': 99, 'split_candidate': 60, 'dup': 41}, [])
+('done', ('A1', 'A1', 'A1', 'A3', 'A3', 'D6'), 512, 8, 96, 512, {'split_candidate': 27, 'fail': 109, 'special_nonfull': 30, 'dup': 34}, [])
+('done', ('A1', 'A1', 'A1', 'D4', 'D4', 'D4'), 512, 8, 7776, 512, {'fail': 173, 'special_nonfull': 15, 'split_candidate': 11, 'dup': 1}, [])
+('done', ('A1', 'A1', 'A3', 'A3', 'A7'), 512, 8, 32, 512, {'split_candidate': 5, 'fail': 111, 'special_nonfull': 4, 'notdelta': 8, 'dup': 72}, [])
+('done', ('A1', 'A3', 'A3', 'A3', 'D5'), 512, 8, 96, 512, {'split_candidate': 13, 'fail': 122, 'special_nonfull': 12, 'dup': 53}, [])
+('done', ('A1', 'A3', 'A3', 'D4', 'D4'), 512, 8, 576, 512, {'fail': 105, 'special_nonfull': 22, 'split_candidate': 40, 'dup': 33}, [])

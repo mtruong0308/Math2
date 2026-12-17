@@ -1,0 +1,20 @@
+Syntax warning: Unbound global variable in work/ct_counts.gap:7
+  n := Sum([1..Length(irr)], i -> irr[i][1] * ind[i]);
+                                  ^^^
+Syntax warning: Unbound global variable in work/ct_counts.gap:7
+  n := Sum([1..Length(irr)], i -> irr[i][1] * ind[i]);
+                                              ^^^
+Syntax warning: Unbound global variable in work/ct_counts.gap:10
+  invclasses := Filtered([1..Length(orders)], i -> orders[i] = 2);
+                                                   ^^^^^^
+Syntax warning: Unbound global variable in work/ct_counts.gap:12
+  Print("  order2 sizes: ", List(invclasses, i -> sizes[i]), "\n");
+                                                  ^^^^^
+W(E6) size=51840 involutions_incl_id=892 order2_classes=4
+  order2 sizes: [ 45, 270, 36, 540 ]
+W(E7) size=2903040 involutions_incl_id=10208 order2_classes=9
+  order2 sizes: [ 63, 315, 945, 3780, 1, 63, 315, 945, 3780 ]
+W(A8) size=362880 involutions_incl_id=2620 order2_classes=4
+  order2 sizes: [ 378, 945, 36, 1260 ]
+W(A2) size=6 involutions_incl_id=4 order2_classes=1
+  order2 sizes: [ 3 ]

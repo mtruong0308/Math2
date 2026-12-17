@@ -1,0 +1,17 @@
+rank-17 ADE root systems of det 32: 17 (without E8: 13 )
+FULL CLASS: types=('A1', 'A1', 'A1', 'D14') roots=370 orbit=6 |Stab|=2 pi_nontrivial=True involution_nontrivial=True |O|=11426632984166400 h=('0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '0', '1/2')
+FULL CLASS: types=('A1', 'A1', 'A1', 'E7', 'E7') roots=258 orbit=3 |Stab|=4 pi_nontrivial=True involution_nontrivial=True |O|=269684519731200 h=('0', '1/2', '1/2', '0', '1/2', '0', '0', '1/2', '0', '1/2', '0', '1/2', '0', '0', '1/2', '0', '1/2')
+FULL CLASS: types=('A1', 'A1', 'D8', 'E7') roots=242 orbit=4 |Stab|=1 pi_nontrivial=False involution_nontrivial=False |O|=59929893273600 h=('0', '1/2', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '0', '1/2', '0', '0', '1/2', '0', '1/2')
+FULL CLASS: types=('A1', 'D10', 'D6') roots=242 orbit=4 |Stab|=1 pi_nontrivial=False involution_nontrivial=False |O|=85614133248000 h=('0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '0', '1/2')
+FULL CLASS: types=('A1', 'D10', 'D6') roots=242 orbit=2 |Stab|=2 pi_nontrivial=True involution_nontrivial=True |O|=171228266496000 h=('1/2', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '0', '1/2', '0', '0', '0', '0', '1/2', '1/2')
+FULL CLASS: types=('A1', 'D12', 'D4') roots=290 orbit=6 |Stab|=2 pi_nontrivial=True involution_nontrivial=True |O|=753404372582400 h=('0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '0', '1/2')
+FULL CLASS: types=('A1', 'D8', 'D8') roots=226 orbit=4 |Stab|=2 pi_nontrivial=False involution_nontrivial=False |O|=106542032486400 h=('0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '0', '1/2')
+FULL CLASS: types=('D4', 'D6', 'E7') roots=210 orbit=6 |Stab|=2 pi_nontrivial=True involution_nontrivial=True |O|=25684239974400 h=('1/2', '0', '0', '1/2', '1/2', '0', '1/2', '0', '1/2', '0', '0', '1/2', '0', '0', '1/2', '0', '1/2')
+SUMMARY det-32 rank-17 full-root classes: 8
+  non-surjective (pi trivial): 3
+  split surjective: 5
+  surjective non-split: 0
+All det-32 rank-17 root systems with an E8 factor have no full-root overlattice;
+such a lattice would be L_9 + E8 with rank-9 Delta_3^1, and both rank-9 classes split.
+wrote rank17_det32_classes.txt
+DET32 RANK17 SEARCH PASSED

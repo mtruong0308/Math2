@@ -1,0 +1,32 @@
+|W| 696729600 classes 112 inv classes 10 ord4 classes 14
+total involutions incl 1 in W: 199952
+inv class 0 |C| 696729600 sizeA 1 inv in C 199952 C-classes 10
+inv class 1 |C| 696729600 sizeA 1 inv in C 199952 C-classes 10
+inv class 2 |C| 5806080 sizeA 120 inv in C 20416 C-classes 20
+inv class 3 |C| 5806080 sizeA 120 inv in C 20416 C-classes 20
+inv class 4 |C| 221184 sizeA 3150 inv in C 5008 C-classes 35
+inv class 5 |C| 18432 sizeA 37800 inv in C 1472 C-classes 56
+inv class 6 |C| 18432 sizeA 37800 inv in C 1472 C-classes 56
+inv class 7 |C| 184320 sizeA 3780 inv in C 4272 C-classes 37
+inv class 8 |C| 184320 sizeA 3780 inv in C 4272 C-classes 37
+inv class 9 |C| 6144 sizeA 113400 inv in C 688 C-classes 46
+r order<=2: hom count 242673664 orbits 327
+ord4 class 0 |C| 46080 sizeA 15120 valid B 1360 C-orbits 5 orbs [720, 360, 120, 120, 40] ok1/2 True True
+ord4 class 1 |C| 4608 sizeA 151200 valid B 800 C-orbits 36 orbs [36, 72, 12, 72, 36, 12, 36, 72, 6, 12, 12, 72, 36, 2, 12, 6, 12, 2, 18, 36, 6, 36, 18, 6, 18, 36, 6, 36, 18, 6, 6, 12, 2, 12, 6, 2] ok1/2 True True
+ord4 class 2 |C| 1536 sizeA 453600 valid B 384 C-orbits 20 orbs [48, 48, 12, 12, 12, 12, 12, 12, 12, 12, 48, 48, 12, 12, 12, 12, 12, 12, 12, 12] ok1/2 True True
+ord4 class 3 |C| 1536 sizeA 453600 valid B 384 C-orbits 20 orbs [12, 12, 12, 12, 48, 48, 12, 12, 12, 12, 12, 12, 12, 12, 48, 48, 12, 12, 12, 12] ok1/2 True True
+ord4 class 4 |C| 128 sizeA 5443200 valid B 72 C-orbits 11 orbs [4, 8, 8, 8, 8, 8, 8, 8, 4, 4, 4] ok1/2 True True
+ord4 class 5 |C| 1024 sizeA 680400 valid B 368 C-orbits 39 orbs [8, 8, 4, 8, 16, 4, 8, 8, 16, 32, 8, 4, 4, 8, 8, 4, 8, 32, 16, 16, 16, 4, 8, 8, 16, 8, 8, 4, 8, 16, 4, 8, 8, 8, 4, 4, 8, 4, 4] ok1/2 True True
+ord4 class 6 |C| 256 sizeA 2721600 valid B 160 C-orbits 44 orbs [4, 4, 4, 4, 4, 4, 4, 4, 2, 4, 4, 4, 2, 4, 2, 4, 2, 4, 4, 4, 4, 4, 4, 4, 2, 8, 2, 2, 2, 8, 8, 8, 2, 4, 2, 4, 2, 4, 2, 4, 2, 2, 2, 2] ok1/2 True True
+ord4 class 7 |C| 18432 sizeA 37800 valid B 1296 C-orbits 10 orbs [576, 96, 72, 144, 144, 72, 72, 12, 96, 12] ok1/2 True True
+ord4 class 8 |C| 18432 sizeA 37800 valid B 1296 C-orbits 10 orbs [96, 576, 72, 144, 144, 72, 12, 72, 96, 12] ok1/2 True True
+ord4 class 9 |C| 768 sizeA 907200 valid B 224 C-orbits 12 orbs [24, 24, 24, 24, 8, 8, 24, 24, 24, 24, 8, 8] ok1/2 True True
+ord4 class 10 |C| 15360 sizeA 45360 valid B 1248 C-orbits 24 orbs [120, 40, 120, 120, 120, 120, 120, 20, 120, 40, 40, 20, 10, 40, 20, 120, 20, 10, 2, 2, 10, 10, 2, 2] ok1/2 True True
+ord4 class 11 |C| 15360 sizeA 45360 valid B 1248 C-orbits 24 orbs [120, 120, 120, 120, 120, 120, 40, 120, 120, 40, 40, 10, 40, 20, 10, 20, 20, 2, 2, 20, 10, 10, 2, 2] ok1/2 True True
+ord4 class 12 |C| 768 sizeA 907200 valid B 320 C-orbits 48 orbs [12, 12, 12, 6, 6, 12, 2, 12, 6, 6, 12, 12, 12, 2, 6, 6, 2, 12, 12, 6, 6, 12, 6, 6, 2, 12, 2, 2, 12, 6, 6, 2, 12, 12, 2, 6, 6, 2, 2, 12, 6, 6, 2, 2, 2, 2, 2, 2] ok1/2 True True
+ord4 class 13 |C| 768 sizeA 907200 valid B 320 C-orbits 48 orbs [12, 12, 6, 6, 12, 12, 2, 6, 6, 12, 12, 12, 2, 6, 6, 12, 2, 12, 6, 6, 12, 6, 6, 12, 2, 12, 2, 2, 6, 6, 12, 2, 12, 2, 6, 6, 12, 2, 2, 6, 6, 12, 2, 2, 2, 2, 2, 2] ok1/2 True True
+r order4: hom count 2562658560 orbits 351
+TOTAL |Hom(D8,W(E8))| = 2805332224
+TOTAL W(E8)-conjugacy classes = 678
+A2+A2+E8 sections = 168319933440
+A2+A2+E8 classes = 2712

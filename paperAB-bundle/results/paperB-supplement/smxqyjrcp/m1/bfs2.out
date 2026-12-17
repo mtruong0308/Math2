@@ -1,0 +1,18 @@
+start (542, 92052, ((1, 2), (6, 60), (8, 240), (8, 240)), 8, 23)
+[0.8s] NEW #1 from 0: roots=214 norm4=85732 Rdet=192 rank=21
+[1.5s] NEW #2 from 1: roots=94 norm4=85012 Rdet=11250 rank=21
+[2.1s] NEW #3 from 2: roots=46 norm4=65012 Rdet=10368 rank=16
+[2.8s] NEW #4 from 3: roots=38 norm4=65092 Rdet=10368 rank=15
+[3.4s] NEW #5 from 4: roots=34 norm4=65068 Rdet=6912 rank=14
+[4.0s] NEW #6 from 5: roots=46 norm4=64884 Rdet=10368 rank=16
+[69.0s] NEW #7 from 6: roots=38 norm4=64964 Rdet=10368 rank=15
+[69.7s] NEW #8 from 7: roots=30 norm4=65172 Rdet=4608 rank=13
+[70.3s] NEW #9 from 8: roots=42 norm4=64988 Rdet=6912 rank=15
+[70.9s] NEW #10 from 9: roots=54 norm4=64804 Rdet=4608 rank=16
+[71.5s] NEW #11 from 10: roots=58 norm4=64700 Rdet=6912 rank=17
+[72.1s] NEW #12 from 11: roots=54 norm4=64804 Rdet=12960 rank=17
+[97.1s] NEW #13 from 12: roots=42 norm4=64988 Rdet=15552 rank=16
+[97.7s] NEW #14 from 13: roots=46 norm4=65012 Rdet=32768 rank=17
+[104.0s] NEW #15 from 14: roots=62 norm4=64724 Rdet=5760 rank=17
+[145.5s] NEW #16 from 15: roots=62 norm4=64596 Rdet=32768 rank=19
+[149.4s] NEW #17 from 16: roots=26 norm4=65148 Rdet=3072 rank=12

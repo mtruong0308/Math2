@@ -1,0 +1,16 @@
+Verifying 92 full-root rank-23 classes (det R <= 512)...
+  all 92 records verified (Gram, det 8, Delta_3^2, root count/full-root, sections/non-surjectivity).
+  m=1: 6 classes, statuses {'split': 6}, sum 1/|O| = 391050691/3818664606301630112150323200000
+  m=2: 23 classes, statuses {'split': 15, 'non_surjective': 8}, sum 1/|O| = 592422163/11571710928186757915607040000
+  m=3: 1 classes, statuses {'split': 1}, sum 1/|O| = 1/590042760719892480000
+  m=4: 32 classes, statuses {'split': 19, 'non_surjective': 13}, sum 1/|O| = 953131/79612734284050622054400
+  m=6: 3 classes, statuses {'split': 3}, sum 1/|O| = 2903/590042760719892480000
+  m=8: 27 classes, statuses {'split': 18, 'non_surjective': 9}, sum 1/|O| = 325667/292521804394659840000
+total mass of full-root det<=512 classes: 4316059147606501/3818664606301630112150323200000 = 1.130253529069838e-15
+fraction of genus mass: 7.161530683881299e-10
+Verifying E8-containing rank-23 classes...
+  all 9 E8-containing classes verified; root counts distinct: [414, 422, 430, 446, 478, 494, 510, 542, 606]
+sum 1/|O| over 9 E8-containing classes: 3773551/268692978208670849433600000 1.4044099794336293e-20
+union mass fullroot(det<=512) + E8(A13+K) class: 332005758841657/293743431253971547088486400000 1.1302576449942934e-15 fraction 7.161556763268375e-10
+CERTIFICATE OK
+time_seconds 196.09

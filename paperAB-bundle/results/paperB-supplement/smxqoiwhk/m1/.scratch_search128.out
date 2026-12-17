@@ -1,0 +1,841 @@
+num types 46
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') m 4 |Out| 5040 H_order 4 stab 48 acttriv False invol 10 nroots 302 Rroots 254 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+  done ('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'E8') iso subs of order 4 : 105
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 190 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 190 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 190 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 190 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 190 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 190 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 190 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 190 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 190 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 190 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 190 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 190 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 190 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 190 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 190 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 8 acttriv False invol 2 nroots 206 Rroots 190 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'A1', 'D10') m 4 |Out| 240 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 190 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+  done ('A1', 'A1', 'A1', 'A1', 'A1', 'D10') iso subs of order 4 : 105
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 6 acttriv True invol 0 nroots 254 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 6 acttriv True invol 0 nroots 254 Rroots 158 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 6 acttriv True invol 0 nroots 254 Rroots 158 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 6 acttriv True invol 0 nroots 254 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 6 acttriv True invol 0 nroots 254 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 6 acttriv True invol 0 nroots 254 Rroots 158 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 6 acttriv True invol 0 nroots 254 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 16 acttriv False invol 6 nroots 238 Rroots 158 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 6 acttriv True invol 0 nroots 254 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 6 acttriv True invol 0 nroots 254 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 16 acttriv False invol 6 nroots 238 Rroots 158 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 16 acttriv False invol 6 nroots 238 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 6 acttriv True invol 0 nroots 254 Rroots 158 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 6 acttriv True invol 0 nroots 254 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 6 acttriv True invol 0 nroots 254 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 6 acttriv True invol 0 nroots 254 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 16 acttriv False invol 6 nroots 238 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 16 acttriv False invol 6 nroots 238 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 16 acttriv False invol 6 nroots 238 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 16 acttriv False invol 6 nroots 238 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 6 acttriv True invol 0 nroots 254 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 6 acttriv True invol 0 nroots 254 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 6 acttriv True invol 0 nroots 254 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 6 acttriv True invol 0 nroots 254 Rroots 158 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 6 acttriv True invol 0 nroots 254 Rroots 158 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 6 acttriv True invol 0 nroots 254 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 6 acttriv True invol 0 nroots 254 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 16 acttriv False invol 6 nroots 238 Rroots 158 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 6 acttriv True invol 0 nroots 254 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 6 acttriv True invol 0 nroots 254 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 6 acttriv True invol 0 nroots 254 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 6 acttriv True invol 0 nroots 254 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 16 acttriv False invol 6 nroots 238 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 158 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'A1', 'D4', 'E7') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 158 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+  done ('A1', 'A1', 'A1', 'A1', 'D4', 'E7') iso subs of order 4 : 105
+  done ('A1', 'A1', 'A1', 'A2', 'A2', 'E8') iso subs of order 3 : 0
+('A1', 'A1', 'A1', 'A3', 'D9') m 4 |Out| 24 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 162 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A3', 'D9') m 4 |Out| 24 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 162 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A3', 'D9') m 4 |Out| 24 H_order 4 stab 8 acttriv False invol 4 nroots 366 Rroots 162 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'A3', 'D9') m 4 |Out| 24 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 162 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A3', 'D9') m 4 |Out| 24 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 162 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A3', 'D9') m 4 |Out| 24 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 162 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'A3', 'D9') m 4 |Out| 24 H_order 4 stab 8 acttriv False invol 4 nroots 366 Rroots 162 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'A3', 'D9') m 4 |Out| 24 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 162 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'A3', 'D9') m 4 |Out| 24 H_order 4 stab 8 acttriv False invol 4 nroots 366 Rroots 162 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+  done ('A1', 'A1', 'A1', 'A3', 'D9') iso subs of order 4 : 9
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 8 acttriv False invol 4 nroots 366 Rroots 142 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 142 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 142 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 8 acttriv False invol 4 nroots 366 Rroots 142 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 142 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 12 acttriv False invol 4 nroots 238 Rroots 142 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 8 acttriv False invol 4 nroots 366 Rroots 142 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 8 acttriv False invol 4 nroots 366 Rroots 142 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 142 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 142 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 12 acttriv False invol 4 nroots 238 Rroots 142 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 8 acttriv False invol 4 nroots 366 Rroots 142 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 142 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 8 acttriv False invol 4 nroots 366 Rroots 142 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 12 acttriv False invol 4 nroots 238 Rroots 142 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 12 acttriv False invol 4 nroots 238 Rroots 142 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 142 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 142 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 142 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 142 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 142 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 142 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 142 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 8 acttriv False invol 4 nroots 366 Rroots 142 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 12 acttriv False invol 4 nroots 238 Rroots 142 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 142 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 142 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 12 acttriv False invol 4 nroots 238 Rroots 142 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 142 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 142 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 142 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 142 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 142 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 142 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 142 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 142 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 142 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 8 acttriv False invol 4 nroots 366 Rroots 142 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 142 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 142 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 8 acttriv False invol 4 nroots 366 Rroots 142 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 142 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 142 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 142 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 142 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D4', 'D8') m 4 |Out| 72 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 142 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+  done ('A1', 'A1', 'A1', 'D4', 'D8') iso subs of order 4 : 105
+('A1', 'A1', 'A1', 'D4', 'E8') m 2 |Out| 36 H_order 2 stab 4 acttriv False invol 2 nroots 302 Rroots 270 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'D4', 'E8') m 2 |Out| 36 H_order 2 stab 4 acttriv False invol 2 nroots 302 Rroots 270 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'D4', 'E8') m 2 |Out| 36 H_order 2 stab 4 acttriv False invol 2 nroots 302 Rroots 270 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'D4', 'E8') m 2 |Out| 36 H_order 2 stab 4 acttriv False invol 2 nroots 302 Rroots 270 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'D4', 'E8') m 2 |Out| 36 H_order 2 stab 4 acttriv False invol 2 nroots 302 Rroots 270 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'D4', 'E8') m 2 |Out| 36 H_order 2 stab 4 acttriv False invol 2 nroots 302 Rroots 270 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'D4', 'E8') m 2 |Out| 36 H_order 2 stab 4 acttriv False invol 2 nroots 302 Rroots 270 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'D4', 'E8') m 2 |Out| 36 H_order 2 stab 4 acttriv False invol 2 nroots 302 Rroots 270 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'D4', 'E8') m 2 |Out| 36 H_order 2 stab 4 acttriv False invol 2 nroots 302 Rroots 270 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+  done ('A1', 'A1', 'A1', 'D4', 'E8') iso subs of order 2 : 9
+('A1', 'A1', 'A1', 'D5', 'D7') m 4 |Out| 24 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 130 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D5', 'D7') m 4 |Out| 24 H_order 4 stab 8 acttriv False invol 4 nroots 366 Rroots 130 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D5', 'D7') m 4 |Out| 24 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 130 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D5', 'D7') m 4 |Out| 24 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 130 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D5', 'D7') m 4 |Out| 24 H_order 4 stab 8 acttriv False invol 4 nroots 366 Rroots 130 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'D5', 'D7') m 4 |Out| 24 H_order 4 stab 8 acttriv False invol 4 nroots 366 Rroots 130 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D5', 'D7') m 4 |Out| 24 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 130 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D5', 'D7') m 4 |Out| 24 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 130 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D5', 'D7') m 4 |Out| 24 H_order 4 stab 4 acttriv False invol 2 nroots 270 Rroots 130 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+  done ('A1', 'A1', 'A1', 'D5', 'D7') iso subs of order 4 : 9
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 4 acttriv False invol 2 nroots 238 Rroots 126 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 190 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 254 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 254 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 8 acttriv False invol 4 nroots 270 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 254 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 4 acttriv False invol 2 nroots 238 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 254 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 190 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 190 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 190 Rroots 126 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 8 acttriv False invol 4 nroots 270 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 4 acttriv False invol 2 nroots 238 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 190 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 254 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 190 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 254 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 190 Rroots 126 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 126 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 190 Rroots 126 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 254 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 126 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 8 acttriv False invol 4 nroots 270 Rroots 126 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 4 acttriv False invol 2 nroots 238 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 190 Rroots 126 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 126 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 254 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 254 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 190 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 4 acttriv False invol 2 nroots 238 Rroots 126 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 190 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 126 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 254 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 254 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 190 Rroots 126 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 254 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 190 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 190 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 254 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 254 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 4 acttriv False invol 2 nroots 238 Rroots 126 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 254 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 126 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 126 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 8 acttriv False invol 4 nroots 270 Rroots 126 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 254 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 190 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 190 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 254 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 190 Rroots 126 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 254 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 4 acttriv False invol 2 nroots 238 Rroots 126 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 190 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 190 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 4 acttriv False invol 2 nroots 238 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 254 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 8 acttriv False invol 4 nroots 270 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 190 Rroots 126 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 254 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 190 Rroots 126 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 190 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 126 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 190 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 190 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 4 acttriv False invol 2 nroots 238 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 126 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 4 acttriv False invol 2 nroots 238 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 254 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 4 acttriv False invol 2 nroots 238 Rroots 126 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 254 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 254 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 126 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 8 acttriv False invol 4 nroots 270 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv False invol 1 nroots 254 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 4 acttriv False invol 2 nroots 238 Rroots 126 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 126 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A1', 'D6', 'D6') m 4 |Out| 48 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 126 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+  done ('A1', 'A1', 'A1', 'D6', 'D6') iso subs of order 4 : 105
+('A1', 'A1', 'A1', 'D12') m 2 |Out| 12 H_order 2 stab 4 acttriv False invol 2 nroots 366 Rroots 270 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'D12') m 2 |Out| 12 H_order 2 stab 2 acttriv False invol 1 nroots 270 Rroots 270 full True qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A1', 'A1', 'D12') m 2 |Out| 12 H_order 2 stab 2 acttriv False invol 1 nroots 270 Rroots 270 full True qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D12') m 2 |Out| 12 H_order 2 stab 4 acttriv False invol 2 nroots 366 Rroots 270 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D12') m 2 |Out| 12 H_order 2 stab 2 acttriv False invol 1 nroots 270 Rroots 270 full True qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D12') m 2 |Out| 12 H_order 2 stab 4 acttriv False invol 2 nroots 366 Rroots 270 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D12') m 2 |Out| 12 H_order 2 stab 2 acttriv False invol 1 nroots 270 Rroots 270 full True qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D12') m 2 |Out| 12 H_order 2 stab 2 acttriv False invol 1 nroots 270 Rroots 270 full True qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A1', 'D12') m 2 |Out| 12 H_order 2 stab 2 acttriv False invol 1 nroots 270 Rroots 270 full True qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+  done ('A1', 'A1', 'A1', 'D12') iso subs of order 2 : 9
+  done ('A1', 'A1', 'A1', 'E6', 'E6') iso subs of order 3 : 0
+('A1', 'A1', 'A3', 'A3', 'E7') m 4 |Out| 16 H_order 4 stab 8 acttriv False invol 2 nroots 302 Rroots 154 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A3', 'A3', 'E7') m 4 |Out| 16 H_order 4 stab 4 acttriv True invol 0 nroots 254 Rroots 154 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A3', 'A3', 'E7') m 4 |Out| 16 H_order 4 stab 4 acttriv True invol 0 nroots 254 Rroots 154 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A3', 'A3', 'E7') m 4 |Out| 16 H_order 4 stab 8 acttriv False invol 2 nroots 302 Rroots 154 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A3', 'A3', 'E7') m 4 |Out| 16 H_order 4 stab 8 acttriv False invol 4 nroots 190 Rroots 154 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A3', 'A3', 'E7') m 4 |Out| 16 H_order 4 stab 8 acttriv False invol 4 nroots 190 Rroots 154 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A3', 'A3', 'E7') m 4 |Out| 16 H_order 4 stab 4 acttriv True invol 0 nroots 254 Rroots 154 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A3', 'A3', 'E7') m 4 |Out| 16 H_order 4 stab 16 acttriv False invol 6 nroots 238 Rroots 154 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'A3', 'A3', 'E7') m 4 |Out| 16 H_order 4 stab 4 acttriv True invol 0 nroots 254 Rroots 154 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+  done ('A1', 'A1', 'A3', 'A3', 'E7') iso subs of order 4 : 9
+('A1', 'A1', 'A7', 'D6') m 4 |Out| 8 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 120 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A7', 'D6') m 4 |Out| 8 H_order 4 stab 8 acttriv False invol 4 nroots 238 Rroots 120 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A7', 'D6') m 4 |Out| 8 H_order 4 stab 2 acttriv True invol 0 nroots 254 Rroots 120 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A7', 'D6') m 4 |Out| 8 H_order 4 stab 2 acttriv True invol 0 nroots 254 Rroots 120 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A7', 'D6') m 4 |Out| 8 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 120 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A7', 'D6') m 4 |Out| 8 H_order 4 stab 2 acttriv True invol 0 nroots 254 Rroots 120 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'A7', 'D6') m 4 |Out| 8 H_order 4 stab 2 acttriv True invol 0 nroots 254 Rroots 120 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A7', 'D6') m 4 |Out| 8 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 120 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'A7', 'D6') m 4 |Out| 8 H_order 4 stab 4 acttriv False invol 2 nroots 190 Rroots 120 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+  done ('A1', 'A1', 'A7', 'D6') iso subs of order 4 : 17
+('A1', 'A1', 'D6', 'E7') m 2 |Out| 4 H_order 2 stab 2 acttriv False invol 1 nroots 302 Rroots 190 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A1', 'D6', 'E7') m 2 |Out| 4 H_order 2 stab 2 acttriv False invol 1 nroots 190 Rroots 190 full True qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A1', 'D6', 'E7') m 2 |Out| 4 H_order 2 stab 2 acttriv False invol 1 nroots 190 Rroots 190 full True qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A1', 'D6', 'E7') m 2 |Out| 4 H_order 2 stab 4 acttriv False invol 2 nroots 238 Rroots 190 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'D6', 'E7') m 2 |Out| 4 H_order 2 stab 1 acttriv True invol 0 nroots 254 Rroots 190 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'D6', 'E7') m 2 |Out| 4 H_order 2 stab 1 acttriv True invol 0 nroots 254 Rroots 190 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'D6', 'E7') m 2 |Out| 4 H_order 2 stab 1 acttriv True invol 0 nroots 254 Rroots 190 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'D6', 'E7') m 2 |Out| 4 H_order 2 stab 2 acttriv False invol 1 nroots 302 Rroots 190 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A1', 'D6', 'E7') m 2 |Out| 4 H_order 2 stab 1 acttriv True invol 0 nroots 254 Rroots 190 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+  done ('A1', 'A1', 'D6', 'E7') iso subs of order 2 : 9
+  done ('A1', 'A2', 'A2', 'D10') iso subs of order 3 : 0
+('A1', 'A2', 'A5', 'E7') m 3 |Out| 4 H_order 3 stab 2 acttriv True invol 0 nroots 254 Rroots 164 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A2', 'A5', 'E7') m 3 |Out| 4 H_order 3 stab 2 acttriv True invol 0 nroots 254 Rroots 164 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+  done ('A1', 'A2', 'A5', 'E7') iso subs of order 3 : 2
+('A1', 'A2', 'D6', 'E6') m 3 |Out| 8 H_order 3 stab 4 acttriv False invol 2 nroots 302 Rroots 140 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A2', 'D6', 'E6') m 3 |Out| 8 H_order 3 stab 4 acttriv False invol 2 nroots 302 Rroots 140 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+  done ('A1', 'A2', 'D6', 'E6') iso subs of order 3 : 2
+('A1', 'A3', 'A3', 'D8') m 4 |Out| 16 H_order 4 stab 8 acttriv False invol 4 nroots 238 Rroots 138 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A3', 'A3', 'D8') m 4 |Out| 16 H_order 4 stab 8 acttriv False invol 2 nroots 302 Rroots 138 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A3', 'A3', 'D8') m 4 |Out| 16 H_order 4 stab 8 acttriv False invol 4 nroots 238 Rroots 138 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A3', 'A3', 'D8') m 4 |Out| 16 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 138 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A3', 'A3', 'D8') m 4 |Out| 16 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 138 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A3', 'A3', 'D8') m 4 |Out| 16 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 138 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A3', 'A3', 'D8') m 4 |Out| 16 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 138 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A3', 'A3', 'D8') m 4 |Out| 16 H_order 4 stab 8 acttriv False invol 2 nroots 302 Rroots 138 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A3', 'A3', 'D8') m 4 |Out| 16 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 138 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+  done ('A1', 'A3', 'A3', 'D8') iso subs of order 4 : 9
+('A1', 'A3', 'A3', 'E8') m 2 |Out| 8 H_order 2 stab 8 acttriv False invol 2 nroots 302 Rroots 266 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+  done ('A1', 'A3', 'A3', 'E8') iso subs of order 2 : 1
+('A1', 'A3', 'D4', 'D7') m 4 |Out| 24 H_order 4 stab 8 acttriv False invol 4 nroots 366 Rroots 122 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A3', 'D4', 'D7') m 4 |Out| 24 H_order 4 stab 8 acttriv False invol 4 nroots 366 Rroots 122 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A3', 'D4', 'D7') m 4 |Out| 24 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 122 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A3', 'D4', 'D7') m 4 |Out| 24 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 122 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A3', 'D4', 'D7') m 4 |Out| 24 H_order 4 stab 8 acttriv False invol 4 nroots 366 Rroots 122 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A3', 'D4', 'D7') m 4 |Out| 24 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 122 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A3', 'D4', 'D7') m 4 |Out| 24 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 122 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'A3', 'D4', 'D7') m 4 |Out| 24 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 122 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A3', 'D4', 'D7') m 4 |Out| 24 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 122 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+  done ('A1', 'A3', 'D4', 'D7') iso subs of order 4 : 9
+('A1', 'A3', 'D5', 'D6') m 4 |Out| 8 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 114 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'A3', 'D5', 'D6') m 4 |Out| 8 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 114 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A3', 'D5', 'D6') m 4 |Out| 8 H_order 4 stab 8 acttriv False invol 4 nroots 366 Rroots 114 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'A3', 'D5', 'D6') m 4 |Out| 8 H_order 4 stab 4 acttriv False invol 2 nroots 238 Rroots 114 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A3', 'D5', 'D6') m 4 |Out| 8 H_order 4 stab 4 acttriv False invol 2 nroots 238 Rroots 114 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'A3', 'D5', 'D6') m 4 |Out| 8 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 114 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A3', 'D5', 'D6') m 4 |Out| 8 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 114 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A3', 'D5', 'D6') m 4 |Out| 8 H_order 4 stab 2 acttriv True invol 0 nroots 174 Rroots 114 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'A3', 'D5', 'D6') m 4 |Out| 8 H_order 4 stab 4 acttriv False invol 2 nroots 302 Rroots 114 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+  done ('A1', 'A3', 'D5', 'D6') iso subs of order 4 : 9
+('A1', 'A3', 'D11') m 2 |Out| 4 H_order 2 stab 4 acttriv False invol 2 nroots 366 Rroots 234 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+  done ('A1', 'A3', 'D11') iso subs of order 2 : 1
+('A1', 'A7', 'A7') m 4 |Out| 8 H_order 4 stab 8 acttriv False invol 2 nroots 254 Rroots 114 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+  done ('A1', 'A7', 'A7') iso subs of order 4 : 5
+('A1', 'A7', 'E7') m 2 |Out| 2 H_order 2 stab 2 acttriv True invol 0 nroots 254 Rroots 184 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+  done ('A1', 'A7', 'E7') iso subs of order 2 : 3
+('A1', 'A8', 'D6') m 3 |Out| 4 H_order 3 stab 4 acttriv False invol 2 nroots 302 Rroots 134 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+  done ('A1', 'A8', 'D6') iso subs of order 3 : 1
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 8 acttriv False invol 2 nroots 238 Rroots 110 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 8 acttriv False invol 2 nroots 238 Rroots 110 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 110 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 8 acttriv False invol 2 nroots 238 Rroots 110 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 24 acttriv False invol 8 nroots 302 Rroots 110 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 110 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 8 acttriv False invol 2 nroots 238 Rroots 110 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 8 acttriv False invol 2 nroots 238 Rroots 110 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 24 acttriv False invol 8 nroots 302 Rroots 110 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 8 acttriv False invol 2 nroots 238 Rroots 110 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 8 acttriv False invol 2 nroots 238 Rroots 110 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 24 acttriv False invol 8 nroots 302 Rroots 110 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 8 acttriv False invol 2 nroots 238 Rroots 110 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 110 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 110 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 24 acttriv False invol 8 nroots 302 Rroots 110 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 8 acttriv False invol 2 nroots 238 Rroots 110 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 8 acttriv False invol 2 nroots 238 Rroots 110 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 8 acttriv False invol 2 nroots 238 Rroots 110 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 110 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 8 acttriv False invol 2 nroots 238 Rroots 110 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 110 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 8 acttriv False invol 2 nroots 238 Rroots 110 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 24 acttriv False invol 8 nroots 302 Rroots 110 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 110 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 8 acttriv False invol 2 nroots 238 Rroots 110 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 8 acttriv False invol 2 nroots 238 Rroots 110 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 8 acttriv False invol 2 nroots 238 Rroots 110 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 110 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 8 acttriv False invol 2 nroots 238 Rroots 110 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 8 acttriv False invol 2 nroots 238 Rroots 110 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 110 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/2: 1, 1/4: 1, 3/4: 3}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv False invol 2 nroots 206 Rroots 110 full False qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 24 acttriv False invol 8 nroots 302 Rroots 110 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D4', 'D6') m 4 |Out| 144 H_order 4 stab 4 acttriv True invol 0 nroots 174 Rroots 110 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+  done ('A1', 'D4', 'D4', 'D6') iso subs of order 4 : 105
+('A1', 'D4', 'D5', 'D5') m 4 |Out| 48 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 106 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'D4', 'D5', 'D5') m 4 |Out| 48 H_order 4 stab 8 acttriv False invol 4 nroots 206 Rroots 106 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D5', 'D5') m 4 |Out| 48 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 106 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'D4', 'D5', 'D5') m 4 |Out| 48 H_order 4 stab 8 acttriv False invol 4 nroots 206 Rroots 106 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D5', 'D5') m 4 |Out| 48 H_order 4 stab 8 acttriv False invol 4 nroots 206 Rroots 106 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D4', 'D5', 'D5') m 4 |Out| 48 H_order 4 stab 8 acttriv False invol 4 nroots 206 Rroots 106 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'D4', 'D5', 'D5') m 4 |Out| 48 H_order 4 stab 16 acttriv False invol 6 nroots 366 Rroots 106 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'D4', 'D5', 'D5') m 4 |Out| 48 H_order 4 stab 8 acttriv False invol 4 nroots 206 Rroots 106 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'D4', 'D5', 'D5') m 4 |Out| 48 H_order 4 stab 8 acttriv False invol 4 nroots 206 Rroots 106 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+  done ('A1', 'D4', 'D5', 'D5') iso subs of order 4 : 9
+('A1', 'D4', 'D10') m 2 |Out| 12 H_order 2 stab 4 acttriv False invol 2 nroots 366 Rroots 206 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'D4', 'D10') m 2 |Out| 12 H_order 2 stab 2 acttriv False invol 1 nroots 206 Rroots 206 full True qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'D4', 'D10') m 2 |Out| 12 H_order 2 stab 2 acttriv False invol 1 nroots 206 Rroots 206 full True qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'D4', 'D10') m 2 |Out| 12 H_order 2 stab 2 acttriv False invol 1 nroots 206 Rroots 206 full True qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'D4', 'D10') m 2 |Out| 12 H_order 2 stab 2 acttriv False invol 1 nroots 206 Rroots 206 full True qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+('A1', 'D4', 'D10') m 2 |Out| 12 H_order 2 stab 2 acttriv False invol 1 nroots 206 Rroots 206 full True qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'D4', 'D10') m 2 |Out| 12 H_order 2 stab 2 acttriv False invol 1 nroots 206 Rroots 206 full True qd {0: 3, 1/4: 1, 1/2: 1, 3/4: 3}
+('A1', 'D4', 'D10') m 2 |Out| 12 H_order 2 stab 4 acttriv False invol 2 nroots 366 Rroots 206 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'D4', 'D10') m 2 |Out| 12 H_order 2 stab 4 acttriv False invol 2 nroots 366 Rroots 206 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+  done ('A1', 'D4', 'D10') iso subs of order 2 : 9
+('A1', 'D5', 'D9') m 2 |Out| 4 H_order 2 stab 4 acttriv False invol 2 nroots 366 Rroots 186 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+  done ('A1', 'D5', 'D9') iso subs of order 2 : 1
+('A1', 'D6', 'D8') m 2 |Out| 4 H_order 2 stab 2 acttriv False invol 1 nroots 238 Rroots 174 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'D6', 'D8') m 2 |Out| 4 H_order 2 stab 2 acttriv False invol 1 nroots 302 Rroots 174 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'D6', 'D8') m 2 |Out| 4 H_order 2 stab 2 acttriv False invol 1 nroots 238 Rroots 174 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'D6', 'D8') m 2 |Out| 4 H_order 2 stab 1 acttriv True invol 0 nroots 174 Rroots 174 full True qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D6', 'D8') m 2 |Out| 4 H_order 2 stab 2 acttriv False invol 1 nroots 302 Rroots 174 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A1', 'D6', 'D8') m 2 |Out| 4 H_order 2 stab 1 acttriv True invol 0 nroots 174 Rroots 174 full True qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D6', 'D8') m 2 |Out| 4 H_order 2 stab 1 acttriv True invol 0 nroots 174 Rroots 174 full True qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('A1', 'D6', 'D8') m 2 |Out| 4 H_order 2 stab 4 acttriv False invol 2 nroots 366 Rroots 174 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+('A1', 'D6', 'D8') m 2 |Out| 4 H_order 2 stab 1 acttriv True invol 0 nroots 174 Rroots 174 full True qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+  done ('A1', 'D6', 'D8') iso subs of order 2 : 9
+('A1', 'D6', 'E8') m 1 |Out| 2 H_order 1 stab 2 acttriv False invol 1 nroots 302 Rroots 302 full True qd {0: 3, 1/4: 1, 3/4: 3, 1/2: 1}
+  done ('A1', 'D6', 'E8') iso subs of order 1 : 1
+('A1', 'D7', 'D7') m 2 |Out| 8 H_order 2 stab 8 acttriv False invol 2 nroots 366 Rroots 170 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+  done ('A1', 'D7', 'D7') iso subs of order 2 : 1
+('A1', 'D14') m 1 |Out| 2 H_order 1 stab 2 acttriv False invol 1 nroots 366 Rroots 366 full True qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+  done ('A1', 'D14') iso subs of order 1 : 1
+('A1', 'E7', 'E7') m 1 |Out| 2 H_order 1 stab 2 acttriv False invol 1 nroots 254 Rroots 254 full True qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+  done ('A1', 'E7', 'E7') iso subs of order 1 : 1
+  done ('A2', 'A2', 'D4', 'E7') iso subs of order 3 : 0
+('A2', 'A5', 'D8') m 3 |Out| 8 H_order 3 stab 4 acttriv False invol 2 nroots 238 Rroots 148 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A2', 'A5', 'D8') m 3 |Out| 8 H_order 3 stab 4 acttriv False invol 2 nroots 238 Rroots 148 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+  done ('A2', 'A5', 'D8') iso subs of order 3 : 2
+  done ('A2', 'A7', 'E6') iso subs of order 3 : 2
+('A3', 'A7', 'D5') m 4 |Out| 8 H_order 4 stab 8 acttriv False invol 4 nroots 238 Rroots 108 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+  done ('A3', 'A7', 'D5') iso subs of order 4 : 5
+('A3', 'D5', 'E7') m 2 |Out| 4 H_order 2 stab 4 acttriv False invol 2 nroots 238 Rroots 178 full False qd {0: 3, 1/2: 1, 3/4: 3, 1/4: 1}
+  done ('A3', 'D5', 'E7') iso subs of order 2 : 1
+  done ('A5', 'D4', 'E6') iso subs of order 3 : 0
+  done ('A7', 'A8') iso subs of order 3 : 1
+('A7', 'D4', 'D4') m 4 |Out| 144 H_order 4 stab 16 acttriv False invol 4 nroots 238 Rroots 104 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A7', 'D4', 'D4') m 4 |Out| 144 H_order 4 stab 16 acttriv False invol 4 nroots 238 Rroots 104 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A7', 'D4', 'D4') m 4 |Out| 144 H_order 4 stab 16 acttriv False invol 4 nroots 238 Rroots 104 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A7', 'D4', 'D4') m 4 |Out| 144 H_order 4 stab 16 acttriv False invol 4 nroots 238 Rroots 104 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A7', 'D4', 'D4') m 4 |Out| 144 H_order 4 stab 16 acttriv False invol 4 nroots 238 Rroots 104 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A7', 'D4', 'D4') m 4 |Out| 144 H_order 4 stab 16 acttriv False invol 4 nroots 238 Rroots 104 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A7', 'D4', 'D4') m 4 |Out| 144 H_order 4 stab 16 acttriv False invol 4 nroots 238 Rroots 104 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A7', 'D4', 'D4') m 4 |Out| 144 H_order 4 stab 16 acttriv False invol 4 nroots 238 Rroots 104 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('A7', 'D4', 'D4') m 4 |Out| 144 H_order 4 stab 16 acttriv False invol 4 nroots 238 Rroots 104 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+  done ('A7', 'D4', 'D4') iso subs of order 4 : 33
+('A7', 'D8') m 2 |Out| 4 H_order 2 stab 4 acttriv False invol 2 nroots 238 Rroots 168 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+  done ('A7', 'D8') iso subs of order 2 : 5
+  done ('A7', 'E8') iso subs of order 1 : 1
+('D4', 'D4', 'E7') m 2 |Out| 72 H_order 2 stab 8 acttriv False invol 2 nroots 238 Rroots 174 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('D4', 'D4', 'E7') m 2 |Out| 72 H_order 2 stab 8 acttriv False invol 2 nroots 238 Rroots 174 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('D4', 'D4', 'E7') m 2 |Out| 72 H_order 2 stab 8 acttriv False invol 2 nroots 238 Rroots 174 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('D4', 'D4', 'E7') m 2 |Out| 72 H_order 2 stab 8 acttriv False invol 2 nroots 238 Rroots 174 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('D4', 'D4', 'E7') m 2 |Out| 72 H_order 2 stab 8 acttriv False invol 2 nroots 238 Rroots 174 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('D4', 'D4', 'E7') m 2 |Out| 72 H_order 2 stab 8 acttriv False invol 2 nroots 238 Rroots 174 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('D4', 'D4', 'E7') m 2 |Out| 72 H_order 2 stab 8 acttriv False invol 2 nroots 238 Rroots 174 full False qd {0: 3, 3/4: 3, 1/2: 1, 1/4: 1}
+('D4', 'D4', 'E7') m 2 |Out| 72 H_order 2 stab 8 acttriv False invol 2 nroots 238 Rroots 174 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+('D4', 'D4', 'E7') m 2 |Out| 72 H_order 2 stab 8 acttriv False invol 2 nroots 238 Rroots 174 full False qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+  done ('D4', 'D4', 'E7') iso subs of order 2 : 9
+('D8', 'E7') m 1 |Out| 2 H_order 1 stab 2 acttriv False invol 1 nroots 238 Rroots 238 full True qd {0: 3, 3/4: 3, 1/4: 1, 1/2: 1}
+  done ('D8', 'E7') iso subs of order 1 : 1
+SPECIAL CANDIDATES: 4
+** ('A1', 'D6', 'D8') H size 2 stab 1 acttriv True invol 0 nroots 174
+** ('A1', 'D6', 'D8') H size 2 stab 1 acttriv True invol 0 nroots 174
+** ('A1', 'D6', 'D8') H size 2 stab 1 acttriv True invol 0 nroots 174
+** ('A1', 'D6', 'D8') H size 2 stab 1 acttriv True invol 0 nroots 174
+
+real	1m11.924s
+user	1m6.682s
+sys	0m0.438s

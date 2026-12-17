@@ -1,0 +1,12 @@
+type A
+  J det= 1 sn_R sign= 1 order= 4
+  B det= 1 sn_R sign= -1 order= 2
+  chi(d)=(det,sn)= (1, 1)  chi(S)= (1, -1)
+type B
+  J det= -1 sn_R sign= 1 order= 4
+  B det= -1 sn_R sign= -1 order= 2
+  chi(d)=(det,sn)= (-1, 1)  chi(S)= (-1, -1)
+type C
+  J det= -1 sn_R sign= -1 order= 4
+  B det= -1 sn_R sign= 1 order= 2
+  chi(d)=(det,sn)= (-1, -1)  chi(S)= (-1, 1)

@@ -1,0 +1,13 @@
+E7 gen [0, 1/2, 0, 0, 1/2, 0, 1/2] q 3/4
+FamI j=0 n=10: types=['D10', 'A1', 'D6'] rank=17 det=32 q=0 D1=True D2=False Out=4 stab=1 nontriv=False roots=242 expR=242 full=True
+FamI j=1 n=18: types=['D18', 'A1', 'D6'] rank=25 det=32 q=0 D1=True D2=False Out=4 stab=1 nontriv=False roots=674 expR=674 full=True
+FamI j=2 n=26: types=['D26', 'A1', 'D6'] rank=33 det=32 q=0 D1=True D2=False Out=4 stab=1 nontriv=False roots=1362 expR=1362 full=True
+FamII j=0 n=8: types=['E7', 'A1', 'A1', 'D8'] rank=17 det=32 q=0 D1=True D2=False Out=4 stab=1 nontriv=False roots=242 expR=242 full=True
+FamII j=1 n=16: types=['E7', 'A1', 'A1', 'D16'] rank=25 det=32 q=0 D1=True D2=False Out=4 stab=1 nontriv=False roots=610 expR=610 full=True
+FamII j=2 n=24: types=['E7', 'A1', 'A1', 'D24'] rank=33 det=32 q=0 D1=True D2=False Out=4 stab=1 nontriv=False roots=1234 expR=1234 full=True
+FamIII j=1 (6,12): types=['E7', 'D6', 'D12'] rank=25 det=32 q=0 D1=True D2=False Out=4 stab=1 nontriv=False roots=450 expR=450 full=True
+FamIII j=1 (8,10): types=['E7', 'D8', 'D10'] rank=25 det=32 q=0 D1=True D2=False Out=4 stab=1 nontriv=False roots=418 expR=418 full=True
+FamIII j=2 (6,20): types=['E7', 'D6', 'D20'] rank=33 det=32 q=0 D1=True D2=False Out=4 stab=1 nontriv=False roots=946 expR=946 full=True
+FamIII j=2 (8,18): types=['E7', 'D8', 'D18'] rank=33 det=32 q=0 D1=True D2=False Out=4 stab=1 nontriv=False roots=850 expR=850 full=True
+FamIII j=2 (10,16): types=['E7', 'D10', 'D16'] rank=33 det=32 q=0 D1=True D2=False Out=4 stab=1 nontriv=False roots=786 expR=786 full=True
+FamIII j=2 (12,14): types=['E7', 'D12', 'D14'] rank=33 det=32 q=0 D1=True D2=False Out=4 stab=1 nontriv=False roots=754 expR=754 full=True

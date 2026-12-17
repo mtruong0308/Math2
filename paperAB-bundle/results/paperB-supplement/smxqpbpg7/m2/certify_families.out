@@ -1,0 +1,25 @@
+=== Family I: R_j = D_{10+8j} + A1 + D6, rank 17+8j; h = (s_short(D_n),0,s_short(D6)) ===
+FamilyI j=0 n=10: OK | rank=17 det=8 types=['D10', 'A1', 'D6'] |roots|=242 |Out(R)|=4 |Stab|=1 |W(R)|=85614133248000 |O(L)|=85614133248000
+FamilyI j=1 n=18: OK | rank=25 det=8 types=['D18', 'A1', 'D6'] |roots|=674 |Out(R)|=4 |Stab|=1 |W(R)|=38669042366538873569280000 |O(L)|=38669042366538873569280000
+FamilyI j=2 n=26: OK | rank=33 det=8 types=['D26', 'A1', 'D6'] |roots|=1362 |Out(R)|=4 |Stab|=1 |W(R)|=623564509066137547316126589911040000000 |O(L)|=623564509066137547316126589911040000000
+=== Family II: R_j = E7 + A1 + A1 + D_{8+8j}, rank 17+8j; h = (g_E7,1/2,0,s_short(D_n)) ===
+FamilyII j=0 n=8: OK | rank=17 det=8 types=['E7', 'A1', 'A1', 'D8'] |roots|=242 |Out(R)|=4 |Stab|=1 |W(R)|=59929893273600 |O(L)|=59929893273600
+FamilyII j=1 n=16: OK | rank=25 det=8 types=['E7', 'A1', 'A1', 'D16'] |roots|=610 |Out(R)|=4 |Stab|=1 |W(R)|=7961273428405062205440000 |O(L)|=7961273428405062205440000
+FamilyII j=2 n=24: OK | rank=33 det=8 types=['E7', 'A1', 'A1', 'D24'] |roots|=1234 |Out(R)|=4 |Stab|=1 |W(R)|=60437790878717946893716884868300800000 |O(L)|=60437790878717946893716884868300800000
+=== Family III: R = E7 + D_m + D_n, m,n even >=6 distinct, m+n == 2 mod 8 ===
+FamilyIII j=1 (m,n)=(6,12): OK | rank=25 det=8 types=['E7', 'D6', 'D12'] |roots|=450 |Out(R)|=4 |Stab|=1 |W(R)|=65614890893448314880000 |O(L)|=65614890893448314880000
+FamilyIII j=1 (m,n)=(8,10): OK | rank=25 det=8 types=['E7', 'D8', 'D10'] |roots|=418 |Out(R)|=4 |Stab|=1 |W(R)|=27836620379038679040000 |O(L)|=27836620379038679040000
+FamilyIII j=2 (m,n)=(6,20): OK | rank=33 det=8 types=['E7', 'D6', 'D20'] |roots|=946 |Out(R)|=4 |Stab|=1 |W(R)|=85315910331335328760187584512000000 |O(L)|=85315910331335328760187584512000000
+FamilyIII j=2 (m,n)=(8,18): OK | rank=33 det=8 types=['E7', 'D8', 'D18'] |roots|=850 |Out(R)|=4 |Stab|=1 |W(R)|=12572870996196785290975012454400000 |O(L)|=12572870996196785290975012454400000
+FamilyIII j=2 (m,n)=(10,16): OK | rank=33 det=8 types=['E7', 'D10', 'D16'] |roots|=786 |Out(R)|=4 |Stab|=1 |W(R)|=3697903234175525085580886016000000 |O(L)|=3697903234175525085580886016000000
+FamilyIII j=2 (m,n)=(12,14): OK | rank=33 det=8 types=['E7', 'D12', 'D14'] |roots|=754 |Out(R)|=4 |Stab|=1 |W(R)|=2033846778796538797069487308800000 |O(L)|=2033846778796538797069487308800000
+Family III tested pairs: [(1, 6, 12), (1, 8, 10), (2, 6, 20), (2, 8, 18), (2, 10, 16), (2, 12, 14)]
+Residue classes for Family III: {0,2} via (8,10), {4,6} via (6,12): both certified above.
+rank 17 tested classes: [('FamilyI j=0 n=10', 242), ('FamilyII j=0 n=8', 242)]
+rank 25 tested classes: [('FamilyI j=1 n=18', 674), ('FamilyII j=1 n=16', 610), ('FamilyIII j=1 (m,n)=(6,12)', 450), ('FamilyIII j=1 (m,n)=(8,10)', 418)]
+rank 33 tested classes: [('FamilyI j=2 n=26', 1362), ('FamilyII j=2 n=24', 1234), ('FamilyIII j=2 (m,n)=(6,20)', 946), ('FamilyIII j=2 (m,n)=(8,18)', 850), ('FamilyIII j=2 (m,n)=(10,16)', 786), ('FamilyIII j=2 (m,n)=(12,14)', 754)]
+=== Independent Sage automorphism order check for the rank-17 j=0 examples ===
+FamilyI j=0 n=10 Sage |O(L)| = 85614133248000 = |W(R)|
+FamilyII j=0 n=8 Sage |O(L)| = 59929893273600 = |W(R)|
+wrote family_gram_matrices.txt
+ALL FAMILY CERTIFICATES PASSED

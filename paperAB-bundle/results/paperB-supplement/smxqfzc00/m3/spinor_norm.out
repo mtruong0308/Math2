@@ -1,0 +1,4 @@
+reflection square 2 sign (expect -): -1
+reflection square 3 sign (expect -): -1
+product of two positive-norm reflections (expect +): 1
+reflection negative square (expect +): 1

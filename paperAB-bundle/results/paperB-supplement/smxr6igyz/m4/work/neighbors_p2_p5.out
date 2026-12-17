@@ -1,0 +1,4 @@
+p 2 cyc n 2 aut [725760, 5806080] roots [72, 126] mass_ok True
+p 2 hyp n 1 aut [1244160] roots [78] mass_ok True
+p 5 cyc n 2 aut [725760, 5806080] roots [72, 126] mass_ok True
+p 5 hyp n 1 aut [1244160] roots [78] mass_ok True

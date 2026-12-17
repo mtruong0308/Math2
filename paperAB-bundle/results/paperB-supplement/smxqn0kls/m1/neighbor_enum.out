@@ -1,0 +1,21 @@
+rank 6 D6 genus (A_1^2-): p=3, classes found=1
+  |O(L)|: [46080]
+  #roots: [60]
+  mass   : 1/46080
+  sum 1/|O|: 1/46080  equality: True
+rank 10 A_1^2+ genus: p=3, classes found=2
+  |O(L)|: [5573836800, 3715891200]
+  #roots: [244, 180]
+  mass   : 1/2229534720
+  sum 1/|O|: 1/2229534720  equality: True
+rank 14 A_1^2- genus: p=3, classes found=4
+  |O(L)|: [1428329123020800, 32105299968000, 16855282483200, 7847962214400]
+  #roots: [364, 300, 268, 252]
+  mass   : 42151/192824431607808000
+  sum 1/|O|: 42151/192824431607808000  equality: True
+rank 2 A_1^2+ genus: p=5, classes found=1
+  |O(L)|: [8]
+  #roots: [4]
+  mass   : 1/8
+  sum 1/|O|: 1/8  equality: True
+Neighbor enumeration certificate complete.

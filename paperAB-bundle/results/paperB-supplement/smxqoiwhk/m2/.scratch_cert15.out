@@ -1,0 +1,83 @@
+SEED: A1 + D6 + E8, rank 15, det 8
+genus mass = 3773551/385648863215616000
+number of stored classes: 9
+
+=== Verification of the 9 classes in the genus ===
+class 0 : det=8, even, pos.def., A_L = Delta_3^2, #roots = 182 , |O(L)| = 348713164800
+class 1 : det=8, even, pos.def., A_L = Delta_3^2, #roots = 190 , |O(L)| = 535088332800
+class 2 : det=8, even, pos.def., A_L = Delta_3^2, #roots = 270 , |O(L)| = 15695924428800
+class 3 : det=8, even, pos.def., A_L = Delta_3^2, #roots = 206 , |O(L)| = 1426902220800
+class 4 : det=8, even, pos.def., A_L = Delta_3^2, #roots = 174 , |O(L)| = 237817036800
+class 5 : det=8, even, pos.def., A_L = Delta_3^2, #roots = 366 , |O(L)| = 2856658246041600
+class 6 : det=8, even, pos.def., A_L = Delta_3^2, #roots = 302 , |O(L)| = 64210599936000
+class 7 : det=8, even, pos.def., A_L = Delta_3^2, #roots = 254 , |O(L)| = 33710564966400
+class 8 : det=8, even, pos.def., A_L = Delta_3^2, #roots = 238 , |O(L)| = 29964946636800
+root counts distinct: [174, 182, 190, 206, 238, 254, 270, 302, 366]
+sum 1/|O(L)| = 3773551/385648863215616000
+genus mass    = 3773551/385648863215616000
+EXACT MASS EQUALITY: True  => the 9 classes exhaust the genus.
+
+=== Structural and splitting analysis ===
+class 0: rankR=13, R=A_13, K=[[8,-2],[-2,4]] det 28, |H|=7, |S|=4, |O|=14!*4 = 348713164800
+   section M = BK^{-1} diag(I_13, [[1,1],[0,-1]]) BK, integral, M G M^T=G, M^2=I
+   action on A_L = [0, 5, 2, 7, 4, 1, 6, 3]
+class 1 : R = E7 + A1 + A1 + D6  (#roots 190 )
+   |O(L)| = 535088332800 = |W(R)|*|Stab| = 267544166400 * 2  |Out(R)| = 4
+   pi image: C_2 (surjective) | O_# order = 267544166400
+   explicit involution section M (simple-root permutation p = (0, 1, 2, 3, 4, 5, 6, 8, 7, 9, 10, 11, 12, 13, 14) ) verified; action on A_L = [0, 1, 4, 5, 2, 3, 6, 7]
+
+class 2 : R = A1 + A1 + D12 + A1  (#roots 270 )
+   |O(L)| = 15695924428800 = |W(R)|*|Stab| = 7847962214400 * 2  |Out(R)| = 12
+   pi image: C_2 (surjective) | O_# order = 7847962214400
+   explicit involution section M (simple-root permutation p = (1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14) ) verified; action on A_L = [0, 5, 6, 3, 4, 1, 2, 7]
+
+class 3 : R = D4 + A1 + D10  (#roots 206 )
+   |O(L)| = 1426902220800 = |W(R)|*|Stab| = 713451110400 * 2  |Out(R)| = 12
+   pi image: C_2 (surjective) | O_# order = 713451110400
+   explicit involution section M (simple-root permutation p = (1, 0, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14) ) verified; action on A_L = [0, 6, 5, 3, 4, 2, 1, 7]
+
+class 4 : R = D8 + A1 + D6  (#roots 174 )
+   |O(L)| = 237817036800 = |W(R)|*|Stab| = 237817036800 * 1  |Out(R)| = 4
+   pi image: 1 (trivial) | O_# order = 237817036800
+   stabilizer of H in Out(R) is trivial; direct O(L) generators act trivially on A_L
+   glue H generator in A_R coordinates: (0, 1/2, 1/2, 1/2, 0, 0, 1/2, 0, 1/2, 1/2, 0, 0, 1/2, 1/2, 0)
+
+class 5 : R = D14 + A1  (#roots 366 )
+   |O(L)| = 2856658246041600 = |W(R)|*|Stab| = 1428329123020800 * 2  |Out(R)| = 2
+   pi image: C_2 (surjective) | O_# order = 1428329123020800
+   explicit involution section M (simple-root permutation p = (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 12, 14) ) verified; action on A_L = [0, 3, 2, 1, 6, 5, 4, 7]
+
+class 6 : R = D6 + E8 + A1  (#roots 302 )
+   |O(L)| = 64210599936000 = |W(R)|*|Stab| = 32105299968000 * 2  |Out(R)| = 2
+   pi image: C_2 (surjective) | O_# order = 32105299968000
+   explicit involution section M (simple-root permutation p = (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 13, 12, 11, 14) ) verified; action on A_L = [0, 5, 6, 3, 4, 1, 2, 7]
+
+class 7 : R = E7 + E7 + A1  (#roots 254 )
+   |O(L)| = 33710564966400 = |W(R)|*|Stab| = 16855282483200 * 2  |Out(R)| = 2
+   pi image: C_2 (surjective) | O_# order = 16855282483200
+   explicit involution section M (simple-root permutation p = (13, 7, 10, 8, 9, 12, 11, 1, 3, 4, 2, 6, 5, 0, 14) ) verified; action on A_L = [0, 2, 1, 3, 4, 6, 5, 7]
+
+class 8 : R = D8 + E7  (#roots 238 )
+   |O(L)| = 29964946636800 = |W(R)|*|Stab| = 14982473318400 * 2  |Out(R)| = 2
+   pi image: C_2 (surjective) | O_# order = 14982473318400
+   explicit involution section M (simple-root permutation p = (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 13) ) verified; action on A_L = [0, 6, 2, 4, 3, 5, 1, 7]
+
+=== SUMMARY TABLE ===
+idx | root system | #roots | |O(L)| | |W(R)| | |Out(R)| | |Stab| | |O_#(L)| | pi image | splitting
+0 | A_13 + rank-2 K([[8,-2],[-2,4]]) | 182 | 348713164800 | 87178291200 | 2 | 4 | 174356582400 | surjective | split
+1 | E7 + A1 + A1 + D6 | 190 | 535088332800 | 267544166400 | 4 | 2 | 267544166400 | surjective | split
+2 | A1 + A1 + D12 + A1 | 270 | 15695924428800 | 7847962214400 | 12 | 2 | 7847962214400 | surjective | split
+3 | D4 + A1 + D10 | 206 | 1426902220800 | 713451110400 | 12 | 2 | 713451110400 | surjective | split
+4 | D8 + A1 + D6 | 174 | 237817036800 | 237817036800 | 4 | 1 | 237817036800 | trivial | NON-SURJECTIVE (pi=1, non-split)
+5 | D14 + A1 | 366 | 2856658246041600 | 1428329123020800 | 2 | 2 | 1428329123020800 | surjective | split
+6 | D6 + E8 + A1 | 302 | 64210599936000 | 32105299968000 | 2 | 2 | 32105299968000 | surjective | split
+7 | E7 + E7 + A1 | 254 | 33710564966400 | 16855282483200 | 2 | 2 | 16855282483200 | surjective | split
+8 | D8 + E7 | 238 | 29964946636800 | 14982473318400 | 2 | 2 | 14982473318400 | surjective | split
+
+All assertions passed. Classes with explicit sections: [0, 1, 2, 3, 5, 6, 7, 8]
+Non-surjective classes: [4]
+CERTIFICATE OK
+
+real	0m3.602s
+user	0m3.532s
+sys	0m0.122s

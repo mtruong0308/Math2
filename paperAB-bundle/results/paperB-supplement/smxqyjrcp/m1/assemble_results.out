@@ -1,0 +1,4 @@
+assembled fullroot_det_le_512.json: types 227 records 92
+statuses {'split': 62, 'non_surjective': 30}
+by m {1: {'split': 6}, 2: {'split': 15, 'non_surjective': 8}, 3: {'split': 1}, 4: {'split': 19, 'non_surjective': 13}, 5: {}, 6: {'split': 3}, 7: {}, 8: {'split': 18, 'non_surjective': 9}}
+mass 1.130253529069838e-15 4316059147606501/3818664606301630112150323200000

@@ -1,0 +1,101 @@
+============================================================
+R10_D10
+  -I action trivial: True  -I^2=I: True
+  saved gens that are involutions outside kernel: [3]
+  HAS involution outside kernel: True
+  involution matrix (gen 3 ):
+    [1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    [0, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+    [0, 0, 1, 0, 0, 0, 0, 0, 0, 0]
+    [0, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+    [0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+    [0, 0, 0, 0, 0, 1, 0, 0, 0, 0]
+    [0, 0, 0, 0, 0, 0, 1, 0, 0, 0]
+    [0, 0, 0, 0, 0, 0, 0, 1, 0, 0]
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+    [0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+============================================================
+R10_E8+A1^2
+  -I action trivial: True  -I^2=I: True
+  saved gens that are involutions outside kernel: []
+  structural swap involution: trivial? False action [[0, 0], [1, 0], [0, 1], [1, 1]]
+  HAS involution outside kernel: True
+============================================================
+R14_D14
+  -I action trivial: True  -I^2=I: True
+  saved gens that are involutions outside kernel: [3]
+  HAS involution outside kernel: True
+  involution matrix (gen 3 ):
+    [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+    [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0]
+    [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+    [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0]
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0]
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+============================================================
+R14_E8+D6
+  -I action trivial: True  -I^2=I: True
+  saved gens that are involutions outside kernel: [10]
+  HAS involution outside kernel: True
+  involution matrix (gen 10 ):
+    [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0]
+    [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0]
+    [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0]
+    [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0]
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0]
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0]
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+============================================================
+R14_L4
+  -I action trivial: True  -I^2=I: True
+  saved gens that are involutions outside kernel: [4]
+  HAS involution outside kernel: True
+  involution matrix (gen 4 ):
+    [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+    [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+    [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]
+    [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, -1]
+    [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1]
+    [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, -1]
+    [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1]
+    [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, -1]
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, -1]
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1]
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1]
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1]
+============================================================
+R14_L5
+  -I action trivial: True  -I^2=I: True
+  saved gens that are involutions outside kernel: []
+Traceback (most recent call last):
+  File "/opt/math/bin/sage", line 5, in <module>
+    from sage.cli.__main__ import main
+  File "/opt/math/lib/python3.12/site-packages/sage/cli/__main__.py", line 9, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/opt/math/lib/python3.12/site-packages/sage/cli/__init__.py", line 56, in main
+    return RunFileCmd(options).run()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/math/lib/python3.12/site-packages/sage/cli/run_file_cmd.py", line 50, in run
+    eval(compile(open(input_file, 'rb').read(), input_file, 'exec'), sage_globals())
+  File "/tmp/sage_yadfwccm/explicit_involutionsorz6o1zm.sage.py", line 75, in <module>
+    assert S.transpose()*G*S==G and S*S==identity_matrix(ZZ,_sage_const_14 )
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

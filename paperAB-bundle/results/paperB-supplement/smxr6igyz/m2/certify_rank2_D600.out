@@ -1,0 +1,8 @@
+DMAX 600 elapsed 9.291898727416992
+proper forms 1191 isometry classes 1147
+surj classes 738 nonsurj classes 409
+split surj classes 508 non-split surj classes 230
+Q,split counts (classes): [((4, True), 300), ((2, True), 206), ((8, False), 133), ((24, False), 32), ((16, False), 26), ((4, False), 24), ((12, False), 8), ((32, False), 4), ((1, True), 2), ((20, False), 2), ((48, False), 1)]
+surj |Q|>4 non-split classes 206
+Q=V4 non-split count 24 smallest [{'D': 136, 'f': [-6, 4, 5], 'd1': 2, 'd2': 68, 'Q': 4, 'surj': True, 'split': False, 'nrefl': 0, 'glkey': [-6, 4, 5]}, {'D': 205, 'f': [-7, 3, 7], 'd1': 1, 'd2': 205, 'Q': 4, 'surj': True, 'split': False, 'nrefl': 0, 'glkey': [-7, 3, 7]}, {'D': 221, 'f': [-7, 5, 7], 'd1': 1, 'd2': 221, 'Q': 4, 'surj': True, 'split': False, 'nrefl': 0, 'glkey': [-7, 5, 7]}]
+Q=8 non-split count 133 smallest [{'D': 32, 'f': [-2, 4, 2], 'd1': 4, 'd2': 8, 'Q': 8, 'surj': True, 'split': False, 'nrefl': 1, 'glkey': [-2, 4, 2]}, {'D': 60, 'f': [-3, 6, 2], 'd1': 2, 'd2': 30, 'Q': 8, 'surj': True, 'split': False, 'nrefl': 1, 'glkey': [-3, 6, 2]}, {'D': 60, 'f': [-2, 6, 3], 'd1': 2, 'd2': 30, 'Q': 8, 'surj': True, 'split': False, 'nrefl': 1, 'glkey': [-2, 6, 3]}]

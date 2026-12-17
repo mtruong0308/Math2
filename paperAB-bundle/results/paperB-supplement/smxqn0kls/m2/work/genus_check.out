@@ -1,0 +1,29 @@
+D10 vs E8+A1^2 local_equiv: True
+   genus symbols equal: True
+   genus sym1: [Genus symbol at 2:    1^8 [2^2]_2]
+   genus sym2: [Genus symbol at 2:    1^8 [2^2]_2]
+D14 vs E8+D6 local_equiv: True
+   genus symbols equal: True
+   genus sym1: [Genus symbol at 2:    1^12 [2^2]_6]
+   genus sym2: [Genus symbol at 2:    1^12 [2^2]_6]
+D14 vs L4 local_equiv: True
+   genus symbols equal: True
+   genus sym1: [Genus symbol at 2:    1^12 [2^2]_6]
+   genus sym2: [Genus symbol at 2:    1^12 [2^2]_6]
+D14 vs L5 local_equiv: True
+   genus symbols equal: True
+   genus sym1: [Genus symbol at 2:    1^12 [2^2]_6]
+   genus sym2: [Genus symbol at 2:    1^12 [2^2]_6]
+L4 vs L5 local_equiv: True
+   genus symbols equal: True
+   genus sym1: [Genus symbol at 2:    1^12 [2^2]_6]
+   genus sym2: [Genus symbol at 2:    1^12 [2^2]_6]
+masses:
+A1^2 mass 1/8 aut 8 1/aut 1/8
+D6 mass 1/46080 aut 46080 1/aut 1/46080
+D10 mass 1/2229534720 aut 3715891200 1/aut 1/3715891200
+E8+A1^2 mass 1/2229534720 aut 5573836800 1/aut 1/5573836800
+D14 mass 42151/192824431607808000 aut 1428329123020800 1/aut 1/1428329123020800
+E8+D6 mass 42151/192824431607808000 aut 32105299968000 1/aut 1/32105299968000
+L4 mass 42151/192824431607808000 aut 7847962214400 1/aut 1/7847962214400
+L5 mass 42151/192824431607808000 aut 16855282483200 1/aut 1/16855282483200

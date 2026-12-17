@@ -1,0 +1,28 @@
+=== Part 1: finite quadratic modules of order 9 ===
+cyclic q_a(x)=a x^2/9:
+  a=1: G=3, beta=0, |Aut|=2, class=1,4,7
+  a=2: G=3, beta=0, |Aut|=2, class=2,5,8
+  a=4: G=3, beta=0, |Aut|=2, class=1,4,7
+  a=5: G=3, beta=0, |Aut|=2, class=2,5,8
+  a=7: G=3, beta=0, |Aut|=2, class=1,4,7
+  a=8: G=3, beta=0, |Aut|=2, class=2,5,8
+C3^2 forms q_A(x)=x^T A x/3 (symmetric A mod 3):
+Traceback (most recent call last):
+  File "/opt/math/bin/sage", line 5, in <module>
+    from sage.cli.__main__ import main
+  File "/opt/math/lib/python3.12/site-packages/sage/cli/__main__.py", line 9, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/opt/math/lib/python3.12/site-packages/sage/cli/__init__.py", line 56, in main
+    return RunFileCmd(options).run()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/math/lib/python3.12/site-packages/sage/cli/run_file_cmd.py", line 50, in run
+    eval(compile(open(input_file, 'rb').read(), input_file, 'exec'), sage_globals())
+  File "/tmp/sage_2_bzr6m9/analyze_rank8_det91x5ja5ny.sage.py", line 53, in <module>
+    v=vector(F3,[x1,x2]); val=(v*A*v)/_sage_const_3 
+                              ~~~~~~~^~~~~~~~~~~~~~
+  File "sage/structure/element.pyx", line 1728, in sage.structure.element.Element.__truediv__
+  File "sage/structure/coerce.pyx", line 1243, in sage.structure.coerce.CoercionModel.bin_op
+  File "sage/structure/element.pyx", line 1726, in sage.structure.element.Element.__truediv__
+  File "sage/rings/finite_rings/integer_mod.pyx", line 2680, in sage.rings.finite_rings.integer_mod.IntegerMod_int._div_
+ZeroDivisionError: inverse of Mod(0, 3) does not exist

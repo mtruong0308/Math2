@@ -1,0 +1,72 @@
+Sage version: 10.8
+
+L4 glue construction: R = D12 + A1^2, x0 = (1/2, 1, 3/2, 2, 5/2, 3, 7/2, 4, 9/2, 5, 5/2, 3, 1/2, 1/2)
+L4 Gram matrix:
+    [4, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, 0, 1, 1]
+    [-1, 2, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    [1, -1, 2, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    [-1, 0, -1, 2, -1, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+    [1, 0, 0, -1, 2, -1, 0, 0, 0, 0, 0, 0, 0, 0]
+    [-1, 0, 0, 0, -1, 2, -1, 0, 0, 0, 0, 0, 0, 0]
+    [1, 0, 0, 0, 0, -1, 2, -1, 0, 0, 0, 0, 0, 0]
+    [-1, 0, 0, 0, 0, 0, -1, 2, -1, 0, 0, 0, 0, 0]
+    [1, 0, 0, 0, 0, 0, 0, -1, 2, -1, 0, 0, 0, 0]
+    [-1, 0, 0, 0, 0, 0, 0, 0, -1, 2, -1, -1, 0, 0]
+    [1, 0, 0, 0, 0, 0, 0, 0, 0, -1, 2, 0, 0, 0]
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0, 2, 0, 0]
+    [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0]
+    [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2]
+
+A1^2 (r2)      rank= 2 det=4 disc=A_1^2+ roots=  4 root_sys=[('A', 1), ('A', 1)] |W(R)|=4 |O(L)|=8 |O#|=4 tau_nonfixed=[(0, 1), (1, 0)]
+D6 (r6)        rank= 6 det=4 disc=A_1^2- roots= 60 root_sys=[('D', 6)] |W(R)|=23040 |O(L)|=46080 |O#|=23040 tau_nonfixed=[(0, 1), (1, 0)]
+D10 (r10)      rank=10 det=4 disc=A_1^2+ roots=180 root_sys=[('D', 10)] |W(R)|=1857945600 |O(L)|=3715891200 |O#|=1857945600 tau_nonfixed=[(0, 1), (1, 0)]
+E8+A1^2 (r10)  rank=10 det=4 disc=A_1^2+ roots=244 root_sys=[('A', 1), ('A', 1), ('E', 8)] |W(R)|=2786918400 |O(L)|=5573836800 |O#|=2786918400 tau_nonfixed=[(0, 1), (1, 0)]
+D14 (r14)      rank=14 det=4 disc=A_1^2- roots=364 root_sys=[('D', 14)] |W(R)|=714164561510400 |O(L)|=1428329123020800 |O#|=714164561510400 tau_nonfixed=[(0, 1), (1, 0)]
+E8+D6 (r14)    rank=14 det=4 disc=A_1^2- roots=300 root_sys=[('D', 6), ('E', 8)] |W(R)|=16052649984000 |O(L)|=32105299968000 |O#|=16052649984000 tau_nonfixed=[(0, 1), (1, 0)]
+E7+E7 (r14)    rank=14 det=4 disc=A_1^2- roots=252 root_sys=[('E', 7), ('E', 7)] |W(R)|=8427641241600 |O(L)|=16855282483200 |O#|=8427641241600 tau_nonfixed=[(1, 0), (1, 1)]
+L4 (r14)       rank=14 det=4 disc=A_1^2- roots=268 root_sys=[('A', 1), ('A', 1), ('D', 12)] |W(R)|=3923981107200 |O(L)|=7847962214400 |O#|=3923981107200 tau_nonfixed=[(0, 1), (1, 0)]
+
+Mass formula checks (Conway-Sloane implementation in Sage, exact QQ):
+  rank 2  disc A_1^2+: A1^2 (r2): 1/|O| = 1/8, mass = 1/8, genus symbol = [Genus symbol at 2:    [2^2]_2]
+  => sum 1/|O| = 1/8; mass = 1/8; EQUAL = True
+
+  rank 6  disc A_1^2-: D6 (r6): 1/|O| = 1/46080, mass = 1/46080, genus symbol = [Genus symbol at 2:    1^4 [2^2]_6]
+  => sum 1/|O| = 1/46080; mass = 1/46080; EQUAL = True
+
+  rank 10 disc A_1^2+: D10 (r10): 1/|O| = 1/3715891200, mass = 1/2229534720, genus symbol = [Genus symbol at 2:    1^8 [2^2]_2]
+  rank 10 disc A_1^2+: E8+A1^2 (r10): 1/|O| = 1/5573836800, mass = 1/2229534720, genus symbol = [Genus symbol at 2:    1^8 [2^2]_2]
+  => sum 1/|O| = 1/2229534720; mass = 1/2229534720; EQUAL = True
+
+  rank 14 disc A_1^2-: D14 (r14): 1/|O| = 1/1428329123020800, mass = 42151/192824431607808000, genus symbol = [Genus symbol at 2:    1^12 [2^2]_6]
+  rank 14 disc A_1^2-: E8+D6 (r14): 1/|O| = 1/32105299968000, mass = 42151/192824431607808000, genus symbol = [Genus symbol at 2:    1^12 [2^2]_6]
+  rank 14 disc A_1^2-: E7+E7 (r14): 1/|O| = 1/16855282483200, mass = 42151/192824431607808000, genus symbol = [Genus symbol at 2:    1^12 [2^2]_6]
+  rank 14 disc A_1^2-: L4 (r14): 1/|O| = 1/7847962214400, mass = 42151/192824431607808000, genus symbol = [Genus symbol at 2:    1^12 [2^2]_6]
+  => sum 1/|O| = 42151/192824431607808000; mass = 42151/192824431607808000; EQUAL = True
+
+All mass equalities hold: completeness certified.
+
+Pairwise non-isometry in each genus certified by distinct root systems.
+
+Gluing check for R = D12 + A1^2:
+  isotropic nonzero classes of A_R: [(0, 1, 1, 1), (1, 0, 1, 1), (1, 1, 1, 1)]
+  glue h=(0, 1, 1, 1): quotient q-values=[0, 1/2, 3/4, 3/4], matches=['L4']
+  glue h=(1, 0, 1, 1): quotient q-values=[0, 1/2, 3/4, 3/4], matches=['L4']
+  glue h=(1, 1, 1, 1): quotient q-values=[0, 1/2, 3/4, 3/4], matches=['D14']
+
+Deterministic p=3 Kneser neighbor checks:
+  D10 -> E8+A1^2: p=3 neighbor vector (0, 1, 0, 1, 0, 1, 0, 1, 0, 2) is isometric to target = True
+  D14 -> L4: p=3 neighbor vector (0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1) is isometric to target = True
+  E8+D6 -> E7^2: p=3 neighbor vector (0, 0, 0, 0, 0, 0, 1, 2, 1, 0, 1, 0, 0, 1) is isometric to target = True
+
+FINAL SUMMARY (all 8 classes, O#(L) = W(R(L)), pi surjective, extension splits):
+name               rank   disc roots             |O(L)|            |O#(L)| section?
+A1^2 (r2)             2 A_1^2+     4                  8                  4      YES
+D6 (r6)               6 A_1^2-    60              46080              23040      YES
+D10 (r10)            10 A_1^2+   180         3715891200         1857945600      YES
+E8+A1^2 (r10)        10 A_1^2+   244         5573836800         2786918400      YES
+D14 (r14)            14 A_1^2-   364   1428329123020800    714164561510400      YES
+E8+D6 (r14)          14 A_1^2-   300     32105299968000     16052649984000      YES
+E7+E7 (r14)          14 A_1^2-   252     16855282483200      8427641241600      YES
+L4 (r14)             14 A_1^2-   268      7847962214400      3923981107200      YES
+
+ALL ASSERTIONS PASSED.

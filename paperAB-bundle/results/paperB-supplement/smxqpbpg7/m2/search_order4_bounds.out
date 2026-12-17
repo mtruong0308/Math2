@@ -1,0 +1,77 @@
+rank-17 E8-free candidates det<=800 with an order-4 element in Out(R): 65
+by det: [(32, 2), (72, 4), (128, 10), (200, 2), (288, 15), (392, 1), (512, 19), (648, 7), (800, 5)]
+[ 1/65] R=('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'D10')          det=512 m= 8 |H|= 2025 quotD1= 2025 fullRootH= 0 orbits=0 elapsed=9.5
+[ 2/65] R=('A1', 'A1', 'A1', 'A1', 'A1', 'A1', 'D4', 'E7')           det=512 m= 8 |H|= 2025 quotD1= 2025 fullRootH= 0 orbits=0 elapsed=19.2
+[ 3/65] R=('A1', 'A1', 'A1', 'A1', 'A1', 'A3', 'D9')                 det=512 m= 8 |H|=  105 quotD1=  105 fullRootH= 0 orbits=0 elapsed=21.8
+[ 4/65] R=('A1', 'A1', 'A1', 'A1', 'A1', 'D12')                      det=128 m= 4 |H|=  105 quotD1=  105 fullRootH= 0 orbits=0 elapsed=22.4
+[ 5/65] R=('A1', 'A1', 'A1', 'A1', 'A1', 'D4', 'D8')                 det=512 m= 8 |H|= 2025 quotD1= 2025 fullRootH= 0 orbits=0 elapsed=32.0
+[ 6/65] R=('A1', 'A1', 'A1', 'A1', 'A1', 'D5', 'D7')                 det=512 m= 8 |H|=  105 quotD1=  105 fullRootH= 0 orbits=0 elapsed=34.8
+[ 7/65] R=('A1', 'A1', 'A1', 'A1', 'A1', 'D6', 'D6')                 det=512 m= 8 |H|= 2025 quotD1= 2025 fullRootH= 0 orbits=0 elapsed=44.0
+[ 8/65] R=('A1', 'A1', 'A1', 'A1', 'A1', 'E6', 'E6')                 det=288 m= 6 |H|=    0 quotD1=    0 fullRootH= 0 orbits=0 elapsed=44.7
+[ 9/65] R=('A1', 'A1', 'A1', 'A1', 'A3', 'A3', 'E7')                 det=512 m= 8 |H|=  105 quotD1=  105 fullRootH= 0 orbits=0 elapsed=47.3
+[10/65] R=('A1', 'A1', 'A1', 'A1', 'A4', 'A9')                       det=800 m=10 |H|=    0 quotD1=    0 fullRootH= 0 orbits=0 elapsed=52.7
+[11/65] R=('A1', 'A1', 'A1', 'A1', 'A7', 'D6')                       det=512 m= 8 |H|=  105 quotD1=  105 fullRootH= 0 orbits=0 elapsed=55.4
+[12/65] R=('A1', 'A1', 'A1', 'A1', 'D6', 'E7')                       det=128 m= 4 |H|=  105 quotD1=  105 fullRootH= 0 orbits=0 elapsed=55.8
+[13/65] R=('A1', 'A1', 'A1', 'A2', 'A2', 'D10')                      det=288 m= 6 |H|=    0 quotD1=    0 fullRootH= 0 orbits=0 elapsed=56.5
+[14/65] R=('A1', 'A1', 'A1', 'A3', 'A3', 'D8')                       det=512 m= 8 |H|=  105 quotD1=  105 fullRootH= 0 orbits=0 elapsed=59.1
+[15/65] R=('A1', 'A1', 'A1', 'A4', 'A4', 'D6')                       det=800 m=10 |H|=   18 quotD1=   18 fullRootH= 0 orbits=0 elapsed=64.5
+[16/65] R=('A1', 'A1', 'A1', 'A7', 'A7')                             det=512 m= 8 |H|=    9 quotD1=    9 fullRootH= 0 orbits=0 elapsed=66.8
+[17/65] R=('A1', 'A1', 'A1', 'D4', 'D4', 'D6')                       det=512 m= 8 |H|= 2025 quotD1= 2025 fullRootH= 0 orbits=0 elapsed=76.5
+[18/65] R=('A1', 'A1', 'A1', 'D4', 'D5', 'D5')                       det=512 m= 8 |H|=  105 quotD1=  105 fullRootH= 0 orbits=0 elapsed=79.3
+[19/65] R=('A1', 'A1', 'A1', 'D7', 'D7')                             det=128 m= 4 |H|=    9 quotD1=    9 fullRootH= 0 orbits=0 elapsed=79.5
+[20/65] R=('A1', 'A1', 'A2', 'A2', 'A2', 'A2', 'E7')                 det=648 m= 9 |H|=    8 quotD1=    8 fullRootH= 0 orbits=0 elapsed=83.1
+[21/65] R=('A1', 'A1', 'A2', 'A2', 'A5', 'E6')                       det=648 m= 9 |H|=    8 quotD1=    8 fullRootH= 0 orbits=0 elapsed=86.8
+[22/65] R=('A1', 'A1', 'A2', 'A2', 'D4', 'E7')                       det=288 m= 6 |H|=    0 quotD1=    0 fullRootH= 0 orbits=0 elapsed=87.5
+[23/65] R=('A1', 'A1', 'A4', 'A4', 'A7')                             det=800 m=10 |H|=    2 quotD1=    2 fullRootH= 0 orbits=0 elapsed=93.2
+[24/65] R=('A1', 'A1', 'A4', 'A4', 'E7')                             det=200 m= 5 |H|=    2 quotD1=    2 fullRootH= 0 orbits=0 elapsed=93.6
+[25/65] R=('A1', 'A1', 'A7', 'D4', 'D4')                             det=512 m= 8 |H|=  105 quotD1=  105 fullRootH= 0 orbits=0 elapsed=96.3
+[26/65] R=('A1', 'A1', 'D4', 'D4', 'E7')                             det=128 m= 4 |H|=  105 quotD1=  105 fullRootH= 0 orbits=0 elapsed=96.8
+[27/65] R=('A1', 'A2', 'A2', 'A2', 'A2', 'D8')                       det=648 m= 9 |H|=    8 quotD1=    8 fullRootH= 0 orbits=0 elapsed=100.4
+[28/65] R=('A1', 'A2', 'A2', 'A2', 'D4', 'E6')                       det=648 m= 9 |H|=    0 quotD1=    0 fullRootH= 0 orbits=0 elapsed=104.0
+[29/65] R=('A1', 'A2', 'A2', 'A3', 'D9')                             det=288 m= 6 |H|=    0 quotD1=    0 fullRootH= 0 orbits=0 elapsed=104.8
+[30/65] R=('A1', 'A2', 'A2', 'A8', 'D4')                             det=648 m= 9 |H|=    0 quotD1=    0 fullRootH= 0 orbits=0 elapsed=108.7
+[31/65] R=('A1', 'A2', 'A2', 'D12')                                  det= 72 m= 3 |H|=    0 quotD1=    0 fullRootH= 0 orbits=0 elapsed=108.8
+[32/65] R=('A1', 'A2', 'A2', 'D4', 'D8')                             det=288 m= 6 |H|=    0 quotD1=    0 fullRootH= 0 orbits=0 elapsed=109.5
+[33/65] R=('A1', 'A2', 'A2', 'D5', 'D7')                             det=288 m= 6 |H|=    0 quotD1=    0 fullRootH= 0 orbits=0 elapsed=110.3
+[34/65] R=('A1', 'A2', 'A2', 'D6', 'D6')                             det=288 m= 6 |H|=    0 quotD1=    0 fullRootH= 0 orbits=0 elapsed=111.1
+[35/65] R=('A1', 'A2', 'D4', 'D4', 'E6')                             det=288 m= 6 |H|=   18 quotD1=   18 fullRootH= 0 orbits=0 elapsed=112.0
+[36/65] R=('A1', 'A3', 'A3', 'A3', 'D7')                             det=512 m= 8 |H|=   25 quotD1=   25 fullRootH= 0 orbits=0 elapsed=114.6
+[37/65] R=('A1', 'A3', 'A3', 'D10')                                  det=128 m= 4 |H|=    9 quotD1=    9 fullRootH= 0 orbits=0 elapsed=114.8
+[38/65] R=('A1', 'A3', 'A3', 'D4', 'D6')                             det=512 m= 8 |H|=  105 quotD1=  105 fullRootH= 0 orbits=0 elapsed=117.7
+[39/65] R=('A1', 'A3', 'A3', 'D5', 'D5')                             det=512 m= 8 |H|=   25 quotD1=   25 fullRootH= 0 orbits=0 elapsed=120.1
+[40/65] R=('A1', 'A3', 'A4', 'A4', 'D5')                             det=800 m=10 |H|=    2 quotD1=    2 fullRootH= 0 orbits=0 elapsed=125.9
+[41/65] R=('A1', 'A3', 'D4', 'D4', 'D5')                             det=512 m= 8 |H|=  105 quotD1=  105 fullRootH= 0 orbits=0 elapsed=128.6
+[42/65] R=('A1', 'A4', 'A4', 'D4', 'D4')                             det=800 m=10 |H|=   18 quotD1=   18 fullRootH= 0 orbits=0 elapsed=134.8
+[43/65] R=('A1', 'A4', 'A4', 'D8')                                   det=200 m= 5 |H|=    2 quotD1=    2 fullRootH= 0 orbits=0 elapsed=135.3
+[44/65] R=('A1', 'A5', 'A5', 'D6')                                   det=288 m= 6 |H|=    0 quotD1=    0 fullRootH= 0 orbits=0 elapsed=136.1
+[45/65] R=('A1', 'A6', 'A6', 'D4')                                   det=392 m= 7 |H|=    0 quotD1=    0 fullRootH= 0 orbits=0 elapsed=137.6
+[46/65] R=('A1', 'A8', 'D4', 'D4')                                   det=288 m= 6 |H|=    9 quotD1=    9 fullRootH= 0 orbits=0 elapsed=138.3
+[47/65] R=('A1', 'D4', 'D4', 'D4', 'D4')                             det=512 m= 8 |H|= 2025 quotD1= 2025 fullRootH= 0 orbits=0 elapsed=147.4
+[48/65] R=('A1', 'D4', 'D4', 'D8')                                   det=128 m= 4 |H|=  105 quotD1=  105 fullRootH= 0 orbits=0 elapsed=147.9
+  FULL-ROOT CLASS: types=('A1', 'D4', 'D6', 'D6') roots=146 orbit=24 |Stab|=2 kind=split
+[49/65] R=('A1', 'D4', 'D6', 'D6')                                   det=128 m= 4 |H|=  105 quotD1=  105 fullRootH=24 orbits=1 elapsed=148.6
+[50/65] R=('A1', 'D4', 'E6', 'E6')                                   det= 72 m= 3 |H|=    0 quotD1=    0 fullRootH= 0 orbits=0 elapsed=148.6
+[51/65] R=('A1', 'D5', 'D5', 'D6')                                   det=128 m= 4 |H|=    9 quotD1=    9 fullRootH= 0 orbits=0 elapsed=148.8
+  FULL-ROOT CLASS: types=('A1', 'D8', 'D8') roots=226 orbit=4 |Stab|=2 kind=non-surjective
+[52/65] R=('A1', 'D8', 'D8')                                         det= 32 m= 2 |H|=    9 quotD1=    9 fullRootH= 4 orbits=1 elapsed=148.9
+[53/65] R=('A2', 'A2', 'A2', 'A5', 'D6')                             det=648 m= 9 |H|=    0 quotD1=    0 fullRootH= 0 orbits=0 elapsed=152.7
+[54/65] R=('A2', 'A2', 'A3', 'A3', 'E7')                             det=288 m= 6 |H|=    0 quotD1=    0 fullRootH= 0 orbits=0 elapsed=153.5
+[55/65] R=('A2', 'A2', 'A7', 'D6')                                   det=288 m= 6 |H|=    0 quotD1=    0 fullRootH= 0 orbits=0 elapsed=154.3
+[56/65] R=('A2', 'A2', 'D6', 'E7')                                   det= 72 m= 3 |H|=    0 quotD1=    0 fullRootH= 0 orbits=0 elapsed=154.3
+[57/65] R=('A2', 'A5', 'A5', 'A5')                                   det=648 m= 9 |H|=    0 quotD1=    0 fullRootH= 0 orbits=0 elapsed=158.1
+[58/65] R=('A2', 'A5', 'D5', 'D5')                                   det=288 m= 6 |H|=    2 quotD1=    2 fullRootH= 0 orbits=0 elapsed=159.0
+[59/65] R=('A3', 'A3', 'A5', 'E6')                                   det=288 m= 6 |H|=    0 quotD1=    0 fullRootH= 0 orbits=0 elapsed=159.8
+[60/65] R=('A3', 'A3', 'A7', 'D4')                                   det=512 m= 8 |H|=   33 quotD1=    9 fullRootH= 0 orbits=0 elapsed=162.4
+[61/65] R=('A3', 'A3', 'D4', 'E7')                                   det=128 m= 4 |H|=    9 quotD1=    9 fullRootH= 0 orbits=0 elapsed=162.6
+[62/65] R=('A5', 'A5', 'A7')                                         det=288 m= 6 |H|=    0 quotD1=    0 fullRootH= 0 orbits=0 elapsed=163.5
+[63/65] R=('A5', 'A5', 'E7')                                         det= 72 m= 3 |H|=    0 quotD1=    0 fullRootH= 0 orbits=0 elapsed=163.6
+[64/65] R=('A7', 'D5', 'D5')                                         det=128 m= 4 |H|=    5 quotD1=    1 fullRootH= 0 orbits=0 elapsed=163.8
+[65/65] R=('D5', 'D5', 'E7')                                         det= 32 m= 2 |H|=    1 quotD1=    1 fullRootH= 0 orbits=0 elapsed=163.8
+SUMMARY candidates=65 full-root H total=28 full-root Out-orbits=2 elapsed=163.8
+Full-root classes found in this bounded search:
+   {'types': ['A1', 'D4', 'D6', 'D6'], 'det': 128, 'roots': 146, 'orbit_size': 24, 'stab': 2, 'surjective': True, 'involution_nontrivial': True, 'kind': 'split'}
+   {'types': ['A1', 'D8', 'D8'], 'det': 32, 'roots': 226, 'orbit_size': 4, 'stab': 2, 'surjective': False, 'involution_nontrivial': False, 'kind': 'non-surjective'}
+CONCLUSION: among all 65 rank-17 E8-free ADE root systems with det=8m^2<=800
+and an order-4 element in Out(R), the only full-root classes with quotient Delta_3^1
+are A1+D4+D6+D6 (split with involution) and A1+D8+D8 (non-surjective, Stab=C2
+acting trivially).  No surjective non-split full-root class occurs in this range.

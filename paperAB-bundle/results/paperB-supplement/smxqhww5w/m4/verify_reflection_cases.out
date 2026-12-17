@@ -1,0 +1,6 @@
+p=5: congruence cases and direct search OK; Q=[1, 31, 49, 79]
+p=13: congruence cases and direct search OK; Q=[1, 79, 129, 207]
+p=29: congruence cases and direct search OK; Q=[1, 175, 289, 463]
+p=37: congruence cases and direct search OK; Q=[1, 223, 369, 591]
+p=53: congruence cases and direct search OK; Q=[1, 319, 529, 847]
+p=61: congruence cases and direct search OK; Q=[1, 367, 609, 975]

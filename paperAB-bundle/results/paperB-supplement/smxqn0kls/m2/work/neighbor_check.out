@@ -1,0 +1,4 @@
+R10_D10 orbits 10 isotropic orbits 3
+  neighbor from (0, 0, 0, 0, 0, 0, 0, 1, 0, 2) -> ['R10_D10']
+  neighbor from (0, 0, 0, 0, 1, 0, 1, 0, 0, 1) -> ['R10_D10']
+  neighbor from (0, 1, 0, 1, 0, 1, 0, 1, 0, 2) -> ['R10_E8+A1^2']

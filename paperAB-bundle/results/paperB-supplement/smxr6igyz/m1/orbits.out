@@ -1,0 +1,6 @@
+number of 2-subspaces of F2^8: 10795 time 0.00994420051574707
+V4 orbits: 4 sizes: [1120, 1575, 3780, 4320] time 0.17905092239379883
+primitive vectors mod 4: 65280
+C4 orbits (on vectors): 7 sizes: [240, 2160, 6720, 8640, 15120, 15120, 17280] time 1.9279255867004395
+negation closed: True
+wrote orbits.json

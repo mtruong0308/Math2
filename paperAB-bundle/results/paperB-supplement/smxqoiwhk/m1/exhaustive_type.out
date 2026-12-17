@@ -1,0 +1,20 @@
+comps ['A1', 'A1', 'A1', 'A1', 'A1', 'D5', 'D5'] det 512 m 8
+Out 960 trunc False time 0.09044003486633301
+#keys 512 time 0.1438441276550293
+#iso 72
+#subs order 8 105 time 3.003187894821167
+Traceback (most recent call last):
+  File "/opt/math/bin/sage", line 5, in <module>
+    from sage.cli.__main__ import main
+  File "/opt/math/lib/python3.12/site-packages/sage/cli/__main__.py", line 9, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/opt/math/lib/python3.12/site-packages/sage/cli/__init__.py", line 56, in main
+    return RunFileCmd(options).run()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/math/lib/python3.12/site-packages/sage/cli/run_file_cmd.py", line 50, in run
+    eval(compile(open(input_file, 'rb').read(), input_file, 'exec'), sage_globals())
+  File "/tmp/sage_w83g5ul1/exhaustive_typexw10djsq.sage.py", line 22, in <module>
+    res=analyze_H(comps,H,G,R,keys,None,outs,rc)
+        ^^^^^^^^^
+NameError: name 'analyze_H' is not defined

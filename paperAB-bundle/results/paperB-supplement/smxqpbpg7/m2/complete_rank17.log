@@ -1,0 +1,4 @@
+loaded 15 seed classes; sum/mass 0.9855187591341271
+process 0/15 inv=[370, 17, ('A1', 'A1', 'E7', 'E8')] aut=16181071183872000 elapsed=0.2
+process 1/15 inv=[242, 17, ('A1', 'D10', 'D6')] aut=85614133248000 elapsed=16.7
+process 2/15 inv=[242, 17, ('A1', 'A1', 'D8', 'E7')] aut=59929893273600 elapsed=455.6

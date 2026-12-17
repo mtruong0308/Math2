@@ -1,0 +1,5 @@
+rank 9 seed A1^2 + E7: genus mass = 17/185794560
+class 0 nroots 130 |O| 23224320
+class 1 nroots 114 |O| 20643840
+sum 1/|O| = 17/185794560 EQUAL: True
+wrote rank9_grams.json with 2 classes

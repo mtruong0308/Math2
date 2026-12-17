@@ -1,0 +1,12 @@
+E7: order_value_dist differ -> non-isometric
+all example assertions passed; wrote cert_examples.json
+E1_C3 ok
+E1_odd_family ok
+E1b_witt_equiv ok
+E2_metabolic_smin8 ok
+E3_E1_five ok
+E4_C1_vs_C1_9 ok
+E5_boundary_ell8_c0 ok
+E6_E1_vs_E2 ok
+E7_p3_pair ok
+E8_E1_vs_F1 ok

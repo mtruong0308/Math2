@@ -1,0 +1,11 @@
+=== Splitting of ADE root lattices by signature mod 8 ===
+rank name  |Aut(A_L,q)|  |Out(R)|  image_order  splits  c=rank mod 8
+   1 A1             1         1           1   True     c=1
+   2 A2             2         2           2   True     c=2
+   3 A3             2         2           2   True     c=3
+   4 D4             6         6           6   True     c=4
+   5 D5             2         2           2   True     c=5
+   6 E6             2         2           2   True     c=6
+   7 E7             1         1           1   True     c=7
+   8 E8             1         1           1   True     c=0
+CERTIFIED: for every c in Z/8, an ADE root lattice of rank c mod 8 splits; the phase c does not determine splitting.

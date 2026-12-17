@@ -1,0 +1,66 @@
+types 191
+[1/191] m=5 R=A1+A4+A4+D6+E8 iso=2 S=10 fullH=0 t=6.8
+[11/191] m=6 R=A1+A1+A1+A2+A2+D8+E8 iso=0 S=5 fullH=0 t=34.5
+[21/191] m=6 R=A1+A1+A17+D4 iso=9 S=3 fullH=6 t=75.5
+[26/191] m=6 R=A1+A11+D5+E6 iso=2 S=0 fullH=2 t=101.7
+[31/191] m=6 R=A1+A2+A2+D4+D6+E8 iso=0 S=5 fullH=0 t=110.7
+[41/191] m=6 R=A1+A2+A3+D11+E6 iso=2 S=5 fullH=0 t=136.1
+[51/191] m=6 R=A1+A5+A5+D4+E8 iso=0 S=2 fullH=0 t=169.3
+[61/191] m=6 R=A1+A8+D7+D7 iso=1 S=3 fullH=0 t=200.1
+[71/191] m=6 R=A2+A3+D5+E6+E7 iso=2 S=9 fullH=0 t=228.8
+[81/191] m=6 R=A3+A8+D5+E7 iso=1 S=7 fullH=0 t=265.8
+[83/191] m=6 R=A5+A11+D7 iso=2 S=0 fullH=2 t=270.4
+[91/191] m=7 R=A1+A1+A1+A6+A6+E8 iso=0 S=0 fullH=0 t=305.1
+[101/191] m=8 R=A1+A1+A1+A1+A1+D4+D6+E8 iso=2025 S=58 fullH=0 t=378.3
+[108/191] m=8 R=A1+A1+A1+A1+A1+D8+D10 iso=2025 S=28 fullH=240 t=431.0
+[111/191] m=8 R=A1+A1+A1+A1+A7+D4+E8 iso=153 S=28 fullH=0 t=460.4
+[113/191] m=8 R=A1+A1+A1+A1+D4+D8+E7 iso=2025 S=34 fullH=144 t=463.3
+[115/191] m=8 R=A1+A1+A1+A1+D6+D6+E7 iso=2025 S=34 fullH=192 t=488.3
+[121/191] m=8 R=A1+A1+A1+A15+D5 iso=9 S=3 fullH=6 t=529.8
+[130/191] m=8 R=A1+A1+A1+D4+D6+D10 iso=2025 S=28 fullH=216 t=607.8
+[131/191] m=8 R=A1+A1+A1+D4+D8+D8 iso=2025 S=26 fullH=432 t=610.1
+[135/191] m=8 R=A1+A1+A1+D6+D6+D8 iso=2025 S=26 fullH=408 t=639.5
+[141/191] m=8 R=A1+A1+A3+A7+D11 iso=17 S=8 fullH=0 t=682.7
+[147/191] m=8 R=A1+A1+D4+D4+D6+E7 iso=2025 S=28 fullH=288 t=747.8
+[151/191] m=8 R=A1+A3+A3+A3+D13 iso=25 S=18 fullH=0 t=784.6
+[153/191] m=8 R=A1+A3+A15+D4 iso=9 S=3 fullH=6 t=801.9
+[161/191] m=8 R=A1+A3+D4+D5+D10 iso=105 S=16 fullH=0 t=870.7
+[171/191] m=8 R=A1+D4+D4+D5+D9 iso=105 S=22 fullH=0 t=955.7
+[172/191] m=8 R=A1+D4+D4+D6+D8 iso=2025 S=26 fullH=432 t=969.8
+[176/191] m=8 R=A1+D4+D6+D6+D6 iso=2025 S=18 fullH=720 t=998.6
+[181/191] m=8 R=A3+A3+D4+D6+E7 iso=105 S=12 fullH=0 t=1042.2
+[191/191] m=8 R=D4+D4+D4+D4+E7 iso=2025 S=54 fullH=0 t=1137.4
+DONE total classes 30 time 1137.4642350673676
+m 6 {'split': 3}
+m 8 {'split': 18, 'non_surjective': 9}
+sum 1/|O| 1351275721/1208407573954339799040000 1.1182284438835026e-15
+m=6 R=A1+A1+A17+D4 roots=334 orb=6 stab=4 img=2 split |O|=19668092023996416000 invol=2
+m=6 R=A1+A11+D5+E6 roots=246 orb=2 stab=4 img=2 split |O|=381410963619840000 invol=2
+m=6 R=A5+A11+D7 roots=246 orb=2 stab=4 img=2 split |O|=444979457556480000 invol=2
+m=8 R=A1+A1+A1+A1+A1+D8+D10 roots=302 orb=240 stab=2 img=2 split |O|=613682107121664000 invol=1
+m=8 R=A1+A1+A1+A1+D4+D8+E7 roots=270 orb=144 stab=2 img=2 split |O|=92052316068249600 invol=1
+m=8 R=A1+A1+A1+A1+D6+D6+E7 roots=254 orb=96 stab=2 img=2 split |O|=49313740750848000 invol=1
+m=8 R=A1+A1+A1+A1+D6+D6+E7 roots=254 orb=96 stab=2 img=2 split |O|=49313740750848000 invol=1
+m=8 R=A1+A1+A1+A15+D5 roots=286 orb=6 stab=4 img=2 split |O|=1285496210718720000 invol=2
+m=8 R=A1+A1+A1+D4+D6+D10 roots=270 orb=72 stab=2 img=2 split |O|=131503308668928000 invol=1
+m=8 R=A1+A1+A1+D4+D6+D10 roots=270 orb=144 stab=1 img=1 non_surjective |O|=65751654334464000 invol=0
+m=8 R=A1+A1+A1+D4+D8+D8 roots=254 orb=72 stab=4 img=2 split |O|=163648561899110400 invol=2
+m=8 R=A1+A1+A1+D4+D8+D8 roots=254 orb=72 stab=4 img=2 split |O|=163648561899110400 invol=2
+m=8 R=A1+A1+A1+D4+D8+D8 roots=254 orb=288 stab=1 img=1 non_surjective |O|=40912140474777600 invol=0
+m=8 R=A1+A1+A1+D6+D6+D8 roots=238 orb=48 stab=2 img=2 split |O|=43834436222976000 invol=1
+m=8 R=A1+A1+A1+D6+D6+D8 roots=238 orb=48 stab=2 img=2 split |O|=43834436222976000 invol=1
+m=8 R=A1+A1+A1+D6+D6+D8 roots=238 orb=48 stab=2 img=2 split |O|=43834436222976000 invol=1
+m=8 R=A1+A1+A1+D6+D6+D8 roots=238 orb=24 stab=4 img=2 split |O|=87668872445952000 invol=2
+m=8 R=A1+A1+A1+D6+D6+D8 roots=238 orb=48 stab=2 img=1 non_surjective |O|=43834436222976000 invol=0
+m=8 R=A1+A1+A1+D6+D6+D8 roots=238 orb=96 stab=1 img=1 non_surjective |O|=21917218111488000 invol=0
+m=8 R=A1+A1+A1+D6+D6+D8 roots=238 orb=96 stab=1 img=1 non_surjective |O|=21917218111488000 invol=0
+m=8 R=A1+A1+D4+D4+D6+E7 roots=238 orb=288 stab=1 img=1 non_surjective |O|=9862748150169600 invol=0
+m=8 R=A1+A3+A15+D4 roots=278 orb=6 stab=4 img=2 split |O|=771297726431232000 invol=2
+m=8 R=A1+D4+D4+D6+D8 roots=222 orb=144 stab=2 img=2 split |O|=17533774489190400 invol=1
+m=8 R=A1+D4+D4+D6+D8 roots=222 orb=288 stab=1 img=1 non_surjective |O|=8766887244595200 invol=0
+m=8 R=A1+D4+D6+D6+D6 roots=206 orb=24 stab=12 img=2 split |O|=56358560858112000 invol=4
+m=8 R=A1+D4+D6+D6+D6 roots=206 orb=48 stab=6 img=2 split |O|=28179280429056000 invol=1
+m=8 R=A1+D4+D6+D6+D6 roots=206 orb=72 stab=4 img=2 split |O|=18786186952704000 invol=2
+m=8 R=A1+D4+D6+D6+D6 roots=206 orb=144 stab=2 img=1 non_surjective |O|=9393093476352000 invol=0
+m=8 R=A1+D4+D6+D6+D6 roots=206 orb=288 stab=1 img=1 non_surjective |O|=4696546738176000 invol=0
+m=8 R=A1+D4+D6+D6+D6 roots=206 orb=144 stab=2 img=2 split |O|=9393093476352000 invol=1

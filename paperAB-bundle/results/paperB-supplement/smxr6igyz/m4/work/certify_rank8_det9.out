@@ -1,0 +1,70 @@
+=== PART 1: finite quadratic modules of order 9 ===
+Cyclic C9: q_a(x)=a x^2/9, a unit mod 9
+  a=1: Gauss sum G=3, |Aut(q_a)|=2, square-class=1
+  a=2: Gauss sum G=3, |Aut(q_a)|=2, square-class=2
+  a=4: Gauss sum G=3, |Aut(q_a)|=2, square-class=1
+  a=5: Gauss sum G=3, |Aut(q_a)|=2, square-class=2
+  a=7: Gauss sum G=3, |Aut(q_a)|=2, square-class=1
+  a=8: Gauss sum G=3, |Aut(q_a)|=2, square-class=2
+Non-cyclic C3^2: symmetric nonzero-det matrices A over F3, q_A(x)=x^T A x/3
+  hyperbolic xy/3: Gauss sum G=3, |Aut|=4, beta=0
+  anisotropic (x^2+y^2)/3: Gauss sum G=-3, |Aut|=8, beta=4
+Allowed for rank 8 positive definite (signature 8 = 0 mod 8): cyclic a=1 mod3, cyclic a=2 mod3, hyperbolic C3^2.
+
+=== PART 2: explicit representatives and genus enumeration ===
+explicit E7-glue Gram matrix Gc1 =
+[ 2  0 -1  0  0  0  0  0]
+[ 0  2  0 -1  0  0  0 -1]
+[-1  0  2 -1  0  0  0  0]
+[ 0 -1 -1  2 -1  0  0  1]
+[ 0  0  0 -1  2 -1  0 -1]
+[ 0  0  0  0 -1  2 -1  0]
+[ 0  0  0  0  0 -1  2  1]
+[ 0 -1  0  1 -1  0  1  6]
+explicit cyc2 Gram matrix G84 =
+[10  3  6  8  0  0  0 12]
+[ 3  4  2  4  0  0  0  6]
+[ 6  2  6  5  0  0  0  9]
+[ 8  4  5 10 -1  0  0 12]
+[ 0  0  0 -1  2 -1  0  0]
+[ 0  0  0  0 -1  2 -1  0]
+[ 0  0  0  0  0 -1  2  0]
+[12  6  9 12  0  0  0 18]
+genus cyc_a1: seed mass=1/645120, p=2 neighbour classes=2, |O|=[725760, 5806080], #roots=[72, 126], sum 1/|O|=1/645120, mass equality=True
+genus cyc_a2: seed mass=1/645120, p=2 neighbour classes=1, |O|=[645120], #roots=[84], sum 1/|O|=1/645120, mass equality=True
+genus hyperbolic: seed mass=1/1244160, p=2 neighbour classes=1, |O|=[1244160], #roots=[78], sum 1/|O|=1/1244160, mass equality=True
+
+=== PART 3: invariants of the four classes ===
+
+--- A8 (cyclic a=1) ---
+det 9 even True root_count 72 |O(L)| 725760
+A_L invariants (9,) q2-values [0, 2/9, 8/9, 14/9]
+|Q|=|Aut(A_L,q_L)| = 2
+|pi(O(L))| = 2 surjective = True kernel order = 362880
+pi(-I) nontrivial = True
+
+--- E7-glue (cyclic a=1) ---
+det 9 even True root_count 126 |O(L)| 5806080
+A_L invariants (9,) q2-values [0, 2/9, 8/9, 14/9]
+|Q|=|Aut(A_L,q_L)| = 2
+|pi(O(L))| = 2 surjective = True kernel order = 2903040
+pi(-I) nontrivial = True
+
+--- L84 (cyclic a=2) ---
+det 9 even True root_count 84 |O(L)| 645120
+A_L invariants (9,) q2-values [0, 4/9, 10/9, 16/9]
+|Q|=|Aut(A_L,q_L)| = 2
+|pi(O(L))| = 2 surjective = True kernel order = 322560
+pi(-I) nontrivial = True
+
+--- E6+A2 (hyperbolic) ---
+det 9 even True root_count 78 |O(L)| 1244160
+A_L invariants (3, 3) q2-values [0, 2/3, 4/3]
+|Q|=|Aut(A_L,q_L)| = 4
+|pi(O(L))| = 4 surjective = True kernel order = 311040
+pi(-I) nontrivial = True
+
+=== Explicit section matrix for E6+A2 ===
+h^T G h=G: True h^2=I: True pi(h)= (0, 1, 2, 8, 6, 7, 4, 5, 3) pi(h)!=1,-1: True
+
+ALL CERTIFICATE CHECKS PASSED

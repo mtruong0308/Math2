@@ -1,0 +1,40 @@
+A1^2 rank2
+  det 4 genus symbol [Genus symbol at 2:    [2^2]_2]
+  conway_mass 1/8
+  standard_mass 1/2
+  p= 2 conway_p_mass 1/8 standard_p_mass 1/2 ratio 1/4
+D6 rank6
+  det 4 genus symbol [Genus symbol at 2:    1^4 [2^2]_6]
+  conway_mass 1/46080
+  standard_mass 1/11520
+  p= 2 conway_p_mass 8/45 standard_p_mass 32/45 ratio 1/4
+D10 rank10
+  det 4 genus symbol [Genus symbol at 2:    1^8 [2^2]_2]
+  conway_mass 1/2229534720
+  standard_mass 1/557383680
+  p= 2 conway_p_mass 131072/722925 standard_p_mass 524288/722925 ratio 1/4
+E8+A1^2 rank10
+  det 4 genus symbol [Genus symbol at 2:    1^8 [2^2]_2]
+  conway_mass 1/2229534720
+  standard_mass 1/557383680
+  p= 2 conway_p_mass 131072/722925 standard_p_mass 524288/722925 ratio 1/4
+D14 rank14
+  det 4 genus symbol [Genus symbol at 2:    1^12 [2^2]_6]
+  conway_mass 42151/192824431607808000
+  standard_mass 42151/48206107901952000
+  p= 2 conway_p_mass 549755813888/3028466566125 standard_p_mass 2199023255552/3028466566125 ratio 1/4
+E8+D6 rank14
+  det 4 genus symbol [Genus symbol at 2:    1^12 [2^2]_6]
+  conway_mass 42151/192824431607808000
+  standard_mass 42151/48206107901952000
+  p= 2 conway_p_mass 549755813888/3028466566125 standard_p_mass 2199023255552/3028466566125 ratio 1/4
+L4 rank14
+  det 4 genus symbol [Genus symbol at 2:    1^12 [2^2]_6]
+  conway_mass 42151/192824431607808000
+  standard_mass 42151/48206107901952000
+  p= 2 conway_p_mass 549755813888/3028466566125 standard_p_mass 2199023255552/3028466566125 ratio 1/4
+L5 rank14
+  det 4 genus symbol [Genus symbol at 2:    1^12 [2^2]_6]
+  conway_mass 42151/192824431607808000
+  standard_mass 42151/48206107901952000
+  p= 2 conway_p_mass 549755813888/3028466566125 standard_p_mass 2199023255552/3028466566125 ratio 1/4

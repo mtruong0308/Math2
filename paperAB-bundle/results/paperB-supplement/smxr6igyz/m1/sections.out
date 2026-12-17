@@ -1,0 +1,11 @@
+V4 [1, 4, 5] Q 12 complement_classes 79 total_sections 352864 Korder 12 ngen 3 time 1.73
+V4 [1, 6, 7] Q 4 complement_classes 46 total_sections 42400 Korder 4 ngen 2 time 0.92
+V4 [3, 17, 18] Q 72 complement_classes 22 total_sections 233472 Korder 72 ngen 5 time 1.25
+C4 1 Q 2 complement_classes 10 total_sections 10208 Korder 2 ngen 1 time 0.73
+C4 5 Q 4 complement_classes 286 total_sections 579328 Korder 4 ngen 2 time 6.05
+C4 6 Q 2 complement_classes 22 total_sections 1504 Korder 2 ngen 1 time 0.28
+C4 18 Q 2 complement_classes 10 total_sections 1784 Korder 2 ngen 1 time 0.26
+C4 22 Q 4 complement_classes 46 total_sections 42400 Korder 4 ngen 2 time 0.59
+C4 26 Q 2 complement_classes 10 total_sections 1528 Korder 2 ngen 1 time 0.23
+C4 99 Q 4 complement_classes 726 total_sections 237952 Korder 4 ngen 2 time 10.43
+done

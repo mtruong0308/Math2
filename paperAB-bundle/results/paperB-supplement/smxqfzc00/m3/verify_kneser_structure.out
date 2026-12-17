@@ -1,0 +1,37 @@
+=== L = U^2 + 5U (rank 6): rank 6 ===
+Gram = [[0, 1, 0, 0, 0, 0], [1, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0], [0, 0, 1, 0, 0, 0], [0, 0, 0, 0, 0, 5], [0, 0, 0, 0, 5, 0]]
+det = -25  signature = {-1: 2, 1: 2, -5: 1, 5: 1}
+rank of G mod 2 = 6
+rank of G mod 3 = 6
+rank of G mod 5 = 4
+det G = -25 (odd, not divisible by 3): rank_2(L)=rank_3(L)=6
+v_-^2 = -2  v_+^2 = 2
+sigma_(e1-f1) isometry: True trivial on A_L: True det: -1 square=I: True (v^2)-invariant: -2
+sigma_(e1+f1) isometry: True trivial on A_L: True det: -1 square=I: True (v^2)-invariant: 2
+(det,sn_R) for sigma_-: (-1, '+')
+(det,sn_R) for sigma_+: (-1, '-')
+sigma_- sigma_+ = sigma_+ sigma_-: True  product square=I: True
+t(e1,f2): integral=True, isometry=True, disc-trivial=True, det=1, T(e1)=e1=True, unipotent(N^3=0)=True
+t(e1,e2): integral=True, isometry=True, disc-trivial=True, det=1, T(e1)=e1=True, unipotent(N^3=0)=True
+t(e1,e3+f3): integral=True, isometry=True, disc-trivial=True, det=1, T(e1)=e1=True, unipotent(N^3=0)=True
+t(e1,2e3+f3): integral=True, isometry=True, disc-trivial=True, det=1, T(e1)=e1=True, unipotent(N^3=0)=True
+Gram on first two hyperbolic planes = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+e3/5 q = 0 mod 1 = 0
+f3/5 q = 0 mod 1 = 0
+b(e3/5,f3/5)= 1/5 ; q(a e3/5+b f3/5)=ab/5
+
+=== Comparison L' = U^2 + 3U (rank 6) ===
+det = -9  rank mod 2 = 6  rank mod 3 = 4
+Thus rank_3(L')=4<5: Kneser rank condition fails exactly at p=3.
+
+=== L = U^2 + A_2 + A_1 (rank 7) ===
+det = 6
+rank mod 2 = 6  rank mod 3 = 6
+
+=== L = U^3 + 3U (rank 8) ===
+det = 9
+rank mod 2 = 8  rank mod 3 = 6
+
+=== L = 5U + U (rank 4) ===
+det = 25
+rank mod 2 = 4  rank mod 3 = 4

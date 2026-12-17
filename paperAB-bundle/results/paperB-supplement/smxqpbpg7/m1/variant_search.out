@@ -1,0 +1,48 @@
+=== Exhaustive det-32 ADE search: rank 15, 13 root systems, index-2 isotropic H ===
+R=A1+A1+A1+D12                           rootR= 270 |Out|=12 full-root Out-orbits=1 Stab sizes={2: 1}
+R=A1+A1+D6+E7                            rootR= 190 |Out|= 4 full-root Out-orbits=1 Stab sizes={2: 1}
+R=A1+D4+D10                              rootR= 206 |Out|=12 full-root Out-orbits=1 Stab sizes={2: 1}
+R=A1+D6+D8                               rootR= 174 |Out|= 4 full-root Out-orbits=1 Stab sizes={1: 1}
+    TRIVIAL STABILIZER glue h = (1/2, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 0, 1/2)
+
+=== Exhaustive det-32 ADE search: rank 23, 33 root systems, index-2 isotropic H ===
+R=A1+A1+A1+E8+D12                        rootR= 510 |Out|=12 full-root Out-orbits=1 Stab sizes={2: 1}
+R=A1+A1+A1+D20                           rootR= 766 |Out|=12 full-root Out-orbits=1 Stab sizes={2: 1}
+R=A1+A1+D6+E7+E8                         rootR= 430 |Out|= 4 full-root Out-orbits=1 Stab sizes={2: 1}
+R=A1+A1+E7+E7+E7                         rootR= 382 |Out|=12 full-root Out-orbits=1 Stab sizes={4: 1}
+R=A1+A1+E7+D14                           rootR= 494 |Out|= 4 full-root Out-orbits=2 Stab sizes={1: 1, 2: 1}
+    TRIVIAL STABILIZER glue h = (0, 1/2, 0, 0, 0, 0, 0, 0, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 0, 1/2)
+R=A1+D4+E8+D10                           rootR= 446 |Out|=12 full-root Out-orbits=1 Stab sizes={2: 1}
+R=A1+D4+D18                              rootR= 638 |Out|=12 full-root Out-orbits=1 Stab sizes={2: 1}
+R=A1+D6+D8+E8                            rootR= 414 |Out|= 4 full-root Out-orbits=1 Stab sizes={1: 1}
+    TRIVIAL STABILIZER glue h = (1/2, 1/2, 0, 1/2, 0, 0, 1/2, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+R=A1+D6+D16                              rootR= 542 |Out|= 4 full-root Out-orbits=2 Stab sizes={1: 1, 2: 1}
+    TRIVIAL STABILIZER glue h = (1/2, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0)
+R=A1+E7+E7+D8                            rootR= 366 |Out|= 4 full-root Out-orbits=2 Stab sizes={1: 1, 4: 1}
+    TRIVIAL STABILIZER glue h = (1/2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1/2, 0, 1/2, 1/2, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0)
+R=A1+D8+D14                              rootR= 478 |Out|= 4 full-root Out-orbits=2 Stab sizes={1: 1, 2: 1}
+    TRIVIAL STABILIZER glue h = (1/2, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0)
+R=A1+D10+D12                             rootR= 446 |Out|= 4 full-root Out-orbits=3 Stab sizes={1: 1, 2: 2}
+    TRIVIAL STABILIZER glue h = (1/2, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0)
+R=D4+E7+D12                              rootR= 414 |Out|=12 full-root Out-orbits=1 Stab sizes={2: 1}
+R=D6+E7+D10                              rootR= 366 |Out|= 4 full-root Out-orbits=3 Stab sizes={1: 1, 2: 2}
+    TRIVIAL STABILIZER glue h = (1/2, 0, 1/2, 0, 1/2, 0, 0, 0, 0, 0, 0, 0, 0, 1/2, 0, 1/2, 0, 1/2, 0, 1/2, 0, 0, 1/2)
+R=E7+D8+D8                               rootR= 350 |Out|= 8 full-root Out-orbits=1 Stab sizes={2: 1}
+
+=== Exhaustive det-8 ADE search: rank 15, 5 root systems, H=0 ===
+R=A1+D6+E8                               A_R=Delta_3^2, |Out|=|Stab_Out(0)|=2
+R=A1+E7+E7                               A_R=Delta_3^2, |Out|=|Stab_Out(0)|=2
+R=A1+D14                                 A_R=Delta_3^2, |Out|=|Stab_Out(0)|=2
+R=E7+D8                                  A_R=Delta_3^2, |Out|=|Stab_Out(0)|=2
+
+Rank-15 det-32 full-root, trivial-stabilizer root systems: ['A1+D6+D8']
+Rank-23 det-32 full-root, trivial-stabilizer root systems:
+    A1+A1+E7+D14
+    A1+D10+D12
+    A1+D6+D16
+    A1+D6+D8+E8
+    A1+D8+D14
+    A1+E7+E7+D8
+    D6+E7+D10
+Rank-15 det-8 (H=0) cases all have |Out(R)|=|Stab|>1.
+VARIANT SEARCH CERTIFICATE OK

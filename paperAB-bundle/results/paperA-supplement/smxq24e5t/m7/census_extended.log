@@ -1,0 +1,41 @@
+2^0: 1 classes (from accepted table)
+2^1: 2 classes (from accepted table)
+2^2: 9 classes (from accepted table)
+2^3: 12 classes (from accepted table)
+2^4: 30 classes (from accepted table)
+2^5: 48 classes (from accepted table)
+2^6: 99 classes (from accepted table)
+2^7: 150 classes (from accepted table)
+2^8: 281 classes (cert_order256.json)
+odd 3^1: 2 classes
+odd 3^2: 4 classes
+odd 3^3: 8 classes
+odd 3^4: 14 classes
+odd 3^5: 24 classes
+odd 5^2: 4 classes
+odd 5^3: 8 classes
+odd 7^2: 4 classes
+odd 11^2: 4 classes
+reproduced accepted class counts for orders <=32, 64, 81, 128
+N=  36 classes= 36 tau={0: 32, 1: 4} boundary=2 gauss_bad=0
+N=  48 classes= 60 tau={0: 48, 1: 12} boundary=4 gauss_bad=0
+N=  49 classes=  4 tau={0: 4} boundary=0 gauss_bad=0
+N=  72 classes= 48 tau={0: 38, 1: 10} boundary=4 gauss_bad=0
+N=  81 classes= 14 tau={0: 13, 1: 1} boundary=1 gauss_bad=0
+N=  96 classes= 96 tau={0: 75, 1: 21} boundary=5 gauss_bad=0
+N= 100 classes= 36 tau={0: 32, 1: 4} boundary=2 gauss_bad=0
+N= 108 classes= 72 tau={0: 56, 1: 16} boundary=7 gauss_bad=0
+N= 121 classes=  4 tau={0: 4} boundary=0 gauss_bad=0
+N= 125 classes=  8 tau={0: 8} boundary=0 gauss_bad=0
+N= 144 classes=120 tau={0: 93, 1: 27} boundary=13 gauss_bad=0
+N= 162 classes= 28 tau={0: 18, 1: 10} boundary=2 gauss_bad=0
+N= 200 classes= 48 tau={0: 38, 1: 10} boundary=4 gauss_bad=0
+N= 216 classes= 96 tau={0: 74, 1: 22} boundary=6 gauss_bad=0
+N= 225 classes= 16 tau={0: 16} boundary=0 gauss_bad=0
+N= 243 classes= 24 tau={0: 15, 1: 9} boundary=2 gauss_bad=0
+N= 324 classes=126 tau={0: 98, 1: 28} boundary=8 gauss_bad=0
+N= 400 classes=120 tau={0: 93, 1: 27} boundary=13 gauss_bad=0
+N= 486 classes= 48 tau={0: 30, 1: 18} boundary=4 gauss_bad=0
+N= 256 classes=281 tau={0: 178, 1: 103} boundary=21 gauss_bad=0
+total tau distribution over extended orders: {0: 963, 1: 322}
+wrote cert_extended.json, elapsed 11.4s

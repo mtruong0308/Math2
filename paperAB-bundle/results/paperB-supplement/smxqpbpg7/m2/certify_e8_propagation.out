@@ -1,0 +1,23 @@
+=== L0 = D8+A1+D6 glue (rank 15, Delta_3^2) : base rank 15, det 8 ===
+  base: roots=174 types=['D6', 'A1', 'D8'] |Out(R)|=4 |Stab|=1 action_nonTrivial=False |W(R)|=237817036800
+  a=0: rank=15 det=8 A_M unchanged, roots=174, |O(M)| formula 237817036800 (direct check 237817036800)
+  a=1: rank=23 det=8 A_M unchanged, roots=414, |O(M)| formula 165694168922849280000 (direct check 165694168922849280000)
+  a=2: rank=31 det=8 A_M unchanged, roots=654, |O(M)| formula 230888064071898419429376000000 (root count direct)
+
+=== L17,I = D10+A1+D6 glue (rank 17, Delta_3^1) : base rank 17, det 8 ===
+  base: roots=242 types=['A1', 'D6', 'D10'] |Out(R)|=4 |Stab|=1 action_nonTrivial=False |W(R)|=85614133248000
+  a=0: rank=17 det=8 A_M unchanged, roots=242, |O(M)| formula 85614133248000 (direct check 85614133248000)
+  a=1: rank=25 det=8 A_M unchanged, roots=482, |O(M)| formula 59649900812225740800000 (direct check 59649900812225740800000)
+  a=2: rank=33 det=8 A_M unchanged, roots=722, |O(M)| formula 83119703065883430994575360000000 (root count direct)
+
+=== L17,II = E7+A1+A1+D8 glue (rank 17, Delta_3^1) : base rank 17, det 8 ===
+  base: roots=242 types=['D8', 'A1', 'A1', 'E7'] |Out(R)|=4 |Stab|=1 action_nonTrivial=False |W(R)|=59929893273600
+  a=0: rank=17 det=8 A_M unchanged, roots=242, |O(M)| formula 59929893273600 (direct check 59929893273600)
+  a=1: rank=25 det=8 A_M unchanged, roots=482, |O(M)| formula 41754930568558018560000 (direct check 41754930568558018560000)
+  a=2: rank=33 det=8 A_M unchanged, roots=722, |O(M)| formula 58183792146118401696202752000000 (root count direct)
+
+ALL E8-PROPAGATION CHECKS PASSED
+Consequence: from L0 one gets non-surjective positive Delta_3^2 in every rank 15+8a;
+from L17,I or L17,II non-surjective positive Delta_3^1 in every rank 17+8a.
+Negating gives non-surjective negative definite classes in ranks 15+8a (Delta_3^1)
+and 17+8a (Delta_3^2).

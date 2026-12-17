@@ -1,0 +1,68 @@
+det32 noE8 root systems: 13
+==== ('A1', 'A1', 'A1', 'D14') |A| 32 Out 12
+  FULL orbit size 6 stab 2 nontriv True inv_nontriv True isD1 True roots 370 aut 11426632984166400 h ('0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '0', '1/2')
+  nonfull orbit size 3 stab 4 nontriv True isD1 True roots 482
+==== ('A1', 'A1', 'A1', 'E7', 'E7') |A| 32 Out 12
+  nonfull orbit size 6 stab 2 nontriv True isD1 True roots 370
+  FULL orbit size 3 stab 4 nontriv True inv_nontriv True isD1 True roots 258 aut 269684519731200 h ('0', '1/2', '1/2', '0', '1/2', '0', '0', '1/2', '0', '1/2', '0', '1/2', '0', '0', '1/2', '0', '1/2')
+==== ('A1', 'A1', 'D8', 'E7') |A| 32 Out 4
+  nonfull orbit size 2 stab 2 nontriv True isD1 True roots 354
+  nonfull orbit size 2 stab 2 nontriv True isD1 True roots 370
+  FULL orbit size 4 stab 1 nontriv False inv_nontriv False isD1 True roots 242 aut 59929893273600 h ('0', '1/2', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '0', '1/2', '0', '0', '1/2', '0', '1/2')
+  nonfull orbit size 1 stab 4 nontriv True isD1 True roots 306
+==== ('A1', 'A3', 'D13') |A| 32 Out 4
+  nonfull orbit size 1 stab 4 nontriv True isD1 True roots 482
+==== ('A1', 'D10', 'D6') |A| 32 Out 4
+  FULL orbit size 4 stab 1 nontriv False inv_nontriv False isD1 True roots 242 aut 85614133248000 h ('0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '0', '1/2')
+  nonfull orbit size 1 stab 4 nontriv True isD1 True roots 482
+  FULL orbit size 2 stab 2 nontriv True inv_nontriv True isD1 True roots 242 aut 171228266496000 h ('1/2', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '0', '1/2', '0', '0', '0', '0', '1/2', '1/2')
+  nonfull orbit size 2 stab 2 nontriv True isD1 True roots 306
+==== ('A1', 'D11', 'D5') |A| 32 Out 4
+  nonfull orbit size 1 stab 4 nontriv True isD1 True roots 482
+==== ('A1', 'D12', 'D4') |A| 32 Out 12
+  FULL orbit size 6 stab 2 nontriv True inv_nontriv True isD1 True roots 290 aut 753404372582400 h ('0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '0', '1/2')
+  nonfull orbit size 3 stab 4 nontriv True isD1 True roots 482
+==== ('A1', 'D7', 'D9') |A| 32 Out 4
+  nonfull orbit size 1 stab 4 nontriv True isD1 True roots 482
+==== ('A1', 'D8', 'D8') |A| 32 Out 8
+  nonfull orbit size 4 stab 2 nontriv True isD1 True roots 354
+  FULL orbit size 4 stab 2 nontriv False inv_nontriv False isD1 True roots 226 aut 106542032486400 h ('0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '1/2', '0', '0', '1/2')
+  nonfull orbit size 1 stab 8 nontriv True isD1 True roots 482
+==== ('A3', 'D7', 'E7') |A| 32 Out 4
+  nonfull orbit size 1 stab 4 nontriv True isD1 True roots 306
+==== ('A7', 'D10') |A| 32 Out 4
+  nonfull orbit size 1 stab 4 nontriv True isD1 True roots 306
+==== ('D4', 'D6', 'E7') |A| 32 Out 12
+  FULL orbit size 6 stab 2 nontriv True inv_nontriv True isD1 True roots 210 aut 25684239974400 h ('1/2', '0', '0', '1/2', '1/2', '0', '1/2', '0', '1/2', '0', '0', '1/2', '0', '0', '1/2', '0', '1/2')
+  nonfull orbit size 3 stab 4 nontriv True isD1 True roots 306
+==== ('D5', 'D5', 'E7') |A| 32 Out 8
+  nonfull orbit size 1 stab 8 nontriv True isD1 True roots 306
+TOTAL full-rank det32 rank17 classes: 8
+Traceback (most recent call last):
+  File "/opt/math/bin/sage", line 5, in <module>
+    from sage.cli.__main__ import main
+  File "/opt/math/lib/python3.12/site-packages/sage/cli/__main__.py", line 9, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/opt/math/lib/python3.12/site-packages/sage/cli/__init__.py", line 56, in main
+    return RunFileCmd(options).run()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/math/lib/python3.12/site-packages/sage/cli/run_file_cmd.py", line 50, in run
+    eval(compile(open(input_file, 'rb').read(), input_file, 'exec'), sage_globals())
+  File "/workspace/nucleus/work/projects/p-c6a1dcc3e5bb4da2af0a733bdeb9dfe5/repo/.ultramath/smxqpbpg7/m2/.scratch/sage_1c3mga7l/enumerate_det32_rank17_orbitsuc23y57p.sage.py", line 132, in <module>
+    json.dump(all_classes,open('rank17_det32_full_classes.json','w'))
+  File "/opt/math/lib/python3.12/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "/opt/math/lib/python3.12/json/encoder.py", line 430, in _iterencode
+    yield from _iterencode_list(o, _current_indent_level)
+  File "/opt/math/lib/python3.12/json/encoder.py", line 326, in _iterencode_list
+    yield from chunks
+  File "/opt/math/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/math/lib/python3.12/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/opt/math/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type Integer is not JSON serializable

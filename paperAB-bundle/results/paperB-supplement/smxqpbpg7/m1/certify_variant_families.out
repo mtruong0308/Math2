@@ -1,0 +1,13 @@
+A_allD_6_16                rank=23 R=A1+D+D                       #roots= 542 |Out|=4 |Stab|=1 |W|=31592354874623262720000  OK
+A_allD_8_14                rank=23 R=A1+D+D                       #roots= 478 |Out|=4 |Stab|=1 |W|=7371549470745427968000   OK
+A_allD_10_12               rank=23 R=A1+D+D                       #roots= 446 |Out|=4 |Stab|=1 |W|=3645271716302684160000   OK
+B_E7_D6_D10                rank=23 R=E7+D+D                       #roots= 366 |Out|=4 |Stab|=1 |W|=124270626692136960000    OK
+B_E7_D8_D16                rank=31 R=E7+D+D                       #roots= 718 |Out|=4 |Stab|=1 |W|=10271953428265347459946905600000 OK
+B_E7_D12_D20               rank=39 R=E7+D+D                       #roots=1150 |Out|=4 |Stab|=1 |W|=3632574004814769121124966158345175040000000 OK
+C_E7sq_D8_A1               rank=23 R=E7+E7+D+A1                   #roots= 366 |Out|=4 |Stab|=1 |W|=86989438684495872000     OK
+C_E7sq_D16_A1              rank=31 R=E7+E7+D+A1                   #roots= 734 |Out|=4 |Stab|=1 |W|=11555947606798515892440268800000 OK
+D_A1sq_E7_D14              rank=23 R=A1+A1+E7+D                   #roots= 494 |Out|=4 |Stab|=1 |W|=8292993154588606464000   OK
+D_A1sq_E7_D22              rank=31 R=A1+A1+E7+D                   #roots=1054 |Out|=4 |Stab|=1 |W|=27372187897970084643893516697600000 OK
+E8_added_main0             rank=23 R=A1+D+D+E8                    #roots= 414 |Out|=4 |Stab|=1 |W|=165694168922849280000    OK
+ALL VARIANT FAMILY EXAMPLES CERTIFIED
+Wrote variant_glue_examples.txt

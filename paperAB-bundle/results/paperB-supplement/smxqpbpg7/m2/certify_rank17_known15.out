@@ -1,0 +1,20 @@
+class  0 full=True rankR=17 roots=370 types=['E8', 'E7', 'A1', 'A1']                 |Stab|= 2 |O|=16181071183872000 pi_nontrivial=True  involution_nontrivial=True 
+class  1 full=True rankR=17 roots=242 types=['D6', 'D10', 'A1']                      |Stab|= 1 |O|=85614133248000 pi_nontrivial=False involution_nontrivial=False
+class  2 full=True rankR=17 roots=242 types=['E7', 'A1', 'D8', 'A1']                 |Stab|= 1 |O|=59929893273600 pi_nontrivial=False involution_nontrivial=False
+class  3 full=True rankR=17 roots=370 types=['A1', 'D14', 'A1', 'A1']                |Stab|= 2 |O|=11426632984166400 pi_nontrivial=True  involution_nontrivial=True 
+class  4 full=False rankR=16 roots=162 types=['A5', 'A11']                            |Stab|= 4 |O|=1379524608000 pi_nontrivial=True  involution_nontrivial=True 
+class  5 full=False rankR=16 roots=242 types=['A15', 'A1']                            |Stab|= 2 |O|=83691159552000 pi_nontrivial=False involution_nontrivial=False
+class  6 full=True rankR=17 roots=210 types=['D4', 'D6', 'E7']                       |Stab|= 2 |O|=25684239974400 pi_nontrivial=True  involution_nontrivial=True 
+class  7 full=False rankR=15 roots=162 types=['E6', 'A9']                             |Stab|= 4 |O|=752467968000 pi_nontrivial=True  involution_nontrivial=True 
+class  8 full=True rankR=17 roots=178 types=['A1', 'A1', 'D6', 'A1', 'D8']           |Stab|= 2 |O|=1902536294400 pi_nontrivial=True  involution_nontrivial=True 
+class  9 full=True rankR=17 roots=258 types=['A1', 'A1', 'A1', 'E7', 'E7']           |Stab|= 4 |O|=269684519731200 pi_nontrivial=True  involution_nontrivial=True 
+class 10 full=True rankR=17 roots=146 types=['D4', 'A1', 'D6', 'D6']                 |Stab|= 2 |O|=407686348800 pi_nontrivial=True  involution_nontrivial=True 
+class 11 full=False rankR=16 roots=146 types=['A7', 'A9']                             |Stab|= 2 |O|=292626432000 pi_nontrivial=False involution_nontrivial=False
+class 12 full=True rankR=17 roots=242 types=['D6', 'A1', 'D10']                      |Stab|= 2 |O|=171228266496000 pi_nontrivial=True  involution_nontrivial=True 
+class 13 full=True rankR=17 roots=290 types=['D4', 'D12', 'A1']                      |Stab|= 2 |O|=753404372582400 pi_nontrivial=True  involution_nontrivial=True 
+class 14 full=True rankR=17 roots=226 types=['D8', 'D8', 'A1']                       |Stab|= 2 |O|=106542032486400 pi_nontrivial=False involution_nontrivial=False
+TOTAL classes=15 non-surjective=5 split=10 surjective_non_split=0
+sum 1/|O(L)| = 3229747/377778478252032000
+genus mass    = 642332179/74044581737398272000
+fraction of genus mass covered = 0.9855187591
+KNOWN-15 CERTIFICATE PASSED (partial search; 1.45% of genus mass not yet reached)

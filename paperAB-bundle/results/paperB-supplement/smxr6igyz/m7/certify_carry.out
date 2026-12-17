@@ -1,0 +1,55 @@
+A_1 form Z/2 (split): c=1 ell=1 s_min=1 tau=0 d(A,A)=0
+  => profile (1,1,1,0,0) is shared with the non-split L_p forms above.
+=== Carry invariants of forms (exact) ===
+A1^2+  (A_1^2)                   N=   4 c=2 ell=2 s_min= 2 eps=1 tau=0 q_s=0
+A1^2-  (D_6)                     N=   4 c=6 ell=2 s_min= 6 eps=1 tau=0 q_s=0
+H_2=E_1 (D_8, L_{2,0})           N=   4 c=0 ell=2 s_min= 8 eps=1 tau=0 q_s=1
+F_1 (D_12 / D_4+E_8)             N=   4 c=4 ell=2 s_min= 4 eps=0 tau=0 q_s=0
+Delta_3^1 (A_1^2+E_7 / rank17)   N=   8 c=1 ell=3 s_min= 9 eps=1 tau=1 q_s=1
+Delta_3^2 (rank15)               N=   8 c=7 ell=3 s_min= 7 eps=1 tau=0 q_s=0
+C_3(5)                           N=   8 c=1 ell=1 s_min= 9 eps=0 tau=1 q_s=1
+L_5 form Z/80                    N=  80 c=1 ell=1 s_min= 1 eps=1 tau=0 q_s=0
+L_13 form Z/208                  N= 208 c=1 ell=1 s_min= 1 eps=1 tau=0 q_s=0
+L_29 form Z/464                  N= 464 c=1 ell=1 s_min= 1 eps=1 tau=0 q_s=0
+A_1 form Z/2                     N=   2 c=1 ell=1 s_min= 1 eps=1 tau=0 q_s=0
+
+=== Pairwise carry d(A,B) among the core forms ===
+nonzero d entries:
+  d(A1^2+, C_3(5)) = -1
+  d(A1^2-, A1^2-) = -1
+  d(A1^2-, H_2=E_1) = -1
+  d(A1^2-, Delta_3^1) = -1
+  d(A1^2-, Delta_3^2) = -1
+  d(A1^2-, C_3(5)) = -1
+  d(H_2=E_1, H_2=E_1) = -1
+  d(H_2=E_1, Delta_3^1) = -1
+  d(H_2=E_1, Delta_3^2) = -1
+  d(H_2=E_1, C_3(5)) = -1
+  d(F_1, Delta_3^1) = -1
+  d(F_1, C_3(5)) = -1
+  d(Delta_3^1, Delta_3^1) = -1
+  d(Delta_3^1, Delta_3^2) = -1
+  d(Delta_3^1, C_3(5)) = -1
+  d(Delta_3^2, Delta_3^2) = -1
+  d(Delta_3^2, C_3(5)) = -1
+  d(C_3(5), C_3(5)) = -2
+Cohomology identity d = delta(-q_s) - c^*[eps] verified for all 28 pairs.
+
+=== Cocycle identity d(A,B)+d(A+B,C)=d(B,C)+d(A,B+C) ===
+verified on 343 triples.
+
+=== Carry cocycle on multiples nA is a coboundary ===
+verified: d(nA,mA)=delta f with f(n)=(n c(A)-s_min(nA))/8 for all tested A and 0<=n,m<=13.
+(equivalently the pullback c^*[eps] restricts to a coboundary on every cyclic submonoid N*A).
+
+=== O1 relation demonstrating nonvanishing of [d] on M ===
+x=U(3,1,1): c= 2 s_min= 2 ; y=U(3,1,2): c= 6 s_min= 6
+2x isometric to 2y: YES; s_min(2x)=s_min(2y)= 4 , 4
+d(x,x)= 0  d(y,y)= -1  difference= 1
+=> relation 2x=2y in M carries different integer values; [d] is not a coboundary on M.
+
+=== Presentation monoid N^3 -> <A1^2+, Delta31, Delta32>: pi^*[d] = 0 ===
+verified d(n,m)=delta f on 4095 pairs of the presentation monoid N^3 -> <A1^2+, Delta31, Delta32>,
+with f(n)=(sum n_i c(A_i)-s_min(sum n_i A_i))/8; hence c^*[eps]|_N^3=0 in H^2.
+
+ALL CHECKS PASSED

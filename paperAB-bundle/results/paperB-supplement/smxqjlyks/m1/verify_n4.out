@@ -1,0 +1,7 @@
+n=4 nondeg forms: 7168
+Case I alternating: 448 (expected 28*16=448)
+Case II diagonalization r counts: {0: 420, 1: 1680, 2: 2520, 3: 1680, 4: 420}
+orbit-size prediction: {('0or4',): 840, 1: 1680, 2: 2520, 3: 1680}
+actual counts:         {'0or4': 840, 1: 1680, 2: 2520, 3: 1680}
+All n=4 assertions passed: only orbits D_4^0~D_4^4 (Aut 24), D_4^1 (12), D_4^2 (8), D_4^3 (12),
+plus the two alternating Case I orbits; minimum |Aut| is 8.

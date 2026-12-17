@@ -1,0 +1,5 @@
+order 322560 expected 322560
+num conj classes 55
+num order2 classes 9
+sizes order2 [7, 21, 35, 42, 210, 420, 420, 840, 1260]
+involutions incl id 3256

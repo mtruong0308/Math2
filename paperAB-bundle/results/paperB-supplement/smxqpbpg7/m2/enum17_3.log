@@ -1,0 +1,7 @@
+loaded 12 from rank17_test100.json
+loaded 21 from rank17_classes.json
+initial sum/mass 
+initial sum 25896217/2313893179293696000 mass 642332179/74044581737398272000 frac 1.290109652127517
+process class 0/21 inv=[370, 17, ('A1', 'A1', 'E7', 'E8')] aut=16181071183872000 elapsed=1.6
+  finished class 0: 80 neighbors, elapsed 28.9
+process class 1/21 inv=[242, 17, ('A1', 'D10', 'D6')] aut=85614133248000 elapsed=28.9

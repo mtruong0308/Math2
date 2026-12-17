@@ -1,0 +1,18 @@
+Genus mass (conway_mass of D18 seed): 692319119/15105094674429247488000
+class 1: aut=1678343852714360832000 roots=[('D18', 18, 612)] status=split |S|=2 img=2
+class 2: aut=2588971389419520000 roots=[('D10', 10, 180), ('E8', 8, 240)] status=split |S|=2 img=2
+class 3: aut=7766914168258560000 roots=[('E8', 8, 240), ('E8', 8, 240), ('A1', 1, 2), ('A1', 1, 2)] status=split |S|=4 img=2
+class 4: aut=2008587829248000 roots=[('A15', 15, 240), ('A3', 3, 12)] status=split |S|=4 img=2
+class 5: aut=45204262354944000 roots=[('D12', 12, 264), ('D6', 6, 60)] status=split |S|=2 img=2
+class 6: aut=6472428473548800 roots=[('E7', 7, 126), ('E7', 7, 126), ('D4', 4, 24)] status=split |S|=4 img=2
+class 7: aut=99325771776000 roots=[('A11', 11, 132), ('E6', 6, 72)] status=split |S|=4 img=2
+class 8: aut=10787380789248000 roots=[('D10', 10, 180), ('E7', 7, 126), ('A1', 1, 2)] status=non-surjective |S|=1 img=1
+class 9: aut=5484783832399872000 roots=[('D16', 16, 480), ('A1', 1, 2), ('A1', 1, 2)] status=split |S|=2 img=2
+class 10: aut=426168129945600 roots=[('D8', 8, 112), ('D8', 8, 112), ('A1', 1, 2), ('A1', 1, 2)] status=split |S|=4 img=2
+class 11: aut=73383542784000 roots=[('D6', 6, 60), ('D6', 6, 60), ('D6', 6, 60)] status=split |S|=6 img=2
+class 12: aut=52672757760000 roots=[('A9', 9, 90), ('A9', 9, 90)] status=SURJECTIVE-NON-SPLIT |S|=4 img=2
+class 13: aut=25609494822912000 roots=[('A17', 17, 306), ('A1', 1, 2)] status=non-surjective |S|=2 img=1
+sum 1/|O(L)| = 692319119/15105094674429247488000
+mass equality: True
+all 13 pairwise non-isometric: True
+VERIFY_ALL18 PASSED

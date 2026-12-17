@@ -1,0 +1,11 @@
+checked 50 time 0.0
+checked 100 time 0.1
+checked 150 time 0.1
+checked 200 time 0.2
+checked 250 time 0.2
+checked 300 time 0.3
+checked 350 time 0.3
+checked 400 time 0.4
+checked 450 time 0.4
+checked 500 time 0.5
+ALL 523 exact Gauss sums match block c; time 0.6s

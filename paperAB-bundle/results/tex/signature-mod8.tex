@@ -1,0 +1,1483 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[htt]{hyphenat}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,
+  pdftitle={Signature modulo 8 and lattice realisations of finite metric groups}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\sig}{\operatorname{sig}}
+\newcommand{\Met}{\mathbf{Met}}
+\newcommand{\Herm}{\mathbf{Herm}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\N}{\mathbb{N}}
+
+\title{Signature modulo 8 and lattice realisations of finite metric groups\\[0.4em]
+{\large permissible Hermitian and Krein spaces for anomaly data}}
+\author{M.~Truong and D.~Smittle}
+\date{17 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every finite metric group $(A,q)$ --- a finite abelian group with a non-degenerate
+quadratic form --- is the discriminant form of an even lattice $L$, positive definite if
+desired. Any such lattice has signature $\sigma(L)\equiv c(A,q)\pmod 8$, where
+$c(A,q)\in\Z/8$ is the Gauss-sum phase, and positive definite realisations exist in every
+rank $r\ge s_{\min}(A,q)$ with $r\equiv c(A,q)\pmod8$. We collect the exact criteria: the closed formula
+$s_{\min}(A,q)\in\{r_0,r_0+8\}$ with its boundary bit, the signature spectrum for
+indefinite signatures, the parity law, the two obstructions O1 (no additive integer lift)
+and O2 (anti-isometry forces balance), the non-injectivity of $c$, the carry $2$-cocycle
+and the defect $\tau$ with a closed formula and locality, the stable functor to
+Hermitian/Krein spaces after localisation at $E_8$, condensation as even overlattices,
+the Kawauchi--Kojima graded realisation by higher Gauss sums, the negative answer to the
+$2$-adic Hermitian/Brown lift in all its readings, and the anti-isometry extension
+criterion with the minimal failure order $128$. Two splitting facts for the Aut-lift
+$\pi:O(L)\to\Aut(A_L,q_L)$ are recorded: in rank $2$ every surjective indefinite even
+lattice with $|\Aut(A_L,q_L)|>4$ is non-split, and the family $mU$ has
+$|\Aut(H_m)|=2^{\omega(m)}\varphi(m)$ with $\pi$ surjective exactly for $m\le4$; the
+rank-$8$ determinant-$9$ genus has exactly four classes, all split. The results
+determine which Hermitian and Krein spaces can realise a given finite metric group and
+where the obstructions lie.
+\end{abstract}
+
+\medskip
+\noindent\textbf{Keywords:} finite metric groups; discriminant forms; Gauss sums;
+signature modulo $8$; even lattices; Hermitian and Krein spaces.
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+Let $(A,q)$ be a finite metric group: a finite abelian group $A$ with a non-degenerate
+quadratic form $q:A\to\Q/\Z$ whose polar form $b(x,y)=q(x+y)-q(x)-q(y)$ is
+non-degenerate. Its Gauss sum
+\[
+  \tau(q)=\frac{1}{\sqrt{|A|}}\sum_{a\in A}e^{2\pi i q(a)}=e^{2\pi i c(A,q)/8},
+  \qquad c(A,q)\in\Z/8,
+\]
+defines the Gauss-sum phase $c(A,q)$. In a $2+1$-dimensional topological order with
+pointed data $(A,q)$, $c(A,q)$ is the chiral central charge modulo $8$; in a Krein-space
+model of quantum computation a Krein space $V$ with Hermitian involution
+$\eta$ and signature $(p,q)$ is the complexification $L\otimes_\Z\C$ of an even lattice
+$L$ only when the signature obeys $p-q\equiv c(A,q)\pmod 8$. The question that organises
+this paper is therefore:
+
+\begin{quote}
+\emph{Which Hermitian/Krein spaces $(V,h)$ realise a given finite metric group $(A,q)$ as
+their discriminant form, what signatures are permissible, and which obstructions are
+intrinsic?}
+\end{quote}
+
+For self-containedness, every statement supported only by a finite computation is
+restated in Appendix~\ref{app:imported}, and every computation is recorded, with its
+script, in Appendix~\ref{app:scripts}. We answer the signature, existence,
+minimal-rank, functorial and obstruction questions, state the answered subquestions
+Q2--Q5, and list what remains open in \S\ref{sec:open}. The splitting question for the
+map $O(L)\to\Aut(A_L,q_L)$ is treated separately; here it enters only where it
+constrains lattice realisations.
+
+\paragraph{Summary of results.}
+\begin{enumerate}\itemsep2pt
+\item Every finite metric group $(A,q)$ is the discriminant form of an even lattice $L$,
+  positive definite if desired (Theorem~\ref{thm:C1}), and every such $L$ satisfies
+  $\sigma(L)\equiv c(A,q)\pmod 8$.
+\item After localising at $E_8$ there is a canonical monoidal functor
+  $F:\Met\to\Herm_\C[E_8^{-1}]$ with $\sig(F(A,q))=c(A,q)\in\Z/8$
+  (Theorem~\ref{thm:C2}); integer signature representatives form an $E_8$-torsor.
+\item Condensation is exactly the passage to an even overlattice; it preserves
+  $\sigma$ exactly (Theorem~\ref{thm:C3}).
+\item The minimal positive definite rank is
+  $s_{\min}(A,q)\in\{r_0,r_0+8\}$ with $r_0=\min\{r\ge\ell(A):r\equiv c\pmod8\}$ and an
+  explicit boundary bit (Theorem~\ref{thm:smin}), with closed block values and a
+  signature spectrum for indefinite signatures (Theorem~\ref{thm:sigspec}).
+\item There is no additive integer lift $s\equiv c\pmod8$ (O1); an anti-isometry forces
+  $p=q$ and $c=4$ obstructs it (O2); the parity law
+  $c\equiv\rank_2(A)\pmod2$ holds; $c$ is non-injective (order-$12$ class).
+\item The carry $d(A,B)=(s_{\min}(A\oplus B)-s_{\min}(A)-s_{\min}(B))/8\in\{-2,-1,0\}$
+  has cohomology class $[d]=-c^*[\varepsilon]$ of order $8$, non-coboundary; the defect
+  $\tau(A)$ has a closed formula and is a local genus invariant, unbounded
+  (\S\ref{sec:carry}).
+\item The Kawauchi--Kojima sequence $\sigma_k$ is the phase of the higher Gauss sum
+  $\tau_{2^k}$ and realises the graded picture levelwise, with obstructions
+  (\S\ref{sec:kk}).
+\item No reading of the $2$-adic Hermitian/Brown lift realises every finite metric
+  group (\S\ref{sec:q3}).
+\item An anti-isometry of a non-degenerate $B\le A$ extends iff $B^\perp$ is real;
+  the minimal failure order is $128$ and Witt cancellation fails for $2$-primary groups
+  (\S\ref{sec:q5}).
+\end{enumerate}
+
+\section{Finite metric groups}\label{sec:fmg}
+
+\begin{definition}[Finite metric group]\label{def:metric}
+A \emph{finite metric group} is a pair $(A,q)$ with $A$ a finite abelian group and
+$q:A\to\Q/\Z$ a quadratic form whose polar form
+$b(x,y)=q(x+y)-q(x)-q(y)$ is non-degenerate (i.e.\ $A\to\Hom(A,\Q/\Z)$,
+$x\mapsto b(x,\cdot)$ is an isomorphism). Its Gauss sum is
+$\tau(q)=|A|^{-1/2}\sum_{a\in A}e^{2\pi i q(a)}$; by a theorem of Milgram,
+$\tau(q)^8=1$, and we write $\tau(q)=e^{2\pi i c(A,q)/8}$ with $c(A,q)\in\Z/8$.
+\end{definition}
+
+The phase $c$ is additive under orthogonal sums, $c(A\oplus A')=c(A)+c(A')$, and
+$c(A,-q)=-c(A,q)$.
+
+\begin{proposition}[Block values]\label{prop:blocks}
+Let $C_r(t)=(\Z/2^r,\,t x^2/2^{r+1})$ with $t$ odd, $E_r=((\Z/2^r)^2,\,xy/2^r)$,
+$F_r=((\Z/2^r)^2,\,(x^2+xy+y^2)/2^r)$, and $O(p,k,u)=(\Z/p^k,\,u x^2/p^k)$ for an odd
+prime $p$ and $p\nmid u$. Then, modulo $8$,
+\[
+  c(C_r(t))\equiv t+4r\,\varepsilon(t),\qquad
+  \varepsilon(t)\in\{0,1\},\quad (-1)^{\varepsilon(t)}=\Bigl(\frac{2}{t}\Bigr),
+\]
+\[
+  c(E_r)=0,\qquad c(F_r)\equiv 4r,
+\]
+\[
+  c(O(p,k,u))=\begin{cases}
+    0,& k\text{ even},\\
+    2\bigl(\frac{u}{p}\bigr),& p\equiv3\pmod4,\ k\text{ odd},\\
+    0,& p\equiv1\pmod4,\ k\text{ odd},\ \bigl(\frac{u}{p}\bigr)=1,\\
+    4,& p\equiv1\pmod4,\ k\text{ odd},\ \bigl(\frac{u}{p}\bigr)=-1.
+  \end{cases}
+\]
+\end{proposition}
+
+\begin{proof}
+Write $\tau_n(q)=\sum_{x\in A}e^{2\pi i n q(x)}$ for the unnormalised Gauss sum, so
+that $\tau(q)=|A|^{-1/2}\tau_1(q)$. For the $2$-primary blocks, completing the square
+(or induction on $r$, separating the parity of one variable) gives, for $\ell\ge0$,
+\[
+  \tau_{2^\ell}(C_r(t))=
+  \begin{cases}
+    2^{(r+\ell)/2}(-1)^{(r-\ell)\varepsilon(t)}\zeta_8^{t},&0\le \ell<r,\\
+    0,&\ell=r,\\
+    2^r,&\ell>r,
+  \end{cases}
+\]
+\[
+  \tau_{2^\ell}(E_r)=\begin{cases}2^{r+\ell},&\ell<r,\\ 2^{2r},&\ell\ge r,\end{cases}
+  \qquad
+  \tau_{2^\ell}(F_r)=\begin{cases}(-1)^{r-\ell}2^{r+\ell},&\ell<r,\\ 2^{2r},&\ell\ge r.\end{cases}
+\]
+(At $\ell=0$: $\tau_1(C_r(t))=2^{r/2}\zeta_8^{\,t+4r\varepsilon(t)}$,
+$\tau_1(E_r)=2^r$, $\tau_1(F_r)=(-1)^r2^r$.) Dividing by $|A|^{1/2}$ (which is
+$2^{r/2}$ for $C_r$ and $2^r$ for $E_r,F_r$) and using $\zeta_8^{4m}=(-1)^m$ gives
+$c(C_r(t))=t+4r\varepsilon(t)$, $c(E_r)=0$ and $c(F_r)=4r\pmod8$.
+For the odd blocks, Gauss's evaluation of the quadratic sum gives
+\[
+  \tau(O(p,k,u))=p^{-k/2}\sum_{x\bmod p^k}e^{2\pi i ux^2/p^k}
+  =\begin{cases}
+    1,&k\ \text{even},\\
+    \bigl(\frac{u}{p}\bigr)\epsilon_p,&k\ \text{odd},
+  \end{cases}
+  \qquad
+  \epsilon_p=\begin{cases}1,&p\equiv1\ (4),\\ i=\zeta_8^2,&p\equiv3\ (4),\end{cases}
+\]
+using $G(u;p^{2m})=p^m$, $G(u;p^{2m+1})=p^mG(u;p)$ and
+$G(u;p)=(u/p)\epsilon_p\sqrt p$. Reading off the phase gives the four cases above
+(for $p\equiv1\bmod4$, $(u/p)=\pm1$ gives $c=0$ or $4$; for $p\equiv3\bmod4$,
+$\pm i=\zeta_8^{\pm2}$ gives $c=2(u/p)\pmod8$).
+\end{proof}
+
+A Wall--Durfee decomposition of a $2$-primary metric group is an orthogonal sum of
+blocks $C_r(t),E_r,F_r$.
+
+\begin{proposition}[Parity law]\label{prop:parity}
+For every finite metric group, $c(A,q)\equiv\rank_2(A)\pmod2$, where $\rank_2(A)$ is
+the number of cyclic summands of the $2$-primary part $A_2$.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:blocks}, each block $C_r(t)$ has $\rank_2=1$ and odd $c$,
+each of $E_r,F_r$ has $\rank_2=2$ and even $c$, and each $O(p,k,u)$ has $\rank_2=0$
+and even $c$; both sides are additive over orthogonal sums.
+\end{proof}
+
+In particular any Hermitian/Krein space of dimension $|A|$ carrying a $\C[A]$-model
+would have even or odd dimension mismatched with $c$ whenever the parity fails (e.g.\
+$|\Z_2|=2$ with $c=1$, $|\Z_3|=3$ with $c=2$). Figure~\ref{fig:clock} records the
+eight ADE representatives of the residue classes mod $8$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small,>=Latex]
+  \draw[gray!45,line width=5pt,opacity=0.35] (0,0) circle (1.75);
+  \foreach \k/\res/\lat/\anch in {%
+      0/0/{E_8}/{south},
+      1/1/{A_1}/{south west},
+      2/2/{A_2}/{west},
+      3/3/{A_3}/{north west},
+      4/4/{D_4}/{north},
+      5/5/{D_5}/{north east},
+      6/6/{E_6}/{east},
+      7/7/{E_7}/{south east}} {%
+    \node[circle,draw,fill=blue!8,minimum size=0.62cm,inner sep=1pt,font=\small\bfseries]
+      (n\k) at ({90-45*\k}:1.75) {\res};
+    \node[anchor=\anch] at ({90-45*\k}:2.2) {$\lat$};
+  }
+  \node[align=center] at (0,0) {$c(A,q)$\\[-1pt]{\footnotesize$\in\Z/8$}};
+\end{tikzpicture}
+\caption{The signature clock. Every residue class mod $8$ is realised by an ADE root
+lattice: $A_1,A_2,A_3,D_4,D_5,E_6,E_7,E_8$ have Gauss-sum phases
+$1,2,3,4,5,6,7,0$ respectively, in agreement with the block values of
+Proposition~\ref{prop:blocks}.}
+\label{fig:clock}
+\end{figure}
+
+\subsection{The Witt group and its invariants}\label{sec:witt}
+Let $W_\pt$ be the Witt group of finite metric groups modulo metabolic forms (forms
+admitting a Lagrangian $L=L^\perp$). Then $c:W_\pt\to\Z/8$ is a surjective
+homomorphism. Let $W_{\mathrm{bil}}$ be the Witt group of non-degenerate symmetric
+bilinear linkings $b:A\times A\to\Q/\Z$ modulo Lagrangian-metabolic forms; Wall's
+bilinear blocks are
+\[
+  A_r(u)=\bigl(\Z/2^r,\ uxy/2^r\bigr)\quad(u\ \text{odd}),\qquad
+  E_r=\bigl((\Z/2^r)^2,\ xy/2^r\bigr),
+\]
+\[
+  F_r=\bigl((\Z/2^r)^2,\ (2x_1y_1+x_1y_2+x_2y_1+2x_2y_2)/2^r\bigr)\quad(r\ge2),
+\]
+with $F_1=E_1$. For $2$-primary forms, with $u=[C_1(1)]$ and $v=[C_2(1)]$,
+\[
+  W_\pt(2)=\langle u,v\mid 8u=0,\ 2v=2u\rangle
+  =\langle v\rangle\oplus\langle k\rangle\cong\Z/8\oplus\Z/2,\qquad k=v-u,
+\]
+with $c(u)=c(v)=1$, $c(k)=0$. For odd primes $W_\pt(p)\cong\Z/4$ ($p\equiv3\bmod4$)
+and $(\Z/2)^2$ ($p\equiv1\bmod4$). The polar forgetful map
+$F:W_\pt\to W_{\mathrm{bil}}$ to the Witt group of non-degenerate symmetric bilinear
+linkings has $\ker F=\langle v\rangle\cong\Z/8$, on which $c$ is an isomorphism;
+$W_{\mathrm{bil}}(2)\cong\Z/2$ generated by $[A_1]$ (with $A_1=A_1(1)$), and globally
+$W_\pt\cong W_{\mathrm{bil}}\oplus\Z/8$ with $F$ the projection.
+
+\begin{proof}[Proof sketch]
+For odd $p$, multiplication by $2$ is invertible on the $p$-primary part, so
+$q(x)=\tfrac12b(x,x)$ is the unique quadratic refinement and $F_p$ is an isomorphism
+(both groups are $\Z/4$ for $p\equiv3\bmod4$ and $(\Z/2)^2$ for $p\equiv1\bmod4$;
+Wall). For $2$-primary forms, Wall's block decomposition reduces the claim to the
+blocks $A_r(u),E_r,F_r$. Direct Lagrangians show that $E_r$ (take $\langle e_1\rangle$),
+$A_r(u)$ with $r=2m$ even (take $\langle2^m\rangle$) and $F_r$ are metabolic, while
+for $r=2m+1$ odd the element $(2^m,1)$ generates a Lagrangian in $A_r(u)\oplus A_1$;
+hence $[A_r(u)]=[A_1]$ for odd $r$. Moreover $A_1^2$ is metabolic
+($\langle(1,1)\rangle$) while $A_1$ is not (its group has non-square order), so
+$W_{\mathrm{bil}}(2)=\Z/2[A_1]$. Since $F(C_r(t))=A_r(t)$, $F(E_r)=E_r$ and
+$F(F_r)=F_r$, one gets $F(u)=A_1\ne0$, $F(v)=A_2(1)=0$. The relations $8u=0$ and
+$2v=2u$ follow from the block formula for $c$ (which gives $c(u)=c(v)=1$) and an
+explicit Lagrangian of order $8$ in $C_2(1)^2\oplus C_1(3)^2$; since $|W_\pt(2)|=16$
+(Wall), $W_\pt(2)=\langle u,v\rangle$, and with $k=v-u$ one obtains the displayed
+decomposition; then $\ker F\cap W_\pt(2)=\langle v\rangle$ and
+$c|_{\langle v\rangle}$ is an isomorphism.
+\end{proof}
+
+There is no product-of-values tensor product on finite metric groups: every bilinear map
+$\Q/\Z\times\Q/\Z\to\Q/\Z$ is zero (on $C_1(1)\otimes C_1(1)$ a value
+$b''(1,1)=1/4$ on $\Z/2$ would violate bilinearity). For
+$\gcd(n,\operatorname{exp}A)=1$ the Adams twist $\psi_n(A,q)=(A,nq)$ satisfies
+$\tau(nq)=e^{2\pi i c(\psi_n(A,q))/8}$; on $W_\pt(2)$, with
+$\varepsilon(n)=(-1)^{(n-1)/2}$,
+\[
+  \psi_n(u)=\varepsilon(n)u,\qquad \psi_n(v)=nv,\qquad
+  \psi_n(k)=(n-\varepsilon(n))u+k .
+\]
+These follow from the block values: $\psi_n(C_r(t))=C_r(nt)$ and reading the phases
+gives the formulas. Tensoring with an even lattice $L=(\Z^s,G)$ (for
+$\gcd(\det G,|A|)=1$) is additive in both variables and sends metabolic lattices to
+metabolic forms; $U$ and $E_8$ act by zero, but $c$ is not multiplicative in the
+lattice variable: $c(O(3,1,1)\otimes\langle2\rangle)=6\ne2=1\cdot c(O(3,1,1))$.
+
+\section{Lattices, discriminant forms and the signature congruence}\label{sec:lattices}
+
+For an even lattice $L$ (integral symmetric bilinear form with even diagonal) let
+$L^\vee=\{x\in L\otimes\Q: (x,L)\subset\Z\}$, $A_L=L^\vee/L$ and
+$q_L(x)=x^2/2\bmod1$. Then $(A_L,q_L)$ is a finite metric group of order $|\det L|$.
+Write $\sigma(L)=p_L-q_L$ for the signature and
+$V(L)=L\otimes_\Z\C$ with $h(x,y)=B_\C(x,\bar y)$ for the associated Hermitian space,
+of signature $(p_L,q_L)$.
+
+\begin{theorem}[Milgram--Nikulin--Wall--Zhu, Theorem C1]\label{thm:C1}
+Every finite metric group $(A,q)$ is $\disc(L)=(A_L,q_L)$ of an even integral lattice
+$L$, positive definite if desired. For every such $L$,
+\[
+  \sigma(L)\equiv c(A,q)\pmod 8.
+\]
+Equivalently, in the Brauer--Wall group $\mathrm{BW}(\R)\cong\Z/8$ the class of the
+graded Clifford algebra of the quadratic space $L\otimes\R$ is $c(A,q)$.
+\end{theorem}
+
+The necessity is Milgram's formula \cite{Milgram}; existence is Wall \cite{Wall} (1963),
+Nikulin \cite{Nikulin} (1980, Theorem 1.10.1) and Zhu \cite{Zhu} (2025). The Hermitian space $V(L)$ is a Krein space whenever
+$p_L,q_L\ge1$; its signature is constrained by Theorem~\ref{thm:C1}.
+
+\begin{theorem}[Stable functor, Theorem C2]\label{thm:C2}
+Localising Hermitian/Krein spaces at $E_8,E_8(-1)$ (and hyperbolic planes) so that
+signatures lie in $\Z/8$, there is a monoidal functor
+\[
+  F:\Met\longrightarrow \Herm_\C[E_8^{-1}]
+\]
+with $\sig(F(A,q))=c(A,q)\in\Z/8$, $F(A,-q)=\overline{F(A,q)}$, compatible with
+condensation. Wall \cite{Wall} makes the stable lattice class $[L(A,q)]$ modulo even
+unimodular summands canonical; choosing an integer signature representative is a
+non-canonical $E_8$-torsor choice (signatures shift by multiples of $8$).
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Let $\Met$ be the monoid of isometry classes of finite metric groups under
+orthogonal sum, and let $\Herm_\C[E_8^{-1}]$ be the localisation of complex
+Hermitian/Krein spaces at $E_8,E_8(-1)$ and the hyperbolic plane $U$: two spaces
+are identified when they become isometric after adding copies of
+$E_8,E_8(-1),U$. Signatures are taken modulo $8$ by Theorem~\ref{thm:C1}.
+
+For an isometry class $(A,q)$ choose an even lattice $L=L(A,q)$ with
+$\disc(L)\cong(A,q)$ (Theorem~\ref{thm:C1}) and put
+\[
+  F(A,q):=[V(L)]\in\Herm_\C[E_8^{-1}].
+\]
+\emph{Well-definedness.} If $L,L'$ are even lattices with
+$\disc(L)\cong\disc(L')$, then Wall's stable classification of even lattices by
+discriminant form and signature modulo $8$ \cite{Wall} makes their stable classes
+modulo even unimodular summands equal: $L$ and $L'$ become isometric after adding
+copies of $E_8,E_8(-1),U$ to both sides. Hence $V(L)$ and $V(L')$ are isometric
+in $\Herm_\C[E_8^{-1}]$. An isometry of finite metric groups is sent to an
+isometry between the localised spaces (both are represented by the same class),
+so $F$ is functorial on the groupoid of finite metric groups.
+
+\emph{Monoidality.} For $(A,q)$ and $(B,r)$ with realising lattices $L,M$, the
+orthogonal sum $L\oplus M$ is even and has discriminant form
+$(A\oplus B,q\oplus r)$. Hence
+\[
+  F(A\oplus B,q\oplus r)=[V(L\oplus M)]
+  =[V(L)\oplus V(M)]=F(A,q)\oplus F(B,r)
+\]
+in $\Herm_\C[E_8^{-1}]$, and $F(0)=[0]$. The associativity and unit
+isomorphisms are induced by the canonical isomorphisms of orthogonal sums.
+
+\emph{Duality.} The lattice $L$ with the negated form has discriminant form
+$(A,-q)$ and complexification $V(-L)$ of signature $(q_L,p_L)$; this is the
+opposite Hermitian space $\overline{F(A,q)}$ (the Hermitian form is negated).
+Hence $F(A,-q)=\overline{F(A,q)}$ and
+$\sig F(A,-q)=-\sig F(A,q)\equiv-c(A,q)=c(A,-q)\pmod8$.
+
+\emph{Condensation.} If $K\le A$ is isotropic, the lattice $M=\pi^{-1}(K)$ of
+Theorem~\ref{thm:C3} satisfies $M\otimes_\Z\R=L\otimes_\Z\R$ and
+$\disc(M)\cong K^\perp/K$. Complexifying the equality $M\otimes_\Z\R=L\otimes_\Z\R$
+gives $V(M)\cong V(L)$ in $\Herm_\C$ (even before localisation), hence
+$F(A,q)\cong F(K^\perp/K)$.
+\end{proof}
+
+\begin{theorem}[Condensation = even overlattice, Theorem C3]\label{thm:C3}
+Let $L$ be even with discriminant form $(A,q)$, and let $K\le A$ be isotropic. With
+$\pi:L^\vee\to A$, the lattice $M=\pi^{-1}(K)\subset L^\vee$ is even integral with
+$L\subset M\subset L^\vee$ of index $|K|$,
+$\disc(M)\cong K^\perp/K$, $M\otimes\R=L\otimes\R$ and $\sigma(M)=\sigma(L)$ exactly.
+Conversely every even full overlattice $L\subset M\subset L^\vee$ corresponds to an
+isotropic $K=M/L\le A$. Unnormalised Gauss sums satisfy $G(q_L)=[M:L]\,G(q_M)$, so the
+normalised phase $c$ is unchanged.
+\end{theorem}
+
+\begin{proof}
+Set $M=\pi^{-1}(K)\subset L^\vee$. Then $L\subset M\subset L^\vee$ and
+$M/L\cong K$, so $[M:L]=|K|$. We check that $M$ is even. Let $x,y\in M$ and write
+$x=x_0+u$, $y=y_0+v$ with $x_0,y_0\in L$ and $u,v\in L^\vee$ lifting classes
+$\bar u,\bar v\in K$. Since $L$ is even and $u,v\in L^\vee$,
+\[
+  \frac{x^2}{2}=\frac{x_0^2}{2}+(x_0,u)+\frac{u^2}{2}\in\Z,
+  \qquad
+  (x,y)=(x_0,y_0)+(x_0,v)+(u,y_0)+(u,v)\in\Z,
+\]
+because $q(\bar u)=u^2/2\bmod1=0$ for $\bar u\in K$ and
+$(u,v)\bmod\Z=b(\bar u,\bar v)=0$; hence $M$ is even integral.
+
+For the dual lattice, $z\in M^\vee$ implies $z\in L^\vee$ (since $L\subset M$).
+Writing $\bar z$ for the class of $z$ in $A=L^\vee/L$, the condition
+$(z,M)\subset\Z$ reads $(z,x)\equiv b(\bar z,\bar x)\pmod\Z$ for all
+$\bar x\in K$, i.e.\ $\bar z\in K^\perp$. Thus
+$M^\vee/L=\pi^{-1}(K^\perp)/L$, and reduction modulo $M$ gives
+\[
+  A_M=M^\vee/M\cong K^\perp/K,
+\]
+with the quadratic form induced from $q$: both are represented by $z^2/2\bmod1$
+for $z\in M^\vee$. (The polar form on $K^\perp/K$ is non-degenerate because
+$(K^\perp)^\perp=K$ for isotropic $K$.)
+
+Since $L\subset M$ are lattices in the same rational space,
+$M\otimes_\Z\R=L\otimes_\Z\R$ as quadratic spaces, so
+$\sigma(M)=\sigma(L)$ exactly. Conversely, if $L\subset M\subset L^\vee$ is an
+even full overlattice, put $K=M/L\le A$; then $q(\bar x)=x^2/2\bmod1=0$ for
+$x\in M$, so $K$ is isotropic, and $\pi^{-1}(K)=M$.
+
+Finally, for any finite metric group $(A,q)$ and isotropic $K\le A$ with
+$Q=K^\perp/K$ one has
+\[
+  \sum_{x\in A}e^{2\pi i q(x)}
+  =|K|\sum_{\bar x\in Q}e^{2\pi i q(\bar x)}:
+\]
+summing first over cosets of $K$ in $A$, the sum over a coset $x_0+K$ equals
+$e^{2\pi i q(x_0)}\sum_{k\in K}e^{2\pi i b(x_0,k)}$, which is
+$|K|e^{2\pi i q(x_0)}$ if $x_0\in K^\perp$ and $0$ otherwise. Applying this to
+$A_L$ and $K=M/L$ gives $G(q_L)=[M:L]\,G(q_M)$. Since normalization divides by
+$\sqrt{|A_L|}=[M:L]\sqrt{|A_M|}$, the normalised phases agree: $c(M)=c(L)$.
+\end{proof}
+
+Figure~\ref{fig:cond} summarises the correspondence.
+
+A strict-functor caveat: if the lattice is forgotten and one demands a functor to
+Hermitian spaces with $F(0)=0$ and $F(Q)\cong F(A)$ for every condensation, every
+metabolic form must have signature $0$; this contradicts positive definite rank-$8$
+realisations of metabolic forms such as $(\Z/9,x^2/9)$ and $(\Z/25,a^2/25)$.
+Localisation at $E_8$ is necessary.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\small,>=Latex,
+  lat/.style={draw,rounded corners=2pt,inner sep=4pt,fill=blue!5},
+  form/.style={draw,rounded corners=2pt,inner sep=4pt,fill=green!6}]
+  \node[lat] (L) at (-4.4,2.2) {even lattice $L$};
+  \node[lat] (M) at (0,2.2) {$M=\pi^{-1}(K)$};
+  \node[lat] (Lv) at (4.1,2.2) {$L^\vee$};
+  \node[form] (AL) at (-4.4,0.2) {$(A_L,q_L)$};
+  \node[form] (Q) at (0,0.2) {$(K^\perp/K,\,q)$};
+  \draw[->] (L) -- node[above,font=\footnotesize]{$\subset$} (M);
+  \draw[->] (M) -- node[above,font=\footnotesize]{$\subset$} (Lv);
+  \draw[->] (L) -- node[left,font=\footnotesize]{$\disc$} (AL);
+  \draw[->] (M) -- node[left,font=\footnotesize]{$\disc$} (Q);
+  \draw[->] (AL) -- node[below,font=\footnotesize]{$K$ isotropic} (Q);
+\end{tikzpicture}
+\caption{Theorem~\ref{thm:C3}: for an isotropic $K\le A_L$ with $\pi:L^\vee\to A_L$,
+the lattice $M=\pi^{-1}(K)$ is an even overlattice of index $|K|=|M/L|$ with
+$\disc(M)\cong K^\perp/K$ and $\sigma(M)=\sigma(L)$ exactly.}
+\label{fig:cond}
+\end{figure}
+
+\begin{proposition}[Non-injectivity; Proposition N]\label{prop:N}
+The order-$12$ form $A_0=\Z_2^2\times\Z_3$, $q=(x^2+y^2)/4+2z^2/3$ has Gauss sum
+$\tau(q)=1$, $c=0$, yet its Witt class has order $4$ (as
+$C_1(1)\oplus C_1(1)\oplus O(3,1,2)$); its positive definite realisation is
+$A_1^2\oplus E_6$ of rank $8$. Hence $c$ kills a non-metabolic class and no
+$\Z/8$-valued signature can be injective ($|W_\pt|>8$). All metabolic forms also lie in
+$\ker c$.
+\end{proposition}
+
+\section{Minimal rank and the signature spectrum}\label{sec:smin}
+
+Let $\ell_p(A)$ be the length of the $p$-primary part, $\ell(A)=\max_p\ell_p(A)$ and
+$c=c(A,q)\in\Z/8$. Define
+\[
+  r_0(A)=\min\{r\ge\ell(A):\ r\equiv c\pmod8\}.
+\]
+For $\sigma\in\{\pm1\}$ the \emph{Nikulin boundary bit}
+$\varepsilon^\sigma_\ell(A)\in\{0,1\}$ is $1$ iff the following determinant
+conditions at rank $r=\ell(A)$ hold:
+\begin{itemize}\itemsep1pt
+\item for every odd prime $p$ with $\ell_p(A_p)=\ell(A)$,
+  $\chi_p(|A_{p'}|)=\chi_p\bigl(\sigma\prod_{O(p,k,u)\text{ at }p}2u\bigr)$;
+\item if $\ell_2(A_2)=\ell(A)$ and the $2$-primary part contains no $C_1$ block
+  (equivalently no $x\in A_2[2]$ with $q(x)\in\{1/4,3/4\}$), then
+  $|A_{2'}|\equiv\pm U_2(A)\pmod8$ with
+  $U_2(A)=\prod_{C_r(t),\,r\ge2}t\cdot(-1)^{\#E}\cdot 3^{\#F}\pmod8$.
+\end{itemize}
+Write $\varepsilon^+_\ell=\varepsilon^{+1}_\ell$ (the positive-definite bit); the
+sign $\sigma$ enters only the odd-prime conditions.
+
+\begin{lemma}[Active boundary sign]\label{lem:bdsign}
+Let $A\ne0$, $\ell=\ell(A)$, $c=c(A,q)$ and $t_+,t_-\ge0$ with
+$t_++t_-=\ell$ and $t_+-t_-\equiv c\pmod8$. Then
+\[
+  (-1)^{t_-}=(-1)^{(\ell-c)/2}=:\sigma_\ell,
+\]
+independent of $t_\pm$, and the signature $(t_+,t_-)$ is realised by an even
+lattice with discriminant form $(A,q)$ if and only if
+$\varepsilon^{\sigma_\ell}_\ell(A)=1$.
+\end{lemma}
+
+\begin{proof}
+Write $t_+-t_-=c+8k$; then $t_-=(\ell-c)/2-4k$, proving the first assertion.
+Nikulin's existence criterion (Theorem~1.10.1 of \cite{Nikulin}; \cite{BSV},
+Theorem~3.5) says that, once the signature congruence
+$t_+-t_-\equiv c\pmod8$ holds, realisation at rank $\ell$ is equivalent to the
+determinant conditions (B) at every odd $p$ with $\ell_p=\ell$ and (C) at $2$
+when $\ell_2=\ell$ and $A_2$ has no $C_1$ block. By the block evaluations of
+$\det K_p(q)$ these are exactly the conditions defining
+$\varepsilon^{(-1)^{t_-}}_\ell(A)$, and $(-1)^{t_-}=\sigma_\ell$.
+\end{proof}
+
+\begin{theorem}[Exact $s_{\min}$]\label{thm:smin}
+The minimal rank of an even positive definite lattice $L$ with $\disc(L)\cong(A,q)$ is
+\[
+  s_{\min}(A,q)=\begin{cases}
+    r_0,& r_0>\ell(A)\text{ or }(r_0=\ell(A)\text{ and }\varepsilon^+_\ell(A)=1),\\
+    r_0+8,& r_0=\ell(A)\text{ and }\varepsilon^+_\ell(A)=0.
+  \end{cases}
+\]
+In particular $s_{\min}\equiv c\pmod8$ and $\ell(A)\le s_{\min}\le\ell(A)+8$.
+\end{theorem}
+
+The lower bound is rigorous (rank $\ge\ell_p(A_p)$ for every $p$, with the determinant
+conditions necessary at equality); existence at the first allowed rank is Nikulin's
+sufficiency theorem (1979, Theorem 1.10.1; Brandhorst--Sonel--Veniani \cite{BSV}, Theorem 3.5).
+
+\paragraph{Block values of $s_{\min}$.}
+\[
+  s_{\min}(C_r(1))=1,\quad s_{\min}(C_r(7))=7,\quad
+  s_{\min}(C_r(3))=\begin{cases}3,&r\text{ even}\\7,&r\text{ odd}\end{cases}
+\]
+\[
+  s_{\min}(C_r(5))=\begin{cases}5,&r\text{ even}\\9,&r\text{ odd }r\ge3\end{cases}
+  \quad(C_1(5)\cong C_1(1):\ s_{\min}=1),
+\]
+\[
+  s_{\min}(E_r)=8,\qquad
+  s_{\min}(F_r)=\begin{cases}4,&r\text{ odd}\\8,&r\text{ even}\end{cases}
+\]
+and $s_{\min}(O(p,k,u))=8$ ($k$ even); for $k$ odd, $2$ if $(u/p)=1$ and $6$ if
+$(u/p)=-1$ when $p\equiv3\pmod4$, and $8$ if $(u/p)=1$, $4$ if $(u/p)=-1$ when
+$p\equiv1\pmod4$.
+
+\begin{theorem}[Signature spectrum]\label{thm:sigspec}
+For an even lattice of signature $(t_+,t_-)$ with discriminant form $(A,q)$:
+\begin{enumerate}\itemsep1pt
+\item every signature with $t_++t_->\ell(A)$ and $t_+-t_-\equiv c\pmod8$ is realised;
+\item none with $t_++t_-<\ell(A)$;
+\item at rank $t_++t_-=\ell(A)$ (which requires $\ell(A)\equiv c\pmod2$), writing
+  $\sigma_\ell=(-1)^{(\ell(A)-c)/2}$, the signatures with
+  $t_+-t_-\equiv c\pmod8$ are realised exactly when
+  $\varepsilon^{\sigma_\ell}_{\ell(A)}(A)=1$.
+\end{enumerate}
+Consequently, with $s_{\mathrm{indef}}(A)$ the minimal rank over signatures with
+$t_+,t_-\ge1$, the gap
+$g(A)=s_{\min}(A)-s_{\mathrm{indef}}(A)$ lies in $\{-2,0,2,4,6\}$ and takes all five
+values (distribution over the $523$ classes: $-2{:}144$, $0{:}59$, $2{:}79$, $4{:}105$,
+$6{:}136$).
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Apply Nikulin's existence criterion (\cite{Nikulin}, Theorem 1.10.1; \cite{BSV},
+Theorem 3.5): a signature $(t_+,t_-)$ is realised iff (A) $\operatorname{sign}q\equiv
+t_+-t_-\pmod8$; (B) for every odd $p$, $\ell_p(q)\le t_++t_-$, with a determinant
+condition at equality; and (C) $\ell_2(q)\le t_++t_-$, with a determinant condition
+at equality when $A_2$ contains no $C_1$ block. Since
+$\ell(A)=\max_p\ell_p(A)$, for $n=t_++t_->\ell(A)$ both (B) and (C) are strict and
+only (A) remains, while for $n<\ell(A)$ they fail. At $n=\ell(A)$ both are
+equalities and Lemma~\ref{lem:bdsign} gives the boundary bit with active sign
+$\sigma_\ell=(-1)^{(\ell(A)-c)/2}=(-1)^{t_-}$. For the gap: the least $n$ admitting
+$t_+,t_-\ge1$ with $t_+-t_-\equiv c\pmod8$ is $2+\min(c,8-c)$; comparing with
+Theorem~\ref{thm:smin} and using Lemma~\ref{lem:bdsign} at the parity-forced
+signature gives $g\in\{-2,0,2,4,6\}$, and the distribution is read from the census.
+\end{proof}
+
+Figure~\ref{fig:spec} illustrates Theorem~\ref{thm:sigspec} for $\ell=4$, $c=0$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.68,>=Latex,font=\footnotesize]
+  \fill[red!8] (0,0) -- (4,0) -- (0,4) -- cycle;
+  \draw[red!60!black,dashed,thick] (4,0) -- (0,4);
+  \node[red!45!black,align=center] at (1.1,1.1) {$t_++t_-<\ell$\\[-2pt]\scriptsize none};
+  \draw[->] (-0.3,0) -- (9.2,0) node[below] {$t_+$};
+  \draw[->] (0,-0.3) -- (0,9.2) node[left] {$t_-$};
+  \foreach \x in {1,2,...,8} {
+     \draw[gray] (\x,0) -- (\x,0.12);
+     \draw[gray] (0,\x) -- (0.12,\x);
+  }
+  \node[below,font=\scriptsize] at (4,0) {$\ell$};
+  \node[left,font=\scriptsize] at (0,4) {$\ell$};
+  \foreach \p in {(3,3),(4,4),(5,5),(6,6),(7,7),(8,8),(8,0),(0,8)} {
+    \fill[blue!70!black] \p circle (2.2pt);
+  }
+  \draw[thick,blue!70!black,fill=white] (2,2) circle (2.8pt);
+  \draw[->,shorten <=2pt] (4.5,1.3) node[right,font=\scriptsize] {$(2,2)$ iff $\varepsilon^+_\ell(A)=1$} -- (2.15,1.95);
+\end{tikzpicture}
+\caption{Signature spectrum of Theorem~\ref{thm:sigspec}, drawn for $\ell(A)=4$ and
+$c(A,q)=0$: filled dots are the lattice points with $t_++t_->4$ and
+$t_+-t_-\equiv0\pmod8$ (all realised), the shaded triangle $t_++t_-<4$ is forbidden,
+and the boundary point $(2,2)$ (open circle) is realised exactly when the boundary
+determinant condition holds, with sign $(-1)^{t_-}=+1$.}
+\label{fig:spec}
+\end{figure}
+
+\begin{proposition}[Cyclic submonoids]\label{prop:cyclic}
+For $A\ne0$, $n\ge1$, with $k=c(A)-\ell(A)$,
+\[
+  s_{\min}(nA)=n\,\ell(A)+\delta_n,
+\]
+\[
+  \delta_n=\begin{cases}
+    8,& n\text{ odd},\ c(A)\equiv\ell(A)\ (8),\ \varepsilon^+_\ell(A)=0,\\
+    [nk\bmod8]\in\{0,\dots,7\},&\text{otherwise}.
+  \end{cases}
+\]
+Hence $s_{\min}(8A)=8\ell(A)$ and $s_{\min}(nA)/n\to\ell(A)$. For
+$x=O(3,1,1)$, $y=O(3,1,2)$ this gives $s_{\min}(nx)=n+(n\bmod8)$ and
+$s_{\min}(ny)=n+(5n\bmod8)$.
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+$\ell(nA)=n\ell(A)$ and $c(nA)\equiv nc(A)\pmod8$. Put $k=c(A)-\ell(A)$; applying
+Theorem~\ref{thm:smin} to $nA$ gives $r_0(nA)=n\ell(A)+[\,nk\bmod8\,]$. If
+$nk\not\equiv0\pmod8$, then $r_0>n\ell(A)$ and $s_{\min}(nA)=r_0$. If
+$nk\equiv0\pmod8$, then $r_0=n\ell(A)$ and $s_{\min}=n\ell(A)$ unless the boundary
+bit $\varepsilon^+_{n\ell(A)}(nA)$ vanishes. A blockwise check of the determinant
+conditions gives $\varepsilon^+_{n\ell(A)}(nA)=1$ except when $n$ is odd,
+$c(A)\equiv\ell(A)\pmod8$ and $\varepsilon^+_{\ell(A)}(A)=0$, in which case it is
+$0$. Substituting gives the formula. The two examples follow from $c(x)=2$,
+$\ell(x)=1$ and $c(y)=6$, $\ell(y)=1$.
+\end{proof}
+
+\paragraph{The census.} Exact $s_{\min}$ is known for $523$ classes: all $260$ classes of
+order $\le32$, all $99$ of order $64$, all $14$ of order $81$ and all $150$ of order
+$128$ ($260+99+14+150=523$). Among them $33$ are boundary-obstructed
+($s_{\min}=r_0+8$ at $r_0=\ell$): $16$ at order $\le32$, $8$ at order $64$, $1$ at
+order $81$ and $8$ at order $128$ (Table~\ref{tab:census}). The orders $49,121,125$
+($4,4,8$ further classes) and the $281$ classes of order $256$ were checked separately
+(Appendix~\ref{app:census}). An exhaustive Minkowski-reduced enumeration in rank $\le4$,
+determinant $\le32$, reproduces the $93$ classes with $s_{\min}\le4$ (rank distribution
+$1,16,25,25,26$) with zero mismatches.
+
+\section{Obstructions}\label{sec:obstr}
+
+\subsection{No additive integer lift (O1)}
+\begin{theorem}[O1]\label{thm:O1}
+There is no additive map $s:\Met\to\Z$ with $s(A,q)\equiv c(A,q)\pmod8$. Indeed
+$x=(\Z/3,x^2/3)$ and $y=(\Z/3,2x^2/3)$ satisfy $x\oplus x\cong y\oplus y$ (the matrix
+$\bigl(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\bigr)$ with
+$M^{\mathsf T}M=2I\pmod3$ gives the isometry) while $c(x)=2$ and $c(y)=6$; an additive
+lift would give $2s(x)=2s(y)$, i.e.\ $s(x)-s(y)\equiv4\pmod8$, contradicting the
+congruence. Lattice form: $A_2\oplus A_2$ (rank $4$) and $E_6\oplus E_6$ (rank $12$)
+have isometric discriminant forms.
+\end{theorem}
+Equivalently, the class $c\in\Hom(W_\pt,\Z/8)$ has nonzero Bockstein in
+$\Ext^1(W_\pt,\Z)$: from $0\to\Z\xrightarrow{\times8}\Z\to\Z/8\to0$, no integer
+signature lift exists because $W_\pt$ is torsion of exponent $8$.
+
+\subsection{Anti-isometries (O2)}
+\begin{proposition}[O2]\label{thm:O2}
+Let $(A,q)$ be real (isometric to $(A,-q)$) and $c=c(A,q)$.
+\begin{enumerate}\itemsep1pt
+\item If $c=0$, then for all large $p$ there is an even lattice of signature $(p,p)$
+  realising $(A,q)$; it is isometric to its negative, and in the stable range
+  $2p>\ell(A)+2$ an anti-isometry of $A$ lifts to an anti-isometry of $L$ and $V(L)$.
+\item If $c=4$, every realising even lattice has $\sigma(L)\equiv4\pmod8$, so
+  $\sigma\ne0$, $L\not\cong -L$, and $V(L)$ admits no anti-isometry.
+\item If $c\notin\{0,4\}$, anti-isometries cannot exist since
+  $c(A,-q)=-c(A,q)$ forces $2c=0$.
+\end{enumerate}
+\end{proposition}
+Minimal $c=4$ examples: $F_1=D_4$ on $(\Z/2)^2$ ($q=-q$, so $\sigma=\mathrm{id}$ is an
+anti-involution) and $(\Z_3^2,(x^2+y^2)/3)$ (anti-isometries of orders $4$ and $8$); also
+$(\Z/2)^4$, $\sum x_i^2/4$ with $I+\mathbf 1\mathbf 1^{\mathsf T}$.
+In a Hermitian space an anti-isometry $J$ with $h(Jx,Jy)=-h(x,y)$ exists iff the
+signature is $0$ ($p=q$), so the Krein signature is balanced exactly when a
+reality/antiunitary symmetry is available.
+
+\subsection{Parity, block shifts, non-injectivity}
+The parity law (Proposition~\ref{prop:parity}) forbids $\C[A]$-models of dimension
+$|A|$. Block re-decompositions shift integer signatures by $8$:
+$C_1(3)\oplus C_2(5)\cong C_1(1)\oplus C_2(3)$ (signatures $-4$ vs $4$, $c=4$);
+$F_1\oplus F_1\cong E_1\oplus E_1$ ($8$ vs $0$); $O(3,1,1)^2\cong O(3,1,2)^2$
+($4$ vs $-4$, via $M^{\mathsf T}M=2I=-I\pmod3$). Non-injectivity of $c$ is
+Proposition~\ref{prop:N}.
+
+\section{The carry cocycle and the defect \texorpdfstring{$\tau$}{tau}}\label{sec:carry}
+
+Define the carry
+\[
+  d(A,B):=\frac{s_{\min}(A\oplus B)-s_{\min}(A)-s_{\min}(B)}{8}\in\Z,
+\]
+which is integral since $s_{\min}\equiv c\pmod8$ and $c$ is additive.
+
+\begin{theorem}[Carry]\label{thm:carry}
+Let $M$ be the isometry monoid of finite metric groups. Then:
+\begin{enumerate}\itemsep1pt
+\item For every $s:M\to\Z$ with $s\equiv c\pmod8$, the defect
+  $d_s(A,B)=(s(A\oplus B)-s(A)-s(B))/8$ is a symmetric normalised $2$-cocycle:
+  \[
+    d_s(A,B)+d_s(A\oplus B,C)=d_s(B,C)+d_s(A,B\oplus C)
+    =\frac{s(A\oplus B\oplus C)-s(A)-s(B)-s(C)}{8}.
+  \]
+\item For $s=s_{\min}$, $d(A,B)\in\{-2,-1,0\}$, and all three values occur.
+\item With $\bar c(A)\in\{0,\dots,7\}$, $q_s(A)=(s(A)-\bar c(A))/8$ and
+  $\varepsilon(a,b)=\lfloor(a+b)/8\rfloor$ for $a,b\in\{0,\dots,7\}$,
+  \[
+    d_s(A,B)=\delta_{-q_s}(A,B)-c^*\varepsilon(A,B),\qquad
+    \delta f(A,B)=f(A)+f(B)-f(A\oplus B).
+  \]
+  Hence $[d_s]=-c^*[\varepsilon]\in H^2(M,\Z)$ is independent of $s$; it is the
+  pullback of the standard carry class generating $H^2(\Z/8,\Z)\cong\Z/8$.
+\item $[d]$ has exact order $8$ (since $c:W_\pt\to\Z/8$ is onto) and is not a
+  coboundary in $\Z$-valued cochains, by O1.
+\item $d$ does not descend to the Witt group: $E_1$ is metabolic,
+  $s_{\min}(E_1)=8$, yet $d(E_1,C_1(3))=-1\ne0=d(0,C_1(3))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(1) Expanding either side gives $(s(A\oplus B\oplus C)-s(A)-s(B)-s(C))/8$.
+(2) Subadditivity $s_{\min}(A\oplus B)\le s_{\min}(A)+s_{\min}(B)$ (orthogonal sum of
+minimal lattices) gives $d\le0$; $s_{\min}\ge\ell$ and $s_{\min}\le\ell+8$ give
+$d\ge-2$; the examples below attain $0,-1,-2$. (3) With $q_s=(s-\bar c)/8$ and
+$\bar c(A\oplus B)=\bar c(A)+\bar c(B)-8\varepsilon(a,b)$, expansion gives
+$d_s=\delta_{-q_s}-c^*\varepsilon$; the cohomology class is independent of $s$ and is
+the pullback of the generator of $H^2(\Z/8,\Z)\cong\Z/8$. (4) Since
+$c:W_\pt\to\Z/8$ is onto, $c^*$ is injective, so the class has order $8$; a
+coboundary would give an additive $h\equiv c\pmod8$, contradicting O1. (5) Direct
+evaluation: $s_{\min}(E_1)=8$, $s_{\min}(C_1(3))=7$ and
+$s_{\min}(E_1\oplus C_1(3))=7$, hence $d(E_1,C_1(3))=(7-8-7)/8=-1$.
+\end{proof}
+
+Examples: $d(x,x)=0$, $d(y,y)=-1$, $d(x,y)=0$ for $x=O(3,1,1)$, $y=O(3,1,2)$;
+$d(C_3(5),C_3(5))=-2$ (with $C_3(5)^2$ realised at rank $2$ by
+$\bigl(\begin{smallmatrix}16&8\\8&8\end{smallmatrix}\bigr)$);
+$d(O(5,1,1),C_3(5))=-2$ (with $\langle40\rangle$). Over the $137{,}026$ unordered
+pairs of the $523$ classes: $d=-2$: $927$; $d=-1$: $73{,}239$; $d=0$: $62{,}860$. The
+triple identity was checked on $10^6$ small triples and $50{,}000$ random triples
+without failure; it is formal.
+
+\paragraph{The defect.} Put
+\[
+  \tau(A)=\frac{s_{\min}(A)-\hat c(c(A))}{8}\quad(A\ne0),\qquad \tau(0)=0,
+  \qquad \hat c(0)=8,\ \hat c(c)=c\ (1\le c\le7).
+\]
+
+\begin{theorem}[Closed formula and locality]\label{thm:tau}
+Let $A\ne0$, $\ell=\ell(A)$ and $c=c(A,q)$. Then
+\[
+  \tau(A)=\left\lfloor\frac{\ell-\hat c(c)}{8}\right\rfloor
+  +1-\mathbf 1_{\{\ell\equiv c\ (8)\}}\,\varepsilon^+_\ell(A)
+  =\left\lceil\frac{\ell-\hat c(c)}{8}\right\rceil
+  +\mathbf 1_{\{\ell\equiv c\ (8)\ \text{and}\ \varepsilon^+_\ell(A)=0\}} .
+\]
+Writing $\ell=8q+a$, $a\in\{0,\dots,7\}$,
+\[
+  \tau(A)=q+\mathbf 1_{\{a>c\}}-\mathbf 1_{\{c=0\}}
+  +\mathbf 1_{\{a=c,\ \varepsilon^+_\ell=0\}},
+\]
+whose $c=0$ branch is $q-\mathbf 1_{\{a=0\}}+\mathbf 1_{\{a=0,\varepsilon^+=0\}}=q-\mathbf 1_{\{a=0,\varepsilon^+=1\}}$.
+Moreover:
+\begin{enumerate}\itemsep1pt
+\item $\tau(A)$ is determined by $(\ell(A),c(A),\varepsilon^+_{\ell(A)}(A))$, hence by
+  the local $p$-adic data $\{(A_p,q_p)\}_p$ (locality);
+\item $\tau$ depends on the full integer $\ell$, not only on $\ell\bmod8$:
+  $C_1(1)^{\oplus8}$ and $C_1(1)^{\oplus16}$ both have $\ell\equiv0\pmod8$, $c=0$,
+  $\varepsilon^+_\ell=1$, but $\tau=0$ and $1$;
+\item the reduced defect $\delta(A)=s_{\min}(A)-\ell(A)$ depends only on
+  $(\ell\bmod8,c,\varepsilon^+_\ell)$:
+  $\delta(A)=\delta_0+8\,\mathbf 1_{\{\delta_0=0,\ \varepsilon^+_\ell=0\}}$,
+  $\delta_0=(c-\ell)\bmod8\in\{0,\dots,7\}$;
+\item $\tau$ is not determined by the order, the group type, $c$, $\ell$ or the Witt
+  class; the family $C_r(1)$ vs $C_r(5)$ (odd $r\ge3$) has the same Witt class and
+  $\tau=0$ vs $1$;
+\item $\tau$ is unbounded: $C_1(1)^{\oplus n}$ gives $\lfloor(n-1)/8\rfloor$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+By definition $s_{\min}=\hat c(c)+8\tau$. Let $\ell=\ell(A)$. If $r_0>\ell$, then
+$r_0=\ell+((c-\ell)\bmod8)$ and $s_{\min}=r_0$; substituting and separating
+$c=0$ from $c\ne0$ gives $\tau=\lfloor(\ell-\hat c(c))/8\rfloor+1$. If $r_0=\ell$,
+then $\ell\equiv c\pmod8$; Theorem~\ref{thm:smin} gives $s_{\min}=\ell$ for
+$\varepsilon^+_\ell=1$ and $\ell+8$ for $\varepsilon^+_\ell=0$, i.e.\
+$\tau=(\ell-\hat c(c))/8+(1-\varepsilon^+_\ell)$, which is the displayed formula.
+The residue forms follow by writing $\ell=8q+a$. Locality is immediate from the formula
+because $\varepsilon^+_\ell$ is defined by the local $p$-adic determinant conditions;
+$C_1(1)^{\oplus n}$ gives unboundedness.
+\end{proof}
+
+The normalisation relations are
+$q_{s_{\min}}(A):=(s_{\min}(A)-\bar c(c(A)))/8=\tau(A)+\mathbf 1_{\{c(A)=0\}}$,
+$s_{\min}(A)=\hat c(c(A))+8\tau(A)$; with
+$\Delta\tau(A,B)=\tau(A\oplus B)-\tau(A)-\tau(B)$ and
+$o(A,B)=(\hat c(c_A)+\hat c(c_B)-\hat c(c_{A\oplus B}))/8$ one has
+$d(A,B)=\Delta\tau(A,B)-o(A,B)$ away from zero summands. The census (Table~\ref{tab:census}): the $523$ classes
+have $\tau=0{:}412$, $1{:}111$; at order $256$, $281$ classes have
+$\tau=0{:}178$, $1{:}103$ (with $21$ boundary failures); the extended orders
+$36,\dots,486$ give $1285$ classes in all with $\tau=0{:}963$, $1{:}322$, the
+$990$ classes outside orders $81$ and $256$ having $\tau=0{:}772$, $1{:}218$.
+Figure~\ref{fig:tree} summarises the computation of $s_{\min}$ and $\tau$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\scriptsize,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, text width=4.45cm},
+  root/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, text width=11.4cm, fill=blue!6},
+  leaf/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, text width=4.6cm, fill=green!7},
+  fail/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, text width=4.6cm, fill=red!7}]
+\node[root] (root) at (0,3.05) {$A\ne0$: $\ell=\ell(A)=\max_p\ell_p(A)$, $c=c(A,q)\in\Z/8$, $r_0=\min\{r\ge\ell: r\equiv c\pmod 8\}$};
+\node[box] (left) at (-3.75,1.15) {$r_0>\ell$ (so $\ell\not\equiv c\pmod8$):\\[1pt] $s_{\min}=r_0$,\quad $\tau=\lfloor(\ell-\hat c(c))/8\rfloor+1$};
+\node[box] (right) at (3.75,1.15) {$r_0=\ell$ (so $\ell\equiv c\pmod8$):\\[1pt] compute the boundary bit $\varepsilon^+_\ell(A)$};
+\node[leaf] (ok) at (-2.1,-1.05) {$\varepsilon^+_\ell=1$:\\[1pt] $s_{\min}=\ell$,\quad $\tau=(\ell-\hat c(c))/8$};
+\node[fail] (bad) at (3.3,-1.05) {$\varepsilon^+_\ell=0$:\\[1pt] $s_{\min}=\ell+8$,\quad $\tau=(\ell-\hat c(c))/8+1$};
+\node[box, text width=11.4cm, fill=yellow!8] (sum) at (0,-2.65) {Equivalently $\tau(A)=\lfloor(\ell-\hat c(c))/8\rfloor+1-\mathbf 1_{\{\ell\equiv c\,(8)\}}\,\varepsilon^+_\ell(A)$; $\tau$ is determined by $(\ell,c,\varepsilon^+_\ell)$ and hence by the local $p$-adic data};
+\draw[-{Latex[length=2mm]}] (root) -- (left);
+\draw[-{Latex[length=2mm]}] (root) -- (right);
+\draw[-{Latex[length=2mm]}] (right) -- (ok);
+\draw[-{Latex[length=2mm]}] (right) -- (bad);
+\draw[-{Latex[length=2mm]}] (left.south) |- (sum.west);
+\draw[-{Latex[length=2mm]}] (ok) -- (sum);
+\draw[-{Latex[length=2mm]}] (bad) -- (sum);
+\end{tikzpicture}
+\caption{Decision tree for the minimal positive definite rank $s_{\min}$
+(Theorem~\ref{thm:smin}) and the defect $\tau$ (Theorem~\ref{thm:tau}). The boundary
+bit $\varepsilon^+_\ell(A)$ is the conjunction of Nikulin's determinant conditions at
+the primes with $\ell_p(A)=\ell$.}
+\label{fig:tree}
+\end{figure}
+
+\section{Higher Gauss sums and the Kawauchi--Kojima realisation (Q2)}\label{sec:kk}
+
+Let $(A,q)$ be a finite metric group. For $k\ge0$ define
+$\sigma_k(A,q)\in\Z/8\cup\{\infty\}$ as the phase of the higher Gauss sum
+\[
+  \tau_{2^k}(q)=\sum_{a\in A}e^{2\pi i\,2^k q(a)}:
+  \qquad \tau_{2^k}(q)=|\tau_{2^k}(q)|\,e^{2\pi i\sigma_k/8}\ \text{ if nonzero},\quad
+  \sigma_k=\infty\ \text{ if }\tau_{2^k}(q)=0.
+\]
+Thus $\sigma_0=c(A,q)$. For $2$-primary $A$, $\sigma_k$ equals the Kawauchi--Kojima invariant $a_k(b)$ \cite{GeikoMoore} of the polar linking $b$; the characteristic element lives in
+$V_k=A[2^k]/(A[2^{k-1}]+2A)$, and $\sigma_k$ is independent of the quadratic refinement
+of $b$ for $k\ge1$.
+
+\begin{theorem}[Quotient forms]\label{thm:quot}
+$\tau_{2^k}(q)\ne0$ iff $2^kq$ vanishes on $A[2^k]$. In that case
+$\widetilde q_k(\bar x):=2^kq(x)$ is a well-defined non-degenerate finite quadratic
+form on $\widetilde A_k=A/A[2^k]$, functorial under isometries and anti-isometries and
+monoidal on the submonoid where $\tau_{2^k}\ne0$, with
+\[
+  \tau_{2^k}(q)=|A[2^k]|\,\sqrt{|\widetilde A_k|}\,\tau(\widetilde q_k),\qquad
+  c(\widetilde A_k,\widetilde q_k)=\sigma_k(A,q),
+\]
+with $\tau$ normalised as in Definition~\ref{def:metric}. Hence every finite $\sigma_k$
+is realised by an even positive definite lattice of rank $\equiv\sigma_k\pmod8$,
+unique in Wall's stable category.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+If $2^kq$ does not vanish on $A[2^k]$, choose $x_0\in A[2^k]$ with $2^kq(x_0)\ne0$;
+translation by $x_0$ multiplies the summand $e^{2\pi i2^kq(x)}$ by
+$e^{2\pi i2^kq(x_0)}\ne1$ (using $2^kb(x,x_0)=0$), so the sum vanishes. Conversely,
+if $2^kq$ vanishes on $A[2^k]$, then $x\mapsto2^kq(x)$ is well defined on
+$A/A[2^k]$, since for $x_0\in A[2^k]$ one has
+$2^kq(x+x_0)-2^kq(x)=2^kq(x_0)+2^kb(x,x_0)=0$. Its polar form is $2^kb$, whose
+radical is exactly $A[2^k]$, so $\widetilde q_k$ is non-degenerate. Summing over the
+fibres gives $\tau_{2^k}(q)=|A[2^k]|\sum_{\bar x}e^{2\pi i\widetilde q_k(\bar x)}
+=|A[2^k]|\sqrt{|\widetilde A_k|}\,\tau(\widetilde q_k)$; the prefactor is positive,
+so $c(\widetilde A_k,\widetilde q_k)=\sigma_k$. Functoriality and monoidality follow
+from the definition.
+\end{proof}
+
+\paragraph{Block formulas.}
+\[
+  \sigma_k(C_r(t))=\begin{cases}
+    t+4(r-k)\varepsilon(t)\pmod8,&1\le k<r,\\
+    \infty,&k=r,\\
+    0,&k>r,
+  \end{cases}
+  \qquad \sigma_0(C_r(t))=t+4r\varepsilon(t),
+\]
+$\sigma_k(E_r)=0$ ($k\ge1$), $\sigma_0(E_r)=0$, $\sigma_k(F_r)=4$ if $k<r$ and
+$r-k$ odd, $0$ otherwise, $\sigma_0(F_r)=4r\pmod8$; and for $O(p,k,u)$
+$\sigma_j=0$ if $k$ even; if $k$ odd and $p\equiv1\pmod4$, $\sigma_j=0$ or $4$
+according as $(u2^j/p)=1$ or $-1$; if $k$ odd and $p\equiv3\pmod4$,
+$\sigma_j=2(u2^j/p)\pmod8$. All $426$ block checks against exact cyclotomic sums pass. The formulas are the
+level-$k$ case of the unnormalised evaluations in the proof of
+Proposition~\ref{prop:blocks}: there
+$\tau_{2^k}(C_r(t))=2^{(r+k)/2}(-1)^{(r-k)\varepsilon(t)}\zeta_8^t$ for $k<r$,
+$\tau_{2^k}(C_r(t))=0$ at $k=r$, and $\tau_{2^k}(C_r(t))=2^r>0$ for $k>r$;
+$\tau_{2^k}(E_r)>0$; $\tau_{2^k}(F_r)=(-1)^{r-k}2^{r+k}$ for $k<r$ and $>0$ for
+$k\ge r$; and $\tau_{2^j}(O(p,k,u))=p^{k/2}\tau(O(p,k,2^ju))$, whose phase is
+$c(O(p,k,2^ju))$. Dividing by the positive normalisation gives the displayed phases.
+
+\paragraph{Obstructions to a natural graded family.}
+\begin{enumerate}\itemsep1pt
+\item \emph{Infinite values.} $C_k(1)$ has $\sigma_k=\infty$ while $E_k$ has
+  $\sigma_k=0$; no integer signature represents $\infty$ distinctly from $0$.
+\item \emph{Condensation fails for $k\ge1$.} At order $4$,
+  $A=C_1(1)\oplus C_1(3)$ with Lagrangian $K=\langle(1,1)\rangle$ condenses to $0$,
+  with $\sigma_1(A)=\infty$ and $\sigma_1(0)=0$. At order $8$, $C_3(1)$ with
+  $K=\langle4\rangle$ condenses to $C_1(1)$ with $\sigma_2(A)=1\ne0=\sigma_2(Q)$; at
+  order $16$, $E_2$ with $K=\langle(2,2)\rangle$ condenses to a form with
+  $\sigma_1=\infty$, and $F_2$ with Lagrangian $2A$ has $\sigma_1(F_2)=4\ne0$. For
+  every $k\ge2$ the family $C_{k+1}(1)$ with $K=\langle2^k\rangle$ gives $C_{k-1}(1)$
+  and $\sigma_k=1\ne0$.
+\item \emph{Anti-isometry.} $F_2=((\Z/4)^2,(x^2+xy+y^2)/4)$ is real, with
+  anti-involution $J=\bigl(\begin{smallmatrix}1&2\\2&3\end{smallmatrix}\bigr)\pmod4$, and
+  $\sigma_1(F_2)=4$; a functorial integer signature $s\equiv4\pmod8$ compatible with
+  anti-isometries would satisfy $s=-s$, hence $s=0$, a contradiction. Order $16$ is
+  minimal for this finite-value obstruction.
+\item \emph{Additivity.} $x=(\Z/3,x^2/3)$, $y=(\Z/3,2x^2/3)$ satisfy
+  $x\oplus x\cong y\oplus y$ while $\sigma_1(x)=6\ne2=\sigma_1(y)$; in the
+  $2$-primary case $C_3(1)$ and $C_3(5)$ on $\Z/8$ have isometric doubles (matrix
+  $\bigl(\begin{smallmatrix}2&3\\3&6\end{smallmatrix}\bigr)\pmod8$) but
+  $\sigma_1=1\ne5$.
+\item \emph{Order-$12$ class.} For $A_0=\Z_2^2\times\Z_3$,
+  $q=(x^2+y^2)/4+2z^2/3$,
+  $(\sigma_0,\sigma_1,\sigma_2,\sigma_3,\dots)=(0,\infty,6,2,6,2,\dots)$, with
+  $|\tau_1|^2=12$ and $|\tau_{2^k}|^2=48$ for $k\ge2$; the $2$-primary KK part is
+  $(\infty,0,0,\dots)$ and the finite quotient forms alternate between $O(3,1,2)$
+  ($c=6$, $E_6$, rank $6$) and $O(3,1,1)$ ($c=2$, $A_2$, rank $2$). This distinguishes
+  the order-$12$ class from trivial at $k=1$ and at every $k\ge2$, whereas
+  $c=\sigma_0=0$ does not.
+\end{enumerate}
+
+\paragraph{Completeness.} The $|A|\le32$ $2$-primary census has $102$ classes
+($1,2,9,12,30,48$ by order); group type plus $\{\sigma_k\}_{k\ge1}$ has $35$ collision
+groups, all $76$ colliding pairs having isometric polar bilinear forms (a finite check
+of KK Theorem 4.1), and adding $\sigma_0$ separates all $102$ classes. Whether
+$(\text{group type},\sigma_0,\sigma_1,\dots)$ is complete in general is a conjecture.
+The power-of-two sequence alone is not complete: $O(3,2,1)$ and $O(3,2,2)$ on $\Z/9$
+are non-isometric metabolic forms with $\sigma_k=0$ for all $k\ge0$.
+
+\section{The 2-adic Hermitian/Brown lift (Q3)}\label{sec:q3}
+
+Let $R=\Z_2[i]$, $K=\Q_2(i)$, $\pi=1+i$, $\sigma(i)=-i$. A Hermitian lattice is a free
+$R$-module $M\cong R^n$ with an integral non-degenerate Hermitian form $h$
+($H=H^*=\bar H^{\mathsf T}$). There are three readings of the discriminant form of
+$(M,h)$:
+\begin{enumerate}\itemsep1pt
+\item \emph{Literal (h-dual):} $M^*=\{x\in M\otimes K:h(x,M)\subseteq R\}$ and
+  $q(x)=h(x,x)\bmod R$ on $M^*/M$. This is degenerate (the polar form
+  $\Tr h$ has radical $A[2]$) and has no non-degenerate instances.
+\item \emph{Trace (inverse-different):}
+  $M^\vee=\{x:\Tr h(x,M)\subseteq\Z_2\}=\tfrac12M^*$ and
+  $q(x)=h(x,x)\bmod\Z_2$ on $A=M^\vee/M$; $(M,\Tr h)$ is an even $\Z_2$-lattice.
+\item \emph{Even reading:} for Hermitian lattices with even diagonal
+  ($h(x,x)\in2\Z_2$), the form $q(x)=h(x,x)/2\bmod\Z_2$ on $M^*/M$ is the
+  discriminant form of the even $\Z_2$-lattice $(M,\operatorname{Re}h)$.
+\end{enumerate}
+\begin{theorem}[Q3: negative answer]\label{thm:q3}
+In none of the three readings does every finite quadratic module $(A,q)$ lift with its
+value $c(A,q)\in\Z/8$.
+\end{theorem}
+
+\paragraph{Trace reading: exact image.} By the Jacobowitz block theorem \cite{Jacobowitz} (ramified dyadic
+case; via Brandhorst--Hofmann \cite{BH}, Theorems 5.1/5.2), every integral
+Hermitian $\Z_2[i]$-lattice is an orthogonal sum of copies of
+\[
+  \langle 2^{n-1}u\rangle,\quad
+  2^{n-1}\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+  2^{n-1}\begin{pmatrix}0&\pi\\\bar\pi&0\end{pmatrix},\quad
+  2^{n-1}\begin{pmatrix}2&\pi\\\bar\pi&2\end{pmatrix},
+\]
+$n\ge1$, $u\in\{1,3\}$. Their trace discriminants and Brown invariants are
+\[
+  \begin{array}{c|c|c}
+    \text{Hermitian block}&\text{discriminant form }A=M^\vee/M&c\\ \hline
+    \langle 2^{n-1}u\rangle & C_n(u)^{\oplus2} & 2u\in\{2,6\}\\
+    2^{n-1}H_{\mathrm{hyp}} & E_n^{\oplus2} & 0\\
+    2^{n-1}\binom{0\ \pi}{\bar\pi\ 0} & E_{n+1}\oplus E_n & 0\\
+    2^{n-1}\binom{2\ \pi}{\bar\pi\ 2} & F_{n+1}\oplus F_n & 4
+  \end{array}
+\]
+Hence a finite $2$-primary quadratic module is a trace discriminant form iff it is a
+sum of copies of
+\[
+  C_n(1)^{\oplus2},\quad C_n(3)^{\oplus2},\quad E_n^{\oplus2},\quad
+  E_n\oplus E_{n+1},\quad F_n\oplus F_{n+1}\qquad(n\ge1).
+\]
+Universal obstructions: $|A|=2^{2n+2v_2\det H}$ is a square; every cyclic multiplicity
+is even; $c(A,q)\in2\Z/8$ is even (in fact
+$c=2\sum_i\eta(u_i)\bmod8$ over the $K$-diagonal entries $u_i$). Non-liftable in the
+trace reading: $C_1(1)$ ($c=1$), $C_1(3)$ ($7$), $C_2(3)$ ($3$), $E_1$ ($0$), $F_1$
+($4$), $C_1(1)\oplus C_1(3)$, cyclic $\Z/2^r$, cyclic $\Z/3$, the order-$12$ class. At
+order $4$ exactly $2$ of the $9$ classes lift ($C_1(1)^{\oplus2}$,
+$C_1(3)^{\oplus2}$); at order $16$ exactly $5$ of $30$ lift. All four even values
+$0,2,4,6$ occur. The Witt group is $W^\sigma(\Q_2(i))\cong\Z/4$ (generated by
+$[\langle1\rangle]$, with $[\langle3\rangle]=-[\langle1\rangle]$); the trace Brown
+invariant $2s$ is an isomorphism onto $2\Z/8$, and the image over all Hermitian lattices
+is exactly the four even residues.
+
+\paragraph{Even reading.} For even Hermitian matrices, $|A|=4^{v_2(\det H)}$ is a
+square and $c$ is even ($c\equiv2n+4[\text{unit part of }\det(h/2)\equiv3\bmod4]\pmod8$);
+at $|A|=4$ the forms $E_1$ (e.g.\ $\bigl(\begin{smallmatrix}2&1+i\\1-i&4\end{smallmatrix}\bigr)$)
+and $F_1$ ($\bigl(\begin{smallmatrix}-2&1+i\\1-i&-2\end{smallmatrix}\bigr)$) do lift,
+as do $C_1(1)^2$ and $C_1(3)^2$, but $|A|=4^k$ and parity of $c$ rule out $C_1(1)$,
+$C_1(3)$, $C_2(3)$ and the order-$12$ class. Warning: an even Hermitian matrix need not
+have all entries even; ``even = $2H_1$ with $H_1$ integral'' is false.
+
+\paragraph{$\Z/4$ readings and odd primes.} Over $R=\Z/4$ with identity involution,
+$M=(\Z/4)^n$ with $\det H$ odd, $Q(x)=x^{\mathsf T}Hx\bmod4$ factors through
+$V=M/2M\cong\F_2^n$ and is a Brown nonsingular $\Z/4$-valued quadratic form; its Brown
+invariant equals $c(A,q)$ for the exponent-$2$ module $A=V$, $q=Q/4$, so all
+exponent-$2$ modules lift and all eight values occur, while modules with an element of
+order $\ge4$ or odd order do not. Over $\Z[i]/4$ with conjugation, unimodular Hermitian
+forms give Brown forms with $\beta\in2\Z/8$, $\beta\equiv2n\pmod4$; non-unimodular
+regular forms give $A\cong(\Z/2)^2$ with zero polar form (degenerate). The involution
+$x\mapsto-x$ on $\Z/4$ gives skew-symmetric forms and no Brown invariant. For odd $p$,
+$|A|$ is a square; the anisotropic $(\Z/3)^2$ form lifts over $\Z_3[i]$ and $\Z[i]$ by
+$H=(3)$ with $c=4$, but the cyclic $\Z/3$ and the order-$12$ class fail; over the
+unramified $\Z_2[\omega]$, $H=(2)$ gives $F_1$ ($c=4$) while $E_1$ does not occur at
+rank $1$.
+
+\section{Anti-isometries, Witt cancellation and lifting (Q5)}\label{sec:q5}
+
+\begin{theorem}[Criterion]\label{thm:q5crit}
+Let $B\le A$ be non-degenerate for the polar form, so $A=B\oplus C$ orthogonally with
+$C=B^\perp$. For an anti-isometry $\varphi$ of $B$ the following are equivalent:
+(i) $\varphi$ extends to an anti-isometry of $A$; (ii) $C$ is real; (iii) every
+anti-isometry of $B$ extends. Thus extension is independent of $\varphi$, and if $B$
+and $A$ are real it holds iff $C$ is real. If $B$ is non-degenerate and characteristic
+in $A$ and $A$ is real, then $C$ is real and every anti-isometry of $B$ extends. The
+criterion is prime-by-prime on Sylow components.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+The orthogonal splitting is standard: $A\to B^*$, $a\mapsto b(a,\cdot)|_B$, is
+surjective with kernel $B^\perp$, and $B\cap B^\perp=\operatorname{rad}(b|_B)=0$.
+If an anti-isometry $\sigma$ of $A$ extends $\varphi$, then $\sigma(B)=B$; for
+$x\in B$, $y\in C$ one has $b(\sigma y,\sigma x)=-b(y,x)=0$, so $\sigma(C)=C$ and
+$\sigma|_C$ is an anti-isometry of $C$. Conversely, if $\tau$ is an anti-isometry of
+$C$, then $\varphi\oplus\tau$ is an anti-isometry of $A$ extending $\varphi$,
+independently of $\varphi$. If $B$ is characteristic, every automorphism preserves it,
+so the same argument applies to each anti-isometry of $A$; and since anti-isometries
+preserve Sylow subgroups, the criterion is prime-by-prime.
+\end{proof}
+
+\begin{theorem}[Failure of Witt cancellation]\label{thm:q5witt}
+Put
+\[
+  B_2=C_1(1)\oplus C_2(7)\cong(\Z/2\times\Z/4,\ x^2/4+7y^2/8),
+\]
+\[
+  C=C_1(1)\oplus C_3(3)\cong(\Z/2\times\Z/8,\ x^2/4+3y^2/16),\qquad
+  C'=C_1(3)\oplus C_3(1)\cong-C.
+\]
+Then $B_2$ is real; $C$ is chiral (witness: $N_C(3/16)=2$, $N_C(13/16)=0$) and
+metabolic with $c(C)=0$; and $B_2\oplus C\cong B_2\oplus C'$: in the block coordinates
+$C_1(1)\oplus C_2(7)\oplus C_1(1)\oplus C_3(3)\to
+C_1(1)\oplus C_2(7)\oplus C_1(3)\oplus C_3(1)$ the map sending the four generators
+to $(0,2,1,0)$, $(0,1,1,2)$, $(1,0,0,0)$, $(0,1,1,3)$ is an isometry (checked in
+Appendix~\ref{app:q5}). Hence Witt cancellation fails while
+$C\not\cong C'$. In the ambient group $B_2\oplus C$, the subgroup $B_2$ and its image
+under this isometry are isometric non-degenerate subgroups with non-isometric
+orthogonal complements $C$ and $C'\cong-C$, so the isometry $B_2\to B'$ does not
+extend.
+\end{theorem}
+
+\begin{theorem}[Minimal order $128$]\label{thm:q5min}
+The minimal order of a failure $(A,B)$ with $B\le A$ non-degenerate real, $A$ real and
+$B^\perp$ chiral is $128$. At order $128$ there are exactly four ordered isometry types:
+\[
+  B\in\{B_1=C_1(1)\oplus C_2(3),\ B_2=C_1(1)\oplus C_2(7)\},\qquad
+  C\in\{C_1(1)\oplus C_3(3),\ C_1(3)\oplus C_3(1)\}.
+\]
+They give two ambient classes
+$A_+=C_1(1)^2\oplus C_2(1)\oplus C_3(1)$ ($c=4$) and
+$A_-=C_1(1)^2\oplus C_2(5)\oplus C_3(1)$ ($c=0$). All four failures have $c(C)=0$ with
+$C$ metabolic; the $c=0$ vs $c=4$ dichotomy does not detect the obstruction, and the
+same ambient class admits both extendable and non-extendable real subgroups.
+\end{theorem}
+The exhaustive search covers all $351$ $2$-primary isometry classes of order $\le128$
+(Appendix~\ref{app:q5}); the lower bound is also proved by a hand argument reducing to
+order $16$.
+
+\begin{theorem}[Lagrangians]\label{thm:q5lagr}
+For an isotropic Lagrangian $L\le A$ and a set-theoretic section $s:L^*\to A$ with
+cocycle $c:L^*\times L^*\to L$ and $Q(f)=q(s(f))$, an automorphism
+$\varphi\in\Aut(L)$ extends to an anti-isometry of $A$ iff there is $t:L^*\to L$
+satisfying
+\[
+  t(f+g)+\varphi(c(f,g))=t(f)+t(g)+c(\bar\sigma f,\bar\sigma g),\qquad
+  Q(\bar\sigma f)+\bar\sigma(f)(t(f))=-Q(f),
+\]
+where $\bar\sigma=-\varphi^{-*}$. For cyclic odd groups
+$A=(\Z/m^2,ux^2/m^2)$ the criterion is $a^2\equiv-1\pmod m$; the identity extends iff
+$m=1$. The minimal order of a Lagrangian failure among real $A$ is $16$ (already for the
+characteristic Lagrangian $L_0=2A\cong(\Z/2)^2$ of $E_2=((\Z/4)^2,xy/4)$, where
+$|\Aut(E_2)|=96$, $|\mathrm{Anti}(E_2)|=4$, and restrictions to $L_0$ form only a
+subgroup of order $2$ of $\Aut(L_0)\cong S_3$; also a non-characteristic order-$16$
+example on $(\Z/2)^4$, $q=(x_1^2+x_2^2+3x_3^2+3x_4^2)/4$).
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Using the section $s:L^*\to A$, write $b(s(f),s(g))=c(f,g)$ and $q(s(f))=Q(f)$. An
+anti-isometry $\tilde\varphi$ of $A$ extending $\varphi$ has the form
+$\tilde\varphi(s(f))=s(\bar\sigma f)+t(f)$ for a function $t:L^*\to L$ with
+$\bar\sigma=-\varphi^{-*}$ (duality). Requiring $\tilde\varphi$ to be a group
+homomorphism and $q\circ\tilde\varphi=-q$ gives exactly the two displayed equations:
+the first is the cocycle (homomorphism) equation and the second the quadratic
+(anti-invariance) equation. Changing the section changes $t$ by a coboundary, so the
+system is equivalent for every choice. For cyclic odd $A=(\Z/m^2,ux^2/m^2)$ one has
+$L=mA$, and anti-isometries of $A$ are multiplications by $k$ with
+$k^2\equiv-1\pmod{m^2}$; the automorphism $\varphi_a$ (multiplication by $a$ on $L$)
+extends iff $a^2\equiv-1\pmod m$, which by Hensel's lemma has $2^{\omega(m)}$ roots
+if all primes are $1\bmod4$ and none otherwise; the identity would need
+$1\equiv k\bmod m$ and $k^2\equiv-1\pmod{m^2}$, impossible for $m>1$. Minimality:
+at orders $4$ and $9$ the real classes have surjective restriction maps (direct
+enumeration), so no failure occurs below $16$; at order $16$, $E_2$ has
+$|\Aut|=96$, $|\mathrm{Anti}|=4$, and restrictions to the characteristic Lagrangian
+$L_0=2E_2\cong(\Z/2)^2$ generate only a subgroup of order $2$ of
+$\Aut(L_0)\cong S_3$.
+\end{proof}
+
+\begin{theorem}[Lattice translation]\label{thm:q5lat}
+In the indefinite stable range (Nikulin uniqueness/surjectivity) an anti-isometry of
+$A=\disc(L)$ lifts to an isometry $L\to-L$ iff $\sig(L)$ is balanced ($p=q$), which
+forces $c(A)=0$; if $c(A)=4$, no even lattice with discriminant form $A$ admits an
+anti-isometry. A non-degenerate splitting $A=B\oplus C$ lifts in high rank to an
+orthogonal lattice splitting $L\cong L_B\oplus L_C$, and lifting to summand-level
+anti-isometries requires $c(B)=c(C)=0$ with balanced signatures. Even overlattices
+implement isotropic condensation $K^\perp/K$; they do not model non-degenerate
+splittings (the preimage of a non-degenerate $B$ is not even).
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+(1) An isometry $L\to-L$ negates the real signature, hence forces $p=q$. (2) If
+$p=q$, then $L$ and $-L$ have the same rank, signature and (by reality of $A$)
+isomorphic discriminant forms, so Nikulin uniqueness gives $L\cong-L$; if
+$\psi:L\to-L$ is an isometry with discriminant action $\alpha\in\mathrm{Anti}(A,q)$
+and $\sigma\in\mathrm{Anti}(A,q)$ is given, then $\alpha^{-1}\sigma\in O(A,q)$
+lifts to $g\in O(L)$ by Nikulin surjectivity, and $\psi g$ lifts $\sigma$. (3) is
+Milgram's congruence. (4) Even lattices $L_B,L_C$ with discriminant forms $B,C$ and
+arbitrarily large signatures in the required congruence classes exist by
+Milgram--Wall--Nikulin; choosing signatures summing to $(p,q)$ and in the stable
+range, Nikulin uniqueness gives $L\cong L_B\oplus L_C$. The criterion then applies
+to the summands, and summand-level balance is exactly $c(B)=c(C)=0$ with $p_B=q_B$,
+$p_C=q_C$. Even overlattices implement isotropic condensation only, since the
+preimage of a non-degenerate subgroup is not even.
+\end{proof}
+
+\section{Computations and certificates}\label{sec:computations}
+
+All statements above are backed by exact integer/rational arithmetic (and cyclotomic
+arithmetic in $\Z[\zeta_N]$ for Gauss sums); the scripts are collected in the
+supplementary directory \texttt{paperA-supplement/}, and the certificates and a script
+index are in Appendix~\ref{app:imported} and Appendix~\ref{app:scripts}. Briefly, they
+cover: the $114$ block matrices and the
+$426$ exact Gauss-sum checks of Proposition~\ref{prop:blocks}; the census of
+$s_{\min}$ (Table~\ref{tab:census}); the carry cocycle over all $137{,}026$ unordered
+pairs of the $523$ classes; the higher-Gauss-sum tables ($102$ classes, $35$ collision
+groups, $76$ pairs); the $2$-adic Hermitian classification, including the order-$4$
+and order-$16$ lift counts; and the order-$128$ search over all $351$ $2$-primary
+classes together with the Lagrangian minimum at order $16$.
+
+None of these computations is used as an oracle: each is a finite exact verification
+which can be rerun. Statements whose proofs are structural
+(Theorems~\ref{thm:C1}--\ref{thm:C3}, \ref{thm:smin}, \ref{thm:O1},
+\ref{thm:carry}, \ref{thm:tau}, \ref{thm:quot}, \ref{thm:q5crit}--\ref{thm:q5lat})
+are independent of the finite searches; the following statements are accompanied by
+one or more finite certificates: the block table of Proposition~\ref{prop:blocks},
+the parity and block-value lists, Proposition~\ref{prop:N}, the censuses, the Q3
+tables, the explicit isometry of Theorem~\ref{thm:q5witt}, the minimality statements
+in Theorems~\ref{thm:q5min} and \ref{thm:q5lagr}, and the Q2 block formulas (for
+which a proof from Proposition~\ref{prop:blocks} is given in \S\ref{sec:kk}).
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}\itemsep1pt
+\item \textbf{Integer signature and functorial choice.} No additive integer lift
+  $s\equiv c\pmod8$ exists (O1), and a canonical functor exists only after localising at
+  $E_8$; an integer signature representative is a non-canonical $E_8$-torsor choice. Is
+  there a natural non-stable Hermitian/Krein lattice construction whose signature mod
+  $8$ is $c(A,q)$ and which respects anti-isometries and condensation?
+\item \textbf{Carry versus Aut-lift.} The carry class $[d]=-c^*[\varepsilon]$ has
+  order $8$, is non-coboundary and is determined by the Gauss-sum phase $c$; its
+  pullback to every free presentation $\N^k\twoheadrightarrow M_S$ of a finitely
+  generated submonoid vanishes, so its non-vanishing is relation-level. The two
+  non-canonicities are independent: the Aut-lift splitting status varies within a
+  definite genus with fixed $(A_L,q_L)$ and signature, and a split lattice and a
+  surjective non-split lattice share the carry profile
+  $(c,\ell,s_{\min},\tau,d(A,A))=(1,1,1,0,0)$.
+\item \textbf{Completeness of the graded sequence.} Whether
+  $(\text{group type},\sigma_0,\sigma_1,\dots)$ is complete in general is a conjecture;
+  the $2$-primary census stops at $|A|\le32$ and the power-of-two sequence alone is not
+  complete ($O(3,2,1)$ vs $O(3,2,2)$).
+\item \textbf{Exact values beyond the census.} Exact $s_{\min}$ and $\tau$ are known
+  only for the computed orders; a general structural theorem beyond the block formulas
+  and the closed formula for $\tau$ is missing. The formula itself depends on the
+  boundary bit $\varepsilon^+_\ell(A)$, whose evaluation is algorithmic but not a
+  closed form.
+\item \textbf{Self-contained twist criterion.} The implication (T)$\Rightarrow$(R) of
+  the twist-spectrum criterion is quoted from Geiko--Moore; for odd order it is proved,
+  for $2$-primary groups the arithmetic form is known; a self-contained all-orders
+  proof is not given.
+\item \textbf{Anti-involutions for $2$-groups.} The square-order condition is necessary
+  but not sufficient; the exact $2$-primary criterion beyond the torsor equation
+  $\alpha(g)zg=1$ is open (two real classes without involutions at order $64$). The
+  decision version is in NP.
+\item \textbf{Anti-isometry extension.} The criterion (Theorem~\ref{thm:q5crit}) is
+  proved; what remains is the minimal order of a failure for restricted classes and the
+  classification of Lagrangians in the general $p\equiv3\pmod4$ and $2$-primary cases.
+  The minimal failure orders $128$ (non-degenerate) and $16$ (Lagrangian) are settled.
+\item \textbf{Non-pointed and categorical.} A categorical criterion for a $\Z_2^T$
+  structure on a general UMTC, twisted doubles beyond $D(G)$, and anti-involution-stable
+  Lagrangians for $p\equiv3\pmod4$ remain open.
+\item \textbf{Splitting.} The general splitting criterion for
+  $O(L)\to\Aut(A_L,q_L)$ beyond the Kneser--GHS range remains open. The existence
+  question for $Q=C_2$ has a positive answer: a rank-$18$ positive definite even
+  lattice with $A_L\cong C_1(1)^{\oplus2}$ has a surjective non-split Aut-lift; and
+  $L_p=U\oplus\langle16p\rangle$ ($p\equiv5\pmod8$ prime) is surjective non-split
+  while $L_p\oplus U^m$ splits for every $m\ge1$. Surjective non-split Aut-lifts
+  already occur in rank $2$: for an indefinite rank-$2$ lattice a section embeds
+  $Q=\Aut(A_L,q_L)$ in $O(1,1;\R)$, whose finite subgroups are $1,C_2,V_4$, so every
+  surjective class with $|Q|>4$ is non-split and $Q\cong V_4$ can fail; the scan
+  $-\det\le1000$ has $2088$ isometry classes, $1267$ surjective, $838$ split and
+  $429$ non-split ($376$ with $|Q|>4$, $53$ with $Q\cong V_4$), the first at
+  determinant $-20$ ($|Q|=12$). The family $mU$ has
+  $|\Aut(H_m)|=2^{\omega(m)}\varphi(m)$ and is surjective exactly for $m\le4$
+  (section/class counts $1/1$, $2/2$, $1/1$, $1/1$), generalising $P_p=pU$. On the
+  definite side, the rank-$8$ determinant-$9$ genus (discriminant forms $O(3,2,a)$
+  with $a\equiv1,2\pmod3$ and the hyperbolic form $((\Z/3)^2,xy/3)$) has exactly $4$
+  classes, all surjective and split, with section/class counts $2\,620/5$,
+  $10\,208/10$, $3\,256/10$ and $504\,640/180$. These splitting results are not proved
+  here.
+\end{enumerate}
+
+\appendix
+
+\section{Computer-assisted certificates}\label{app:imported}
+
+This appendix records the certificates behind the finite statements of the main text
+and restates, in one place, the statements supported by them. All computations use
+exact integer, rational or cyclotomic arithmetic; the scripts and their outputs are
+collected in the supplementary directory \texttt{paperA-supplement/} and listed in
+\S\ref{app:scripts} with paths relative to it.
+
+\subsection{Block table, census and carry}\label{app:census}
+
+\paragraph{Block table.} Proposition~\ref{prop:blocks} is realised by $114$ explicit
+even Gram matrices: $30$ of type $C_r(t)$ ($1\le r\le8$; $t\in\{1,3\}$ at $r=1$ and
+$t\in\{1,3,5,7\}$ for $r\ge2$), $6$ of type $E_r$ and $6$ of type $F_r$
+($1\le r\le6$), and $72$ odd blocks $U(p,k,u)$ (the $36$ pairs $(p,k)$ with $p$ odd,
+$p^k\le125$, and the two unit classes $u$). Each matrix $G$ is checked exactly to have
+discriminant form equal to the stated block and signature equal to the least
+non-negative representative of $c$ (hence $\sigma(G)\equiv c\pmod8$). Basic
+realisations: $A_1\leftrightarrow C_1(1)$, $A_2\leftrightarrow O(3,1,1)$,
+$A_3\leftrightarrow C_2(3)$, $D_4\leftrightarrow F_1$, $D_5\leftrightarrow C_2(5)$,
+$E_6\leftrightarrow O(3,1,2)$, $E_7\leftrightarrow C_1(3)$, $E_8\leftrightarrow 0$,
+$\langle 2^r\rangle\leftrightarrow C_r(1)$ and
+$\bigl(\begin{smallmatrix}0&2^r\\2^r&0\end{smallmatrix}\bigr)\leftrightarrow E_r$.
+
+\paragraph{The order-$12$ class.} The form $A_0=\Z_2^2\times\Z_3$,
+$q=(x^2+y^2)/4+2z^2/3$ is $C_1(1)^{\oplus2}\oplus O(3,1,2)$: it has $c=0$
+(Gauss sum $\tau(q)=1$), its class in $W_\pt$ has order $4$, and
+$A_1^{\oplus2}\oplus E_6$ is a positive definite even lattice of rank $8$ with
+discriminant form $(A_0,q)$.
+
+\paragraph{The census.} Table~\ref{tab:census} collects the $523$-class census quoted
+in \S\ref{sec:smin}--\S\ref{sec:carry}; it consists of all $260$ classes of order
+$\le32$, all $99$ of order $64$, all $14$ of order $81$ and all $150$ of order $128$.
+The orders $49,121,125$ contribute $4,4,8$ further classes; order $256$ contributes
+$281$ classes ($21$ boundary-obstructed, $\tau=0{:}178$, $\tau=1{:}103$). The
+extended orders $36,\dots,486$ give $1285$ classes in all, with $\tau=0{:}963$,
+$\tau=1{:}322$; the $990$ classes outside orders $81$ and $256$ have
+$\tau=0{:}772$, $\tau=1{:}218$. The gap distribution of
+Theorem~\ref{thm:sigspec} over the $523$ classes is $g=-2{:}144$, $0{:}59$, $2{:}79$,
+$4{:}105$, $6{:}136$; the carry of Theorem~\ref{thm:carry} over the $137{,}026$
+unordered pairs is $d=-2{:}927$, $d=-1{:}73{,}239$, $d=0{:}62{,}860$. The
+Minkowski-reduced enumeration in rank $\le4$, determinant $\le32$ reproduces the $93$
+classes with $s_{\min}\le4$ (rank distribution $1,16,25,25,26$); triple checks on
+$10^6$ small and $50{,}000$ random triples found no failure (the identity is formal).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+ & $|A|\le32$ & $|A|=64$ & $|A|=81$ & $|A|=128$ & total\\
+\midrule
+classes & 260 & 99 & 14 & 150 & 523\\
+boundary-obstructed & 16 & 8 & 1 & 8 & 33\\
+$\tau=0$ & 227 & 70 & 13 & 102 & 412\\
+$\tau=1$ & 33 & 29 & 1 & 48 & 111\\
+\bottomrule
+\end{tabular}
+\caption{The $523$-class census: number of classes, boundary-obstructed classes
+($s_{\min}=r_0+8$ at $r_0=\ell$) and defect $\tau$.}
+\label{tab:census}
+\end{table}
+
+\subsection{Higher Gauss sums (Q2)}\label{app:q2}
+
+The block formulas of \S\ref{sec:kk} are proved from Proposition~\ref{prop:blocks} in
+\S\ref{sec:kk}. The finite checks are $426$ block evaluations against exact cyclotomic
+sums, and the completeness census: the $|A|\le32$ $2$-primary census has $102$ classes
+($1,2,9,12,30,48$ by order); $(\text{group type},\sigma_1,\sigma_2,\dots)$ has $35$
+collision groups and $76$ colliding pairs, all polar-bilinearly isometric; adding
+$\sigma_0$ separates all $102$ classes.
+
+\subsection{The $2$-adic Hermitian/Brown lift (Q3)}\label{app:q3}
+
+The trace discriminant forms of the Jacobowitz blocks are in Table~\ref{tab:q3trace}
+($n\ge1$, $u\in\{1,3\}$); they are verified by exact $2$-adic Smith normal form and
+isometry tests. In the trace reading exactly $2$ of the $9$ classes of order $4$ lift
+($C_1(1)^{\oplus2}$, $C_1(3)^{\oplus2}$) and exactly $5$ of the $30$ classes of order
+$16$ lift: $C_2(1)^2$, $C_2(3)^2$, $E_1^2$, $C_1(1)^4\cong C_1(3)^4$,
+$C_1(1)^2\oplus C_1(3)^2$. In the even reading the order-$4$ forms $E_1$ and $F_1$
+lift (explicit matrices in \S\ref{sec:q3}), while $|A|=4^k$ and the parity of $c$
+exclude $C_1(1),C_1(3),C_2(3)$ and the order-$12$ class.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{llr}
+\toprule
+Hermitian block & discriminant form $A=M^\vee/M$ & $c$\\
+\midrule
+$\langle 2^{n-1}u\rangle$ & $C_n(u)^{\oplus2}$ & $2u\in\{2,6\}$\\
+$2^{n-1}H_{\mathrm{hyp}}$ & $E_n^{\oplus2}$ & $0$\\
+$2^{n-1}\bigl(\begin{smallmatrix}0&\pi\\ \bar\pi&0\end{smallmatrix}\bigr)$
+  & $E_{n+1}\oplus E_n$ & $0$\\
+$2^{n-1}\bigl(\begin{smallmatrix}2&\pi\\ \bar\pi&2\end{smallmatrix}\bigr)$
+  & $F_{n+1}\oplus F_n$ & $4$\\
+\bottomrule
+\end{tabular}
+\caption{Trace discriminant forms of the four Jacobowitz blocks.}
+\label{tab:q3trace}
+\end{table}
+
+\subsection{Anti-isometries, Witt cancellation and Lagrangians (Q5)}\label{app:q5}
+
+\paragraph{Explicit isometry for Theorem~\ref{thm:q5witt}.} Write the source in
+coordinates $x\in\Z/2\times\Z/4\times\Z/2\times\Z/8$ as
+$B_2\oplus C=C_1(1)\oplus C_2(7)\oplus C_1(1)\oplus C_3(3)$ with
+$q(x)=\frac{x_1^2}{4}+\frac{7x_2^2}{8}+\frac{x_3^2}{4}+\frac{3x_4^2}{16}$, and the
+target as $B_2\oplus C'=C_1(1)\oplus C_2(7)\oplus C_1(3)\oplus C_3(1)$ with
+$q'(y)=\frac{y_1^2}{4}+\frac{7y_2^2}{8}+\frac{3y_3^2}{4}+\frac{y_4^2}{16}$.
+The map $T$ on the four generators $e_1,\dots,e_4$ is
+\[
+  Te_1=(0,2,1,0),\quad Te_2=(0,1,1,2),\quad
+  Te_3=(1,0,0,0),\quad Te_4=(0,1,1,3).
+\]
+The images have orders $2,4,2,8$, and
+\[
+  q'(Te_i)=q(e_i)=\Bigl(\frac14,\frac78,\frac14,\frac{3}{16}\Bigr)_i,
+  \qquad
+  b'(Te_i,Te_j)=0=b(e_i,e_j)\quad(i\ne j).
+\]
+Hence $q'(Tv)=q(v)$ for all $v$ by the quadratic expansion, so $T$ is an isometry.
+The witness that $C$ is chiral is its value distribution: $N_C(3/16)=2$,
+$N_C(13/16)=0$, whereas $N_{C'}(3/16)=0$ and $N_{C'}(13/16)=2$.
+
+\paragraph{Minimality searches.} For Theorem~\ref{thm:q5min} the search enumerates all
+$351$ $2$-primary isometry classes of order $\le128$ (counts $1,2,9,12,30,48,99,150$
+for orders $1,2,4,8,16,32,64,128$) and tests every real $A$ and non-degenerate real
+$B\le A$ for a chiral complement $B^\perp$. There is no failure for $|A|<128$, and at
+$|A|=128$ exactly four ordered pairs $(B,C)$ occur: $B\in\{B_1,B_2\}$ with
+$B_1=C_1(1)\oplus C_2(3)$, $B_2=C_1(1)\oplus C_2(7)$ and
+$C\in\{C_1(1)\oplus C_3(3),\,C_1(3)\oplus C_3(1)\}$, giving the two ambient classes
+$A_\pm$ of Theorem~\ref{thm:q5min}. For Theorem~\ref{thm:q5lagr}, all real classes of
+orders $4$ and $9$ have surjective restriction maps, while at order $16$ the
+characteristic Lagrangian $L_0=2E_2$ of $E_2=((\Z/4)^2,xy/4)$ has $|\Aut(E_2)|=96$,
+$|\mathrm{Anti}(E_2)|=4$, and the restrictions span only a subgroup of order $2$ of
+$\Aut(L_0)\cong S_3$; the non-characteristic example on $(\Z/2)^4$ with
+$q=(x_1^2+x_2^2+3x_3^2+3x_4^2)/4$ is also verified.
+
+\subsection{Script index}\label{app:scripts}
+
+Paths are relative to the supplementary directory \texttt{paperA-supplement/} (which
+mirrors the working repository); every script exits with status $0$ and checks its
+assertions in exact arithmetic. The scripts under \texttt{smxpui859/m7/} resolve
+their imports through \texttt{../../../.ultramath/}, so copy the directory to a
+parent as \texttt{.ultramath/} before running them; the scripts under
+\texttt{smxpx42rt/m3/scripts/} are run from \texttt{smxpx42rt/m3/} as
+\texttt{python3 scripts/<name>.py}.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{8.0cm}p{6.8cm}@{}}
+\toprule
+Script & Statement checked\\
+\midrule
+\texttt{smxplacod/m4/compute\_table32.py} & $260$ classes of order $\le32$\\
+\texttt{smxplacod/m4/verify\_blocks.py} & block Gauss-sum formulas\\
+\texttt{smxplacod/m4/block\_table.py} & $114$ block Gram matrices\\
+\texttt{smxplacod/m4/verify\_criterion.py} & $4987$ block multisets, $0$ mismatches\\
+\texttt{smxplacod/m4/verify\_cond.py} & $5416$ subgroups, $561$ isotropic\\
+\texttt{smxplacod/m4/verify\_small\_anti.py} & anti-isometries, $|A|\le32$\\
+\texttt{smxplacod/m4/summary\_stats.py} & orders $64,81,128,256,49,121,125$\\
+\texttt{smxplacod/m3/scripts/report\_checks.py} & block signs and relations\\
+\texttt{smxpui859/m1/verify.py} & Witt group, Adams twists, tensors\\
+\texttt{smxpui859/m3/scripts/verify\_q2\_obstructions.py} & Q2 obstructions\\
+\texttt{smxpui859/m3/scripts/verify\_kk\_small.py} & $35$ collision groups, $76$ pairs\\
+\texttt{smxpsqsdi/m1/scripts/verify\_blocks.py} & Q3 trace blocks\\
+\texttt{smxpsqsdi/m6/verify\_q3.py} & Q3 trace reading, small cases\\
+\texttt{smxpsqsdi/m3/verify\_claims.py} & Q3 $\Z/4$ and odd primes\\
+\texttt{smxpui859/m7/q5\_cert\_small.py} & Q5 small certificates\\
+\texttt{smxpui859/m7/q5\_search128.py} & Q5 search, $351$ classes\\
+\texttt{smxpui859/m7/q5\_lagr\_min.py} & Q5 Lagrangian minimum $16$\\
+\texttt{smxpx42rt/m3/scripts/smin\_certificate.py} & $s_{\min}$ census\\
+\texttt{smxpx42rt/m3/scripts/cocycle\_certificate.py} & carry cocycle\\
+\texttt{smxpx42rt/m3/scripts/validate\_lowrank.py} & rank $\le4$, det $\le32$\\
+\texttt{smxq24e5t/m1/census.py} & $523$-class census, $\tau$\\
+\texttt{smxq24e5t/m7/census\_256.py} & order $256$ census\\
+\bottomrule
+\end{tabular}
+\caption{Principal certificate scripts.}
+\label{tab:scripts}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{Milgram}
+J.~Milgram,
+\emph{Surgery with coefficients}, Ann. of Math. \textbf{100} (1974) 194--248.
+
+\bibitem{Wall}
+C.~T.~C.~Wall,
+\emph{Quadratic forms on finite groups, and related topics}, Topology \textbf{2} (1963)
+281--298;
+\emph{Quadratic forms on finite groups}, Bull. London Math. Soc. \textbf{4} (1972)
+156--160.
+
+\bibitem{Nikulin}
+V.~V.~Nikulin,
+\emph{Integer symmetric bilinear forms and some of their geometric applications},
+Izv. Akad. Nauk SSSR Ser. Mat. \textbf{43} (1979) 111--177; English transl.\ Math. USSR
+Izv. \textbf{14} (1980) 103--167.
+
+\bibitem{Zhu}
+X.-J.~Zhu,
+\emph{Quadratic Gauss sums over $\Z^n/c\Z^n$: explicit formulas, a duality theorem, and
+applications to Weil representations and cubic hypersurfaces over $\F_p$},
+arXiv:2512.15334.
+
+\bibitem{BSV}
+S.~Brandhorst, S.~Sonel, D.~C.~Veniani,
+\emph{Idoneal genera and K3 surfaces covering an Enriques surface}, arXiv:2003.08914,
+Thms 3.5, 3.6.
+
+\bibitem{BH}
+S.~Brandhorst, T.~Hofmann, S.~Manthe,
+\emph{Generation of local unitary groups}, J. Algebra \textbf{609} (2022) 484--513,
+arXiv:2104.12529 (Theorems 5.1, 5.2).
+
+\bibitem{GeikoMoore}
+R.~Geiko, G.~W.~Moore,
+\emph{When does a three-dimensional Chern--Simons--Witten theory have a time reversal
+symmetry?}, arXiv:2209.04519.
+
+\bibitem{Jacobowitz}
+R.~Jacobowitz, \emph{Hermitian forms over local fields}, Amer. J. Math. \textbf{84}
+(1962) 441--465.
+
+\end{thebibliography}
+
+\end{document}

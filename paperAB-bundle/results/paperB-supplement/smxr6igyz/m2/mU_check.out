@@ -1,0 +1,19 @@
+m= 1 |Q|=  1 (pred   1) |img|=1 surj=True
+m= 2 |Q|=  2 (pred   2) |img|=2 surj=True
+m= 3 |Q|=  4 (pred   4) |img|=4 surj=True
+m= 4 |Q|=  4 (pred   4) |img|=4 surj=True
+m= 5 |Q|=  8 (pred   8) |img|=4 surj=False
+m= 6 |Q|=  8 (pred   8) |img|=4 surj=False
+m= 7 |Q|= 12 (pred  12) |img|=4 surj=False
+m= 8 |Q|=  8 (pred   8) |img|=4 surj=False
+m= 9 |Q|= 12 (pred  12) |img|=4 surj=False
+m=10 |Q|= 16 (pred  16) |img|=4 surj=False
+m=11 |Q|= 20 (pred  20) |img|=4 surj=False
+m=12 |Q|= 16 (pred  16) |img|=4 surj=False
+m=13 |Q|= 24 (pred  24) |img|=4 surj=False
+m=14 |Q|= 24 (pred  24) |img|=4 surj=False
+m=15 |Q|= 32 (pred  32) |img|=4 surj=False
+m=1: |O|=4 |Q|=1 sections=1 classes=1
+m=2: |O|=4 |Q|=2 sections=2 classes=2
+m=3: |O|=4 |Q|=4 sections=1 classes=1
+m=4: |O|=4 |Q|=4 sections=1 classes=1

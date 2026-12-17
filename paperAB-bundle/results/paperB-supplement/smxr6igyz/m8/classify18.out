@@ -1,0 +1,40 @@
+num classes 13
+--- class 1: aut=1678343852714360832000 inv3=[612, 48996] det=4 root_rank=18 #roots=612
+   root system: [('D18', 18, 612)]
+   discr invariants: (2, 2) qdist: {0: 4}
+--- class 2: aut=2588971389419520000 inv3=[420, 48740] det=4 root_rank=18 #roots=420
+   root system: [('D10', 10, 180), ('E8', 8, 240)]
+   discr invariants: (2, 2) qdist: {0: 4}
+--- class 3: aut=7766914168258560000 inv3=[484, 63844] det=4 root_rank=18 #roots=484
+   root system: [('E8', 8, 240), ('E8', 8, 240), ('A1', 1, 2), ('A1', 1, 2)]
+   discr invariants: (2, 2) qdist: {0: 4}
+--- class 4: aut=2008587829248000 inv3=[252, 48516] det=4 root_rank=18 #roots=252
+   root system: [('A15', 15, 240), ('A3', 3, 12)]
+   discr invariants: (2, 2) qdist: {0: 4}
+--- class 5: aut=45204262354944000 inv3=[324, 48612] det=4 root_rank=18 #roots=324
+   root system: [('D12', 12, 264), ('D6', 6, 60)]
+   discr invariants: (2, 2) qdist: {0: 4}
+--- class 6: aut=6472428473548800 inv3=[276, 48548] det=4 root_rank=18 #roots=276
+   root system: [('E7', 7, 126), ('E7', 7, 126), ('D4', 4, 24)]
+   discr invariants: (2, 2) qdist: {0: 4}
+--- class 7: aut=99325771776000 inv3=[204, 48452] det=4 root_rank=17 #roots=204
+   root system: [('A11', 11, 132), ('E6', 6, 72)]
+   discr invariants: (2, 2) qdist: {0: 4}
+--- class 8: aut=10787380789248000 inv3=[308, 56100] det=4 root_rank=18 #roots=308
+   root system: [('D10', 10, 180), ('E7', 7, 126), ('A1', 1, 2)]
+   discr invariants: (2, 2) qdist: {0: 4}
+--- class 9: aut=5484783832399872000 inv3=[484, 63844] det=4 root_rank=18 #roots=484
+   root system: [('D16', 16, 480), ('A1', 1, 2), ('A1', 1, 2)]
+   discr invariants: (2, 2) qdist: {0: 4}
+--- class 10: aut=426168129945600 inv3=[228, 48484] det=4 root_rank=18 #roots=228
+   root system: [('D8', 8, 112), ('D8', 8, 112), ('A1', 1, 2), ('A1', 1, 2)]
+   discr invariants: (2, 2) qdist: {0: 4}
+--- class 11: aut=73383542784000 inv3=[180, 48420] det=4 root_rank=18 #roots=180
+   root system: [('D6', 6, 60), ('D6', 6, 60), ('D6', 6, 60)]
+   discr invariants: (2, 2) qdist: {0: 4}
+--- class 12: aut=52672757760000 inv3=[180, 48420] det=4 root_rank=18 #roots=180
+   root system: [('A9', 9, 90), ('A9', 9, 90)]
+   discr invariants: (2, 2) qdist: {0: 4}
+--- class 13: aut=25609494822912000 inv3=[308, 56100] det=4 root_rank=18 #roots=308
+   root system: [('A17', 17, 306), ('A1', 1, 2)]
+   discr invariants: (2, 2) qdist: {0: 4}

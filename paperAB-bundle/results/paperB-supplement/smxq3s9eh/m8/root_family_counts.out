@@ -1,0 +1,106 @@
+=== Rank 1: <N>, even N ===
+N  |Aut(disc)|  formula  surj?  sections classes
+ 2   1           1       True     1        1
+ 4   2           2       True     1        1
+ 6   2           2       True     1        1
+ 8   2           2       True     1        1
+10   2           2       True     1        1
+12   4           4       False    0        0
+14   2           2       True     1        1
+16   2           2       True     1        1
+18   2           2       True     1        1
+20   4           4       False    0        0
+22   2           2       True     1        1
+24   4           4       False    0        0
+26   2           2       True     1        1
+28   4           4       False    0        0
+30   4           4       False    0        0
+32   2           2       True     1        1
+34   2           2       True     1        1
+36   4           4       False    0        0
+38   2           2       True     1        1
+40   4           4       False    0        0
+42   4           4       False    0        0
+44   4           4       False    0        0
+46   2           2       True     1        1
+48   4           4       False    0        0
+50   2           2       True     1        1
+52   4           4       False    0        0
+54   2           2       True     1        1
+56   4           4       False    0        0
+58   2           2       True     1        1
+60   8           8       False    0        0
+62   2           2       True     1        1
+64   2           2       True     1        1
+
+=== A_n, n=2..31 (m=n+1) ===
+n  m  |Aut| formula Q_order surj? sections classes
+ 2  3   2       2       2      True           4    2
+ 3  4   2       2       2      True          10    3
+ 4  5   2       2       2      True          26    3
+ 5  6   2       2       2      True          76    4
+ 6  7   2       2       2      True         232    4
+ 7  8   2       2       2      True         764    5
+ 8  9   2       2       2      True        2620    5
+ 9 10   2       2       2      True        9496    6
+10 11   2       2       2      True       35696    6
+11 12   4       4       4      False          0    0
+12 13   2       2       2      True      568504    7
+13 14   2       2       2      True     2390480    8
+14 15   4       4       4      False          0    0
+15 16   2       2       2      True    46206736    9
+16 17   2       2       2      True    211799312    9
+17 18   2       2       2      True    997313824   10
+18 19   2       2       2      True    4809701440   10
+19 20   4       4       4      False          0    0
+20 21   4       4       4      False          0    0
+21 22   2       2       2      True    618884638912   12
+22 23   2       2       2      True    3257843882624   12
+23 24   4       4       4      False          0    0
+24 25   2       2       2      True    95680443760576   13
+25 26   2       2       2      True    532985208200576   14
+26 27   2       2       2      True    3020676745975552   14
+27 28   4       4       4      False          0    0
+28 29   2       2       2      True    101990226254706560   15
+29 30   4       4       4      False          0    0
+30 31   2       2       2      True    3666624057550245376   16
+31 32   2       2       2      True    22481059424730751232   17
+
+=== D_n, n=5..16 ===
+n mod8 Q_order surj? sections classes
+ 5   5     2      True        156    6
+ 6   6     2      True        632    6
+ 7   7     2      True       3256   10
+ 8   0     2      True      15360   10
+ 9   1     2      True      84496   15
+10   2     2      True     445472   15
+11   3     2      True    2611104   21
+12   4     6      False         0    0
+13   5     2      True   93376960   28
+14   6     2      True   577341312   28
+15   7     2      True   3786534784   36
+16   0     2      True   24893308928   36
+
+=== E6,E7,E8 ===
+E6: sections=892 (=#involutions W(E6)), N-classes=5
+E7/E8: quotient trivial, sections=1, classes=1
+
+=== W(E8)^r (r=1..4): Hom(C2,-) count and conjugacy classes ===
+r=1: sections=199952  classes=10
+r=2: sections=40677531904  classes=56
+r=3: sections=8412178813227008  classes=230
+r=4: sections=1767055699659750178816  classes=771
+
+Base multipliers for E8^r stabilisation:
+r=1: I=199952, c=10
+  A_4 (26,3) -> 5198752, 30
+  D_6 (632,6) -> 126369664, 60
+  E_6 (892,5) -> 178357184, 50
+r=2: I=40677531904, c=56
+  A_4 (26,3) -> 1057615829504, 168
+  D_6 (632,6) -> 25708200163328, 336
+  E_6 (892,5) -> 36284358458368, 280
+r=3: I=8412178813227008, c=230
+  A_4 (26,3) -> 218716649143902208, 690
+  D_6 (632,6) -> 5316497009959469056, 1380
+  E_6 (892,5) -> 7503663501398491136, 1150

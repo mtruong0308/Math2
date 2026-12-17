@@ -1,0 +1,2 @@
+('A1', 'A1', 'A1', 'A1', 'A1', 'D5', 'D5') det 512 m 8 |Out| 960 #keys 512 #isoSubs 105 stats {'delta': 105, 'nonfull': 105} full_outcomes [] time 31.61
+('A1', 'A1', 'A1', 'A3', 'A3', 'D6') det 512 m 8 |Out| 96 #keys 512 #isoSubs 105 stats {'delta': 105, 'nonfull': 105} full_outcomes [] time 23.04

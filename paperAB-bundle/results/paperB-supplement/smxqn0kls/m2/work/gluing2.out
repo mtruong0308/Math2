@@ -1,0 +1,16 @@
+coords [2, 2, 2, 2]
+glue h= (0, 1, 1, 1)
+  det 4 posdef True
+  aut 7847962214400
+  num roots 268
+  isometric to L4
+glue h= (1, 0, 1, 1)
+  det 4 posdef True
+  aut 7847962214400
+  num roots 268
+  isometric to L4
+glue h= (1, 1, 1, 1)
+  det 4 posdef True
+  aut 1428329123020800
+  num roots 364
+  isometric to D14

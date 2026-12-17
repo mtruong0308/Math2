@@ -1,0 +1,13 @@
+Syntax warning: Unbound global variable in work/ct_counts2.gap:6
+  n := Sum([1..Length(irr)], i -> irr[i][1] * ind[i]);
+                                  ^^^
+Syntax warning: Unbound global variable in work/ct_counts2.gap:6
+  n := Sum([1..Length(irr)], i -> irr[i][1] * ind[i]);
+                                              ^^^
+Syntax warning: Unbound global variable in work/ct_counts2.gap:9
+  invclasses := Filtered([1..Length(orders)], i -> orders[i] = 2);
+                                                   ^^^^^^
+W(E6) size=51840 involutions_incl_id=892 order2_classes=4
+W(E7) size=2903040 involutions_incl_id=10208 order2_classes=9
+S9 size=362880 involutions_incl_id=2620 order2_classes=4
+S3 size=6 involutions_incl_id=4 order2_classes=1

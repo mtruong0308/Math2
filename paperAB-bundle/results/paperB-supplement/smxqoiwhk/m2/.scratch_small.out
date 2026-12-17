@@ -1,0 +1,23 @@
+================ RANK 7 ================
+seed L = A_1 + D_6, Gram matrix: [(2, 0, 0, 0, 0, 0, 0), (0, 2, -1, 0, 0, 0, 0), (0, -1, 2, -1, 0, 0, 0), (0, 0, -1, 2, -1, 0, 0), (0, 0, 0, -1, 2, -1, -1), (0, 0, 0, 0, -1, 2, 0), (0, 0, 0, 0, -1, 0, 2)]
+A_L invariants (2, 2, 2) Sage q-values (in Q/2Z): {0: 3, 3/2: 3, 1: 1, 1/2: 1}
+mass = 1/92160  |O(L)| = 92160  #roots = 62
+Singleton certified: 1/|O(L)| = genus mass = 1/92160
+root system: [('D6', 6), ('A1', 1)]  |Out(R)| = 2  |Stab| = 2  action nontrivial: True
+explicit section M7 verified, action on A_L = [0, 2, 1, 3, 7, 5, 6, 4]
+direct O(L) generators: 8 nontrivial: 3
+
+================ RANK 9 ================
+class 0 : R = A1 + E7 + A1 (#roots 130 ) det=8, A_L=Delta_3^1, |O(L)| = 23224320 = |W|*|Stab| = 11612160 * 2
+   pi surjective; explicit section M verified; action on A_L = [0, 6, 2, 4, 3, 5, 1, 7]
+   direct O(L) generators: 7 nontrivial: 1
+class 1 : R = A1 + D8 (#roots 114 ) det=8, A_L=Delta_3^1, |O(L)| = 20643840 = |W|*|Stab| = 10321920 * 2
+   pi surjective; explicit section M verified; action on A_L = [0, 1, 4, 5, 2, 3, 6, 7]
+   direct O(L) generators: 4 nontrivial: 3
+root counts: [130, 114] distinct: True
+sum 1/|O(L)| = 17/185794560  genus mass = 17/185794560
+Exact mass equality certified => rank-9 genus has exactly these 2 classes.
+
+SUMMARY RANK 7: 1 class, A_1+D_6, |O|=92160, split, section action [0, 2, 1, 3, 7, 5, 6, 4]
+SUMMARY RANK 9: 2 classes: [(0, 'A1 + E7 + A1', 130, 23224320), (1, 'A1 + D8', 114, 20643840)] all split
+CERTIFICATE SMALL RANKS OK

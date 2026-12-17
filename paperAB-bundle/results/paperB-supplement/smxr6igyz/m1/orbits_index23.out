@@ -1,0 +1,4 @@
+p 2 nonzero vectors 255
+p 2 orbits 2 sizes [120, 135] time 0.003919839859008789
+p 3 nonzero vectors 6560
+p 3 orbits 4 sizes [240, 2240, 2160, 1920] time 0.09101271629333496
