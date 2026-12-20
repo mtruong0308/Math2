@@ -1,0 +1,883 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=2.15cm,top=2.35cm,bottom=2.35cm,headheight=22pt,headsep=8pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\definecolor{navy}{HTML}{1B2A49}
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{amber}{HTML}{B45309}
+\definecolor{slate}{HTML}{4B5563}
+\definecolor{softblue}{HTML}{EEF3F9}
+\definecolor{softteal}{HTML}{ECF7F5}
+\definecolor{softamber}{HTML}{FDF6E7}
+\definecolor{rulegray}{HTML}{CBD5E1}
+
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=amber,linktoc=all]{hyperref}
+
+\graphicspath{{bh_collapse_figures/}{./}}
+\setlength{\parskip}{0.32em}
+\setlength{\emergencystretch}{3em}
+\tolerance=2300
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}\bfseries The Collapsing Sequence of a Homogeneous Dust Star}
+\fancyhead[R]{\small\color{slate}M.~Truong, A.~Truong \& D.~Smittle}
+\fancyfoot[L]{\scriptsize\color{slate}DRAFT --- 20 December 2026}
+\fancyfoot[C]{\color{teal}\rule[-1.5pt]{0.55cm}{0.4pt}\quad{\color{navy}\bfseries\thepage}\quad\color{teal}\rule[-1.5pt]{0.55cm}{0.4pt}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!65!navy}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\color{teal}\rule[-1.5pt]{0.55cm}{0.4pt}\quad{\color{navy}\bfseries\thepage}\quad\color{teal}\rule[-1.5pt]{0.55cm}{0.4pt}}\renewcommand{\headrulewidth}{0pt}}
+
+\titleformat{\section}{\normalfont\Large\bfseries\color{navy}}{\textcolor{amber}{\thesection}}{0.7em}{}[{\color{teal}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{2.0ex plus .5ex minus .2ex}{1.1ex}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{teal}}{\textcolor{amber}{\thesubsection}}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{1.5ex plus .4ex minus .2ex}{0.7ex}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\color{navy!80!teal}}{\textcolor{amber}{\thesubsubsection}}{0.55em}{}
+\titlespacing*{\subsubsection}{0pt}{1.2ex plus .3ex}{0.5ex}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{navy!80!teal}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.1ex plus .2ex}{0.45em}
+
+\newtheoremstyle{kkplain}{0.55em}{0.55em}{\itshape}{}{\bfseries\color{navy}}{.}{0.5em}{}
+\newtheoremstyle{kkdef}{0.55em}{0.55em}{}{}{\bfseries\color{teal}}{.}{0.5em}{}
+\theoremstyle{kkplain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{kkdef}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\renewenvironment{abstract}{%
+\begin{tcolorbox}[enhanced,breakable,colback=softblue,colframe=navy!65,coltitle=white,colbacktitle=navy,fonttitle=\bfseries,title={Abstract},boxrule=0pt,arc=3pt,left=8pt,right=8pt,top=6pt,bottom=6pt,before skip=4pt,after skip=8pt]\footnotesize\setlength{\parskip}{0.28em}%
+}{\end{tcolorbox}}
+\renewcommand{\cfttoctitlefont}{\color{navy}\Large\bfseries}
+\renewcommand{\cftaftertoctitle}{\par\vspace{-2pt}{\color{teal}\rule{\linewidth}{0.8pt}}}
+\renewcommand{\cftsecfont}{\small\color{navy}\bfseries}
+\renewcommand{\cftsecpagefont}{\small\color{navy}\bfseries}
+\renewcommand{\cftsubsecfont}{\footnotesize\color{slate}}
+\renewcommand{\cftsubsecpagefont}{\footnotesize\color{slate}}
+\renewcommand{\cftsecleader}{\color{teal}\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\color{rulegray}\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{1pt}\setlength{\cftbeforesubsecskip}{0pt}\setlength{\cftsubsecindent}{1.4em}\setlength{\cftsubsecnumwidth}{2.2em}
+
+\captionsetup{font=small,labelfont={bf,color=navy},labelsep=quad}
+\captionsetup[table]{position=top,skip=4pt}
+\captionsetup[figure]{position=bottom,skip=4pt}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\cW}{\mathcal{W}}
+
+\title{\bfseries The Collapsing Sequence of a Homogeneous Dust Star: An Equation-by-Equation Companion to the Oppenheimer--Snyder Animation}
+\author{M. Truong \and A. Truong \and D. Smittle}
+\date{20 December 2026 --- \textbf{DRAFT}}
+
+\begin{document}
+\providecommand{\theHpage}{\arabic{page}}
+\renewcommand{\theHpage}{title.\arabic{page}}
+\hypersetup{pageanchor=false}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-7.3cm]current page.north east);
+  \fill[teal] ([yshift=-7.3cm]current page.north west) rectangle ([yshift=-7.48cm]current page.north east);
+  \fill[amber] ([yshift=-7.48cm]current page.north west) rectangle ([yshift=-7.55cm]current page.north east);
+  \foreach \r in {2.2,3.2,4.2} \draw[white,opacity=0.055,line width=1.4pt] ([xshift=15.9cm,yshift=-3.65cm]current page.north west) circle (\r);
+\end{tikzpicture}
+\vspace*{-1.85cm}
+{\color{white}\small\bfseries\MakeUppercase{Open Math OS Monograph Series}\par}
+\vspace{1.35cm}
+{\color{white}\Huge\bfseries The Collapsing Sequence\\[2pt] of a Homogeneous Dust Star\par}
+\vspace{0.45cm}
+{\color{white}\Large An equation-by-equation companion\\[2pt] to the Oppenheimer--Snyder animation\par}
+\vspace{1.95cm}
+{\color{navy}\LARGE M. Truong \quad\textbullet\quad A. Truong \quad\textbullet\quad D. Smittle\par}
+\vspace{0.45cm}
+{\color{slate}\large 20 December 2026 \quad\textbullet\quad\textsc{Draft}\par}
+\vspace{0.85cm}
+\begin{tcolorbox}[enhanced,colback=softblue,colframe=navy!55,boxrule=0.6pt,arc=4pt,left=12pt,right=12pt,top=9pt,bottom=9pt,title={\bfseries Scope and main themes},coltitle=white,colbacktitle=navy,fonttitle=\bfseries]
+\small
+\begin{itemize}[leftmargin=1.35em,itemsep=3pt,topsep=2pt]
+\item The collapsing sequence: a homogeneous pressureless dust star of initial radius $R_0=4M=2r_s$ collapses from rest to a Schwarzschild black hole, parametrized by $\eta\in[0,\pi]$.
+\item Every equation used in the animation: closed-FLRW interior, matching to Schwarzschild, ingoing Eddington--Finkelstein advanced time in closed form, interior and exterior event horizon, outgoing null rays, retarded time and redshift, late-time exponential law and flux.
+\item A panel-by-panel dictionary linking each visual element of the animation to the equation(s) that generate it, with numerical checks and reproducibility notes.
+\end{itemize}
+\end{tcolorbox}
+\vfill
+\begin{minipage}{0.92\linewidth}
+\centering\scriptsize\color{slate}
+Companion files: \path{results/black_hole_collapse.gif} (animation), \path{results/black_hole_collapse.mp4} (movie), \path{results/black_hole_collapse_poster.jpg} (four-frame poster), \path{results/black_hole_collapse_animation.py} (source).\\[2pt]
+Typeset with \LaTeX\ (\textsf{pdflatex}), \textsf{lmodern}, \textsf{microtype}, \textsf{tcolorbox} and \textsf{TikZ}.
+\end{minipage}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\providecommand{\theHpage}{\arabic{page}}
+\pagenumbering{roman}
+\renewcommand{\theHpage}{front.\arabic{page}}
+
+\begin{abstract}
+We record the exact sequence of equations used to generate the animation of a spherically symmetric, homogeneous, pressureless dust star collapsing into a black hole (Oppenheimer and Snyder, 1939). Working in units $G=c=1$ with mass $M$, and choosing the star to start from rest at $R_0=4M=2r_s$ (equivalently $\chi_0=\pi/4$), we derive the interior closed-FLRW solution, the matching condition $2M=a_m\sin^3\chi_0$, the surface trajectory $R(\eta)=2M(1+\cos\eta)$ and proper time $\tau(\eta)=2\sqrt2\,M(\eta+\sin\eta)$, the ingoing Eddington--Finkelstein advanced time $v(\eta)=M[4\ln(1+t)-2\ln(1+t^2)+4\eta+4(1+t)/(1+t^2)-4]$ with $t=\tan(\eta/2)$, the interior branch of the event horizon $\chi=\eta-\pi/4$ and its image $(r_h(\eta),v_h(\eta))$ in the $(v,r)$ chart, the outgoing null rays $\dd v/\dd r=2/(1-2M/r)$, and the surface redshift $1+z=\sqrt2/[1-\tan(\eta/2)]$, including the exponential law $1+z\sim e^{-1-\pi/2}e^{u_{\rm ret}/(4M)}$ and the flux law $\mathcal F/\mathcal F_0=(1+z)^{-2}$. Each equation is numbered and its role in the sequence is stated explicitly: the spacetime diagram, the comoving slice, the redshift curve, and the stretched wave train. The sequence is closed form---no numerical solution of the field equations is involved---and all numerical values used in the frames are collected in tables and checked against the script.
+\end{abstract}
+
+\tableofcontents
+
+\clearpage
+\pagenumbering{arabic}
+\renewcommand{\theHpage}{page.\arabic{page}}
+
+\section{Introduction}\label{sec:intro}
+
+The animation \path{results/black_hole_collapse.gif} (and its movie version \path{results/black_hole_collapse.mp4}) shows the spherically symmetric collapse of a homogeneous, pressureless dust star into a Schwarzschild black hole.  The solution is the exact Oppenheimer--Snyder solution \cite{OS1939,MTW,Wald}: the interior of the star is a closed Friedmann--Lema\^\i tre--Robertson--Walker (FLRW) dust universe, the exterior is Schwarzschild by Birkhoff's theorem, and the two are matched along the surface of the star.  The star starts from rest at radius $R_0=4M=2r_s$ and reaches $r=0$ in finite proper time; a distant observer sees its surface freeze at the Schwarzschild radius and its light redshift away exponentially.
+
+The rotating case is treated in the companion volume \cite{KerrCompanion}, which applies the same equation-by-equation format to the collapse of a rotating star into a Kerr black hole.
+
+The qualitative picture of Ref.~\cite{OS1939} is what the animation makes quantitative.  Comoving observers reach $r=0$ in finite proper time $\tau(\pi)=2\sqrt2\,\pi M\simeq8.886\,M$ (eq.~\eqref{eq:a-eta}), whereas a distant observer never sees the surface cross $r=2M$: the retarded time $u_{\rm ret}$ and the redshift $1+z$ both diverge as $\eta\to\pi/2^-$ (eqs.~\eqref{eq:uret}--\eqref{eq:redshift}), so light from the surface is progressively reddened and confined to a narrowing escape cone.  In the ingoing Eddington--Finkelstein chart the surface crosses the horizon at the finite advanced time $v(\pi/2)=M(2\ln2+2\pi)$ (eq.~\eqref{eq:v-values}); the horizon is regular there even though the surface appears frozen in retarded time.  The three panels of the animation display these complementary statements simultaneously.
+
+The purpose of this paper is to \emph{document the collapsing sequence equation by equation}: to list every equation that enters the construction of the frames, to explain what each equation is used for in the animation, and to collect the numerical constants needed to reproduce it.  The presentation is deliberately close to the code \cite{script}: each section derives the equations of one layer of the geometry (interior, exterior, horizon, rays, redshift), and Section~\ref{sec:animation} gives a dictionary from each visual element of the three animation panels to the equation(s) that produce it.  Sections~\ref{sec:interior}--\ref{sec:redshift} derive the equations layer by layer, Section~\ref{sec:animation} maps them onto the panels, Sections~\ref{sec:checks}--\ref{sec:scope} collect numerical checks and limitations, and Section~\ref{sec:summary} concludes.
+
+\subsection{The sequence at a glance}\label{sec:glance}
+
+A single dimensionless clock parameter $\eta$ runs through the sequence: $\eta=0$ is the moment of maximum expansion (the star is momentarily at rest), $\eta=\pi/2$ is the moment the surface crosses the Schwarzschild radius, and $\eta=\pi$ is the singularity.  It is convenient to divide the history into four dynamical phases: Phase~I at $\eta=0$ is the initial star at rest; Phase~II, $0<\eta\le\pi/4$, is the infall up to the birth of the horizon at the centre; Phase~III, $\pi/4\le\eta\le\pi/2$, is the growth of the horizon through the star, ending when the surface crosses $r=2M$; and Phase~IV, $\pi/2<\eta\le\pi$, is the interior collapse to the singularity.  Two further phases describe how the sequence is presented: Phase~V is the retarded-time image seen at infinity, and Phase~VI is the sampling of the history into animation frames.  Section~\ref{sec:equations} follows the equations through all six phases.  Table~\ref{tab:milestones} lists the milestones of the sequence together with the values of the radius $R$, proper time $\tau$, advanced time $v$, retarded time at infinity $u_{\rm ret}$, and surface redshift $1+z$; the equations defining each quantity are given in the sections indicated.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4.2pt}
+\renewcommand{\arraystretch}{1.08}
+\rowcolors{2}{white}{softblue!45}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\rowcolor{softblue}\textbf{\color{navy}Milestone} & \textbf{\color{navy}$\eta$} & \textbf{\color{navy}$R/M$} & \textbf{\color{navy}$\tau/M$} & \textbf{\color{navy}$v/M$} & \textbf{\color{navy}$u_{\rm ret}/M$} & \textbf{\color{navy}$1+z$}\\
+\midrule
+Maximum expansion (at rest) & $0$ & $4$ & $0$ & $0$ & $0$ & $\sqrt2\simeq1.414$\\
+Horizon starts at centre & $\pi/4$ & $2+\sqrt2\simeq3.414$ & $4.221$ & $5.040$ & $7.597$ & $1+\sqrt2\simeq2.414$\\
+Surface crosses $r=2M$ & $\pi/2$ & $2$ & $7.271$ & $7.669$ & $\infty$ & $\infty$\\
+Singularity & $\pi$ & $0$ & $8.886$ & $8.566$ & --- & ---\\
+\bottomrule
+\end{tabular}
+\caption{Milestones of the collapsing sequence.  Here $M=1$ in units $G=c=1$; $r_s=2M$.  The columns are defined in eqs.~\eqref{eq:R-eta}, \eqref{eq:a-eta}, \eqref{eq:v-eta}, \eqref{eq:uret} and \eqref{eq:redshift}.  The entry $u_{\rm ret}=\infty$, $1+z=\infty$ at $\eta=\pi/2$ is the limiting value as $\eta\to\pi/2^-$: no signal emitted at or after $\eta=\pi/2$ reaches infinity.}
+\label{tab:milestones}
+\end{table}
+
+Figure~\ref{fig:frames} shows four frames of the animation at $\eta=0$, $0.780$, $1.455$ and $1.940$ (frames $k=0,37,69,92$ of the $N=150$ sequence, eq.~\eqref{eq:frames}).  Each frame contains three panels: the spacetime diagram in ingoing Eddington--Finkelstein coordinates (left), the comoving spatial slice of the star (centre), and the redshift of surface light as a function of retarded time at infinity, together with a stretched wave train (right).  The sequence is described in detail in Section~\ref{sec:animation}.
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[b]{0.492\linewidth}
+\centering\includegraphics[width=\linewidth]{frame_eta000.png}
+\caption{$\eta=0$ (frame $k=0$)}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.492\linewidth}
+\centering\includegraphics[width=\linewidth]{frame_eta0780.png}
+\caption{$\eta=0.780$ (frame $k=37$)}
+\end{subfigure}\\[2pt]
+\begin{subfigure}[b]{0.492\linewidth}
+\centering\includegraphics[width=\linewidth]{frame_eta1454.png}
+\caption{$\eta=1.455$ (frame $k=69$)}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.492\linewidth}
+\centering\includegraphics[width=\linewidth]{frame_eta1940.png}
+\caption{$\eta=1.940$ (frame $k=92$)}
+\end{subfigure}
+\caption{Four frames of the Oppenheimer--Snyder collapsing sequence.  Left panel: spacetime diagram in ingoing Eddington--Finkelstein coordinates $(v,r)$ with the star worldtube (pale amber), surface worldline (amber), event horizon (dashed navy), singularity (dark red) and outgoing null rays (teal: escaping; crimson: trapped).  Centre panel: comoving slice, the star of radius $R(\eta)$ (eq.~\eqref{eq:R-eta}) with the reference circle $r=2M$.  Right panel: redshift $1+z$ of surface light versus retarded time $u_{\rm ret}$ (eqs.~\eqref{eq:uret}--\eqref{eq:redshift}), its late-time asymptote (dashed amber), and below it a stretched wave train (eq.~\eqref{eq:phase}).}
+\label{fig:frames}
+\end{figure}
+
+\subsection{Conventions and notation}\label{sec:conv}
+
+We use units $G=c=1$ and signature $(-+++)$.  The mass $M$ is fixed; in the numerical evaluation we set $M=1$, so that the Schwarzschild radius is $r_s=2M=2$, and we restore $M$ where useful.  A dot denotes $d/d\tau$.  The star has a radial coordinate $\chi\in[0,\chi_0]$ and surface $\chi=\chi_0$; the choice $\chi_0=\pi/4$ corresponds to initial radius $R_0=4M=2r_s$.  The exterior areal radius is $r$, the Schwarzschild time $t$, the tortoise coordinate $r_*$, and $v=t+r_*$ is the advanced Eddington--Finkelstein time.  For a radially outgoing null ray reaching infinity, $u=t-r_*$ is the retarded time, and $1+z=\dd u/\dd\tau$ is the redshift of light emitted by the surface at proper time $\tau$.
+
+\section{Interior solution: the closed FLRW dust ball}\label{sec:interior}
+
+Inside the star the metric is the closed FLRW metric with scale factor $a(\tau)$ and radial coordinate $\chi\in[0,\chi_0]$, where $d\Omega^2=\dd\theta^2+\sin^2\theta\,\dd\phi^2$ is the unit 2-sphere line element in angular coordinates $(\theta,\phi)$,
+\begin{equation}\label{eq:interior-metric}
+ds^2=-\dd\tau^2+a(\tau)^2\bigl(\dd\chi^2+\sin^2\chi\,\dd\Omega^2\bigr).
+\end{equation}
+For pressureless dust the Einstein equations reduce to the Friedmann equation \cite{Weinberg,MTW}; in conformal time $\eta$ defined by $\dd\tau=a\,\dd\eta$ it reads
+\begin{equation}\label{eq:friedmann}
+\Bigl(\frac{\dd a}{\dd\eta}\Bigr)^2+a^2=a_m\,a ,
+\end{equation}
+where $a_m$ is the maximum value of the scale factor (reached at $\eta=0$).  The solution of eq.~\eqref{eq:friedmann} on the collapsing branch is
+\begin{equation}\label{eq:a-eta}
+a(\eta)=\frac{a_m}{2}\bigl(1+\cos\eta\bigr),\qquad
+\tau(\eta)=\frac{a_m}{2}\bigl(\eta+\sin\eta\bigr),\qquad 0\le\eta\le\pi ,
+\end{equation}
+which indeed satisfies $(\dd a/\dd\eta)^2=(a_m^2/4)\sin^2\eta=a_m a-a^2$ and $\dd\tau/\dd\eta=a$.  The surface of the star is at fixed comoving coordinate $\chi=\chi_0$, so its areal radius is
+\begin{equation}\label{eq:R-eta}
+R(\eta)=a(\eta)\sin\chi_0=2M\bigl(1+\cos\eta\bigr).
+\end{equation}
+The relation between $M$ and the interior parameters is fixed by matching the exterior Schwarzschild mass to the dust ball (the junction condition \cite{Poisson}, Section~\ref{sec:exterior}):
+\begin{equation}\label{eq:matching}
+2M=a_m\sin^3\chi_0 .
+\end{equation}
+We choose the initial compactness $2M/R_0=1/2$; this fixes
+\begin{equation}\label{eq:params}
+\chi_0=\frac{\pi}{4},\qquad a_m=4\sqrt2\,M,\qquad R_0=a_m\sin\chi_0=4M=2r_s .
+\end{equation}
+Thus the radius (eq.~\eqref{eq:R-eta}) is $R(\eta)=2M(1+\cos\eta)$, decreasing from $4M$ at $\eta=0$ to $2M$ at $\eta=\pi/2$ and to $0$ at $\eta=\pi$; the proper time (eq.~\eqref{eq:a-eta}) is $\tau(\eta)=2\sqrt2\,M(\eta+\sin\eta)$.  Table~\ref{tab:values} collects numerical values of $R$, $\tau$, the advanced time $v$ of Section~\ref{sec:ef}, the retarded time $u_{\rm ret}$ of Section~\ref{sec:redshift}, the redshift $1+z$ and the surface velocity $\dd R/\dd\tau$ at sample values of $\eta$.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4.0pt}
+\renewcommand{\arraystretch}{1.06}
+\rowcolors{2}{white}{softblue!40}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+\rowcolor{softblue}\textbf{\color{navy}$\eta$} & \textbf{\color{navy}$R/M$} & \textbf{\color{navy}$\tau/M$} & \textbf{\color{navy}$v/M$} & \textbf{\color{navy}$u_{\rm ret}/M$} & \textbf{\color{navy}$1+z$} & \textbf{\color{navy}$\dd R/\dd\tau$}\\
+\midrule
+$0$ & $4.000$ & $0.000$ & $0.000$ & $0.000$ & $1.414$ & $0.000$\\
+$\pi/4$ & $3.414$ & $4.221$ & $5.040$ & $7.597$ & $2.414$ & $-0.293$\\
+$1.0$ & $3.081$ & $5.208$ & $5.985$ & $10.286$ & $3.117$ & $-0.386$\\
+$1.4$ & $2.340$ & $6.747$ & $7.283$ & $17.691$ & $8.967$ & $-0.596$\\
+$1.5$ & $2.141$ & $7.064$ & $7.520$ & $21.832$ & $20.675$ & $-0.659$\\
+$1.56$ & $2.022$ & $7.241$ & $7.648$ & $29.719$ & $131.70$ & $-0.700$\\
+$\pi/2$ & $2.000$ & $7.271$ & $7.669$ & $\infty$ & $\infty$ & $-0.707$\\
+$3\pi/4$ & $0.586$ & $8.664$ & $8.494$ & --- & --- & $-1.707$\\
+$\pi$ & $0.000$ & $8.886$ & $8.566$ & --- & --- & $-\infty$\\
+\bottomrule
+\end{tabular}
+\caption{Values of the collapsing sequence at sample values of $\eta$ (units $M=1$, $G=c=1$).  The columns are given by eqs.~\eqref{eq:R-eta}, \eqref{eq:a-eta}, \eqref{eq:v-eta}, \eqref{eq:uret}, \eqref{eq:redshift} and \eqref{eq:E-dotR}.  The divergent entries at $\eta=\pi/2$ are the limits $\eta\to\pi/2^-$; for $\eta\ge\pi/2$ the surface is inside the horizon and no signal reaches infinity.}
+\label{tab:values}
+\end{table}
+
+\section{Exterior Schwarzschild geometry and the surface trajectory}\label{sec:exterior}
+
+By Birkhoff's theorem the exterior of the spherically symmetric dust ball is the Schwarzschild geometry of mass $M$,
+\begin{equation}\label{eq:schwarzschild}
+ds^2=-f(r)\,\dd t^2+\frac{\dd r^2}{f(r)}+r^2\dd\Omega^2,\qquad f(r)=1-\frac{2M}{r}.
+\end{equation}
+The surface $\chi=\chi_0$ follows a radial timelike geodesic of this geometry.  Its conserved energy per unit mass is
+\begin{equation}\label{eq:E-dotR}
+E=\sqrt{1-\frac{2M}{R_0}}=\frac{1}{\sqrt2},\qquad
+\Bigl(\frac{\dd R}{\dd\tau}\Bigr)^2=E^2-f(R),\qquad
+\frac{\dd R}{\dd\tau}=-\sqrt{E^2-f(R)}=-\frac{1}{\sqrt2}\tan\frac{\eta}{2},
+\end{equation}
+where the last equality follows from $R=2M(1+\cos\eta)$ and $f(R)=\cos\eta/(1+\cos\eta)$:
+$E^2-f(R)=\tfrac12-\cos\eta/(1+\cos\eta)=(1-\cos\eta)/[2(1+\cos\eta)]=\tfrac12\tan^2(\eta/2)$.  The sign is negative because the star is collapsing.  Equation~\eqref{eq:E-dotR} is used in the animation for the surface velocity; it also enters the advanced-time integration \eqref{eq:dv-dtau} and the redshift \eqref{eq:redshift}.  The geodesic equation $\dd^2R/\dd\tau^2=-M/R^2$ is satisfied identically with eq.~\eqref{eq:E-dotR} and is not needed separately in the rendering.
+
+\section{Ingoing Eddington--Finkelstein coordinates and the advanced time}\label{sec:ef}
+
+The Schwarzschild time $t$ diverges at $r=2M$, so the animation uses ingoing Eddington--Finkelstein (EF) coordinates \cite{HamiltonLisle2008}, which are regular across the horizon.  Define the tortoise coordinate and the advanced time by
+\begin{equation}\label{eq:tortoise-v}
+r_*(r)=r+2M\ln\Bigl|\frac{r}{2M}-1\Bigr|,\qquad v=t+r_*(r).
+\end{equation}
+In coordinates $(v,r)$ the Schwarzschild metric becomes
+\begin{equation}\label{eq:EF-metric}
+ds^2=-f(r)\,\dd v^2+2\,\dd v\,\dd r+r^2\dd\Omega^2 ,
+\end{equation}
+which is smooth at $r=2M$.  Along the surface, using $v=t+r_*(R(\tau))$ and eq.~\eqref{eq:E-dotR},
+\begin{equation}\label{eq:dv-dtau}
+\frac{\dd v}{\dd\tau}=\frac{E+\dot R}{f}=\frac{1}{E-\dot R}=\frac{\sqrt2}{1+\tan(\eta/2)},
+\qquad \dot R\equiv\frac{\dd R}{\dd\tau},
+\end{equation}
+where $f=(E-\dot R)(E+\dot R)$ was used.  Since $\dd\tau/\dd\eta=2\sqrt2\,M(1+\cos\eta)$, one has $\dd v/\dd\eta=4M(1+\cos\eta)/(1+\tan(\eta/2))$.  The substitution $t=\tan(\eta/2)$ (so $\dd\eta=2\,\dd t/(1+t^2)$ and $1+\cos\eta=2/(1+t^2)$) gives the closed form
+\begin{equation}\label{eq:v-eta}
+v(\eta)=M\Bigl[4\ln(1+t)-2\ln(1+t^2)+4\eta+\frac{4(1+t)}{1+t^2}-4\Bigr],\qquad t=\tan\frac{\eta}{2},
+\end{equation}
+fixed by $v(0)=0$ (the integration is elementary; Appendix~\ref{app:vint} gives the partial fractions).  At the milestones,
+\begin{equation}\label{eq:v-values}
+v\Bigl(\frac{\pi}{2}\Bigr)=M(2\ln2+2\pi)\simeq7.66948\,M,\qquad
+v\Bigl(\frac{3\pi}{4}\Bigr)\simeq8.49438\,M,\qquad
+v(\pi)=M(4\pi-4)\simeq8.56637\,M .
+\end{equation}
+The vertical axis of the spacetime diagram (Panel A) is $v/M$; the surface worldline is the curve $(R(\eta),v(\eta))$ from $(4M,0)$ to $(0,v(\pi))$, and it crosses $r=2M$ at the finite value $v(\pi/2)$, eq.~\eqref{eq:v-values}.
+
+\section{Causal structure: event horizon, singularity, worldtube}\label{sec:horizon}
+
+Inside the star, in conformal coordinates $(\eta,\chi)$ the metric \eqref{eq:interior-metric} is conformally flat,
+\begin{equation}\label{eq:conformal-interior}
+ds^2=a^2(\eta)\bigl(-\dd\eta^2+\dd\chi^2+\sin^2\chi\,\dd\Omega^2\bigr),\qquad \dd\tau=a\,\dd\eta ,
+\end{equation}
+so radial null rays are the straight lines $\dd\chi=\pm\dd\eta$: outgoing rays have $\chi=\eta+\text{const}$ and ingoing rays have $\chi=-\eta+\text{const}$.  An outgoing null ray emitted from the centre $\chi=0$ at time $\eta_c$ is $\chi=\eta-\eta_c$; it reaches the surface $\chi=\chi_0$ at $\eta_h$ with $\chi_0=\eta_h-\eta_c$.  The event horizon is the particular outgoing ray that reaches the surface exactly when the surface crosses $r=2M$, i.e.\ at $\eta_h=\pi/2$.  With $\chi_0=\pi/4$ this gives
+\begin{equation}\label{eq:horizon-chi}
+\chi=\eta-\eta_c,\qquad \eta_c=\frac{\pi}{2}-\chi_0=\frac{\pi}{4},\qquad \frac{\pi}{4}\le\eta\le\frac{\pi}{2}.
+\end{equation}
+Thus the horizon forms at the centre at $\eta=\pi/4$ and meets the surface at $\eta=\pi/2$ (Figure~\ref{fig:conformal}).
+
+To draw the horizon and the star in the $(v,r)$ diagram of Section~\ref{sec:ef}, one needs the map from interior coordinates $(\eta,\chi)$ to the $(v,r)$ chart.  The advanced time $v$ is constant along ingoing null rays $\dd\chi=-\dd\eta$, which reach the surface $\chi=\chi_0$ at the earlier time $\eta_b=\eta+\chi-\chi_0$; hence $v(\eta,\chi)=v_s(\eta+\chi-\chi_0)$, where $v_s\equiv v$ is the surface advanced time \eqref{eq:v-eta}.  The areal radius is $r(\eta,\chi)=a(\eta)\sin\chi$.  Collecting,
+\begin{equation}\label{eq:glue}
+v(\eta,\chi)=v_s(\eta+\chi-\chi_0),\qquad r(\eta,\chi)=a(\eta)\sin\chi ,
+\end{equation}
+which matches continuously to the exterior EF chart along $\chi=\chi_0$ (where $r=R(\eta)$ and $v=v_s(\eta)$).  Substituting the horizon \eqref{eq:horizon-chi} into \eqref{eq:glue} gives its image in the $(v,r)$ plane:
+\begin{equation}\label{eq:horizon-vr}
+r_h(\eta)=a(\eta)\sin\Bigl(\eta-\frac{\pi}{4}\Bigr),\qquad
+v_h(\eta)=v_s\Bigl(2\eta-\frac{\pi}{2}\Bigr),\qquad \frac{\pi}{4}\le\eta\le\frac{\pi}{2},
+\end{equation}
+a curve from $(0,0)$ at $\eta=\pi/4$ to $(2M,v(\pi/2))$ at $\eta=\pi/2$; for $v\ge v(\pi/2)$ the horizon is the vertical line $r=2M$ in the exterior.  The singularity is the image of $\eta=\pi$, $0\le\chi\le\chi_0$:
+\begin{equation}\label{eq:singularity}
+r=0,\qquad v\in\Bigl[v\Bigl(\frac{3\pi}{4}\Bigr),\,v(\pi)\Bigr]
+=\bigl[8.49438\,M,\ 8.56637\,M\bigr],
+\end{equation}
+and the star's worldtube in the $(v,r)$ chart is
+\begin{equation}\label{eq:worldtube}
+\cW=\bigl\{(v,r):0\le v\le v(\pi),\ 0\le r\le R(\eta(v))\bigr\},
+\end{equation}
+where $\eta(v)$ is the inverse of the monotone function $v_s(\eta)$ on $[0,\pi]$.  Equations~\eqref{eq:horizon-vr}--\eqref{eq:worldtube} are precisely what Panel A of the animation draws: the amber worldtube, the dashed horizon curve and vertical line, and the dark red singularity segment.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=3.35cm,y=3.35cm,>=Stealth,font=\small]
+  % interior rectangle: eta in [0,pi], chi in [0,chi0], chi0=pi/4
+  \fill[softamber] (0,0) rectangle (3.14159,0.7854);
+  % outgoing null rays (chi = eta + const): slope +1
+  \foreach \e in {0.12,0.50,0.98} {
+     \draw[teal, thin] (\e,0) -- ({\e+0.7854},0.7854);
+  }
+  % ingoing null rays (chi = -eta + const): slope -1
+  \foreach \e in {0.35,0.85,1.30} {
+     \draw[slate!55, thin, dashed] ({\e+0.7854},0) -- (\e,0.7854);
+  }
+  % event horizon
+  \draw[navy, thick, dashed] (0.7854,0) -- (1.5708,0.7854);
+  % surface and singularity
+  \draw[amber, line width=2.0pt] (0,0.7854) -- (3.14159,0.7854);
+  \draw[red!70!black, line width=2.6pt] (3.14159,0) -- (3.14159,0.7854);
+  % centre line
+  \draw[slate, thick] (0,0) -- (3.14159,0);
+  % boundary box (left)
+  \draw[slate, thin] (0,0) -- (0,0.7854);
+  % labels
+  \node[below] at (3.14,-0.02) {$\eta$};
+  \node[left] at (-0.02,0.7854) {$\chi_0$};
+  \node[left] at (-0.02,0) {$0$};
+  \node[below, font=\scriptsize] at (0.7854,-0.02) {$\frac{\pi}{4}$};
+  \node[below, font=\scriptsize] at (1.5708,-0.02) {$\frac{\pi}{2}$};
+  \node[below, font=\scriptsize] at (3.0,-0.02) {$\pi$};
+  \node[above, font=\scriptsize, amber] at (1.95,0.80) {surface $\chi=\chi_0$};
+  \node[rotate=90, above, font=\scriptsize, red!70!black] at (3.21,0.39) {singularity $\eta=\pi$};
+  \node[below, font=\scriptsize, slate] at (0.40,-0.02) {centre $\chi=0$};
+  \node[font=\scriptsize, navy, align=left] at (2.35,0.34) {horizon\\ $\chi=\eta-\frac{\pi}{4}$};
+  \node[font=\scriptsize, teal] at (2.50,0.70) {outgoing null};
+  \node[font=\scriptsize, slate] at (2.50,0.58) {};
+\end{tikzpicture}
+\caption{Interior conformal diagram of the collapsing sequence in coordinates $(\eta,\chi)$ (eq.~\eqref{eq:conformal-interior}; equal aspect).  The top edge is the surface $\chi=\chi_0=\pi/4$, the right edge is the singularity $\eta=\pi$ and the bottom edge is the centre $\chi=0$.  Outgoing null rays (solid teal) satisfy $\chi=\eta+\text{const}$; ingoing rays (dashed slate) satisfy $\chi=-\eta+\text{const}$.  The event horizon (dashed navy) is the outgoing ray $\chi=\eta-\pi/4$ from the centre at $\eta=\pi/4$ to the surface at $\eta=\pi/2$.}
+\label{fig:conformal}
+\end{figure}
+
+\section{Outgoing null rays}\label{sec:rays}
+
+Outgoing radial null rays in the EF metric \eqref{eq:EF-metric} satisfy $\dd s^2=0$, i.e.\ $-f\,\dd v^2+2\,\dd v\,\dd r=0$, so
+\begin{equation}\label{eq:null-dvdr}
+\frac{\dd v}{\dd r}=\frac{2}{f(r)}=\frac{2}{1-2M/r}\quad(\text{outgoing}),\qquad
+v=\text{const}\quad(\text{ingoing}).
+\end{equation}
+Integrating eq.~\eqref{eq:null-dvdr} from an emission point $(v_e,R_e)$ on the surface gives
+\begin{equation}\label{eq:nullsol}
+v(r)=v_e+2\Bigl[(r-R_e)+2M\ln\Bigl|\frac{r-2M}{R_e-2M}\Bigr|\Bigr].
+\end{equation}
+Rays emitted before the surface crosses the horizon ($\eta_e<\pi/2$, so $R_e>2M$) escape to $r\to\infty$: $v(r)$ increases without bound as $r$ grows, and rays emitted close to $\eta=\pi/2$ hug the horizon line $r=2M$ for a long advanced time.  Rays emitted after crossing ($\eta_e>\pi/2$, $R_e<2M$) are trapped: in eq.~\eqref{eq:nullsol} $r$ decreases from $R_e$ to $0$, and the ray reaches the singularity at
+\begin{equation}\label{eq:vhit}
+v_{\rm hit}=v_e+2\Bigl[-R_e+2M\ln\frac{2M}{2M-R_e}\Bigr]\qquad\Bigl(\eta_e>\frac{\pi}{2}\Bigr).
+\end{equation}
+The boundary case $\eta_e=\pi/2$ gives the horizon generator $r=2M$.  Table~\ref{tab:rays} lists the emission times used in the animation: eight escaping rays and four trapped rays.  These curves, drawn with eq.~\eqref{eq:nullsol}, are the teal (escaping) and crimson (trapped) curves of Panel A.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.03}
+\rowcolors{2}{white}{softblue!40}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\rowcolor{softblue}\textbf{\color{navy}Fate} & \textbf{\color{navy}$\eta_e$} & \textbf{\color{navy}$R_e/M$} & \textbf{\color{navy}$v_e/M$} & \textbf{\color{navy}endpoint}\\
+\midrule
+escaping & $0.22,\ 0.50,\ 0.80,\ 1.05$ & $3.95,\ 3.76,\ 3.39,\ 3.00$ & $1.66,\ 3.50,\ 5.11,\ 6.18$ & $r\to\infty$, $v\to\infty$\\
+escaping & $1.25,\ 1.40,\ 1.49,\ 1.545$ & $2.63,\ 2.34,\ 2.16,\ 2.05$ & $6.86,\ 7.28,\ 7.50,\ 7.62$ & $r\to\infty$, $v\to\infty$\\
+\midrule
+trapped & $1.92,\ 2.12,\ 2.42,\ 2.75$ & $1.32,\ 0.96,\ 0.50,\ 0.15$ & $8.20,\ 8.38,\ 8.51,\ 8.56$ & $v_{\rm hit}/M=9.86,\ 9.06,\ 8.66,\ 8.57$\\
+\bottomrule
+\end{tabular}
+\caption{Emission times of the null rays drawn in Panel A of the animation (eqs.~\eqref{eq:nullsol} and \eqref{eq:vhit}).  Escaping rays are emitted at $\eta_e<\pi/2$; trapped rays at $\eta_e>\pi/2$ end on the singularity at $v_{\rm hit}$.  All rays are emitted from the surface $R(\eta_e)$ with advanced time $v(\eta_e)$.}
+\label{tab:rays}
+\end{table}
+
+\section{Signals to infinity: retarded time, redshift, flux}\label{sec:redshift}
+
+An outgoing ray that reaches infinity has constant retarded time $u=t-r_*$.  Since $v=t+r_*$, we have $u=v-2r_*$, i.e.\
+\begin{equation}\label{eq:u}
+u=t-r_* = v-2r_*(R).
+\end{equation}
+Along the surface trajectory, using eq.~\eqref{eq:tortoise-v}, we define the shifted retarded time
+\begin{equation}\label{eq:uret}
+u_{\rm ret}(\eta)=v(\eta)-2R(\eta)-4M\ln\Bigl|\frac{R(\eta)}{2M}-1\Bigr|+8M ,
+\end{equation}
+which satisfies $u_{\rm ret}(0)=0$: at $\eta=0$ one has $v(0)=0$, $R(0)=4M$ and $\ln|4M/(2M)-1|=\ln1=0$, so $u_{\rm ret}(0)=-8M+8M=0$.  The shift $+8M$ only fixes the origin of retarded time and does not affect the redshift.
+
+The redshift of light emitted by the surface is the ratio of advanced to proper time, $1+z=\dd u/\dd\tau$.  Differentiating eq.~\eqref{eq:u} and using $f=(E-\dot R)(E+\dot R)$ from eq.~\eqref{eq:E-dotR},
+\begin{equation}\label{eq:redshift}
+1+z=\frac{\dd u}{\dd\tau}
+=\frac{\dd v}{\dd\tau}-2\frac{\dd r_*}{\dd\tau}
+=\frac{1}{E-\dot R}-\frac{2\dot R}{f}
+=\frac{1}{E+\dot R}
+=\frac{\sqrt2}{1-\tan(\eta/2)} .
+\end{equation}
+At $\eta=0$ this gives $1+z=\sqrt2$, the static gravitational redshift of a surface at $R_0=4M$; at $\eta=\pi/4$ it gives $1+z=1+\sqrt2\simeq2.414$; as $\eta\to\pi/2^-$ it diverges.  For $\eta\ge\pi/2$ the surface is inside the horizon and no outgoing signal reaches infinity; the formula \eqref{eq:redshift} is then undefined (or negative), and the animation marks this as ``no signal escapes''.
+
+The late-time behaviour of eq.~\eqref{eq:redshift} is exponential in retarded time.  Put $\delta=\pi/2-\eta\to0^+$.  Using $\tan(\pi/4-\delta/2)=(1-\tan(\delta/2))/(1+\tan(\delta/2))=1-\delta+O(\delta^2)$, one has $1-\tan(\eta/2)=\delta+O(\delta^2)$ and hence $1+z=\sqrt2/\delta+O(1)$.  In eq.~\eqref{eq:uret}, $v(\eta)\to v(\pi/2)=M(2\ln2+2\pi)$, $R(\eta)\to2M$, and $R(\eta)/(2M)-1=\cos\eta=\sin\delta$, so $u_{\rm ret}=4M[(\ln2)/2+\pi/2+1-\ln\delta]+O(\delta)$.  Therefore
+\begin{equation}\label{eq:asymptotic}
+\ln(1+z)-\frac{u_{\rm ret}}{4M}\ \longrightarrow\ -1-\frac{\pi}{2},
+\qquad
+1+z\sim e^{-1-\pi/2}\,e^{\,u_{\rm ret}/(4M)},
+\end{equation}
+with $e^{-1-\pi/2}\simeq0.07647$.  The exponential e-folding time $4M=1/\kappa$ is the inverse surface gravity $\kappa=1/(4M)$ of the Schwarzschild horizon \cite{Wald}; the amplitude $e^{-1-\pi/2}$ depends on the specific star ($\chi_0=\pi/4$).  The approach to the limit is linear in $\delta$: numerically $[\ln(1+z)-u_{\rm ret}/(4M)]-(-1-\pi/2)=2\delta+O(\delta^2)$.
+
+If the surface emits with constant proper luminosity $\mathcal F_0$ (isotropically and bolometrically), a distant observer receives energy reddened by $(1+z)^{-1}$ per photon and a photon arrival rate reduced by $(1+z)^{-1}$, so
+\begin{equation}\label{eq:flux}
+\frac{\mathcal F}{\mathcal F_0}=(1+z)^{-2}.
+\end{equation}
+Equations~\eqref{eq:uret}, \eqref{eq:redshift} and \eqref{eq:flux} are the three ingredients of Panel C of the animation.
+
+\section{The animation sequence, panel by panel}\label{sec:animation}
+
+The animation consists of $N=150$ frames labelled by
+\begin{equation}\label{eq:frames}
+\eta_k=\frac{\pi k}{N-1},\qquad k=0,1,\dots,N-1 .
+\end{equation}
+The GIF plays at $25$ frames per second ($40$~ms per frame) and holds the final frame for $1.2$~s; the MP4 is $25$~fps and $6$~s long.  Each frame contains the three panels described below; Figure~\ref{fig:frame145} shows a single frame at $\eta=1.455$ (frame $k=69$) in detail, and Figure~\ref{fig:frames} shows four frames along the sequence.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{frame_eta1454.png}
+\caption{A single frame at $\eta=1.455$ (frame $k=69$).  Panel A (left): the star worldtube up to the surface radius $R=2.24M$, the horizon (dashed), the singularity (dark red) and the escaping/trapped outgoing rays.  Panel B (centre): comoving slice, $R/M=2.24$; the surface is just outside $r=2M$, and the photon wavelets are coloured by the current redshift $1+z=12.4$.  Panel C (right): the redshift curve $1+z$ versus $u_{\rm ret}$ with the marker at $u_{\rm ret}=17.7M$ and $1+z=12.4$; below it the stretched wave train.}
+\label{fig:frame145}
+\end{figure}
+
+\subsection{Panel A: the spacetime diagram}\label{sec:panelA}
+
+Panel A draws the $(v,r)$ plane with $r/M\in[0,5.3]$ horizontally and $v/M\in[0,10.2]$ vertically, using the EF time $v$ of Section~\ref{sec:ef}.  Its elements are generated as follows.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{Star worldtube.}  The region \eqref{eq:worldtube}, bounded on the right by the surface worldline $r=R(\eta)$, $v=v(\eta)$ (eqs.~\eqref{eq:R-eta} and \eqref{eq:v-eta}), is filled with pale amber.  In the code the boundary $R(\eta(v))$ is obtained by inverting the monotone function $v(\eta)$.
+\item \emph{Surface worldline.}  The thick amber curve is the parametric curve $(R(\eta),v(\eta))$ for $0\le\eta\le\pi$, ending at $(0,v(\pi))$; the moving amber dot marks the current frame $(R(\eta_k),v(\eta_k))$.
+\item \emph{Event horizon.}  The dashed navy curve is the interior branch \eqref{eq:horizon-vr}, from $(0,0)$ to $(2M,v(\pi/2))$; for $v\ge v(\pi/2)$ it continues as the vertical dashed line $r=2M$.  The navy dot at $(2M,v(\pi/2))$ marks the crossing of the surface and the horizon.
+\item \emph{Singularity.}  The dark red vertical segment on $r=0$ is eq.~\eqref{eq:singularity}; it starts at $v(3\pi/4)=8.49438M$, where the centre hits the singularity, and extends upward past $v(\pi)$.
+\item \emph{Outgoing null rays.}  The curves \eqref{eq:nullsol} emitted at the times of Table~\ref{tab:rays}: teal for escaping rays ($\eta_e<\pi/2$) and crimson for trapped rays ($\eta_e>\pi/2$), the latter ending at $r=0$ at $v_{\rm hit}$ from eq.~\eqref{eq:vhit}.
+\end{itemize}
+
+\subsection{Panel B: the comoving slice}\label{sec:panelB}
+
+Panel B shows the spatial slice at constant $\eta=\eta_k$: a disc of radius $R(\eta_k)$ from eq.~\eqref{eq:R-eta}, with a radial colour gradient, and a dashed reference circle at the Schwarzschild radius $r=2M$.  For $R\ge2M$ the star is drawn in front of the dark disc $r<2M$; for $R<2M$ (inside the horizon) the star is drawn as a dim red ember against the dark disc.  Around the surface, a set of short wavelets is coloured by the current redshift $1+z(\eta_k)$ from eq.~\eqref{eq:redshift}; they are drawn only while $\eta_k<\pi/2$ (light can still escape).  The panel prints $R/M$, $\tau/M$ (eq.~\eqref{eq:a-eta}) and either $1+z$ or the legend ``no signal escapes''.  The panel is a coordinate slice at constant $\eta$, not the retarded image seen at infinity; the latter would freeze at $r\to2M$ as $u\to\infty$.
+
+\subsection{Panel C: redshift curve and wave train}\label{sec:panelC}
+
+Panel C plots the parametric curve $\bigl(u_{\rm ret}(\eta),\,1+z(\eta)\bigr)$ using eqs.~\eqref{eq:uret} and \eqref{eq:redshift}, for $0\le u_{\rm ret}/M\le40$ on a logarithmic vertical axis $1+z\in[1,2200]$.  The dashed straight line is the late-time asymptote \eqref{eq:asymptotic}, $\ln(1+z)=-1-\pi/2+u_{\rm ret}/(4M)$.  The dotted vertical line is the playhead at $u_{\rm ret}(\eta_k)$ (it is suppressed once $\eta_k\ge\pi/2$); the moving dot on the curve marks $\bigl(u_{\rm ret}(\eta_k),1+z(\eta_k)\bigr)$.  The panel prints the current values of $1+z$ and of the flux ratio $(1+z)^{-2}$ from eq.~\eqref{eq:flux}, or the statement that the surface is inside the horizon and no signal escapes.
+
+Below the curve, a wave-train strip displays the emitted phase
+\begin{equation}\label{eq:phase}
+\Phi(u)=\omega_{\rm em}\,\tau\bigl(\eta(u)\bigr),\qquad \omega_{\rm em}=\frac{4\pi}{M},\qquad y(u)=0.82\,\sin\Phi(u),
+\end{equation}
+where $\eta(u)$ is the inverse of the monotone function $u_{\rm ret}(\eta)$ on $[0,\pi/2)$.  Its local wavelength is the observed one, $\lambda_{\rm obs}=(1+z)\lambda_{\rm em}$: the strip visibly stretches and shifts from teal to amber to crimson as $u$ increases (the line is coloured by $\log_{10}(1+z)$).  The chosen frequency $\omega_{\rm em}=4\pi/M$ gives two cycles per unit $M$ of proper time, i.e.\ about fourteen cycles across the displayed range.
+
+\subsection{Equation-to-element dictionary}\label{sec:dictionary}
+
+Table~\ref{tab:dictionary} summarises which equation generates each visual element of the animation.  The last column names the function in \path{results/black_hole_collapse_animation.py} that implements the element.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.05}
+\rowcolors{2}{white}{softblue!40}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.26\textwidth}>{\raggedright\arraybackslash}p{0.20\textwidth}@{}}
+\toprule
+\rowcolor{softblue}\textbf{\color{navy}Panel / element} & \textbf{\color{navy}Quantity} & \textbf{\color{navy}Equation(s)} & \textbf{\color{navy}Code}\\
+\midrule
+A: worldtube fill & $R(\eta)$, $v(\eta)$ & \eqref{eq:R-eta}, \eqref{eq:v-eta}, \eqref{eq:worldtube} & \texttt{draw\_panel\_A}\\
+A: surface curve and dot & $(R(\eta_k),v(\eta_k))$ & \eqref{eq:R-eta}, \eqref{eq:v-eta} & \texttt{draw\_panel\_A}\\
+A: horizon (interior) & $(r_h(\eta),v_h(\eta))$ & \eqref{eq:horizon-chi}, \eqref{eq:glue}, \eqref{eq:horizon-vr} & \texttt{draw\_panel\_A}\\
+A: horizon (exterior) & $r=2M$, $v\ge v(\pi/2)$ & \eqref{eq:v-values} & \texttt{draw\_panel\_A}\\
+A: singularity & $r=0$, $v\in[v(3\pi/4),v(\pi)]$ & \eqref{eq:singularity} & \texttt{draw\_panel\_A}\\
+A: escaping rays & $v(r)$ for $\eta_e<\pi/2$ & \eqref{eq:null-dvdr}, \eqref{eq:nullsol} & \texttt{escape\_ray}\\
+A: trapped rays & $v(r)$, $v_{\rm hit}$ for $\eta_e>\pi/2$ & \eqref{eq:nullsol}, \eqref{eq:vhit} & \texttt{trap\_ray}\\
+B: star disc & $R(\eta_k)$ & \eqref{eq:R-eta} & \texttt{draw\_panel\_B}\\
+B: horizon circle & $r=2M$ & \eqref{eq:params} & \texttt{draw\_panel\_B}\\
+B: photon colours, readouts & $1+z$, $\tau/M$ & \eqref{eq:redshift}, \eqref{eq:a-eta} & \texttt{draw\_panel\_B}\\
+C: redshift curve & $(u_{\rm ret}(\eta),1+z(\eta))$ & \eqref{eq:uret}, \eqref{eq:redshift} & \texttt{draw\_panel\_C}\\
+C: asymptote & $e^{-1-\pi/2}e^{u/(4M)}$ & \eqref{eq:asymptotic} & \texttt{draw\_panel\_C}\\
+C: playhead and dot & $u_{\rm ret}(\eta_k)$, $1+z(\eta_k)$ & \eqref{eq:uret}, \eqref{eq:redshift} & \texttt{draw\_panel\_C}\\
+C: flux readout & $(1+z)^{-2}$ & \eqref{eq:flux} & \texttt{draw\_panel\_C}\\
+C: wave train & $\Phi(u)$, $y(u)$ & \eqref{eq:phase}, \eqref{eq:a-eta} & \texttt{draw\_panel\_C}\\
+\bottomrule
+\end{tabular}
+\caption{Dictionary from visual elements of the animation to the equations that generate them and to the functions of \texttt{results/black\_hole\_collapse\_animation.py}.}
+\label{tab:dictionary}
+\end{table}
+
+\section{The collapsing sequence equation by equation}\label{sec:equations}
+
+This section walks through the twenty-nine numbered equations of the paper in the order in which they enter the collapse, explains the symbols and parameters in each, and says where in the history of the star the equation is actually used.  Throughout, $G=c=1$; $M$ is the mass of the final Schwarzschild black hole, $r_s=2M$, and numerical values are quoted with $M=1$; a dot denotes $\dd/\dd\tau$, and $(\theta,\phi)$ are the angular coordinates of the 2-sphere metric $d\Omega^2=\dd\theta^2+\sin^2\theta\,\dd\phi^2$.
+
+It helps to keep the phases of the history in mind.  Phase~I is the star at $\eta=0$, momentarily at rest at radius $R_0=4M$ and matched to the exterior Schwarzschild geometry.  In Phase~II, $0<\eta\le\pi/4$, the surface falls from rest and the chart used to follow it is set up; at the end of this phase the horizon is born at the centre.  In Phase~III, $\pi/4\le\eta\le\pi/2$, the horizon grows through the star and the surface falls to $r=2M$.  In Phase~IV, $\pi/2<\eta\le\pi$, the surface and the trapped light reach the singularity.  Phase~V is the image of all this seen at infinity, parametrized by the retarded time, and Phase~VI is the sampling of the history into the 150 animation frames.  The equations are grouped below according to these phases; equations used in more than one phase are discussed where they first appear, and their later use is indicated.
+
+\subsection{Phase I: setting up the star (equations 1--7)}\label{sec:phase1}
+
+The sequence begins with a star in momentary equilibrium at maximum expansion.  Equation~\eqref{eq:interior-metric} is the line element inside it,
+\[
+ds^2=-\dd\tau^2+a(\tau)^2\bigl(\dd\chi^2+\sin^2\chi\,\dd\Omega^2\bigr).
+\]
+Here $\tau$ is the proper time of a comoving dust observer, $a(\tau)$ the scale factor (a length), $\chi\in[0,\chi_0]$ the dimensionless comoving radial coordinate running from the centre $\chi=0$ to the surface $\chi=\chi_0$, and $d\Omega^2=\dd\theta^2+\sin^2\theta\,\dd\phi^2$ the unit 2-sphere line element in angular coordinates $(\theta,\phi)$; the signature is $(-+++)$.  The interior is a closed FLRW universe (positive spatial curvature, hence $\sin\chi$ rather than $\chi$).
+
+Figure~\ref{fig:phase1} collects this initial configuration: the comoving slice at $\eta=0$ with the star of radius $R_0=4M=2r_s$ and the reference circle $r=2M$, the values of the initial data, and the place of Phase~I on the clock line $\eta\in[0,\pi]$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{phase1_initial_star.pdf}
+\caption{Phase I: the initial configuration at $\eta=0$.  Left: the comoving slice at maximum expansion, the star of radius $R_0=4M=2r_s$ (eq.~\eqref{eq:params}) with the reference circle $r=2M$ and the matching at $\chi=\chi_0=\pi/4$ (eq.~\eqref{eq:matching}).  Right: the initial data and the position of Phase~I on the clock line $\eta\in[0,\pi]$.}
+\label{fig:phase1}
+\end{figure}
+
+The scale factor is not free.  For pressureless dust the Einstein equations reduce to the Friedmann equation~\eqref{eq:friedmann},
+\[
+\Bigl(\frac{\dd a}{\dd\eta}\Bigr)^2+a^2=a_m\,a ,
+\]
+written in conformal time $\eta$, defined by $\dd\tau=a\,\dd\eta$; $a_m$ is the maximum value of $a$, reached at $\eta=0$, where the star is momentarily at rest.  Its collapsing solution on $0\le\eta\le\pi$ is eq.~\eqref{eq:a-eta},
+\[
+a(\eta)=\frac{a_m}{2}(1+\cos\eta),\qquad
+\tau(\eta)=\frac{a_m}{2}(\eta+\sin\eta).
+\]
+This is the master clock of the animation: a frame is simply a value of $\eta$ (eq.~\eqref{eq:frames}), the proper time $\tau(\eta)$ is printed in Panel~B, and the same $\tau(\eta)$ later sets the phase of the wave train in eq.~\eqref{eq:phase}.
+
+The surface is at fixed comoving coordinate $\chi=\chi_0$, so its areal radius is eq.~\eqref{eq:R-eta},
+\[
+R(\eta)=a(\eta)\sin\chi_0=2M\bigl(1+\cos\eta\bigr),
+\]
+which is the boundary of the star in Panel~A, the surface worldline, and the radius of the star disc in Panel~B; it decreases from $R(0)=4M$ through $R(\pi/2)=2M$ to $R(\pi)=0$.  The relation between the interior parameters and the exterior mass is the matching condition~\eqref{eq:matching},
+\[
+2M=a_m\sin^3\chi_0 ,
+\]
+where the factor $\sin^3\chi_0$ is the surface value of the mass function of the closed FLRW ball.  We fix the initial compactness once and for all by eq.~\eqref{eq:params},
+\[
+\chi_0=\frac{\pi}{4},\qquad a_m=4\sqrt2\,M,\qquad R_0=a_m\sin\chi_0=4M=2r_s ;
+\]
+this is the choice that makes the horizon start at the centre at $\eta=\pi/4$ and be crossed by the surface at $\eta=\pi/2$.  Finally, eq.~\eqref{eq:schwarzschild},
+\[
+ds^2=-f(r)\,\dd t^2+\frac{\dd r^2}{f(r)}+r^2\dd\Omega^2,\qquad f(r)=1-\frac{2M}{r},
+\]
+is the exterior Schwarzschild line element: $t$ is the Schwarzschild time of a static observer at infinity, $r$ the areal radius, $f(r)$ the lapse function and $M$ the mass.  By Birkhoff's theorem it is the whole exterior; it is the starting point for the surface geodesic~\eqref{eq:E-dotR} and for the Eddington--Finkelstein form~\eqref{eq:EF-metric}.  The Schwarzschild time $t$ itself never appears in a frame, because it diverges at $r=2M$.
+
+\subsection{Phase II: infall and the advanced-time chart (equations 8--12)}\label{sec:phase2}
+
+Once the star is released, the surface falls radially.  Equation~\eqref{eq:E-dotR},
+\[
+E=\sqrt{1-\frac{2M}{R_0}}=\frac{1}{\sqrt2},\qquad
+\Bigl(\frac{\dd R}{\dd\tau}\Bigr)^2=E^2-f(R),\qquad
+\frac{\dd R}{\dd\tau}=-\frac{1}{\sqrt2}\tan\frac{\eta}{2},
+\]
+gives the conserved energy per unit mass $E$, the lapse $f(R)$ on the surface, the surface radius $R(\tau)$ and its proper-time velocity $\dot R=\dd R/\dd\tau$.  At $\eta=0$ the velocity vanishes (the star starts from rest); it then grows inward and becomes $-1/\sqrt2$ at $\eta=\pi/2$.  The velocity enters the advanced-time rate~\eqref{eq:dv-dtau} and the redshift~\eqref{eq:redshift}, and its values are tabulated in Table~\ref{tab:values}.
+
+Figure~\ref{fig:phase2} shows the configuration at the end of the phase, $\eta=\pi/4$, when the star has fallen to $R=(2+\sqrt2)M$ and the horizon is born at the centre, together with the values of the phase data.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{phase2_infall.pdf}
+\caption{Phase II: the infall and the advanced-time chart.  Left: the comoving slice at $\eta=\pi/4$, with the star shrunk to $R=(2+\sqrt2)M$ and the horizon born at the centre.  Right: the phase data (eqs.~\eqref{eq:E-dotR}--\eqref{eq:v-eta}), with $v(\pi/4)=5.040M$ and $1+z=1+\sqrt2$, and the position of Phase~II on the clock line.}
+\label{fig:phase2}
+\end{figure}
+
+To follow the surface through $r=2M$, Schwarzschild time is replaced by the advanced Eddington--Finkelstein time.  Equation~\eqref{eq:tortoise-v},
+\[
+r_*(r)=r+2M\ln\Bigl|\frac{r}{2M}-1\Bigr|,\qquad v=t+r_*(r),
+\]
+defines the tortoise coordinate $r_*$ (which tends to $-\infty$ as $r\to2M$) and the advanced time $v$ (which stays finite there).  In coordinates $(v,r)$ the Schwarzschild metric becomes eq.~\eqref{eq:EF-metric},
+\[
+ds^2=-f(r)\,\dd v^2+2\,\dd v\,\dd r+r^2\dd\Omega^2 ,
+\]
+which is smooth at $r=2M$; this is the chart in which Panel~A is drawn.  Along the surface, using $f=(E-\dot R)(E+\dot R)$, one obtains eq.~\eqref{eq:dv-dtau},
+\[
+\frac{\dd v}{\dd\tau}=\frac{E+\dot R}{f}=\frac{1}{E-\dot R}=\frac{\sqrt2}{1+\tan(\eta/2)},
+\]
+the rate at which advanced time accrues on the worldline; it is finite at horizon crossing (it tends to $1/\sqrt2$).
+
+Since $\dd\tau/\dd\eta=2\sqrt2\,M(1+\cos\eta)$, the substitution $t=\tan(\eta/2)$ (an auxiliary integration variable, not the Schwarzschild time) integrates \eqref{eq:dv-dtau} to the closed form eq.~\eqref{eq:v-eta},
+\[
+v(\eta)=M\Bigl[4\ln(1+t)-2\ln(1+t^2)+4\eta+\frac{4(1+t)}{1+t^2}-4\Bigr],
+\qquad t=\tan\frac{\eta}{2},
+\]
+normalized by $v(0)=0$.  This formula is evaluated in every frame to place the surface marker $(R(\eta_k),v(\eta_k))$ in Panel~A and to give the emission points $(v(\eta_e),R(\eta_e))$ of the rays in Table~\ref{tab:rays}.  Phase~II ends at $\eta=\pi/4$, where $R=(2+\sqrt2)M$ and the horizon is born at the centre.
+
+\subsection{Phase III: the horizon sweeps outward (equations 13--17)}\label{sec:phase3}
+
+During Phase~III the surface falls from $(2+\sqrt2)M$ to $2M$ while the horizon grows from the centre to meet it.  Figure~\ref{fig:phase3} shows the mid-phase slice at $\eta=3\pi/8$, with the horizon circle inside the star and the reference circle $r=2M$ between the two.  Equation~\eqref{eq:v-values},
+\[
+v\Bigl(\frac{\pi}{2}\Bigr)=M(2\ln2+2\pi)\simeq7.66948\,M,\qquad
+v\Bigl(\frac{3\pi}{4}\Bigr)\simeq8.49438\,M,\qquad
+v(\pi)=M(4\pi-4)\simeq8.56637\,M,
+\]
+records the advanced times of the milestones: $v(\pi/2)$ is where the surface crosses $r=2M$, $v(3\pi/4)$ where the centre reaches the singularity, and $v(\pi)$ where the surface does.  These numbers fix the heights of the key features of Panel~A.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{phase3_horizon_sweep.pdf}
+\caption{Phase III: the horizon sweeps outward.  Left: the comoving slice at $\eta=3\pi/8$; the star has radius $R=2.765M$, the horizon is the inner dashed circle ($r_h=a\sin(\eta-\pi/4)=1.497M$) and $r=2M$ is dashed between them.  Right: the data at $\eta=3\pi/8$ (eqs.~\eqref{eq:horizon-chi}--\eqref{eq:horizon-vr}) and the clock line.}
+\label{fig:phase3}
+\end{figure}
+
+Inside the star the causal structure is most transparent in conformal coordinates.  Equation~\eqref{eq:conformal-interior},
+\[
+ds^2=a^2(\eta)\bigl(-\dd\eta^2+\dd\chi^2+\sin^2\chi\,\dd\Omega^2\bigr),\qquad \dd\tau=a\,\dd\eta ,
+\]
+shows that radial null rays are the straight lines $\dd\chi=\pm\dd\eta$, i.e.\ $\chi=\eta+\text{const}$ (outgoing) and $\chi=-\eta+\text{const}$ (ingoing); this is the content of the conformal diagram, Figure~\ref{fig:conformal}.  An outgoing ray emitted from the centre at time $\eta_c$ is $\chi=\eta-\eta_c$; requiring that it reach the surface $\chi=\chi_0$ at the crossing time $\eta_h=\pi/2$ gives $\eta_c=\pi/2-\chi_0=\pi/4$, so that eq.~\eqref{eq:horizon-chi},
+\[
+\chi=\eta-\frac{\pi}{4},\qquad \frac{\pi}{4}\le\eta\le\frac{\pi}{2},
+\]
+is the event horizon in comoving coordinates.  It is born at the centre at $\eta=\pi/4$ and meets the surface at $\eta=\pi/2$.
+
+To draw this curve in the $(v,r)$ diagram, one uses the map~\eqref{eq:glue},
+\[
+v(\eta,\chi)=v_s(\eta+\chi-\chi_0),\qquad r(\eta,\chi)=a(\eta)\sin\chi ,
+\]
+where $v_s$ is the surface advanced-time function of eq.~\eqref{eq:v-eta}.  The map is obtained by following ingoing null rays ($v=$ const) back to the surface, and it joins continuously to the exterior EF chart at $\chi=\chi_0$.  Substituting the horizon \eqref{eq:horizon-chi} into \eqref{eq:glue} gives eq.~\eqref{eq:horizon-vr},
+\[
+r_h(\eta)=a(\eta)\sin\Bigl(\eta-\frac{\pi}{4}\Bigr),\qquad
+v_h(\eta)=v_s\Bigl(2\eta-\frac{\pi}{2}\Bigr),\qquad \frac{\pi}{4}\le\eta\le\frac{\pi}{2},
+\]
+the dashed curve from $(0,0)$ to $(2M,v(\pi/2))$ in Panel~A; beyond $v(\pi/2)$ the exterior horizon continues as the vertical line $r=2M$.
+
+\subsection{Light rays during Phases III and IV (equations 20--22)}\label{sec:light-rays}
+
+The rays traced in Panel~A are solutions of eq.~\eqref{eq:null-dvdr},
+\[
+\frac{\dd v}{\dd r}=\frac{2}{f(r)}=\frac{2}{1-2M/r}\quad(\text{outgoing}),\qquad
+v=\text{const}\quad(\text{ingoing}),
+\]
+obtained by setting $\dd s^2=0$ in the Eddington--Finkelstein metric \eqref{eq:EF-metric}.  Integrating from an emission event $(v_e,R_e)$ on the surface, with $R_e=R(\eta_e)$ and $v_e=v(\eta_e)$, gives eq.~\eqref{eq:nullsol},
+\[
+v(r)=v_e+2\Bigl[(r-R_e)+2M\ln\Bigl|\frac{r-2M}{R_e-2M}\Bigr|\Bigr].
+\]
+For $\eta_e<\pi/2$ (so $R_e>2M$) the ray escapes to $r\to\infty$; as $\eta_e\to\pi/2^-$ it hugs the horizon $r=2M$ for a long advanced time.  For $\eta_e>\pi/2$ ($R_e<2M$) the ray is trapped: $r$ decreases from $R_e$ to $0$, and the advanced time at which it reaches the singularity is eq.~\eqref{eq:vhit},
+\[
+v_{\rm hit}=v_e+2\Bigl[-R_e+2M\ln\frac{2M}{2M-R_e}\Bigr],\qquad \eta_e>\frac{\pi}{2}.
+\]
+The rays drawn in the animation are listed in Table~\ref{tab:rays}: eight escaping rays (teal) and four trapped rays (crimson, ending at $v_{\rm hit}$); the limiting ray $\eta_e=\pi/2$ is the horizon generator $r=2M$.
+
+\subsection{Phase IV: inside the horizon to the singularity (equations 18--19)}\label{sec:phase4}
+
+Once the surface has crossed $r=2M$, the star and all trapped light are inside the horizon, and the exterior horizon is the line $r=2M$.  The singularity is the image of the spacelike surface $\eta=\pi$, $0\le\chi\le\chi_0$, under the map \eqref{eq:glue}; it is the segment eq.~\eqref{eq:singularity},
+\[
+r=0,\qquad v\in\Bigl[v\Bigl(\frac{3\pi}{4}\Bigr),\,v(\pi)\Bigr]
+=\bigl[8.49438\,M,\ 8.56637\,M\bigr].
+\]
+The centre reaches the singularity first, at $v(3\pi/4)$, and the surface last, at $v(\pi)$; this is the dark red vertical segment in Panel~A.
+
+Figure~\ref{fig:phase4} shows the slice at $\eta=3\pi/4$, where the star has shrunk to $R=(2-\sqrt2)M=0.586M$ inside the horizon disc.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{phase4_inside_horizon.pdf}
+\caption{Phase IV: inside the horizon to the singularity.  Left: the comoving slice at $\eta=3\pi/4$; the star ($R=(2-\sqrt2)M=0.586M$) is the ember at the centre of the dark horizon disc $r<2M$; the singularity forms at $\eta=\pi$.  Right: the data at $\eta=3\pi/4$, the singularity segment (eq.~\eqref{eq:singularity}) and the clock line.}
+\label{fig:phase4}
+\end{figure}
+
+The whole history of the star in the $(v,r)$ plane is the worldtube eq.~\eqref{eq:worldtube},
+\[
+\cW=\bigl\{(v,r):0\le v\le v(\pi),\ 0\le r\le R(\eta(v))\bigr\},
+\]
+where $\eta(v)$ is the inverse of the monotone function $v_s(\eta)$ on $[0,\pi]$.  It is the pale amber region filled in Panel~A, bounded on the right by the surface worldline and on the left by the centre $r=0$; its top is $v(\pi)$.
+
+\subsection{Phase V: what an observer at infinity sees (equations 23--27)}\label{sec:phase5}
+
+The equations so far describe the history as a function of the comoving clock $\eta$.  A distant observer does not see this history directly: signals emitted at different $\eta$ arrive at different retarded times.  Equation~\eqref{eq:u},
+\[
+u=t-r_*=v-2r_*(R),
+\]
+defines the retarded time, constant along an outgoing ray; $t$ is Schwarzschild time, $r_*$ the tortoise coordinate and $v$ the advanced time.  Evaluated on the surface, with the additive constant $8M$ chosen so that $u_{\rm ret}(0)=0$, it gives eq.~\eqref{eq:uret},
+\[
+u_{\rm ret}(\eta)=v(\eta)-2R(\eta)-4M\ln\Bigl|\frac{R(\eta)}{2M}-1\Bigr|+8M .
+\]
+This is the horizontal coordinate of Panel~C: the redshift curve, the playhead and the moving dot are all plotted against $u_{\rm ret}(\eta)$.  It vanishes at $\eta=0$ and diverges as $\eta\to\pi/2^-$, which is the statement that the surface appears frozen at the horizon.
+
+The redshift is eq.~\eqref{eq:redshift},
+\[
+1+z=\frac{\dd u}{\dd\tau}
+=\frac{\dd v}{\dd\tau}-2\frac{\dd r_*}{\dd\tau}
+=\frac{1}{E-\dot R}-\frac{2\dot R}{f}
+=\frac{1}{E+\dot R}
+=\frac{\sqrt2}{1-\tan(\eta/2)} ,
+\]
+where $z$ is the fractional frequency shift, so $1+z$ is the ratio of the emitted to the observed frequency; $E$ is the energy per unit mass, $\dot R$ the surface velocity, $f$ the lapse and $\eta$ the clock.  This is the central observable of the animation: it draws the curve in Panel~C, colours the wavelets in Panel~B, and fills the $1+z$ columns of Tables~\ref{tab:milestones}--\ref{tab:values}.  At $\eta=0$ it is the static gravitational redshift $\sqrt2$ of a surface at $4M$; at $\eta=\pi/4$ it is $1+\sqrt2\simeq2.414$; as $\eta\to\pi/2^-$ it diverges.  For $\eta\ge\pi/2$ the surface is inside the horizon and no outgoing signal reaches infinity.
+
+The divergence is exponential in retarded time.  Setting $\delta=\pi/2-\eta\to0^+$, one finds $1+z=\sqrt2/\delta+O(1)$ and $u_{\rm ret}=4M[(\ln2)/2+\pi/2+1-\ln\delta]+O(\delta)$; hence eq.~\eqref{eq:asymptotic},
+\[
+\ln(1+z)-\frac{u_{\rm ret}}{4M}\ \longrightarrow\ -1-\frac{\pi}{2},
+\qquad
+1+z\sim e^{-1-\pi/2}\,e^{\,u_{\rm ret}/(4M)},
+\]
+with $e^{-1-\pi/2}\simeq0.07647$.  This is the dashed straight asymptote of Panel~C; the e-folding time $4M=1/\kappa$, where $\kappa=1/(4M)$ is the surface gravity of the final Schwarzschild horizon, is fixed by the mass, while the amplitude depends on the chosen star.  Finally, if the surface emits with constant proper luminosity $\mathcal F_0$ (isotropically and bolometrically), the received bolometric flux is eq.~\eqref{eq:flux},
+\[
+\frac{\mathcal F}{\mathcal F_0}=(1+z)^{-2}:
+\]
+one factor of $(1+z)^{-1}$ comes from the redshift of each photon's energy and one from the reduced arrival rate.  This is the flux readout in Panel~C.
+
+Figure~\ref{fig:phase5} collects the redshift curve, its asymptote and the flux curve as functions of retarded time.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{phase5_redshift_flux.pdf}
+\caption{Phase V: what an observer at infinity sees.  Top: the redshift $1+z$ versus $u_{\rm ret}$ (eq.~\eqref{eq:redshift}) on a logarithmic scale, with the asymptote $e^{-1-\pi/2}e^{u/(4M)}$ (eq.~\eqref{eq:asymptotic}) dashed.  Bottom: the flux $\mathcal F/\mathcal F_0=(1+z)^{-2}$ (eq.~\eqref{eq:flux}).  Right: the phase equations and the position of Phase~V on the clock line.}
+\label{fig:phase5}
+\end{figure}
+
+\subsection{Phase VI: sampling the collapse into frames (equations 28--29)}\label{sec:phase6}
+
+Finally, the continuous sequence is sampled into the animation.  Equation~\eqref{eq:frames},
+\[
+\eta_k=\frac{\pi k}{N-1},\qquad k=0,1,\dots,N-1,
+\]
+gives the clock values of the $N=150$ frames; each frame evaluates all the quantities above at $\eta=\eta_k$.  The wave train below Panel~C comes from eq.~\eqref{eq:phase},
+\[
+\Phi(u)=\omega_{\rm em}\,\tau\bigl(\eta(u)\bigr),\qquad \omega_{\rm em}=\frac{4\pi}{M},\qquad y(u)=0.82\,\sin\Phi(u),
+\]
+where $\Phi$ is the phase of a monochromatic signal emitted at the surface, $\omega_{\rm em}$ its emitted angular frequency (two cycles per unit $M$ of proper time), $\tau(\eta)$ the proper time of eq.~\eqref{eq:a-eta}, $\eta(u)$ the inverse of the retarded-time function $u_{\rm ret}(\eta)$ on $[0,\pi/2)$, and $y$ the plotted amplitude, with $0.82$ a display scale.  Because $\dd\Phi/\dd u=\omega_{\rm em}/(1+z)$, the local wavelength of the plotted wave is stretched by $1+z$; this is why the strip lengthens and shifts from teal to crimson as $u$ increases.
+
+Figure~\ref{fig:phase6} shows the 150 frame samples on the proper-time curve together with the stretched wave train.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{phase6_frame_sampling.pdf}
+\caption{Phase VI: frame sampling and the stretched wave train.  Top: the wave train $y(u)=0.82\sin\Phi(u)$ of eq.~\eqref{eq:phase}, coloured by local redshift.  Bottom: the proper time $\tau(\eta)$ with the $150$ frame samples $\eta_k=\pi k/149$ (eq.~\eqref{eq:frames}); the poster frames $k=0,37,69,92$ are highlighted.  Right: the sampling data and the clock line.}
+\label{fig:phase6}
+\end{figure}
+
+\section{Numerical checks and reproducibility}\label{sec:checks}
+
+The sequence is closed form, so the checks reduce to verifying the algebra and the numerical evaluation of the formulas.
+
+\paragraph{Redshift derivative.}  Equation~\eqref{eq:redshift} says $1+z=\dd u/\dd\tau$.  Evaluating the derivative of $u_{\rm ret}(\eta)$ from eq.~\eqref{eq:uret} with respect to $\tau(\eta)$ from eq.~\eqref{eq:a-eta} by finite differences (step $10^{-5}$) gives, at $\eta=0$, $0.4$, $0.8$, $1.2$, $1.45$: $1.41421$, $1.77378$, $2.45010$, $4.47730$, $12.40029$, while the closed form $\sqrt2/[1-\tan(\eta/2)]$ gives $1.41421$, $1.77378$, $2.45010$, $4.47730$, $12.40029$; the agreement is to all printed digits.
+
+\paragraph{Advanced time.}  The closed form \eqref{eq:v-eta} satisfies $v(0)=0$ and reproduces eq.~\eqref{eq:v-values}: $v(\pi/2)=2\ln2+2\pi=7.669479668299\ldots$ and $v(\pi)=4\pi-4=8.566370614359\ldots$ in units $M=1$.
+
+\paragraph{Asymptotic constant.}  With $M=1$, eq.~\eqref{eq:asymptotic} predicts $\ln(1+z)-u_{\rm ret}/4\to-1-\pi/2=-2.570796326795\ldots$.  Evaluating at $\eta=\pi/2-10^{-6}$ gives $-2.5707943\ldots$, consistent with the linear correction $2\delta\simeq2\cdot10^{-6}$.
+
+\paragraph{Ray endpoints.}  The trapped rays of Table~\ref{tab:rays} hit $r=0$ at $v_{\rm hit}/M=9.86$, $9.06$, $8.66$, $8.57$, computed from eq.~\eqref{eq:vhit}; the two escaping rays with $\eta_e=0.22$ and $0.50$ reach $r=5.3M$ at $v/M=6.46$ and $9.11$, respectively, while the remaining escaping rays exit the top of the diagram ($v=10.2M$) before reaching $r=5.3M$.
+
+\paragraph{Reproducibility.}  The script \path{results/black_hole_collapse_animation.py} regenerates everything:
+\begin{verbatim}
+python3 results/black_hole_collapse_animation.py
+\end{verbatim}
+writes the $150$ PNG frames to \path{.scratch/bh_frames/}, assembles \path{results/black_hole_collapse.mp4} with \texttt{ffmpeg}, writes \path{results/black_hole_collapse.gif} with \texttt{Pillow}, and writes the four-frame poster \path{results/black_hole_collapse_poster.jpg}.  The script uses no numerical solver: every curve is an evaluation of the closed-form equations collected in Appendix~\ref{app:inventory}.
+
+\pagebreak[4]
+\section{Scope, limitations, and relation to the original solution}\label{sec:scope}
+
+The sequence is the exact Oppenheimer--Snyder solution \cite{OS1939}.  Its assumptions are those of the original model: spherical symmetry, homogeneity, pressurelessness (dust), no rotation, no magnetic fields, no radiation transport, and no quantum or Hawking effects.  The exterior is exactly Schwarzschild by Birkhoff's theorem; the interior is the closed FLRW dust ball; the matching is the standard junction at $\chi=\chi_0$.  The Oppenheimer--Snyder model is known to be unstable to nonspherical perturbations, which lie outside the scope of this sequence.
+
+The rendering adds a few representational choices that are not part of the solution: the $(v,r)$ chart is a particular slicing of the exterior (the animation's vertical axis is the advanced time $v$, not the proper time of any single observer); Panel B is a comoving slice at constant $\eta$, not the apparent image seen by a distant observer at fixed retarded time; the flux law \eqref{eq:flux} assumes constant proper luminosity and isotropic emission; and the wave train \eqref{eq:phase} is an illustrative monochromatic signal whose local wavelength illustrates the redshift.  The surface freezing at $r=2M$ for external observers is encoded in the divergence of $u_{\rm ret}$ and $1+z$ as $\eta\to\pi/2^-$ (eqs.~\eqref{eq:uret}--\eqref{eq:asymptotic}): the sequence in $\eta$ is finite, but its image in retarded time extends to infinity.
+
+\section{Conclusion}\label{sec:summary}
+
+The collapsing sequence is generated by a small closed set of equations.  The interior scale factor and proper time, eqs.~\eqref{eq:a-eta}--\eqref{eq:params}, give the surface trajectory $R(\eta)=2M(1+\cos\eta)$.  The matching eq.~\eqref{eq:matching} fixes the exterior mass; the exterior geodesic eq.~\eqref{eq:E-dotR} and the tortoise/advanced-time definitions \eqref{eq:tortoise-v}--\eqref{eq:v-eta} provide the $(v,r)$ chart.  The event horizon is the interior null ray \eqref{eq:horizon-chi}, mapped to the $(v,r)$ diagram by eqs.~\eqref{eq:glue}--\eqref{eq:horizon-vr}; the singularity and worldtube are eqs.~\eqref{eq:singularity}--\eqref{eq:worldtube}.  Outgoing rays, eqs.~\eqref{eq:null-dvdr}--\eqref{eq:vhit}, supply the light curves, and the redshift \eqref{eq:redshift}, retarded time \eqref{eq:uret}, late-time law \eqref{eq:asymptotic} and flux \eqref{eq:flux} supply the right-hand panel and the wave train \eqref{eq:phase}.  Every frame of the animation is an evaluation of these formulas; Appendix~\ref{app:inventory} lists them all in one place.
+
+The construction is closed form and therefore easy to extend.  Changing the initial compactness (that is, $\chi_0$) or starting the sequence before maximum expansion modifies only the constants in eqs.~\eqref{eq:a-eta}--\eqref{eq:params}; the structure of the horizon and null rays (eqs.~\eqref{eq:horizon-chi}--\eqref{eq:vhit}) and the late-time redshift law \eqref{eq:asymptotic} remain the same, with the e-folding time $4M$ fixed by the final Schwarzschild mass.  Natural further steps are the retarded image and escape-cone analysis at infinity, nonspherical and rotating collapse (where the exterior is no longer Schwarzschild), and coupling the homogeneous background to radiation or Hawking evaporation.  These lie beyond the exact equation-by-equation sequence recorded here, which is intended as a reproducible reference for the companion animation.
+
+\appendix
+
+\section{Closed-form integration of \texorpdfstring{$v(\eta)$}{v(eta)}}\label{app:vint}
+
+Starting from eq.~\eqref{eq:dv-dtau} and $\dd\tau/\dd\eta=2\sqrt2\,M(1+\cos\eta)$,
+\[
+\frac{\dd v}{\dd\eta}=\frac{4M(1+\cos\eta)}{1+\tan(\eta/2)}.
+\]
+With $t=\tan(\eta/2)$, $\dd\eta=2\,\dd t/(1+t^2)$ and $1+\cos\eta=2/(1+t^2)$, so $\dd v=16M\,\dd t/[(1+t^2)^2(1+t)]$.  The partial fraction decomposition is
+\[
+\frac{16}{(1+t^2)^2(1+t)}
+=\frac{4}{1+t}+\frac{4-4t}{1+t^2}+\frac{8-8t}{(1+t^2)^2}.
+\]
+Integrating and using $\int(1+t^2)^{-2}\dd t=t/[2(1+t^2)]+\tfrac12\arctan t$ and $\int t(1+t^2)^{-2}\dd t=-1/[2(1+t^2)]$ gives
+\[
+v(\eta)=M\Bigl[4\ln(1+t)-2\ln(1+t^2)+4\eta+\frac{4(1+t)}{1+t^2}\Bigr]+C,
+\]
+where $4\arctan t=2\eta$ combines with a further $2\eta$ from the $(1+t^2)^{-2}$ term to give $4\eta$.  The initial condition $v(0)=0$ gives $C=-4M$, which is eq.~\eqref{eq:v-eta}.
+
+\section{Inventory of equations used in the sequence}\label{app:inventory}
+
+Table~\ref{tab:inventory} lists every numbered equation of the paper, the phase in which it is used and its role in the animation; in each row both the equation number and the formula are clickable links to the equation.
+
+{\renewcommand{\arraystretch}{0.85}%
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.075\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.475\textwidth}@{}}
+\caption{Inventory of equations used in the collapsing sequence.}\label{tab:inventory}\\
+\toprule
+\rowcolor{softblue}\textbf{\color{navy}Eq.} & \textbf{\color{navy}Content} & \textbf{\color{navy}Role in the sequence / animation}\\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{softblue}\textbf{\color{navy}Eq.} & \textbf{\color{navy}Content} & \textbf{\color{navy}Role in the sequence / animation}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\eqref{eq:interior-metric} & \hyperref[eq:interior-metric]{Interior FLRW line element} & Phases I--IV: Defines the dust-ball geometry (context) \\
+\eqref{eq:friedmann} & \hyperref[eq:friedmann]{Friedmann equation in conformal time} & Phase I: Determines the scale factor (context) \\
+\eqref{eq:a-eta} & \hyperref[eq:a-eta]{$a(\eta)$, $\tau(\eta)$} & Phases I--IV, VI: Surface proper time; Panel B readout; wave-train phase \\
+\eqref{eq:R-eta} & \hyperref[eq:R-eta]{$R(\eta)=2M(1+\cos\eta)$} & Phases I--IV: Surface radius; Panel A worldtube and surface; Panel B disc \\
+\eqref{eq:matching} & \hyperref[eq:matching]{$2M=a_m\sin^3\chi_0$} & Phase I: Matching interior to Schwarzschild mass (context) \\
+\eqref{eq:params} & \hyperref[eq:params]{$\chi_0=\pi/4$, $a_m=4\sqrt2 M$, $R_0=4M$} & Phase I: Fixes the initial data of the sequence \\
+\eqref{eq:schwarzschild} & \hyperref[eq:schwarzschild]{Exterior Schwarzschild line element} & Phases I--II: Exterior geometry (context) \\
+\eqref{eq:E-dotR} & \hyperref[eq:E-dotR]{$E=1/\sqrt2$, $\dd R/\dd\tau$} & Phase II: Surface velocity; used in $v(\eta)$ and $1+z$ \\
+\eqref{eq:tortoise-v} & \hyperref[eq:tortoise-v]{$r_*(r)$, $v=t+r_*$} & Phase II: Defines the advanced time; retarded time \\
+\eqref{eq:EF-metric} & \hyperref[eq:EF-metric]{Schwarzschild in EF coordinates} & Phases II--IV: Coordinates of Panel A \\
+\eqref{eq:dv-dtau} & \hyperref[eq:dv-dtau]{$\dd v/\dd\tau=1/(E-\dot R)$} & Phase II: Integrates to $v(\eta)$ \\
+\eqref{eq:v-eta} & \hyperref[eq:v-eta]{Closed-form $v(\eta)$} & Phases II--IV: Vertical coordinate of Panel A; ray endpoints \\
+\eqref{eq:v-values} & \hyperref[eq:v-values]{Values of $v$ at $\pi/2$, $3\pi/4$, $\pi$} & Phases III--IV: Horizon-crossing height; singularity range \\
+\eqref{eq:conformal-interior} & \hyperref[eq:conformal-interior]{Conformal interior metric} & Phase III: Null lines $\dd\chi=\pm\dd\eta$; Figure~\ref{fig:conformal} \\
+\eqref{eq:horizon-chi} & \hyperref[eq:horizon-chi]{Horizon $\chi=\eta-\pi/4$} & Phase III: Horizon location in comoving coordinates \\
+\eqref{eq:glue} & \hyperref[eq:glue]{Map $(\eta,\chi)\mapsto(v,r)$} & Phases III--IV: Places interior curves in Panel A \\
+\eqref{eq:horizon-vr} & \hyperref[eq:horizon-vr]{$(r_h(\eta),v_h(\eta))$} & Phase III: Dashed horizon curve in Panel A \\
+\eqref{eq:singularity} & \hyperref[eq:singularity]{$r=0$, $v\in[v(3\pi/4),v(\pi)]$} & Phase IV: Dark red singularity segment in Panel A \\
+\eqref{eq:worldtube} & \hyperref[eq:worldtube]{Star worldtube $\cW$} & Phases I--IV: Pale amber fill in Panel A \\
+\eqref{eq:null-dvdr} & \hyperref[eq:null-dvdr]{$\dd v/\dd r=2/f$} & Phases III--IV: Outgoing null-ray equation \\
+\eqref{eq:nullsol} & \hyperref[eq:nullsol]{$v(r)$ for a ray emitted at $(v_e,R_e)$} & Phases III--IV: Teal/crimson rays in Panel A \\
+\eqref{eq:vhit} & \hyperref[eq:vhit]{$v_{\rm hit}$ of a trapped ray} & Phase IV: Endpoint of crimson rays on the singularity \\
+\eqref{eq:u} & \hyperref[eq:u]{$u=t-r_*=v-2r_*$} & Phase V: Retarded time at infinity \\
+\eqref{eq:uret} & \hyperref[eq:uret]{$u_{\rm ret}(\eta)$} & Phase V: Horizontal coordinate of Panel C \\
+\eqref{eq:redshift} & \hyperref[eq:redshift]{$1+z=\sqrt2/[1-\tan(\eta/2)]$} & Phase V: Redshift curve, readouts, wavelet colours \\
+\eqref{eq:asymptotic} & \hyperref[eq:asymptotic]{$1+z\sim e^{-1-\pi/2}e^{u/(4M)}$} & Phase V: Dashed asymptote in Panel C \\
+\eqref{eq:flux} & \hyperref[eq:flux]{$\mathcal F/\mathcal F_0=(1+z)^{-2}$} & Phase V: Flux readout in Panel C \\
+\eqref{eq:frames} & \hyperref[eq:frames]{$\eta_k=\pi k/(N-1)$} & Phase VI: Frame sampling of the animation \\
+\eqref{eq:phase} & \hyperref[eq:phase]{$\Phi(u)$, $y(u)$} & Phases V--VI: Stretched wave train below Panel C \\
+\end{longtable}}
+
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\bibitem{OS1939}
+J.~R. Oppenheimer and H.~Snyder, \emph{On continued gravitational contraction}, Phys.\ Rev.\ \textbf{56} (1939), 455--459, doi:10.1103/PhysRev.56.455.
+
+\bibitem{MTW}
+C.~W. Misner, K.~S. Thorne and J.~A. Wheeler, \emph{Gravitation}, W.~H. Freeman, 1973.
+
+\bibitem{Wald}
+R.~M. Wald, \emph{General Relativity}, University of Chicago Press, 1984.
+
+\bibitem{Poisson}
+E.~Poisson, \emph{A Relativist's Toolkit: The Mathematics of Black-Hole Mechanics}, Cambridge University Press, 2004.
+
+\bibitem{HamiltonLisle2008}
+A.~J.~S. Hamilton and J.~P. Lisle, \emph{The river model of black holes}, Am.\ J.\ Phys.\ \textbf{76} (2008), 519--532, arXiv:gr-qc/0411060.
+
+\bibitem{Weinberg}
+S.~Weinberg, \emph{Gravitation and Cosmology: Principles and Applications of the General Theory of Relativity}, Wiley, 1972.
+
+\bibitem{KerrCompanion}
+M.~Truong, A.~Truong and D.~Smittle, \emph{The Collapsing Sequence of a Rotating Star: An Equation-by-Equation Companion to the Kerr Collapse Animation}, companion volume, source \path{results/kerr_collapse_paper.tex}, 2026.
+
+\bibitem{script}
+M.~Truong, A.~Truong and D.~Smittle, \emph{Black-hole collapse animation}, source \path{results/black_hole_collapse_animation.py}; outputs \path{results/black_hole_collapse.gif}, \path{results/black_hole_collapse.mp4}, \path{results/black_hole_collapse_poster.jpg}, 2026.
+\end{thebibliography}
+
+\end{document}
