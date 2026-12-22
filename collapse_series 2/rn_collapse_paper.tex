@@ -1,0 +1,880 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=2.15cm,top=2.35cm,bottom=2.35cm,headheight=22pt,headsep=8pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\definecolor{navy}{HTML}{1B2A49}
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{amber}{HTML}{B45309}
+\definecolor{slate}{HTML}{4B5563}
+\definecolor{softblue}{HTML}{EEF3F9}
+\definecolor{softteal}{HTML}{ECF7F5}
+\definecolor{softamber}{HTML}{FDF6E7}
+\definecolor{rulegray}{HTML}{CBD5E1}
+
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=amber,linktoc=all]{hyperref}
+
+\graphicspath{{rn_collapse_figures/}{./}}
+\setlength{\parskip}{0.32em}
+\setlength{\emergencystretch}{3em}
+\tolerance=2300
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}\bfseries The Collapsing Sequence of a Charged Star}
+\fancyhead[R]{\small\color{slate}M.~Truong, A.~Truong \& D.~Smittle}
+\fancyfoot[L]{\scriptsize\color{slate}DRAFT --- 20 December 2026}
+\fancyfoot[C]{\color{teal}\rule[-1.5pt]{0.55cm}{0.4pt}\quad{\color{navy}\bfseries\thepage}\quad\color{teal}\rule[-1.5pt]{0.55cm}{0.4pt}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!65!navy}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\color{teal}\rule[-1.5pt]{0.55cm}{0.4pt}\quad{\color{navy}\bfseries\thepage}\quad\color{teal}\rule[-1.5pt]{0.55cm}{0.4pt}}\renewcommand{\headrulewidth}{0pt}}
+
+\titleformat{\section}{\normalfont\Large\bfseries\color{navy}}{\textcolor{amber}{\thesection}}{0.7em}{}[{\color{teal}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{2.0ex plus .5ex minus .2ex}{1.1ex}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{teal}}{\textcolor{amber}{\thesubsection}}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{1.5ex plus .4ex minus .2ex}{0.7ex}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\color{navy!80!teal}}{\textcolor{amber}{\thesubsubsection}}{0.55em}{}
+\titlespacing*{\subsubsection}{0pt}{1.2ex plus .3ex}{0.5ex}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{navy!80!teal}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.1ex plus .2ex}{0.45em}
+
+\newtheoremstyle{kkplain}{0.55em}{0.55em}{\itshape}{}{\bfseries\color{navy}}{.}{0.5em}{}
+\newtheoremstyle{kkdef}{0.55em}{0.55em}{}{}{\bfseries\color{teal}}{.}{0.5em}{}
+\theoremstyle{kkplain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{kkdef}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\renewenvironment{abstract}{%
+\begin{tcolorbox}[enhanced,breakable,colback=softblue,colframe=navy!65,coltitle=white,colbacktitle=navy,fonttitle=\bfseries,title={Abstract},boxrule=0pt,arc=3pt,left=8pt,right=8pt,top=6pt,bottom=6pt,before skip=4pt,after skip=8pt]\footnotesize\setlength{\parskip}{0.28em}%
+}{\end{tcolorbox}}
+\renewcommand{\cfttoctitlefont}{\color{navy}\Large\bfseries}
+\renewcommand{\cftaftertoctitle}{\par\vspace{-2pt}{\color{teal}\rule{\linewidth}{0.8pt}}}
+\renewcommand{\cftsecfont}{\small\color{navy}\bfseries}
+\renewcommand{\cftsecpagefont}{\small\color{navy}\bfseries}
+\renewcommand{\cftsubsecfont}{\footnotesize\color{slate}}
+\renewcommand{\cftsubsecpagefont}{\footnotesize\color{slate}}
+\renewcommand{\cftsecleader}{\color{teal}\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\color{rulegray}\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{1pt}\setlength{\cftbeforesubsecskip}{0pt}\setlength{\cftsubsecindent}{1.4em}\setlength{\cftsubsecnumwidth}{2.2em}
+
+\captionsetup{font=small,labelfont={bf,color=navy},labelsep=quad}
+\captionsetup[table]{position=top,skip=4pt}
+\captionsetup[figure]{position=bottom,skip=4pt}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+
+\title{\bfseries The Collapsing Sequence of a Charged Star: An Equation-by-Equation Companion to the Reissner--Nordstr\"om Collapse Animation}
+\author{M. Truong \and A. Truong \and D. Smittle}
+\date{20 December 2026 --- \textbf{DRAFT}}
+
+\begin{document}
+\providecommand{\theHpage}{\arabic{page}}
+\renewcommand{\theHpage}{title.\arabic{page}}
+\hypersetup{pageanchor=false}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-7.3cm]current page.north east);
+  \fill[teal] ([yshift=-7.3cm]current page.north west) rectangle ([yshift=-7.48cm]current page.north east);
+  \fill[amber] ([yshift=-7.48cm]current page.north west) rectangle ([yshift=-7.55cm]current page.north east);
+  \foreach \r in {2.2,3.2,4.2} \draw[white,opacity=0.055,line width=1.4pt] ([xshift=15.9cm,yshift=-3.65cm]current page.north west) circle (\r);
+\end{tikzpicture}
+\vspace*{-1.85cm}
+{\color{white}\small\bfseries\MakeUppercase{Open Math OS Monograph Series}\par}
+\vspace{1.35cm}
+{\color{white}\Huge\bfseries The Collapsing Sequence\\[2pt] of a Charged Star\par}
+\vspace{0.45cm}
+{\color{white}\Large An equation-by-equation companion\\[2pt] to the Reissner--Nordstr\"om collapse animation\par}
+\vspace{1.95cm}
+{\color{navy}\LARGE M. Truong \quad\textbullet\quad A. Truong \quad\textbullet\quad D. Smittle\par}
+\vspace{0.45cm}
+{\color{slate}\large 20 December 2026 \quad\textbullet\quad\textsc{Draft}\par}
+\vspace{0.85cm}
+\begin{tcolorbox}[enhanced,colback=softblue,colframe=navy!55,boxrule=0.6pt,arc=4pt,left=12pt,right=12pt,top=9pt,bottom=9pt,title={\bfseries Scope and main themes},coltitle=white,colbacktitle=navy,fonttitle=\bfseries]
+\small
+\begin{itemize}[leftmargin=1.35em,itemsep=3pt,topsep=2pt]
+\item The collapsing sequence: a charged thin dust shell of initial radius $R_0=4M$ collapses from rest to a Reissner--Nordstr\"om black hole with $M=1$ and $Q/M=0.8$, parametrized by the clock $\eta\in[0,\pi]$.
+\item Every equation used in the animation: the Reissner--Nordstr\"om metric and electric field, horizons $r_\pm=1.6M,\,0.4M$, thermodynamics and photon sphere, ingoing Eddington--Finkelstein chart, Israel junction conditions, the closed-form thin-shell trajectory, escaping and trapped null rays, redshift, late-time exponential law and wave train.
+\item A panel-by-panel dictionary linking each visual element of the animation to the equation(s) that generate it, with numerical checks, reproducibility notes, and a clickable inventory of all 26 numbered equations.
+\end{itemize}
+\end{tcolorbox}
+\vfill
+\begin{minipage}{0.92\linewidth}
+\centering\scriptsize\color{slate}
+Companion files: \path{results/rn_collapse.gif} (animation), \path{results/rn_collapse.mp4} (movie), \path{results/rn_collapse_poster.jpg} (four-frame poster), \path{results/rn_collapse_animation.py} (source).\\[2pt]
+Typeset with \LaTeX\ (\textsf{pdflatex}), \textsf{lmodern}, \textsf{microtype}, \textsf{tcolorbox} and \textsf{TikZ}.
+\end{minipage}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\providecommand{\theHpage}{\arabic{page}}
+\pagenumbering{roman}
+\renewcommand{\theHpage}{front.\arabic{page}}
+
+\begin{abstract}
+We record the sequence of equations used to generate the animation of a charged star collapsing to a Reissner--Nordstr\"om black hole. Working in units $G=c=1$ with mass $M=1$ and charge $Q/M=0.8$, we derive the Reissner--Nordstr\"om metric $f(r)=1-2M/r+Q^2/r^2$, the horizons $r_\pm=1.6M,\,0.4M$, the surface gravity $\kappa=(r_+-r_-)/(2r_+^2)=0.234375/M$, the area $A=4\pi r_+^2=3.2\pi M^2$, the potential $\Phi_H=Q/r_+=0.5$, the photon sphere $r_{\rm ph}=2.485M$, the tortoise coordinate and the ingoing Eddington--Finkelstein chart. The collapsing star is an exact charged thin dust shell: Minkowski interior, Reissner--Nordstr\"om exterior, Israel junction $\sqrt{1+\dot R^2}-\sqrt{f(R)+\dot R^2}=m/R$ with rest mass $m=1.06061M$ fixed by the initial condition $R(0)=R_0=4M$. The trajectory has the closed form $R(\eta)=c_0+d_0\cos(\eta_{\rm end}\eta/\pi)$, $\tau(\eta)=(c_0x+d_0\sin x)/\sqrt{1-A^2}$ with $x=\eta_{\rm end}\eta/\pi$; the shell crosses the outer horizon at $\eta_+=1.94791$, the inner horizon at $\eta_-=2.70970$, and reaches $R=0$ at $\eta=\pi$. Outgoing radial null rays are integrated in the ingoing chart, the surface redshift is $1+z=(\sqrt{f+\dot R^2}+\dot R)^{-1}$, the retarded time obeys $\dd u_{\rm ret}/\dd\tau=1+z$, the late-time law is $1+z\sim 0.0025537\,e^{\kappa u_{\rm ret}}$, and the animation samples the sequence into 150 frames. Each equation is numbered and its role stated; appendices collect closed-form checks and a clickable inventory.
+\end{abstract}
+
+\tableofcontents
+
+\clearpage
+\pagenumbering{arabic}
+\renewcommand{\theHpage}{page.\arabic{page}}
+
+\section{Introduction}\label{sec:intro}
+
+The animation \path{results/rn_collapse.gif} (and its movie version \path{results/rn_collapse.mp4}) shows a charged star collapsing into a Reissner--Nordstr\"om black hole. The exterior geometry is the exact electrovacuum Reissner--Nordstr\"om solution \cite{Reissner1916,Nordstrom1918} with mass $M$ and charge $Q$, in units $G=c=1$ with $M=1$ and $Q/M=0.8$; the collapsing matter is an exact thin charged dust shell \cite{Israel1966,Kuchar1968,Poisson}, with Minkowski interior and Reissner--Nordstr\"om exterior, so unlike the rotating companion volume \cite{KerrCompanion} no part of the dynamics is modeled. The non-rotating neutral companion volume \cite{OSCompanion} treats the Oppenheimer--Snyder collapse \cite{OS1939} to Schwarzschild in the same equation-by-equation format, and the present volume is its charged generalization.
+
+The Reissner--Nordstr\"om solution is the unique static, spherically symmetric, asymptotically flat electrovacuum black hole. Its geometry differs from Schwarzschild in two decisive ways: the electromagnetic field $F_{tr}=Q/r^2$ contributes to the stress-energy and splits the horizon into an outer horizon $r_+$ and an inner (Cauchy) horizon $r_-$, and the central singularity at $r=0$ is timelike rather than spacelike. For $|Q|<M$ both horizons are present; at $|Q|=M$ they coincide and the solution is extremal; for $|Q|>M$ the singularity is naked. The animation works in the subextremal regime $Q/M=0.8$, where $r_+=1.6M$, $r_-=0.4M$, and the surface gravity $\kappa=0.234375/M$ sets the late-time redshift law. The thin-shell model is the standard exact spherical collapse model for a charged black hole: the shell carries the charge $Q$ and rest mass $m$, the interior is flat, and the junction conditions determine its trajectory from the initial radius $R_0=4M$.
+
+The purpose of this paper is to \emph{document the collapsing sequence equation by equation}: to list every equation that enters the construction of the frames, to explain what each equation is used for in the animation, and to collect the numerical constants needed to reproduce it. The presentation follows the two companion volumes \cite{OSCompanion,KerrCompanion}: each section derives one layer of the geometry (metric, horizons, junction conditions, trajectory, rays, redshift), Section~\ref{sec:animation} maps them onto the three panels, Section~\ref{sec:equations} walks through the equations phase by phase, and Appendix~\ref{app:inventory} collects all of them in a clickable inventory.
+
+\subsection{The sequence at a glance}\label{sec:glance}
+
+A single dimensionless clock parameter $\eta$ runs through the sequence: $\eta=0$ is the initial charged shell at rest, $\eta=\eta_+=1.94791$ is the moment the shell crosses the outer horizon $r_+=1.6M$, $\eta=\eta_-=2.70970$ is the moment it crosses the inner horizon $r_-=0.4M$, and $\eta=\pi$ is the final collapse to $R=0$. It is convenient to divide the history into four dynamical phases: Phase~I at $\eta=0$ is the initial configuration; Phase~II, $0<\eta\le\eta_+$, is the infall up to the outer horizon; Phase~III, $\eta_+\le\eta\le\eta_-$, is the passage between the two horizons; and Phase~IV, $\eta_-<\eta\le\pi$, is the final approach to the singularity. Two further phases describe how the sequence is presented: Phase~V is what an observer at infinity measures (the redshift $1+z$ and the stretched wave train as functions of retarded time), and Phase~VI is the sampling of the history into 150 animation frames. Section~\ref{sec:equations} follows the equations through all six phases. Table~\ref{tab:milestones} lists the milestones together with the values of the shell radius $R$, proper time $\tau$, advanced time $v$ and surface redshift $1+z$; the equations defining each quantity are given in the sections indicated.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4.2pt}
+\renewcommand{\arraystretch}{1.06}
+\rowcolors{2}{white}{softblue!45}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\rowcolor{softblue}\textbf{\color{navy}Milestone} & \textbf{\color{navy}$\eta$} & \textbf{\color{navy}$R/M$} & \textbf{\color{navy}$\tau/M$} & \textbf{\color{navy}$v/M$} & \textbf{\color{navy}$1+z$}\\
+\midrule
+Initial charged shell (at rest) & $0$ & $4$ & $0$ & $0$ & $1.361$\\
+Outer horizon crossed & $\eta_+=1.94791$ & $1.6$ & $16.214$ & $19.748$ & $\infty$\\
+Inner horizon crossed & $\eta_-=2.70970$ & $0.4$ & $18.176$ & $22.050$ & ---\\
+Singularity & $\pi$ & $0$ & $18.382$ & $22.104$ & ---\\
+\bottomrule
+\end{tabular}
+\caption{Milestones of the charged thin-shell collapse.  Here $M=1$, $Q/M=0.8$, $r_+=1.6M$, $r_-=0.4M$, $\kappa=0.234375/M$.  The columns are given by eqs.~\eqref{eq:rn-clock}--\eqref{eq:rn-milestones} and \eqref{eq:rn-z}; $v$ is the advanced time of the ingoing Eddington--Finkelstein chart.  The entry $1+z=\infty$ at $\eta=\eta_+$ is the limit $R\to r_+^+$: light emitted by the shell is infinitely redshifted at the outer horizon, and for $R\le r_+$ no signal reaches infinity.}
+\label{tab:milestones}
+\end{table}
+
+Figure~\ref{fig:frames} shows four frames of the animation at $\eta=0$, $0.949$, $1.940$ and $2.530$ (frames $k=0,45,92,120$ of the $N=150$ sequence, eq.~\eqref{eq:frames}). Each frame contains three panels: the spacetime diagram in ingoing Eddington--Finkelstein coordinates (left), the spatial slice (centre), and the redshift curve with a stretched wave train (right). The sequence is described in detail in Section~\ref{sec:animation}.
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[b]{0.492\linewidth}
+\centering\includegraphics[width=\linewidth]{frame_eta0000.png}
+\caption{$\eta=0$ (frame $k=0$)}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.492\linewidth}
+\centering\includegraphics[width=\linewidth]{frame_eta0949.png}
+\caption{$\eta=0.949$ (frame $k=45$)}
+\end{subfigure}\\[2pt]
+\begin{subfigure}[b]{0.492\linewidth}
+\centering\includegraphics[width=\linewidth]{frame_eta1940.png}
+\caption{$\eta=1.940$ (frame $k=92$)}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.492\linewidth}
+\centering\includegraphics[width=\linewidth]{frame_eta2530.png}
+\caption{$\eta=2.530$ (frame $k=120$)}
+\end{subfigure}
+\caption{Four frames of the Reissner--Nordstr\"om collapse animation.  Left: ingoing Eddington--Finkelstein diagram with the star worldtube (pale amber), shell worldline (amber), outer horizon $r_+$ (dashed navy), inner horizon $r_-$ (dash-dot teal), timelike singularity (dark red) and escaping/trapped radial null rays.  Centre: spatial slice with the charged star disc, surface charges, electric-field arrows, horizon circles, wavelets and readouts.  Right: redshift $1+z$ versus retarded time $u_{\rm ret}$ with its late-time exponential asymptote and a stretched wave train.}
+\label{fig:frames}
+\end{figure}
+
+\subsection{Conventions and notation}\label{sec:conv}
+
+We use units $G=c=1$ and signature $(-+++)$.  The mass $M$ and charge $Q$ are fixed; in the numerical evaluation we set $M=1$ and $Q=0.8$, so that $r_+=1.6$ and $r_-=0.4$, and we restore $M$ where useful.  A dot denotes a derivative with respect to the shell proper time $\tau$.  The exterior metric is written in Schwarzschild-like coordinates $(t,r,\theta,\phi)$ and in ingoing Eddington--Finkelstein coordinates $(v,r,\theta,\phi)$ with $v=t+r_*(r)$.  The shell radius is $R(\tau)$ (equivalently $R(\eta)$), the shell rest mass is $m$, and the shell charge is $Q$.  The clock $\eta\in[0,\pi]$ is a rescaled proper-time parameter, not a Boyer--Lindquist-like angle; it is chosen so that $\eta=0$ is the initial configuration and $\eta=\pi$ is the singularity.  The quantity $1+z$ is a frequency ratio: a photon of energy $E$ at infinity emitted locally with energy $E_{\rm em}$ has $1+z=E_{\rm em}/E$.
+
+\section{The Reissner--Nordstr\"om metric}\label{sec:metric}
+
+In Schwarzschild-like coordinates $(t,r,\theta,\phi)$ and units $G=c=1$, the Reissner--Nordstr\"om line element \cite{Reissner1916,Nordstrom1918,MTW,Wald} is
+\begin{equation}\label{eq:rn-metric}
+\dd s^2=-f(r)\,\dd t^2+\frac{\dd r^2}{f(r)}+r^2\dd\Omega^2,\qquad
+f(r)=1-\frac{2M}{r}+\frac{Q^2}{r^2},
+\end{equation}
+where $d\Omega^2=\dd\theta^2+\sin^2\theta\,\dd\phi^2$ is the unit 2-sphere line element, $M$ is the ADM mass and $Q$ the electric charge.  The metric is static, spherically symmetric and asymptotically flat; it solves the Einstein--Maxwell equations with the purely electric field of eq.~\eqref{eq:rn-em} below.  At $Q=0$ eq.~\eqref{eq:rn-metric} reduces to the Schwarzschild metric of the companion volume \cite{OSCompanion}; at $Q=M$ it is extremal; for $|Q|>M$ the metric has no horizon and the central singularity is naked.
+
+The electromagnetic field of the solution is purely electric in the static frame,
+\begin{equation}\label{eq:rn-em}
+F_{tr}=\frac{Q}{r^2},\qquad A_t=-\frac{Q}{r},\qquad
+E_r=\frac{Q}{r^2},
+\end{equation}
+with stress-energy $T_{\mu\nu}=(1/4\pi)(F_{\mu\alpha}F_\nu{}^\alpha-\tfrac14 g_{\mu\nu}F_{\alpha\beta}F^{\alpha\beta})$ and $8\pi T_{\mu\nu}$ acting as the source of the geometry.  The charge is carried entirely by the shell in the collapse model of Section~\ref{sec:model}: outside the shell the field is eq.~\eqref{eq:rn-em}, inside the shell it vanishes because the interior is Minkowski.  The electric potential at the horizon is
+\[
+\Phi_H=A_t\big|_{\text{horizon}}-A_t(\infty)=\frac{Q}{r_+},
+\]
+which equals $0.5$ for $M=1$, $Q=0.8$.
+
+\section{Horizons, thermodynamics, and the photon sphere}\label{sec:horizons}
+
+The horizons are the roots of $f(r)=0$, i.e.\ $r^2-2Mr+Q^2=0$:
+\begin{equation}\label{eq:rn-horizons}
+r_\pm=M\pm\sqrt{M^2-Q^2},\qquad |Q|\le M .
+\end{equation}
+For $M=1$ and $Q=0.8$ this gives $r_+=1.6$ and $r_-=0.4$; at extremality $Q=M$ the two roots coincide at $r_+=r_-=M$.  The surface gravity, horizon area, Hawking temperature and horizon potential are \cite{BCH1973}
+\begin{equation}\label{eq:rn-thermo}
+\kappa=\frac{r_+-r_-}{2r_+^2}=\frac{\sqrt{M^2-Q^2}}{r_+^2},\qquad
+A=4\pi r_+^2,\qquad
+T_H=\frac{\kappa}{2\pi},\qquad
+\Phi_H=\frac{Q}{r_+}.
+\end{equation}
+For $M=1$, $Q=0.8$: $\kappa=0.6/2.56=0.234375/M$, $A=10.24\pi M^2=32.1699 M^2$, $T_H=0.037302/M$, and $\Phi_H=0.5$.  The Smarr relation
+\begin{equation}\label{eq:rn-smarr}
+M=\frac{\kappa A}{4\pi}+\Phi_H Q
+\end{equation}
+holds identically: $\kappa A/(4\pi)=(r_+-r_-)/2=\sqrt{M^2-Q^2}=0.6M$ and $\Phi_H Q=Q^2/r_+=0.4M$, summing to $M$.  These identities are the charged counterparts of eqs.~(8)--(9) of the Schwarzschild volume; the horizon is now two surfaces, and the inner horizon at $r_-$ is a Cauchy horizon.
+
+The photon sphere of the Reissner--Nordstr\"om metric is the equatorial circular null orbit \cite{Chandrasekhar1983,Poisson}.  Solving the null radial equation $\dd r/\dd\lambda$ with a circular orbit gives
+\begin{equation}\label{eq:rn-photon}
+r_{\rm ph}=\frac{3M+\sqrt{9M^2-8Q^2}}{2},
+\end{equation}
+which for $M=1$, $Q=0.8$ is $r_{\rm ph}=2.48489M$, between the outer horizon $1.6M$ and the initial shell radius $4M$.  It is not drawn in the animation; it records the scale of the photon region and the impact parameter of the critical orbit.
+
+Figure~\ref{fig:geometry} collects the geometry and the collapse history in one ingoing Eddington--Finkelstein diagram: the pale amber region is the star worldtube $0\le r\le R(v)$, the amber curve is the shell, the dashed navy line is the outer horizon $r_+$, the dash-dot teal line is the inner horizon $r_-$, the dark red segment at $r=0$ is the timelike singularity formed when the shell arrives, and the teal and crimson curves are escaping and trapped radial null rays.  Table~\ref{tab:values} lists numerical values of the model at sample values of $\eta$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{rn_geometry.pdf}
+\caption{Reissner--Nordstr\"om geometry and the collapse clock.  Left: ingoing Eddington--Finkelstein diagram $(v,r)$ with the star worldtube (pale amber), shell worldline (amber), outer horizon $r_+$ (dashed navy), inner horizon $r_-$ (dash-dot teal), timelike singularity at $r=0$ (dark red), escaping rays (teal) and trapped rays (crimson), from eqs.~\eqref{eq:rn-tortoise}--\eqref{eq:rn-null}.  Right: the Reissner--Nordstr\"om data of eqs.~\eqref{eq:rn-metric}--\eqref{eq:rn-smarr} and the clock line $\eta\in[0,\pi]$ with the four dynamical phases marked at $0$, $\eta_+$, $\eta_-$ and $\pi$.}
+\label{fig:geometry}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4.0pt}
+\renewcommand{\arraystretch}{1.06}
+\rowcolors{2}{white}{softblue!40}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+\rowcolor{softblue}\textbf{\color{navy}$\eta$} & \textbf{\color{navy}$R/M$} & \textbf{\color{navy}$\tau/M$} & \textbf{\color{navy}$v/M$} & \textbf{\color{navy}$1+z$} & \textbf{\color{navy}regime}\\
+\midrule
+$0$ & $4.000$ & $0.000$ & $0.000$ & $1.361$ & outside outer horizon \\
+$\pi/4$ & $3.515$ & $8.063$ & $10.271$ & $1.723$ & outside outer horizon \\
+$\pi/2$ & $2.289$ & $14.251$ & $17.482$ & $3.521$ & outside outer horizon \\
+$3\pi/4$ & $0.899$ & $17.571$ & $21.474$ & --- & between horizons \\
+$1.2$ & $2.929$ & $11.656$ & $14.503$ & $2.206$ & outside outer horizon \\
+$1.5$ & $2.416$ & $13.805$ & $16.972$ & $3.102$ & outside outer horizon \\
+$1.8$ & $1.870$ & $15.527$ & $18.946$ & $7.617$ & outside outer horizon \\
+$\eta_+=1.94791$ & $1.600$ & $16.214$ & $19.748$ & $\infty$ & outer horizon \\
+$2.3$ & $0.990$ & $17.429$ & $21.270$ & --- & between horizons \\
+$\eta_-=2.70970$ & $0.400$ & $18.176$ & $22.050$ & --- & inner horizon \\
+$2.9$ & $0.192$ & $18.324$ & $22.098$ & --- & inside inner horizon \\
+$\pi$ & $0.000$ & $18.382$ & $22.104$ & --- & singularity \\
+\bottomrule
+\end{tabular}
+\caption{Values of the charged thin-shell collapse at sample values of $\eta$ (units $M=1$, $Q/M=0.8$).  Columns: shell radius $R(\eta)$ and proper time $\tau(\eta)$ from eq.~\eqref{eq:rn-clock}, advanced time $v(\eta)$ from eq.~\eqref{eq:rn-dvdtau}, surface redshift $1+z$ from eq.~\eqref{eq:rn-z}, and dynamical regime.  Entries marked --- lie inside the outer horizon, where no signal reaches infinity.}
+\label{tab:values}
+\end{table}
+
+\section{Ingoing Eddington--Finkelstein coordinates and null rays}\label{sec:ef}
+
+The Schwarzschild-like coordinate $t$ diverges at the outer horizon, so the animation draws the spacetime diagram in ingoing Eddington--Finkelstein coordinates.  Define the tortoise coordinate
+\begin{equation}\label{eq:rn-tortoise}
+r_*(r)=r+\frac{r_+^2}{r_+-r_-}\ln|r-r_+|-\frac{r_-^2}{r_+-r_-}\ln|r-r_-|,
+\qquad \frac{\dd r_*}{\dd r}=\frac{1}{f(r)},
+\end{equation}
+and set
+\begin{equation}\label{eq:rn-ef}
+v=t+r_*(r),\qquad
+\dd s^2=-f(r)\,\dd v^2+2\,\dd v\,\dd r+r^2\dd\Omega^2 .
+\end{equation}
+The metric \eqref{eq:rn-ef} is regular at $r=r_+$ (and at $r=r_-$ in the coordinate expression), which is why the advanced time $v$ is the vertical axis of Panel~A.  For $Q=0$ the tortoise coordinate reduces to $r_*=r+2M\ln|r/2M-1|$, the expression of the Schwarzschild companion \cite{OSCompanion}.
+
+Radial null rays satisfy $\dd s^2=0$ in eq.~\eqref{eq:rn-ef}, so
+\begin{equation}\label{eq:rn-null}
+\frac{\dd v}{\dd r}=\frac{2}{f(r)}\quad(\text{outgoing}),\qquad
+v=\text{const}\quad(\text{ingoing}).
+\end{equation}
+An outgoing ray emitted from the shell at $(v_e,R_e)$ follows
+\[
+v(r)=v_e+\int_{R_e}^{r}\frac{2\,\dd r'}{f(r')}.
+\]
+For $R_e>r_+$ the ray escapes to $r\to\infty$ (teal curves in Panel~A); as $R_e\to r_+^+$ it hugs the outer horizon.  For $R_e<r_+$ the ray is trapped: $r$ decreases, and in the ingoing chart the ray approaches the inner horizon $r=r_-$ as $v\to\infty$ (crimson curves in Panel~A).  The rays drawn in the animation are listed in Table~\ref{tab:rays}: six escaping rays emitted at $\eta_e<\eta_+$ and four trapped rays emitted at $\eta_e>\eta_+$.  Table~\ref{tab:rays} records their emission events; the curves are obtained by direct quadrature of eq.~\eqref{eq:rn-null}.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.03}
+\rowcolors{2}{white}{softblue!40}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\rowcolor{softblue}\textbf{\color{navy}Fate} & \textbf{\color{navy}$\eta_e$} & \textbf{\color{navy}$R_e/M$} & \textbf{\color{navy}$v_e/M$} & \textbf{\color{navy}endpoint}\\
+\midrule
+escaping & $0.25,\ 0.55,\ 0.85$ & $3.949,\ 3.757,\ 3.436$ & $3.540,\ 7.472,\ 10.991$ & $r\to\infty$, $v\to\infty$\\
+escaping & $1.15,\ 1.35,\ 1.48$ & $3.009,\ 2.679,\ 2.452$ & $14.042,\ 15.801,\ 16.823$ & $r\to\infty$, $v\to\infty$\\
+\midrule
+trapped & $2.05,\ 2.30,\ 2.55,\ 2.75$ & $1.417,\ 0.990,\ 0.609,\ 0.352$ & $20.241,\ 21.270,\ 21.919,\ 22.067$ & $r\to r_-$ as $v\to\infty$\\
+\bottomrule
+\end{tabular}
+\caption{Emission events of the radial null rays drawn in Panel~A of the animation (eqs.~\eqref{eq:rn-null} and \eqref{eq:rn-clock}).  Escaping rays are emitted at $\eta_e<\eta_+$; trapped rays at $\eta_e>\eta_+$ and approach the inner horizon $r_-$ as $v\to\infty$ in the ingoing Eddington--Finkelstein chart.  All rays are emitted from the shell $R(\eta_e)$ with advanced time $v(\eta_e)$.}
+\label{tab:rays}
+\end{table}
+
+\section{The charged thin-shell collapse model}\label{sec:model}
+
+The collapsing star is modeled as an exact spherical thin shell of charged dust \cite{Israel1966,Kuchar1968,Poisson}: the interior is flat Minkowski spacetime, the exterior is the Reissner--Nordstr\"om metric \eqref{eq:rn-metric} with mass $M$ and charge $Q$, and the shell itself carries rest mass $m$ and charge $Q$ with surface energy density $\sigma=m/(4\pi R^2)$ and zero pressure.  The Israel junction conditions give the equation of motion
+\begin{equation}\label{eq:israel}
+\sqrt{1+\dot R^2}-\sqrt{f(R)+\dot R^2}=\frac{m}{R},\qquad \dot R\equiv\frac{\dd R}{\dd\tau},
+\end{equation}
+where $\tau$ is the proper time of the shell.  Squaring and rearranging gives the conserved energy
+\begin{equation}\label{eq:shell-energy}
+M=m\sqrt{1+\dot R^2}-\frac{m^2}{2R}+\frac{Q^2}{2R},
+\end{equation}
+which is the thin-shell analog of the ADM mass: the first term is the shell rest energy, $-m^2/(2R)$ is the gravitational binding energy and $+Q^2/(2R)$ is the electrostatic self-energy.  Requiring the shell to start from rest, $\dot R=0$ at $R=R_0=4M$, fixes the rest mass through eq.~\eqref{eq:israel},
+\begin{equation}\label{eq:shell-m}
+m=R_0\bigl(1-\sqrt{f(R_0)}\bigr),\qquad
+f(R_0)=1-\frac{2M}{R_0}+\frac{Q^2}{R_0^2}=0.54,
+\end{equation}
+so $m=4(1-\sqrt{0.54})M=1.060612M$ for $M=1$, $Q=0.8$.  Equation~\eqref{eq:shell-energy} can be solved for the velocity,
+\begin{equation}\label{eq:shell-rdot}
+\dot R^2=(1-A^2)\frac{(R_0-R)(R-R_2)}{R^2},\qquad
+A=\frac{M}{m},\quad
+B=\frac{m^2-Q^2}{2m},\quad
+R_2=-\frac{B}{1+A},
+\end{equation}
+with $A=0.942852$, $B=0.228594M$, $R_2=-0.117659M$ and $1-A^2=0.111031$.  The turning point at $R=R_0$ and the negative second root $R_2$ make the motion a cycloid-like collapse: for $0\le R\le R_0$ the right-hand side is non-negative, so the shell falls monotonically to $R=0$ in finite proper time.
+
+The trajectory is elementary.  Writing $R=c_0+d_0\cos x$ with $c_0=(R_0+R_2)/2$ and $d_0=(R_0-R_2)/2$, the integral $\dd\tau=\dd R/|\dot R|$ gives the closed-form clock
+\begin{equation}\label{eq:rn-clock}
+\begin{gathered}
+c_0=\frac{R_0+R_2}{2},\quad d_0=\frac{R_0-R_2}{2},\quad
+\eta_{\rm end}=\arccos\Bigl(-\frac{c_0}{d_0}\Bigr),\quad
+x=\frac{\eta_{\rm end}\,\eta}{\pi},\\
+R(\eta)=c_0+d_0\cos x,\qquad
+\tau(\eta)=\frac{c_0x+d_0\sin x}{\sqrt{1-A^2}},
+\end{gathered}
+\end{equation}
+where $\eta\in[0,\pi]$ is the animation clock, rescaled so that $\eta=0$ is the initial configuration and $\eta=\pi$ is $R=0$.  The constants are $c_0=1.941171M$, $d_0=2.058829M$, $\eta_{\rm end}=2.801883$ and $\tau(\pi)=18.381524M$.  The shell crosses the two horizons when $R(\eta_\pm)=r_\pm$, which gives the milestone clock values
+\begin{equation}\label{eq:rn-milestones}
+\eta_+=\frac{\pi}{\eta_{\rm end}}\arccos\frac{r_+-c_0}{d_0}=1.947908,\qquad
+\eta_-=\frac{\pi}{\eta_{\rm end}}\arccos\frac{r_--c_0}{d_0}=2.709701,\qquad
+\eta_{\rm sing}=\pi .
+\end{equation}
+The proper-time velocity along the trajectory is
+\begin{equation}\label{eq:rn-rdot-tau}
+\dot R(\eta)=\frac{\dd R}{\dd\tau}=-\frac{d_0\sqrt{1-A^2}\,\sin x}{R(\eta)},
+\end{equation}
+which vanishes at $\eta=0$, equals $-0.4229$ at the outer horizon and diverges as $\eta\to\pi$.  The four dynamical phases of Section~\ref{sec:glance} are: Phase~I at $\eta=0$; Phase~II, $0<\eta\le\eta_+$; Phase~III, $\eta_+\le\eta\le\eta_-$; and Phase~IV, $\eta_-<\eta\le\pi$.  The model is exact and contains no numerical solver: every quantity above is a closed-form evaluation, and the advanced time $v(\eta)$ used in the frames is obtained by quadrature of eq.~\eqref{eq:rn-dvdtau} below.
+
+\section{Redshift, retarded time, and the wave train}\label{sec:redshift}
+
+An observer on the shell has the four-velocity $u^\mu=(u^t,\dot R,0,0)$ in the exterior Reissner--Nordstr\"om coordinates, normalized by $g_{\mu\nu}u^\mu u^\nu=-1$:
+\begin{equation}\label{eq:rn-4vel}
+u^t=\frac{\sqrt{f(R)+\dot R^2}}{f(R)},\qquad u^r=\dot R .
+\end{equation}
+For a radial outgoing photon of energy $E$ at infinity the four-momentum is $p_\mu=(-E,E/f,0,0)$, so the energy measured by the shell is $E_{\rm em}=-p_\mu u^\mu=E\,u^t-(E/f)u^r$ and the redshift is
+\begin{equation}\label{eq:rn-z}
+1+z=\frac{E_{\rm em}}{E}=u^t-\frac{\dot R}{f(R)}
+=\frac{\sqrt{f(R)+\dot R^2}-\dot R}{f(R)}
+=\frac{1}{\sqrt{f(R)+\dot R^2}+\dot R}.
+\end{equation}
+At $\eta=0$ the shell is at rest and $1+z=1/\sqrt{f(R_0)}=1.3608$, the static gravitational redshift of a shell at $R_0=4M$; as the shell approaches the outer horizon $f\to0$ with $\dot R<0$, $1+z\approx -2\dot R/f\to\infty$.  The advanced time along the shell satisfies, by the same algebra with opposite sign,
+\begin{equation}\label{eq:rn-dvdtau}
+\frac{\dd v}{\dd\tau}=u^t+\frac{\dot R}{f(R)}
+=\frac{1}{\sqrt{f(R)+\dot R^2}-\dot R},
+\end{equation}
+which is finite at both horizons; its integral $v(\eta)=\int_0^\eta(\dd v/\dd\tau)(\dd\tau/\dd\eta')\,\dd\eta'$ is the curve drawn in Panel~A.
+
+The retarded time at infinity is $u_{\rm ret}=v-2r_*(R)$; differentiating along the shell and using eqs.~\eqref{eq:rn-z}--\eqref{eq:rn-dvdtau} gives
+\begin{equation}\label{eq:rn-uret}
+\frac{\dd u_{\rm ret}}{\dd\tau}=1+z,\qquad
+u_{\rm ret}(\eta)=\int_0^\eta\bigl(1+z(\eta')\bigr)\frac{\dd\tau}{\dd\eta'}\,\dd\eta' ,
+\end{equation}
+with the normalization $u_{\rm ret}(0)=0$.  Near the outer horizon the integrand diverges logarithmically, so $u_{\rm ret}\to\infty$ as $\eta\to\eta_+$: the shell appears frozen at $r_+$ to a distant observer.  The late-time behaviour is exponential,
+\begin{equation}\label{eq:rn-asym}
+1+z\sim C\,e^{\kappa u_{\rm ret}},\qquad
+C=0.0025537,\qquad
+\kappa=0.234375/M=\frac{r_+-r_-}{2r_+^2},
+\end{equation}
+with $1/\kappa=4.2667M$ the e-folding time; $C$ is fixed numerically by evaluating $1+z$ at $\eta=\eta_+-10^{-4}\eta_+$ and exponentiating.  This is the Reissner--Nordstr\"om analog of the law $1+z\sim e^{-1-\pi/2}e^{u/4M}$ of the Schwarzschild volume \cite{OSCompanion}, with the same e-folding time set by the surface gravity.  If the shell emits a monochromatic signal of angular frequency $\omega_{\rm em}=4\pi/M$ in its rest frame, the received phase and stretched wave train are
+\begin{equation}\label{eq:rn-wave}
+\Phi(u)=\omega_{\rm em}\,\tau\bigl(\eta(u)\bigr),\qquad
+y(u)=0.82\,\sin\Phi(u),
+\end{equation}
+where $\eta(u)$ is the inverse of $u_{\rm ret}(\eta)$ on $[0,\eta_+)$ and $0.82$ is a display amplitude.  Because $\dd\Phi/\dd u=\omega_{\rm em}/(1+z)$, the local wavelength stretches by $1+z$, which is why the strip of Panel~C lengthens and shifts from blue to crimson as $u$ increases.  Figure~\ref{fig:functions} shows the redshift curve, its asymptote and the wave train.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{rn_functions.pdf}
+\caption{Observables at infinity and the wave train.  Top: the shell redshift $1+z$ of eq.~\eqref{eq:rn-z} versus retarded time $u_{\rm ret}$ from eq.~\eqref{eq:rn-uret} on a logarithmic scale, with the late-time asymptote $1+z\simeq 0.0025537\,e^{\kappa u_{\rm ret}}$ of eq.~\eqref{eq:rn-asym} dashed.  Bottom: the stretched wave train $y(u)=0.82\sin\Phi(u)$ of eq.~\eqref{eq:rn-wave} coloured by the local redshift.  Right: the observable equations and the window $0\le\eta\le\eta_+$ on the clock line.}
+\label{fig:functions}
+\end{figure}
+
+\section{The animation sequence}\label{sec:animation}
+
+The animation consists of $N=150$ frames labelled by
+\begin{equation}\label{eq:frames}
+\eta_k=\frac{\pi k}{N-1},\qquad k=0,1,\dots,N-1 .
+\end{equation}
+The GIF plays at $25$ frames per second ($40$~ms per frame) and holds the final frame for $1.2$~s; the MP4 is $25$~fps and $6$~s long.  Each frame contains the three panels described in Section~\ref{sec:panels}; Figure~\ref{fig:frames} shows four frames at $k=0,45,92,120$ and Figure~\ref{fig:frame92} shows a single frame at $\eta=1.940$ (frame $k=92$) in detail.  The outer-horizon crossing $\eta_+=1.94791$ lies at $k_+=149\,\eta_+/\pi=92.39$, so frame $k=92$ ($\eta=1.940$) is just outside the outer horizon ($R=1.615M$) and frame $k=93$ ($\eta=1.961$) is just inside; the inner-horizon crossing $\eta_-=2.70970$ lies at $k_-=128.52$, between frames $k=128$ and $k=129$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{frame_eta1940.png}
+\caption{A single frame at $\eta=1.940$ (frame $k=92$), just before the shell reaches the outer horizon ($R=1.615M$, $\tau=16.179M$, $1+z=123.4$).  Left: ingoing Eddington--Finkelstein diagram with the star worldtube, shell worldline, outer horizon $r_+$ (dashed), inner horizon $r_-$ (dash-dot), singularity and the escaping/trapped rays.  Centre: spatial slice with the charged star disc, surface charges, electric-field arrows, horizon circles and photon wavelets coloured by $1+z$.  Right: $1+z$ versus $u_{\rm ret}$ with the marker at the current retarded time, and below it the stretched wave train.}
+\label{fig:frame92}
+\end{figure}
+
+\subsection{Display elements of the animation}\label{sec:display}
+
+Two visual devices of Panel~B are not solutions of the field equations but display choices.  First, the radial electric-field arrows outside the shell have length
+\begin{equation}\label{eq:rn-arrow}
+L(R)=\min\Bigl(0.85,\ 0.22+\frac{0.9\,Q}{R^2}\Bigr)
+\end{equation}
+in units $M=1$, with eight arrows at angles $2\pi j/8+0.35$ starting at $R+0.22$; they saturate at small $R$ and are drawn only while the shell is outside the outer horizon.  Second, the photon wavelets leaving the shell are short arcs parametrised by $s\in[0,1]$,
+\begin{equation}\label{eq:rn-wavelet}
+R_w(s)=R+0.18+0.55\,s,\qquad
+\phi_w(s)=\vartheta_j+\frac{0.085\sin(2\pi\cdot2.5\,s)}{0.6+0.25\,R_w(s)},
+\end{equation}
+at six base angles $\vartheta_j=2\pi j/6+0.35$, emitted only while $R(\eta)>r_+$.  Their colour is set by the surface redshift through the colour index
+\begin{equation}\label{eq:rn-wavelet-colour}
+c(\eta)=\operatorname{clip}\!\left(\frac{\log_{10}\bigl(1+z(\eta)\bigr)}{3},\,0,\,1\right),
+\end{equation}
+which runs from blue at $1+z\approx1.36$ through yellow and orange to dark red as $1+z\to\infty$.  The charges on the shell are drawn as twelve ``+'' markers on the circle of radius $R(\eta)$ in Panel~B; they are static because the shell is non-rotating.
+
+\section{The animation sequence, panel by panel}\label{sec:panels}
+
+\subsection{Panel A: the spacetime diagram}\label{sec:panelA}
+
+Panel~A draws the ingoing Eddington--Finkelstein $(v,r)$ plane with $r/M\in[0,5.3]$ horizontally and $v/M\in[0,30]$ vertically, using eqs.~\eqref{eq:rn-tortoise}--\eqref{eq:rn-null}.  Its elements are generated as follows.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{Star worldtube.}  The region $0\le r\le R(\eta(v))$, bounded on the right by the shell worldline $(R(\eta),v(\eta))$ (eqs.~\eqref{eq:rn-clock} and \eqref{eq:rn-dvdtau}), is filled with pale amber; in the code $R(v)$ is obtained by inverting the monotone function $v(\eta)$.
+\item \emph{Shell worldline.}  The thick amber curve is the parametric curve $(R(\eta),v(\eta))$ for $0\le\eta\le\pi$; the moving amber dot marks the current frame $(R(\eta_k),v(\eta_k))$.
+\item \emph{Outer horizon.}  The dashed navy vertical line is $r=r_+=1.6M$ (eq.~\eqref{eq:rn-horizons}); the shell crosses it at $(r_+,v(\eta_+))=(1.6,19.748)M$.
+\item \emph{Inner horizon.}  The dash-dot teal vertical line is $r=r_-=0.4M$; the shell crosses it at $(0.4,22.050)M$.
+\item \emph{Singularity.}  The dark red vertical segment on $r=0$ starts at $v(\pi)=22.104M$ and extends upward past $v=30M$; this is the timelike Reissner--Nordstr\"om singularity, formed when the shell reaches $r=0$ at $\eta=\pi$.
+\item \emph{Outgoing null rays.}  The curves of eq.~\eqref{eq:rn-null} emitted at the times of Table~\ref{tab:rays}: teal for escaping rays ($\eta_e<\eta_+$) and crimson for trapped rays ($\eta_e>\eta_+$), the latter approaching $r_-$ as $v\to\infty$.
+\end{itemize}
+
+\subsection{Panel B: the spatial slice}\label{sec:panelB}
+
+Panel~B draws a spatial slice as a disc of radius $4.8M$ around the centre.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{Black-hole interior.}  The dark disc of radius $r_+=1.6M$ is the region inside the outer horizon (eq.~\eqref{eq:rn-horizons}); the boundary is the dashed navy circle $r_+$, and the inner horizon $r_-=0.4M$ is the dotted teal circle inside it.
+\item \emph{Charged star.}  The star is the disc of radius $R(\eta)$ with a radial colour gradient (amber at the surface) and twelve ``+'' charge markers on its surface; it is dimmed once $R<r_+$ (eq.~\eqref{eq:rn-clock}).
+\item \emph{Electric field.}  The teal radial arrows outside the shell have length eq.~\eqref{eq:rn-arrow}; they are drawn only while $R>r_+$.
+\item \emph{Photon wavelets.}  The coloured wavy arcs are the display wavelets of eq.~\eqref{eq:rn-wavelet}, coloured by eq.~\eqref{eq:rn-wavelet-colour}; they are emitted only while $R>r_+$.
+\item \emph{Readouts.}  $R/M$, $\tau/M$, $Q/M=0.80$ and $1+z=1+z(\eta)$ (or the warning ``no signal escapes'' once $R\le r_+$).
+\end{itemize}
+
+\subsection{Panel C: redshift curve and wave train}\label{sec:panelC}
+
+Panel~C has two axes sharing the horizontal variable $u_{\rm ret}/M\in[0,55]$.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{Top curve.}  $1+z(u_{\rm ret})$ of eqs.~\eqref{eq:rn-z}--\eqref{eq:rn-uret} on a logarithmic vertical scale from $1$ to $2200$, with the late-time asymptote $0.0025537\,e^{\kappa u_{\rm ret}}$ of eq.~\eqref{eq:rn-asym} dashed; the moving amber dot and the dotted vertical line mark the current retarded time $u_{\rm ret}(\eta_k)$.
+\item \emph{Wave train.}  The lower strip is $y(u)=0.82\sin\Phi(u)$ of eq.~\eqref{eq:rn-wave}, coloured by the local redshift, with a dotted playhead at the current retarded time; its wavelength stretches by $1+z$.
+\item \emph{Readouts.}  The current $1+z$ and $\kappa=0.234375/M$ are printed at the top left; once $\eta\ge\eta_+$ the text is replaced by ``surface is inside the outer horizon: no outgoing signal reaches infinity''.
+\end{itemize}
+
+\subsection{Equation-to-element dictionary}\label{sec:dictionary}
+
+Table~\ref{tab:dictionary} maps each visual element of the three panels to the equation(s) that generate it and to the function of \texttt{results/rn\_collapse\_animation.py} that draws it.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.05}
+\rowcolors{2}{white}{softblue!40}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\rowcolor{softblue}\textbf{\color{navy}Panel / element} & \textbf{\color{navy}Quantity} & \textbf{\color{navy}Equation(s)} & \textbf{\color{navy}Code}\\
+\midrule
+A: pale amber fill & star worldtube $0\le r\le R(v)$ & \eqref{eq:rn-clock}, \eqref{eq:rn-dvdtau} & \texttt{draw\_panel\_A}\\
+A: amber curve and dot & shell $(R(\eta),v(\eta))$ & \eqref{eq:rn-clock}, \eqref{eq:rn-dvdtau} & \texttt{draw\_panel\_A}\\
+A: dashed navy line & outer horizon $r_+$ & \eqref{eq:rn-horizons}, \eqref{eq:rn-ef} & \texttt{draw\_panel\_A}\\
+A: dash-dot teal line & inner horizon $r_-$ & \eqref{eq:rn-horizons}, \eqref{eq:rn-ef} & \texttt{draw\_panel\_A}\\
+A: dark red segment & singularity at $r=0$ & \eqref{eq:rn-milestones}, \eqref{eq:rn-clock} & \texttt{draw\_panel\_A}\\
+A: teal curves & escaping rays & \eqref{eq:rn-tortoise}, \eqref{eq:rn-null} & \texttt{escape\_ray}\\
+A: crimson curves & trapped rays & \eqref{eq:rn-null} & \texttt{trap\_ray}\\
+B: dark disc & region $r\le r_+$ & \eqref{eq:rn-horizons} & \texttt{draw\_panel\_B}\\
+B: gradient disc & charged star radius $R(\eta)$ & \eqref{eq:rn-clock} & \texttt{draw\_panel\_B}\\
+B: ``+'' markers & surface charge $Q$ & \eqref{eq:rn-em}, \eqref{eq:rn-clock} & \texttt{draw\_panel\_B}\\
+B: radial teal arrows & electric field $E_r=Q/r^2$ & \eqref{eq:rn-em}, \eqref{eq:rn-arrow} & \texttt{draw\_panel\_B}\\
+B: coloured wavelets & redshift $1+z$ & \eqref{eq:rn-z}, \eqref{eq:rn-wavelet}, \eqref{eq:rn-wavelet-colour} & \texttt{draw\_panel\_B}\\
+B: dashed/dotted circles & $r_+$, $r_-$ & \eqref{eq:rn-horizons} & \texttt{draw\_panel\_B}\\
+C: top curve & redshift $1+z(u_{\rm ret})$ & \eqref{eq:rn-z}, \eqref{eq:rn-uret} & \texttt{draw\_panel\_C}\\
+C: dashed asymptote & $C e^{\kappa u_{\rm ret}}$ & \eqref{eq:rn-asym} & \texttt{draw\_panel\_C}\\
+C: bottom strip & wave train $y(u)$ & \eqref{eq:rn-wave} & \texttt{draw\_panel\_C}\\
+C: dotted playhead & current $u_{\rm ret}(\eta_k)$ & \eqref{eq:rn-uret}, \eqref{eq:frames} & \texttt{draw\_panel\_C}\\
+C: warning text & $R\le r_+$ & \eqref{eq:rn-horizons} & \texttt{draw\_panel\_C}\\
+\bottomrule
+\end{tabular}
+\caption{Dictionary from visual elements of the animation to the equations that generate them and to the functions of \texttt{results/rn\_collapse\_animation.py}.}
+\label{tab:dictionary}
+\end{table}
+
+\section{The collapsing sequence equation by equation}\label{sec:equations}
+
+This section walks through the twenty-six numbered equations of the paper in the order in which they enter the construction of the frames, explains the symbols and parameters in each, and says where in the history of the shell the equation is actually used.  Throughout, $G=c=1$; $M$ is the mass of the final Reissner--Nordstr\"om black hole, $Q$ its charge, and numerical values are quoted with $M=1$ and $Q=0.8$; a dot denotes $\dd/\dd\tau$ and $(t,r,\theta,\phi)$ are Schwarzschild-like coordinates unless ingoing Eddington--Finkelstein coordinates $(v,r,\theta,\phi)$ are stated.
+
+It helps to keep the phases of the history in mind.  Phase~I is the initial charged shell at $\eta=0$ with $R_0=4M$.  In Phase~II, $0<\eta\le\eta_+=1.94791$, the shell falls from rest to the outer horizon $r_+=1.6M$.  In Phase~III, $\eta_+\le\eta\le\eta_-=2.70970$, it crosses the region between the outer and inner horizons.  In Phase~IV, $\eta_-<\eta\le\pi$, it falls inside the inner horizon to the singularity at $r=0$.  Phase~V is what an observer at infinity measures (redshift and wave train), and Phase~VI is the sampling of the history into the 150 animation frames.  The equations are grouped below according to these phases; equations used in more than one phase are discussed where they first appear, and their later use is indicated.
+
+\subsection{Phase I: the Reissner--Nordstr\"om background (equations 1--9)}\label{sec:phase1}
+
+The stage is the Reissner--Nordstr\"om geometry of mass $M$ and charge $Q$.  Equation~\eqref{eq:rn-metric} is the line element,
+\[
+\dd s^2=-f(r)\,\dd t^2+\frac{\dd r^2}{f(r)}+r^2\dd\Omega^2,\qquad
+f(r)=1-\frac{2M}{r}+\frac{Q^2}{r^2},
+\]
+where $t$ is Schwarzschild-like time, $r$ the areal radius and $d\Omega^2=\dd\theta^2+\sin^2\theta\,\dd\phi^2$; the two length scales are the mass $M$ and the charge $Q$.  Equation~\eqref{eq:rn-em} is the purely electric Maxwell field,
+\[
+F_{tr}=\frac{Q}{r^2},\qquad A_t=-\frac{Q}{r},\qquad E_r=\frac{Q}{r^2},
+\]
+whose stress-energy supports the geometry; the potential at the horizon is $\Phi_H=Q/r_+=0.5$.  Equation~\eqref{eq:rn-horizons},
+\[
+r_\pm=M\pm\sqrt{M^2-Q^2}=1.6M,\ 0.4M,
+\]
+gives the outer and inner horizons; the subextremal condition $|Q|<M$ is satisfied at our parameters.  Equation~\eqref{eq:rn-thermo},
+\[
+\kappa=\frac{r_+-r_-}{2r_+^2}=0.234375/M,\quad
+A=4\pi r_+^2=3.2\pi M^2,\quad
+T_H=\frac{\kappa}{2\pi}=0.03730/M,\quad
+\Phi_H=\frac{Q}{r_+}=0.5,
+\]
+collects the surface gravity, area, temperature and potential; eq.~\eqref{eq:rn-smarr},
+\[
+M=\frac{\kappa A}{4\pi}+\Phi_H Q,
+\]
+is the Smarr identity, with $\kappa A/(4\pi)=0.6M$ and $\Phi_HQ=0.4M$.  Equation~\eqref{eq:rn-photon},
+\[
+r_{\rm ph}=\frac{3M+\sqrt{9M^2-8Q^2}}{2}=2.48489M,
+\]
+is the photon sphere; it lies between $r_+$ and $R_0$ and is quoted for scale only.  Equations~\eqref{eq:rn-tortoise}, \eqref{eq:rn-ef} and \eqref{eq:rn-null} define the ingoing Eddington--Finkelstein chart and its outgoing null rays:
+\[
+r_*(r)=r+\frac{r_+^2}{r_+-r_-}\ln|r-r_+|-\frac{r_-^2}{r_+-r_-}\ln|r-r_-|,
+\]
+\[
+\dd s^2=-f(r)\,\dd v^2+2\,\dd v\,\dd r+r^2\dd\Omega^2,\qquad
+\frac{\dd v}{\dd r}=\frac{2}{f(r)},
+\]
+where eq.~\eqref{eq:rn-tortoise} is the tortoise coordinate, eq.~\eqref{eq:rn-ef} the ingoing metric and eq.~\eqref{eq:rn-null} the outgoing ray equation; the tortoise coordinate reduces to $r_*=r+2M\ln|r/2M-1|$ at $Q=0$ \cite{OSCompanion}.  These nine equations contain the whole exact geometry of the frames.
+
+Figure~\ref{fig:phase1} collects the Phase~I configuration: the initial charged shell at rest at $R_0=4M$ together with the Reissner--Nordstr\"om parameters.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{rn_phase1_initial.pdf}
+\caption{Phase I: the initial charged shell at $\eta=0$.  Left: ingoing Eddington--Finkelstein diagram with the star worldtube, shell worldline, outer and inner horizons, timelike singularity and escaping/trapped rays; the amber dot sits at $(R_0,0)=(4M,0)$.  Right: the Reissner--Nordstr\"om data of eqs.~\eqref{eq:rn-metric}--\eqref{eq:rn-smarr} and the position of Phase~I on the clock line $\eta\in[0,\pi]$.}
+\label{fig:phase1}
+\end{figure}
+
+\subsection{Phase II: the charged thin shell (equations 10--12)}\label{sec:phase2}
+
+The collapsing matter is an exact charged thin shell \cite{Israel1966,Kuchar1968,Poisson}.  Equation~\eqref{eq:israel},
+\[
+\sqrt{1+\dot R^2}-\sqrt{f(R)+\dot R^2}=\frac{m}{R},
+\]
+is the Israel junction condition across the shell: the jump of the extrinsic curvature equals the surface stress-energy, and for dust ($p=0$) it reduces to this algebraic relation between the shell rest mass $m$, its charge $Q$ (entering $f$) and its velocity $\dot R$.  Squaring gives the energy eq.~\eqref{eq:shell-energy},
+\[
+M=m\sqrt{1+\dot R^2}-\frac{m^2}{2R}+\frac{Q^2}{2R},
+\]
+where the three terms are the rest energy, the gravitational binding energy and the electrostatic self-energy; this is the conserved energy that fixes the trajectory.  The shell starts from rest at $R_0=4M$, so eq.~\eqref{eq:shell-m},
+\[
+m=R_0\bigl(1-\sqrt{f(R_0)}\bigr)=4(1-\sqrt{0.54})M=1.060612M,
+\]
+fixes the rest mass; at $R=R_0$ one has $\dot R=0$ and $M=m+(Q^2-m^2)/(2R_0)$ identically.  The sign choice in eq.~\eqref{eq:israel} is the one with positive surface energy density for $m>0$.  The shell is bound and collapses because $m>|Q|$ (indeed $m=1.0606M$ and $Q=0.8M$), so the electrostatic repulsion $Q^2/(2R)$ does not halt the collapse.
+
+Figure~\ref{fig:phase2} collects the Phase~II milestone at $\eta_+=1.94791$, where the shell crosses the outer horizon $r_+=1.6M$, together with the trajectory constants and the frame index $k_+=92.39$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{rn_phase2_outer.pdf}
+\caption{Phase II: the shell reaches the outer horizon at $\eta_+=\frac{\pi}{\eta_{\rm end}}\arccos\frac{r_+-c_0}{d_0}=1.94791$.  Left: the $(v,r)$ diagram with the shell worldline ending at $(r_+,v(\eta_+))=(1.6,19.748)M$ (amber dot), the outer horizon (dashed navy), the inner horizon (dash-dot teal) and the rays.  Right: the milestone data (eqs.~\eqref{eq:shell-m}--\eqref{eq:rn-milestones}) and the clock line with Phase~II highlighted.}
+\label{fig:phase2}
+\end{figure}
+
+\subsection{Phase III: the closed-form trajectory and its milestones (equations 13--16)}\label{sec:phase3}
+
+Equation~\eqref{eq:shell-rdot},
+\[
+\dot R^2=(1-A^2)\frac{(R_0-R)(R-R_2)}{R^2},\qquad
+A=\frac{M}{m},\quad R_2=-\frac{m^2-Q^2}{2m(1+A)},
+\]
+is the energy equation solved for the velocity; with $A=0.942852$, $R_2=-0.117659M$ and $1-A^2=0.111031$ it has a turning point at $R_0$ and a negative second root, so the motion is a single collapse from $R_0$ to $0$.  Equation~\eqref{eq:rn-rdot-tau},
+\[
+\dot R(\eta)=\frac{\dd R}{\dd\tau}=-\frac{d_0\sqrt{1-A^2}\,\sin x}{R(\eta)},
+\]
+gives the proper-time velocity along the trajectory; it is zero at $\eta=0$ and diverges as $\eta\to\pi$.  The trajectory is integrated in closed form in eq.~\eqref{eq:rn-clock},
+\[
+R(\eta)=c_0+d_0\cos x,\qquad
+\tau(\eta)=\frac{c_0x+d_0\sin x}{\sqrt{1-A^2}},\qquad
+x=\frac{\eta_{\rm end}\,\eta}{\pi},
+\]
+with $c_0=(R_0+R_2)/2=1.941171M$, $d_0=(R_0-R_2)/2=2.058829M$, $\eta_{\rm end}=\arccos(-c_0/d_0)=2.801883$ and $\tau(\pi)=18.381524M$.  Because $R=c_0+d_0\cos x$ is a cycloid-like parametrization, the clock $\eta\in[0,\pi]$ is exactly proportional to $x$; the animation samples $\eta_k=\pi k/(N-1)$ uniformly, which concentrates frames near the singularity in proper time.  The horizon crossings are eq.~\eqref{eq:rn-milestones},
+\[
+\eta_+=\frac{\pi}{\eta_{\rm end}}\arccos\frac{r_+-c_0}{d_0}=1.947908,\qquad
+\eta_-=\frac{\pi}{\eta_{\rm end}}\arccos\frac{r_--c_0}{d_0}=2.709701,\qquad
+\eta_{\rm sing}=\pi .
+\]
+In the animation these values are the regime boundaries: the wavelets and field arrows are drawn for $\eta<\eta_+$, the redshift is finite for $\eta<\eta_+$ and diverges at $\eta_+$, and the warning ``no signal escapes'' is displayed for $\eta\ge\eta_+$.
+
+Figure~\ref{fig:phase3} shows the Phase~III milestone $\eta_-=2.70970$, where the shell crosses the inner horizon $r_-=0.4M$; in the ingoing chart its worldline is continuous across both horizons and ends at the singularity.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{rn_phase3_inner.pdf}
+\caption{Phase III: the shell reaches the inner (Cauchy) horizon at $\eta_-=2.70970$.  Left: the $(v,r)$ diagram with the shell worldline ending at $(r_-,v(\eta_-))=(0.4,22.050)M$; the trapped rays approach the inner horizon as $v\to\infty$.  Right: the milestone data (eqs.~\eqref{eq:rn-clock}--\eqref{eq:rn-milestones}), $k_-=128.52$, and the clock line with Phase~III highlighted.}
+\label{fig:phase3}
+\end{figure}
+
+\subsection{Light rays, redshift and the wave train (equations 17--22)}\label{sec:light-rays}
+
+Equation~\eqref{eq:rn-4vel},
+\[
+u^t=\frac{\sqrt{f(R)+\dot R^2}}{f(R)},\qquad u^r=\dot R,
+\]
+is the shell four-velocity in the exterior coordinates, normalized by $g_{\mu\nu}u^\mu u^\nu=-1$.  Given a radial outgoing photon with $p_\mu=(-E,E/f,0,0)$, the measured frequency is $E_{\rm em}=-p_\mu u^\mu$, giving eq.~\eqref{eq:rn-z},
+\[
+1+z=u^t-\frac{\dot R}{f(R)}=\frac{1}{\sqrt{f(R)+\dot R^2}+\dot R},
+\]
+which is the redshift of Panel~C: it equals $1/\sqrt{f(4M)}=1.3608$ at the initial position, grows monotonically along the collapse and diverges at the outer horizon.  Equation~\eqref{eq:rn-dvdtau},
+\[
+\frac{\dd v}{\dd\tau}=u^t+\frac{\dot R}{f(R)}=\frac{1}{\sqrt{f(R)+\dot R^2}-\dot R},
+\]
+is the advanced-time rate along the shell; it is finite at both horizons and its integral gives the worldline $v(\eta)$ drawn in Panel~A.  The retarded time is eq.~\eqref{eq:rn-uret},
+\[
+\frac{\dd u_{\rm ret}}{\dd\tau}=1+z,\qquad
+u_{\rm ret}(\eta)=\int_0^\eta\bigl(1+z(\eta')\bigr)\frac{\dd\tau}{\dd\eta'}\,\dd\eta',
+\]
+normalized by $u_{\rm ret}(0)=0$; it is the horizontal coordinate of Panel~C and diverges logarithmically as $\eta\to\eta_+$, the statement that the shell freezes at the outer horizon for a distant observer.  Its late-time form is eq.~\eqref{eq:rn-asym},
+\[
+1+z\sim C\,e^{\kappa u_{\rm ret}},\qquad C=0.0025537,\quad \kappa=0.234375/M,
+\]
+with e-folding time $1/\kappa=4.2667M$ fixed by the surface gravity of the outer horizon; the amplitude $C$ depends on the chosen shell and initial radius and is evaluated numerically.  Finally eq.~\eqref{eq:rn-wave},
+\[
+\Phi(u)=4\pi\,\tau\bigl(\eta(u)\bigr)/M,\qquad y(u)=0.82\sin\Phi(u),
+\]
+is the stretched wave train below Panel~C: $\eta(u)$ is the inverse of $u_{\rm ret}(\eta)$ on $[0,\eta_+)$, and $\dd\Phi/\dd u=4\pi/[M(1+z)]$ makes the local wavelength grow by $1+z$.  The light rays themselves are eq.~\eqref{eq:rn-null}: escaping rays with $R_e>r_+$ reach infinity, while trapped rays with $R_e<r_+$ approach $r_-$ as $v\to\infty$ in the ingoing chart.
+
+\subsection{Display elements: field arrows and wavelets (equations 24--26)}\label{sec:display-eq}
+
+The two display devices of Panel~B are documented by eqs.~\eqref{eq:rn-arrow}--\eqref{eq:rn-wavelet-colour}.  Equation~\eqref{eq:rn-arrow},
+\[
+L(R)=\min\Bigl(0.85,\ 0.22+\frac{0.9\,Q}{R^2}\Bigr),
+\]
+is the length of the eight radial electric-field arrows outside the shell; it grows as $Q/R^2$ (the Coulomb field of eq.~\eqref{eq:rn-em}) and saturates at small radii, and is drawn only while $R>r_+$.  Equation~\eqref{eq:rn-wavelet},
+\[
+R_w(s)=R+0.18+0.55\,s,\qquad
+\phi_w(s)=\vartheta_j+\frac{0.085\sin(2\pi\cdot2.5\,s)}{0.6+0.25\,R_w(s)},
+\]
+parametrises the photon wavelets at six angles $\vartheta_j=2\pi j/6+0.35$, and eq.~\eqref{eq:rn-wavelet-colour},
+\[
+c(\eta)=\operatorname{clip}\!\left(\frac{\log_{10}(1+z(\eta))}{3},\,0,\,1\right),
+\]
+maps the surface redshift onto the colour scale from blue ($1+z=1.36$) to dark red ($1+z\gtrsim10^3$).  The shell charge is represented by twelve ``+'' markers; the shell is non-rotating, so no rotation phase is needed.  Equations~\eqref{eq:rn-photon}--\eqref{eq:rn-null} and \eqref{eq:rn-wavelet} are exact evaluations of the Kerr- and Schwarzschild-style frames; only the choice of display functions in eqs.~\eqref{eq:rn-arrow}--\eqref{eq:rn-wavelet-colour} is representational.
+
+\subsection{Phase IV: inside the horizon to the singularity}\label{sec:phase4}
+
+For $\eta>\eta_+=1.94791$ the shell has $R<r_+=1.6M$ and lies inside the outer horizon; for $\eta>\eta_-=2.70970$ it is also inside $r_-=0.4M$.  The trajectory eqs.~\eqref{eq:rn-clock}--\eqref{eq:rn-milestones} continues smoothly through both horizons: at $\eta=\eta_+$ the radius is $1.6M$ and at $\eta=\eta_-$ it is $0.4M$, and at $\eta=\pi$ it reaches $R=0$ in finite proper time $\tau(\pi)=18.3815M$ and finite advanced time $v(\pi)=22.1043M$.  In Panel~A the worldtube of eqs.~\eqref{eq:rn-clock} and \eqref{eq:rn-dvdtau} narrows to the vertical singularity segment at $r=0$ starting at $v(\pi)$; the outer and inner horizons remain vertical dashed and dash-dot lines at $r_+$ and $r_-$, and the trapped rays of eq.~\eqref{eq:rn-null} approach the inner horizon.  In Panel~B the star disc is dimmed once $R<r_+$, the electric-field arrows and wavelets are switched off, and the readout changes to ``no signal escapes''.  In Panel~C the redshift curve and wave train of eqs.~\eqref{eq:rn-z}--\eqref{eq:rn-wave} terminate at the outer-horizon limit $u_{\rm ret}\to\infty$; for $\eta\ge\eta_+$ the observer at infinity sees only the frozen image and no further signal.  The exterior Reissner--Nordstr\"om geometry in this phase is unchanged; the matter has passed behind the outer horizon in the exact thin-shell model.
+
+Figure~\ref{fig:phase4} shows the slice at $\eta=2.9$ with the shell inside both horizons, and the timelike singularity at $r=0$ that forms at $\eta=\pi$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{rn_phase4_singularity.pdf}
+\caption{Phase IV: inside the inner horizon at $\eta=2.9$.  Left: the $(v,r)$ diagram with the shell worldline at $R=0.192M$, $v=22.098M$ inside the inner horizon, approaching the timelike singularity segment at $r=0$.  Right: the phase data (eqs.~\eqref{eq:rn-clock}--\eqref{eq:rn-milestones}) and the clock line with Phase~IV highlighted; the singularity is reached at $\eta=\pi$, $\tau(\pi)=18.382M$.}
+\label{fig:phase4}
+\end{figure}
+
+\subsection{Phase V: what an observer at infinity measures (equations 17--22)}\label{sec:phase5}
+
+Phase~V is the content of Panel~C and of the coloured wavelets in Panel~B.  The surface redshift $1+z$ of eq.~\eqref{eq:rn-z} is the exact frequency ratio for a radial photon emitted by the shell at radius $R(\eta)$; the retarded time $u_{\rm ret}$ of eq.~\eqref{eq:rn-uret} is the arrival time of that photon at infinity; the late-time law eq.~\eqref{eq:rn-asym} records the exponential redshift with e-folding time $1/\kappa=4.2667M$; and the wave train eq.~\eqref{eq:rn-wave} is the illustrative monochromatic signal whose local wavelength stretches by $1+z$.  The photon sphere eq.~\eqref{eq:rn-photon} lies at $2.485M$ and sets the scale of the photon region, although no null geodesics beyond the radial rays of eq.~\eqref{eq:rn-null} are integrated.  Three limitations should be kept in mind.  First, the wave train is a display device, not a physical spectrum.  Second, the renderer uses the ingoing Eddington--Finkelstein chart, in which the inner horizon is reached only as $v\to\infty$ along outgoing rays; this is a coordinate feature of Panel~A, not a statement about the shell, which crosses $r_-$ at finite $\eta_-$ and finite $v(\eta_-)=22.050M$.  Third, the exact thin-shell spacetime is the unperturbed Reissner--Nordstr\"om exterior; in a generic collapse the inner horizon is expected to be unstable to mass inflation, which is outside the model \cite{Poisson}.
+
+Figure~\ref{fig:phase5} collects the redshift curve, its exponential asymptote and the wave train as functions of the retarded time at infinity.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{rn_phase5_observables.pdf}
+\caption{Phase V: what an observer at infinity measures.  Left: the surface redshift $1+z$ of eq.~\eqref{eq:rn-z} versus retarded time $u_{\rm ret}$ (eq.~\eqref{eq:rn-uret}) on a logarithmic scale, with the asymptote $0.0025537\,e^{\kappa u_{\rm ret}}$ (eq.~\eqref{eq:rn-asym}) dashed; below it the stretched wave train of eq.~\eqref{eq:rn-wave}.  Right: the observable equations and the window $0\le\eta\le\eta_+$ on the clock line.}
+\label{fig:phase5}
+\end{figure}
+
+\subsection{Phase VI: sampling the collapse into frames (equation 23)}\label{sec:phase6}
+
+Finally, the continuous sequence is sampled into the animation.  Equation~\eqref{eq:frames},
+\[
+\eta_k=\frac{\pi k}{N-1},\qquad k=0,1,\dots,N-1,
+\]
+gives the clock values of the $N=150$ frames; each frame evaluates all the quantities above at $\eta=\eta_k$.  The outer-horizon crossing $\eta_+=1.94791$ falls at $k_+=149\,\eta_+/\pi=92.39$, and the inner-horizon crossing $\eta_-=2.70970$ at $k_-=149\,\eta_-/\pi=128.52$.  The four-frame poster and Figure~\ref{fig:frames} use $k=0,45,92,120$, i.e.\ $\eta=0$, $0.949$, $1.940$ and $2.530$.  The GIF plays at $25$ frames per second with a $1.2$~s hold on the final frame, and the MP4 is $6$~s long.
+
+Figure~\ref{fig:phase6} shows the 150 frame samples on $R(\eta)$ and $\tau(\eta)$ together with the four poster frames and the horizon crossings.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{rn_phase6_sampling.pdf}
+\caption{Phase VI: frame sampling into $N=150$ frames.  Left: the shell radius $R(\eta)$ (top) and proper time $\tau(\eta)$ (bottom) with the $150$ samples of eq.~\eqref{eq:frames} and the poster frames $k=0,45,92,120$ highlighted; the vertical lines mark the horizon crossings $\eta_+$ and $\eta_-$.  Right: the sampling data and the $150$-tick clock line with the poster frames marked.}
+\label{fig:phase6}
+\end{figure}
+
+\section{Numerical checks and reproducibility}\label{sec:checks}
+
+Every number in the frames is a closed-form evaluation of the thin-shell trajectory and of the Reissner--Nordstr\"om functions, so the checks reduce to verifying the algebra and the numerical evaluation.  The exact identities are collected in Appendix~\ref{app:checks}; here we record the numerical checks.
+
+\paragraph{Horizon and thermodynamic identities.}  With $M=1$, $Q=0.8$: $r_+=1.6$, $r_-=0.4$, $r_+^2=2.56$, $r_+r_-=0.64=Q^2$, $A=4\pi r_+^2=10.24\pi=32.16991$, $\kappa=(r_+-r_-)/(2r_+^2)=1.2/5.12=0.234375$, $T_H=0.037302$, $\Phi_H=0.5$.  The Smarr identity $M=\kappa A/(4\pi)+\Phi_HQ=0.6+0.4=1$ holds exactly.  The photon sphere is $r_{\rm ph}=(3+\sqrt{9-5.12})/2=2.484886$.
+
+\paragraph{Thin-shell identities.}  $f(R_0)=1-2/4+0.64/16=0.54$, $m=4(1-\sqrt{0.54})=1.060612$, $A=M/m=0.942852$, $1-A^2=0.111031$, $B=(m^2-Q^2)/(2m)=0.228594$, $R_2=-B/(1+A)=-0.117659$, $c_0=1.941171$, $d_0=2.058829$, $\eta_{\rm end}=2.801883$, $\tau(\pi)=18.381524$.  The energy identity $M=m\sqrt{1+\dot R^2}-m^2/(2R)+Q^2/(2R)$ was verified numerically at the grid points of Table~\ref{tab:values}; the velocity eq.~\eqref{eq:shell-rdot} satisfies the junction equation~\eqref{eq:israel} to machine precision.  The horizon crossings are $\eta_+=1.947908$ and $\eta_-=2.709701$, with $R(\eta_+)=1.600000$ and $R(\eta_-)=0.400000$.
+
+\paragraph{Redshift and asymptotics.}  At $\eta=0$ eq.~\eqref{eq:rn-z} gives $1+z=1/\sqrt{0.54}=1.360828$; at $\eta=\pi/2$, $1+z=3.5208$; at $\eta=1.8$, $1+z=7.6167$.  Evaluating $1+z$ at $\eta=\eta_+(1-10^{-4})$ gives $0.0025550$, and at $1-10^{-5}$ gives $0.0025537$, consistent with the limit $C=0.0025537$ of eq.~\eqref{eq:rn-asym}.  The redshift identity $\dd u_{\rm ret}/\dd\tau=1+z$ was verified by finite differences along the trajectory.
+
+\paragraph{Reproducibility.}  The script \path{results/rn_collapse_animation.py} \cite{script} regenerates everything:
+\begin{verbatim}
+python3 results/rn_collapse_animation.py
+\end{verbatim}
+writes the $150$ PNG frames to \path{.scratch/rn_frames/}, assembles \path{results/rn_collapse.mp4} with \texttt{ffmpeg}, writes \path{results/rn_collapse.gif} with \texttt{Pillow}, and writes the four-frame poster \path{results/rn_collapse_poster.jpg}; the stills in \path{results/rn_collapse_figures/} are frames $k=0,45,92,120$ of the same run.  The static figures of this paper are regenerated by \path{results/make_rn_paper_figures.py} and the phase figures by \path{results/make_rn_phase_figures.py}.  The script uses no numerical solver: every curve is an evaluation of the closed-form equations collected in Appendix~\ref{app:inventory}.
+
+\section{Scope, limitations, and relation to Reissner--Nordstr\"om formation}\label{sec:scope}
+
+The exact content of this companion is the Reissner--Nordstr\"om geometry and the exact charged thin-shell collapse: the metric and electric field \eqref{eq:rn-metric}--\eqref{eq:rn-em}, the horizons and thermodynamic identities \eqref{eq:rn-horizons}--\eqref{eq:rn-smarr}, the photon sphere \eqref{eq:rn-photon}, the ingoing Eddington--Finkelstein chart and null rays \eqref{eq:rn-tortoise}--\eqref{eq:rn-null}, the Israel junction conditions and energy \eqref{eq:israel}--\eqref{eq:shell-m}, the closed-form trajectory \eqref{eq:shell-rdot}--\eqref{eq:rn-milestones}, and the redshift and retarded-time laws \eqref{eq:rn-4vel}--\eqref{eq:rn-asym}.  The matter model is a pressureless charged shell, not a realistic stellar interior: the interior is exactly flat Minkowski and the shell has zero thickness and zero pressure.  A real charged star has an extended interior, currents and radiation; a real collapse to a Reissner--Nordstr\"om black hole also requires the charge to survive accretion, and astrophysical black holes are expected to be nearly neutral.
+
+The rendering adds further representational choices that are not part of the solution: Panel~A is an ingoing Eddington--Finkelstein coordinate diagram, not a physical image, and in that chart outgoing rays inside $r_+$ asymptote to the inner horizon as $v\to\infty$; Panel~B is a spatial slice at constant coordinate time, not the sky seen by a distant observer; the electric-field arrows and photon wavelets of eqs.~\eqref{eq:rn-arrow}--\eqref{eq:rn-wavelet-colour} are display devices; and the wave train eq.~\eqref{eq:rn-wave} is an illustrative monochromatic signal.  The exact Reissner--Nordstr\"om interior contains a Cauchy horizon at $r_-$ and a timelike singularity at $r=0$; in a generic dynamical collapse the inner horizon is expected to be unstable to mass inflation and to become a null or weak singularity, which the exact thin-shell model does not describe \cite{Poisson}.  The animation therefore shows the exact geometry and the exact thin-shell history, not a numerical-relativity simulation of a realistic charged star.
+
+\pagebreak[4]
+\section{Conclusion}\label{sec:summary}
+
+The collapsing sequence is generated by a small closed set of equations.  The Reissner--Nordstr\"om metric and electric field, eqs.~\eqref{eq:rn-metric}--\eqref{eq:rn-em}, give the geometry; the horizons, thermodynamic identities and photon sphere, eqs.~\eqref{eq:rn-horizons}--\eqref{eq:rn-photon}, fix the parameters $r_+=1.6M$, $r_-=0.4M$, $\kappa=0.234375/M$, $A=3.2\pi M^2$, $\Phi_H=0.5$; the tortoise coordinate and ingoing Eddington--Finkelstein chart, eqs.~\eqref{eq:rn-tortoise}--\eqref{eq:rn-null}, provide the coordinate grid and the null rays; the Israel junction conditions, energy, rest mass and closed-form trajectory, eqs.~\eqref{eq:israel}--\eqref{eq:rn-milestones}, supply the collapse history $R(\eta)$, $\tau(\eta)$; the four-velocity, redshift, advanced-time rate, retarded time and wave train, eqs.~\eqref{eq:rn-4vel}--\eqref{eq:rn-wave}, give Panel~C; and eqs.~\eqref{eq:frames}--\eqref{eq:rn-wavelet-colour} specify the frame sampling and display elements.  Every frame of the animation is an evaluation of these formulas, and Appendix~\ref{app:inventory} lists them all in one place.
+
+The construction is closed form and easy to extend.  Changing $Q/M$ changes only the constants in eqs.~\eqref{eq:rn-horizons}--\eqref{eq:rn-smarr}, the rest mass in eq.~\eqref{eq:shell-m} and the curves of Panel~C; changing the initial radius $R_0$ changes only the constants $c_0$, $d_0$ and $\eta_{\rm end}$ in eq.~\eqref{eq:rn-clock}.  Natural further steps are to replace the thin shell by a charged fluid interior, to include the mass-inflation instability of the inner horizon, and to add angular momentum to obtain the rotating (Kerr--Newman) case treated by the companion volume \cite{KerrCompanion}.  These lie beyond the exact equation-by-equation sequence recorded here, which is a reproducible reference for the companion animation.
+
+\appendix
+
+\section{Closed-form identities and derivations}\label{app:checks}
+
+\paragraph{Horizon and thermodynamic identities.}  From $f(r)=0$, i.e.\ $r^2-2Mr+Q^2=0$, one has $r_\pm=M\pm\sqrt{M^2-Q^2}$ and
+\[
+r_+r_-=Q^2,\qquad r_++r_-=2M,\qquad r_+^2+a\to r_+^2+0,
+\]
+with $r_+-r_-=2\sqrt{M^2-Q^2}$.  Hence $\kappa=(r_+-r_-)/(2r_+^2)=\sqrt{M^2-Q^2}/r_+^2$, $A=4\pi r_+^2$ and
+\[
+\frac{\kappa A}{4\pi}=\frac{r_+-r_-}{2}=\sqrt{M^2-Q^2}=r_+-M,\qquad
+\Phi_H Q=\frac{Q^2}{r_+}=2M-r_+,
+\]
+whose sum is $M$, proving the Smarr identity eq.~\eqref{eq:rn-smarr}.  The photon sphere follows from the equatorial null potential $\mathcal R(r)=E^2r^4-[L^2-(Q^2/r^2)(r^2?)]$; equivalently from the condition $\dd(r^2/f)/\dd r=0$ for circular null orbits, which gives $r^2-3Mr+2Q^2=0$ and the positive root eq.~\eqref{eq:rn-photon}.
+
+\paragraph{Tortoise coordinate.}  With $f=(r-r_+)(r-r_-)/r^2$, partial fractions give
+\[
+\frac{1}{f(r)}=\frac{r^2}{(r-r_+)(r-r_-)}=1+\frac{r_+^2}{r_+-r_-}\frac{1}{r-r_+}
+-\frac{r_-^2}{r_+-r_-}\frac{1}{r-r_-},
+\]
+whose integral is eq.~\eqref{eq:rn-tortoise}; differentiating reproduces $1/f$.  In the ingoing coordinates \eqref{eq:rn-ef} the metric is regular at $r=r_+$ because the $1/f$ singularity of $\dd t^2$ is cancelled by the $2\,\dd v\,\dd r$ cross term.
+
+\paragraph{Israel junction and energy.}  For a thin shell of surface energy density $\sigma$ and zero pressure, the Israel condition is $\sqrt{1+\dot R^2}-\sqrt{f(R)+\dot R^2}=4\pi\sigma R=m/R$.  Squaring twice gives
+\[
+m\sqrt{1+\dot R^2}=M+\frac{m^2-Q^2}{2R},
+\]
+which is eq.~\eqref{eq:shell-energy} after multiplying by $m$.  Solving for $\dot R^2$ gives eq.~\eqref{eq:shell-rdot} with the roots $R_0$ and $R_2=-B/(1+A)$.  The closed-form clock follows from $\dd\tau=R\,\dd x/\sqrt{1-A^2}$ with $R=c_0+d_0\cos x$, which integrates to $\tau=(c_0x+d_0\sin x)/\sqrt{1-A^2}$ and gives eq.~\eqref{eq:rn-clock}; the horizon crossings solve $c_0+d_0\cos x_\pm=r_\pm$.
+
+\paragraph{Redshift and advanced-time rate.}  With $u^\mu=(u^t,\dot R,0,0)$ and normalization $-f(u^t)^2+\dot R^2/f=-1$, one finds $u^t=\sqrt{f+\dot R^2}/f$.  For a radial outgoing photon $p_\mu=(-E,E/f,0,0)$,
+\[
+1+z=u^t-\frac{\dot R}{f}=\frac{\sqrt{f+\dot R^2}-\dot R}{f}
+=\frac{1}{\sqrt{f+\dot R^2}+\dot R},
+\]
+and similarly $\dd v/\dd\tau=u^t+\dot R/f=1/(\sqrt{f+\dot R^2}-\dot R)$; the two differ by the sign of $\dot R$, and both are regular at the horizon (the limits are $1/(2|\dot R|)$ for $\dd v/\dd\tau$ and infinity for $1+z$ with $\dot R<0$).  The retarded time satisfies $\dd u_{\rm ret}/\dd\tau=\dd v/\dd\tau-2\dot R/f=1+z$.
+
+\section{Inventory of equations used in the sequence}\label{app:inventory}
+
+Table~\ref{tab:inventory} lists every numbered equation of the paper, the phase in which it is used and its role in the animation; the equation number and the formula in each row are clickable links.
+
+{\renewcommand{\arraystretch}{0.85}%
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.075\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.475\textwidth}@{}}
+\caption{Inventory of equations used in the Reissner--Nordstr\"om collapse sequence.}\label{tab:inventory}\\
+\toprule
+\rowcolor{softblue}\textbf{\color{navy}Eq.} & \textbf{\color{navy}Content} & \textbf{\color{navy}Role in the sequence / animation}\\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{softblue}\textbf{\color{navy}Eq.} & \textbf{\color{navy}Content} & \textbf{\color{navy}Role in the sequence / animation}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\eqref{eq:rn-metric} & \hyperref[eq:rn-metric]{Reissner--Nordstr\"om metric $f(r)$} & Phases I--V: Background geometry (context) \\
+\eqref{eq:rn-em} & \hyperref[eq:rn-em]{$F_{tr}=Q/r^2$, $E_r=Q/r^2$} & Phases I--II: Electric field; arrows in Panel B \\
+\eqref{eq:rn-horizons} & \hyperref[eq:rn-horizons]{$r_\pm=M\pm\sqrt{M^2-Q^2}$} & Phases I--V: Horizons $1.6M$, $0.4M$; circles and lines \\
+\eqref{eq:rn-thermo} & \hyperref[eq:rn-thermo]{$A$, $\kappa$, $T_H$, $\Phi_H$} & Phase I: Parameters $0.234375/M$, $0.5$ \\
+\eqref{eq:rn-smarr} & \hyperref[eq:rn-smarr]{$M=\kappa A/(4\pi)+\Phi_HQ$} & Phase I: Thermodynamic identity (check) \\
+\eqref{eq:rn-photon} & \hyperref[eq:rn-photon]{$r_{\rm ph}=(3M+\sqrt{9M^2-8Q^2})/2$} & Phase V: Photon-sphere scale $2.485M$ \\
+\eqref{eq:rn-tortoise} & \hyperref[eq:rn-tortoise]{Tortoise coordinate $r_*(r)$} & Phases I--IV: EF chart for Panel A \\
+\eqref{eq:rn-ef} & \hyperref[eq:rn-ef]{Ingoing EF metric and $v=t+r_*$} & Phases I--IV: Coordinates of Panel A \\
+\eqref{eq:rn-null} & \hyperref[eq:rn-null]{$\dd v/\dd r=2/f(r)$ (outgoing)} & Phases III--IV: Escaping/trapped rays in Panel A \\
+\eqref{eq:israel} & \hyperref[eq:israel]{Israel junction $\sqrt{1+\dot R^2}-\sqrt{f+\dot R^2}=m/R$} & Phase II: Equation of motion of the shell \\
+\eqref{eq:shell-energy} & \hyperref[eq:shell-energy]{$M=m\sqrt{1+\dot R^2}-m^2/(2R)+Q^2/(2R)$} & Phase II: Conserved energy of the shell \\
+\eqref{eq:shell-m} & \hyperref[eq:shell-m]{$m=R_0(1-\sqrt{f(R_0)})=1.06061M$} & Phase II: Rest mass from rest at $R_0=4M$ \\
+\eqref{eq:shell-rdot} & \hyperref[eq:shell-rdot]{$\dot R^2=(1-A^2)(R_0-R)(R-R_2)/R^2$} & Phases II--III: Velocity along the collapse \\
+\eqref{eq:rn-rdot-tau} & \hyperref[eq:rn-rdot-tau]{$\dot R(\eta)=-d_0\sqrt{1-A^2}\sin x/R$} & Phases II--III: Proper-time velocity; readouts \\
+\eqref{eq:rn-clock} & \hyperref[eq:rn-clock]{$R(\eta)=c_0+d_0\cos x$, $\tau(\eta)$} & Phases I--IV: Shell radius and proper time; Panels A, B \\
+\eqref{eq:rn-milestones} & \hyperref[eq:rn-milestones]{$\eta_+=1.94791$, $\eta_-=2.70970$, $\eta=\pi$} & Phases I--IV: Horizon crossings; regime changes \\
+\eqref{eq:rn-4vel} & \hyperref[eq:rn-4vel]{$u^t=\sqrt{f+\dot R^2}/f$, $u^r=\dot R$} & Phase V: Shell four-velocity in RN exterior \\
+\eqref{eq:rn-z} & \hyperref[eq:rn-z]{$1+z=(\sqrt{f+\dot R^2}+\dot R)^{-1}$} & Phase V: Redshift curve; wavelet colours \\
+\eqref{eq:rn-dvdtau} & \hyperref[eq:rn-dvdtau]{$\dd v/\dd\tau=(\sqrt{f+\dot R^2}-\dot R)^{-1}$} & Phases II--V: Worldline $v(\eta)$ in Panel A \\
+\eqref{eq:rn-uret} & \hyperref[eq:rn-uret]{$\dd u_{\rm ret}/\dd\tau=1+z$} & Phase V: Horizontal coordinate of Panel C \\
+\eqref{eq:rn-asym} & \hyperref[eq:rn-asym]{$1+z\sim 0.0025537\,e^{\kappa u_{\rm ret}}$} & Phase V: Dashed asymptote in Panel C \\
+\eqref{eq:rn-wave} & \hyperref[eq:rn-wave]{$\Phi(u)=4\pi\tau(\eta(u))/M$, $y=0.82\sin\Phi$} & Phase V: Stretched wave train below Panel C \\
+\eqref{eq:frames} & \hyperref[eq:frames]{$\eta_k=\pi k/(N-1)$, $N=150$} & Phase VI: Frame sampling of the animation \\
+\eqref{eq:rn-arrow} & \hyperref[eq:rn-arrow]{$L(R)=\min(0.85,\,0.22+0.9Q/R^2)$} & Phase II: Electric-field arrows in Panel B \\
+\eqref{eq:rn-wavelet} & \hyperref[eq:rn-wavelet]{Display wavelet $R_w(s)$, $\phi_w(s)$} & Phases II--III: Coloured wavelets in Panel B \\
+\eqref{eq:rn-wavelet-colour} & \hyperref[eq:rn-wavelet-colour]{Colour index $c(\eta)$} & Phases II--III: Wavelet colour by $1+z$ \\
+\end{longtable}}
+
+{\raggedright
+\begin{thebibliography}{15}\small\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\bibitem{Reissner1916}
+H.~Reissner, \emph{\"Uber die Eigengravitation des elektrischen Feldes nach der Einsteinschen Theorie}, Ann.\ Phys.\ \textbf{355} (1916), 106--120, doi:10.1002/andp.19163550905.
+
+\bibitem{Nordstrom1918}
+G.~Nordstr\"om, \emph{On the energy of the gravitation field in Einstein's theory}, Proc.\ K.\ Ned.\ Akad.\ Wet.\ \textbf{20} (1918), 1238--1245.
+
+\bibitem{Israel1966}
+W.~Israel, \emph{Singular hypersurfaces and thin shells in general relativity}, Nuovo Cim.\ B \textbf{44} (1966), 1--14, doi:10.1007/BF02710419; erratum Nuovo Cim.\ B \textbf{48} (1967), 463, doi:10.1007/BF02712210.
+
+\bibitem{Kuchar1968}
+K.~Kucha\v{r}, \emph{Charged shells in general relativity and their gravitational collapse}, Czech.\ J.\ Phys.\ B \textbf{18} (1968), 435--463, doi:10.1007/BF01698208.
+
+\bibitem{BCH1973}
+J.~M. Bardeen, B. Carter and S.~W. Hawking, \emph{The four laws of black hole mechanics}, Commun.\ Math.\ Phys.\ \textbf{31} (1973), 161--170, doi:10.1007/BF01645742.
+
+\bibitem{Chandrasekhar1983}
+S. Chandrasekhar, \emph{The Mathematical Theory of Black Holes}, Oxford University Press, 1983.
+
+\bibitem{MTW}
+C.~W. Misner, K.~S. Thorne and J.~A. Wheeler, \emph{Gravitation}, W.~H. Freeman, 1973.
+
+\bibitem{Wald}
+R.~M. Wald, \emph{General Relativity}, University of Chicago Press, 1984.
+
+\bibitem{Poisson}
+E. Poisson, \emph{A Relativist's Toolkit: The Mathematics of Black-Hole Mechanics}, Cambridge University Press, 2004.
+
+\bibitem{OS1939}
+J.~R. Oppenheimer and H.~Snyder, \emph{On continued gravitational contraction}, Phys.\ Rev.\ \textbf{56} (1939), 455--459, doi:10.1103/PhysRev.56.455.
+
+\bibitem{OSCompanion}
+M.~Truong, A.~Truong and D.~Smittle, \emph{The Collapsing Sequence of a Homogeneous Dust Star: An Equation-by-Equation Companion to the Oppenheimer--Snyder Animation}, companion volume, source \path{results/black_hole_collapse_paper.tex}, 2026.
+
+\bibitem{KerrCompanion}
+M.~Truong, A.~Truong and D.~Smittle, \emph{The Collapsing Sequence of a Rotating Star: An Equation-by-Equation Companion to the Kerr Collapse Animation}, companion volume, source \path{results/kerr_collapse_paper.tex}, 2026.
+
+\bibitem{script}
+M.~Truong, A.~Truong and D.~Smittle, \emph{Reissner--Nordstr\"om collapse animation}, source \path{results/rn_collapse_animation.py}; outputs \path{results/rn_collapse.gif}, \path{results/rn_collapse.mp4}, \path{results/rn_collapse_poster.jpg}, 2026.
+\end{thebibliography}}
+
+\end{document}

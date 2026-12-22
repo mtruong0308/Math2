@@ -1,0 +1,893 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=2.15cm,top=2.35cm,bottom=2.35cm,headheight=22pt,headsep=8pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\definecolor{navy}{HTML}{1B2A49}
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{amber}{HTML}{B45309}
+\definecolor{slate}{HTML}{4B5563}
+\definecolor{softblue}{HTML}{EEF3F9}
+\definecolor{softteal}{HTML}{ECF7F5}
+\definecolor{softamber}{HTML}{FDF6E7}
+\definecolor{rulegray}{HTML}{CBD5E1}
+
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=amber,linktoc=all]{hyperref}
+
+\graphicspath{{kn_collapse_figures/}{./}}
+\setlength{\parskip}{0.32em}
+\setlength{\emergencystretch}{3em}
+\tolerance=2300
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}\bfseries The Collapsing Sequence of a Rotating Charged Star}
+\fancyhead[R]{\small\color{slate}M.~Truong, A.~Truong \& D.~Smittle}
+\fancyfoot[L]{\scriptsize\color{slate}DRAFT --- 20 December 2026}
+\fancyfoot[C]{\color{teal}\rule[-1.5pt]{0.55cm}{0.4pt}\quad{\color{navy}\bfseries\thepage}\quad\color{teal}\rule[-1.5pt]{0.55cm}{0.4pt}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!65!navy}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\color{teal}\rule[-1.5pt]{0.55cm}{0.4pt}\quad{\color{navy}\bfseries\thepage}\quad\color{teal}\rule[-1.5pt]{0.55cm}{0.4pt}}\renewcommand{\headrulewidth}{0pt}}
+
+\titleformat{\section}{\normalfont\Large\bfseries\color{navy}}{\textcolor{amber}{\thesection}}{0.7em}{}[{\color{teal}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{2.0ex plus .5ex minus .2ex}{1.1ex}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{teal}}{\textcolor{amber}{\thesubsection}}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{1.5ex plus .4ex minus .2ex}{0.7ex}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\color{navy!80!teal}}{\textcolor{amber}{\thesubsubsection}}{0.55em}{}
+\titlespacing*{\subsubsection}{0pt}{1.2ex plus .3ex}{0.5ex}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{navy!80!teal}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.1ex plus .2ex}{0.45em}
+
+\newtheoremstyle{kkplain}{0.55em}{0.55em}{\itshape}{}{\bfseries\color{navy}}{.}{0.5em}{}
+\newtheoremstyle{kkdef}{0.55em}{0.55em}{}{}{\bfseries\color{teal}}{.}{0.5em}{}
+\theoremstyle{kkplain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{kkdef}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\renewenvironment{abstract}{%
+\begin{tcolorbox}[enhanced,breakable,colback=softblue,colframe=navy!65,coltitle=white,colbacktitle=navy,fonttitle=\bfseries,title={Abstract},boxrule=0pt,arc=3pt,left=8pt,right=8pt,top=6pt,bottom=6pt,before skip=4pt,after skip=8pt]\footnotesize\setlength{\parskip}{0.28em}%
+}{\end{tcolorbox}}
+\renewcommand{\cfttoctitlefont}{\color{navy}\Large\bfseries}
+\renewcommand{\cftaftertoctitle}{\par\vspace{-2pt}{\color{teal}\rule{\linewidth}{0.8pt}}}
+\renewcommand{\cftsecfont}{\small\color{navy}\bfseries}
+\renewcommand{\cftsecpagefont}{\small\color{navy}\bfseries}
+\renewcommand{\cftsubsecfont}{\footnotesize\color{slate}}
+\renewcommand{\cftsubsecpagefont}{\footnotesize\color{slate}}
+\renewcommand{\cftsecleader}{\color{teal}\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\color{rulegray}\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{1pt}\setlength{\cftbeforesubsecskip}{0pt}\setlength{\cftsubsecindent}{1.4em}\setlength{\cftsubsecnumwidth}{2.2em}
+
+\captionsetup{font=small,labelfont={bf,color=navy},labelsep=quad}
+\captionsetup[table]{position=top,skip=4pt}
+\captionsetup[figure]{position=bottom,skip=4pt}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+
+\title{\bfseries The Collapsing Sequence of a Rotating Charged Star: An Equation-by-Equation Companion to the Kerr--Newman Collapse Animation}
+\author{M. Truong \and A. Truong \and D. Smittle}
+\date{20 December 2026 --- \textbf{DRAFT}}
+
+\begin{document}
+\providecommand{\theHpage}{\arabic{page}}
+\renewcommand{\theHpage}{title.\arabic{page}}
+\hypersetup{pageanchor=false}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-7.3cm]current page.north east);
+  \fill[teal] ([yshift=-7.3cm]current page.north west) rectangle ([yshift=-7.48cm]current page.north east);
+  \fill[amber] ([yshift=-7.48cm]current page.north west) rectangle ([yshift=-7.55cm]current page.north east);
+  \foreach \r in {2.2,3.2,4.2} \draw[white,opacity=0.055,line width=1.4pt] ([xshift=15.9cm,yshift=-3.65cm]current page.north west) circle (\r);
+\end{tikzpicture}
+\vspace*{-1.85cm}
+{\color{white}\small\bfseries\MakeUppercase{Open Math OS Monograph Series}\par}
+\vspace{1.35cm}
+{\color{white}\Huge\bfseries The Collapsing Sequence\\[2pt] of a Rotating Charged Star\par}
+\vspace{0.45cm}
+{\color{white}\Large An equation-by-equation companion\\[2pt] to the Kerr--Newman collapse animation\par}
+\vspace{1.95cm}
+{\color{navy}\LARGE M. Truong \quad\textbullet\quad A. Truong \quad\textbullet\quad D. Smittle\par}
+\vspace{0.45cm}
+{\color{slate}\large 20 December 2026 \quad\textbullet\quad\textsc{Draft}\par}
+\vspace{0.85cm}
+\begin{tcolorbox}[enhanced,colback=softblue,colframe=navy!55,boxrule=0.6pt,arc=4pt,left=12pt,right=12pt,top=9pt,bottom=9pt,title={\bfseries Scope and main themes},coltitle=white,colbacktitle=navy,fonttitle=\bfseries]
+\small
+\begin{itemize}[leftmargin=1.35em,itemsep=3pt,topsep=2pt]
+\item The collapsing sequence: a rotating charged star of initial radius $R_0=4M$ collapses to a Kerr--Newman black hole with $M=1$, $a/M=0.6$, $Q/M=0.6$, parametrized by the clock $\eta\in[0,\pi]$.
+\item Every equation used in the animation: the Kerr--Newman metric in Boyer--Lindquist and Kerr--Schild form, horizons $r_\pm=1.529M,\,0.471M$, ergosphere, thermodynamics, frame dragging and ZAMO lapse, the oblate-spheroid collapse model, electric-field arrows, photon wavelets and rotation phase.
+\item A panel-by-panel dictionary linking each visual element of the animation to the equation(s) that generate it, with numerical checks, reproducibility notes, and a clickable inventory of all 25 numbered equations.
+\end{itemize}
+\end{tcolorbox}
+\vfill
+\begin{minipage}{0.92\linewidth}
+\centering\scriptsize\color{slate}
+Companion files: \path{results/kn_collapse.gif} (animation), \path{results/kn_collapse.mp4} (movie), \path{results/kn_collapse_poster.jpg} (four-frame poster), \path{results/kn_collapse_animation.py} (source).\\[2pt]
+Typeset with \LaTeX\ (\textsf{pdflatex}), \textsf{lmodern}, \textsf{microtype}, \textsf{tcolorbox} and \textsf{TikZ}.
+\end{minipage}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\providecommand{\theHpage}{\arabic{page}}
+\pagenumbering{roman}
+\renewcommand{\theHpage}{front.\arabic{page}}
+
+\begin{abstract}
+We record the sequence of equations used to generate the animation of a rotating charged star collapsing to a Kerr--Newman black hole. Working in units $G=c=1$ with mass $M=1$, spin $a/M=0.6$ and charge $Q/M=0.6$ (subextremal, $a^2+Q^2=0.72<M^2$), we derive the Kerr--Newman metric in Boyer--Lindquist and Kerr--Schild form, the horizons $r_\pm=M\pm\sqrt{M^2-a^2-Q^2}=1.529M,\,0.471M$, the ergosphere $r_E(\theta)=M+\sqrt{M^2-Q^2-a^2\cos^2\theta}$ with $r_E(\pi/2)=1.8M$, the angular velocity $\Omega_H=a/(r_+^2+a^2)=0.2224/M$, surface gravity $\kappa=\sqrt{M^2-a^2-Q^2}/(r_+^2+a^2)=0.1961/M$, area $A=4\pi(r_+^2+a^2)=33.908M^2$, potential $\Phi_H=Qr_+/(r_+^2+a^2)=0.3400$, frame-dragging angular velocity $\omega=a(2Mr-Q^2)/\mathcal A$ and zero-angular-momentum-observer (ZAMO) lapse $\alpha=\sqrt{\Sigma\Delta/\mathcal A}$, the ring singularity at $\rho=a$, and the equatorial circular photon orbits. Since no closed-form rotating charged collapse matched to Kerr--Newman is known, the collapsing star is modeled as a homologous family of oblate spheroids $r=R(\eta)=4M\cos^2(\eta/2)$ in Kerr--Schild coordinates: the equator meets the ergosphere at $\eta_E=1.67096$, the surface meets the outer horizon at $\eta_+=1.80845$, the inner horizon is crossed at $\eta_-=2.44118$, and the surface flattens onto the disk bounded by the ring at $\eta=\pi$. Every Kerr--Newman quantity drawn is exact; the collapse history is this interpolation. Each equation is numbered and its role stated; appendices collect closed-form checks and a clickable inventory.
+\end{abstract}
+
+\tableofcontents
+
+\clearpage
+\pagenumbering{arabic}
+\renewcommand{\theHpage}{page.\arabic{page}}
+
+\section{Introduction}\label{sec:intro}
+
+The animation \path{results/kn_collapse.gif} (and its movie version \path{results/kn_collapse.mp4}) shows a rotating charged star collapsing into a Kerr--Newman black hole. The exterior geometry is the exact Kerr--Newman solution \cite{Kerr1963,Newman1965,BoyerLindquist1967,KerrSchild1965} with mass $M$, spin parameter $a$ and electric charge $Q$, in units $G=c=1$ with $M=1$, $a/M=0.6$ and $Q/M=0.6$. The Kerr--Newman metric is the unique stationary, axisymmetric, asymptotically flat electrovacuum black-hole solution; it combines the two companion cases treated in this series: the neutral rotating collapse of the Kerr volume \cite{KerrCompanion} and the charged non-rotating collapse of the Reissner--Nordstr\"om volume \cite{RNCompanion}. The neutral non-rotating case is the Oppenheimer--Snyder collapse of the Schwarzschild volume \cite{OS1939,OSCompanion}.
+
+Rotating collapse to Kerr--Newman has no known closed-form solution for a self-gravitating rotating charged fluid, so the animation follows the same strategy as the Kerr volume: the exterior Kerr--Newman geometry of the final black hole is exact and fixed, while the history of the star is an explicitly stated one-parameter model. The additional ingredient compared with Kerr is the electric charge: the horizons move inward according to $r_\pm=M\pm\sqrt{M^2-a^2-Q^2}$, the ergosphere acquires the charge term $r_E(\theta)=M+\sqrt{M^2-Q^2-a^2\cos^2\theta}$, the frame-dragging function becomes $\omega=a(2Mr-Q^2)/\mathcal A$, the horizon angular velocity is $\Omega_H=a/(r_+^2+a^2)$ and the horizon potential $\Phi_H=Qr_+/(r_+^2+a^2)$ enters the Smarr identity. For $M=1$, $a/M=Q/M=0.6$, the black hole has $r_+=1.529M$, $r_-=0.471M$ and $r_E(\pi/2)=1.8M$.
+
+The purpose of this paper is to \emph{document the collapsing sequence equation by equation}: to list every equation that enters the construction of the frames, to explain what each equation is used for in the animation, and to collect the numerical constants needed to reproduce it. The presentation follows the companion volumes \cite{OSCompanion,KerrCompanion,RNCompanion}: each section derives one layer of the geometry, Section~\ref{sec:animation} maps them onto the three panels, Section~\ref{sec:equations} walks through the equations phase by phase, and Appendix~\ref{app:inventory} collects all of them in a clickable inventory.
+
+\subsection{The sequence at a glance}\label{sec:glance}
+
+A single dimensionless clock parameter $\eta$ runs through the sequence: $\eta=0$ is the initial rotating charged star, $\eta=\eta_E=1.67096$ is the moment its equator meets the equatorial ergosphere, $\eta=\eta_+=1.80845$ is the moment the star surface $r=R(\eta)$ crosses the outer horizon $r_+=1.529M$, $\eta=\eta_-=2.44118$ is the moment it crosses the inner horizon $r_-=0.471M$, and $\eta=\pi$ is the final flattening onto the disk $r=0$ bounded by the ring $\rho=a$. It is convenient to divide the history into four dynamical phases: Phase~I at $\eta=0$ is the initial configuration; Phase~II, $0<\eta\le\eta_E$, is the infall up to the equatorial ergosphere; Phase~III, $\eta_E\le\eta\le\eta_+$, is the sweep from the ergosphere to the outer horizon; and Phase~IV, $\eta_+<\eta\le\pi$, is the collapse inside the horizon to the ring. Two further phases describe how the sequence is presented: Phase~V is the observable content at infinity (the ZAMO redshift $1/\alpha$ and the frame-dragging ratio $\omega/\Omega_H$), and Phase~VI is the sampling of the history into 150 animation frames. Section~\ref{sec:equations} follows the equations through all six phases. Table~\ref{tab:milestones} lists the milestones together with the values of the star radius $R$, its equatorial Kerr--Schild radius $\rho_s=\sqrt{R^2+a^2}$, the ZAMO redshift at the surface and the frame-dragging ratio at the surface; the equations defining each quantity are given in the sections indicated.
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.06}
+\rowcolors{2}{white}{softblue!45}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\rowcolor{softblue}\textbf{\color{navy}Milestone} & \textbf{\color{navy}$\eta$} & \textbf{\color{navy}$R/M$} & \textbf{\color{navy}$\rho_s/M$} & \textbf{\color{navy}$1/\alpha(R)$} & \textbf{\color{navy}$\omega(R)/\Omega_H$}\\
+\midrule
+Initial rotating charged star & $0$ & $4$ & $4.045$ & $1.377$ & $0.078$\\
+Equator meets ergosphere & $\eta_E=1.67096$ & $1.8$ & $1.897$ & $3.317$ & $0.681$\\
+Surface crosses $r_+$ & $\eta_+=1.80845$ & $1.529$ & $1.643$ & $\infty$ & $1$\\
+Inner horizon crossed & $\eta_-=2.44118$ & $0.471$ & $0.763$ & --- & ---\\
+Ring / disk $r=0$ & $\pi$ & $0$ & $0.6$ & --- & ---\\
+\bottomrule
+\end{tabular}
+\caption{Milestones of the Kerr--Newman collapse model.  Here $M=1$, $a/M=Q/M=0.6$, $r_+=1.529M$, $r_-=0.471M$, $r_E(\pi/2)=1.8M$, $\Omega_H=a/(r_+^2+a^2)=0.2224/M$.  The columns are given by eqs.~\eqref{eq:kn-R-eta}, \eqref{eq:kn-rho-s}, \eqref{eq:kn-alpha-r} and \eqref{eq:kn-omega-r}.  The entry $1/\alpha=\infty$ at $\eta=\eta_+$ is the limit $R\to r_+^+$: light emitted by a zero-angular-momentum observer at the outer horizon is infinitely redshifted, and for $R\le r_+$ the surface is inside the horizon.}
+\label{tab:milestones}
+\end{table}
+
+Figure~\ref{fig:frames} shows four frames of the animation at $\eta=0$, $0.949$, $1.666$ and $2.319$ (frames $k=0,45,79,110$ of the $N=150$ sequence, eq.~\eqref{eq:kn-frames}). Each frame contains three panels: the meridional Kerr--Schild section (left), the equatorial slice (centre), and the equatorial Kerr--Newman functions $1/\alpha(r)$ and $\omega(r)/\Omega_H$ (right). The sequence is described in detail in Section~\ref{sec:animation}.
+
+\begin{figure}[t]
+\centering
+\begin{subfigure}[b]{0.492\linewidth}
+\centering\includegraphics[width=\linewidth]{frame_eta0000.png}
+\caption{$\eta=0$ (frame $k=0$)}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.492\linewidth}
+\centering\includegraphics[width=\linewidth]{frame_eta0949.png}
+\caption{$\eta=0.949$ (frame $k=45$)}
+\end{subfigure}\\[2pt]
+\begin{subfigure}[b]{0.492\linewidth}
+\centering\includegraphics[width=\linewidth]{frame_eta1666.png}
+\caption{$\eta=1.666$ (frame $k=79$)}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.492\linewidth}
+\centering\includegraphics[width=\linewidth]{frame_eta2319.png}
+\caption{$\eta=2.319$ (frame $k=110$)}
+\end{subfigure}
+\caption{Four frames of the Kerr--Newman collapse animation.  Left: meridional Kerr--Schild section with the star surface (amber to crimson), outer horizon $r_+$ (dashed navy), inner horizon $r_-$ (dotted teal), ergosphere $r_E(\theta)$ (dash-dot teal), dark horizon interior and the ring-singularity points at $\rho=\pm a$.  Centre: equatorial slice with the rotating charged star disc, spiral streaks, horizon/ergosphere/ring circles, surface charges, electric-field arrows, photon wavelets and frame-dragging arrows.  Right: equatorial ZAMO redshift $1/\alpha(r)$ (log scale) and frame dragging $\omega(r)/\Omega_H$ with a marker at the star surface $R(\eta)$.}
+\label{fig:frames}
+\end{figure}
+
+\subsection{Conventions and notation}\label{sec:conv}
+
+We use units $G=c=1$ and signature $(-+++)$.  The mass $M$, spin $a$ and charge $Q$ are fixed; in the numerical evaluation we set $M=1$, $a=0.6$ and $Q=0.6$, so that $r_+=1.529150$, $r_-=0.470850$ and $r_E(\pi/2)=1.8$.  A dot denotes a derivative with respect to a proper time where one is introduced (none is modeled for the rotating charged star).  Boyer--Lindquist coordinates are $(t,r,\theta,\phi)$; Kerr--Schild coordinates share $(r,\theta)$ but have a different time and azimuth.  The oblate coordinates used in the meridional section are
+\[
+\rho=\sqrt{r^2+a^2}\,\sin\theta,\qquad z=r\cos\theta .
+\]
+The spin parameter is $a=J/M$ with $|a|\le M$, the charge is $Q$ with $a^2+Q^2\le M^2$, and we write $\chi=a/M=0.6$, $Q/M=0.6$.  The clock $\eta\in[0,\pi]$ is a dimensionless interpolation parameter, not a proper time.  The quantity $1+z$ is a frequency ratio: a photon of energy $E$ at infinity emitted locally with energy $E_{\rm em}$ has $1+z=E_{\rm em}/E$.
+
+\section{The Kerr--Newman metric}\label{sec:metric}
+
+In Boyer--Lindquist coordinates \cite{Kerr1963,Newman1965,BoyerLindquist1967,MTW,Wald} and units $G=c=1$, the Kerr--Newman line element is
+\begin{equation}\label{eq:kn-metric}
+\begin{gathered}
+\dd s^2=-\Bigl(1-\frac{2Mr-Q^2}{\Sigma}\Bigr)\dd t^2
+-\frac{2a\sin^2\theta\,(2Mr-Q^2)}{\Sigma}\,\dd t\,\dd\phi
++\frac{\Sigma}{\Delta}\,\dd r^2+\Sigma\,\dd\theta^2\\
++\frac{\mathcal A}{\Sigma}\sin^2\theta\,\dd\phi^2,
+\end{gathered}
+\end{equation}
+with the three functions
+\begin{equation}\label{eq:kn-defs}
+\Sigma=r^2+a^2\cos^2\theta,\qquad
+\Delta=r^2-2Mr+a^2+Q^2,\qquad
+\mathcal A=(r^2+a^2)^2-a^2\Delta\sin^2\theta .
+\end{equation}
+The metric is the electrovacuum solution of the Einstein--Maxwell equations with the purely electric and magnetic field of the charged rotating source \cite{Newman1965}; at $Q=0$ it reduces to Kerr \cite{Kerr1963} and at $a=0$ to Reissner--Nordstr\"om \cite{Reissner1916,Nordstrom1918}.  The three parameters are the ADM mass $M$, the angular momentum $J=aM$ and the charge $Q$; the subextremal condition is $a^2+Q^2<M^2$, and we work at $a=Q=0.6M$, where $a^2+Q^2=0.72M^2$.
+
+The Kerr--Newman metric admits the Kerr--Schild decomposition \cite{KerrSchild1965}
+\begin{equation}\label{eq:kn-ks}
+g_{\mu\nu}=\eta_{\mu\nu}+2H\,l_\mu l_\nu,\qquad
+H=\frac{2Mr-Q^2}{2\Sigma},\qquad
+l_\mu\,\dd x^\mu=\dd t+\frac{\Sigma}{r^2+a^2}\,\dd r-a\sin^2\theta\,\dd\phi,
+\end{equation}
+where $\eta$ is the flat metric in oblate spheroidal coordinates,
+\[
+\eta=-\dd t^2+\frac{\Sigma}{r^2+a^2}\,\dd r^2+\Sigma\,\dd\theta^2+(r^2+a^2)\sin^2\theta\,\dd\phi^2,
+\]
+and $l_\mu$ is null with respect to both $\eta$ and $g$.  In these coordinates the metric is regular across the horizon.  The oblate coordinates used for the spatial slices are
+\begin{equation}\label{eq:kn-oblate}
+\rho=\sqrt{r^2+a^2}\,\sin\theta,\qquad z=r\cos\theta,\qquad
+x+\ii y=(r+\ii a)\sin\theta\,e^{\ii\phi},
+\end{equation}
+so that surfaces $r=\text{const}$ are oblate spheroids of equatorial radius $\sqrt{r^2+a^2}$ and polar radius $r$.  The Kerr--Newman ring singularity is the image of $r=0$, $\theta=\pi/2$:
+\begin{equation}\label{eq:kn-ring}
+r=0,\quad\theta=\frac{\pi}{2}\quad\Longleftrightarrow\quad
+\rho=a,\quad z=0,
+\end{equation}
+a circle of radius $a=0.6M$ in the equatorial plane.  The animation draws the ring as the dark red dashed circle $\rho=a$ (Panel~B) and as the two dark red points $\rho=\pm a$ in the meridional section (Panel~A).
+
+\section{Horizons, ergosphere, thermodynamics}\label{sec:horizons}
+
+The horizons are the roots of $\Delta=0$, i.e.\ $r^2-2Mr+a^2+Q^2=0$:
+\begin{equation}\label{eq:kn-horizons}
+r_\pm=M\pm\sqrt{M^2-a^2-Q^2},\qquad a^2+Q^2\le M^2 .
+\end{equation}
+For $M=1$, $a=Q=0.6$ this gives $r_+=1.529150$ and $r_-=0.470850$.  The surface where $\partial_t$ becomes null is $g_{tt}=0$, i.e.\ $\Sigma=2Mr-Q^2$, which gives the ergosphere
+\begin{equation}\label{eq:kn-ergo}
+r_E(\theta)=M+\sqrt{M^2-Q^2-a^2\cos^2\theta}.
+\end{equation}
+At the equator $r_E(\pi/2)=M+\sqrt{M^2-Q^2}=1.8M$, while at the poles $r_E(0)=r_+=1.529M$; the charge reduces both the horizon radius and the ergosphere relative to the Kerr case at the same spin.  The horizon area, angular velocity, surface gravity, temperature and horizon potential are \cite{BCH1973,Chandrasekhar1983}
+\begin{equation}\label{eq:kn-thermo}
+\Omega_H=\frac{a}{r_+^2+a^2},\quad
+\kappa=\frac{r_+-r_-}{2(r_+^2+a^2)}=\frac{\sqrt{M^2-a^2-Q^2}}{r_+^2+a^2},\quad
+A=4\pi(r_+^2+a^2),\quad
+T_H=\frac{\kappa}{2\pi},\quad
+\Phi_H=\frac{Qr_+}{r_+^2+a^2}.
+\end{equation}
+For $M=1$, $a=Q=0.6$: $\Omega_H=0.222362/M$, $\kappa=0.196105/M$, $A=4\pi(2.69829)M^2=33.9078M^2$, $T_H=0.031211/M$, and $\Phi_H=0.34003$.  The Smarr relation
+\begin{equation}\label{eq:kn-smarr}
+M=\frac{\kappa A}{4\pi}+2\Omega_H J+\Phi_H Q,\qquad J=aM,
+\end{equation}
+holds identically: $\kappa A/(4\pi)=\sqrt{M^2-a^2-Q^2}=0.529150M$, $2\Omega_HJ=2a^2M/(r_+^2+a^2)=0.266818M$ and $\Phi_HQ=Q^2r_+/(r_+^2+a^2)=0.204032M$, summing to $M$.  With the charge term included, eq.~\eqref{eq:kn-smarr} is the general charged-rotating first law; its Kerr limit $Q=0$ and its Reissner--Nordstr\"om limit $a=0$ reproduce the Smarr identities of the two companion volumes \cite{KerrCompanion,RNCompanion}.
+
+Figure~\ref{fig:geometry} collects the geometry in one meridional picture: the dark ellipse is the horizon interior $r<r_+$, the dotted teal ellipse is the inner horizon $r=r_-$, the pale teal annulus is the ergoregion, the dash-dot teal curve is $r_E(\theta)$, and the amber circle is the initial star surface at $\eta=0$.  Table~\ref{tab:values} lists values of the model at sample $\eta$, and Table~\ref{tab:orbits} records the equatorial circular photon orbits obtained from the null potential \cite{Chandrasekhar1983,Poisson}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{kn_geometry.pdf}
+\caption{Kerr--Newman geometry and the collapse clock.  Left: meridional Kerr--Schild section with the star surface $R_0=4M$ (amber gradient), outer horizon $r_+$ (dashed navy), inner horizon $r_-$ (dotted teal), ergosphere $r_E(\theta)$ (dash-dot teal) and ring-singularity points $\rho=\pm a$.  Right: the Kerr--Newman data of eqs.~\eqref{eq:kn-metric}--\eqref{eq:kn-smarr} and the clock line $\eta\in[0,\pi]$ with the four dynamical phases marked at $0$, $\eta_E$, $\eta_+$, $\eta_-$ and $\pi$.}
+\label{fig:geometry}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3.6pt}
+\renewcommand{\arraystretch}{1.06}
+\rowcolors{2}{white}{softblue!40}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+\rowcolor{softblue}\textbf{\color{navy}$\eta$} & \textbf{\color{navy}$R/M$} & \textbf{\color{navy}$\rho_s/M$} & \textbf{\color{navy}$1/\alpha(R)$} & \textbf{\color{navy}$\omega(R)/\Omega_H$} & \textbf{\color{navy}regime}\\
+\midrule
+$0$ & $4.000$ & $4.045$ & $1.377$ & $0.078$ & outside ergosphere \\
+$\pi/4$ & $3.414$ & $3.467$ & $1.484$ & $0.123$ & outside ergosphere \\
+$\pi/2$ & $2.000$ & $2.088$ & $2.552$ & $0.524$ & outside ergosphere \\
+$1.2$ & $2.725$ & $2.790$ & $1.726$ & $0.230$ & outside ergosphere \\
+$1.4$ & $2.340$ & $2.416$ & $2.010$ & $0.348$ & outside ergosphere \\
+$1.6$ & $1.942$ & $2.032$ & $2.713$ & $0.565$ & outside ergosphere \\
+$\eta_E=1.67096$ & $1.800$ & $1.897$ & $3.317$ & $0.681$ & ergosphere crossed \\
+$\eta_+=1.80845$ & $1.529$ & $1.643$ & $\infty$ & $1.000$ & outer horizon \\
+$2.0$ & $1.168$ & $1.313$ & --- & --- & between horizons \\
+$\eta_-=2.44118$ & $0.471$ & $0.763$ & --- & --- & inner horizon \\
+$2.7$ & $0.192$ & $0.630$ & --- & --- & inside inner horizon \\
+$\pi$ & $0.000$ & $0.600$ & --- & --- & ring/disk \\
+\bottomrule
+\end{tabular}
+\caption{Values of the Kerr--Newman collapse model at sample values of $\eta$ (units $M=1$, $a/M=Q/M=0.6$).  Columns: star radius $R(\eta)$ (eq.~\eqref{eq:kn-R-eta}), equatorial Kerr--Schild radius $\rho_s$ (eq.~\eqref{eq:kn-rho-s}), ZAMO redshift (eq.~\eqref{eq:kn-redshift}), frame-dragging ratio (eq.~\eqref{eq:kn-omega-r}) and dynamical regime.  Entries marked --- are inside the outer horizon, where no signal reaches infinity.}
+\label{tab:values}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.05}
+\rowcolors{2}{white}{softblue!40}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\rowcolor{softblue}\textbf{\color{navy}Equatorial circular photon orbit} & \textbf{\color{navy}$r_{\rm ph}/M$} & \textbf{\color{navy}$b/M$} & \textbf{\color{navy}position}\\
+\midrule
+prograde (corotating) & $1.800$ & $+3.300$ & $r=r_E(\pi/2)=1.8M$\\
+retrograde (counter-rotating) & $3.404$ & $-6.040$ & $r>r_E(\pi/2)$\\
+\bottomrule
+\end{tabular}
+\caption{Equatorial circular photon orbits of Kerr--Newman with $M=1$, $a/M=Q/M=0.6$, from the equatorial null potential (Appendix~\ref{app:checks}).  The impact parameter is $b=L/E$; positive $b$ is prograde.  The prograde orbit coincides with the equatorial ergosurface $r_E(\pi/2)=1.8M$ at these parameters.  They are listed for reference; the animation does not trace null geodesics.}
+\label{tab:orbits}
+\end{table}
+
+\section{Frame dragging and the zero-angular-momentum observer}\label{sec:zamo}
+
+The dragging of inertial frames is measured by the angular velocity $\omega$ of a zero-angular-momentum observer (ZAMO) \cite{Bardeen1970,BPT1972}.  From eqs.~\eqref{eq:kn-metric}--\eqref{eq:kn-defs},
+\begin{equation}\label{eq:kn-omega}
+\omega=-\frac{g_{t\phi}}{g_{\phi\phi}}
+=\frac{a\,(2Mr-Q^2)}{\mathcal A},
+\end{equation}
+which is regular at the outer horizon and tends to zero at infinity as $2Ma/r^3$.  At the equator $\theta=\pi/2$ we write $\mathcal A_{\rm eq}=(r^2+a^2)^2-a^2\Delta$, so that
+\begin{equation}\label{eq:kn-omega-r}
+\frac{\omega(r)}{\Omega_H}
+=\frac{a(2Mr-Q^2)}{\mathcal A_{\rm eq}}\cdot\frac{r_+^2+a^2}{a}
+=\frac{(2Mr-Q^2)(r_+^2+a^2)}{\mathcal A_{\rm eq}},
+\end{equation}
+with $\omega(r_+)/\Omega_H=1$ and $\omega(r)/\Omega_H\to 0$ as $r\to\infty$.  At $r=4M$, $\omega/\Omega_H=0.0779$; at $r=1.8M$, $0.6814$; the charge term $2Mr-Q^2$ replaces the Kerr numerator $2Mr$ and reduces the dragging at fixed $r$ and $a$.
+
+A ZAMO moves with the four-velocity
+\begin{equation}\label{eq:kn-zamo}
+u^\mu=\frac{1}{\alpha}\bigl(\partial_t+\omega\,\partial_\phi\bigr),\qquad
+\alpha=\sqrt{\frac{\Sigma\Delta}{\mathcal A}},
+\end{equation}
+where $\alpha$ is the ZAMO lapse; $\alpha(r_+)=0$, $\alpha(\infty)=1$, and at the equator
+\begin{equation}\label{eq:kn-alpha-r}
+\alpha(r)=\sqrt{\frac{r^2\Delta}{\mathcal A_{\rm eq}}},\qquad
+\frac{1}{\alpha(r)}=\sqrt{\frac{\mathcal A_{\rm eq}}{r^2\Delta}} .
+\end{equation}
+For a photon of energy $E$ and angular momentum $L$ measured by a ZAMO, $E_{\rm em}=\alpha^{-1}(E-\omega L)$; for the $L=0$ photon emitted outward at the equator this gives the exact ZAMO redshift factor
+\begin{equation}\label{eq:kn-redshift}
+1+z=\frac{E_{\rm em}}{E}=\frac{1}{\alpha(r)} .
+\end{equation}
+Thus $1/\alpha(r)$ equals $1.3769$ at $r=4M$, $3.3166$ at $r=1.8M$, and diverges as $r\to r_+$.  In the animation it colours the photon wavelets and is plotted in Panel~C; it is a property of the ZAMO congruence at radius $r$, not of the collapsing matter, whose four-velocity is not modeled.  Figure~\ref{fig:functions} shows both equatorial functions with the milestone radii marked.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{kn_functions.pdf}
+\caption{Equatorial Kerr--Newman functions and milestone markers.  Top: the ZAMO redshift $1/\alpha(r)$ on a logarithmic scale (eqs.~\eqref{eq:kn-zamo}--\eqref{eq:kn-redshift}) versus equatorial Boyer--Lindquist radius $r/M$.  Bottom: the frame-dragging ratio $\omega(r)/\Omega_H$ (eq.~\eqref{eq:kn-omega-r}).  The dashed navy line is the outer horizon $r_+$, the dash-dot teal line is the equatorial ergosphere $r_E(\pi/2)=1.8M$, and the amber dots mark the star surface $R(\eta)$ at $\eta=0$, $\pi/4$, $\eta_E$ and $\pi/2$.  Right: the defining equations and the clock line with the observable window $0\le\eta\le\eta_+$ highlighted.}
+\label{fig:functions}
+\end{figure}
+
+\section{The collapse model}\label{sec:model}
+
+No closed-form solution of the rotating charged Einstein--Maxwell equations describes a self-gravitating rotating charged star that settles into Kerr--Newman.  We therefore adopt the same explicit model as the Kerr volume \cite{KerrCompanion}: the star surface is the homologous family of oblate spheroids $r=R(\eta)$ in Kerr--Schild oblate coordinates, with
+\begin{equation}\label{eq:kn-R-eta}
+R(\eta)=R_0\cos^2\frac{\eta}{2},\qquad R_0=4M,\qquad 0\le\eta\le\pi .
+\end{equation}
+Its equatorial Kerr--Schild radius is
+\begin{equation}\label{eq:kn-rho-s}
+\rho_s(\eta)=\sqrt{R(\eta)^2+a^2},
+\end{equation}
+while its polar radius is $R(\eta)$; in the meridional plane the surface is the ellipse
+\begin{equation}\label{eq:kn-surface}
+\frac{\rho^2}{R(\eta)^2+a^2}+\frac{z^2}{R(\eta)^2}=1 .
+\end{equation}
+At $\eta=0$ the star is nearly spherical, with equatorial radius $\rho_s=4.045M$ and polar radius $R=4M$; as $\eta$ grows it shrinks and flattens, and at $\eta=\pi$ the surface $r=0$ is the disk of radius $a$ bounded by the ring \eqref{eq:kn-ring}.  The model is a geometric interpolation: the exterior Kerr--Newman metric is stationary and fixed, and the star does not generate it.  What is exact in the animation is the Kerr--Newman geometry (horizons, ergosphere, ring, frame dragging, ZAMO lapse); what is modeled is the history $R(\eta)$.
+
+The milestones of this history are the crossings of the Kerr--Newman surfaces.  The star equator meets the equatorial ergosphere when $\rho_s(\eta)=\rho_E$, where the ergosphere equator in Kerr--Schild coordinates is
+\begin{equation}\label{eq:kn-ergo-shape}
+\rho_E=\sqrt{r_E(\pi/2)^2+a^2}=\sqrt{3.24+0.36}\,M=1.89737\,M ,
+\end{equation}
+which occurs at $R=1.8M$, i.e.\ at $\eta=\eta_E=1.67096$.  The surface meets the outer and inner horizons when $R(\eta)=r_\pm$, giving the milestone values
+\begin{equation}\label{eq:kn-milestones}
+\begin{gathered}
+\eta_E=2\arccos\sqrt{\frac{r_E(\pi/2)}{4M}}=2\arccos\sqrt{0.45}=1.67096,\\
+\eta_\pm=2\arccos\sqrt{\frac{r_\pm}{4M}}=1.80845,\ 2.44118,\qquad \eta_{\rm ring}=\pi .
+\end{gathered}
+\end{equation}
+The image of the outer horizon $r=r_+$ in the meridional Kerr--Schild section is the ellipse
+\begin{equation}\label{eq:kn-horizon-shape}
+\frac{\rho^2}{r_+^2+a^2}+\frac{z^2}{r_+^2}=1,\qquad
+\rho_h=\sqrt{r_+^2+a^2}=1.64265M,\quad z_{\max}=r_+=1.529M,
+\end{equation}
+while the inner horizon is the similar ellipse with $\rho_m=\sqrt{r_-^2+a^2}=0.76269M$ and $z_{\max}=r_-=0.471M$, drawn dotted inside the dark interior of Panel~A.  The ergosphere is the dash-dot curve $r=r_E(\theta)$ of eq.~\eqref{eq:kn-ergo}, i.e.\ $\rho=\sqrt{r_E(\theta)^2+a^2}\sin\theta$, $z=r_E(\theta)\cos\theta$, pinched to the outer horizon at the poles and reaching $\rho_E=1.897M$ at the equator.
+
+The animation clock is $\eta_k=\pi k/(N-1)$ with $N=150$ frames (eq.~\eqref{eq:kn-frames}); the ergosphere crossing $\eta_E$ lies at $k_E=149\,\eta_E/\pi=79.25$, the outer-horizon crossing $\eta_+$ at $k_+=85.77$, and the inner-horizon crossing $\eta_-$ at $k_-=115.78$.  Frame $k=79$ ($\eta=1.666$) is just outside the ergosphere equator ($R=1.811M$), frame $k=85$ ($\eta=1.792$) is still outside the outer horizon ($R=1.556M$), and frame $k=86$ ($\eta=1.813$) is inside ($R=1.507M$).  These are the frames at which the animation changes regime; Table~\ref{tab:values} lists sample values.
+
+\section{Display elements: electric-field arrows, wavelets and rotation}\label{sec:display}
+
+Three visual devices of the animation are representational choices rather than solutions of the field equations.  First, the radial electric-field arrows outside the shell in Panel~B have length
+\begin{equation}\label{eq:kn-arrow}
+L(R)=\min\Bigl(0.85,\ 0.22+\frac{0.9\,Q}{R^2}\Bigr)
+\end{equation}
+in units $M=1$, with eight arrows at angles $2\pi j/8+0.35$ starting at $R+0.24$; they are drawn only while $R>r_+$.  Second, the photon wavelets leaving the shell are short arcs parametrised by $s\in[0,1]$,
+\begin{equation}\label{eq:kn-wavelet}
+\rho_w(s)=\rho_s+0.16+0.55\,s,\qquad
+\phi_w(s)=\vartheta_j+\frac{0.10\sin(2\pi\cdot2.3\,s)}{0.7+0.35\,\rho_w(s)},
+\end{equation}
+at seven base angles $\vartheta_j=2\pi j/8+0.30$ ($j=0,\dots,6$), emitted only while $R(\eta)>r_+$; their colour is set by the surface ZAMO redshift through
+\begin{equation}\label{eq:kn-wavelet-colour}
+c(\eta)=\operatorname{clip}\!\left(\frac{\log_{10}\bigl(1/\alpha(R(\eta))\bigr)}{2.2},\,0,\,1\right),
+\end{equation}
+which runs from blue at $1/\alpha\simeq1.38$ to dark red as $1/\alpha\to\infty$.  Third, the six white spiral streaks on the star disc rotate with the display phase
+\begin{equation}\label{eq:kn-rot-phase}
+\phi_{\rm rot}(\eta)=2\eta,\qquad
+\phi_k(q)=2\eta+\frac{2\pi k}{6}+1.15\,q^{5/4},\quad 0.22\le q\le0.90,\quad k=0,\dots,5,
+\end{equation}
+where $q=r/\rho_s$ is the fractional radius; over $\eta\in[0,\pi]$ the pattern turns once.  This phase is a visual device and does not claim a physical angular velocity for the model star.  The surface charge is represented by twelve ``+'' markers on the circle of radius $R(\eta)$ in Panel~B.
+
+\section{The animation sequence}\label{sec:animation}
+
+The animation consists of $N=150$ frames labelled by
+\begin{equation}\label{eq:kn-frames}
+\eta_k=\frac{\pi k}{N-1},\qquad k=0,1,\dots,N-1 .
+\end{equation}
+The GIF plays at $25$ frames per second ($40$~ms per frame) and holds the final frame for $1.2$~s; the MP4 is $25$~fps and $6$~s long.  Each frame contains the three panels described below; Figure~\ref{fig:frames} shows four frames at $k=0,45,79,110$ and Figure~\ref{fig:frame79} shows a single frame at $\eta=1.666$ (frame $k=79$) in detail.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{frame_eta1666.png}
+\caption{A single frame at $\eta=1.666$ (frame $k=79$), just before the star equator reaches the equatorial ergosphere ($R=1.811M$, $\rho_s=1.908M$, $1/\alpha=3.26$).  Left: meridional Kerr--Schild section with the star surface (amber), outer horizon $r_+$ (dashed navy), inner horizon $r_-$ (dotted teal), ergosphere $r_E(\theta)$ (dash-dot teal) and ring points at $\rho=\pm a$.  Centre: equatorial slice with rotating star disc, spiral streaks, surface charges, electric-field arrows, horizon/ergosphere/ring circles, photon wavelets coloured by $1/\alpha$ and frame-dragging arrows.  Right: $1/\alpha(r)$ and $\omega(r)/\Omega_H$ versus $r/M$ with the marker at $R(\eta)$.}
+\label{fig:frame79}
+\end{figure}
+
+\subsection{Panel A: the meridional slice}\label{sec:panelA}
+
+Panel~A draws the meridional Kerr--Schild section $(\rho,z)$ with $\rho/M\in[-4.85,4.85]$ and $z/M\in[-4.66,4.66]$, using eq.~\eqref{eq:kn-oblate}.  Its elements are generated as follows.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{Horizon interior and horizons.}  The dark ellipse is $r\le r_+$ with boundary eq.~\eqref{eq:kn-horizon-shape}; the boundary itself is the dashed navy curve.  The inner horizon $r=r_-$ is the dotted teal ellipse of eq.~\eqref{eq:kn-horizon-shape} inside it (eqs.~\eqref{eq:kn-horizons} and \eqref{eq:kn-horizon-shape}).
+\item \emph{Ergoregion.}  The pale teal region between $r=r_+$ and $r=r_E(\theta)$ is filled from eq.~\eqref{eq:kn-ergo}; its outer boundary is the dash-dot teal curve (eqs.~\eqref{eq:kn-ergo} and \eqref{eq:kn-ergo-shape}).
+\item \emph{Star surface.}  The star is the region $r\le R(\eta)$; its boundary is the ellipse of eq.~\eqref{eq:kn-surface}, drawn in amber with a radial colour gradient, and dimmed to an ember once $R<r_+$ (eq.~\eqref{eq:kn-R-eta}).
+\item \emph{Ring singularity.}  The two dark red dots at $(\rho,z)=(\pm a,0)$ are the two points where the equatorial ring of eq.~\eqref{eq:kn-ring} pierces the meridional plane.
+\item \emph{Spin axis and readouts.}  The vertical dotted line is the axis $\rho=0$; the readouts give $R/M$, $\rho_s/M$, $a/M$ and $Q/M$.
+\end{itemize}
+
+\subsection{Panel B: the equatorial slice}\label{sec:panelB}
+
+Panel~B draws the equatorial plane $(x,y)$ with $x/M,y/M\in[-5,5]$, using the Kerr--Schild oblate radius $\rho_s=\sqrt{R^2+a^2}$.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{Horizon disc and inner horizon.}  The dark disc of radius $\rho_h=\sqrt{r_+^2+a^2}=1.643M$ is the equatorial cross-section of the horizon interior; its boundary is the dashed navy circle, and the dotted teal circle at $\rho_m=\sqrt{r_-^2+a^2}=0.763M$ is the inner horizon (eqs.~\eqref{eq:kn-horizons} and \eqref{eq:kn-horizon-shape}).
+\item \emph{Ergoregion annulus.}  The pale teal annulus between $\rho_h$ and $\rho_E=\sqrt{r_E(\pi/2)^2+a^2}=1.897M$ is the equatorial slice of the ergoregion, bounded by the dash-dot teal circle (eq.~\eqref{eq:kn-ergo-shape}).
+\item \emph{Star disc.}  The star is the disc of radius $\rho_s(\eta)$ with a radial colour gradient and the rotating spiral streaks of eq.~\eqref{eq:kn-rot-phase}; it is dimmed once $R<r_+$ (eqs.~\eqref{eq:kn-R-eta}--\eqref{eq:kn-rho-s}).  Twelve ``+'' markers on the circle of radius $R(\eta)$ represent the surface charge.
+\item \emph{Ring.}  The dark red dashed circle of radius $a=0.6M$ is the ring singularity of eq.~\eqref{eq:kn-ring}, drawn with a white underlay so that it remains visible inside the dark ember.
+\item \emph{Electric field.}  The teal radial arrows outside the shell have length eq.~\eqref{eq:kn-arrow}; they are drawn only while $R>r_+$.
+\item \emph{Photon wavelets.}  The coloured wavy arcs are the display wavelets of eq.~\eqref{eq:kn-wavelet}, coloured by eq.~\eqref{eq:kn-wavelet-colour}; they are emitted only while $R>r_+$.
+\item \emph{Frame dragging.}  The two curved navy arrows outside the star indicate the dragging sense; the reading of the dragging is in Panel~C (eqs.~\eqref{eq:kn-omega}--\eqref{eq:kn-omega-r}).
+\item \emph{Readouts.}  $R/M$, $\rho_s/M$, $Q/M$ and $1/\alpha=1/\alpha(R)$, or the warning ``no signal escapes'' once $R\le r_+$.
+\end{itemize}
+
+\subsection{Panel C: the equatorial Kerr--Newman functions}\label{sec:panelC}
+
+Panel~C plots the two equatorial functions against $r/M\in[1.42,6]$ with logarithmic vertical scale for the top panel.
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt]
+\item \emph{Top curve.}  $1/\alpha(r)$ of eqs.~\eqref{eq:kn-zamo}--\eqref{eq:kn-redshift}: the ZAMO redshift, shaded for $r<r_+$ and cut at $1000$; the dashed navy vertical is $r_+$ and the dash-dot teal vertical is $r_E(\pi/2)=1.8M$.
+\item \emph{Bottom curve.}  $\omega(r)/\Omega_H$ of eq.~\eqref{eq:kn-omega-r}, running from $1$ at $r=r_+$ to zero at infinity.
+\item \emph{Marker and readouts.}  The amber dot lies at $r=R(\eta)$ while $R>r_+$ (eq.~\eqref{eq:kn-R-eta}), with the value of $1/\alpha$ or $\omega/\Omega_H$ printed; for $R\le r_+$ the marker is absent and the top panel states that the surface is inside the outer horizon.
+\end{itemize}
+
+\subsection{Equation-to-element dictionary}\label{sec:dictionary}
+
+Table~\ref{tab:dictionary} maps each visual element of the three panels to the equation(s) that generate it and to the function of \texttt{results/kn\_collapse\_animation.py} that draws it.
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.05}
+\rowcolors{2}{white}{softblue!40}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\rowcolor{softblue}\textbf{\color{navy}Panel / element} & \textbf{\color{navy}Quantity} & \textbf{\color{navy}Equation(s)} & \textbf{\color{navy}Code}\\
+\midrule
+A: dark interior & $r\le r_+$ & \eqref{eq:kn-horizons}, \eqref{eq:kn-horizon-shape} & \texttt{draw\_panel\_A}\\
+A: dashed navy ellipse & outer horizon $r_+$ & \eqref{eq:kn-horizons}, \eqref{eq:kn-horizon-shape} & \texttt{draw\_panel\_A}\\
+A: dotted teal ellipse & inner horizon $r_-$ & \eqref{eq:kn-horizons} & \texttt{draw\_panel\_A}\\
+A: pale teal fill & ergoregion & \eqref{eq:kn-ergo}, \eqref{eq:kn-ergo-shape} & \texttt{draw\_panel\_A}\\
+A: dash-dot teal curve & ergosphere $r_E(\theta)$ & \eqref{eq:kn-ergo} & \texttt{draw\_panel\_A}\\
+A: amber ellipse & star surface $R(\eta)$ & \eqref{eq:kn-R-eta}--\eqref{eq:kn-surface} & \texttt{draw\_panel\_A}\\
+A: dark red dots & ring $\rho=\pm a$ & \eqref{eq:kn-oblate}, \eqref{eq:kn-ring} & \texttt{draw\_panel\_A}\\
+B: dark disc & horizon $\rho\le\rho_h$ & \eqref{eq:kn-horizons}, \eqref{eq:kn-horizon-shape} & \texttt{draw\_panel\_B}\\
+B: dotted teal circle & inner horizon $\rho_m$ & \eqref{eq:kn-horizons} & \texttt{draw\_panel\_B}\\
+B: teal annulus & ergoregion equator & \eqref{eq:kn-ergo-shape} & \texttt{draw\_panel\_B}\\
+B: gradient disc & star radius $\rho_s(\eta)$ & \eqref{eq:kn-R-eta}, \eqref{eq:kn-rho-s} & \texttt{draw\_panel\_B}\\
+B: white spiral streaks & rotation phase & \eqref{eq:kn-rot-phase} & \texttt{draw\_panel\_B}\\
+B: ``+'' markers & surface charge $Q$ & \eqref{eq:kn-metric}, \eqref{eq:kn-R-eta} & \texttt{draw\_panel\_B}\\
+B: radial teal arrows & electric field & \eqref{eq:kn-arrow} & \texttt{draw\_panel\_B}\\
+B: coloured wavelets & ZAMO redshift $1/\alpha(R)$ & \eqref{eq:kn-redshift}, \eqref{eq:kn-wavelet}, \eqref{eq:kn-wavelet-colour} & \texttt{draw\_panel\_B}\\
+B: curved navy arrows & frame dragging & \eqref{eq:kn-omega}, \eqref{eq:kn-omega-r} & \texttt{curved\_arrow}\\
+B: dashed crimson circle & ring $\rho=a$ & \eqref{eq:kn-ring} & \texttt{draw\_panel\_B}\\
+C: top curve & ZAMO redshift $1/\alpha(r)$ & \eqref{eq:kn-zamo}--\eqref{eq:kn-alpha-r} & \texttt{draw\_panel\_C}\\
+C: bottom curve & frame dragging & \eqref{eq:kn-omega}, \eqref{eq:kn-omega-r} & \texttt{draw\_panel\_C}\\
+C: amber marker & surface $r=R(\eta)$ & \eqref{eq:kn-R-eta}, \eqref{eq:kn-alpha-r} & \texttt{draw\_panel\_C}\\
+C: dashed/dash-dot verticals & $r_+$, $r_E(\pi/2)=1.8M$ & \eqref{eq:kn-horizons}, \eqref{eq:kn-ergo} & \texttt{draw\_panel\_C}\\
+C: warning text & surface inside horizon & $R\le r_+$ & \texttt{draw\_panel\_C}\\
+\bottomrule
+\end{tabular}
+\caption{Dictionary from visual elements of the animation to the equations that generate them and to the functions of \texttt{results/kn\_collapse\_animation.py}.}
+\label{tab:dictionary}
+\end{table}
+
+\section{The collapsing sequence equation by equation}\label{sec:equations}
+
+This section walks through the twenty-five numbered equations of the paper in the order in which they enter the construction of the frames, explains the symbols and parameters in each, and says where in the history of the star the equation is actually used.  Throughout, $G=c=1$; $M$ is the mass of the final Kerr--Newman black hole, $a$ its spin parameter and $Q$ its charge, and numerical values are quoted with $M=1$, $a=0.6$, $Q=0.6$; a dot denotes a derivative with respect to a proper time where one is introduced, and $(t,r,\theta,\phi)$ are Boyer--Lindquist coordinates unless Kerr--Schild coordinates are stated.
+
+It helps to keep the phases of the history in mind.  Phase~I is the initial rotating charged star at $\eta=0$, with $R_0=4M$.  In Phase~II, $0<\eta\le\eta_E=1.67096$, the star shrinks and its equator falls to the equatorial ergosphere.  In Phase~III, $\eta_E\le\eta\le\eta_+=1.80845$, the surface sweeps from the ergosphere to the outer horizon $r_+=1.529M$.  In Phase~IV, $\eta_+<\eta\le\pi$, the star is inside the outer horizon (crossing the inner horizon at $\eta_-=2.44118$) and flattens toward the ring.  Phase~V is the observable content at infinity (ZAMO redshift and frame dragging) and Phase~VI is the sampling of the history into the 150 animation frames.  The equations are grouped below according to these phases; equations used in more than one phase are discussed where they first appear, and their later use is indicated.
+
+\subsection{Phase I: the Kerr--Newman background (equations 1--9)}\label{sec:phase1}
+
+The stage is the Kerr--Newman geometry of mass $M$, spin $a$ and charge $Q$.  Equation~\eqref{eq:kn-metric} is the line element in Boyer--Lindquist coordinates,
+\[
+\dd s^2=-\Bigl(1-\frac{2Mr-Q^2}{\Sigma}\Bigr)\dd t^2-\frac{2a\sin^2\theta(2Mr-Q^2)}{\Sigma}\dd t\,\dd\phi+\frac{\Sigma}{\Delta}\dd r^2+\Sigma\,\dd\theta^2+\frac{\mathcal A}{\Sigma}\sin^2\theta\,\dd\phi^2,
+\]
+with the functions eq.~\eqref{eq:kn-defs},
+\[
+\Sigma=r^2+a^2\cos^2\theta,\qquad \Delta=r^2-2Mr+a^2+Q^2,\qquad \mathcal A=(r^2+a^2)^2-a^2\Delta\sin^2\theta .
+\]
+The charge enters through the combination $2Mr-Q^2$ in $g_{tt}$ and $g_{t\phi}$ and through $+Q^2$ in $\Delta$; at $Q=0$ the metric becomes Kerr \cite{Kerr1963}, and at $a=0$ it becomes Reissner--Nordstr\"om \cite{Reissner1916,Nordstrom1918}.  Equation~\eqref{eq:kn-ks} is the Kerr--Schild decomposition \cite{KerrSchild1965},
+\[
+g_{\mu\nu}=\eta_{\mu\nu}+2H\,l_\mu l_\nu,\qquad H=\frac{2Mr-Q^2}{2\Sigma},\qquad l_\mu\,\dd x^\mu=\dd t+\frac{\Sigma}{r^2+a^2}\,\dd r-a\sin^2\theta\,\dd\phi,
+\]
+with $\eta$ the flat oblate metric; it is regular across the horizons and reduces to the Kerr form $H=Mr/\Sigma$ at $Q=0$.  Equation~\eqref{eq:kn-oblate} defines the oblate coordinates used in Panels~A and~B,
+\[
+\rho=\sqrt{r^2+a^2}\,\sin\theta,\qquad z=r\cos\theta,\qquad x+\ii y=(r+\ii a)\sin\theta\,e^{\ii\phi},
+\]
+so that surfaces $r=\text{const}$ are oblate spheroids of equatorial radius $\sqrt{r^2+a^2}$ and polar radius $r$.  The ring singularity is eq.~\eqref{eq:kn-ring},
+\[
+r=0,\quad\theta=\frac{\pi}{2}\quad\Longleftrightarrow\quad \rho=a,\quad z=0,
+\]
+the dark red dashed circle of radius $a=0.6M$ in Panel~B and the two dark red points in Panel~A.
+
+The horizons are eq.~\eqref{eq:kn-horizons},
+\[
+r_\pm=M\pm\sqrt{M^2-a^2-Q^2}=1.529M,\ 0.471M,
+\]
+which require the subextremal condition $a^2+Q^2<M^2$ (satisfied: $0.72<1$).  The ergosphere is eq.~\eqref{eq:kn-ergo},
+\[
+r_E(\theta)=M+\sqrt{M^2-Q^2-a^2\cos^2\theta},\qquad r_E(\pi/2)=1.8M,\quad r_E(0)=r_+,
+\]
+the pale teal region in Panel~A and the teal annulus in Panel~B.  The horizon angular velocity, surface gravity, area, temperature and potential are eq.~\eqref{eq:kn-thermo},
+\[
+\Omega_H=\frac{a}{r_+^2+a^2}=0.2224/M,\quad
+\kappa=\frac{\sqrt{M^2-a^2-Q^2}}{r_+^2+a^2}=0.1961/M,\quad
+A=4\pi(r_+^2+a^2)=33.908M^2,
+\]
+\[
+T_H=\frac{\kappa}{2\pi}=0.03121/M,\qquad \Phi_H=\frac{Qr_+}{r_+^2+a^2}=0.3400,
+\]
+and they satisfy the Smarr relation eq.~\eqref{eq:kn-smarr},
+\[
+M=\frac{\kappa A}{4\pi}+2\Omega_HJ+\Phi_HQ,\qquad J=aM,
+\]
+with the three terms $0.5292M$, $0.2668M$ and $0.2040M$ summing to $M$.  These nine equations contain the whole exact Kerr--Newman content of the frames.
+
+Figure~\ref{fig:phase1} collects the Phase~I configuration: the initial rotating charged star at $\eta=0$ with $R_0=4M$ and $\rho_s=4.045M$, together with the Kerr--Newman parameters.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{kn_phase1_initial.pdf}
+\caption{Phase I: the initial rotating charged star at $\eta=0$.  Left: meridional Kerr--Schild section with the star surface $R_0=4M$, $\rho_s=4.045M$ (amber gradient), outer horizon $r_+$ (dashed navy), inner horizon $r_-$ (dotted teal), ergosphere $r_E(\theta)$ (dash-dot teal) and ring-singularity points $\rho=\pm a$.  Right: the Kerr--Newman data of eqs.~\eqref{eq:kn-horizons}--\eqref{eq:kn-smarr} and the position of Phase~I on the clock line.}
+\label{fig:phase1}
+\end{figure}
+
+\subsection{Phase II: frame dragging and the equatorial functions (equations 10--14)}\label{sec:phase2}
+
+The new phenomenon relative to Schwarzschild and Reissner--Nordstr\"om is combined frame dragging and charge.  Equation~\eqref{eq:kn-omega},
+\[
+\omega=-\frac{g_{t\phi}}{g_{\phi\phi}}=\frac{a(2Mr-Q^2)}{\mathcal A},
+\]
+gives the angular velocity of a zero-angular-momentum observer; it is regular at the outer horizon, where it equals $\Omega_H=a/(r_+^2+a^2)=0.2224/M$, and falls as $2Ma/r^3$ at infinity.  At the equator, with $\mathcal A_{\rm eq}=(r^2+a^2)^2-a^2\Delta$, eq.~\eqref{eq:kn-omega-r},
+\[
+\frac{\omega(r)}{\Omega_H}=\frac{(2Mr-Q^2)(r_+^2+a^2)}{\mathcal A_{\rm eq}},
+\]
+is the curve at the bottom of Panel~C; it equals $0.078$ at $r=4M$, $0.681$ at $r=1.8M$ and $1$ at $r=r_+$.  The ZAMO congruence is eq.~\eqref{eq:kn-zamo},
+\[
+u^\mu=\frac{1}{\alpha}\bigl(\partial_t+\omega\,\partial_\phi\bigr),\qquad
+\alpha=\sqrt{\frac{\Sigma\Delta}{\mathcal A}},
+\]
+with lapse vanishing at the outer horizon and tending to $1$ at infinity.  Its equatorial form and redshift factor are eq.~\eqref{eq:kn-alpha-r},
+\[
+\alpha(r)=\sqrt{\frac{r^2\Delta}{\mathcal A_{\rm eq}}},\qquad
+\frac{1}{\alpha(r)}=\sqrt{\frac{\mathcal A_{\rm eq}}{r^2\Delta}},
+\]
+and eq.~\eqref{eq:kn-redshift},
+\[
+1+z=\frac{1}{\alpha(r)},
+\]
+gives the frequency ratio of a zero-angular-momentum photon emitted outward by a ZAMO.  This is the top curve of Panel~C (values $1.377$ at $r=4M$, $3.317$ at $r=1.8M$, diverging at $r_+$), and $1/\alpha(R(\eta))$ is the number printed in Panel~B and used to colour the wavelets through eq.~\eqref{eq:kn-wavelet-colour}.  It is the exact Kerr--Newman analog of the surface redshift of the Schwarzschild volume \cite{OSCompanion} and of the ZAMO redshift of the Kerr and Reissner--Nordstr\"om volumes \cite{KerrCompanion,RNCompanion}, with the same caveat that it refers to the ZAMO at radius $r$ rather than to a comoving surface four-velocity.
+
+Figure~\ref{fig:phase2} collects the Phase~II milestone at $\eta_E=1.67096$, where the star equator meets the equatorial ergosphere, together with the values of $1/\alpha$ and $\omega/\Omega_H$ at the surface.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{kn_phase2_ergosphere.pdf}
+\caption{Phase II: the equator meets the ergosphere at $\eta_E=1.67096$.  Left: meridional slice at $\eta=\eta_E$, where the star surface $R=1.8M$ has $\rho_s=1.897M=\rho_E$ and touches the equatorial ergosphere; the dashed navy ellipse is the outer horizon and the dotted teal ellipse the inner horizon.  Right: the phase data (eqs.~\eqref{eq:kn-R-eta}--\eqref{eq:kn-ergo-shape}) with $1/\alpha(R)=3.317$, $\omega(R)/\Omega_H=0.681$, and the position of Phase~II on the clock line.}
+\label{fig:phase2}
+\end{figure}
+
+\subsection{Phase III: the collapse model and its milestones (equations 15--20)}\label{sec:phase3}
+
+Since no closed-form rotating charged collapse to Kerr--Newman is known, the history of the star is the model of Section~\ref{sec:model}.  Equation~\eqref{eq:kn-R-eta},
+\[
+R(\eta)=R_0\cos^2\frac{\eta}{2},\qquad R_0=4M,
+\]
+is the polar radius of the star surface as a function of the clock $\eta\in[0,\pi]$; its equatorial Kerr--Schild radius is eq.~\eqref{eq:kn-rho-s},
+\[
+\rho_s(\eta)=\sqrt{R(\eta)^2+a^2},
+\]
+and the surface itself is the oblate spheroid of eq.~\eqref{eq:kn-surface},
+\[
+\frac{\rho^2}{R(\eta)^2+a^2}+\frac{z^2}{R(\eta)^2}=1 .
+\]
+At $\eta=0$, $R=4M$ and $\rho_s=4.045M$; at $\eta=\eta_E$, $R=1.8M$ and $\rho_s=1.897M$; at $\eta=\eta_+$, $R=r_+=1.529M$ and $\rho_s=\rho_h=1.643M$; at $\eta=\pi$, $R=0$ and $\rho_s=a=0.6M$, the disk bounded by the ring.  The milestones are eq.~\eqref{eq:kn-milestones},
+\[
+\eta_E=1.67096,\qquad \eta_+=1.80845,\qquad \eta_-=2.44118,\qquad \eta_{\rm ring}=\pi .
+\]
+The first is where the equator of the star meets the equatorial ergosphere: at $\eta=\eta_E$ one has $\rho_s=1.897M=\rho_E$ with the equatorial ergosphere radius eq.~\eqref{eq:kn-ergo-shape},
+\[
+\rho_E=\sqrt{r_E(\pi/2)^2+a^2}=\sqrt{3.24+0.36}\,M=1.89737M .
+\]
+The second and third are where the star surface $r=R(\eta)$ meets the outer and inner horizons; in the meridional section the outer horizon is the ellipse eq.~\eqref{eq:kn-horizon-shape},
+\[
+\frac{\rho^2}{r_+^2+a^2}+\frac{z^2}{r_+^2}=1,\qquad
+\rho_h=\sqrt{r_+^2+a^2}=1.64265M,\quad z_{\max}=r_+=1.529M,
+\]
+and the inner horizon the similar ellipse with $\rho_m=0.76269M$, $z_{\max}=0.471M$.  The animation draws these shapes as the dashed navy outer horizon, the dotted teal inner horizon, the dash-dot teal ergosphere and the shrinking amber star ellipse; once $R<r_+$ the star is drawn as a dim ember inside the dark horizon disc and the warning ``no signal escapes'' replaces the redshift readout.
+
+Figure~\ref{fig:phase3} shows the Phase~III milestone $\eta_+=1.80845$, where the star surface coincides with the outer horizon ellipse and the frame index is $k_+=85.77$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{kn_phase3_outer.pdf}
+\caption{Phase III: the surface meets the outer horizon at $\eta_+=1.80845$.  Left: meridional slice at $\eta=\eta_+$, where the star surface $R=r_+=1.529M$ coincides with the outer horizon ellipse ($\rho_h=1.643M$), while the ergosphere still surrounds it and the inner horizon is dotted inside.  Right: the milestone data (eqs.~\eqref{eq:kn-milestones}--\eqref{eq:kn-horizon-shape}), $k_+=85.77$, and the clock line.}
+\label{fig:phase3}
+\end{figure}
+
+\subsection{Display elements: arrows, wavelets and rotation (equations 21--24)}\label{sec:display-eq}
+
+The display devices of Panel~B are documented by eqs.~\eqref{eq:kn-arrow}--\eqref{eq:kn-rot-phase}.  Equation~\eqref{eq:kn-arrow},
+\[
+L(R)=\min\Bigl(0.85,\ 0.22+\frac{0.9\,Q}{R^2}\Bigr),
+\]
+is the length of the eight radial electric-field arrows outside the shell; it grows as $Q/R^2$ and saturates at small radii, and is drawn only while $R>r_+$.  Equation~\eqref{eq:kn-wavelet},
+\[
+\rho_w(s)=\rho_s+0.16+0.55\,s,\qquad
+\phi_w(s)=\vartheta_j+\frac{0.10\sin(2\pi\cdot2.3\,s)}{0.7+0.35\,\rho_w(s)},
+\]
+parametrises the photon wavelets at seven angles $\vartheta_j=2\pi j/8+0.30$, and eq.~\eqref{eq:kn-wavelet-colour},
+\[
+c(\eta)=\operatorname{clip}\!\left(\frac{\log_{10}(1/\alpha(R(\eta)))}{2.2},\,0,\,1\right),
+\]
+maps the surface redshift onto the colour scale from blue ($1+z=1.38$) to dark red ($1+z\gtrsim10^3$).  Equation~\eqref{eq:kn-rot-phase},
+\[
+\phi_{\rm rot}(\eta)=2\eta,\qquad
+\phi_k(q)=2\eta+\frac{2\pi k}{6}+1.15\,q^{5/4},\quad 0.22\le q\le0.90,\quad k=0,\dots,5,
+\]
+draws the six white spiral streaks on the star disc; the phase $2\eta$ turns the pattern once over the collapse and is a display choice, not a physical angular velocity.  The surface charge is represented by twelve ``+'' markers.
+
+\subsection{Phase IV: inside the horizon to the ring (equations 15--20 inside the outer horizon)}\label{sec:phase4}
+
+For $\eta>\eta_+=1.80845$ the star surface has $R<r_+=1.529M$ and lies inside the outer horizon; after $\eta_-=2.44118$ it is also inside the inner horizon $r_-=0.471M$.  The model surfaces of eqs.~\eqref{eq:kn-R-eta}--\eqref{eq:kn-surface} continue to shrink and flatten: at $\eta=2.70$ one has $R=0.192M$, $\rho_s=0.630M$; at $\eta=\pi$, $R=0$ and $\rho_s=a=0.6M$, so the star has collapsed onto the disk $r=0$ bounded by the ring of eq.~\eqref{eq:kn-ring}.  In Panel~A the star is a dim ember inside the dark horizon ellipse, with the inner horizon ellipse and the two ring points $\rho=\pm a$ marked; in Panel~B it is a dim disc of radius $\rho_s$ inside the horizon circles, with the ring circle $\rho=a$ drawn over it.  The observer at infinity sees nothing of this phase: the marker in Panel~C disappears and the top panel reads ``surface is inside the outer horizon: no outgoing signal reaches infinity''.  The exterior geometry in this phase is still the exact Kerr--Newman metric; the horizons and ergosphere are unchanged, while the matter has passed behind the outer horizon in the model.
+
+Figure~\ref{fig:phase4} shows the slice at $\eta=2.70$ with the star inside both horizons and the ring-singularity points marked.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{kn_phase4_inner.pdf}
+\caption{Phase IV: inside the inner horizon at $\eta=2.70$.  Left: meridional slice with the star ($R=0.192M$, $\rho_s=0.630M$) as a dim ember inside the dotted inner horizon ellipse, with the ring-singularity points $\rho=\pm a$ and the ergosphere outside.  Right: the phase data (eqs.~\eqref{eq:kn-R-eta}--\eqref{eq:kn-ring}) and the position of Phase~IV on the clock line; at $\eta=\pi$ the surface is the disk $r=0$ bounded by the ring.}
+\label{fig:phase4}
+\end{figure}
+
+\subsection{Phase V: what an observer at infinity measures (equations 10--14, 21--24)}\label{sec:phase5}
+
+Phase~V is the content of Panels~B and~C that refers to observations at infinity.  The equatorial ZAMO redshift $1/\alpha(r)$ of eqs.~\eqref{eq:kn-zamo}--\eqref{eq:kn-redshift} is the exact frequency ratio for a zero-angular-momentum photon emitted at radius $r$; the frame-dragging ratio $\omega(r)/\Omega_H$ of eq.~\eqref{eq:kn-omega-r} measures how strongly a ZAMO is dragged around the hole; and the equatorial circular photon orbits of Table~\ref{tab:orbits} set the scale of the photon region.  The colour of the wavelets is the value of $1/\alpha(R(\eta))$ at the star surface mapped through eq.~\eqref{eq:kn-wavelet-colour}, and the wavelets themselves are the display arcs of eq.~\eqref{eq:kn-wavelet}; the electric-field arrows use eq.~\eqref{eq:kn-arrow} and the rotating streaks eq.~\eqref{eq:kn-rot-phase}.  Two limitations should be kept in mind.  First, $1/\alpha$ is a ZAMO quantity, not the redshift of the collapsing matter: a surface four-velocity is not part of the model.  Second, the wavelets are illustrative and are not null geodesics of Kerr--Newman; their shape is eq.~\eqref{eq:kn-wavelet} and their colour is eq.~\eqref{eq:kn-wavelet-colour}.  With those caveats, the functions $1/\alpha(r)$, $\omega(r)/\Omega_H$ and the photon radii are exact Kerr--Newman quantities evaluated in closed form and tabulated in Tables~\ref{tab:milestones}--\ref{tab:orbits}.
+
+Figure~\ref{fig:phase5} collects the equatorial Kerr--Newman functions of this phase: $1/\alpha(r)$ and $\omega(r)/\Omega_H$ with the milestone markers.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{kn_phase5_observables.pdf}
+\caption{Phase V: what an observer at infinity measures.  Left: the equatorial ZAMO redshift $1/\alpha(r)$ (top, logarithmic scale; eqs.~\eqref{eq:kn-zamo}--\eqref{eq:kn-redshift}) and the frame-dragging ratio $\omega(r)/\Omega_H$ (bottom; eq.~\eqref{eq:kn-omega-r}) with markers at $\eta=0,\pi/4,\eta_E$.  Right: the phase equations and the observable window $0\le\eta\le\eta_+$ on the clock line.}
+\label{fig:phase5}
+\end{figure}
+
+\subsection{Phase VI: sampling the collapse into frames (equation 25)}\label{sec:phase6}
+
+Finally, the continuous sequence is sampled into the animation.  Equation~\eqref{eq:kn-frames},
+\[
+\eta_k=\frac{\pi k}{N-1},\qquad k=0,1,\dots,N-1,
+\]
+gives the clock values of the $N=150$ frames; each frame evaluates all the quantities above at $\eta=\eta_k$.  The ergosphere crossing lies at $k_E=149\,\eta_E/\pi=79.25$, the outer-horizon crossing at $k_+=149\,\eta_+/\pi=85.77$ and the inner-horizon crossing at $k_-=149\,\eta_-/\pi=115.78$.  The four-frame poster and Figure~\ref{fig:frames} use $k=0,45,79,110$, i.e.\ $\eta=0$, $0.949$, $1.666$ and $2.319$.  The GIF plays at $25$ frames per second with a $1.2$~s hold on the final frame, and the MP4 is $6$~s long.
+
+Figure~\ref{fig:phase6} shows the 150 frame samples on $R(\eta)$ and $\rho_s(\eta)$ together with the four poster frames and the milestone crossings.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{kn_phase6_sampling.pdf}
+\caption{Phase VI: frame sampling into $N=150$ frames.  Left: the star radius $R(\eta)$ (top) and equatorial radius $\rho_s(\eta)$ (bottom) with the $150$ samples of eq.~\eqref{eq:kn-frames} and the poster frames $k=0,45,79,110$ highlighted; the vertical lines mark $\eta_E$, $\eta_+$ and $\eta_-$.  Right: the sampling data and the $150$-tick clock line with the poster frames marked.}
+\label{fig:phase6}
+\end{figure}
+
+\section{Numerical checks and reproducibility}\label{sec:checks}
+
+Every number in the frames is a closed-form evaluation of the Kerr--Newman functions and of the model $R(\eta)$, so the checks reduce to verifying the algebra and the numerical evaluation.  The exact identities are collected in Appendix~\ref{app:checks}; here we record the numerical checks.
+
+\paragraph{Horizon and thermodynamic identities.}  With $M=1$, $a=0.6$, $Q=0.6$: $a^2+Q^2=0.72$, $r_+=1+\sqrt{0.28}=1.529150$, $r_-=1-\sqrt{0.28}=0.470850$, $r_+^2+a^2=2.698290$, $r_+r_-=a^2+Q^2=0.72$, $A=4\pi(2.698290)=33.90784$, $\Omega_H=0.6/2.698290=0.222362$, $\kappa=\sqrt{0.28}/2.698290=0.196105$, $T_H=0.031211$, $\Phi_H=0.6\times1.529150/2.698290=0.34003$.  The Smarr identity $\kappa A/(4\pi)+2\Omega_HJ+\Phi_HQ=0.529150+0.266818+0.204032=1$ holds exactly.
+
+\paragraph{Frame dragging and ZAMO lapse.}  At a grid of points $(r,\theta)$ the identities $\omega=-g_{t\phi}/g_{\phi\phi}=a(2Mr-Q^2)/\mathcal A$ and $\alpha^2=-g_{tt}+g_{t\phi}^2/g_{\phi\phi}=\Sigma\Delta/\mathcal A$ were verified numerically to machine precision (maximum residuals $1.4\times10^{-17}$ and $1.1\times10^{-16}$).  At the horizon $\omega(r_+)=\Omega_H=0.222362$ and $\alpha(r_+)=0$.  Along the equator, $1/\alpha(4)=1.3769$, $1/\alpha(1.8)=3.3166$, and $\omega(4)/\Omega_H=0.0779$, $\omega(1.8)/\Omega_H=0.6814$, in agreement with Tables~\ref{tab:milestones}--\ref{tab:values}.
+
+\paragraph{Milestones and frame indices.}  $R(\eta)=4\cos^2(\eta/2)$ gives $R(\eta_E)=1.8$ with $\eta_E=2\arccos\sqrt{0.45}=1.670964$, $R(\eta_+)=1.529150$ with $\eta_+=1.808452$, $R(\eta_-)=0.470850$ with $\eta_-=2.441178$ and $R(\pi)=0$.  The frame indices are $k_E=79.251$, $k_+=85.772$ and $k_-=115.781$; frame $k=79$ has $R=1.811M$ (outside the ergosphere), frame $k=85$ has $R=1.556M$ (outside $r_+$) and frame $k=86$ has $R=1.507M$ (inside $r_+$).
+
+\paragraph{Photon orbits.}  Solving the equatorial null conditions $\mathcal R=\mathcal R'=0$ for $\mathcal R(r)=[E(r^2+a^2)-aL]^2-\Delta(L-aE)^2$ numerically at $M=1$, $a=Q=0.6$ gives $(r,b)=(1.800,3.300)$ and $(3.404,-6.040)$; the prograde root at $r=1.8M$ is exact at these parameters and coincides with the equatorial ergosurface.
+
+\paragraph{Reproducibility.}  The script \path{results/kn_collapse_animation.py} \cite{script} regenerates everything:
+\begin{verbatim}
+python3 results/kn_collapse_animation.py
+\end{verbatim}
+writes the $150$ PNG frames to \path{.scratch/kn_frames/}, assembles \path{results/kn_collapse.mp4} with \texttt{ffmpeg}, writes \path{results/kn_collapse.gif} with \texttt{Pillow}, and writes the four-frame poster \path{results/kn_collapse_poster.jpg}; the stills in \path{results/kn_collapse_figures/} are frames $k=0,45,79,110$ of the same run.  The static figures of this paper are regenerated by \path{results/make_kn_paper_figures.py} and the phase figures by \path{results/make_kn_phase_figures.py}.  The script uses no numerical solver: every curve is an evaluation of the closed-form equations collected in Appendix~\ref{app:inventory}.
+
+\pagebreak[4]
+\section{Scope, limitations, and relation to Kerr--Newman formation}\label{sec:scope}
+
+The exact content of this companion is the Kerr--Newman geometry: the metric and Kerr--Schild form \eqref{eq:kn-metric}--\eqref{eq:kn-ks}, the ring \eqref{eq:kn-ring}, the horizons, ergosphere, thermodynamic identities and Smarr relation \eqref{eq:kn-horizons}--\eqref{eq:kn-smarr}, the frame-dragging function \eqref{eq:kn-omega}--\eqref{eq:kn-omega-r}, the ZAMO congruence and redshift \eqref{eq:kn-zamo}--\eqref{eq:kn-redshift}, and the equatorial circular photon orbits of Table~\ref{tab:orbits}.  The collapse history is not a solution of the rotating charged Einstein--Maxwell equations: the surfaces $R(\eta)=4M\cos^2(\eta/2)$ of eq.~\eqref{eq:kn-R-eta} are a geometric interpolation that crosses the Kerr--Newman surfaces at the milestones of eq.~\eqref{eq:kn-milestones} and ends on the disk bounded by the ring.  No closed-form rotating charged collapse matched to Kerr--Newman is known, and a real rotating charged collapse radiates electromagnetic and gravitational waves and settles to Kerr--Newman only asymptotically after the radiation escapes \cite{BCH1973,Chandrasekhar1983}.
+
+The rendering adds further representational choices that are not part of the Kerr--Newman solution: Panel~A is a meridional coordinate section in Kerr--Schild oblate coordinates, not a physical image; Panel~B is an equatorial slice at constant Kerr--Schild time, not the sky seen by a distant observer; the rotation phase $\phi_{\rm rot}=2\eta$ of eq.~\eqref{eq:kn-rot-phase} is a display choice; the photon wavelets of eq.~\eqref{eq:kn-wavelet} are illustrative arcs, not null geodesics; the electric-field arrows of eq.~\eqref{eq:kn-arrow} are display devices; and the redshift plotted is the ZAMO factor $1/\alpha(r)$ rather than the redshift of the collapsing matter, whose four-velocity is outside the model.  The ring singularity of eq.~\eqref{eq:kn-ring} lies inside the horizon and belongs to the analytic continuation of the Kerr--Newman spacetime; it is drawn as a diagrammatic feature (the dark red dashed circle in Panel~B and the two points in Panel~A), not as a signal registered by an external observer.  Finally, the model takes the exterior Kerr--Newman metric as fixed with the final $M$, $a$ and $Q$ from the start; a genuine collapse starts from matter with no pre-existing Kerr--Newman exterior.
+
+\pagebreak[4]
+\section{Conclusion}\label{sec:summary}
+
+The collapsing sequence is generated by a small closed set of equations.  The Kerr--Newman metric in Boyer--Lindquist and Kerr--Schild form, eqs.~\eqref{eq:kn-metric}--\eqref{eq:kn-oblate}, gives the geometry; the horizons, ergosphere, thermodynamic identities and Smarr relation, eqs.~\eqref{eq:kn-horizons}--\eqref{eq:kn-smarr}, fix the parameters $r_+=1.529M$, $r_-=0.471M$, $\Omega_H=0.2224/M$, $\kappa=0.1961/M$, $\Phi_H=0.3400$; the frame-dragging angular velocity and the ZAMO lapse, eqs.~\eqref{eq:kn-omega}--\eqref{eq:kn-redshift}, give the equatorial functions of Panel~C and the wavelet colours of Panel~B; the ring singularity eq.~\eqref{eq:kn-ring} completes the Kerr--Newman geometry drawn; the oblate-spheroid model eqs.~\eqref{eq:kn-R-eta}--\eqref{eq:kn-horizon-shape} supplies the collapse history; and eqs.~\eqref{eq:kn-arrow}--\eqref{eq:kn-frames} specify the display arrows, wavelets, rotation phase and the 150-frame sampling.  Appendix~\ref{app:inventory} lists them all in one place.
+
+The construction is closed form and easy to extend.  Changing the spin $a/M$ or charge $Q/M$ changes only the constants in eqs.~\eqref{eq:kn-horizons}--\eqref{eq:kn-smarr} and the curves of Panel~C; changing the model surface $R(\eta)$ changes only eqs.~\eqref{eq:kn-R-eta}--\eqref{eq:kn-milestones}.  Natural further steps are to replace the model $R(\eta)$ by a genuinely rotating charged matter solution or by numerical-relativity data, to compute the surface redshift from a physical four-velocity, and to integrate actual null geodesics for the wavelets and the shadow.  These lie beyond the exact equation-by-equation sequence recorded here, which is a reproducible reference for the companion animation.
+
+\appendix
+
+\section{Closed-form identities and derivations}\label{app:checks}
+
+\paragraph{Kerr--Schild form.}  With $H=(2Mr-Q^2)/(2\Sigma)$ and $l_\mu\dd x^\mu=\dd t+\Sigma/(r^2+a^2)\dd r-a\sin^2\theta\dd\phi$, the metric $g=\eta+2H\,l\otimes l$ has
+\[
+g_{tt}=-1+2H=-\Bigl(1-\frac{2Mr-Q^2}{\Sigma}\Bigr),\qquad
+g_{t\phi}=2H\,l_t l_\phi=-\frac{a\sin^2\theta(2Mr-Q^2)}{\Sigma},
+\]
+\[
+g_{\phi\phi}=(r^2+a^2)\sin^2\theta+2H a^2\sin^4\theta
+=\frac{(r^2+a^2)^2-a^2\Delta\sin^2\theta}{\Sigma}\sin^2\theta=\frac{\mathcal A}{\Sigma}\sin^2\theta,
+\]
+which reproduces eq.~\eqref{eq:kn-metric}; the covector $l_\mu$ is null with respect to both $\eta$ and $g$, and $\det g=\det\eta=-\Sigma^2$.
+
+\paragraph{Horizon, ergosphere and thermodynamic identities.}  From $\Delta=r^2-2Mr+a^2+Q^2=0$ one has $r_\pm=M\pm\sqrt{M^2-a^2-Q^2}$, $r_++r_-=2M$, $r_+r_-=a^2+Q^2$, and $r_+^2+a^2=2Mr_+-Q^2$.  Hence
+\[
+\Omega_H=\frac{a}{r_+^2+a^2},\qquad
+\kappa=\frac{r_+-r_-}{2(r_+^2+a^2)}=\frac{\sqrt{M^2-a^2-Q^2}}{r_+^2+a^2},\qquad
+A=4\pi(r_+^2+a^2),
+\]
+and the Smarr relation follows from
+\[
+\frac{\kappa A}{4\pi}=\sqrt{M^2-a^2-Q^2},\qquad
+2\Omega_HJ=\frac{2a^2M}{r_+^2+a^2},\qquad
+\Phi_HQ=\frac{Q^2r_+}{r_+^2+a^2},
+\]
+whose sum equals $M$ by $r_+^2+a^2=2Mr_+-Q^2$.  The ergosurface $g_{tt}=0$ is $\Sigma=2Mr-Q^2$, i.e.\ $r^2-2Mr+Q^2+a^2\cos^2\theta=0$, with the positive root eq.~\eqref{eq:kn-ergo}; at the equator it is $M+\sqrt{M^2-Q^2}$ and at the poles $r_+$.
+
+\paragraph{Frame dragging and ZAMO lapse.}  Inserting eq.~\eqref{eq:kn-metric} into eq.~\eqref{eq:kn-omega},
+\[
+g_{t\phi}=-\frac{a\sin^2\theta(2Mr-Q^2)}{\Sigma},\qquad
+g_{\phi\phi}=\frac{\mathcal A\sin^2\theta}{\Sigma},\qquad
+\omega=-\frac{g_{t\phi}}{g_{\phi\phi}}=\frac{a(2Mr-Q^2)}{\mathcal A}.
+\]
+The ZAMO four-velocity $u^\mu=\alpha^{-1}(\partial_t+\omega\partial_\phi)$ is normalized by
+\[
+\alpha^2=-g_{tt}+\frac{g_{t\phi}^2}{g_{\phi\phi}}=\frac{\Sigma\Delta}{\mathcal A},
+\]
+so $\alpha=\sqrt{\Sigma\Delta/\mathcal A}$ with $\alpha(r_+)=0$ and $\alpha(\infty)=1$.  For an $L=0$ photon the ZAMO energy is $E_{\rm em}=\alpha^{-1}(E-\omega L)=E/\alpha$, giving $1+z=1/\alpha$; at the equator $\Sigma=r^2$ and $\mathcal A=\mathcal A_{\rm eq}$, which yields eq.~\eqref{eq:kn-alpha-r}.  At the horizon $\omega(r_+)=a(2Mr_+-Q^2)/(2Mr_+-Q^2)^2=a/(2Mr_+-Q^2)=a/(r_+^2+a^2)=\Omega_H$.
+
+\paragraph{Milestones and photon orbits.}  Setting $R(\eta)=4M\cos^2(\eta/2)$ equal to $1.8M$ gives $\cos^2(\eta/2)=0.45$ and $\eta_E=1.67096$; equal to $r_+=1.52915M$ gives $\cos^2(\eta/2)=0.38229$ and $\eta_+=1.80845$; equal to $r_-=0.47085M$ gives $\cos^2(\eta/2)=0.11771$ and $\eta_-=2.44118$; $R=0$ gives $\eta=\pi$.  For equatorial null geodesics $\mathcal R(r)=[E(r^2+a^2)-aL]^2-\Delta(L-aE)^2$; the circular conditions $\mathcal R=\mathcal R'=0$ at $M=1$, $a=Q=0.6$ have the roots $(r,b)=(1.8,3.3)$ and $(3.40355,-6.04008)$.
+
+\section{Inventory of equations used in the sequence}\label{app:inventory}
+
+Table~\ref{tab:inventory} lists every numbered equation of the paper, the phase in which it is used and its role in the animation; the equation number and the formula in each row are clickable links.
+
+{\renewcommand{\arraystretch}{0.85}%
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.075\textwidth}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.475\textwidth}@{}}
+\caption{Inventory of equations used in the Kerr--Newman collapse sequence.}\label{tab:inventory}\\
+\toprule
+\rowcolor{softblue}\textbf{\color{navy}Eq.} & \textbf{\color{navy}Content} & \textbf{\color{navy}Role in the sequence / animation}\\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{softblue}\textbf{\color{navy}Eq.} & \textbf{\color{navy}Content} & \textbf{\color{navy}Role in the sequence / animation}\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\eqref{eq:kn-metric} & \hyperref[eq:kn-metric]{Kerr--Newman metric in Boyer--Lindquist coordinates} & Phases I--V: Background geometry (context) \\
+\eqref{eq:kn-defs} & \hyperref[eq:kn-defs]{$\Sigma$, $\Delta$, $\mathcal A$} & Phases I--V: Metric functions; horizons, $\omega$, $\alpha$ \\
+\eqref{eq:kn-ks} & \hyperref[eq:kn-ks]{Kerr--Schild form $g=\eta+2H\,l\otimes l$} & Phase I: Regular form; exact structure \\
+\eqref{eq:kn-oblate} & \hyperref[eq:kn-oblate]{$\rho=\sqrt{r^2+a^2}\sin\theta$, $z=r\cos\theta$} & Phases I--IV: Coordinates of Panels A and B \\
+\eqref{eq:kn-ring} & \hyperref[eq:kn-ring]{Ring singularity $r=0$, $\theta=\pi/2$} & Phases I, IV: Dark red ring $\rho=a$ in Panels A, B \\
+\eqref{eq:kn-horizons} & \hyperref[eq:kn-horizons]{$r_\pm=M\pm\sqrt{M^2-a^2-Q^2}$} & Phases I--V: Horizons $1.529M$, $0.471M$; Panel C lines \\
+\eqref{eq:kn-ergo} & \hyperref[eq:kn-ergo]{$r_E(\theta)=M+\sqrt{M^2-Q^2-a^2\cos^2\theta}$} & Phases I--IV: Ergosphere in Panels A, B \\
+\eqref{eq:kn-thermo} & \hyperref[eq:kn-thermo]{$\Omega_H$, $\kappa$, $A$, $T_H$, $\Phi_H$} & Phase I: Parameters $0.2224/M$, $0.1961/M$, $0.3400$ \\
+\eqref{eq:kn-smarr} & \hyperref[eq:kn-smarr]{$M=\kappa A/(4\pi)+2\Omega_HJ+\Phi_HQ$} & Phase I: Thermodynamic identity (check) \\
+\eqref{eq:kn-omega} & \hyperref[eq:kn-omega]{$\omega=a(2Mr-Q^2)/\mathcal A$} & Phases II, V: Frame dragging; Panel C bottom \\
+\eqref{eq:kn-zamo} & \hyperref[eq:kn-zamo]{ZAMO $u^\mu=\alpha^{-1}(\partial_t+\omega\partial_\phi)$} & Phases II, V: ZAMO lapse $\alpha$ \\
+\eqref{eq:kn-redshift} & \hyperref[eq:kn-redshift]{$1+z=1/\alpha$ (ZAMO, $L=0$)} & Phases II, V: Wavelet colours; Panel C top \\
+\eqref{eq:kn-omega-r} & \hyperref[eq:kn-omega-r]{$\omega(r)/\Omega_H=(2Mr-Q^2)(r_+^2+a^2)/\mathcal A_{\rm eq}$} & Phases II, V: Panel C bottom curve; marker \\
+\eqref{eq:kn-alpha-r} & \hyperref[eq:kn-alpha-r]{$\alpha(r)=\sqrt{r^2\Delta/\mathcal A_{\rm eq}}$} & Phases II, V: Panel C top curve; readouts \\
+\eqref{eq:kn-R-eta} & \hyperref[eq:kn-R-eta]{$R(\eta)=4M\cos^2(\eta/2)$} & Phases I--IV: Star radius; Panels A, B; marker \\
+\eqref{eq:kn-rho-s} & \hyperref[eq:kn-rho-s]{$\rho_s(\eta)=\sqrt{R^2+a^2}$} & Phases I--IV: Equatorial star radius; Panel B \\
+\eqref{eq:kn-surface} & \hyperref[eq:kn-surface]{Star surface ellipse} & Phases I--IV: Amber ellipse in Panel A \\
+\eqref{eq:kn-milestones} & \hyperref[eq:kn-milestones]{$\eta_E=1.67096$, $\eta_+=1.80845$, $\eta_-=2.44118$} & Phases I--IV: Regime changes; frame indices \\
+\eqref{eq:kn-ergo-shape} & \hyperref[eq:kn-ergo-shape]{$\rho_E=1.89737M$} & Phases I--IV: Ergosphere circle in Panel B \\
+\eqref{eq:kn-horizon-shape} & \hyperref[eq:kn-horizon-shape]{Horizon ellipse $\rho_h=1.643M$} & Phases I--V: Horizon shape in Panels A, B, C \\
+\eqref{eq:kn-arrow} & \hyperref[eq:kn-arrow]{$L(R)=\min(0.85,\,0.22+0.9Q/R^2)$} & Phase II: Electric-field arrows in Panel B \\
+\eqref{eq:kn-wavelet} & \hyperref[eq:kn-wavelet]{Display wavelet $\rho_w(s)$, $\phi_w(s)$} & Phases II--III: Coloured wavelets in Panel B \\
+\eqref{eq:kn-wavelet-colour} & \hyperref[eq:kn-wavelet-colour]{Colour index $c(\eta)$} & Phases II--III: Wavelet colour by $1/\alpha$ \\
+\eqref{eq:kn-rot-phase} & \hyperref[eq:kn-rot-phase]{$\phi_{\rm rot}=2\eta$, spiral streaks} & Phases I--IV: Rotating streaks in Panel B \\
+\eqref{eq:kn-frames} & \hyperref[eq:kn-frames]{$\eta_k=\pi k/(N-1)$, $N=150$} & Phase VI: Frame sampling of the animation \\
+\end{longtable}}
+
+{\raggedright
+\begin{thebibliography}{16}\small\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\bibitem{Kerr1963}
+R.~P. Kerr, \emph{Gravitational field of a spinning mass as an example of algebraically special metrics}, Phys.\ Rev.\ Lett.\ \textbf{11} (1963), 237--238, doi:10.1103/PhysRevLett.11.237.
+
+\bibitem{Newman1965}
+E.~T. Newman, E. Couch, K. Chinnapared, A. Exton, A. Prakash and R. Torrence, \emph{Metric of a rotating, charged mass}, J.\ Math.\ Phys.\ \textbf{6} (1965), 918--919.
+
+\bibitem{BoyerLindquist1967}
+R.~H. Boyer and R.~W. Lindquist, \emph{Maximal analytic extension of the Kerr metric}, J.\ Math.\ Phys.\ \textbf{8} (1967), 265--281, doi:10.1063/1.1705193.
+
+\bibitem{KerrSchild1965}
+R.~P. Kerr and A. Schild, \emph{A new interpretation of the Kerr metric in general relativity}, in Atti del Convegno sulla Relativit\`a Generale: Problemi dell'Energia e Onde Gravitazionali (Firenze, 1965), ed.\ G. Barb\`era, p.~173.
+
+\bibitem{Reissner1916}
+H.~Reissner, \emph{\"Uber die Eigengravitation des elektrischen Feldes nach der Einsteinschen Theorie}, Ann.\ Phys.\ \textbf{355} (1916), 106--120, doi:10.1002/andp.19163550905.
+
+\bibitem{Nordstrom1918}
+G.~Nordstr\"om, \emph{On the energy of the gravitation field in Einstein's theory}, Proc.\ K.\ Ned.\ Akad.\ Wet.\ \textbf{20} (1918), 1238--1245.
+
+\bibitem{Bardeen1970}
+J.~M. Bardeen, \emph{Kerr metric black holes}, Nature \textbf{226} (1970), 64--65, doi:10.1038/226064a0.
+
+\bibitem{BPT1972}
+J.~M. Bardeen, W.~H. Press and S.~A. Teukolsky, \emph{Rotating black holes: locally nonrotating frames, energy extraction, and scalar synchrotron radiation}, Astrophys.\ J.\ \textbf{178} (1972), 347--370, doi:10.1086/151796.
+
+\bibitem{BCH1973}
+J.~M. Bardeen, B. Carter and S.~W. Hawking, \emph{The four laws of black hole mechanics}, Commun.\ Math.\ Phys.\ \textbf{31} (1973), 161--170, doi:10.1007/BF01645742.
+
+\bibitem{Chandrasekhar1983}
+S. Chandrasekhar, \emph{The Mathematical Theory of Black Holes}, Oxford University Press, 1983.
+
+\bibitem{MTW}
+C.~W. Misner, K.~S. Thorne and J.~A. Wheeler, \emph{Gravitation}, W.~H. Freeman, 1973.
+
+\bibitem{Wald}
+R.~M. Wald, \emph{General Relativity}, University of Chicago Press, 1984.
+
+\bibitem{Poisson}
+E. Poisson, \emph{A Relativist's Toolkit: The Mathematics of Black-Hole Mechanics}, Cambridge University Press, 2004.
+
+\bibitem{OS1939}
+J.~R. Oppenheimer and H.~Snyder, \emph{On continued gravitational contraction}, Phys.\ Rev.\ \textbf{56} (1939), 455--459, doi:10.1103/PhysRev.56.455.
+
+\bibitem{OSCompanion}
+M.~Truong, A.~Truong and D.~Smittle, \emph{The Collapsing Sequence of a Homogeneous Dust Star: An Equation-by-Equation Companion to the Oppenheimer--Snyder Animation}, companion volume, source \path{results/black_hole_collapse_paper.tex}, 2026.
+
+\bibitem{KerrCompanion}
+M.~Truong, A.~Truong and D.~Smittle, \emph{The Collapsing Sequence of a Rotating Star: An Equation-by-Equation Companion to the Kerr Collapse Animation}, companion volume, source \path{results/kerr_collapse_paper.tex}, 2026.
+
+\bibitem{RNCompanion}
+M.~Truong, A.~Truong and D.~Smittle, \emph{The Collapsing Sequence of a Charged Star: An Equation-by-Equation Companion to the Reissner--Nordstr\"om Collapse Animation}, companion volume, source \path{results/rn_collapse_paper.tex}, 2026.
+
+\bibitem{script}
+M.~Truong, A.~Truong and D.~Smittle, \emph{Kerr--Newman collapse animation}, source \path{results/kn_collapse_animation.py}; outputs \path{results/kn_collapse.gif}, \path{results/kn_collapse.mp4}, \path{results/kn_collapse_poster.jpg}, 2026.
+\end{thebibliography}}
+
+\end{document}

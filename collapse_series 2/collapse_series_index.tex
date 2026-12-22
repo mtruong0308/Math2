@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=2.15cm,top=2.35cm,bottom=2.35cm,headheight=22pt,headsep=8pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{navy}{HTML}{1B2A49}
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{amber}{HTML}{B45309}
+\definecolor{slate}{HTML}{4B5563}
+\definecolor{softblue}{HTML}{EEF3F9}
+\definecolor{softteal}{HTML}{ECF7F5}
+\definecolor{softamber}{HTML}{FDF6E7}
+
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=amber,linktoc=all}
+\urlstyle{tt}
+\setlength{\parskip}{0.20em}
+\setlength{\emergencystretch}{3em}
+\tolerance=2300
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}\bfseries Open Math OS Monograph Series}
+\fancyhead[R]{\small\color{slate}M.~Truong, A.~Truong \& D.~Smittle}
+\fancyfoot[L]{\scriptsize\color{slate}DRAFT --- 20 December 2026}
+\fancyfoot[C]{\color{teal}\rule[-1.5pt]{0.55cm}{0.4pt}\quad{\color{navy}\bfseries\thepage}\quad\color{teal}\rule[-1.5pt]{0.55cm}{0.4pt}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!65!navy}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\color{teal}\rule[-1.5pt]{0.55cm}{0.4pt}\quad{\color{navy}\bfseries\thepage}\quad\color{teal}\rule[-1.5pt]{0.55cm}{0.4pt}}\renewcommand{\headrulewidth}{0pt}}
+
+\newcommand{\file}[1]{\url{#1}}
+
+\begin{document}
+
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-2.80cm]current page.north east);
+  \fill[teal] ([yshift=-2.80cm]current page.north west) rectangle ([yshift=-2.94cm]current page.north east);
+  \fill[amber] ([yshift=-2.94cm]current page.north west) rectangle ([yshift=-3.00cm]current page.north east);
+  \node[anchor=north west, inner sep=0pt, text=white] at ([xshift=2.15cm, yshift=-0.44cm]current page.north west)
+    {\small\bfseries\MakeUppercase{Open Math OS Monograph Series}};
+  \node[anchor=north west, inner sep=0pt, text=white] at ([xshift=2.15cm, yshift=-0.78cm]current page.north west)
+    {\Huge\bfseries The Collapsing Sequence};
+  \node[anchor=north west, inner sep=0pt, text=white] at ([xshift=2.15cm, yshift=-1.70cm]current page.north west)
+    {\large A four-volume series: companion papers and animations};
+\end{tikzpicture}
+
+\vspace*{1.12cm}
+\noindent{\color{slate}\large M. Truong \quad\textbullet\quad A. Truong \quad\textbullet\quad D. Smittle \hfill 20 December 2026 \quad\textbullet\quad\textsc{Draft}}
+
+\vspace{0.18cm}
+\noindent{\color{teal}\rule{\linewidth}{0.8pt}\par}
+
+\vspace{-0.02cm}
+{\noindent\color{navy}\Large\bfseries Series index\par}
+\vspace{-0.20cm}
+\noindent{\color{teal}\rule{\linewidth}{0.8pt}\par}
+
+\vspace{0.05cm}
+{\small
+This index links the four companion volumes of the series and the animation artifacts that belong to them.
+Each volume documents, equation by equation, a collapse sequence and the three-panel 150-frame animation
+generated from it; the papers cite one another.  Units $G=c=1$, $M=1$; animations are 25~fps (6~s MP4,
+looped GIF with a 1.2~s final hold).\par}
+
+\vspace{0.00cm}
+\begin{tcolorbox}[enhanced,colback=softblue,colframe=navy!60,boxrule=0.6pt,arc=4pt,left=6pt,right=6pt,top=3pt,bottom=3pt,title={\bfseries Volume I --- The Collapsing Sequence of a Homogeneous Dust Star},coltitle=white,colbacktitle=navy,fonttitle=\bfseries]
+\scriptsize\raggedright
+\textbf{An Equation-by-Equation Companion to the Oppenheimer--Snyder Animation}, by M. Truong, A. Truong and D. Smittle (21 pages, 9 figures, 5 tables): exact Oppenheimer--Snyder collapse of a dust star to Schwarzschild; closed-FLRW interior, matching, Eddington--Finkelstein advanced time, horizon, rays, redshift; clickable inventory of 29 equations.\\
+\textbf{Paper:} \file{black_hole_collapse_paper.pdf} \quad$\cdot$\quad source \file{black_hole_collapse_paper.tex} \quad$\cdot$\quad preview \file{black_hole_collapse_paper_preview.png}\\
+\textbf{Animation:} \file{black_hole_collapse.gif} \quad$\cdot$\quad \file{black_hole_collapse.mp4} \quad$\cdot$\quad poster \file{black_hole_collapse_poster.jpg} \quad$\cdot$\quad scripts \file{black_hole_collapse_animation.py}, \file{make_bh_phase1_figure.py}, \file{make_bh_phase_figures.py} \quad$\cdot$\quad \texttt{bh\_collapse\_figures/}
+\end{tcolorbox}
+
+\begin{tcolorbox}[enhanced,colback=softteal,colframe=teal!65!navy,boxrule=0.6pt,arc=4pt,left=6pt,right=6pt,top=3pt,bottom=3pt,title={\bfseries Volume II --- The Collapsing Sequence of a Rotating Star},coltitle=white,colbacktitle=teal!75!navy,fonttitle=\bfseries]
+\scriptsize\raggedright
+\textbf{An Equation-by-Equation Companion to the Kerr Collapse Animation}, by M. Truong, A. Truong and D. Smittle (22 pages, 10 figures, 5 tables): Kerr exterior $M=1$, $a/M=0.8$; metric, horizons, ergosphere, frame dragging, ZAMO lapse, ring, oblate-spheroid model, photon orbits; clickable inventory of 25 equations.\\
+\textbf{Paper:} \file{kerr_collapse_paper.pdf} \quad$\cdot$\quad source \file{kerr_collapse_paper.tex} \quad$\cdot$\quad preview \file{kerr_collapse_paper_preview.png}\\
+\textbf{Animation:} \file{kerr_collapse.gif} \quad$\cdot$\quad \file{kerr_collapse.mp4} \quad$\cdot$\quad poster \file{kerr_collapse_poster.jpg} \quad$\cdot$\quad scripts \file{kerr_collapse_animation.py}, \file{make_kerr_paper_figures.py}, \file{make_kerr_phase_figures.py} \quad$\cdot$\quad \texttt{kerr\_collapse\_figures/}
+\end{tcolorbox}
+
+\begin{tcolorbox}[enhanced,colback=softamber,colframe=amber!65!navy,boxrule=0.6pt,arc=4pt,left=6pt,right=6pt,top=3pt,bottom=3pt,title={\bfseries Volume III --- The Collapsing Sequence of a Charged Star},coltitle=white,colbacktitle=amber!85!black,fonttitle=\bfseries]
+\scriptsize\raggedright
+\textbf{An Equation-by-Equation Companion to the Reissner--Nordstr\"om Collapse Animation}, by M. Truong, A. Truong and D. Smittle (23 pages, 10 figures, 5 tables): exact charged thin-shell collapse to Reissner--Nordstr\"om $M=1$, $Q/M=0.8$; horizons, thermodynamics, Israel junction, closed-form trajectory, rays, redshift; clickable inventory of 26 equations.\\
+\textbf{Paper:} \file{rn_collapse_paper.pdf} \quad$\cdot$\quad source \file{rn_collapse_paper.tex} \quad$\cdot$\quad preview \file{rn_collapse_paper_preview.png}\\
+\textbf{Animation:} \file{rn_collapse.gif} \quad$\cdot$\quad \file{rn_collapse.mp4} \quad$\cdot$\quad poster \file{rn_collapse_poster.jpg} \quad$\cdot$\quad scripts \file{rn_collapse_animation.py}, \file{make_rn_paper_figures.py}, \file{make_rn_phase_figures.py} \quad$\cdot$\quad \texttt{rn\_collapse\_figures/}
+\end{tcolorbox}
+
+\begin{tcolorbox}[enhanced,colback=white,colframe=slate!60,boxrule=0.6pt,arc=4pt,left=6pt,right=6pt,top=3pt,bottom=3pt,title={\bfseries Volume IV --- The Collapsing Sequence of a Rotating Charged Star},coltitle=white,colbacktitle=slate,fonttitle=\bfseries]
+\scriptsize\raggedright
+\textbf{An Equation-by-Equation Companion to the Kerr--Newman Collapse Animation}, by M. Truong, A. Truong and D. Smittle (23 pages, 10 figures, 5 tables): Kerr--Newman exterior $M=1$, $a/M=Q/M=0.6$; Boyer--Lindquist and Kerr--Schild metric, horizons, ergosphere, thermodynamics, frame dragging and ZAMO lapse, ring, oblate-spheroid model, photon orbits; clickable inventory of 25 equations.\\
+\textbf{Paper:} \file{kn_collapse_paper.pdf} \quad$\cdot$\quad source \file{kn_collapse_paper.tex} \quad$\cdot$\quad preview \file{kn_collapse_paper_preview.png}\\
+\textbf{Animation:} \file{kn_collapse.gif} \quad$\cdot$\quad \file{kn_collapse.mp4} \quad$\cdot$\quad poster \file{kn_collapse_poster.jpg} \quad$\cdot$\quad scripts \file{kn_collapse_animation.py}, \file{make_kn_paper_figures.py}, \file{make_kn_phase_figures.py} \quad$\cdot$\quad \texttt{kn\_collapse\_figures/}
+\end{tcolorbox}
+
+\begin{tcolorbox}[enhanced,colback=white,colframe=slate!50,boxrule=0.5pt,arc=3pt,left=6pt,right=6pt,top=3pt,bottom=3pt]
+\scriptsize\raggedright
+\textbf{Reproducing the series.}  From the repository root, \texttt{python3 results/black\_hole\_collapse\_animation.py}, \texttt{python3 results/kerr\_collapse\_animation.py}, \texttt{python3 results/rn\_collapse\_animation.py} and \texttt{python3 results/kn\_collapse\_animation.py} regenerate the frames under \texttt{.scratch/} and the MP4, GIF and poster artifacts; the phase and static figures are regenerated by the corresponding \texttt{make\_*.py} scripts in \texttt{results/}; notes on contents and provenance are collected in \file{README.md}.
+\end{tcolorbox}
+
+\end{document}
