@@ -1,0 +1,23 @@
+import ArchRe2
+import HadamardReduction
+
+#print axioms WeilHadamard.digamma_eq_integral_Ioo
+#print axioms WeilHadamard.archRe2_kernel_eq
+#print axioms WeilHadamard.archIntegral_eq_Ioo
+#print axioms WeilHadamard.tendsto_arch_general
+#print axioms WeilHadamard.archimedeanRe2Limit
+#print axioms WeilHadamard.summable_mult_inv_norm_sq_zeros
+#print axioms WeilHadamard.summable_mult_inv_one_add_norm_sq_zeros
+#print axioms WeilHadamard.summable_zeroMult_Phi
+#print axioms WeilHadamard.tendsto_sum_zeroSet_mult_Phi
+#print axioms WeilHadamard.explicitFormula31Mult_of_hadamard
+#print axioms WeilHadamard.hadamardIntegralIdentity_of_explicitFormula31Mult
+#print axioms WeilHadamard.hadamardIntegralIdentity_iff_explicitFormula31Mult
+#print axioms WeilHadamard.ballStripAgreementMult_unconditional
+#print axioms WeilHadamard.explicitFormula31Mult_of_contourShiftMult
+#print axioms WeilHadamard.contourShiftMult_of_explicitFormula31Mult
+#print axioms WeilHadamard.contourShiftMult_of_hadamard
+#print axioms WeilHadamard.contourShiftMult_iff_hadamardIntegralIdentity
+#print axioms WeilHadamard.contourShiftReal_of_hadamard_simple
+#print axioms WeilHadamard.explicitFormula31_of_hadamard_simple
+#print axioms WeilHadamard.explicitFormula_of_hadamard_simple

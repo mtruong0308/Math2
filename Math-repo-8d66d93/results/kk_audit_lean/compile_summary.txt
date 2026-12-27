@@ -1,0 +1,14 @@
+file                        lines exit axiom_blocks nonsubset sha256_match  distinct_axiom_sets
+A1_fibre_bound.lean           335    0           22         0         True  ['propext, Classical.choice, Quot.sound']  placeholders=0
+A1_lem_onet.lean              633    0           35         0         True  ['propext, Classical.choice, Quot.sound']  placeholders=0
+A2_summable.lean              667    0           54         0         True  ['propext', 'propext, Classical.choice, Quot.sound']  placeholders=0
+A3_orbit_tail.lean           1331    0           41         0         True  ['propext, Classical.choice, Quot.sound']  placeholders=0
+Step4Assembly.lean           1442    0           67         0         True  ['propext', 'propext, Classical.choice, Quot.sound', 'propext, Quot.sound']  placeholders=0
+Step4_closed.lean            1957    0           14         0         True  ['propext, Classical.choice, Quot.sound']  placeholders=0
+Step4_complete.lean          2018    0           40         0         True  ['propext', 'propext, Classical.choice, Quot.sound', 'propext, Quot.sound']  placeholders=0
+amplitude_phi.lean            768    0           32         0         True  ['propext', 'propext, Classical.choice, Quot.sound', 'propext, Quot.sound']  placeholders=0
+phi_rapidity.lean             276    0           11         0         True  ['propext, Classical.choice, Quot.sound']  placeholders=0
+phi_reciprocity.lean          351    0           15         0         True  ['propext, Classical.choice, Quot.sound']  placeholders=0
+phi_refuted.lean              418    0           29         0         True  ['propext, Classical.choice, Quot.sound']  placeholders=0
+ray_zeta_step1.lean          1311    0           71         0         True  ['propext, Classical.choice, Quot.sound']  placeholders=0
+step5_chi5.lean               438    0           20         0         True  ['propext, Classical.choice, Quot.sound']  placeholders=0

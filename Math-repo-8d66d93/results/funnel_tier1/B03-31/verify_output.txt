@@ -1,0 +1,63 @@
+== 1. Riesz constant, periodic kernel, and s=1 kernel ==
+PASS [01]: a_s two Gamma expressions, s=0.25
+PASS [02]: a_s two Gamma expressions, s=0.5
+PASS [03]: a_s two Gamma expressions, s=0.7
+PASS [04]: a_s two Gamma expressions, s=1
+PASS [05]: a_s two Gamma expressions, s=1.4
+PASS [06]: a_s two Gamma expressions, s=1.8
+PASS [07]: a_1 = 1/pi
+PASS [08]: a_(1/2) closed form
+PASS [09]: K_1(z) = pi^2 csc^2(pi z)
+PASS [10]: K_s(1/2) Hurwitz closed form, s=0.5
+PASS [11]: K_s(1/2) Hurwitz closed form, s=1
+PASS [12]: K_s(1/2) Hurwitz closed form, s=1.5
+PASS [13]: K_2(2/5) Hurwitz formula
+PASS [14]: L_1 multiplier on e^{2 pi i x} equals 2pi
+== 2. Theta Poisson identity and fractional theta ==
+PASS [15]: Poisson theta identity
+PASS [16]: L_2 theta = -theta_xx at sample point
+== 3. Balakrishnan formula and heat-smoothed theta ==
+PASS [17]: two formulas for e^{-u A} theta
+PASS [18]: Balakrishnan integral = spectral L_s theta
+== 4. Fractional heat kernels and critical s=1 identities ==
+PASS [19]: twisted Cauchy periodization: closed form
+PASS [20]: twisted Cauchy periodization: Fourier/Lambert form
+PASS [21]: s=1 coth identity at a=0
+PASS [22]: s=2 periodized heat kernel equals Gaussian-scaled theta
+PASS [23]: e^{-v L_1} theta Fourier = shifted partial theta
+== 5. Fractional Green kernels and polylogarithms ==
+PASS [24]: G_1(x) = -(1/pi) log(2 sin pi x)
+PASS [25]: G_2(x) = B_2(x)/2
+PASS [26]: G_{3/2} polylog series
+PASS [27]: L_s P_r(0) = 2(2pi)^s Li_{-s}(r)
+PASS [28]: s=1 Poisson-kernel action rational
+PASS [29]: L_s^{-1}(P_r-1) polylog formula
+== 6. Fractional Laplacian of log theta and Lambert series ==
+PASS [30]: Jacobi triple product for Theta
+PASS [31]: log Theta Fourier-Lambert expansion
+PASS [32]: L_2 log theta = -d_x^2 log theta
+PASS [33]: Xi_1(0,t) simplifies to odd-index Lambert sum
+PASS [34]: divisor-sum coefficients of fractional Lambert series
+== 7. Mellin asymptotics, twisted expansions, Gaussian lemma ==
+PASS [35]: F_s(u) Mellin asymptotics, s=0.5
+PASS [36]: F_s(u) Mellin asymptotics, s=1
+PASS [37]: F_s(u) Mellin asymptotics, s=1.5
+PASS [38]: F_s(u) Mellin asymptotics, s=2
+PASS [39]: rational cosine Dirichlet series via Hurwitz zeta
+PASS [40]: twisted rational expansion at x=1/2, s=0.5
+PASS [41]: twisted rational expansion at x=1/2, s=1
+PASS [42]: twisted rational expansion at x=1/2, s=1.5
+PASS [43]: twisted x=1/2 s=2 is exponentially small
+PASS [44]: fractional Laplacian of Gaussian at 0, s=0.5
+PASS [45]: fractional Laplacian of Gaussian at 0, s=1
+PASS [46]: fractional Laplacian of Gaussian at 0, s=1.5
+PASS [47]: fractional Laplacian of Gaussian at 0, s=2
+PASS [48]: large-t leading coefficient equals Gaussian fractional value
+== 8. Holomorphic fractional theta and cusp behaviour ==
+PASS [49]: large-u leading exponential of fractional theta
+PASS [50]: A_s is nonzero
+PASS [51]: holomorphic q-series at q=0.2 equals F_s(iu)
+PASS [52]: F_2 equals derivative of theta
+
+Total checks passed: 52
+ALL CHECKS PASSED

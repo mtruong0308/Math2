@@ -1,0 +1,26 @@
+import Edges
+
+#print axioms WeilReflect.norm_digamma_le_sqrt
+#print axioms WeilReflect.norm_digamma_le_sqrt'
+#print axioms WeilReflect.norm_cot_le_four
+#print axioms WeilReflect.norm_chiLogDeriv_le
+#print axioms WeilReflect.logDeriv_riemannZeta_one_sub
+#print axioms WeilReflect.logDeriv_riemannZeta_reflection
+#print axioms WeilReflect.exists_norm_logDeriv_left_le
+#print axioms WeilReflect.zeta_ne_zero_of_not_exceptional
+#print axioms WeilReflect.horizontalGrowthBoundStrip_of_reflectedStripGrowth
+#print axioms WeilReflect.reflectedStripGrowth_of_horizontalGrowthBoundStrip
+#print axioms WeilReflect.reflectedStripGrowth_iff_horizontalGrowthBoundStrip
+#print axioms WeilReflect.contourShiftMult_of_reflectedStripGrowth
+#print axioms WeilReflect.explicitFormula31Mult_of_reflectedStripGrowth
+#print axioms WeilReflect.contourShiftReal_of_reflectedStripGrowth_and_simple
+#print axioms WeilReflect.tendsto_topEdge_left
+#print axioms WeilReflect.tendsto_topEdge_left_minus
+#print axioms WeilReflect.tendsto_chiEdge_zero
+#print axioms WeilReflect.integrand_reflection
+#print axioms WeilReflect.topEdge_add_conj_reflected
+#print axioms WeilReflect.tendsto_topEdge_add_conj_reflected
+#print axioms WeilReflect.tendsto_topEdge_iff_reflected
+#print axioms WeilReflect.tendsto_topEdge_re_symmetric
+#print axioms WeilReflect.explicitFormula31_of_reflectedStripGrowth_simple
+#print axioms WeilReflect.explicitFormula_of_reflectedStripGrowth_simple

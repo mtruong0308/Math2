@@ -1,0 +1,3611 @@
+IDONEAL GENERA AND K3 SURFACES
+COVERING AN ENRIQUES SURFACE
+
+arXiv:2003.08914v7 [math.AG] 14 Apr 2025
+
+SIMON BRANDHORST, SERKAN SONEL, AND DAVIDE CESARE VENIANI
+Abstract. We introduce the notion of idoneal genera, which are a generalization of Euler’s idoneal numbers. We prove that there exist only a finite number
+of idoneal genera, and we provide an algorithm to enumerate all idoneal genera
+of rank at least 3. As an application, we classify transcendental lattices of K3
+surfaces covering an Enriques surface.
+
+1. Introduction
+In this paper, an (integral) lattice of rank (or dimension) r is deﬁned as a ﬁnitely
+generated free Z-module L ∼
+= Zr equipped with a nondegenerate symmetric bilinear
+pairing b : L × L → Z. A genus is a complete set of isomorphism classes of integral
+lattices that are equivalent over R and over Zp for each prime p to a given lattice.
+The parity, rank, signature, and determinant of a genus g refer to the respective
+properties of any lattice L within g. We denote by [n] the lattice of rank 1 with a
+generator e such that b(e, e) = n.
+An idoneal (or suitable or convenient ) number is a positive integer n satisfying
+the following property: every odd number m coprime to n is a prime whenever m
+can be expressed as x2 + ny 2 , where x and y are relatively prime, and the equation
+m = x2 + ny 2 has exactly one solution with x, y ≥ 0. This terminology originates
+from Euler [8].
+We extend this concept to deﬁne idoneal genera as follows:
+Definition 1.1. A positive deﬁnite genus g is called idoneal if every lattice L in g
+represents 1, that is, contains an element of square 1 or, equivalently, is of the form
+L∼
+= L′ ⊕ [1] for some lattice L′ .
+Remark 1.2. It is known (see, e.g., [14, Theorem 6]) that a positive integer n is
+an idoneal number if and only if the genus of [n] ⊕ [1] consists of a single class.
+If a lattice L belongs to an idoneal genus g of rank 2 and determinant n, then
+L ∼
+= [n] ⊕ [1]. In particular, L is unique in g. Therefore, a genus g of rank 2 is
+idoneal if and only if g = {[n] ⊕ [1]} for some idoneal number n.
+This observation establishes a bijection between idoneal numbers and idoneal
+genera of rank 2. In this sense, the concept of an idoneal genus generalizes the
+notion of an idoneal number.
+Example 1.3. The genus of the lattice [11] ⊕ [1] is not idoneal because it also
+contains the lattice with Gram matrix
+
+
+4 1
+,
+1 3
+Date: April 15, 2025.
+2020 Mathematics Subject Classification. 11E12 14J28.
+Key words and phrases. K3 surface, Enriques surface, transcendental lattice, genus, idoneal
+number, mass formula.
+The authors acknowledge the financial support of the following research projects: DFG SFBTRR 45, DFG SFB-TRR 195, TÜBİTAK 118F413.
+1
+
+2
+
+SIMON BRANDHORST, SERKAN SONEL, AND DAVIDE CESARE VENIANI
+
+which does not represent 1. Indeed, 11 is the smallest non-idoneal number.
+The problem of enumerating all idoneal genera was posed by Kani [14, Problem 45]. The main theorem of the ﬁrst part of the present paper is the following.
+Theorem 1.4 (see §2.4). There exist only finitely many idoneal genera.
+Remark 1.5. By Remark 1.2, the problem of enumerating idoneal genera of rank 2
+is equivalent to the problem of enumerating idoneal numbers. There are exactly 65
+idoneal numbers known, the largest one being 1848 (sequence A000926 in the OEIS
+[32]). Weinberger [33] proved that the list is complete if the generalized Riemann
+hypothesis holds. If it does not hold, then there could exist one or two more idoneal
+numbers (see [14, Corollary 23]), hence one or two more idoneal genera of rank 2.
+In this paper, we enumerate all idoneal genera of rank at least 3 without the
+assumption of the generalized Riemann hypothesis. The enumeration is carried out
+using the computer algebra systems Magma [2], PARI [26] and sageMath [28]. The list
+of all known 577 idoneal genera is contained in the ancillary ﬁle idoneal.genera.txt
+published on Zenodo [3].
+Addendum 1.6 (see §2.5). There are no idoneal genera of rank r > 13. For each
+3 ≤ r ≤ 13, there exist exactly |Ir | idoneal genera of rank r, with |Ir | given in
+Table 1.
+We also present an application of the notion of idoneal genus to the problem of
+characterizing complex K3 surfaces covering an Enriques surface.
+Recall that a smooth proper algebraic surface X deﬁned over C such that
+H 1 (X, O) = 0 is called a K3 surface if its canonical bundle K is trivial and it
+is called an Enriques surface if K is not trivial, but K⊗2 is. We say that a K3 surface X covers an Enriques surface Y if there exists a ﬁnite étale morphism X → Y
+of degree 2. The cohomology group H 2 (X, Z) of a K3 surface X, together with the
+Poincaré pairing, is a unimodular lattice of rank 22. It contains the Néron–Severi
+lattice, deﬁned as the image S of the map H 1 (X, O∗ ) → H 2 (X, Z) coming from
+the exponential sheaf sequence. The transcendental lattice of X is the orthogonal
+complement of S in H 2 (X, Z), and it has signature (2, λ − 2).
+If e1 , . . . , er ∈ L is a system of generators of a lattice L, the associated Gram
+matrix is the symmetric matrix with entries bij = b(ei , ej ). The determinant det(L)
+is the determinant of any such matrix. A lattice L is unimodular if |det(L)| = 1.
+A lattice L is even if e2 = b(e, e) ∈ 2Z for each e ∈ L, otherwise it is odd. An
+embedding of lattices L ֒→ M is called primitive if M/L is free; moreover, M is an
+overlattice of L of index m if rank M = rank L and m = |M/L|. We write L(n) for
+n
+the lattice with the pairing deﬁned by the composition L × L → Z −
+→ Z and we put
+nL := L ⊕ . . . ⊕ L
+
+(n times).
+
+We denote by U the unique unimodular, even, indeﬁnite lattice of rank 2, and by
+An , Dn , En the positive deﬁnite ADE lattices. We set
+Λ− := U ⊕ U(2) ⊕ E8 (−2).
+(Note that E8 denotes a negative deﬁnite lattice in [15].)
+Our starting point is the following criterion proved by Keum (under an additional
+assumption which is actually superﬂuous, see [24]).
+Theorem 1.7 (Keum’s criterion [15]). A K3 surface X with transcendental lattice T covers an Enriques surface if and only if there exists a primitive embedding
+T ֒→ Λ− such that there exists no vector v ∈ T ⊥ with v 2 = −2.
+
+
+IDONEAL GENERA AND K3 SURFACES COVERING AN ENRIQUES SURFACE
+
+3
+
+Our aim is to restate Keum’s criterion in a way that makes the condition on
+the transcendental lattice T more explicit and easy to be checked, completing the
+work started by Sertöz [30] and Ohashi [24], and partially continued by Lee [19]
+and Yörük [35].
+Definition 1.8. A lattice T of signature (2, λ − 2) is called co-idoneal if T embeds
+primitively into Λ− , and for each primitive embedding T ֒→ Λ− there exists v ∈ T ⊥
+with v 2 = −2.
+The name ‘co-idoneal’ is justiﬁed by Proposition 3.15. According to Keum’s
+criterion, there are two possible reasons why a K3 surface X may fail to cover any
+Enriques surface: either T does not embed primitively into Λ− , or T is a co-idoneal
+lattice. Using Nikulin’s theory of discriminant forms, we establish the following
+theorem.
+Theorem 1.9 (see §3.4). Let Ẽ be a positive definite lattice of rank 8 and discriminant form 3u1 , where u1 is the discriminant form of U(2). If X is a K3 surface
+with transcendental lattice T of rank λ, then X covers an Enriques surface if and
+only if T is not a co-idoneal lattice and one of the following conditions holds:
+(i) 2 ≤ λ ≤ 6 and T admits a Gram matrix of the form
+
+
+2a11 a12 . . . a1λ
+
+.. 
+ a12 2a22
+. 
+
+
+ .
+.. 
+..
+ ..
+.
+. 
+a1λ
+. . . . . . 2aλλ
+such that aij is even for each 2 ≤ i, j ≤ λ,
+(ii) λ = 7 and there exists an even lattice T ′ with T ∼
+= U ⊕ T ′ (2),
+′
+∼
+(iii) λ = 7 and there exists a lattice T with T = U(2) ⊕ T ′ (2),
+(iv) λ = 8 and there exists an even lattice T ′ with T ∼
+= U ⊕ U(2) ⊕ T ′ (2),
+′
+∼
+(v) λ = 8 and there exists a lattice T with T = 2U(2) ⊕ T ′ (2),
+(vi) λ = 9 and there exists an even lattice T ′ with U(2) ⊕ T ∼
+= Ẽ(−1) ⊕ T ′ (2),
+′
+(vii) λ = 9 and there exists a lattice T with U ⊕ T ∼
+= Ẽ(−1) ⊕ T ′ (2).
+(viii) λ = 10 and there exists an even lattice T ′ with T ∼
+= Ẽ(−1) ⊕ T ′ (2),
+′
+∼
+(ix) λ = 10 and there exists a lattice T with T = E8 (−2) ⊕ T ′ (2),
+(x) λ = 11 and there exists n > 0 with T ∼
+= U ⊕ E8 (−2) ⊕ [4n],
+(xi) λ = 11 and there exists n > 0 with T ∼
+= U(2) ⊕ E8 (−2) ⊕ [2n],
+−
+(xii) λ = 12 and T ∼
+Λ
+.
+=
+
+By [23, Theorem 1.14.2], the given conditions do not depend on the choice of the
+lattice Ẽ with properties as above. One example of a lattice Ẽ with the required
+properties is the lattice with the following Gram matrix:
+
+2
+0
+
+0
+
+0
+
+0
+
+1
+
+1
+1
+
+0
+2
+0
+0
+0
+1
+1
+1
+
+0
+0
+2
+0
+0
+1
+1
+1
+
+0
+0
+0
+2
+0
+1
+1
+1
+
+0
+0
+0
+0
+2
+1
+−1
+−1
+
+1
+1
+1
+1
+1
+4
+1
+1
+
+1
+1
+1
+1
+−1
+1
+4
+2
+
+
+1
+1
+
+1
+
+1
+.
+−1
+
+1
+
+2
+4
+
+A characterization analogous to Theorem 1.9 was obtained by Morrison [20] for
+Kummer surfaces. Morrison restated Nikulin’s criterion [21] that a K3 surface X
+with transcendental lattice T is a Kummer surface if and only if there exists a
+primitive embedding T ֒→ 3U(2) (see [20, Corollary 4.4]).
+
+4
+
+SIMON BRANDHORST, SERKAN SONEL, AND DAVIDE CESARE VENIANI
+
+Table 1. The number |Ir | of idoneal genera of rank r and the
+corresponding number |Eλ | of co-idoneal lattices of rank λ (see
+Addendum 1.6, Addendum 1.11, and Remark 1.5 for *).
+r
+|Ir |
+
+1
+1
+
+2
+3
+4
+5
+6 7 8 9 10 11 12 13
+65* 110 122 107 76 47 24 13 6 4 1 1
+
+λ
+11 10 9
+8
+7
+6 5 4 3
+|Eλ | 1 65* 110 122 107 76 41 17 8
+
+2
+3
+
+–
+–
+
+–
+–
+
+–
+–
+
+According to Ohashi [25], the number of isomorphism classes of Enriques surfaces
+covered by a ﬁxed K3 surface is ﬁnite. Theorem 1.9 classiﬁes K3 surfaces for which
+this number is nonzero. For the related problem of computing this number explicitly, see [24, 25, 31]. For an application of our results to the case of one-dimensional
+families of K3 surfaces, see [9].
+The last core result of this paper is the enumeration of all co-idoneal lattices.
+The key observation is the connection between idoneal genera and co-idoneal lattices
+contained in Proposition 3.15: the orthogonal complement in Λ− of a co-idoneal
+lattice is always of the form L(−2), where L is a lattice belonging to a uniquely
+determined idoneal genus.
+Theorem 1.10. There exist only finitely many co-idoneal lattices.
+Addendum 1.11 (see §3.5). For each λ ∈ Z≥2 , there exist |Eλ | co-idoneal lattices
+of signature (2, λ − 2), with |Eλ | given in Table 1 if λ ≤ 11 and |Eλ | = 0 otherwise.
+There exist no other co-idoneal lattices of rank λ 6= 10, and there exist at most two
+more of rank 10 if the generalized Riemann hypothesis does not hold.
+Note that a co-idoneal lattice is always of the form T = T ′ (2) for some odd
+lattice T ′ , called the half of T (Corollary 3.14). The list of all halves of the known
+550 co-idoneal lattices is contained in the ancillary ﬁle half.co-idoneal.lat.txt
+published on Zenodo [3].
+1.1. Contents of the paper. The paper is divided into two sections. In Section 2
+the relevant facts about the Smith–Minkowski–Siegel mass formula are summarized.
+The section is then devoted to the classiﬁcation of idoneal genera and contains the
+proof of Theorem 1.4. In Section 3, after recalling some results on ﬁnite discriminant forms, we ﬁrst determine which transcendental lattices embed into Λ− , proving Theorem 1.9. We conclude the paper with the enumeration of all co-idoneal
+lattices.
+Acknowledgments. The authors would like to warmly thank Alex Degtyarev,
+Markus Kirschmer, Stéphane Louboutin, Rainer Schulze-Pillot, Ali Sinan Sertöz
+and John Voight for sharing their insights. The authors are also very grateful to
+the anonymous referees for their careful proofreading and useful suggestions.
+2. Idoneal genera
+This section aims to prove Theorem 1.4 and present an algorithm for enumerating all idoneal genera (Deﬁnition 1.1) of rank n ≥ 3.
+In §2.1, we introduce the concept of slender genera and explain their connection
+to idoneal genera. The Smith–Minkowski–Siegel mass formula, a key tool for this
+section, is reviewed in §2.2 with notation drawn from Conway and Sloane’s work [7].
+In §2.3, we develop a series of propositions comparing the masses of L ⊕ [1] and L,
+leading to Theorem 2.12.
+
+IDONEAL GENERA AND K3 SURFACES COVERING AN ENRIQUES SURFACE
+
+5
+
+The proof of Theorem 1.4 is presented in §2.4, and §2.5 concludes this part with
+an algorithm to enumerate all idoneal genera of rank n ≥ 3.
+2.1. Slender genera. Given a lattice L, we denote by Aut(L) its automorphism
+group, which is ﬁnite if L is positive deﬁnite.
+Let g be a positive deﬁnite genus. Since each genus is a ﬁnite set (see, e.g., [17,
+Kapitel VII, Satz (21.3)]), one can deﬁne the mass of g in the following way:
+m(g) :=
+
+h
+X
+
+1
+,
+|Aut(L(i) )|
+i=1
+
+where L(1) , L(2) , . . . , L(h) is a complete set of representatives of lattices in g.
+Definition 2.1. If L and M are two lattices in g, then L ⊕ [1] and M ⊕ [1] belong
+to the same genus, which we denote by g ′ . We say that g ′ is the child of g, and
+that g is a parent of g ′ .
+Consider the inﬁnite graph in which each node represents a genus, and the nodes
+representing g and g ′ are joined by an edge. As explained in [7, §10], each connected
+component of this graph is called a vine and consists of a single path, called the
+stem, formed by the nodes representing odd genera, together with other nodes,
+called twigs, representing even genera. Each twig is joined to the stem by a single
+edge, a fact which we restate in the following lemma.
+Lemma 2.2 (cf. [7, Lemma 3 on p. 280]). Each genus has at most two parents:
+possibly one odd parent on the stem, and possibly one even parent on a twig.
+Definition 2.3. We say that g is slender if m(g ′ ) ≤ m(g).
+The following easy, but crucial, lemma sets a connection between idoneal and
+slender genera.
+Lemma 2.4. If an idoneal genus g has exactly one parent f , then
+2m(g) ≤ m(f ).
+If an idoneal genus g has two parents f1 , f2 , then
+2m(g) ≤ m(f1 ) + m(f2 ).
+In particular, any idoneal genus has at least one slender parent.
+Proof. Let g be an idoneal genus. By deﬁnition, every lattice in g is of the form
+L ⊕ [1] for some lattice L in a parent of g. Therefore, g has at least one parent,
+and, by Lemma 2.2, at most two.
+If g has only one parent f , then all lattices in g are of the form L(i) ⊕ [1], where
+(i)
+L runs over the lattices in f . By [17, Satz 27.5], the positive deﬁnite lattices
+L(i) ⊕ [1] and L(j) ⊕ [1] are isomorphic if and only if i = j. Given that
+|Aut(L ⊕ [1])| ≥ 2|Aut(L)|,
+
+(1)
+we obtain
+m(g) =
+
+h
+X
+i=1
+
+1
+|Aut(L(i) ⊕ [1])|
+
+h
+
+≤
+
+1X
+1
+1
+= m(f ),
+(i)
+2 i=1 |Aut(L )|
+2
+
+proving the ﬁrst assertion. In particular, f must be a slender genus.
+Now, if g has two parents f1 , f2 , then all lattices in g are either of the form
+(i)
+(i)
+(j)
+L1 ⊕ [1], where L1 runs over the lattices in f1 , or of the form L2 ⊕ [1], where
+
+6
+
+SIMON BRANDHORST, SERKAN SONEL, AND DAVIDE CESARE VENIANI
+(j)
+
+L2 runs over the lattices in f2 . Using (1) again, we have
+m(g) =
+
+h
+X
+
+1
+
+(i)
+i=1 |Aut(L1 ⊕ [1])|
+
+≤
+
++
+
+k
+X
+
+1
+
+(j)
+j=1 |Aut(L2 ⊕ [1])|
+
+h
+k
+1
+1
+1X
+1
+1X
++
+= (m(f1 ) + m(f2 )).
+2 i=1 |Aut(L(i) )| 2 j=1 |Aut(L(j) )|
+2
+1
+
+2
+
+If neither f1 nor f2 were slender, we would have m(f1 ) < m(g) and m(f2 ) < m(g),
+which would lead to a contradiction.
+
+Example 2.5. If an idoneal genus has two parents, not both need to be slender.
+Consider, for instance, the genus g of unimodular, positive deﬁnite lattices of rank 9,
+which consists of two classes: g = {9[1], E8 ⊕ [1]}, and has mass
+
+1
+1
+17
++
+=
+≈ 6.099 · 10−9 .
+29 · 9! 2 · 696 729 600
+2 786 918 400
+This genus is idoneal and has two parents: f1 = {8[1]} and f2 = {E8 }, with masses
+m(g) =
+
+m(f1 ) =
+
+1
+
+28 · 8!
+
+=
+
+1
+≈ 9.688 · 10−8 ,
+10 321 920
+
+1
+≈ 1.435 · 10−9 .
+696 729 600
+By deﬁnition, f1 is slender, but f2 is not.
+m(f2 ) =
+
+2.2. The mass formula. We recall here a formula, called the Smith–Minkowski–
+Siegel mass formula, that allows us to compute the mass of a genus g starting from
+any lattice L in g. We follow very closely the notation of Conway–Sloane [7] (but
+note that we work with lattices L instead of forms f ).
+Considering a prime p and the p-adic lattice L ⊗ Zp , we can ﬁx a p-adic Jordan
+decomposition:
+M
+
+(2)
+L ⊗ Zp = · · · ⊕ L1/p p1 ⊕ L1 ⊕ Lp (p) ⊕ Lp2 (p2 ) ⊕ · · · =
+Lq (q),
+q
+
+where q ranges over all powers of p, including those with negative exponent, each Lq
+is a p-adically integral lattice whose determinant is prime to p, and Lq (q) has the
+same underlying module as Lq , but the values of its quadratic form are multiplied
+by q. All but ﬁnitely many lattices Lq have rank 0, so the sum in (2) is ﬁnite.
+For p = 2, a lattice Lq is called of type I or odd if it represents an odd 2-adic
+integer, otherwise it is called of type II or even. Moreover, Lq is called bound if either
+(or both) of the adjacent constituents Lq/2 or L2q is of type I, otherwise it is called
+free. One also deﬁnes an invariant modulo 8, called the octane value of Lq , in the
+following way. If Lq has type II, then its octane value is 0 if det(Lq ) ≡ ±1 mod 8,
+or 4 if det(Lq ) ≡ ±3 mod 8. If Lq has type I, it is the orthogonal direct sum of
+2-adic lattices of rank 1 with gram matrices given by 2-adic units ai ∈ Z×
+2 (see,
+e.g., [1, Lemma 4.1]). Then, its octane value is equal to the number of ai that are
+congruent to 1 mod 4 minus the number of ai that are congruent to −1 mod 4.
+Let n and d be the rank and determinant of L, respectively. Put n(q) := dim Lq .
+We henceforth assume that L is an integral lattice, so that n(q) = 0 for q < 1 and
+X
+(3)
+n=
+n(q).
+q
+
+Computing determinants, we also infer that
+X
+(4)
+νp (q)n(q) = νp (d).
+q
+
+IDONEAL GENERA AND K3 SURFACES COVERING AN ENRIQUES SURFACE
+
+7
+
+Combining (3) with (4), we derive the following lower bound for the rank of L1 :
+X
+X
+(5)
+dim(L1 ) = n(1) = n −
+n(q) ≥ n −
+νp (q)n(q) = n − νp (d).
+1<q
+
+1≤q
+
+The species of Lq is a symbol which takes the form N (for N odd), 0+, N +
+or N − (for N even and positive). For p = 2, the species of Lq depends on its
+type, rank, status (free or bound) and octane value. For odd p, the species of Lq
+depends on p mod 4, n mod 4, and det(Lq ) mod p. For the precise deﬁnition, see
+[7, Table 1].
+Now, one deﬁnes the p-mass of L, denoted by mp (L), as the product of three
+factors:
+Y
+Y
+′
+1
+(6)
+mp (L) :=
+Mp (Lq ) ·
+(q ′ /q) 2 n(q)n(q ) · |2n(I,I)−n(II)
+{z
+}
+q
+q, q′
+tf 2 (L)
+| {z } q<q′
+(only if p=2)
+∆p (L)
+|
+{z
+}
+χp (L)
+
+The ﬁrst factor, ∆p (L), is called diagonal product, while the factor Mp (Lq ) is
+called diagonal factor. The value of Mp (Lq ) depends on the species of Lq as follows:
+Mp (0+) := 1,
+1
+2(1 − p−2 )(1 − p−4 ) · · · (1 − p2−2s )
+1
+Mp (2s±) :=
+−2
+−4
+2(1 − p )(1 − p ) · · · (1 − p2−2s ) · (1 ∓ p−s )
+
+Mp (2s − 1) :=
+
+(s > 0),
+(s > 0).
+
+The second factor, χp (L), is called cross-product. Observe that
+(7)
+
+χp (L) = 1
+
+if p ∤ d,
+
+since, in this case, n(q) = 0 for all q 6= 1 due to (4) and n(q) = 0 for q < 1 by the
+integrality of L.
+The third and last factor tf 2 (L) is called the type factor and is present only if
+p = 2, in which case n(II) is the sum of the ranks of all 2-adic Jordan constituents Lq
+of type II, and n(I, I) is the total number of pairs of adjacent constituents Lq , L2q
+that are both of type I.
+The following formula, which is valid for any lattice L in a positive deﬁnite
+genus g of rank n ≥ 2, is known as the Smith–Minkowski–Siegel mass formula [7,
+p. 263, eq. (2)]:
+(8)
+
+1
+
+m(g) = 2π − 4 n(n+1)
+
+n
+Y
+
+j=1
+
+Γ 12 j
+
+Y
+
+2mp (L)
+
+p
+
+(n ≥ 2).
+
+We refer to [17, (33.6), (35.1)] for a modern proof and to [5] for a proof of the 2adic densities. The product in (8) runs over all prime numbers p = 2, 3, 5, . . .. For
+n > 2, it is absolutely convergent, but for n = 2, this fails. However, if the primes
+are sorted in ascending order, the product converges Q
+(see, e.g., [18, §109]). Thus,
+we will adopt this convention for all inﬁnite products p over prime numbers.
+2.3. Comparison of masses. Let g be a positive deﬁnite genus of rank n ≥ 2 and
+determinant d, and let L be any lattice in g. We abbreviate
+L′ := L ⊕ [1],
+
+and we write g ′ for the child of g, i.e., the genus of L′ . We wish to compare the
+mass of g ′ with the mass of g. It follows from the mass formula (8) that
+ Y mp (L′ )
+1
+m(g ′ )
+= π − 2 (n+1) Γ 21 (n + 1)
+(n ≥ 2).
+(9)
+m(g)
+mp (L)
+p
+
+8
+
+SIMON BRANDHORST, SERKAN SONEL, AND DAVIDE CESARE VENIANI
+
+Recall that the right-hand
+Q side is indeed (conditionally) convergent. In order to
+estimate the last factor p mp (L′ )/mp (L), we ﬁx a p-adic decomposition of L as
+L
+in (2) for any prime p. Then, L′ has a p-adic decomposition L′ = q L′q (q) with
+
+(10)
+
+L′1 = L1 ⊕ [1] and L′q = Lq for q 6= 1.
+
+By the deﬁnition of p-mass (see (6)), we can write
+Y mp (L′ )
+∆2 (L′ ) Y ∆p (L′ ) Y ∆p (L′ ) Y χp (L′ ) tf 2 (L′ )
+(11)
+·
+·
+·
+·
+.
+=
+mp (L)
+∆2 (L)
+∆p (L)
+∆p (L) p χp (L) tf 2 (L)
+p
+p∤2d
+| {z } p|d,p6=2
+|
+{z
+}
+{z
+} |
+{z
+} | {z }
+|
+A
+E
+B
+
+D
+
+C
+
+We now estimate the factors A, B, C, D, and E. The product in factor D is
+ﬁnite due to (7). Notably, only the product in factor C is inﬁnite, and converges
+because the left-hand side of the equality is already known to be convergent.
+Lemma 2.6. The following inequalities hold:
+1
+Mp (2t + 1)
+≤
+≤ 1,
+2
+Mp (2t+)
+Mp (2t + 1)
+≤ 2,
+1≤
+Mp (2t−)
+Mp ((2t + 2)±)
+1
+≥ ,
+Mp (2t + 1)
+2
+
+Mp ((2t + 2)+)
+1
+≥ ,
+Mp (2t+)
+2
+Mp ((2t + 2)−)
+≥ 1,
+Mp (2t−)
+Mp (2t + 3)
+≥1
+M2 (2t+)
+
+Mp (2t + 3)
+≥1
+Mp (2t + 1)
+Mp (2t−)
+≥1
+Mp (2t + 3)
+
+(t ≥ 0);
+(t > 0);
+(t ≥ 0).
+
+Proof. We compute the ratios of the diagonal factors using their deﬁnition. For
+instance,
+2(1 − p−2 )(1 − p−4 ) · · · (1 − p2−2t ) · (1 − p−t )
+1
+Mp (2t + 1)
+,
+=
+=
+Mp (2t+)
+2(1 − p−2 )(1 − p−4 ) · · · (1 − p2−2t ) · (1 − p−2t )
+1 + p−t
+
+and the inequalities follow easily.
+
+
+
+Proposition 2.7 (Factor A). Given a lattice L, we have
+(
+1
+if L is odd,
+∆2 (L′ )
+≥ 21
+∆2 (L)
+if L is even.
+8
+Proof. Let q be a power of 2 (possibly with negative exponent). Because of (10),
+the rank, type (I or II) and octane value of L′q for q 6= 1 is the same as the rank,
+type and octane value of Lq , respectively. Moreover, the status (free or bound) of
+L′q for q 6= 12 , 2 is the same as the status of Lq . Thus, Lq and L′q have the same
+species, hence the same diagonal factor, for q 6= 21 , 1, 2. It follows that
+Q
+′
+M2 (L′1/2 ) M2 (L′1 ) M2 (L′2 )
+∆2 (L′ )
+q M2 (Lq )
+=Q
+·
+·
+.
+(12)
+=
+∆2 (L)
+M2 (L1/2 ) M2 (L1 ) M2 (L2 )
+q M2 (Lq )
+
+Suppose ﬁrst that L is odd, i.e., L1 is of type I. Then L1/2 and L2 are bound,
+and so are L′1/2 , L′2 . Therefore, M2 (L′1/2 ) = M2 (L1/2 ) and M2 (L′2 ) = M2 (L2 ).
+Since both the rank and the octane value of L′1 increase by 1 with respect to L1 ,
+we infer the following by looking at [7, Table 1]:
+• if the species of L1 is 2t+, then the species of L′1 is either 2t+, (2t + 2)+
+2t + 1, or 2t + 3;
+• if the species of L1 is 2t + 1, then the species of L′1 is either 2t+, (2t + 2)+,
+2t + 1, 2t + 3, 2t−, or (2t + 2)−;
+• if the species of L1 is 2t−, then the species of L′1 is either 2t + 1, 2t + 3,
+2t−, or (2t + 2)−.
+
+IDONEAL GENERA AND K3 SURFACES COVERING AN ENRIQUES SURFACE
+
+9
+
+In each case, it follows from Lemma 2.6 that M2 (L′1 )/M2 (L1 ) ≥ 21 . Hence, we have
+∆2 (L′ )/∆2 (L) ≥ 1 · 12 · 1 = 12 from (12) as wished.
+Suppose now that L is even, i.e., L1 is of type II. Then, L′1/2 is bound, while
+L1/2 is free, so M2 (L′1/2 ) = 21 and M2 (L1/2 ) = 1. Also, L′2 is bound, so its species
+is 2t + 1, while the species L2 can be either 2t+, 2t + 1 or 2t−. In any case,
+M2 (L′2 )/M2 (L2 ) ≥ 12 by Lemma 2.6. Arguing as before with L′1 and L1 , we infer
+again that M2 (L′1 )/M2 (L1 ) ≥ 12 . All in all, equation (12) implies ∆2 (L′ )/∆2 (L) ≥
+1 1 1
+1
+
+2 · 2 · 2 = 8 , as desired.
+Proposition 2.8 (Factor B). For n, d ∈ Z≥1 and p a prime, define
+ l n − ν (d) m
+p
+µ(n, p, d) := max 0,
+,
+2
+Y
+1
+.
+ξ(n, d) :=
+1 + p−µ(n,p,d)
+p|d,p6=2
+
+Given a positive definite lattice L of rank n and determinant d, we have
+Y ∆p (L′ )
+≥ ξ(n, d).
+∆p (L)
+p|d,p6=2
+
+Proof. Let p be an odd prime dividing d. Because of (10), L′q has the same rank
+and determinant as Lq for q 6= 1. Thus, Lq and L′q have the same species, hence
+the same diagonal factor, for q 6= 1. It follows that
+Q
+′
+Mp (L′1 )
+∆p (L′ )
+q Mp (Lq )
+=
+=Q
+.
+∆p (L)
+Mp (L1 )
+q Mp (Lq )
+
+Suppose ﬁrst that dim L1 = 2s with s ≥ 0. By looking at [7, Table 1], we see that
+the species of L1 is either 2s+ or 2s−, while the species of L′1 is 2s + 1. Therefore,
+we have (also for s = 0)
+1
+1
+Mp (2s + 1)
+1 ∓ p−s
+Mp (L′1 )
+=
+≥
+.
+=
+=
+Mp (L1 )
+Mp (2s±)
+1 − p−2s
+1 ± p−s
+1 + p−s
+
+Suppose now that dim L1 = 2s − 1 with s > 0. Looking at [7, Table 1], we see
+that the species of L1 is 2s − 1, while the species of L′1 is either 2s+ or 2s−. In
+both cases, we come to the same bound as above:
+Mp (L′1 )
+1
+Mp (2s±)
+1
+≥
+.
+=
+=
+Mp (L1 )
+Mp (2s + 1)
+1 ∓ p−s
+1 + p−s
+We observe that inequality (5) implies
+
+s ≥ µ(n, p, d).
+
+The result follows by multiplying over all odd prime divisors of d.
+
+
+
+Following [7, §7], we introduce the function ζD for s > 1 and D ∈ Z, or s = 1
+and D ∈ Z<0 :
+X
+Y
+1
+=
+(D/n)n−s ,
+ζD (s) :=
+−s
+1
+−
+(D/p)p
+p
+2∤n
+
+where (D/p) is a Legendre symbol, to be interpreted as 0 if p | 2D, and (D/n) is a
+Jacobi symbol. The product runs over all prime numbers in ascending order. We
+remark that both sides converge absolutely for s > 1 and conditionally for s = 1
+and D < 0. We refer to [18, §109, p. 446, p. 449] and [17, p. 153]) for the equality
+and conditional convergence (see also [12, §12.7]).
+Proposition 2.9 (Factor C). Let L be a positive definite lattice of rank n ≥ 2 and
+determinant d. Write n = 2s − 1 or n = 2s with s ∈ Z≥1 .
+
+10
+
+SIMON BRANDHORST, SERKAN SONEL, AND DAVIDE CESARE VENIANI
+
+(a) If s > 1, then
+Y ∆p (L′ )
+
+p∤2d
+
+∆p (L)
+
+≥ (1 + 2−s )
+
+ζ(2s)
+.
+ζ(s)
+
+(b) If s = 1, then
+Y ∆p (L′ )
+
+p∤2d
+
+∆p (L)
+
+≥
+
+1
+.
+ζ−d (1)
+
+Proof. If p ∤ 2d, then the p-adic Jordan decomposition of L is simply L = L1 .
+Therefore, mp (L) = ∆p (L) = Mp (L1 ) takes on the so-called standard value
+1
+,
+2(1 − p−2 )(1 − p−4 ) · · · (1 − p2−2s ) · (1 − ǫp−s )
+
+stdp (L) :=
+
+where ǫ is 0 for n odd, and is otherwise the Legendre symbol (D/p) with D =
+(−1)s d.
+If L is of rank n = 2s, then L′ is of rank 2s + 1, hence
+∆p (L′ )
+1
+stdp (L′ )
+1 − (D/p)p−s
+=
+.
+=
+=
+∆p (L)
+stdp (L)
+1 − p−2s
+1 + (D/p)p−s
+
+If L is of rank n = 2s − 1, then L′ is of rank 2s, hence
+
+stdp (L′ )
+1
+∆p (L′ )
+.
+=
+=
+∆p (L)
+stdp (L)
+1 − (D/p)p−s
+
+Multiplying over all primes p ∤ 2d we have
+Y ∆p (L′ )
+Y
+1
+.
+=
+∆p (L)
+1 ± (D/p)p−s
+p∤2d
+
+p∤2d
+
+Now suppose s > 1. Using the inequality 1 ± (D/p)p−s ≤ 1 + p−s , we can
+estimate as follows:
+Y ∆p (L′ )
+Y
+Y
+Y
+1
+1
+1
+≥
+≥
+.
+=
+−s
+−s
+∆p (L)
+1 ± (D/p)p
+1+p
+1 + p−s
+p∤2d
+
+p∤2d
+
+p∤2d
+
+This simpliﬁes further:
+Y
+1
+p∤2
+
+1+p
+
+= (1 + 2−s )
+−s
+
+Y
+p
+
+p∤2
+
+ζ(2s)
+1
+= (1 + 2−s )
+,
+1 + p−s
+ζ(s)
+
+where the condition s > 1 ensures the convergence of all the inﬁnite products
+involved.
+Next, consider the case s = 1. In particular, we have n = 2 and D = −d.
+Observing that 1 − p−2 ≤ 1 and noting that (D/p) = 0 for p | 2d, we obtain:
+Y ∆p (L′ )
+
+p∤2d
+
+∆p (L)
+
+=
+
+Y 1 − (D/p)p−1
+
+p∤2d
+
+1 − p−2
+
+≥
+
+Y
+
+p∤2d
+
+(1 − (D/p)p−1 ) =
+
+1
+.
+ζD (1)
+
+Here, recall that the products in the argument are conditionally convergent. Absolute convergence is not required because the order of the factors is not altered.
+
+Proposition 2.10 (Factor D). Given a positive definite lattice L of determinant d,
+we have
+Y χp (L′ ) √
+= d.
+χp (L)
+p
+
+IDONEAL GENERA AND K3 SURFACES COVERING AN ENRIQUES SURFACE
+
+11
+
+Proof. Denoting n′ (q) := dim L′q for any power q of p, we have n′ (1) = n(1) + 1 and
+n′ (q) = n(q) for q 6= 1 as a consequence of (10). Recall that n(q) = 0 for q < 1 by
+the integrality of L. By deﬁnition, the cross-product of L′ is given by
+Y
+Y
+′
+′
+′
+′
+1 ′
+1 ′
+χp (L′ ) =
+(q ′ /q) 2 n (q)n (q )
+(q ′ /q) 2 n (q)n (q )
+1=q<q′
+
+Y
+
+=
+
+1<q<q′
+
+′
+
+′
+1
+2 (n(1)+1)n(q )
+
+′
+
+′
+1
+2 n(q )
+
+(q )
+
+=
+
+(q )
+
+′
+
+Y
+
+1
+
+′
+
+(q ′ /q) 2 n(q)n(q )
+
+1≤q<q′
+
+1<q′
+
+=p
+
+1
+
+(q ′ /q) 2 n(q)n(q )
+
+1<q<q′
+
+1<q′
+
+Y
+
+Y
+
+1
+2 νp (d)
+
+χp (L),
+
+where the last equality follows from (4). The result is obtained by multiplying over
+all primes.
+
+Proposition 2.11 (Factor E). For a lattice L of rank n and determinant d, the
+following inequality holds:
+(
+1
+if L is odd,
+tf 2 (L′ )
+≥
+tf 2 (L)
+2max(0,n−ν2 (d)) if L is even.
+Proof. Fix a 2-adic decomposition of L as in (2) and consider the induced 2-adic
+decomposition of L′ as in (10). Let n′ (II) be the sum of the ranks of all 2-adic
+Jordan constituents L′q that have type II, and n′ (I, I) be the total number of pairs
+of adjacent constituents L′q , L′2q that are both of type I.
+If L is odd, then L1 is of type I and so is L′1 . Hence, we have n′ (II) = n(II) and
+′
+n (I, I) = n(I, I), i.e., tf 2 (L′ ) = tf 2 (L).
+If L is even, then L1 is of type II, but L′1 is of type I. Hence, we have n′ (II) =
+n(II) − dim L1 and n′ (I, I) ≥ n(I, I), so
+′
+
+′
+
+tf 2 (L′ ) = 2n (I,I)−n (II) ≥ 2n(I,I)−n(II)+dim L1 = 2dim L1 tf 2 (L).
+We conclude by observing that dim L1 ≥ max(0, n − ν2 (d)) because of (5).
+
+
+
+Theorem 2.12. For n, d ∈ Z≥1 , and ξ(n, d) as in Proposition 2.8, define the
+following functions:
+√
+√
+max(0,n−ν2 (d))
+1
+ΦIn (d) := 12 ξ(n, d) d, ΦII
+.
+n (d) := 8 ξ(n, d) d · 2
+Assume n ≥ 3 and write n = 2s − 1 or n = 2s, where s ∈ Z≥2 . Define
+
+ζ(2s)
+1
+cn := π − 2 (n+1) Γ 21 (n + 1) (1 + 2−s )
+.
+ζ(s)
+
+For a positive definite genus g of rank n and determinant d, the following inequality
+holds:
+(
+m(g ′ )
+cn ΦIn (d) if L is odd,
+≥
+m(g)
+cn ΦII
+n (d) if L is even.
+Proof. We express m(g ′ )/m(g) as in (9). In Propositions 2.7 to 2.11, we derived
+lower bounds for the factors A, B, C, D, E appearing in (11). The functions ΦIn
+and ΦII
+n encapsulate the estimates for A, B, D, and E, while the estimate for C is
+absorbed into cn . The statement of the theorem then follows directly. Finally, note
+that the hypothesis n ≥ 3 is required to apply Proposition 2.9(a).
+
+From the deﬁnition of slender genus (Deﬁnition 2.3), we infer the following corollary.
+
+12
+
+SIMON BRANDHORST, SERKAN SONEL, AND DAVIDE CESARE VENIANI
+
+Corollary 2.13. Let n ≥ 3. With the notation of Theorem 2.12, define
+DnI := {d ∈ Z≥1 | cn ΦIn (d) ≤ 1},
+
+DnII := {d ∈ Z≥1 | cn ΦII
+n (d) ≤ 1}.
+If g is an odd (resp. even) slender genus of rank n and determinant d, then d ∈ DnI
+(resp. d ∈ DnII ).
+Next, we turn to the case n = 2 (equivalently, s = 1).
+Lemma 2.14. For all d > 0, we have
+ζ−d (1) ≤ 32 ln(4d) + 3.
+Proof. Put D = −d and let e ≡ 0, 1 mod 4 where e is not a perfect square. Dee
+ﬁne ψe (m) as the Kronecker symbol m
+. The associated L-series is L(ψe , s) =
+P∞
+−s
+ψ
+(m)m
+.
+By
+[12,
+§12.14,
+Theorem
+14.3] we have L(ψe , 1) ≤ 2 + ln |e|.
+m=1 e
+Now, if D ≡ 0 mod 4, then ζD (s) = L(ψD , s). If D ≡ 2, 3 mod 4, then ζD (s) =
+ζ4D (s) = L(ψ4D , s). Finally, if D ≡ 1 mod 4, then
+(1 − ψD (2)2
+
+−s
+
+)L(ψD , s) =
+=
+
+∞
+X
+
+ψD (m)m
+
+m=1
+∞
+X
+
+−s
+
+−
+
+∞
+X
+
+ψD (2m)(2m)−s
+
+m=1
+
+ψD (m)m−s
+
+m=1,3,5,...
+
+= ζD (s).
+
+Note that the series involved here converge conditionally for s ≥ 1 because L(ψD , s)
+does. Absolute convergence is not used in the argument, because we do not change
+the summation order. Note that (1 − ψD (2)2−1 ) ≤ 3/2. In any case, we conclude
+that
+
+ζD (1) ≤ 32 ln(4d) + 3.
+
+3
+1
+. For d ≥ 1, let
+Theorem 2.15. Define c̃2 := π − 2 Γ 32 = 2π
+ΦI2 (d)
+,
+2 ln(4d) + 3
+
+Φ̃I2 (d) := 3
+
+ΦII
+2 (d)
+,
+2 ln(4d) + 3
+
+Φ̃II
+2 (d) := 3
+
+where ΦI2 and ΦII
+2 are as defined in Theorem 2.12. For a positive definite genus g
+of rank n = 2 and determinant d, the following inequalities hold:
+(
+c̃2 ΦI2 (d)/ζ−d (1) ≥ c̃2 Φ̃I2 (d) if g is odd,
+m(g ′ )
+≥
+II
+m(g)
+c̃2 ΦII
+2 (d)/ζ−d (1) ≥ c̃2 Φ̃2 (d) if g is even.
+Proof. The statement follows from (9) and (11), by comparing the factors A, . . . , E
+using respectively Propositions 2.7 and 2.8, Proposition 2.9(b), Propositions 2.10
+and 2.11. The functions ΦI2 and ΦII
+2 correspond to ABDE whereas C ≥ 1/ζ−d (1).
+1
+The factor c̃2 is just the factor π − 2 (n+1) Γ( 21 (n+1)) with n = 2. The last inequalities
+follow from Lemma 2.14.
+
+Corollary 2.16. With the notation of Theorem 2.15, define the following sets:
+D2I := {d ∈ Z≥1 | c̃2 ΦI2 (d)/ζ−d (1) ≤ 1},
+
+D2II := {d ∈ Z≥1 | c̃2 ΦII
+2 (d)/ζ−d (1) ≤ 1},
+D̃2I := {d ∈ Z≥1 | c̃2 Φ̃I2 (d) ≤ 1},
+
+D̃2II := {d ∈ Z≥1 | c̃2 Φ̃II
+2 (d) ≤ 1}.
+
+IDONEAL GENERA AND K3 SURFACES COVERING AN ENRIQUES SURFACE
+
+13
+
+The following inclusions hold: D2I ⊆ D̃2I and D2II ⊆ D̃2II . Moreover, if g is an
+odd (resp. even) slender genus of rank 2 and determinant d, then d ∈ D2I (resp.
+d ∈ D2II ).
+2.4. Finiteness. Our goal is to establish the ﬁniteness of slender genera of rank
+n ≥ 2, which will subsequently allow us to deduce the ﬁniteness of idoneal genera.
+Lemma 2.17. Let Φ : Z≥1 → R>0 and b ∈ R. Define
+
+D := {d ∈ Z≥1 | Φ(d) ≤ b}.
+
+Then, D is finite if there exist functions m and ϕ defined on the set of prime
+numbers and a prime p0 such that the following conditions hold:
+(a) For all prime numbers p: mp ∈ Z≥0 , ϕ(p) > 1 and
+Φ(pd)
+≥ ϕ(p)
+Φ(d)
+
+for all d ∈ Z≥1 with νp (d) ≥ mp .
+
+(b) mp = 0 for all p ≥ p0 .
+(c) The function ϕ(p) is increasing for p ≥ p0 and satisfies
+lim ϕ(p) = +∞.
+
+p→∞
+
+If moreover m, ϕ and p0 are computable, there exists an algorithm to compute D.
+Proof. Deﬁne
+D0 := {d ∈ Z≥1 | νp (d) ≤ mp for all primes p}.
+
+By condition (b), D0 is ﬁnite and non-empty since 1 ∈ D0 . From condition (a),
+Φ(pd) > Φ(d)
+
+for d with νp (d) ≥ mp , ensuring that Φ(d) attains its minimum, Φ0 , within D0 . In
+particular, if D ∩ D0 = ∅, then D = ∅. Assume now that D 6= ∅.
+By condition (c), there exists a prime p1 ≥ p0 such that
+ϕ(p1 )Φ0 > b.
+
+Thus, no prime p ≥ p1 can divide any d ∈ D. To see this, suppose d = pd′ with
+p ≥ p1 . Then
+b ≥ Φ(pd′ ) ≥ ϕ(p)Φ(d′ ) ≥ ϕ(p)Φ0 > b,
+a contradiction. Therefore, the primes dividing p ∈ D are bounded by p1 .
+Let c := minp ϕ(p). From condition (a) and (c), we have c > 1. For any p < p1 ,
+suppose pm d′ ∈ D for m ≥ mp and d′ ∈ Z≥1 . By condition (a),
+b ≥ Φ(pm d′ ) ≥ ϕ(p)m−mp Φ(pmp d′ ) ≥ cm−mp Φ0 .
+
+Rearranging gives
+
+ln(b) − ln(Φ0 )
++ mp .
+ln(c)
+Thus, if d ∈ D, the exponents νp (d) for all p are bounded. Since both the primes
+dividing d and their exponents are bounded, D is ﬁnite.
+Finally, let D′ be the set produced by the following algorithm, where the function
+next_prime applied to a positive integer a returns the smallest prime larger than a.
+m≤
+
+Algorithm 1. Determinant bounds
+Input: Φ, b, mp , ϕ(p), p0 as in the statement.
+Output: D as in the statement.
+1: D ←− {d | νp (d) ≤ mp for all primes p, Φ(d) ≤ b}
+2: if D = ∅ then
+3:
+return ∅
+
+14
+
+SIMON BRANDHORST, SERKAN SONEL, AND DAVIDE CESARE VENIANI
+
+4: end if
+5: Φ0 ←− mind∈D Φ(d)
+
+6: p ←− 2
+
+7: while p < p0 or ϕ(p)Φ0 ≤ b do
+8:
+E ←− D
+
+while E 6= ∅ do
+E ←− {pe | e ∈ E, Φ(pe) ≤ b}
+11:
+D ←− D ∪ E
+12:
+end while
+13:
+p ←− next_prime(p)
+14: end while
+15: return D
+We claim that D = D′ . Trivially, D′ ⊆ D, since each time that some d is added
+to D′ , the condition Φ(d) ≤ b has been checked.
+In line 1, the set D ∩ D0 is computed.
+If a prime p ≥ p0 divides some d ∈ D, then ϕ(p)Φ0 ≤ b, which justiﬁes the
+condition on line 7.
+P
+Let d ∈ D with νp (d) ≥ mp . By induction on p (νp (d) − mp ) (line 9) and on
+the smallest prime p appearing in the decomposition of d with νp (d) > mp (line 7),
+we have d ∈ D′ . Thus, D ⊆ D′ , concluding the proof.
+
+9:
+10:
+
+In the following proposition, we use the notations of Theorems 2.12 and 2.15 and
+Corollaries 2.13 and 2.16.
+Proposition 2.18. Let n ≥ 2. The following hold:
+
+• The function Φ(d) = ΦIn (d) satisfies the assumptions of Lemma 2.17 with
+mp = 0 for all primes p, p0 = 3 and
+ϕ(2) =
+
+√
+2,
+
+ϕ(p) =
+
+p + 1√
+p
+2p
+
+(p ≥ 3).
+
+In particular, ΦIn (d) achieves its minimum at d = 1.
+• The function Φ(d) = ΦII
+n (d) satisfies the assumptions of Lemma 2.17 with
+m2 = n, mp = 0 for all primes p 6= 2, p0 = 3 and the same values of ϕ(p)
+n
+as ΦIn (d). Moreover, ΦII
+n (d) achieves its minimum at d = 2 .
+I
+• The function Φ(d) = Φ̃2 satisfies the assumptions of Lemma 2.17 with m3 =
+2, mp = 0 for all primes p 6= 3, p0 = 11 and
+√ ln(4) + 2
+2·
+,
+ln(8) + 2
+3√
+ln(20) + 2
+5·
+,
+ϕ(5) =
+5
+ln(100) + 2
+p + 1√
+ln(4) + 2
+p·
+ϕ(p) =
+2p
+ln(4p) + 2
+
+√
+
+ln(36) + 2
+,
+ln(108) + 2
+4√
+ln(28) + 2
+7·
+ϕ(7) =
+,
+7
+ln(196) + 2
+
+ϕ(2) =
+
+ϕ(3) =
+
+3·
+
+(p ≥ 11).
+
+• The function Φ(d) = Φ̃II
+2 satisfies the assumptions of Lemma 2.17 with
+m2 = 2, m3 = 2 and mp = 0 for all primes p ≥ 5, p0 = 11 and the same
+values of ϕ(p) as Φ̃I2 (d).
+For all n ≥ 2, the sets DnI and DnII , as well as the sets D̃2I and D̃2II , are finite.
+Proof. As a preliminary observation, we note that
+(13)
+
+1≥
+
+x
+x+1
+≥
+x+1
+2x
+
+(x ≥ 3).
+
+IDONEAL GENERA AND K3 SURFACES COVERING AN ENRIQUES SURFACE
+
+15
+
+We begin by examining Φ(d) = ΦIn (d). By deﬁnition,
+ΦIn (pd)
+ξ(n, pd) √
+p.
+=
+I
+Φn (d)
+ξ(n, d)
+For p = 2, ξ(n, 2d) = ξ(n, d) implies
+ΦIn (2d) √
+= 2 > 1.
+ΦIn (d)
+
+(14)
+
+Now suppose p ≥ 3. First, assume νp (d) = 0, so that νp (pd) = 1. Then,
+ΦIn (pd)
+√
+1
+p.
+=
+ΦIn (d)
+1 + p−µ(n,p,pd)
+
+Since n ≥ 2 by hypothesis, we ﬁnd
+ l n − ν (pd) m l n − 1 m
+p
+=
+≥ 1,
+µ(n, p, pd) = max 0,
+2
+2
+implying
+(15)
+
+1
+ΦIn (pd)
+p √
+√
+≥
+p=
+p.
+I
+−1
+Φn (d)
+1+p
+p+1
+
+(p ≥ 3, νp (d) = 0).
+
+If νp (d) > 0, then
+(16)
+
+1 + p−µ(n,p,d) √
+ΦIn (pd)
+p,
+=
+ΦIn (d)
+1 + p−µ(n,p,pd)
+
+(p ≥ 3, νp (d) > 0).
+
+Here, µ(n, p, pd) can equal µ(n, p, d) or µ(n, p, d) − 1. In the ﬁrst case, we have
+ΦIn (pd) √
+= p.
+ΦIn (d)
+
+In the second case, where necessarily µ(n, p, d) ≥ 1, we have
+
+1 + p−µ(n,p,d) √
+1 + p−1 √
+p + 1√
+ΦIn (pd)
+=
+p
+≥
+p=
+p
+I
+−1+1
+−µ(n,p,d)+1
+Φn (d)
+1+p
+2p
+1+p
+−x
+
+1+p
+because, for ﬁxed p, the function 1+p
+−x+1 is increasing for all x. Using (13), we
+ﬁnd independently from the value of µ(n, p, pd):
+
+(17)
+
+ΦIn (pd)
+p + 1√
+p
+≥
+ΦIn (d)
+2p
+
+(p ≥ 3, νp (d) > 0).
+
+From (13), (15) and (17), it follows
+ΦIn (pd)
+p + 1√
+p
+(p ≥ 3).
+≥
+I
+Φn (d)
+2p
+√
+Note that the function x+1
+x is increasing for x > 1, so
+2x
+p + 1√
+3 + 1√
+ϕ(p) =
+p≥
+3>1
+(p ≥ 3).
+2p
+2·3
+
+From Lemma 2.17 and its proof, it follows that DnI is ﬁnite for all n ≥ 3, and that
+ΦIn (d) achieves its minimum for d = 1.
+II
+We now consider Φ(d) = ΦII
+n (d). By deﬁnition of Φn , we have
+ΦII
+ΦI (pd) 2max(0,n−ν2 (pd))
+n (pd)
+= nI
+·
+.
+II
+Φn (d)
+Φn (d) 2max(0,n−ν2 (d))
+If ν2 (d) ≥ n, then ν2 (2d) ≥ n + 1, so we have
+ΦIn (pd)
+ΦII
+n (pd)
+=
+ΦII
+ΦIn (d)
+n (d)
+
+(ν2 (d) ≥ n or p ≥ 3),
+
+16
+
+SIMON BRANDHORST, SERKAN SONEL, AND DAVIDE CESARE VENIANI
+
+and the same inequalities as above apply. By Lemma 2.17, the set DnII is ﬁnite for
+all n ≥ 3. For ν2 (d) < n we also have, by (14), that
+1
+ΦII
+n (2d)
+= √ <1
+II
+Φn (d)
+2
+
+(ν2 (d) < n).
+
+n
+The minimum value of ΦII
+n (d) is therefore achieved for dmin = 2 .
+I
+II
+To prove the ﬁniteness of the sets D2 and D2 , it suﬃces to prove the ﬁniteness
+of D̃2I and D̃2II . Therefore, we now turn to Φ(d) = Φ̃I2 (d). By deﬁnition, we have
+
+Φ̃I2 (pd)
+ΦI2 (pd) ln(4d) + 2
+=
+.
+·
+ΦI2 (d) ln(4pd) + 2
+Φ̃I2 (d)
+Computing the derivative, we see that, for ﬁxed p, the function
+ln(4x) + 2
+x 7−→
+ln(4px) + 2
+is increasing for x > 0. By (14), since d ≥ 1, we have
+
+ln(4) + 2
+Φ̃I2 (2d) √
+≥ 2·
+≈ 1.173 > 1.
+I
+ln(4
+· 2) + 2
+Φ̃2 (d)
+
+Assume p ≥ 3. By (15),
+(18)
+
+p √
+ln(4) + 2
+Φ̃I2 (pd)
+≥
+p·
+I
+p
++
+1
+ln(4p)
++2
+Φ̃2 (d)
+
+(p ≥ 3, νp (d) = 0).
+
+If νp (d) = 1, then d ≥ p, so by (17),
+(19)
+
+Φ̃I2 (pd)
+ln(4p) + 2
+p + 1√
+p·
+≥
+2) + 2
+I
+2p
+ln(4p
+Φ̃2 (d)
+
+(p ≥ 3, νp (d) = 1).
+
+If νp (d) ≥ 2, then d ≥ p2 and µ(2, p, d) = µ(2, p, pd) = 0, hence by (16),
+(20)
+
+Φ̃I2 (pd) √ ln(4p2 ) + 2
+≥ p·
+ln(4p3 ) + 2
+Φ̃I2 (d)
+
+(p ≥ 3, νp (d) ≥ 2).
+
+Using (13) and
+ln(4) + 2
+ln(4x) + 2
+ln(4x2 ) + 2
+≤
+≤
+2
+ln(4x) + 2
+ln(4x ) + 2
+ln(4x3 ) + 2
+
+(x ≥ 1),
+
+we ﬁnd
+
+p + 1√
+Φ̃I2 (pd)
+ln(4) + 2
+p·
+≥
+(p ≥ 3).
+I
+2p
+ln(4p) + 2
+Φ̃2 (d)
+The function appearing on the right side is increasing, yielding
+ln(4) + 2
+12 √
+11 ·
+ϕ(p) ≥ ϕ(11) =
+≈ 1, 059 > 1
+(p ≥ 11).
+22
+ln(44) + 2
+
+Deﬁne ϕ(p) as in the statement. It follows from (20) that
+Φ̃I2 (3d)
+≥ ϕ(3) ≈ 1.4472 > 1
+Φ̃I2 (d)
+
+(ν3 (d) ≥ 2).
+
+It follows from (18), (19), (20) that
+
+
+√ ln(100) + 2
+Φ̃I2 (5d)
+ln(4) + 2
+5√
+5
+·
+5
+·
+≥
+min
+= ϕ(5) ≈ 1.0147 > 1,
+,
+ϕ(5),
+6
+ln(20) + 2
+ln(500) + 2
+Φ̃I2 (d)
+
+
+√
+ln(4) + 2
+ln(196) + 2
+7√
+Φ̃I2 (7d)
+7·
+≥ min
+= ϕ(7) ≈ 1.1076 > 1.
+, ϕ(7), 7 ·
+8
+ln(28) + 2
+ln(1372) + 2
+Φ̃I2 (d)
+By Lemma 2.17, D̃2I is ﬁnite.
+
+IDONEAL GENERA AND K3 SURFACES COVERING AN ENRIQUES SURFACE
+
+17
+
+II
+Finally, we consider Φ(d) = Φ̃II
+2 (d). By deﬁnition of Φ̃2 , we have
+
+Φ̃II
+Φ̃I2 (pd) 2max(0,2−ν2 (pd))
+2 (pd)
+.
+=
+·
+Φ̃II
+Φ̃I2 (d) 2max(0,2−ν2 (d))
+2 (d)
+If ν2 (d) ≥ 2, then ν2 (2d) ≥ 3, so we have
+Φ̃II
+Φ̃I2 (pd)
+2 (pd)
+=
+Φ̃II
+Φ̃I2 (d)
+2 (d)
+
+(ν2 (d) ≥ 2),
+
+and the same inequalities as above apply. By Lemma 2.17, D̃2II is ﬁnite.
+
+
+
+Lemma 2.19. The function ζ(2s)/ζ(s) is strictly increasing for s > 1. In particular,
+π2
+ζ(2s)
+≥
+(s ≥ 2).
+ζ(s)
+15
+Proof. Using Dirichlet convolution, it is easy to prove (see, e.g., [12, formula (4) on
+p. 145]) that
+∞
+X
+|µ(n)|
+ζ(s)
+(s > 1),
+=
+ζ(2s) n=1 ns
+
+where µ is the Möbius function, deﬁned as µ(n) = (−1)k if n is the product of k
+diﬀerent primes, and µ(n) = 0 otherwise. Since ns < nt for s < t, the result follows.
+4
+2
+For the last estimate, we use the well-known values ζ(2) = π6 and ζ(4) = π90 . 
+
+Lemma 2.20. There exists x0 ∈ R with 72 < x0 < 4, such that the function π −x Γ(x)
+is increasing for x > x0 .
+Proof. We denote by ψ(x) := Γ′ (x)/Γ(x) the digamma function. We refer to [34,
+§12.3] for basic properties of ψ. The integral representation
+
+Z ∞  −t
+e
+e−xt
+ψ(x) =
+dt
+(x > 0).
+−
+t
+1 − e−t
+0
+implies that ψ is strictly increasing for x > 0. Furthermore, we have
+(π −x Γ(x))′ = π −x Γ(x)(ψ(x) − ln(π)).
+
+Hence, the derivative of π −x Γ(x) is positive for x > x0 , where x0 ∈ R is the unique
+positive value satisfying ψ(x0 ) = ln(π).
+From the recurrence relation ψ(x + 1) = ψ(x) + 1/x, it follows that for any
+positive integer n, we have
+ψ(n) = −γ +
+
+n−1
+X
+k=1
+
+1
+,
+k
+
+n
+X
+
+and ψ n + 21 = −γ − 2 ln(2) +
+k=1
+
+2
+,
+2k − 1
+
+where γ = −ψ(1) ≈ 0.577 denotes the Euler–Mascheroni constant. We compute
+explicitly the following values:
+
+ψ 3 + 21 ≈ 1.103, ln(π) ≈ 1.144, ψ(4) ≈ 1.256,
+which imply that 3 + 12 < x0 < 4.
+
+
+
+Proposition 2.21. For every n ≥ 19, the inequality
+cn > 2
+holds, where cn denotes the sequence defined in Theorem 2.12.
+
+18
+
+SIMON BRANDHORST, SERKAN SONEL, AND DAVIDE CESARE VENIANI
+
+Proof. Deﬁne the sequence
+ ζ(2s)
+1
+cn
+bn := π − 2 (n+1) Γ 21 (n + 1)
+.
+=
+ζ(s)
+1 + 2−s
+Clearly, cn > bn for all n. By Lemmas 2.19 and 2.20, the sequence bn is monotonic
+increasing for n ≥ 7. Therefore, for n ≥ 19,
+Next, compute b19 :
+
+cn > bn ≥ b19 .
+
+ζ(20)
+.
+ζ(10)
+Using Γ(10) = 9! and the estimate provided in Lemma 2.19, we ﬁnd
+b19 = π −10 Γ(10)
+
+ζ(4)
+≈ 2.5496 > 2.
+ζ(2)
+Thus, for all n ≥ 19, we have cn > 2, as required.
+b19 ≥ π −10 · 9! ·
+
+
+
+Theorem 2.22. There exist only finitely many slender genera of rank n ≥ 2.
+In the following proof, we show that there are no slender genera of rank n ≥ 19.
+In §2.5, we compute that there are no slender genera of rank n = 17, 18 either.
+Proof of Theorem 2.22. Recall that for any n and d, there are only ﬁnitely many
+genera of rank n with determinant d (see, e.g., [17, (20.2)]). By Corollaries 2.13
+and 2.16, the determinants of all slender genera of rank n ≥ 2 are contained within
+the sets DnI and DnII . By Proposition 2.18, these sets are ﬁnite. Therefore, it suﬃces
+to show that DnI and DnII are empty for suﬃciently large n.
+Deﬁne b = 1/cn . Consider ﬁrst the set DnI . From Proposition 2.18, ΦIn (d)
+achieves its minimum value at d = 1. Consequently, DnI = ∅ if
+1
+ΦIn (1) = > b,
+2
+which holds for all n ≥ 19 by Proposition 2.21.
+Similarly, for the set DnII , we have DnII = ∅ for all n ≥ 19, as
+√
+2n
+1
+II n
+Φn (2 ) =
+> > b.
+8
+2
+This completes the proof.
+
+Proof of Theorem 1.4. The only idoneal genus of rank 1 is the genus of [1].
+We already observed in Remark 1.2 that there exist a one-to-one correspondence
+between idoneal genera of rank 2 and idoneal numbers. It is known (cf. Remark 1.5)
+that there exist 65, 66 or 67 idoneal numbers.
+By Lemma 2.4, every idoneal genus of rank r ≥ 3 has a slender parent of rank
+n ≥ 2. Thus, we conclude by Theorem 2.22.
+
+2.5. Enumeration. The proof of Theorem 2.22 suggests an algorithm to explicitly
+enumerate all slender genera of rank n ≥ 3, which we outline here.
+Lemma 2.23. For any n ≥ 2, there exist algorithms to compute the sets DnI and
+DnII , as defined in Corollaries 2.13 and 2.16.
+
+Proof. Using the algorithm described in Lemma 2.17 along with the data provided
+in Proposition 2.18, we can compute the sets DnI and DnII for all n ≥ 3, as well as
+the auxiliary sets D̃2I and D̃2II .
+To determine D2I and D2II , it suﬃces to examine all elements in the larger sets
+I
+D̃2 and D̃2II , selecting those that satisfy the extra condition. Hence, the sets DnI
+and DnII are computable for all n ≥ 2.
+
+IDONEAL GENERA AND K3 SURFACES COVERING AN ENRIQUES SURFACE
+
+19
+
+Table 2. Sets of possible determinants of (odd/even) slender
+genera of rank n, computed with the given approximation c of cn .
+n
+c
+I|
+|Dn
+I
+max Dn
+II
+|Dn |
+II
+max Dn
+
+n
+c
+I|
+|Dn
+I
+max Dn
+II |
+|Dn
+II
+max Dn
+
+2
+0.1591
+
+3
+0.0833
+
+4
+0.0625
+
+5
+0.0614
+
+6
+0.0575
+
+7
+0.0607
+
+8
+0.0664
+
+9
+0.078
+
+10
+0.096
+
+7939
+475475
+103750
+20263320
+
+960
+6750
+2769
+189000
+
+1257
+5625
+1846
+90000
+
+1210
+4131
+900
+62208
+
+1279
+4374
+476
+46656
+
+1126
+2187
+209
+20736
+
+923
+1458
+85
+14592
+
+665
+729
+31
+10752
+
+435
+441
+9
+6144
+
+11
+0.1246
+
+12
+0.1687
+
+13
+0.2382
+
+14
+0.3493
+
+15
+0.531
+
+16
+0.8343
+
+17
+1.3525
+
+18
+2.2577
+
+258
+258
+3
+4096
+
+140
+140
+0
+–
+
+70
+70
+0
+–
+
+32
+32
+0
+–
+
+14
+14
+0
+–
+
+5
+5
+0
+–
+
+2
+2
+0
+–
+
+0
+–
+0
+–
+
+In order to obtain proven results, the computations of cn , cn ΦIn and cn ΦII
+n are
+carried out using interval arithmetic with exact error bounds. Since we only need
+I/II
+to prove the inequality cn Φn ≤ 1, this is enough. We used the library arb [13]
+via sageMath [28].
+For 2 ≤ n ≤ 18, the output is summarized in Table 2, where we also listed
+approximations of cn .
+The computation of D2I and D2II is rather expensive and took about 50 days
+of CPU time. We employed the method quadratic_L_function__exact
+√ implemented by John Hanke [11] in SageMath [28], which uses the fact that ζD (1) dπ −1 ∈
+Q (see, e.g., [12, Chapter 12, Theorem 10.1]). The intermediate results are
+|D̃2I | = 180791,
+
+|D̃2II | = 1259915,
+
+max D̃2I = 45090045,
+max D̃nII = 3607203600.
+
+
+
+Proposition 2.24. For every n ≥ 2, an algorithm exists to generate a complete
+list of all slender genera of rank n.
+Proof. Let S be the output of the following algorithm:
+Algorithm 2. Slender genera
+Input: an integer n ≥ 2, the sets DnI and DnII .
+Output: the list of all slender genera g of rank n.
+1: S ←− ∅
+I
+2: GI ←− list of all odd genera of rank n and determinant d ∈ Dn
+II
+II
+3: G ←− list of all even genera of rank n and determinant d ∈ Dn
+I
+II
+4: for all g ∈ G ∪ G do
+5:
+g ′ ←− the child of g (Deﬁnition 2.1)
+6:
+if m(g ′ ) ≤ m(g) then
+7:
+S ←− S ∪ {g}
+8:
+end if
+9: end for
+10: return S
+By Corollaries 2.13 and 2.16, the determinant d of a slender genus of rank n,
+odd or even respectively, belongs to DnI or DnII .
+Lines 2 and 3 can be executed with the genera function provided in
+sage.quadratic_forms.genera.genus, implemented by Brandhorst [4]. Thus,
+if g is a slender genus, then g ∈ GI ∪ GII .
+
+20
+
+SIMON BRANDHORST, SERKAN SONEL, AND DAVIDE CESARE VENIANI
+
+Table 3. Sets SnI , SnII of odd (resp. even) slender genera of rank
+n.
+n
+I|
+|Sn
+I
+max det Sn
+II |
+|Sn
+II
+max det Sn
+
+n
+I|
+|Sn
+I
+max det Sn
+II |
+|Sn
+II
+max det Sn
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+10
+
+306
+2700
+244
+10800
+
+782
+2268
+195
+6912
+
+1406
+2592
+130
+4096
+
+2069
+1728
+65
+4096
+
+2374
+1152
+22
+1024
+
+2288
+1024
+8
+1024
+
+1804
+768
+4
+1024
+
+1230
+320
+0
+–
+
+712
+128
+0
+–
+
+11
+
+12
+
+13
+
+14
+
+15
+
+16
+
+17
+
+361
+68
+0
+–
+
+157
+36
+0
+–
+
+61
+17
+0
+–
+
+19
+8
+0
+–
+
+4
+3
+0
+–
+
+1
+1
+0
+–
+
+0
+–
+0
+–
+
+A genus is represented in terms of its Conway-Sloane genus symbol [6, Chapter
+15 §7.8]. Using the function direct_sum of the class GenusSymbol_global_ring,
+it is not necessary to compute a representative of g (which would take up much
+time) to compute g ′ in line 5. Likewise, the mass can be computed directly from
+the genus symbol. The computations for n = 2 took about 25 CPU days. For n > 2
+computations terminated in a matter of hours.
+In line 6, the deﬁnition of slender genus is applied (Deﬁnition 2.3). Thus, S is a
+list of all slender genera of rank n.
+The output is summarized in Table 3.
+
+Theorem 2.25. For all n ≥ 3, there exists an algorithm to compute the list of all
+idoneal genera of rank n.
+Proof. Let I be the output of the following algorithm:
+Algorithm 3. Idoneal genera
+Input: an integer n ≥ 3, the list S of all slender genera of rank n − 1.
+Output: the list of all idoneal genera of rank n.
+1: Q, T, I ←− ∅
+2: for all f1 ∈ S do
+3:
+g ←− child of f1
+4:
+if g has another parent f2 then
+5:
+Q ←− Q ∪ {(g, {f1 , f2 })}
+6:
+else
+7:
+Q ←− Q ∪ {(g, {f1 })}
+8:
+end if
+9: end for
+10: for all (g, F ) ∈ Q do
+P
+11:
+if 2m(g) ≤ f ∈F m(f ) then
+12:
+T ←− T ∪ {(g, F )}
+13:
+end if
+14: end for
+15: for all (g, F ) ∈ T do
+16:
+R ←− list of representatives of all lattices in the genera contained in F
+X
+1
+17:
+m ←−
+|Aut(L ⊕ [1])|
+L∈R
+
+18:
+
+19:
+
+if m = m(g) then
+I ←− I ∪ {g}
+
+IDONEAL GENERA AND K3 SURFACES COVERING AN ENRIQUES SURFACE
+
+21
+
+Table 4. Sets Qn of genera of rank n with at least one slender
+parent, subsets Tn ⊆ Qn of genera satisfying the equation in
+Line 11 of Algorithm 3 , and subsets In ⊆ Tn of idoneal genera of
+rank n.
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+10
+
+543
+10800
+142
+1200
+110
+1200
+
+965
+6912
+196
+768
+122
+768
+
+1522
+4096
+297
+1024
+107
+1024
+
+2125
+4096
+393
+256
+76
+256
+
+2394
+1152
+425
+256
+47
+256
+
+2295
+1024
+400
+256
+24
+256
+
+1807
+1024
+300
+256
+13
+256
+
+1230
+320
+199
+64
+6
+8
+
+n
+
+11
+
+12
+
+13
+
+14
+
+15
+
+16
+
+17
+
+|Qn |
+max det Qn
+|Tn |
+max det Tn
+|In |
+max det In
+
+712
+128
+106
+32
+4
+4
+
+361
+68
+55
+16
+1
+2
+
+157
+36
+20
+8
+1
+1
+
+61
+17
+8
+4
+0
+–
+
+19
+8
+2
+2
+0
+–
+
+4
+3
+0
+–
+0
+–
+
+1
+1
+0
+–
+0
+–
+
+n
+|Qn |
+max det Qn
+|Tn |
+max det Tn
+|In |
+max det In
+
+20:
+
+end if
+
+21: end for
+
+I
+We now explain the steps of the algorithm and justify its correctness.
+By Lemma 2.4, every idoneal genus of rank n has at least one slender parent of
+rank n − 1.
+In the loop starting at line 2, we build the set Q, consisting of all pairs (g, F ),
+where g is a genus of rank n with at least one slender parent, and F is the set
+of its parents. By Lemma 2.2, the set F contains one or two genera. The condition on line 4 is straightforward to check, as f2 , if it exists, must have the same
+rank, determinant, and bilinear discriminant form as f1 , but opposite parity (see
+Lemma 2.2).
+The loop starting at line 10 ﬁlters the pairs (g, F ) ∈ Q by applying the necessary
+condition on the masses, as given in Lemma 2.4. This step is fast since it relies
+on mass calculations for which we used the code written in sageMath by John
+Hanke [11].
+Finally, in the loop starting at line 15, we compute the list R of representatives
+for all lattices in the genera in F . If g is idoneal, all its representatives are of the
+form L ⊕ [1], where L belongs to some genus of F . Thus, the value m computed in
+line 17 will equal m(g). Otherwise, m < m(g), and g is excluded from the output.
+Therefore, I correctly contains all idoneal genera of rank n.
+The process is summarized in Table 4, including intermediate steps.
+Note that line 16 is the most computationally intensive, as it involves enumerating representatives of a genus. The computations took us roughly one month. We
+employed Kneser’s neighbor method ([17, §28], [29], [16]) for this step, using algorithms from [10] and [27] implemented in PARI [26] and, in diﬃcult cases, Magma [2].
+The most critical subtasks involve short vector enumeration, isometry testing, and
+computing orthogonal groups.
+
+22: return
+
+Remark 2.26. Of the 110 idoneal genera in rank 3, 15 are listed in Theorem 48
+of [14]. Our ﬁndings align precisely with the results of that theorem in the speciﬁc
+case considered there.
+
+22
+
+SIMON BRANDHORST, SERKAN SONEL, AND DAVIDE CESARE VENIANI
+
+3. K3 surfaces covering an Enriques surface
+The aim of this section is to prove Theorem 1.9, which is done in §3.4. First, we
+review some fundamental properties of ﬁnite quadratic forms and Nikulin’s theory of
+discriminant forms in §§3.1–3.2. Next, the possible shapes of the discriminant form
+of lattices with signature (2, λ − 2) embedding in Λ− are determined in Section 3.3
+and listed in Table 6. Finally, we identify all co-idoneal lattices in §3.5.
+3.1. Finite quadratic forms. Let A be a ﬁnite commutative group. The bilinear
+form associated to a ﬁnite quadratic form q : A → Q/2Z is given by
+q ♭ : A × A → Q/Z,
+
+q ♭ (α, β) := 12 (q(α + β) − q(α) − q(β)).
+
+A torsion quadratic form q is nondegenerate if the homomorphism of groups A →
+Hom(A, Q/Z) given by α 7→ (β 7→ q ♭ (α, β)) is an isomorphism. If H ⊂ A is a
+subgroup, then q|H denotes the restriction of q to H.
+For k ∈ N, we denote by uk , vk the ﬁnite quadratic forms with the underlying
+group Z/2k Ze1 ⊕ Z/2k Ze2 and quadratic form
+
+1
+1
+xy,
+vk (xe1 + ye2 ) = k−1 (x2 + xy + y 2 ).
+2k−1
+2
+ε
+For k ∈ N and ε ∈ {1, 3, 5, 7}, we denote by w2,k
+the ﬁnite quadratic forms with
+k
+underlying group Z/2 Ze and
+ε
+ε
+w2,k
+(xe) = k x2 .
+2
+7
+5
+3 ∼
+1 ∼
+. For an odd prime p, k ∈ N and ε ∈ {±1},
+and w2,1
+Note that w2,1
+= w2,1
+= w2,1
+ε
+we denote by wp,k the ﬁnite quadratic forms with underlying group Z/pk Ze and
+uk (xe1 + ye2 ) =
+
+ε
+wp,k
+(xe) =
+
+where a is an integer with Legendre symbol
+
+a 2
+x ,
+pk
+ 2a 
+
+= ε.
+p
+Moreover, the degenerate quadratic form q : A → Z/2Z with A ∼
+= Z/2Z taking
+the values 0 mod 2Z (resp. 1 mod 2Z) on the nontrivial element is denoted by h0i
+(resp. h1i). If A is 2-elementary, then the short exact sequence
+0 → q ⊥ → q → q/q ⊥ → 0
+
+1
+3
+splits. Hence, q can be written as the direct sum of copies of u1 , v1 , w2,1
+, w2,1
+, h0i, h1i.
+In this paper, a (possibly degenerate) ﬁnite quadratic form q is called odd if
+ε
+q∼
+⊕ q ′ for some ε and some ﬁnite quadratic form q ′ , otherwise it is called
+= w2,1
+even. From now on, unless explicitly stated, we assume a quadratic form to be
+nondegenerate.
+The abelian group A = L∨ /L, where
+
+L∨ := {v ∈ L ⊗ Q | b(v, w) ∈ Z for all w ∈ L},
+has order det(L). If L is an even lattice, the ﬁnite quadratic form q(L) : A → Q/2Z
+induced by the linear extension of b to Q is called the discriminant (quadratic)
+form of L. The signature of a ﬁnite quadratic form q is deﬁned as sign q = s+ − s−
+mod 8, where (s+ , s− ) is the signature of any even lattice L such that q(L) ∼
+= q.
+Explicit formulas for the signature of elementary quadratic forms are provided in
+[23, Proposition 1.11.2]). Given a prime number p, qp denotes the restriction of q
+to the p-Sylow subgroup. We put ℓp (q) = ℓ(qp ), where ℓ denotes the length of a
+ﬁnite abelian group.
+Lemma 3.1. For any finite quadratic form q, ℓ2 (q) ≡ sign q mod 2.
+
+IDONEAL GENERA AND K3 SURFACES COVERING AN ENRIQUES SURFACE
+
+23
+
+ε
+Proof. This can be checked for all uk , vk , wp,k
+. The claim follows by linearity, as
+each ﬁnite quadratic form is isomorphic to the direct sum of such forms (see, e.g.,
+[23, Proposition 1.8.1]).
+
+
+Lemma 3.2. Any finite quadratic form q contains a 2-elementary subgroup H of
+length ℓ2 (q) − 1 such that q|H is even. A finite quadratic form q contains a 2elementary subgroup H of length ℓ2 (q) such that q|H is even if and only if q is
+even.
+Proof. Let G be the underlying group of q. The subgroup H = {α ∈ G : 2α = 0}
+is 2-elementary of length ℓ2 (q). The (possibly degenerate) quadratic form q|H is
+even if and only if q is. This proves the second statement.
+1
+3
+Write q|H as the direct sum of copies of u1 , v1 , w2,1
+, w2,1
+, h0i, h1i. By [23, Propoε
+sition 1.8.2], we can suppose that there are at most two copies of w2,1
+. If there is
+ε
+′
+only one copy of w2,1 , then the underlying subgroup H to the rest of the direct
+ε
+sum has length ℓ2 (q) − 1 and q|H ′ is even. If there are two copies of w2,1
+, and
+′′
+H is the underlying subgroup of length ℓ2 (q) − 2 to the rest of the direct sum, we
+1
+1
+3
+3
+1
+3
+observe that w2,1
+⊕ w2,1
+and w2,1
+⊕ w2,1
+contain a copy of h1i, while w2,1
+⊕ w2,1
+′′
+′′
+contains a copy of h0i, so we take either h1i ⊕ H or h0i ⊕ H , and we conclude. 
+The following lemma uses similar ideas as the previous ones. We leave the details
+to the reader.
+Lemma 3.3. Let q = nu1 . If H is a subgroup of q and m = max{0, ℓ2 (H) − n},
+then there exists a (possibly degenerate) finite quadratic form q ′ such that
+q|H ∼
+= mu1 ⊕ q ′ .
+
+
+
+3.2. Nikulin’s theory of discriminant forms. We recall here some basic results
+on the theory of discriminant forms as developed by Nikulin [23].
+Theorem 3.4 (Nikulin [23, Theorem 1.9.1]). For each finite quadratic form q
+and prime number p there exists a unique p-adic lattice Kp (q) of rank ℓp (q) whose
+discriminant form is isomorphic to qp , except in the case when p = 2 and q is
+odd.
+
+We introduce the following conditions (depending on s, s′ ∈ Z) on a ﬁnite quadratic form q.
+A(s):
+
+sign q ≡ s mod 8.
+
+B(s, s′ ):
+
+for all primes p 6= 2, ℓp (q) ≤ s + s′ ; moreover,
+′
+2
+′
+|q| ≡ (−1)s discr Kp (q) mod (Z×
+p ) if ℓp (q) = s + s .
+
+C(s):
+
+2
+ℓ2 (q) ≤ s; moreover, |q| ≡ ± discr K2 (q) mod (Z×
+2 )
+if ℓ2 (q) = s and q is even.
+
+Theorem 3.5 (Nikulin [23, Theorem 1.10.1]). An even lattice of signature (t+ , t− ),
+t+ , t− ∈ Z≥0 , and discriminant quadratic form q exists if and only if q satisfies
+conditions A(t+ − t− ), B(t+ , t− ) and C(t+ + t− ).
+
+Theorem 3.6 (Nikulin [23, Theorem 1.14.2]). If T is an even, indefinite lattice
+satisfying the following conditions:
+(a) rank T ≥ ℓp (q(T )) + 2 for all p 6= 2,
+(b) if rank T = ℓ2 (q(T )), then q(T ) ∼
+= u1 ⊕ q ′ or q(T ) ∼
+= v1 ⊕ q ′ ,
+
+then the genus of T contains only one class.
+
+
+
+24
+
+SIMON BRANDHORST, SERKAN SONEL, AND DAVIDE CESARE VENIANI
+
+Given a pair of nonnegative integers (m+ , m− ) and a ﬁnite quadratic form q,
+Nikulin establishes a useful way to enumerate the set of primitive embeddings of a
+ﬁxed lattice T into any even lattice belonging to the genus g of signature (m+ , m− )
+and discriminant form q. Nikulin’s proposition is hindered though by a poor translation. In the original Russian text [22], the term “четные решетки” has been
+incorrectly rendered in English as the singular phrase “an even lattice.” However,
+the correct translation is “even lattices” (plural). For the sake of completeness, we
+restate the proposition correctly:
+Proposition 3.7 ([23, Proposition 1.15.1]). Let T be an even lattice of signature
+(t+ , t− ) and g an even genus of signature (m+ , m− ) and discriminant quadratic
+form q. Then, for each lattice S, there exists a primitive embedding T ֒→ Λ with
+T⊥ ∼
+= S and Λ a lattice of genus g if and only if sign S = (m+ − t+ , m− − t− ) and
+there exist subgroups H ⊂ q and K ⊂ q(T ), and an isomorphism of quadratic forms
+γ : q|H → q(T )|K, whose graph is denoted by Γ, such that
+q(S) ∼
+= (q ⊕ (−q(T )))|Γ⊥ /Γ.
+
+
+
+The following proposition is a simpliﬁed version of Proposition 3.7 in the case
+that the genus g contains only one class. In this paper, we will only use this version.
+Proposition 3.8. Let T be an even lattice of signature (t+ , t− ) and Λ be an even
+lattice of signature (m+ , m− ) which is unique in its genus. Then, for each lattice S,
+there exists a primitive embedding T ֒→ Λ with T ⊥ ∼
+= S if and only if sign S =
+(m+ − t+ , m− − t− ) and there exist subgroups H ⊂ q(Λ) and K ⊂ q(T ), and
+an isomorphism of quadratic forms γ : q(Λ)|H → q(T )|K, whose graph is denoted
+by Γ ⊂ q(Λ) ⊕ −q(T ), such that
+q(S) ∼
+= (q(Λ) ⊕ (−q(T )))|Γ⊥ /Γ.
+
+
+
+3.3. Transcendental lattices embedding in Λ− . Recall that we deﬁned Λ− :=
+U ⊕ U(2) ⊕ E8 (−2). It follows that sign(Λ− ) = (2, 10) and q(Λ− ) ∼
+= 5u1 .
+In this section the possible discriminant forms of even lattices of signature (2, λ−
+2) which embed primitively into Λ− are determined. Necessarily, 2 ≤ λ ≤ 12.
+Lemma 3.9. Let f : F → Q/2Z and g : G → Q/2Z be finite quadratic forms with
+f ∼
+= nu1 . Let H ⊂ F and K ⊂ G be subgroups and γ : f |H → g|K an isometry.
+Let Γ be the graph of γ in F ⊕ G. Then
+
+ℓ2 (H)u1 ⊕ f ⊕ (−g)|Γ⊥ /Γ ∼
+= f ⊕ (−g).
+In particular,
+
+ℓ2 (f ) + ℓ2 (g) = ℓ2 (Γ⊥ /Γ) + 2ℓ2 (H).
+
+Proof. Recall that f ♭ and g ♭ denote the bilinear forms induced by the quadratic
+forms f and g, respectively. Let C = ker(f ♭ |H). The exact sequence
+0 → C ⊥ → F → Hom(C, Q/Z) → 0
+
+(induced by f ♭ ) splits, because F is 2-elementary by assumption.
+Let s : Hom(K, Q/Z) → F be a section and Cs∨ its image. Then, since C is
+a totally isotropic subspace with respect to f ♭ , we infer that f ♭ |(C ⊕ Cs∨ ) ∼
+= ℓu♭1 ,
+♭
+∨
+with ℓ = ℓ2 (C). By modifying the section s, we may assume that f |Cs = 0.
+Consider the subgroups Fs′ = (H ⊕ Cs∨ )⊥ ⊂ F , Ds = (C ⊕ Cs∨ )⊥ ⊂ H ⊕ Cs∨ and
+G′s = γ(Ds )⊥ ⊂ G. Putting f ′ = f |Fs′ , g ′ = g|G′s and d = f |Ds , we obtain
+f♭ ∼
+= d♭ ⊕ ℓu♭1 ⊕ (f ′ )♭ ,
+= f ♭ |Ds ⊕ (C ⊕ Cs∨ ) ⊕ Fs′ ∼
+g♭ ∼
+= d♭ ⊕ (g ′ )♭ .
+= g ♭ |γ(Ds ) ⊕ G′ ∼
+s
+
+IDONEAL GENERA AND K3 SURFACES COVERING AN ENRIQUES SURFACE
+
+25
+
+Table 5. The three cases appearing in the proof of
+Proposition 3.10.
+λcase
+
+ℓ2 (q(T )) ℓ2 (H) ℓ2 (q(T ⊥ )) parity of q(T )
+
+λa
+λb
+λc
+
+λ−2
+λ
+λ
+
+λ−2
+λ−1
+λ
+
+12 − λ
+12 − λ
+10 − λ
+
+even
+even or odd
+even
+
+Let ϕ : G′s → Cs∨ be deﬁned by f ♭ (ϕ(β), α) = g ♭ (β, γ(α)) for all α ∈ C ⊂ H and
+β ∈ G′s . Deﬁne ψ : G′s → Γ⊥ by ψ(β) = ϕ(β) + β. Since f ♭ |Cs∨ = 0, we have
+(21)
+
+f ♭ ⊕ (−g ♭ )(ψ(β), ψ(β ′ )) = f ♭ (ϕ(β), ϕ(β ′ )) − g ♭ (β, β ′ ) = −g ♭ (β, β ′ ).
+
+It follows that f ♭ ⊕ (−g ♭ ) restricted to Fs′ ⊕ ψ(G′s ) ⊂ Γ⊥ is nondegenerate. Since
+the orders of Γ⊥ /Γ and Fs′ ⊕ ψ(G′s ) coincide, this shows that
+(f ⊕ (−g))♭ |Γ⊥ /Γ ∼
+= (f ′ ⊕ (−g ′ ))♭ .
+
+We claim that we can choose the section s in such a way that the quadratic
+forms coincide. Indeed, if f |Cs∨ = 0, then (21) also holds at the level of quadratic
+forms, so we can replace f ♭ , g ♭ by f, g, respectively, and we are done (note that
+2d ∼
+= (ℓ2 (H) − ℓ)u1 ).
+If C ⊕Cs∨ = F , the section s can be modiﬁed so that f |Cs∨ = 0, because f ∼
+= nu1 .
+Otherwise, as f |(C ⊕ Cs∨ )⊥ is then even, nondegenerate and nonzero, there exists
+α ∈ (C ⊕ Cs∨ )⊥ ⊂ C ⊥ with f (α) = 1. Let δ1 , . . . , δℓ be a basis of Hom(C, Q/Z),
+so that Cs∨ = hs(δ1 ), . . . , s(δℓ )i. Deﬁne s′ by s′ (δi ) = s(δi ) if x(s(δi )) = 0 and
+s′ (δi ) = s(δi ) + α else. By replacing s with s′ we are again in the situation where
+x|Cs∨ = 0 and we conclude.
+
+Proposition 3.10. An even lattice T of signature (2, λ − 2) embeds primitively
+into Λ− if and only if q(T ) is of the form given in Table 6 for some nondegenerate finite quadratic form q satisfying the given conditions. In that case, q(T ⊥ ) is
+isomorphic to the form given in the corresponding column of the table.
+Proof. If λ = 12, then rank T = rank Λ− , so the claim is trivial. For the rest of the
+proof we will suppose that 2 ≤ λ ≤ 11.
+Assume ﬁrst that T embeds in Λ− and let H ⊂ q(T ) be the subset given by
+Proposition 3.8. By the last equation in Lemma 3.9 we see that
+ℓ2 (q(T )) + 10 = ℓ2 (q(T ⊥ )) + 2ℓ2 (H).
+Using ℓ2 (q(T ⊥ )) ≤ rank(T ⊥ ) = 12 − λ and ℓ2 (H) ≤ ℓ2 (q(T )), we see that
+
+λ − 2 = 10 − rank(T ⊥ ) ≤ 2ℓ2 (H) − ℓ2 (q(T )) ≤ ℓ2 (q(T )) ≤ rank(T ) = λ.
+
+By Lemma 3.1, ℓ2 (q(T )) can only assume two values, namely λ − 2 or λ .
+We also infer that if ℓ2 (q(T )) = λ−2, then ℓ2 (H) = λ−2, whereas if ℓ2 (q(T )) = λ,
+then either ℓ2 (H) = λ − 1 or ℓ2 (H) = λ (if λ = 11 only ℓ2 (H) = λ − 1 is possible,
+as ℓ2 (H) ≤ ℓ2 (q(Λ− )) = 10). Moreover, by Lemma 3.2, q must be even whenever
+ℓ2 (H) = ℓ2 (q(T )).
+Summarizing, for each λ ∈ {2, . . . , 11} we have three cases, described in Table 5,
+except for λ = 11 where the last case does not occur.
+Let m = max{0, ℓ2 (H) − 5}. Lemma 3.3 ensures the existence of a subgroup of
+H (hence of q(T )) isometric to mu1 ; therefore, q(T ) ∼
+= mu1 ⊕ q. The form of q(T ⊥ )
+is then given by Lemma 3.9 and we can apply Theorem 3.5 to ﬁnd all necessary
+conditions on q. We only write those that are also suﬃcient: for instance, condition
+
+26
+
+SIMON BRANDHORST, SERKAN SONEL, AND DAVIDE CESARE VENIANI
+
+Table 6. Discriminant forms of lattices T of signature (2, λ − 2)
+embedding primitively into Λ− (see Proposition 3.10).
+λcase
+
+q(T )
+
+q(T ⊥ )
+
+2a
+2b
+2c
+
+q
+q
+q
+
+5u1 ⊕ q(−1) 0
+4u1 ⊕ q(−1) 2
+3u1 ⊕ q(−1) 2
+
+C(0)
+–
+even
+
+3a
+3b
+3c
+
+q
+q
+q
+
+4a
+4b
+4c
+
+q
+q
+q
+
+C(2), even
+–
+even
+
+5a
+5b
+5c
+
+q
+q
+q
+
+3u1 ⊕ q(−1) 2
+2u1 ⊕ q(−1) 4
+u1 ⊕ q(−1) 4
+
+6a
+6b
+6c
+
+q
+q
+u1 ⊕ q
+
+7a
+7b
+7c
+8a
+8b
+8c
+9a
+9b
+9c
+10a
+10b
+10c
+11a
+11b
+12
+
+ℓ2 (q)
+
+conditions on q
+
+4u1 ⊕ q(−1) 1
+3u1 ⊕ q(−1) 3
+2u1 ⊕ q(−1) 3
+
+C(1), even
+–
+even
+
+2u1 ⊕ q(−1) 3
+u1 ⊕ q(−1) 5
+q(−1)
+5
+
+C(3), even
+–
+even
+
+u1 ⊕ q(−1)
+q(−1)
+q(−1)
+
+4
+6
+4
+
+C(4), even
+–
+even
+
+q(−1)
+q(−1)
+q(−1)
+
+5
+5
+3
+
+B(5, 0), C(5), even
+B(5, 0)
+B(5, 0), even
+
+u1 ⊕ q
+2u1 ⊕ q
+3u1 ⊕ q
+
+q(−1)
+q(−1)
+q(−1)
+
+4
+4
+2
+
+B(4, 0), C(4), even
+B(4, 0)
+B(4, 0), even
+
+q(−1)
+q(−1)
+q(−1)
+
+3
+3
+1
+
+B(3, 0), C(3), even
+B(3, 0)
+B(3, 0), even
+
+3u1 ⊕ q
+4u1 ⊕ q
+5u1 ⊕ q
+
+q(−1)
+q(−1)
+q(−1)
+
+2
+2
+0
+
+B(2, 0), C(2), even
+B(2, 0)
+B(2, 0)
+
+q(−1)
+q(−1)
+
+1
+1
+
+B(1, 0), C(1), even
+B(1, 0)
+
+5u1
+
+–
+
+–
+
+–
+
+q
+u1 ⊕ q
+2u1 ⊕ q
+
+2u1 ⊕ q
+3u1 ⊕ q
+4u1 ⊕ q
+
+4u1 ⊕ q
+5u1 ⊕ q
+
+A(12 − λ) for q(T ⊥ ) is always equivalent to A(λ) for q(T ); if 2 ≤ λ ≤ 6, condition
+B(2, λ − 2) for q(T ) automatically implies B(0, 12 − λ) for q(T ⊥ ).
+Conversely, if T is given as in one of the rows of Table 6, then the conditions on q,
+together with Proposition 3.8 and Lemma 3.2, ensure the existence of a primitive
+embedding T ֒→ Λ− with q(T ⊥ ) of the given form.
+
+
+3.4. Proof of Theorem 1.9. The following lemma provides a justiﬁcation for the
+terms “odd” and “even” as applied to quadratic forms.
+Lemma 3.11 (cf. [23, end of p. 130]). A lattice L satisfies ℓ2 (q(L)) = rank(L) if
+and only if there exists a lattice L′ such that L = L′ (2). Furthermore, L′ is even if
+and only if q(L) is even.
+
+IDONEAL GENERA AND K3 SURFACES COVERING AN ENRIQUES SURFACE
+
+27
+
+Proof. The existence of a lattice L′ with L = L′ (2) is equivalent to the condition
+b(v, w) ∈ 2Z for all v, w ∈ L. This is further equivalent to requiring that 21 v ∈ L∨
+for every v ∈ L, which holds if and only if ℓ2 (q(L)) = rank(L).
+Assume this condition is satisﬁed. If q(L) is odd, then there exists an element
+α ∈ L∨ /L of order 2 such that q(α) = 21 ε, where ε ∈ {1, 3}. Writing α = 12 v for
+some v ∈ L, we ﬁnd that b(v, v) ≡ 4q(α) = 2ε (mod 8), implying that L′ is odd.
+Conversely, if L′ is odd, then there exists v ∈ L such that b(v, v) 6∈ 4Z. In this
+ε
+in q(L), conﬁrming that q(L) is odd. 
+case, 21 v ∈ L∨ /L generates a copy of w2,1
+Let X be a K3 surface with transcendental lattice T of rank λ. By Keum’s criterion (Theorem 1.7), if T is not a co-idoneal lattice, then X covers an Enriques surface if and only if there exists a primitive embedding T ֒→ Λ− . Theorem 1.9 follows
+from Theorem 1.10 once we prove that the conditions given by Proposition 3.10 are
+equivalent to conditions (i)–(xii). Therefore, we need to analyze all cases of Table 6.
+Let us ﬁrst consider the case 2 ≤ λ ≤ 6. We want to prove that (i) holds if and
+only if one of the following holds
+(a) ℓ2 (q(T )) = λ − 2, q(T ) is even and satisﬁes condition C(λ − 2) (case λa );
+(b) ℓ2 (q(T )) = λ (case λb or λc ).
+Let e1 , . . . , eλ be a system of generators of T . Suppose ﬁrst that the corresponding Gram matrix satisﬁes (i).
+If a1j is even for 2 ≤ j ≤ λ, then ℓ2 (q(T )) = rank T = λ by Lemma 3.11, hence
+(b) holds.
+If this is not true, we can suppose a12 to be odd and a1j to be even for 3 ≤ j ≤ λ,
+up to relabelling and substituting ej with ej +e2 . Let T ′ be the sublattice generated
+by e′1 = 2e1 , e2 , . . . , eλ . Then q(T ′ ) ∼
+= u1 ⊕ q(T ), where the copy of u1 is generated
+by e′1 /2 and e2 /2. Since T ′ ∼
+= T ′′ (2) with T ′′ even, q(T ′ ) is even and ℓ2 (q(T ′ )) = λ,
+by Lemma 3.11. Moreover, q(T ′ ) satisﬁes condition C(λ) by Theorem 3.5. This
+implies (a).
+Conversely, if (b) holds, then Lemma 3.11 implies that T ∼
+= T ′ (2) for some
+′
+′
+′
+lattice T . If T is even, then (i) holds. If T is odd, then up to relabelling we
+can suppose that e21 ≡ 2 mod 4. Then, up to substituting ej with ej + e1 , we can
+suppose that e2j ≡ 0 mod 4. Hence, (i) holds.
+Finally, suppose that (a) holds. Since T exists, q satisﬁes also conditions A(4−λ)
+and B(2, λ−2). Therefore, u1 ⊕q satisﬁes conditions A(4−λ), B(2, λ−2) and C(λ),
+so the genus g of even lattices of signature (2, λ − 2) and discriminant form u1 ⊕ q is
+nonempty. All lattices T ′ in g are of the form T ′ ∼
+= T ′′ (2) for some even lattice T ′′ .
+By Proposition 1.4.1 in [23], T must be an overlattice of such a lattice T ′ . The
+fact that det T ′ = 4 det T implies that T ′ has index 2 in T . Therefore we can ﬁnd
+a basis e1 , . . . eλ with e1 ∈
+/ T ′ and ej ∈ T ′ for j = 2, . . . , λ, whose corresponding
+Gram matrix satisﬁes (i).
+We now turn to λ ≥ 7. The case λ = 12 follows immediately from Keum’s
+criterion. The arguments for λ ∈ {7, . . . , 11} are very similar, so we illustrate here
+only the case λ = 10.
+Suppose case λa holds, i.e., λ = 10 and q(T ) ∼
+= 3u1 ⊕ q, with ℓ2 (q) = 2, q
+even and satisfying conditions B(2, 0), C(2). Since T exists, q satisﬁes also A(2),
+by Theorem 3.5. Hence, using Theorem 3.5 again and Lemma 3.11, we infer that
+there exists an even lattice T ′ of signature (2, 0) such that T ′ (2) has discriminant
+form q. Since T is unique in its genus (Theorem 3.6), T ∼
+= Ẽ(−1) ⊕ T ′ (2), so (viii)
+holds.
+Suppose case λb or λc holds, i.e., λ = 10 and q(T ) ∼
+= 4u1 ⊕ q, with ℓ2 (q) = 2,
+and q satisfying condition B(2, 0). Since T exists, q satisﬁes also A(2) and C(2).
+
+28
+
+SIMON BRANDHORST, SERKAN SONEL, AND DAVIDE CESARE VENIANI
+
+Hence, there exists a lattice T ′ of signature (2, 0) such that T ′ (2) has discriminant
+form q. Again by uniqueness, T ∼
+= E8 (−2) ⊕ T ′ (2), so (ix) holds.
+Conversely, if (viii) holds, then q(T ) ∼
+= 3u1 ⊕ q, with q = q(T ′ ) being an even
+ﬁnite quadratic form satisfying conditions A(2), B(2, 0) and C(2) by Theorem 3.5.
+Hence, by Theorem 3.5 and Proposition 3.8, there exists a primitive embedding
+T ֒→ Λ− . An analogous argument works for (ix).
+
+Remark 3.12. For the equivalence between (vi) and case 9a , one uses the following
+fact, which is a consequence of [23, Prop. 1.8.2]: if q, q ′ are two torsion quadratic
+forms, then u1 ⊕ q ∼
+= u1 ⊕ q ′ if and only if q ∼
+= q′ .
+3.5. Co-idoneal lattices. Here, we prove Theorem 1.10 and provide an algorithm
+to enumerate all co-idoneal lattices (Deﬁnition 1.8).
+Lemma 3.13. If T is a co-idoneal lattice, of rank λ, then case λb of Table 5 holds
+and q(T ) is odd.
+Proof. Consider a primitive embedding T ֒→ Λ− . By inspection of Table 6, one
+sees that q(T ) is even if and only if q(T ⊥ ) is even. In case λa , ℓ2 (q(T ⊥ )) = rank T ⊥
+and q(T ) is even, so T ⊥ ∼
+= T ′ (2) for some even lattice T ′ , by Lemma 3.11. Thus,
+⊥
+T does not contain a vector of square −2 and T cannot be co-idoneal. If an
+embedding as in case λc exists, then q(T ) is even and an embedding of T as in case
+λb exists: it suﬃces to choose a smaller subgroup H in Proposition 3.8. Indeed, this
+changes the type (λc , q) in Table 6 to (λb , u1 ⊕ q) which does not aﬀect condition
+B(12 − λb , 0). Moreover, if an embedding as in case λb exists and q(T ) is even, then
+we can argue as before and T cannot be co-idoneal.
+
+Since in case λb it holds that ℓ2 (q(T )) = λ = rank T , Lemma 3.11 implies the
+following corollary.
+Corollary 3.14. If T is a co-idoneal lattice, then T ∼
+= T ′ (2) for some odd lattice T ′
+(which we call co-idoneal lattice half).
+
+The following proposition explains the connection between co-idoneal lattices
+and idoneal genera.
+Proposition 3.15. For each co-idoneal lattice T there exists a unique idoneal
+genus g with the following property: for each primitive embedding T ֒→ Λ− , there
+exists a lattice L in g with T ⊥ ∼
+= L(−2).
+Proof. Let λ = rank T and consider a primitive embedding T ֒→ Λ− . It follows from
+Lemma 3.13 that ℓ2 (q(T ⊥ )) = 12 − λ = rank T ⊥ and q(T ) is odd. By Lemma 3.11,
+there exists an odd lattice L with T ⊥ = L(−2). Let g be the genus of L.
+The discriminant form of T ⊥ is determined by the discriminant form of T according to Table 6. According to [23, Corollary 1.16.3], the genus of a lattice is
+determined by its signature, parity and discriminant bilinear form. Hence, each
+lattice L such that T ⊥ ∼
+= L(−2) belongs to the same genus g.
+Conversely, as Λ− is unique in its genus, each lattice L in g satisﬁes L(−2) ∼
+= T⊥
+−
+⊥
+for some embedding T ֒→ Λ , by Proposition 3.8. Since T always contains a
+vector of square −2, each lattice L in g contains a vector of square 1, i.e., g is
+idoneal.
+
+Proof of Theorem 1.10. By Theorem 1.4, there exists only ﬁnitely many idoneal
+genera. Each idoneal genus g consists of ﬁnitely many isomorphim classes of lattices L. For each such lattice L, there exists ﬁnitely isomorphism classes of lattices T such that L(−2)⊥ ∼
+= T for some primititive embedding L(−2) ֒→ Λ− . By
+Proposition 3.15, we conclude that there exist ﬁnitely many co-idoneal lattices. 
+
+IDONEAL GENERA AND K3 SURFACES COVERING AN ENRIQUES SURFACE
+
+29
+
+Theorem 3.16. For all 2 ≤ λ ≤ 11, there exists an algorithm to compute the list
+of all co-idoneal lattices T of rank λ.
+Proof. Consider the following algorithm:
+Algorithm 4. Co-idoneal lattices
+Input: an integer λ with 2 ≤ λ ≤ 11
+Output: the list of all co-idoneal lattice halves of rank λ
+1: I ←− list of idoneal genera of rank n = 12 − λ
+2: H ←− ∅
+3: for all g ∈ I do
+4:
+L ←− a representative of g
+5:
+x ←− q(L(−2))
+6:
+if x is one of the suitable forms q(T ⊥ ) in Table 6 then
+7:
+y ←− quadratic form corresponding to q(T ) given by Table 6
+8:
+C ←− list of even lattices T of signature (2, λ − 2) and discriminant form
+y
+9:
+for all T ∈ C do
+10:
+T ′ ←− T (1/2)
+11:
+H ←− H ∪ {T ′ }
+12:
+end for
+13:
+end if
+14: end for
+15: return H
+The list I in line 1 is produced using Theorem 2.25. The algorithm is justiﬁed by
+Propositions 3.10 and 3.15. The fact that in line 10 we obtain an integral lattice is
+justiﬁed by Corollary 3.14.
+
+Example 3.17. We illustrate the algorithm from Theorem 3.16 for the case λ = 2.
+In line 1, the algorithm generates the list of all idoneal genera of rank 12−λ = 10.
+This list, available in the ﬁle idoneal.genera.txt [3], comprises exactly six genera,
+represented by the following lattices:
+L1 = E8 ⊕ 2[1],
+L4 = D9 ⊕ [1],
+
+L2 = E8 ⊕ [2] ⊕ [1],
+L5 = A3 ⊕ 7[1],
+
+L3 = A2 ⊕ 8[1],
+
+L6 = D8 ⊕ [2] ⊕ [1].
+
+Next, in line 5, the algorithm computes the quadratic forms xi = q(Li (−2)) for
+i = 1, . . . , 6, yielding:
+3
+x1 = 4u1 ⊕ 2w2,1
+,
+
+−1
+1
+3
+x3 = 3u1 ⊕ v1 ⊕ w2,1
+⊕ w2,1
+⊕ w3,1
+,
+
+1
+1
+x5 = 3u1 ⊕ v1 ⊕ w2,1
+⊕ w2,3
+,
+
+3
+7
+x2 = 4u1 ⊕ w2,1
+⊕ w2,2
+,
+
+3
+7
+x4 = 4u1 ⊕ w2,1
+⊕ w2,3
+,
+
+1
+1
+x6 = 2u1 ⊕ v1 ⊕ w2,1
+⊕ u2 ⊕ w2,2
+.
+
+Among these, only x1 , x2 , and x4 are of the form q(T ⊥ ) described in Table 6.
+Speciﬁcally, they take the form 4u1 ⊕ qi (−1) of case 2b . In line 7 of Algorithm 4,
+the corresponding forms yi are determined from the column q(T ) in Table 6. Thus,
+yi = qi and we have
+1
+y1 = 2w2,1
+,
+
+1
+1
+y2 = w2,1
+⊕ w2,2
+,
+
+1
+1
+y4 = w2,1
+⊕ w2,3
+.
+
+In line 8, the algorithm computes all even lattices of signature (2, 0) and discriminant forms y1 , y2 , y4 . Each lattice is unique in its genus, given by:
+T1 = 2[2],
+
+T2 = [2] ⊕ [4],
+
+T4 = [2] ⊕ [8].
+
+30
+
+SIMON BRANDHORST, SERKAN SONEL, AND DAVIDE CESARE VENIANI
+
+Thus, these are all co-idoneal lattices of rank λ = 2. Their halves are documented
+in the ﬁle half.co-idoneal.lat.txt [3]. In this way, we retrieve the original result
+of Sertöz [30].
+At the end of our case-by-case analysis, the following fact turns out to be true.
+Addendum 3.18. All co-idoneal lattices are unique in their genus.
+
+
+
+References
+[1]
+[2]
+
+[3]
+[4]
+
+[5]
+[6]
+[7]
+
+[8]
+
+[9]
+[10]
+
+[11]
+[12]
+[13]
+[14]
+[15]
+[16]
+[17]
+[18]
+
+[19]
+[20]
+
+D. Allcock, I. Gal, and A. Mark. “The Conway-Sloane calculus for 2-adic lattices”.
+In: Enseign. Math. 66.1-2 (2020), pp. 5–31. doi: 10.4171/LEM/66-1/2-2.
+W. Bosma, J. Cannon, and C. Playoust. “The Magma algebra system. I. The user
+language”. In: J. Symbolic Comput. 24.3-4 (1997). Computational algebra and number theory (London, 1993), pp. 235–265. doi: 10.1006/jsco.1996.0125.
+S. Brandhorst, S. Sonel, and D. C. Veniani. Data for "Idoneal genera and K3 surfaces
+covering an Enriques surface". Zenodo. Mar. 2020. doi: 10.5281/zenodo.10617125.
+S. Brandhorst and The Sage Development Team. Quadratic lattices and discriminant forms in SageMath. https://doc.sagemath.org/html/en/reference/modules/sage/modules/torsion_qua
+https://doc.sagemath.org/html/en/reference/modules/sage/modules/free_quadratic_module_integer_sym
+2017.
+S. Cho. “Group schemes and local densities of quadratic lattices in residue characteristic 2”. In: Compos. Math. 151.5 (2015), pp. 793–827. doi: 10.1112/S0010437X14007829.
+J. H. Conway and N. J. A. Sloane. Sphere packings, lattices and groups. Vol. 290.
+New York, NY, Springer, 1999, pp. lxxiv, 703. isbn: 0-387-98585-9.
+J. H. Conway and N. J. A. Sloane. “Low-dimensional lattices. IV. The mass formula”. In: Proc. Roy. Soc. London Ser. A 419.1857 (1988), pp. 259–286. url:
+https://www.jstor.org/stable/2398465.
+L. Euler. “Illustratio paradoxi circa progressionem numerorum idoneorum sive congruorum”. Latin. In: Nova Acta Academiae Scientarum Imperialis Petropolitinae 15
+(1806). Delivered to the St. Petersburg Academy April 20, 1778. English translation
+by Jordan Bell: arXiv:math/0507352 (2005), pp. 29–32.
+D. Festi and D. C. Veniani. “Enriques involutions on pencils of K3 surfaces”. In:
+Math. Nachr. 295.7 (2022), pp. 1312–1326. doi: doi.org/10.1002/mana.202100140.
+U. Fincke and M. Pohst. “Improved methods for calculating vectors of short length in
+a lattice, including a complexity analysis”. In: Math. Comp. 44.170 (1985), pp. 463–
+471. doi: 10.2307/2007966.
+J. Hanke and The Sage Development Team. Quadratic Forms in SageMath. https://doc.sagemath.org/html/en/
+2007.
+L. K. Hua. Introduction to number theory. Translated from the Chinese by Peter
+Shiu. Springer-Verlag, Berlin-New York, 1982, pp. xviii+572.
+F. Johansson. “Arb: efficient arbitrary-precision midpoint-radius interval arithmetic”.
+In: IEEE Transactions on Computers 66 (8 2017), pp. 1281–1292. doi: 10.1109/TC.2017.2690633.
+E. Kani. “Idoneal numbers and some generalizations”. In: Ann. Sci. Math. Québec
+35.2 (2011), pp. 197–227. url: https://www.labmath.uqam.ca/~annales/volumes/35-2/PDF/197-227.pdf.
+J. Keum. “Every algebraic Kummer surface is the K3-cover of an Enriques surface”.
+In: Nagoya Math. J. 118 (1990), pp. 99–110. doi: 10.1017/S0027763000003019.
+M. Kirschmer. “Definite quadratic and hermitian forms with small class number”.
+Habilitationsschrift. Aachen, Germany: RWTH Aachen University, 2016. url: http://www.math.rwth-aachen.de/
+M. Kneser. Quadratische Formen. German. Revised and edited in collaboration with
+Rudolf Scharlau. Springer-Verlag, Berlin, 2002, pp. viii+164. doi: 10.1007/978-3-642-56380-5.
+E. Landau. Handbuch der Lehre von der Verteilung der Primzahlen. 2 Bände. 2d
+ed, with an appendix by Paul T. Bateman. Chelsea Publishing Co., New York, 1953,
+xviii+pp. 1–564, ix+pp. 565–1001.
+K. Lee. “Which K3 surfaces with Picard number 19 cover an Enriques surface”. In:
+Bull. Korean Math. Soc. 49.1 (2012), pp. 213–222. doi: 10.4134/BKMS.2012.49.1.213.
+D. R. Morrison. “On K3 surfaces with large Picard number”. In: Invent. Math. 75.1
+(1984), pp. 105–121. doi: 10.1007/BF01403093.
+
+REFERENCES
+
+[21]
+[22]
+
+[23]
+[24]
+
+[25]
+[26]
+[27]
+
+[28]
+[29]
+[30]
+[31]
+
+[32]
+[33]
+[34]
+
+[35]
+
+31
+
+V. V. Nikulin. “On Kummer surfaces”. In: Math. USSR-Izv. 9.2 (1975), pp. 261–275.
+doi: 10.1070/IM1975v009n02ABEH001477.
+V. V. Nikulin. “Integer symmetric bilinear forms and some of their geometric applications”. Russian. In: Izv. Akad. Nauk SSSR Ser. Mat. 43.1 (1979), pp. 111–177.
+doi: 10.1070/IM1980v014n01ABEH001060.
+V. V. Nikulin. “Integral symmetric bilinear forms and some of their applications”. In:
+Math. USSR-Izv. 14.1 (1980), pp. 103–167. doi: 10.1070/IM1980v014n01ABEH001060.
+H. Ohashi. “Counting Enriques quotients of a K3 surface”. In: Res. Inst. Math. Sci.
+preprint 1609 (2007). www.kurims.kyoto-u.ac.jp/preprint/file/RIMS1609.pdf,
+pp. 1–6.
+H. Ohashi. “On the number of Enriques quotients of a K3 surface”. In: Publ. Res.
+Inst. Math. Sci. 43.1 (2007), pp. 181–200. url: https://www.kurims.kyoto-u.ac.jp/~prims/pdf/43-1/43-1-10.
+PARI/GP version 2.11.1. pari.math.u-bordeaux.fr/. The PARI Group. Univ.
+Bordeaux, 2018.
+W. Plesken and B. Souvignier. “Computing isometries of lattices”. In: J. Symbolic
+Comput. 24.3-4 (1997). Computational algebra and number theory (London, 1993),
+pp. 327–334. doi: 10.1006/jsco.1996.0130.
+W. A. Stein et al. Sage Mathematics Software (Version 9.0). www.sagemath.org.
+The Sage Development Team. 2020.
+R. Scharlau and B. Hemkemeier. “Classification of integral lattices with large class
+number”. In: Math. Comp. 67.222 (1998), pp. 737–749. doi: 10.1090/S0025-5718-98-00938-7.
+A. S. Sertöz. “Which singular K3 surfaces cover an Enriques surface”. In: Proc.
+Amer. Math. Soc. 133.1 (2005), pp. 43–50. doi: 10.1090/S0002-9939-04-07666-X.
+I. Shimada and D. C. Veniani. “Enriques involutions on singular K3 surfaces of small
+discriminants”. In: Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) 21 (2020), pp. 1667–
+1701. doi: 10.2422/2036-2145.201902\_004.
+N. J. A. Sloane. Euler’s idoneal numbers, Entry A000926 in The On-Line Encyclopedia of Integer Sequences. oeis.org/A000926. 2020.
+P. J. Weinberger. “Exponents of the class groups of complex quadratic fields”. In:
+Acta Arith. 22 (1973), pp. 117–124. doi: 10.4064/aa-22-2-117-124.
+E. T. Whittaker and G. N. Watson. A course of modern analysis—an introduction to
+the general theory of inﬁnite processes and of analytic functions with an account of
+the principal transcendental functions. Ed. by V. H. Moll. 5th ed. With a foreword
+by S. J. Patterson. Cambridge University Press, Cambridge, 2021, pp. lii+668.
+O. Yörük. Which algebraic K3 surfaces doubly cover an Enriques surface: a computational approach. http://repository.bilkent.edu.tr/handle/11693/50635. Master thesis, Bilkent University. 2019.
+
+(Simon Brandhorst) Fachrichtung Mathematik, Universität des Saarlandes, Campus
+E24, 66123 Saarbrücken, Germany
+Email address: brandhorst@math.uni-sb.de
+(Serkan Sonel) Matematik Bolümü, Bilkent Üniversitesi, 06800 Ankara, Turkey
+Email address: serkan.sonel@bilkent.edu.tr
+(Davide Cesare Veniani) Institut für Diskrete Strukturen und Symbolisches Rechnen,
+Universität Stuttgart, Pfaffenwaldring 57, 70569 Stuttgart, Germany
+Email address: davide.veniani@mathematik.uni-stuttgart.de
+
+

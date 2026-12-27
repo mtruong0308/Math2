@@ -1,0 +1,10 @@
+import Reduction
+
+#print axioms GoodHeight.logDeriv_bound_strip
+#print axioms GoodHeight.logDeriv_bound_of_good
+#print axioms GoodHeight.exists_good_height_seq
+#print axioms GoodHeight.tendsto_horizontal_plus_seq
+#print axioms GoodHeight.contourShiftMult_of_good_heights
+#print axioms GoodHeight.explicitFormula31Mult_unconditional
+#print axioms GoodHeight.explicitFormulaMult_unconditional
+#print axioms GoodHeight.explicitFormula31_of_simple_unconditional

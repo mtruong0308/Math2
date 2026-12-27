@@ -1,0 +1,503 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{lmodern}
+\usepackage{microtype}
+\setlist[itemize]{leftmargin=1.4em,itemsep=1pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=1pt,topsep=3pt}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ff}{\mathfrak D}
+\newcommand{\Sim}{\mathrm{S}}
+\newcommand{\Det}{\mathrm{det}}
+
+\title{\bfseries Spectral fractional worldsheets: exact determinants,\\ reflection positivity, and no-go obstructions\\ for the critical completion}
+\author{Swarm \texttt{smy45encj}, member \texttt{m4} (direction D4)\\[2pt]
+\small Repository of verified fractional-calculus results}
+\date{26 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the spectral fractional Polyakov model on a closed two-dimensional Euclidean worldsheet. For a real $D$-component embedding field $X$ the quadratic action is
+\[
+S_s[X;h]=\frac{\ell^{2s-2}}{4\pi\alpha'}\sum_{\mu=1}^D\langle A_h^{s/2}X^\mu,A_h^{s/2}X^\mu\rangle_{L^2(h)},
+\]
+where $A_h=-\Delta_h$ acts on the non-constant modes and $s>0$. We give a self-contained treatment of the exact fixed-metric and metric-dependent Gaussian theory, independently verifying the determinant identity $\Det'(\ell^{2s}A_h^s)=[\Det'(\ell^2A_h)]^s$, the flat-torus formula $\Det'(-\Delta_\tau)=4\pi^2\tau_2|\eta(\tau)|^4$ in our normalisation, the Weyl weight $c_{\mathrm{det}}=sD$ and the condition $sD=26$ that follows from ghost cancellation. The paper's new results are three obstructions. \emph{(i) Reflection positivity/unitarity:} the Euclidean fractional field is reflection positive if and only if $0<s\le 1$, in which case it reconstructs a nonlocal Wightman generalised free field of scaling dimension $\Delta_X=1-s$, with a positive K\"all\'en--Lehmann density and an explicit causal commutator; for every $s>1$ reflection positivity fails (explicit counterexample at $s=2$), and $\Delta_X<0$ violates the unitarity bound. \emph{(ii) No-go for the integer critical completion:} on the integer branch $D\in\{1,\dots,26\}$, $s=26/D$, $N=26-D$ spectators of Wu--La Nave (arXiv:2609.27873), every $D<26$ has $s>1$, so the distinguished $X$ sector is non-unitary and its correlators fail reflection positivity although for flat target the local $Y\!+\!\chi$ completion is a unitary $c=26$ free-boson CFT; on the reflection-positive branch $0<s<1$ one has $D_*=26/s>26$ and $N=(s-1)D_*<0$, so no finite spectator completion exists. The only point in the intersection is the ordinary string $(D,s,N)=(26,1,0)$. \emph{(iii) Classical Weyl obstruction:} for a spectral kinetic operator $f(-\Delta_h)$ acting on a Weyl-weight-zero scalar, classical invariance under constant Weyl rescalings forces $f(t)=ct$; for $f(t)=t^s$ one has $S_s[X;\lambda^2h]=\lambda^{2-2s}S_s[X;h]$ with a nonzero off-shell integrated trace for $s\ne1$. Thus the Weyl quotient used in the completion is a metric-dependent field redefinition, not a scalar Weyl symmetry of the $X$ action. For $0<s<1$ the generalised-free-field OPE contains no local weight-$(2,0)$ field, so $X$ has no local stress tensor or local Virasoro algebra. We include a primary-source prior-art audit and deterministic numerical checks.
+\end{abstract}
+
+\tableofcontents
+
+\section{Scope, conventions, and provenance}\label{sec:scope}
+
+\paragraph{Model and limitations.}
+We work with an explicitly defined Euclidean Gaussian model on a compact oriented Riemann surface $(\Sigma,h)$ without boundary.  The worldsheet scalar is the target coordinate $X=(X^1,\dots,X^D)$.  The fractional operator is the \emph{spectral} fractional Laplacian $A_h^s$; no claim is made that this is a physical replacement for QFT or string theory.  Our results distinguish exact theorems at fixed metric, exact statements about the zeta-regularised path integral over metrics (which is a formal but well-defined determinant line), and obstructions that need only the Gaussian covariance.
+
+\paragraph{Provenance.}
+Results marked \textup{[D]} are derived here.  Results marked \textup{[V]} have a deterministic numerical or symbolic check in \texttt{verify\_worldsheet.py} with output in \texttt{verification\_output.txt}.  Results marked \textup{[L]} are in the literature; the closest prior art is Wu--La Nave's spectral fractional bosonic string \cite{WuLaNave2026}.  We claim novelty only for what is explicitly listed as \textup{[D]} in \S\ref{sec:prior}; in particular, we do \emph{not} claim novelty for the determinant identity, the heat-kernel constant, the torus partition function, the Weyl weight $c_{\mathrm{det}}=sD$, or the condition $D_*=26/s$, all of which occur in \cite{WuLaNave2026} (some also in \cite{BasaLNPH2020}).  The present report independently re-derives and verifies them and uses them to prove the obstructions of \S\S\ref{sec:weyl}--\ref{sec:virasoro}.
+
+\paragraph{Conventions.}
+On a closed connected surface set $A_h=P_\perp(-\Delta_h)P_\perp$, where $-\Delta_h\ge0$ is the Laplace--Beltrami operator and $P_\perp$ removes the constants.  If $0=\lambda_0<\lambda_1\le\lambda_2\le\cdots$ are the eigenvalues of $-\Delta_h$, then
+\begin{equation}\label{eq:defAs}
+A_h^s f=\sum_{n\ge1}\lambda_n^s\langle \varphi_n,f\rangle_{L^2(h)}\varphi_n,\qquad
+S_s[X;h]=\frac{\ell^{2s-2}}{4\pi\alpha'}\sum_{\mu=1}^D\big\langle A_h^{s/2}X^\mu,A_h^{s/2}X^\mu\big\rangle_{L^2(h)},
+\end{equation}
+with real orthonormal eigenfunctions $\varphi_n$ and a reference length $\ell>0$.  The Euclidean field has covariance
+\begin{equation}\label{eq:cov}
+\langle X^\mu(\sigma)X^\nu(\sigma')\rangle
+=\frac{4\pi\alpha'}{2}\,\ell^{2-2s}\,\delta^{\mu\nu}\,A_h^{-s}(\sigma,\sigma')
+\end{equation}
+in the fixed-metric Gaussian measure (the factor $1/2$ follows from the quadratic action; it is irrelevant for positivity statements).  At $s=1$ this is the Euclidean Polyakov action $\frac1{4\pi\alpha'}\int\sqrt h\,h^{ab}\partial_aX\cdot\partial_bX$.
+
+For the flat torus we use coordinates $\sigma^1,\sigma^2\in[0,2\pi)$ and modulus $\tau=\tau_1+i\tau_2$ ($\tau_2>0$), with metric
+\begin{equation}\label{eq:torusmetric}
+\dd s^2=|\dd\sigma^1+\tau\,\dd\sigma^2|^2,\qquad
+\Area=(2\pi)^2\tau_2,\qquad
+\lambda_{m,n}=\frac{|m\tau+n|^2}{\tau_2^2},\quad (m,n)\ne(0,0).
+\end{equation}
+Constants $C$ below are $\tau$-independent or convention-dependent normalisations; ratios and exponents are exact.
+
+\section{Exact fixed-metric and determinant results}\label{sec:determinants}
+
+\subsection{Two-point function and scaling dimension}
+
+\begin{proposition}[Riesz kernel and dimension; \textup{[L, V]}]\label{prop:riesz}
+For $0<s<1$ the flat-space covariance of \eqref{eq:cov} is the locally integrable function
+\begin{equation}\label{eq:riesz}
+G_s(x):=\int_{\R^2}\frac{\dd^2p}{(2\pi)^2}\frac{e^{ip\cdot x}}{|p|^{2s}}
+=\frac{\Gamma(1-s)}{4^s\pi\,\Gamma(s)}\,|x|^{2s-2},\qquad x\ne0,
+\end{equation}
+and $G_1(x)=-\frac{1}{2\pi}\log|x|+$const.  For $1<s<2$ the same formula holds distributionally with a negative coefficient $c_s=\Gamma(1-s)/(4^s\pi\Gamma(s))<0$ (plus the usual contact-term continuation).  In all cases the field has scaling dimension
+\begin{equation}\label{eq:DeltaX}
+\Delta_X=1-s.
+\end{equation}
+Only $s=1$ gives a dimensionless coordinate $\Delta_X=0$; for $0<s<1$, $X$ is a nonlocal field of positive scaling dimension $\Delta_X\in(0,1)$, and for $s>1$, $\Delta_X<0$.
+\end{proposition}
+
+\begin{proof}
+\eqref{eq:riesz} is the standard Riesz potential Fourier transform (\cite[Eq.~(2.16)]{WuLaNave2026}; \cite[Sec.~2]{Lodhia2016}).  The short-distance power $|x|^{2s-2}=|x|^{-2(1-s)}$ fixes the scaling dimension $\Delta_X=1-s$ through $\langle X(x)X(0)\rangle\sim |x|^{-2\Delta_X}$.  The sign of $\Gamma(1-s)$ changes at $s=1$.
+\end{proof}
+
+\subsection{Spectral determinants and the metric-dependent intertwiner}
+
+\begin{proposition}[Determinant power identity; \textup{[L, D, V]}]\label{prop:detpower}
+Let $A_h$ be as above with eigenvalues $\lambda_n>0$ ($n\ge1$) on the non-constant modes.  The zeta functions satisfy $\zeta_{A_h^s}(z)=\zeta_{A_h}(sz)$, and therefore
+\begin{equation}\label{eq:detpower}
+\Det{}'(\ell^{2s}A_h^s)=\big[\Det{}'(\ell^2 A_h)\big]^s.
+\end{equation}
+Consequently, for a real $D$-component field, the fixed-metric non-zero-mode Gaussian integral is
+\begin{equation}\label{eq:Zsdet}
+Z_m^{(s)}[h]\ \propto\ \big[\Det{}'(\ell^2A_h)\big]^{-sD/2}
+\end{equation}
+up to metric-independent constants and a target zero-mode factor discussed below.  Equivalently, the linear map
+\begin{equation}\label{eq:intertwiner}
+Y=\mathcal I_h X,\qquad
+\mathcal I_h=P_0(h)+\ell^{s-1}A_h^{(s-1)/2}P_\perp(h),
+\qquad P_0(h)f=\frac1{\Area[h]}\int_\Sigma\sqrt h\,f
+\end{equation}
+is a bijection between the form domains of $X$ and of an ordinary $D$-component scalar $Y$, and satisfies $S_s[X;h]=S_1[Y;h]$ for every fixed $h$.
+\end{proposition}
+
+\begin{proof}
+Since $A_h^s$ has eigenvalues $\lambda_n^s$, $\zeta_{A_h^s}(z)=\sum_{n\ge1}\lambda_n^{-sz}=\zeta_{A_h}(sz)$.  Using \eqref{eq:defAs},
+\[
+\log\Det{}'(\ell^{2s}A_h^s)
+=-\left.\frac{\dd}{\dd z}\Big(\ell^{-2sz}\zeta_{A_h}(sz)\Big)\right|_{z=0}
+=-s\left.\frac{\dd}{\dd w}\Big(\ell^{-2w}\zeta_{A_h}(w)\Big)\right|_{w=0}
+=s\log\Det{}'(\ell^2A_h).
+\]
+Mode by mode, $\ell^{2s-2}\lambda_n^s X_n^2=\lambda_n Y_n^2$ with $Y_n=(\ell^2\lambda_n)^{(s-1)/2}X_n$, giving $S_s=S_1$.  The identity \eqref{eq:detpower} and the intertwiner are \cite[Eqs.~(3.4)--(3.10)]{WuLaNave2026} (fixed-metric version in \cite{BasaLNPH2020}).
+\end{proof}
+
+\subsection{Flat torus, modular invariance, and a caveat on ``spectra''}
+
+\begin{proposition}[Torus determinant and partition function; \textup{[L, D, V]}]\label{prop:torus}
+With the torus conventions \eqref{eq:torusmetric},
+\begin{equation}\label{eq:torush}
+\boxed{\ \Det{}'(-\Delta_\tau)=4\pi^2\tau_2\,|\eta(\tau)|^4\ }
+\end{equation}
+where $\eta(\tau)=q^{1/24}\prod_{n\ge1}(1-q^n)$, $q=e^{2\pi i\tau}$.  Hence, with a $\tau$-independent target zero-mode volume $\mathrm{Vol}_D$,
+\begin{equation}\label{eq:Ztorus}
+Z_s(\tau)=\mathrm{Vol}_D\,\big[\Det{}'(-\Delta_\tau)\big]^{-sD/2}
+=\mathrm{Vol}_D\,(4\pi^2\tau_2)^{-sD/2}|\eta(\tau)|^{-2sD},
+\end{equation}
+and
+\begin{equation}\label{eq:Zratio}
+Z_s(\tau)=\mathrm{Vol}_D^{\,1-s}\,\big(Z_1(\tau)\big)^s .
+\end{equation}
+The function $Z_s(\tau)$ is invariant under $\tau\mapsto\tau+1$ and $\tau\mapsto-1/\tau$ for every $s>0$, and equals (up to $\mathrm{Vol}_D$ normalisation) the standard free-boson torus partition function of effective central charge $c_{\mathrm{eff}}=sD$.  Its oscillator factor is
+\begin{equation}\label{eq:qprod}
+\prod_{n\ge1}(1-q^n)^{-sD}=\sum_{N\ge0}c_N q^N,\qquad
+c_1=sD,\quad
+c_N=\frac{sD}{N}\sum_{m=1}^N \sigma_1(m)c_{N-m},
+\end{equation}
+where $\sigma_1(m)=\sum_{d\mid m}d$.  For $sD\notin\Z_{\ge0}$ the coefficients $c_N$ are not all integers (e.g.\ $c_1=sD$).
+\end{proposition}
+
+\begin{proof}
+The eigenvalues are \eqref{eq:torusmetric}.  Both sides of \eqref{eq:torush} are modular invariant of the form $C\tau_2|\eta|^4$; the constant is fixed at $\tau=i$, where the lattice is the Gaussian integers, $\zeta(z)=\sum'_{m,n}(m^2+n^2)^{-z}=4\zeta_R(z)\beta(z)$ with $\beta(s)=L(s,\chi_4)$, and $\zeta(0)=-1$, $\zeta'(0)=-\log(4\pi^2|\eta(i)|^4)$ (see \S\ref{sec:checks}).  Equation \eqref{eq:Ztorus} follows from \eqref{eq:detpower}.  Under $\tau\mapsto-1/\tau$ one has $\tau_2\mapsto\tau_2/|\tau|^2$ and $|\eta(-1/\tau)|=|\tau|^{1/2}|\eta(\tau)|$, so $(\tau_2)^{-sD/2}|\eta|^{-2sD}$ is invariant; $\tau\mapsto\tau+1$ leaves $\tau_2$ and $|\eta|$ unchanged.  The recurrence for $c_N$ follows from $q(\log F)'=sD\sum_{m\ge1}\sigma_1(m)q^m$ for $F=\prod(1-q^n)^{-sD}$.
+\end{proof}
+
+\begin{remark}[The torus partition function does not determine a local spectrum]\label{rem:spectrum}
+For $sD=1$ (e.g.\ $s=\frac12$, $D=2$), $Z_s$ coincides with the torus partition function of one ordinary boson; for generic $sD\notin\Z_{\ge0}$ its $q$-expansion has non-integer coefficients.  Moreover, the OS reconstruction in \S\ref{sec:rp} shows that for $0<s<1$ the Lorentzian single-particle spectrum is a \emph{continuum} of masses $M\ge0$ with threshold $E\ge|p|$, not a tower of oscillators of energies $|p|^s$ or $n$.  Thus the integer powers of $q$ in \eqref{eq:qprod} are an artifact of zeta regularisation and do not by themselves define a positive-energy local CFT spectrum.  In particular, a putative ``fractional string spectrum'' cannot be read off from the torus determinant alone.
+\end{remark}
+
+\subsection{Heat kernel, sphere scaling, and the Weyl weight \texorpdfstring{$c_{\mathrm{det}}$}{c\_det}}
+
+\begin{proposition}[Heat kernel and anomaly coefficient; \textup{[L, D, V]}]\label{prop:anomaly}
+On a closed surface,
+\begin{equation}\label{eq:heattrace}
+\Tr{}' e^{-tA_h}=\frac{\Area[h]}{4\pi t}+\frac{\chi(\Sigma)}{6}-1+O(t),
+\qquad
+\zeta_{A_h}(0)=\frac{\chi(\Sigma)}6-1.
+\end{equation}
+On the round sphere of radius $R$, where $\chi(S^2)=2$, the eigenvalues are $l(l+1)/R^2$ with multiplicity $2l+1$ ($l\ge1$), and
+\begin{equation}\label{eq:S2scale}
+Z_s^{\mathrm{osc}}(R S^2):=\Det{}'((-\Delta_{S^2_R})^s)^{-D/2}
+\propto R^{-2sD/3}.
+\end{equation}
+In the normalisation in which one local scalar ($s=1,D=1$) has $c=1$ and the $bc$ ghost system has $c=-26$, the spectral fractional scalar contributes
+\begin{equation}\label{eq:cdet}
+c_{\mathrm{det}}=sD,
+\end{equation}
+and the Polyakov--Alvarez/Liouville coefficient of the fractional matter determinant plus ghosts is proportional to $sD-26$.
+\end{proposition}
+
+\begin{proof}
+The heat-kernel transport equation gives the local coefficient $R/6$ and \eqref{eq:heattrace} (\cite[Appendix B]{WuLaNave2026}); the two numerical constants $-2/3$ (for $S^2$) and $-1$ (for $T^2$) are checked in \S\ref{sec:checks}.  For the sphere, scaling $g\mapsto R^2 g$ gives $A_{R^2g}=R^{-2}A_g$, hence $\zeta_{A^s,R}(z)=\sum_l(2l+1)(l(l+1)/R^2)^{-sz}=R^{2sz}\zeta_{A^s}(z)$.  At $z=0$ one has $\zeta_{A^s}(0)=\zeta_A(0)=-2/3$, so
+\[
+\log Z_s^{\mathrm{osc}}(R S^2)=\frac D2\zeta_{A^s}'(0)+\text{const}
+= \frac D2\,\big(2s\log R\cdot (-2/3)\big)+\text{const}
+=-\frac{2sD}{3}\log R+\text{const}.
+\]
+With $c=1$ for $s=D=1$ this is $c_{\mathrm{det}}=sD$; the ghost cancellation condition is $sD-26=0$ as in \cite[Eqs.~(4.17), (5.8)--(5.9)]{WuLaNave2026}.
+\end{proof}
+
+\begin{remark}[Zero-mode conventions]\label{rem:zeromode}
+The target constant mode $x_0\in\R^D$ is not acted on by $A_h^s$.  With the $L^2(h)$-normalised constant mode $\varphi_0=\Area[h]^{-1/2}$, writing $X=x_0+\widetilde X$ and $\dd X_0=\Area[h]^{1/2}\dd x_0$ produces a factor $\Area[h]^{D/2}$ in the full measure (as in \cite[Eq.~(4.15)]{WuLaNave2026}).  This factor is independent of $s$, which is why \eqref{eq:Zratio} carries $\mathrm{Vol}_D^{1-s}$ rather than a naive $s$-th power of the full zero-mode normalisation.  On a fixed-area slice the area factor is constant; all our anomaly statements are stated for the primed determinant or for ratios, where this convention drops out.
+\end{remark}
+
+\section{Classical Weyl invariance: a spectral no-go}\label{sec:weyl}
+
+The Euclidean Polyakov action at $s=1$ is invariant under local Weyl rescalings $h\mapsto e^{2\sigma}h$ with $X$ a scalar of Weyl weight $0$.  The following theorem isolates what survives for a spectral kinetic operator.
+
+\begin{theorem}[Classical constant-Weyl classification; \textup{[D]}]\label{thm:weylclass}
+Let $\Sigma$ be a closed connected surface and let $f:(0,\infty)\to\R$ be a Borel function such that the spectral quadratic form
+$S_f[X;h]=\frac12\int_\Sigma \dd\mu_h\,X f(-\Delta_h)X$
+is defined on $X$ of Weyl weight $0$ (i.e.\ $X$ is held fixed under $h\mapsto\lambda^2 h$).  If $S_f$ is invariant under all constant Weyl rescalings $h\mapsto\lambda^2h$ ($\lambda>0$), then $f(t)=ct$ for some constant $c$ (possibly $c=0$).  Conversely, $f(t)=ct$ gives $S_f=\frac c2\int\sqrt h\,X(-\Delta_h)X$, which is invariant under all local Weyl rescalings in two dimensions (up to the conformal Laplacian normalisation).
+\end{theorem}
+
+\begin{proof}
+Take $\Sigma=S^2$ with radius $R$ and let $\varphi_l$ ($l\ge1$) be the eigenfunction of $-\Delta$ with eigenvalue $\mu_l=l(l+1)/R^2$.  Since $-\Delta_{\lambda^2 h}=\lambda^{-2}(-\Delta_h)$ on functions, spectral calculus gives
+\[
+S_f[\varphi_l;\lambda^2h]=\frac{\lambda^2}{2}\, f(\lambda^{-2}\mu_l)\int_{S^2}\dd\mu_h\,\varphi_l^2 .
+\]
+Invariance for every $\lambda>0$ and $l\ge1$ requires $\lambda^2 f(\lambda^{-2}\mu_l)=f(\mu_l)$.  For $l=1$, $\mu_1=2/R^2$ ranges over all of $(0,\infty)$ as $R$ varies; hence $\lambda^2 f(\lambda^{-2}t)=f(t)$ for all $\lambda,t>0$.  Putting $\lambda=\sqrt{t/u}$ gives $(t/u)f(u)=f(t)$, so $f(u)/u$ is constant.  The converse is immediate: for $f(t)=t^s$,
+\begin{equation}\label{eq:Sscale}
+S_s[X;\lambda^2 h]=\lambda^{2-2s}S_s[X;h]\qquad\text{for every constant }\lambda>0,
+\end{equation}
+which equals $1$ only for $s=1$.
+\end{proof}
+
+\begin{corollary}[Nonzero trace and constraint obstruction; \textup{[D]}]\label{cor:trace}
+For $s\ne1$, let $T_{ab}^{(s)}$ be the stress tensor defined by variation of $S_s$ with respect to $h^{ab}$.  In any normalisation with $\delta S_s=-\frac12\int\sqrt h\,T^{ab}\delta h_{ab}$ for a constant Weyl variation $\delta h_{ab}=2\sigma h_{ab}$,
+\begin{equation}\label{eq:integratedtrace}
+\int_\Sigma \dd\mu_h\,T^{a}{}_{a}^{(s)}
+=-2(1-s)S_s[X;h]\qquad\text{(off-shell identity)}.
+\end{equation}
+In particular, $\int T^a{}_a$ is not identically zero for $s\ne1$ on non-constant modes (choose $X=\varphi_n$: $S_s=\frac{\ell^{2s-2}}{4\pi\alpha'}\lambda_n^s>0$).  The would-be trace constraint $T^a{}_a=0$ at zero spatial momentum would force $S_s=0$, hence $X$ to be constant on a compact worldsheet.  For non-integer $s\ne1$, $\delta S_s/\delta h^{ab}$ contains powers $A_h^{s-1}$ and is a nonlocal pseudodifferential quadratic form; for integer $s\ge2$ the higher-derivative stress tensor is local but has the same nonzero integrated trace.  Thus the spectral fractional action has no local traceless stress tensor and no Weyl gauge symmetry for any $s\ne1$.
+\end{corollary}
+
+\begin{remark}[Field weight and scaling dimension]\label{rem:weight}
+If instead one allows a constant Weyl weight $w$ for $X$, i.e.\ $X\mapsto\lambda^wX$ under $h\mapsto\lambda^2h$, the same argument requires
+\begin{equation}\label{eq:fweight}
+f(t)=c\,t^{1+w}.
+\end{equation}
+For $f(t)=t^s$ this forces $w=s-1$, which is $-\Delta_X$ with $\Delta_X=1-s$ from \eqref{eq:DeltaX}; only $s=1$ has $w=0$, the usual dimensionless embedding coordinate.  For local (not merely constant) Weyl rescalings the spectral operator $(-\Delta_h)^s$ is not conformally covariant; the only natural conformally covariant alternative is the fractional GJMS operator $P_{2s}$ with
+$P_{2s}^{e^{2\sigma}h}=e^{-(1+s)\sigma}P_{2s}^h e^{(1-s)\sigma}$ in $d=2$ and field weight $w=s-1$ \cite{GrahamZworski2003,ChangGonzalez2011,GonzalezQing2012}.  On $S^2$, $P_{2s}$ has eigenvalues $\Gamma(l+1+s)/\Gamma(l+1-s)$ (vs.\ $[l(l+1)]^s$ for the spectral operator), so it is a \emph{different} operator; at $s=\frac12$ its eigenvalues are $l+\frac12$ and $\zeta_{P_{2s}}(0)=\frac1{12}$ (checked in \S\ref{sec:checks}), whereas the spectral operator has $\zeta(0)=-\frac23$ for every $s>0$.  Hence the GJMS route does not reproduce the spectral partition function or the $c_{\mathrm{det}}=sD$ computation, and it still has a nonzero field weight $w\ne0$ for $s\ne1$.
+\end{remark}
+
+\begin{remark}[What the Weyl quotient in \cite{WuLaNave2026} does]\label{rem:WLNweyl}
+Equation \eqref{eq:Sscale} is not in conflict with \cite{WuLaNave2026}: their Weyl action on $X$ is defined by conjugating the ordinary scalar action on $Y$ with the metric-dependent intertwiner,
+$X'=\mathcal I_{h'}^{-1}f^*(\mathcal I_hX)$ \cite[Eq.~(5.2)]{WuLaNave2026}.  For a constant Weyl factor $\lambda$, $\mathcal I_{\lambda^2h}=P_0+\lambda^{1-s}\mathcal I_hP_\perp$ and hence $\mathcal I_{\lambda^2h}^{-1}=P_0+\lambda^{s-1}\mathcal I_h^{-1}P_\perp$; therefore $X'=X_0+\lambda^{s-1}(X-X_0)$ (the target constant mode $X_0=P_0X$ is unchanged, while the non-constant sector has weight $w=s-1$ as in \eqref{eq:fweight}).  For non-constant $\sigma$, $X'$ is a nonlocal and metric-dependent transformation, not the standard local scalar Weyl action.  The anomaly $c_{\mathrm{det}}=sD$ is the Jacobian of this field-dependent change of variables; the condition $sD=26$ eliminates that determinant anomaly in the $Y$ frame.  It does not turn the fixed-$X$ spectral action into a Weyl-invariant local action, and it does not make $X$ a scalar of weight $0$.  On flat $\mathbb R^2$ the massless fractional Gaussian action still has global dilation/rotation symmetry and its two-point function is the standard conformally covariant form of a scalar of dimension $1-s$ \cite{Rajabpour2011}; the obstruction identified here is specifically local Weyl invariance on a curved worldsheet with $X$ of weight $0$.
+\end{remark}
+
+\section{Reflection positivity, K\"all\'en--Lehmann, and unitarity}\label{sec:rp}
+
+We now consider the Euclidean field on $\R^2$, or on the cylinder $\R\times S^1$ in the nonzero spatial-momentum sector (the massless spatial zero mode is IR-divergent at $p=0$; with a mass $m>0$ all spatial modes are included and the same threshold holds, cf.\ member m1, direction D2).  The covariance is $(-\Delta)^{-s}$ on the mean-zero/nonzero-momentum sector.  Reflection $\theta$ acts by $\theta(\tau,x)=(-\tau,x)$.  For a Gaussian measure, reflection positivity (RP) is the statement
+\begin{equation}\label{eq:RPdef}
+\langle f,\theta f\rangle_C:=\int f(z)\,C(z-\theta w)\,f(w)\,\dd z\,\dd w\ge0
+\qquad\text{for all real }f\text{ supported in }\tau>0.
+\end{equation}
+By translation invariance and Fourier decomposition in the spatial direction, \eqref{eq:RPdef} is equivalent to complete monotonicity of the temporal kernel $t\mapsto C_p(t)$ for every spatial momentum $p$ (Bernstein's theorem): $C_p(t)=\int_0^\infty e^{-tE}\dd\mu_p(E)$ with a finite positive measure $\mu_p$.
+
+\begin{theorem}[Reflection positivity threshold; \textup{[D, V]}]\label{thm:RP}
+For the spectral fractional covariance $(-\Delta)^{-s}$ on $\R^2$, or on $\R\times S^1$ in the nonzero spatial-momentum sector (or all modes for a mass $m>0$), with $s>0$:
+\begin{enumerate}[label=(\roman*)]
+\item for $0<s\le1$ the Gaussian measure is reflection positive;
+\item for every $s>1$ reflection positivity fails.
+\end{enumerate}
+Equivalently, the K\"all\'en--Lehmann representation
+\begin{equation}\label{eq:KL}
+(p^2)^{-s}=\int_0^\infty\frac{\dd\mu(M^2)}{p^2+M^2}
+\end{equation}
+admits a positive measure $\mu\ge0$ if and only if $0<s\le1$.
+\end{theorem}
+
+\begin{remark}[Prior art for the scalar threshold]\label{rem:RPprior}
+The scalar reflection-positivity threshold $0<s\le1$ is not new as a standalone statement.  The positive range $s\le1$ for the fractional-power covariance $(|p|^2+m^2)^{-s}$ was proved by Albeverio--Gottschalk \cite{Albeverio2016}; the rational negative case $s=2$ (complex poles) is covered by Arici et al.\ \cite{Arici2018}; positive lattice reflection positivity for $0<s<1$ (with local $\phi^4$) is in Gubinelli--Hofmanov\'a \cite{Gubinelli2021}, with related fractional $\Phi^4_3$ results in \cite{Duch2023,Calcagni2021}.  In this swarm the same threshold is proved independently for the massive circle/lattice operator by member m1 (direction D2, \texttt{.ultramath/smy45encj/m1/report.pdf}).  Our proof below is self-contained for the massless cylinder and is used only as an input to the worldsheet no-go of \S\ref{sec:critical}.
+\end{remark}
+
+\begin{proof}
+For fixed spatial momentum $p>0$ let
+$C_p(t)=\int_\R\frac{\dd k}{2\pi}\frac{e^{ikt}}{(k^2+p^2)^s}$.
+For $0<s<1$ the elementary Stieltjes identity
+\begin{equation}\label{eq:stieltjes}
+(p^2+k^2)^{-s}=\frac{\sin\pi s}{\pi}\int_0^\infty
+\frac{(M^2)^{-s}}{p^2+k^2+M^2}\,\dd M^2
+\end{equation}
+(obtained by $M^2=(p^2+k^2)u$ and the beta integral $\int_0^\infty u^{-s}(1+u)^{-1}\dd u=\pi/\sin\pi s$) has a positive density $\rho_s(M^2)=\frac{\sin\pi s}{\pi}(M^2)^{-s}>0$.  Fourier transforming in $k$ with
+$\int_\R\frac{\dd k}{2\pi}\frac{e^{ikt}}{k^2+a^2}=\frac{e^{-|a t|}}{2|a|}$ and substituting $M^2=E^2-p^2$ gives
+\begin{equation}\label{eq:Cp}
+C_p(t)=\frac{\sin\pi s}{\pi}\int_{p}^{\infty}(E^2-p^2)^{-s}\,e^{-Et}\,\dd E,\qquad t>0,
+\end{equation}
+a Laplace transform of a positive density on $E\ge p$; hence $C_p$ is completely monotone and RP holds.  In the limit $s\uparrow1$, $(E^2-p^2)^{-s}\sin(\pi s)/\pi$ concentrates at $E=p$ and gives $C_p(t)=e^{-pt}/(2p)$, the massless local boson; hence RP holds at $s=1$ as well.
+
+Now suppose $s>1$, fix $p>0$, and assume RP.  Then $C_p(t)=\int_0^\infty e^{-tE}\dd\mu(E)$ with $\mu\ge0$ finite (since $C_p(0)=\int\frac{\dd k}{2\pi}(k^2+p^2)^{-s}<\infty$ for $s>\frac12$).  Fourier transforming $t$ (or using the Stieltjes transform of a Laplace mixture) gives
+\[
+W_p(k^2):=(k^2+p^2)^{-s}=\int_0^\infty\frac{2E}{E^2+k^2}\,\dd\mu(E)
+=\int_0^\infty\frac{\dd\nu(E)}{E^2+k^2},\qquad \dd\nu=2E\,\dd\mu\ge0.
+\]
+Then $k^2W_p(k^2)=\int_0^\infty\frac{k^2}{E^2+k^2}\dd\nu(E)$ is non-decreasing in $k^2$ and tends to $\nu([0,\infty])>0$ (or $+\infty$) as $k^2\to\infty$ by monotone convergence.  But $k^2W_p(k^2)=k^2(k^2+p^2)^{-s}\to0$ for $s>1$.  Contradiction.  The failed Stieltjes representation is the same as absence of a positive K\"all\'en--Lehmann measure in \eqref{eq:KL}: if such a positive $\mu$ existed, then $p^2(p^2)^{-s}$ would be non-decreasing in $p^2$ with a positive limit, again contradicting $p^{2-2s}\to0$ for $s>1$.
+\end{proof}
+
+\begin{corollary}[Explicit RP counterexample at $s=2$; \textup{[D, V]}]\label{cor:counterexample}
+In the spatial zero-momentum sector at $s=2$, the temporal kernel for $t>0$ is
+$C_0(t)=\int_\R\frac{\dd k}{2\pi}e^{ikt}k^{-4}=\frac{t^3}{12}$
+(as a distribution; terms supported at $t=0$ do not contribute for test functions supported in $(0,\infty)$).  Let
+\begin{equation}\label{eq:fexample}
+f(t)=1-t^2-t^3,\qquad 0\le t\le1,\quad f(t)=0\text{ otherwise}.
+\end{equation}
+Then $f$ is supported in $t>0$ and
+\begin{equation}\label{eq:negativeRP}
+\langle f,\theta f\rangle_C
+=\frac1{12}\int_0^1\!\!\int_0^1 f(t)f(s)(t+s)^3\,\dd t\,\dd s
+=-\frac{751}{151200}<0.
+\end{equation}
+Thus reflection positivity fails explicitly at $s=2$; by Theorem \ref{thm:RP} it fails for all $s>1$.  For $1<s<2$ the would-be K\"all\'en--Lehmann discontinuity on the cut has sign $\sin(\pi s)<0$ (e.g.\ $-1$ at $s=\frac32$), though the integral in \eqref{eq:stieltjes} diverges at $M^2=0$ and the monotonicity proof above is the clean argument.  For $s\ge2$ the sign $\sin(\pi s)$ can be positive again on some intervals (e.g.\ $s=5/2$), but Theorem \ref{thm:RP} rules out a positive measure for every $s>1$.
+\end{corollary}
+
+\begin{proposition}[Nonlocal Wightman field for $0<s<1$; \textup{[D, V]}]\label{prop:commutator}
+For $0<s<1$ the OS reconstruction of the reflection-positive Gaussian measure gives the nonlocal generalised free field of scaling dimension $\Delta_X=1-s$ with K\"all\'en--Lehmann density $\rho_s(M^2)=\frac{\sin\pi s}{\pi}(M^2)^{-s}\ge0$.  In the unit-normalised convention $G_s(x)=\int\frac{\dd^2p}{(2\pi)^2}\frac{e^{ip\cdot x}}{|p|^{2s}}$, its Minkowski commutator is
+\begin{equation}\label{eq:commutator}
+[\phi(t,x),\phi(0)]
+=-\frac{i}{2}\left(\frac{2^{1-s}}{\Gamma(s)}\right)^{\!2}
+\operatorname{sgn}(t)\,\Theta(t^2-x^2)\,(t^2-x^2)^{s-1}.
+\end{equation}
+It vanishes at spacelike separation (microcausality), is supported inside the light cone with a power-law light-cone singularity, and passes to the massless local commutator $-\frac i2\operatorname{sgn}(t)\Theta(t^2-x^2)$ as $s\uparrow1$.  The energy spectrum in the spatial-momentum-$p$ sector is the continuum $E\in[|p|,\infty)$ with density $\frac{\sin\pi s}{\pi}(E^2-p^2)^{-s}$, with no isolated particle pole for $0<s<1$.
+\end{proposition}
+
+\begin{proof}
+The commutator follows from analytic continuation of \eqref{eq:riesz}, $W(t,x)=c_s[x^2-(t-i0)^2]^{s-1}$, or equivalently from the K\"all\'en--Lehmann representation and the massive Pauli--Jordan commutator $-\frac i2\operatorname{sgn}(t)\Theta(t^2-x^2)J_0(M\sqrt{t^2-x^2})$ together with the Weber--Schafheitlin integral
+\[
+\int_0^\infty (M^2)^{-s}J_0(Mr)\,\dd M^2
+=2^{2-2s}\frac{\Gamma(1-s)}{\Gamma(s)}\,r^{2s-2}
+\]
+(checked at $s=\frac12$ in \S\ref{sec:checks}).  Combining with $\rho_s$ gives
+$-\frac i2 \cdot 2^{2-2s}/\Gamma(s)^2\cdot\operatorname{sgn}\Theta\,(t^2-x^2)^{s-1}$, which is \eqref{eq:commutator}.  The limit $s\uparrow1$ and the light-cone exponent $2s-2=-2(1-s)$ follow directly; for $0<s<1$ this singularity is locally integrable in two dimensions since $2(1-s)<2$.  The continuum spectrum is read from \eqref{eq:Cp}.
+\end{proof}
+
+\begin{remark}[Relation to other fractional operators]\label{rem:otherfrac}
+The operator here is the \emph{Euclidean spectral} fractional Laplacian $(-\Delta_E)^s$ in two dimensions.  It is not the spatial-fractional Lorentzian Klein--Gordon operator of the repository report \cite{FQMRepo} (there the equation is $c^{-2}\psi_{tt}+\kappa_*^{2-\alpha}(-\Delta)^{{\alpha}/2}\psi+\mu^2\psi=0$, with modified dispersion and superluminal group velocities for small mass), nor the Lorentzian Riesz operator $(-\Box)^s$ of \cite{RelMechRepo,Marino2014,CalcagniRachwal2023}.  For $0<s<1$ the OS-reconstructed field above has the standard light cone and causal commutator; its nonlocality consists of a continuum of masses and the absence of a local equation of motion.  This is why reflection positivity is compatible with microcausality here, unlike naive real-time fractional evolution.  The complete-monotonicity threshold $0<s\le1$ is the same analytic fact as the transverse fractional-Maxwell kernel threshold found independently in this swarm (member m7, direction D3).
+\end{remark}
+
+\section{The critical dimension and no-go for the integer completion}\label{sec:critical}
+
+The determinant and anomaly statements of \S\ref{sec:determinants} give the condition
+\begin{equation}\label{eq:critdim}
+c_{\mathrm{det}}=sD,\qquad sD=26\quad\Longleftrightarrow\quad D_*=\frac{26}{s}
+\end{equation}
+in the same normalisation in which the ordinary bosonic string has $s=1,D=26$ \cite[Eqs.~(4.17), (5.8)--(5.9)]{WuLaNave2026}.  Wu and La Nave then observe that for integer $D\in\{1,\dots,26\}$ one can set
+\begin{equation}\label{eq:WLNcompletion}
+s=\frac{26}{D},\qquad N=(s-1)D=26-D\in\Z_{\ge0},
+\end{equation}
+and introduce $N$ decoupled ordinary bosons $\chi^I$.  On the fixed-area slice, the product of $D$ ordinary $Y$ bosons and $N$ ordinary $\chi$ bosons has total central charge $D+N=26$ and reproduces the fractional determinant:
+\begin{equation}\label{eq:WLNidentity}
+\left.\frac{Z_m^{(s)}[h]}{\mathrm{Vol}_D}\right|_{\rm FA}
+=\ff[h]^{-sD/2}\Big|_{sD=26}
+=\ff[h]^{-13}
+=\left.\frac{Z_Y[h]}{\mathrm{Vol}_D}\right|_{\rm FA}Z_\chi[h],
+\end{equation}
+where $\ff[h]=\Det'(\ell^2A_h)/(\Area[h]/\ell^2)$ and $\Area[h]/\ell^2=1$ on the slice.  This identity is algebraically correct; the following theorem describes what it can and cannot mean physically as a fractional string.
+
+\begin{theorem}[Dichotomy/no-go for a unitary spectral fractional bosonic string; \textup{[D]}]\label{thm:nogo}
+Consider the spectral fractional Polyakov model \eqref{eq:defAs} on a closed worldsheet with $s>0$ and $D\in\Z_{\ge1}$.
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{Reflection-positive branch $0<s\le1$.}  The $X$ field is reflection positive (Theorem \ref{thm:RP}), but at the critical point $D_*=26/s$ one has $D_*\ge26$; for $s<1$ one has $D_*>26$ and $N=(s-1)D_*=26-D_*<0$.  Hence no finite positive number of spectator bosons can complete the determinant.  The field has $\Delta_X=1-s\in(0,1)\ne0$ and, by Proposition \ref{prop:nolocalT} below, no local stress tensor or local Virasoro algebra.  The only integer point with $D_*\le26$ is $s=1,D_*=26,N=0$, the ordinary local bosonic string.
+\item \textbf{Integer critical branch of \cite{WuLaNave2026}.}  For every $D\in\{1,\dots,25\}$ one has $s=26/D>1$, so by Theorem \ref{thm:RP} the distinguished $X$ sector fails reflection positivity and $\Delta_X=1-s<0$ violates the unitarity bound; the $X$ correlators are not Osterwalder--Schrader positive.  For flat target, the local $Y+\chi$ completion is a unitary free-boson CFT of total central charge $26$ and is equivalent, in the $Y,\chi$ variables, to the standard $26$-boson string with $N=26-D$ free spectators (with $Y$-dependent backgrounds in the sigma-model extension).  It does not make $X$ a unitary embedding field: $X=\mathcal I_h^{-1}Y$ is a nonlocal smoothing operator for $s>1$, and its two-point function $c_s|x|^{2s-2}$ has $c_s<0$ for $1<s<2$ and no positive K\"all\'en--Lehmann measure for any $s>1$.
+\item \textbf{Intersection.}  The set of integer $D\in\{1,\dots,26\}$, $s=26/D$, for which the $X$ field is reflection positive and the spectator number $N=26-D$ is nonnegative consists of the single point
+\begin{equation}\label{eq:onlypoint}
+(D,s,N)=(26,1,0).
+\end{equation}
+Consequently, within this spectral construction, there is no nontrivial unitary nonlocal fractional bosonic string in the $X$ embedding sector; the only unitary critical completion is the ordinary $26$-dimensional local bosonic string.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (i) follows from $D_*=26/s>26$ for $0<s<1$, $N=(s-1)D_*<0$, Theorem \ref{thm:RP}, and Proposition \ref{prop:nolocalT}.  Part (ii): for $D<26$, $s=26/D>1$; apply Theorem \ref{thm:RP}.  The identity \eqref{eq:WLNidentity} is a fixed-area Gaussian determinant identity; it identifies the $Y+\chi$ local CFT partition function with the fractional determinant, but the field $X$ is not an element of the local stress-tensor algebra of $Y,\chi$ (Proposition \ref{prop:nolocalT}) and its correlators are not OS positive.  The sign $c_s<0$ for $1<s<2$ and the failure of \eqref{eq:KL} for all $s>1$ follow from Proposition \ref{prop:riesz} and Theorem \ref{thm:RP}.  Part (iii): if $D\in\{1,\dots,26\}$ then $s=26/D\ge1$; reflection positivity requires $s\le1$ by Theorem \ref{thm:RP}, so $s=1$ and $D=26$.
+\end{proof}
+
+\begin{remark}[The completion is a reparametrisation of the standard string, not a new critical dimension]\label{rem:reduction}
+In the $Y,\chi$ frame the matter theory has $26$ local bosons, stress tensor $T_m=T_Y+T_\chi$ with $c_m=D+N=26$, nilpotent BRST charge, and standard Koba--Nielsen amplitudes built from $Y$; the target is effectively $26$-dimensional (the $N$ spectators are free).  The ``critical dimension'' equation $sD=26$ is exactly the bookkeeping $D+(s-1)D=26$, i.e.\ counting the local bosons required for a $c=26$ CFT.  The parameter $s$ survives only in the nonlocal map $X=\mathcal I_h^{-1}Y$ and in the anomalous dimension of the composite $X$; it is not a new string critical dimension.  Any attempt to keep only $D<26$ target coordinates and drop the spectators fails the local anomaly cancellation (and, if inserted with negative multiplicity for $s<1$, violates reflection positivity).  What remains is a legitimate nonlocal Gaussian \emph{observable sector} inside the ordinary $26$-boson string, not a unitary fractional string theory with $X$ as its fundamental embedding.
+\end{remark}
+
+\begin{remark}[A possible objection and its answer]\label{rem:objection}
+One may object that in the completion $X$ was never claimed to be a local field: it is a nonlocal composite of $Y$, and nonlocal operators in a unitary CFT are not required to have OS-positive Euclidean correlators.  That is correct, and is precisely the point: the unitary Osterwalder--Schrader theory is generated by the local $Y,\chi$ fields, not by $X$.  If the defining embedding coordinates of the string are $X$, their correlators violate reflection positivity for $s>1$ and the Lorentzian reconstruction is not a positive-metric theory; if instead the defining coordinates are $Y,\chi$, the theory is the standard local $26$-boson string.  In neither reading is there a new unitary fractional string.
+\end{remark}
+
+\section{No local stress tensor or Virasoro algebra in the \texorpdfstring{$X$}{X} sector}\label{sec:virasoro}
+
+\begin{proposition}[Absence of a local weight-$(2,0)$ field for $0<s<1$; \textup{[D]}]\label{prop:nolocalT}
+Let $0<s<1$ and consider the 2D Euclidean generalised free field $X$ of Proposition \ref{prop:riesz}, with conformal weights
+$h_X=\bar h_X=\Delta_X/2=(1-s)/2>0$.  In the local operator algebra generated by $X$ and its derivatives (Wick polynomials with the Gaussian contraction), every nonzero composite has weights
+\begin{equation}\label{eq:weights}
+(h,\bar h)=\left(\frac{K\Delta_X}{2}+n,\ \frac{K\Delta_X}{2}+m\right),\qquad K\in\Z_{\ge1},\quad n,m\in\Z_{\ge0},
+\end{equation}
+where $K$ is the number of $X$ factors and $n,m$ count holomorphic and antiholomorphic derivatives.  In particular there is no local field of weight $(2,0)$ (nor a local stress tensor) and hence no local Virasoro algebra generated by modes of such a field: any local 2D CFT stress tensor $T$ of weight $(2,0)$ has a nonzero Ward three-point function $\langle TXX\rangle$ and would have to appear in the local operator algebra, but $(2,0)$ requires $\bar h=K\Delta_X/2+m=0$, impossible for $K\ge1$, $\Delta_X>0$ and $m\ge0$.  At $s=1$ one has $\Delta_X=0$, $X$ is the logarithmic Gaussian field rather than a primary, and $T(z)=-\frac12{:}(\partial X)^2{:}$ of weight $(2,0)$ exists.
+\end{proposition}
+
+\begin{proof}
+For a generalised free Gaussian field, Wick's theorem writes every local Wick polynomial as a normal-ordered product $:\prod_{j=1}^K\partial^{a_j}\bar\partial^{b_j}X{:}$ with $a_j,b_j\ge0$, plus the identity.  The weights add: $h=K\Delta_X/2+\sum_j a_j=\frac{K\Delta_X}{2}+n$ with $n\ge0$, and similarly $\bar h=K\Delta_X/2+m$, which is \eqref{eq:weights}.  The stress tensor of a 2D CFT is a quasiprimary of weight $(2,0)$; by the conformal Ward identity $\langle T(z)X(w,\bar w)X(0)\rangle\ne0$ when $h_X\ne0$, so $T$ would have to belong to the local Wick algebra.  But $\bar h=K\Delta_X/2+m>0$ for every nonzero Wick monomial when $\Delta_X>0$, so $(2,0)$ is absent.  At $s=1$, $\Delta_X=0$ and the ordinary free-boson construction applies.
+\end{proof}
+
+\begin{remark}[Classical versus quantum stress tensor]\label{rem:stressclassical}
+For non-integer $s\ne1$, Corollary \ref{cor:trace} already shows that the classical metric-variation stress tensor is a nonlocal pseudodifferential bilinear (with kernel $A_h^{s-1}$) and has nonzero integrated trace.  For $s=2$ the action is the local higher-derivative Polyakov bi-Laplacian $\int X(-\Delta)^2X$ and a local stress tensor exists, but the field has $\Delta_X=-1$, fails reflection positivity, and the trace is still proportional to $S_2$ off-shell; this is not a unitary CFT stress tensor.  Thus with Theorem \ref{thm:RP} and Proposition \ref{prop:nolocalT} the absence of a local Virasoro algebra in the unitary range $0<s<1$ has both a classical and a quantum proof.
+\end{remark}
+
+\begin{remark}[Relation to fractional Virasoro literature]\label{rem:fracvir}
+La Nave and Phillips construct a fractional Witt/Virasoro algebra whose central extension has a state-dependent central charge \cite{LaNavePhillips2019}; Basa--La Nave--Phillips show that the free Gaussian fixed point with fractional-Laplacian kinetic term does not fit their local operator-valued criterion \cite{BasaLNPH2023}.  Proposition \ref{prop:nolocalT} is an independent 2D scalar proof of this phenomenon: for $0<s<1$ the operator weights $\Delta_X+n,\Delta_X+m$ never reach a local $(2,0)$ stress tensor.  In the Wu--La Nave completion the stress tensor $T_Y+T_\chi$ exists, but it is built from the local bosons $Y,\chi$, not from $X$.  A string BRST operator requires a local $c=26$ algebra, which is exactly what the $Y+\chi$ frame supplies and what the $X$ frame lacks.
+\end{remark}
+
+\section{Prior-art audit and status}\label{sec:prior}
+
+\paragraph{Search scope.}
+We checked the repository's fractional-calculus volumes and arXiv/DOI records up to 26 December 2026, including arXiv API queries for ``fractional worldsheet'', ``fractional Polyakov'', ``spectral fractional bosonic strings'', ``fractional Laplacian'' with ``partition function'', ``determinant'', ``unitarity'', ``Weyl anomaly'', ``reflection positivity'', ``fractional Gaussian field'', ``fractional Klein--Gordon'', ``fractional Dirac'', ``nonlocal string field theory'', ``p-adic string'', and ``fractional conformal Laplacian''.  DOI metadata and journal references below were verified against arXiv/Crossref where accessible.
+
+\begin{table}[htbp]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{0.29\linewidth}p{0.34\linewidth}p{0.29\linewidth}}
+\toprule
+Item & Status / source & Relation to this report\\
+\midrule
+Spectral $A_h^s$ on closed worldsheet; metric-dependent intertwiner $\mathcal I_h$; $\Det'(\ell^{2s}A_h^s)=[\Det'(\ell^2A_h)]^s$; $c_{\mathrm{det}}=sD$; $D_*=26/s$; integer completion $s=26/D$, $N=26-D$ & \textbf{Known}: Wu--La Nave, arXiv:2609.27873 (2026) \cite{WuLaNave2026}, Secs.~2--7 and Apps.~B,D; fixed-metric equivalence also Basa--La Nave--Phillips PRD 101 (2020) \cite{BasaLNPH2020} & Independently re-derived and verified here (\S\ref{sec:determinants}); not claimed as new\\
+Positive K\"all\'en--Lehmann representation for $0<s<1$ & \textbf{Known}: \cite[App.~A.4]{WuLaNave2026}; fractional Gaussian fields \cite{Lodhia2016} & Used here; self-contained proof and worldsheet application\\
+Scalar reflection-positivity threshold $0<s\le1$ & \textbf{Known}: Albeverio--Gottschalk \cite{Albeverio2016}; Arici et al.\ \cite{Arici2018} ($s=2$ rational); Gubinelli--Hofmanov\'a \cite{Gubinelli2021} (lattice); independently member m1 (D2) & Cited; our contribution is the worldsheet no-go Theorem \ref{thm:nogo}, not the threshold\\
+Fractional Virasoro / nonlocal CFT; free fractional Gaussian fixed point not fitting local Virasoro & \textbf{Known}: La Nave--Phillips \cite{LaNavePhillips2019}; Basa--La Nave--Phillips \cite{BasaLNPH2023} & Consistent with Proposition \ref{prop:nolocalT}; independent OPE proof and worldsheet BRST consequence\\
+Classical Weyl invariance classification of spectral $f(-\Delta_h)$; $S_s[\lambda^2h]=\lambda^{2-2s}S_s$; nonzero integrated trace & \textbf{New here} \textup{[D]} (not found in \cite{WuLaNave2026,DiazGiusti2018}) & \S\ref{sec:weyl}; distinguishes the metric-dependent conjugation from a scalar Weyl symmetry\\
+Reflection-positivity no-go for $s>1$; no-go theorem for the integer completion; only $(D,s,N)=(26,1,0)$; reduction to standard $26$-boson string & \textbf{New here} \textup{[D]} & \S\S\ref{sec:rp}--\ref{sec:critical}\\
+Fractional bosonic strings with Riemann--Liouville time measure in the Polyakov action; fractional Virasoro operators of all orders & \textbf{Different model}: Diaz--Giusti J.\ Math.\ Phys.\ 59 (2018) \cite{DiazGiusti2018}; Diaz arXiv:2009.11316 \cite{Diaz2020} & Time-fractional measure $(\tau-\tau')^{\alpha-1}/\Gamma(\alpha)$, not $(-\Delta_h)^s$; breaks $\tau$-diffeomorphism; classical/Witt level, no quantum anomaly/critical dimension\\
+``Fractional superstring'' (critical dimensions 4 and 6; fractional spin currents) & \textbf{Name collision only}: Argyres--Dienes PRL 71 (1993) \cite{ArgyresDienes1993}; Dienes NPB 413 (1994) \cite{Dienes1994} & Worldsheet fractional-spin/parafermion constructions, no fractional calculus operator\\
+p-adic string; nonlocal string field theory & \textbf{Different nonlocality}: Brekke--Freund--Olson--Witten NPB 302 (1988) \cite{Brekke1988}; Freund arXiv:1711.00523 \cite{Freund2017}; Aharony--Berkooz--Silverstein JHEP 0108 (2001) 006 \cite{Aharony2001} (multitrace/AdS) & Non-Archimedean/entire kinetic functions, multitrace deformations or exponential SFT nonlocality; no branch-cut homogeneous $(-\Delta)^s$ operator\\
+Lorentzian fractional $\Box^s$ / fractional QED; Caffarelli--Silvestre quantisation & \textbf{Different operator/signature}: Marino et al.\ PRD 90 (2014) \cite{Marino2014}; Calcagni--Rachwa\l{} JCAP 09 (2023) \cite{CalcagniRachwal2023}; Frassino--Panella PRD 100 (2019) \cite{FrassinoPanella2019} & Lorentzian fractional d'Alembertian or boundary extension; not Euclidean 2D spectral worldsheet. For $0<s<1$ our OS field is causal and has standard light cone\\
+Conformal fractional Laplacian $P_{2s}$ (GJMS/scattering) & \textbf{Known}: Graham--Zworski \cite{GrahamZworski2003}; Chang--Gonz\'alez \cite{ChangGonzalez2011}; Gonz\'alez--Qing \cite{GonzalezQing2012} & Conformally covariant but different spectrum and field weight $s-1$; remark in \S\ref{sec:weyl}\\
+Rigorous probabilistic 2D string measure (Polyakov) & \textbf{Different framework}: Guillarmou--Rhodes--Vargas \cite{Guillarmou2019} & Uses local GFF/Liouville; fractional spectral model does not satisfy local Weyl/Liouville structure\\
+Repository fractional QM and relativistic mechanics & \textbf{Existing}: \cite{FQMRepo,RelMechRepo} & Fractional KG (space-fractional Lorentzian), L\'evy/Feynman--Kac, Riesz distributions; no worldsheet/string or reflection-positivity theorem (reflection positivity explicitly listed open in \cite{RelMechRepo}); no duplication\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What is new here, precisely.}
+To our knowledge, relative to \cite{WuLaNave2026} and the sources checked, the following are new:
+(i) the classical constant-Weyl classification Theorem \ref{thm:weylclass}, Corollary \ref{cor:trace} and its consequence that the Weyl action used in the 2026 completion is a metric-dependent field redefinition;
+(ii) the no-go dichotomy Theorem \ref{thm:nogo} for the integer critical completion and its reduction to the ordinary $26$-boson string;
+(iii) the OPE proof Proposition \ref{prop:nolocalT} that $X$ has no local weight-$(2,0)$ field for $0<s<1$;
+(iv) the deterministic independent verification of the determinant/heat-kernel/torus/KL identities documented in \S\ref{sec:checks}.
+The scalar reflection-positivity threshold $0<s\le1$ (Theorem \ref{thm:RP}) is established in the literature \cite{Albeverio2016,Arici2018,Gubinelli2021} and independently in this swarm (m1, direction D2); our self-contained proof, the explicit counterexample \eqref{eq:negativeRP} and the commutator/spectrum formula of Proposition \ref{prop:commutator} are included to make the worldsheet no-go self-contained, not as a claim of priority for the threshold itself.  The determinant formula, $c_{\mathrm{det}}=sD$ and $D_*=26/s$ are prior results of \cite{WuLaNave2026}; our contribution there is confirmation, not novelty.
+
+\section{Open problems and viable directions}\label{sec:open}
+
+\begin{enumerate}
+\item \textbf{Nonlocal Euclidean QFT on a fixed flat worldsheet.}  For $0<s<1$ the fractional field is a genuine reflection-positive nonlocal Wightman generalised free field of dimension $1-s$ with a causal commutator and continuous spectrum (Theorem \ref{thm:RP}, Proposition \ref{prop:commutator}).  It is a well-defined nonlocal 2D QFT toy model; what is excluded is its interpretation as a unitary local CFT/string with a Weyl-invariant Polyakov action.
+\item \textbf{Interacting fractional worldsheets.}  Adding $X^4$ or a nonlinear sigma-model term raises nonlocal renormalisation.  One may ask whether any RG fixed point of the nonlocal 2D theory develops a local stress tensor or an emergent local Virasoro symmetry (the non-Gaussian fixed points mentioned in \cite{BasaLNPH2023}); no exact example is established here.
+\item \textbf{Conformal fractional (GJMS) worldsheet.}  The GJMS operator $P_{2s}$ restores local Weyl covariance classically with field weight $w=s-1$, but its spectrum, determinant and anomaly differ from the spectral operator (Remark \ref{rem:weight}); a separate critical-dimension analysis is open and may be constrained by unitarity $\Delta_X\ge0$ (which again requires $s\le1$).  This direction is being pursued separately in the swarm (direction D5).
+\item \textbf{Off-shell nonlocal stress tensor.}  Whether a conserved symmetric nonlocal stress tensor with a positive energy interpretation exists for $0<s<1$ outside the local-OPE framework is open; the flat-space generalised free field has a positive Hamiltonian after OS reconstruction, but its stress tensor is nonlocal.
+\item \textbf{Lattice/finite-mode checks and transfer matrices.}  The RP threshold can also be tested on finite spatial lattices and finite Fourier truncations; a companion swarm direction (D1) studies this.  Our explicit $s=2$ test function is a continuum counterexample; finite-dimensional analogues would be useful for numerical certification.
+\item \textbf{Comparison with p-adic/nonlocal SFT.}  Both p-adic/nonlocal SFT and our spectral fractional operator are nonlocal, but the former uses entire kinetic functions (exponential in $\Box$) while the latter has a branch point at $p^2=0$ and homogeneous scaling.  A precise map/equivalence between their partition functions or scattering amplitudes is not known; our results suggest that any such map must account for the branch-cut K\"all\'en--Lehmann continuum.
+\end{enumerate}
+
+\section{Computational verification}\label{sec:checks}
+
+All checks below are deterministic and reproducible with \texttt{python3 verify\_worldsheet.py} (uses \texttt{mpmath}, \texttt{sympy}, \texttt{numpy}); the complete output is in \texttt{verification\_output.txt}.  The script verifies:
+\begin{enumerate}
+\item At $\tau=i$, with $\zeta(z)=4\zeta_R(z)\beta(z)$ and the exact values $\zeta_R'(0)=-\frac12\log(2\pi)$, $\beta'(0)=\log\frac{\Gamma(1/4)}{2\Gamma(3/4)}$, one obtains $\Det'(-\Delta_i)=13.75037163604074565\ldots$ and $4\pi^2|\eta(i)|^4=13.75037163604074565\ldots$ (relative error $1.0\times10^{-46}$; full digits in \texttt{verification\_output.txt}).
+\item Heat-kernel constants: $\Tr'e^{-t(-\Delta_{S^2})}-1/t\to -2/3$ and $\Tr'e^{-t(-\Delta_{T^2_i})}-\pi/t\to-1$ as $t\to0$ (values at $t=10^{-2},10^{-3},10^{-4}$).
+\item Sphere scaling: the coefficient of $\log R$ in $\log Z_s^{\mathrm{osc}}(R S^2)$ equals $-\frac23 s$ per component (i.e.\ $c_{\mathrm{det}}=s$), for $s=\frac14,\frac12,\frac34,1$.
+\item K\"all\'en--Lehmann identity \eqref{eq:stieltjes} for $s=\frac14,\frac12,\frac34$ and $p^2=1,2,3$: numerical integrals agree with $(p^2)^{-s}$ to $<10^{-45}$; density sign $\sin(\pi s)$ is positive for $s\in(0,1)$ and negative for $s\in(1,2)$.
+\item Weber--Schafheitlin normalization at $s=\frac12$: $\int_0^\infty J_0(y)\dd y=1$, hence the commutator coefficient at $s=\frac12$ is $i/\pi$ (as in \eqref{eq:commutator}).
+\item Explicit RP counterexample: for $f(t)=1-t^2-t^3$ on $[0,1]$, $\int\!\!\int f(t)f(s)(t+s)^3\dd t\,\dd s=-751/12600$ and $\langle f,\theta f\rangle_C=-751/151200<0$.
+\item Classical Weyl scaling exponents $2-2s$ for $s=\frac12,1,\frac32,2$.
+\item Critical-dimension table: $D_*=26/s$, $N=26-D_*$; only $(D,s,N)=(26,1,0)$ is both reflection positive and has nonnegative integer spectators; $s=\frac12$ gives $D_*=52,N=-26$.
+\item $q$-expansion coefficients: for $sD=\frac12,\frac{13}{2}$ the coefficient of $q$ is non-integer ($\frac12,\frac{13}{2}$), while $sD=1$ gives $1,1,2,3,5$ (one boson) and $sD=26$ gives integers.
+\item GJMS $P_{2s}$ on $S^2$ at $s=\frac12$: eigenvalues $\Gamma(l+3/2)/\Gamma(l+1/2)=l+\frac12$, $\zeta_{P_{2s}}(0)=\frac1{12}$, contrasting with the spectral operator's $-\frac23$.
+\item Modular covariance of $F(\tau)=\tau_2^{-sD/2}|\eta(\tau)|^{-2sD}$ for three values of $\tau$ and $sD=\frac12,1,\frac{13}{2},26$ (errors $\le 10^{-44}$).
+\end{enumerate}
+
+\begin{thebibliography}{99}
+\bibitem{WuLaNave2026} T. Wu and G. La Nave, ``Spectral fractional bosonic strings: exact Polyakov measure and the critical dimension,'' arXiv:2609.27873 [hep-th] (2026). \url{https://arxiv.org/abs/2609.27873}
+\bibitem{BasaLNPH2023} B. Basa, G. La Nave and P. W. Phillips, ``Nonlocal conformal field theory,'' arXiv:2011.04662 [hep-th] (v5, 2023). \url{https://arxiv.org/abs/2011.04662}
+\bibitem{BasaLNPH2020} B. Basa, G. La Nave and P. W. Phillips, ``Classification of nonlocal actions: area versus volume entanglement entropy,'' Phys. Rev. D \textbf{101}, 106006 (2020), doi:\href{https://doi.org/10.1103/PhysRevD.101.106006}{10.1103/PhysRevD.101.106006}, arXiv:1907.09494.
+\bibitem{LaNavePhillips2019} G. La Nave and P. W. Phillips, ``Fractional Virasoro algebras,'' Adv. Theor. Math. Phys. \textbf{23}, 1631--1655 (2019), doi:\href{https://doi.org/10.4310/ATMP.2019.v23.n6.a5}{10.4310/ATMP.2019.v23.n6.a5}, arXiv:1704.05065.
+\bibitem{DiazGiusti2018} V. A. Diaz and A. Giusti, ``Fractional bosonic strings,'' J. Math. Phys. \textbf{59}, 033509 (2018), doi:\href{https://doi.org/10.1063/1.5021776}{10.1063/1.5021776}, arXiv:1710.09370.
+\bibitem{Diaz2020} V. A. Diaz, ``Virasoro algebra and asymptotic symmetries from fractional bosonic strings,'' arXiv:2009.11316 [hep-th] (2020). \url{https://arxiv.org/abs/2009.11316}
+\bibitem{ArgyresDienes1993} P. C. Argyres and K. R. Dienes, ``Central charge reduction and spacetime statistics in the fractional superstring,'' Phys. Rev. Lett. \textbf{71}, 819--822 (1993), doi:\href{https://doi.org/10.1103/PhysRevLett.71.819}{10.1103/PhysRevLett.71.819}, arXiv:hep-th/9305093.
+\bibitem{Dienes1994} K. R. Dienes, ``The worldsheet conformal field theory of the fractional superstring,'' Nucl. Phys. B \textbf{413}, 103--161 (1994), doi:\href{https://doi.org/10.1016/0550-3213(94)90616-5}{10.1016/0550-3213(94)90616-5}, arXiv:hep-th/9305094.
+\bibitem{Brekke1988} L. Brekke, P. G. O. Freund, M. Olson and E. Witten, ``Non-archimedean string dynamics,'' Nucl. Phys. B \textbf{302}, 365--402 (1988).
+\bibitem{Aharony2001} O. Aharony, M. Berkooz and E. Silverstein, ``Multiple-trace operators and non-local string theories,'' JHEP \textbf{08} (2001) 006, doi:\href{https://doi.org/10.1088/1126-6708/2001/08/006}{10.1088/1126-6708/2001/08/006}, arXiv:hep-th/0105309.
+\bibitem{Freund2017} P. G. O. Freund, ``p-adic strings then and now,'' arXiv:1711.00523 [hep-th] (2017). \url{https://arxiv.org/abs/1711.00523}
+\bibitem{Lodhia2016} A. Lodhia, S. Sheffield, X. Sun and S. S. Watson, ``Fractional Gaussian fields: a survey,'' Probab. Surv. \textbf{13}, 1--56 (2016), doi:\href{https://doi.org/10.1214/14-PS243}{10.1214/14-PS243}, arXiv:1407.5598.
+\bibitem{CaffarelliSilvestre2007} L. Caffarelli and L. Silvestre, ``An extension problem related to the fractional Laplacian,'' Comm. Partial Differential Equations \textbf{32}, 1245--1260 (2007), doi:\href{https://doi.org/10.1080/03605300600987306}{10.1080/03605300600987306}.
+\bibitem{FrassinoPanella2019} A. M. Frassino and O. Panella, ``Quantization of nonlocal fractional field theories via the extension problem,'' Phys. Rev. D \textbf{100}, 116008 (2019), doi:\href{https://doi.org/10.1103/PhysRevD.100.116008}{10.1103/PhysRevD.100.116008}, arXiv:1907.00733.
+\bibitem{Marino2014} E. C. Marino, L. O. Nascimento, V. S. Alves and C. Morais Smith, ``Unitarity of theories containing fractional powers of the d'Alembertian operator,'' Phys. Rev. D \textbf{90}, 105003 (2014), doi:\href{https://doi.org/10.1103/PhysRevD.90.105003}{10.1103/PhysRevD.90.105003}, arXiv:1408.1637.
+\bibitem{CalcagniRachwal2023} G. Calcagni and L. Rachwa\l{}, ``Ultraviolet-complete quantum field theories with fractional operators,'' JCAP \textbf{09} (2023) 003, doi:\href{https://doi.org/10.1088/1475-7516/2023/09/003}{10.1088/1475-7516/2023/09/003}, arXiv:2210.04914.
+\bibitem{Rajabpour2011} M. A. Rajabpour, ``Conformal symmetry in non-local field theories,'' JHEP \textbf{06} (2011) 076, doi:\href{https://doi.org/10.1007/JHEP06(2011)076}{10.1007/JHEP06(2011)076}, arXiv:1103.3625.
+\bibitem{Paulos2016} M. F. Paulos, S. Rychkov, B. C. van Rees and B. Zan, ``Conformal invariance in the long-range Ising model,'' Nucl. Phys. B \textbf{902}, 246--291 (2016), doi:\href{https://doi.org/10.1016/j.nuclphysb.2015.10.018}{10.1016/j.nuclphysb.2015.10.018}, arXiv:1509.00008.
+\bibitem{Albeverio2016} S. Albeverio and H. Gottschalk, ``Quantum fields obtained from convoluted generalized white noise never have positive metric,'' Lett. Math. Phys. \textbf{106}, 575--581 (2016), doi:\href{https://doi.org/10.1007/s11005-016-0817-y}{10.1007/s11005-016-0817-y}, arXiv:1506.01329.
+\bibitem{Arici2018} F. Arici, D. Becker, C. Ripken, F. Saueressig and W. D. van Suijlekom, ``Reflection positivity in higher derivative scalar theories,'' J. Math. Phys. \textbf{59}, 082302 (2018), doi:\href{https://doi.org/10.1063/1.5027231}{10.1063/1.5027231}, arXiv:1712.04308.
+\bibitem{Gubinelli2021} M. Gubinelli and M. Hofmanov\'a, ``A PDE construction of the Euclidean $\Phi^4_3$ quantum field theory,'' Comm. Math. Phys. \textbf{384}, 1--75 (2021), doi:\href{https://doi.org/10.1007/s00220-021-04022-0}{10.1007/s00220-021-04022-0}, arXiv:1810.01700.
+\bibitem{Duch2023} P. Duch, M. Gubinelli and P. Rinaldi, ``Parabolic stochastic quantisation of the fractional $\Phi^4_3$ model in the full subcritical regime,'' arXiv:2303.18112 (2023), doi:\href{https://doi.org/10.4171/JEMS/1816}{10.4171/JEMS/1816}.
+\bibitem{Calcagni2021} G. Calcagni, ``Quantum scalar field theories with fractional operators,'' Class. Quantum Grav. \textbf{38}, 165006 (2021), doi:\href{https://doi.org/10.1088/1361-6382/ac103c}{10.1088/1361-6382/ac103c}, arXiv:2102.03363.
+\bibitem{GrahamZworski2003} C. R. Graham and M. Zworski, ``Scattering matrix in conformal geometry,'' Invent. Math. \textbf{152}, 89--118 (2003), doi:\href{https://doi.org/10.1007/s00222-002-0268-1}{10.1007/s00222-002-0268-1}, arXiv:math/0109089.
+\bibitem{ChangGonzalez2011} S.-Y. A. Chang and M. del M. Gonz\'alez, ``Fractional Laplacian in conformal geometry,'' Adv. Math. \textbf{226}, 1410--1432 (2011), doi:\href{https://doi.org/10.1016/j.aim.2010.08.011}{10.1016/j.aim.2010.08.011}, arXiv:1003.0398.
+\bibitem{GonzalezQing2012} M. del M. Gonz\'alez and J. Qing, ``Fractional conformal Laplacians and fractional Yamabe problems,'' arXiv:1012.0579 [math.AP] (2010/2012). \url{https://arxiv.org/abs/1012.0579}
+\bibitem{Guillarmou2019} C. Guillarmou, R. Rhodes and V. Vargas, ``Polyakov's formulation of 2d bosonic string theory,'' Publ. Math. IHES \textbf{130} (2019), 111, doi:\href{https://doi.org/10.1007/s10240-019-00109-6}{10.1007/s10240-019-00109-6}.
+\bibitem{Polyakov1981} A. M. Polyakov, ``Quantum geometry of bosonic strings,'' Phys. Lett. B \textbf{103}, 207--210 (1981), doi:\href{https://doi.org/10.1016/0370-2693(81)90743-7}{10.1016/0370-2693(81)90743-7}.
+\bibitem{Polchinski1998} J. Polchinski, \emph{String Theory, Vol.~1: An Introduction to the Bosonic String}, Cambridge University Press (1998), doi:\href{https://doi.org/10.1017/CBO9780511816079}{10.1017/CBO9780511816079}.
+\bibitem{OS1973} K. Osterwalder and R. Schrader, ``Axioms for Euclidean Green's functions,'' Comm. Math. Phys. \textbf{31}, 83--112 (1973), doi:\href{https://doi.org/10.1007/BF01645738}{10.1007/BF01645738}.
+\bibitem{Vassilevich2003} D. V. Vassilevich, ``Heat kernel expansion: user's manual,'' Phys. Rept. \textbf{388}, 279--360 (2003), doi:\href{https://doi.org/10.1016/j.physrep.2003.09.002}{10.1016/j.physrep.2003.09.002}.
+\bibitem{Balakrishnan1960} A. V. Balakrishnan, ``Fractional powers of closed operators and the semigroups generated by them,'' Pacific J. Math. \textbf{10}, 419--437 (1960), doi:\href{https://doi.org/10.2140/pjm.1960.10.419}{10.2140/pjm.1960.10.419}.
+\bibitem{FQMRepo} Repository report, \texttt{results/fractional\_quantum\_mechanics\_findings.pdf} (source \texttt{.tex}), Parts II and IV: time-fractional Schrödinger no-go, L\'evy/Feynman--Kac, fractional Klein--Gordon wave operators (swarm \texttt{smy3ieoz7}).
+\bibitem{RelMechRepo} Repository report, \texttt{results/relativistic\_mechanics\_findings.pdf} (source \texttt{.tex}): Riesz distributions, fractional positive powers, and reflection-positivity open problem.
+\end{thebibliography}
+
+\end{document}

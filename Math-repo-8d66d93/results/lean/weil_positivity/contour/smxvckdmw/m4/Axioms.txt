@@ -1,0 +1,32 @@
+'WeilRefute.tendsto_norm_logDeriv_at_analytic_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeilRefute.analyticOrderAt_riemannZeta_ne_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeilRefute.tendsto_norm_logDeriv_riemannZeta_at_nontrivialZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeilRefute.false_of_pointwise_bound_above_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeilRefute.not_horizontalGrowthBoundStrip_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeilRefute.not_pointwise_poly_bound_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeilRefute.not_weilCSM_horizontalGrowthBound_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeilRefute.not_weilCSM_horizontalGrowthHalf_of_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeilAveraged.contourErrMult_re_eq_neg_hcorr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeilAveraged.exists_contourErrMult_approx_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeilAveraged.continuousOn_logDeriv_horizontal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeilAveraged.norm_horizontal_integral_le_integral_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeilAveraged.norm_hcorrHalf_le_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeilAveraged.countable_exceptionalHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeilAveraged.zeroSum_eventually_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeilAveraged.measurable_contourErrMult' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeilAveraged.slabL_eq_ofReal_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeilAveraged.ofReal_norm_contourErrMult_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeilAveraged.lintegral_contourErrMult_le_slab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeilAveraged.exists_small_norm_of_lintegral_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeilAveraged.tendsto_contourErrMult_of_localAverageLogDerivBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeilAveraged.contourShiftMult_of_localAverageLogDerivBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeilAveraged.explicitFormula31Mult_of_localAverageLogDerivBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'WeilAveraged.contourShiftReal_of_localAverageLogDerivBound_and_simple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

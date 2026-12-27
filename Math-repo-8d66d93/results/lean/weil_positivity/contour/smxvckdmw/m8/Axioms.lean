@@ -1,0 +1,14 @@
+import ZeroSumMain
+
+#print axioms WeilZeroSum.exists_mult_sum_bound
+#print axioms WeilZeroSum.summable_zeroMult_inv_norm_sq
+#print axioms WeilZeroSum.logDeriv_xi_eq_of_re_pos
+#print axioms WeilZeroSum.norm_digamma_le_of_quarter_le_re
+#print axioms WeilZeroSum.exists_tsum_bound
+#print axioms WeilZeroSum.exists_logDeriv_zeta_good_bound
+#print axioms WeilZeroSum.goodHeight_exists_ge
+#print axioms WeilZeroSum.goodSequenceBound_of_xiLogDerivSum
+#print axioms WeilZeroSum.contourShiftMult_of_goodSequenceBound
+#print axioms WeilZeroSum.contourShiftMult_of_xiLogDerivSum
+#print axioms WeilZeroSum.explicitFormula31Mult_of_xiLogDerivSum
+#print axioms WeilZeroSum.explicitFormula31_of_xiLogDerivSum_simple

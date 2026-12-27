@@ -1,0 +1,62 @@
+import CorrectedReduction
+import BallStripMult
+import CritLineDefect
+import Combined
+import FinalAssembly
+
+open WeilEF WeilContour
+
+#check @WeilMP.mellinPerron
+#check @WeilMP.explicitFormula31_of_zeroCounting_contour_crit
+#check @WeilBallStrip.ballStripAgreement_of_zeroCounting
+#check @WeilCritLineRe.critLineRePartial
+#check @WeilCritLineRe.tendsto_two_mul_critLineRePartial
+#check @WeilCritLineRe.ContourShiftReal
+#check @WeilCritLineRe.explicitFormula31_of_mellinPerron_contourReal_ballStrip
+#check @WeilCritLineRe.explicitFormula31_of_zeroCounting_contourReal
+#check @WeilCritLineRe.explicitFormula_of_zeroCounting_contourReal
+#check @WeilCritLineRe.SimpleNontrivialZeros
+#check @WeilCritLineRe.zeroMult
+#check @WeilCritLineRe.MultZeroCountingBound
+#check @WeilCritLineRe.BallStripAgreementMult
+#check @WeilCritLineRe.ballStripAgreementMult_of_multZeroCounting
+#check @WeilCritLineRe.ballStripAgreementMult_of_zeroCounting_of_simple
+#check @WeilCritLineRe.ContourShiftMult
+#check @WeilCritLineRe.contourShiftReal_of_mult
+#check @WeilCritLineRe.explicitFormula31_of_zeroCounting_contourMult_simple
+#check @WeilCritLineRe.explicitFormula_of_zeroCounting_contourMult_simple
+#check @WeilAudit.exists_Phi_ne_zero_critical_line
+#check @WeilAudit.not_integrable_critLine_of_critical_zero
+#check @WeilAudit.critLinePartial_eq_zero_of_critical_zero
+#check @WeilAudit.critLineIntegrable_imp_no_critical_zero
+
+#print axioms WeilMP.mellinPerron
+#print axioms WeilBallStrip.ballStripAgreement_of_zeroCounting
+#print axioms WeilCritLineRe.tendsto_two_mul_critLineRePartial
+#print axioms WeilCritLineRe.explicitFormula31_of_mellinPerron_contourReal_ballStrip
+#print axioms WeilCritLineRe.explicitFormula31_of_zeroCounting_contourReal
+#print axioms WeilCritLineRe.explicitFormula31_of_zeroCounting_contourMult_simple
+#print axioms WeilCritLineRe.contourShiftReal_of_mult
+#print axioms WeilCritLineRe.multZeroCountingBound_of_zeroCounting_of_simple
+#print axioms WeilCritLineRe.ballStripAgreementMult_of_multZeroCounting
+#print axioms WeilCritLineRe.ballStripAgreementMult_of_zeroCounting_of_simple
+#print axioms WeilAudit.critLineIntegrable_imp_no_critical_zero
+#print axioms WeilAudit.not_integrable_critLine_of_critical_zero
+#print axioms WeilAudit.critLinePartial_eq_zero_of_critical_zero
+
+#check @WeilCritLineRe.zeroCountingBound_unconditional
+#check @WeilCritLineRe.weilConvergence_unconditional
+#check @WeilCritLineRe.ballStripAgreement_unconditional
+#check @WeilCritLineRe.multZeroCountingBound_unconditional
+#check @WeilCritLineRe.ballStripAgreementMult_unconditional
+#check @WeilCritLineRe.explicitFormula31_of_contourReal
+#check @WeilCritLineRe.explicitFormula_of_contourReal
+#check @WeilCritLineRe.explicitFormula31_of_contourMult_simple
+#check @WeilCritLineRe.explicitFormula_of_contourMult_simple
+#print axioms WeilCritLineRe.zeroCountingBound_unconditional
+#print axioms WeilCritLineRe.weilConvergence_unconditional
+#print axioms WeilCritLineRe.ballStripAgreement_unconditional
+#print axioms WeilCritLineRe.multZeroCountingBound_unconditional
+#print axioms WeilCritLineRe.ballStripAgreementMult_unconditional
+#print axioms WeilCritLineRe.explicitFormula31_of_contourReal
+#print axioms WeilCritLineRe.explicitFormula31_of_contourMult_simple

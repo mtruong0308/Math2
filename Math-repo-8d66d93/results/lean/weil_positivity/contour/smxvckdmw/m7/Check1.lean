@@ -1,0 +1,8 @@
+import GoodHeight
+#print axioms WeilCritLineRe.contourShiftMult_of_goodHeightGrowthBound
+#print axioms WeilCritLineRe.explicitFormula31Mult_of_goodHeightGrowthBound
+#print axioms WeilCritLineRe.contourShiftReal_of_goodHeightGrowthBound_and_simple
+#print axioms WeilCritLineRe.explicitFormula31_of_goodHeightGrowthBound_simple
+#print axioms WeilCritLineRe.exists_goodHeight_near'
+#print axioms WeilCritLineRe.tendsto_zero_of_good_bound
+#print axioms WeilCritLineRe.contourErrMult_asymptotic_lipschitz

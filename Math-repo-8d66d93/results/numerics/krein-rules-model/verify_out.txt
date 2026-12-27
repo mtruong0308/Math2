@@ -1,0 +1,23 @@
+(I) additivity over a complete family:  sum_a <M_a v|eta|M_a v> = <v|eta|v>
+    SECTOR dim2              complete=True   identity on 30 exact vectors: True
+    P4 dim4                  complete=True   identity on 30 exact vectors: True
+    P4b dim4                 complete=True   identity on 30 exact vectors: True
+    rank-2/2-outcome dim4    complete=True   identity on 30 exact vectors: True
+
+(II) the compression  sum_a M_a :
+    a complete family that is NOT eta-orthogonal:  M1 = [[1,1],[0,0]], M2 = [[1,1/2],[1,3/2]]
+    complete = True    cross term M1^*eta M2 = ((1, 1/2), (1, 1/2))
+    <(M1+M2)v|eta|(M1+M2)v> = 9/2   sum_a <M_a v|eta|M_a v> = 3/4   equal = False
+    => the replacement of an unrecorded measurement by sum_a M_a needs eta-orthogonality,
+       which projectivity supplies; completeness alone does not.
+
+(III) signed identity  W_acc - W_post = - sum_{a not in Acc} w_a(L_post psi0)
+    E1  dim 2: threshold YES, equality NO          W_acc-W_post =           16/9   -sum_(a notin Acc) w_a =           16/9   equal = True
+    E2  dim 2: equality YES, threshold NO (negat   W_acc-W_post =              0   -sum_(a notin Acc) w_a =              0   equal = True
+    E3  dim 2: ratio-only YES, linear test NO (s   W_acc-W_post =              0   -sum_(a notin Acc) w_a =              0   equal = True
+    E4  dim 2: lambda=2 equality YES, equality N   W_acc-W_post =              1   -sum_(a notin Acc) w_a =              1   equal = True
+    E5  dim 2: zero test YES, equality NO, thres   W_acc-W_post =             -1   -sum_(a notin Acc) w_a =             -1   equal = True
+    E6  dim 2: one-sided YES, equality NO, thres   W_acc-W_post =           16/9   -sum_(a notin Acc) w_a =           16/9   equal = True
+    E7  dim 4: nontrivial equality, positive wei   W_acc-W_post =              0   -sum_(a notin Acc) w_a =              0   equal = True
+    E9  dim 4: threshold YES, equality NO, stron   W_acc-W_post =        -25/169   -sum_(a notin Acc) w_a =        -25/169   equal = True
+    E8  dim 4: threshold YES, equality NO, weigh   W_acc-W_post =         544/81   -sum_(a notin Acc) w_a =         544/81   equal = True

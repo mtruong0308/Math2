@@ -1,0 +1,735 @@
+\documentclass[9pt]{article}
+\usepackage[a4paper,landscape,margin=1.25cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{fancyhdr}
+\definecolor{hdr}{gray}{0.90}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\footnotesize Corpus census --- candidate-new items and others (434 reports, 27 Dec 2026)}
+\fancyhead[R]{\footnotesize page \thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.05}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Corpus census --- candidate-new items and others}\\[2pt]
+{\large 434 reports of 53 findings volumes, screened 27 December 2026}
+\end{center}
+
+\begingroup\footnotesize
+\vspace{2pt}
+\textbf{Totals over all 434 reports (15 funnel-audited reports are counted as zero, label \texttt{audited-funnel}).}
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+measure & count \\
+\midrule
+reports & 434 \\
+-- screened in this census & 419 \\
+-- already proofchecked in the two funnels (excluded) & 15 \\
+headline theorem-type items ($n_{\mathrm{items}}$) & 1,688 \\
+\textbf{candidate-new items} ($n_{\mathrm{new}}$) & \textbf{1,237} \\
+extensions / sharpened versions of known or archived results ($n_{\mathrm{ext}}$) & 328 \\
+classical / archived / restatements / audit ($n_{\mathrm{cls}}$) & 120 \\
+undecided ($n_{\mathrm{unc}}$) & 3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{How to read.} \emph{candidate-new} ($n_{\mathrm{new}}$) is a screening judgement from the report's title, abstract / ``Summary of results'' and headline Theorem/Proposition/Corollary statements: not classical textbook material, not quoted from the archive or another report, not a named known theorem. \emph{extensions} ($n_{\mathrm{ext}}$) are extensions or sharpened versions of known/archived results; \emph{classical} ($n_{\mathrm{cls}}$) are classical/archived/restatement/audit items; \emph{undecided} is $n_{\mathrm{unc}}$. No proof was checked and no literature search was run for this count; it is not a priority claim. Counts are per report and are not deduplicated across reports. Labels are per report: \texttt{strong-new}, \texttt{modest-new}, \texttt{extension-only}, \texttt{classical-audit}, \texttt{mixed}, \texttt{cannot-tell}, \texttt{audited-funnel}. The screeners recorded one headline per report; they did not enumerate every item --- the item-level basis is the \texttt{notes} column of \texttt{results/census/census\_all.tsv}.
+
+\vspace{2pt}
+\textbf{Batch totals (primary screen per batch).}
+
+\begin{center}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+batch & reports & screened & audited & $n_{\mathrm{items}}$ & $n_{\mathrm{new}}$ & $n_{\mathrm{ext}}$ & $n_{\mathrm{cls}}$ & $n_{\mathrm{unc}}$ \\
+\midrule
+
+B01 & 30 & 30 & 0 & 149 & 84 & 47 & 17 & 1 \\
+B02 & 31 & 31 & 0 & 149 & 114 & 17 & 18 & 0 \\
+B03 & 40 & 40 & 0 & 177 & 137 & 29 & 11 & 0 \\
+B04 & 40 & 39 & 1 & 139 & 108 & 20 & 11 & 0 \\
+B05 & 30 & 30 & 0 & 140 & 109 & 18 & 13 & 0 \\
+B06 & 32 & 27 & 5 & 94 & 54 & 25 & 15 & 0 \\
+B07 & 40 & 40 & 0 & 134 & 122 & 10 & 2 & 0 \\
+B08 & 37 & 37 & 0 & 172 & 136 & 28 & 8 & 0 \\
+B09 & 40 & 37 & 3 & 161 & 89 & 51 & 19 & 2 \\
+B10 & 36 & 32 & 4 & 120 & 67 & 52 & 1 & 0 \\
+B11 & 39 & 39 & 0 & 134 & 107 & 23 & 4 & 0 \\
+B12 & 39 & 37 & 2 & 119 & 110 & 8 & 1 & 0 \\
+\textbf{total} & \textbf{434} & \textbf{419} & \textbf{15} & \textbf{1,688} & \textbf{1,237} & \textbf{328} & \textbf{120} & \textbf{3} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Reports by label.}
+
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+label & strong-new & modest-new & extension-only & classical-audit & mixed & cannot-tell & audited-funnel \\
+\midrule
+reports & 160 & 165 & 36 & 1 & 57 & 0 & 15 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Screener spread.} Five batches were screened twice independently (B01, B04, B09, B10, B11; 185 reports). Replacing the primary screen by the second screen on all five raises the candidate-new total from 1,237 to 1,341; a blind recount of a 25-report B12 sample came out 14\,\% lower than its first screen. See \texttt{results/census/CENSUS.md} \S5.
+
+\endgroup
+\newpage
+\section*{Full listing: all 434 reports by batch}
+\footnotesize
+In each table: report = volume / swarm\_dir. The five count columns are $n_{\mathrm{items}}$, $n_{\mathrm{new}}$, $n_{\mathrm{ext}}$, $n_{\mathrm{cls}}$, $n_{\mathrm{unc}}$. Batch subtotal rows are shown in bold.
+
+\subsection*{Batch B01: 30 reports; totals 149 / 84 / 47 / 17 / 1 (items / new / ext / cls / unc)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{5.6cm}rrrrr>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{15.0cm}@{}}
+\toprule
+report (volume / swarm\_dir) & $n_{\mathrm{items}}$ & $n_{\mathrm{new}}$ & $n_{\mathrm{ext}}$ & $n_{\mathrm{cls}}$ & $n_{\mathrm{unc}}$ & label & headline \\
+\midrule
+\endfirsthead
+\toprule
+report (volume / swarm\_dir) & $n_{\mathrm{items}}$ & $n_{\mathrm{new}}$ & $n_{\mathrm{ext}}$ & $n_{\mathrm{cls}}$ & $n_{\mathrm{unc}}$ & label & headline \\
+\midrule
+\endhead
+\midrule \multicolumn{8}{r}{\footnotesize continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+adelic\_\allowbreak{}kk\_\allowbreak{}findings/swarm\_\allowbreak{}smxvgo1ze\_\allowbreak{}m1 & 6 & 4 & 0 & 1 & 1 & mixed & GL2 Eisenstein scattering gives an exact identity between abelian adelic and archimedean KK spectral zetas. \\
+adelic\_\allowbreak{}kk\_\allowbreak{}findings/swarm\_\allowbreak{}smxvgo1ze\_\allowbreak{}m2 & 5 & 4 & 1 & 0 & 0 & mixed & Local KK heat traces are p-adically analytic, while global adelic zetas and heat traces admit no p-adic interpolation. \\
+adelic\_\allowbreak{}kk\_\allowbreak{}findings/swarm\_\allowbreak{}smxvgo1ze\_\allowbreak{}m3 & 8 & 5 & 2 & 1 & 0 & mixed & No compact quotient of the canonical additive or multiplicative adele-class group carries both circle types. \\
+adelic\_\allowbreak{}kk\_\allowbreak{}findings/swarm\_\allowbreak{}smxvgo1ze\_\allowbreak{}m4 & 9 & 8 & 1 & 0 & 0 & mixed & Exact p-adic heat/jump/Green kernels and compact adelic products with super-polynomial small-time heat traces. \\
+adelic\_\allowbreak{}kk\_\allowbreak{}findings/swarm\_\allowbreak{}smxvgo1ze\_\allowbreak{}m6 & 7 & 7 & 0 & 0 & 0 & strong-new & Renormalized polynomial-dispersion KK products give exact zeta/L-value identities and sharp physical-half-plane obstructions. \\
+adelic\_\allowbreak{}kk\_\allowbreak{}findings/swarm\_\allowbreak{}smxvgo1ze\_\allowbreak{}m7 & 15 & 9 & 1 & 5 & 0 & mixed & Massive and finite-level KK determinants exhibit explicit tensor, gluing and cutoff multiplicative anomalies. \\
+adelic\_\allowbreak{}kk\_\allowbreak{}findings/swarm\_\allowbreak{}smxvgr9e1\_\allowbreak{}m1 & 6 & 6 & 0 & 0 & 0 & strong-new & Number-field additive KK Laplacians have trace-class heat operators but super-polynomial counting and totally divergent spectral zetas. \\
+adelic\_\allowbreak{}kk\_\allowbreak{}findings/swarm\_\allowbreak{}smxvgr9e1\_\allowbreak{}m2 & 6 & 3 & 2 & 1 & 0 & mixed & Genus factorization yields exact real-quadratic partial-zeta values and a self-dual rational Bernoulli quotient. \\
+adelic\_\allowbreak{}kk\_\allowbreak{}findings/swarm\_\allowbreak{}smxvgr9e1\_\allowbreak{}m3 & 10 & 5 & 3 & 2 & 0 & mixed & Imaginary-quadratic class-group theta identities give Dedekind values and determinant products; the coincidence fails for every other field. \\
+adelic\_\allowbreak{}kk\_\allowbreak{}findings/swarm\_\allowbreak{}smxvgr9e1\_\allowbreak{}m4 & 9 & 6 & 3 & 0 & 0 & mixed & Global units make the naive number-field conductor zeta false for every K≠Q and yield exact corrected evaluations. \\
+adelic\_\allowbreak{}kk\_\allowbreak{}findings/swarm\_\allowbreak{}smxvgr9e1\_\allowbreak{}m5 & 7 & 1 & 2 & 4 & 0 & mixed & A compact Shimura-curve spectral zeta cannot equal any finite linear combination of abelian adelic KK zetas. \\
+adelic\_\allowbreak{}kk\_\allowbreak{}findings/swarm\_\allowbreak{}smxvgr9e1\_\allowbreak{}m6 & 8 & 7 & 0 & 1 & 0 & mixed & Number-field KK and Dedekind values admit sharp p-adic defect valuations and no nonzero continuous corrective weight. \\
+adelic\_\allowbreak{}kk\_\allowbreak{}findings/swarm\_\allowbreak{}smxvgr9e1\_\allowbreak{}m7 & 8 & 3 & 3 & 2 & 0 & mixed & Global units and class groups obstruct naive Euler products for number-field multiplicative KK spectral zetas. \\
+adelic\_\allowbreak{}kk\_\allowbreak{}findings/swarm\_\allowbreak{}smxvgr9e1\_\allowbreak{}m8 & 4 & 3 & 1 & 0 & 0 & mixed & The two-factor idele-class KK zeta continues to Re s>1 with exact poles, counting law and no product/Euler formula. \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}vi/swarm\_\allowbreak{}smy5a3jpa\_\allowbreak{}m1 & 1 & 0 & 1 & 0 & 0 & extension-only & A general explicit rational polynomial completes the Barnes-grouped multiplicative-anomaly identity for fractional GJMS determinants. \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}vi/swarm\_\allowbreak{}smy5a3jpa\_\allowbreak{}m2 & 3 & 2 & 1 & 0 & 0 & mixed & Low-order fractional Eichler integrals have a rational-cusp reflection law but no scalar quantum-modular completion. \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}vi/swarm\_\allowbreak{}smy5a3jpa\_\allowbreak{}m3 & 2 & 0 & 2 & 0 & 0 & extension-only & At order 3 the partial-theta fractional q-integral has a (t/2)log t cusp term and no product/eta evaluation. \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}vi/swarm\_\allowbreak{}smy5a3jpa\_\allowbreak{}m4 & 1 & 1 & 0 & 0 & 0 & modest-new & Every zero of the order-3/2 Mittag–Leffler determinant E\_\allowbreak{}\{3/2,2\} is non-real. \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}vi/swarm\_\allowbreak{}smy5a3jpa\_\allowbreak{}m5 & 7 & 1 & 6 & 0 & 0 & mixed & Rational square-torus twists reduce to finite Hecke L-function combinations; most have no Euler product. \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}vi/swarm\_\allowbreak{}smy5a3jpa\_\allowbreak{}m6 & 3 & 1 & 2 & 0 & 0 & mixed & Off even moments, fractional theta moments admit no finite nonlinear almost-holomorphic scalar-inversion completion. \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}vi/swarm\_\allowbreak{}smy5a3jpa\_\allowbreak{}m7 & 2 & 0 & 2 & 0 & 0 & extension-only & The optimal p-adic Lipschitz exponent is floor(log\_\allowbreak{}p n), with a sharp universal modulus for every composite M. \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}vi/swarm\_\allowbreak{}smy5a3jpa\_\allowbreak{}m8 & 3 & 1 & 2 & 0 & 0 & mixed & Parity-twisted fractional Lambert series have an exact dilation law, Borel obstructions and a resonant Stokes jump. \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy550zgn\_\allowbreak{}m1 & 4 & 0 & 4 & 0 & 0 & extension-only & All-order large-radius laws give explicit higher-order coefficients for tempered and untempered fractional heat kernels. \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy550zgn\_\allowbreak{}m2 & 1 & 0 & 1 & 0 & 0 & extension-only & Exact Mittag–Leffler zero counts are proved on (4/3,71/50] and [36/25,3/2], leaving the middle gap open. \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy550zgn\_\allowbreak{}m3 & 3 & 0 & 3 & 0 & 0 & extension-only & Vanishing moments shift wave-kernel tail decay and the sharp absolute-moment threshold by N. \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy550zgn\_\allowbreak{}m4 & 1 & 0 & 1 & 0 & 0 & extension-only & The spectral-to-restricted torsion ratio is strictly monotone away from 0 and has exact supremum 8G/pi\^{}2. \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy550zgn\_\allowbreak{}m5 & 5 & 3 & 2 & 0 & 0 & mixed & Full small-time heat-kernel series on S1 include explicit antipodal, fixed-angle and origin coefficients. \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy550zgn\_\allowbreak{}m6 & 1 & 0 & 1 & 0 & 0 & extension-only & Focusing fractional cubic NLS plane waves are nonlinearly orbitally unstable in the one-unstable-pair window. \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy550zgn\_\allowbreak{}m7 & 1 & 1 & 0 & 0 & 0 & modest-new & One fixed linear-growth half-line obstacle and slope admit a continuum of fractional complementarity solutions. \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy550zgn\_\allowbreak{}m8 & 3 & 3 & 0 & 0 & 0 & strong-new & Boundary-singular half-Laplacian solutions have exact boundary laws and zero-extension regularity exactly below sigma=3/2-beta. \\
+\midrule \textbf{batch B01 total} & \textbf{149} & \textbf{84} & \textbf{47} & \textbf{17} & \textbf{1} & & \\
+\end{longtable}
+\normalsize
+\subsection*{Batch B02: 31 reports; totals 149 / 114 / 17 / 18 / 0 (items / new / ext / cls / unc)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{5.6cm}rrrrr>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{15.0cm}@{}}
+\toprule
+report (volume / swarm\_dir) & $n_{\mathrm{items}}$ & $n_{\mathrm{new}}$ & $n_{\mathrm{ext}}$ & $n_{\mathrm{cls}}$ & $n_{\mathrm{unc}}$ & label & headline \\
+\midrule
+\endfirsthead
+\toprule
+report (volume / swarm\_dir) & $n_{\mathrm{items}}$ & $n_{\mathrm{new}}$ & $n_{\mathrm{ext}}$ & $n_{\mathrm{cls}}$ & $n_{\mathrm{unc}}$ & label & headline \\
+\midrule
+\endhead
+\midrule \multicolumn{8}{r}{\footnotesize continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+padic\_\allowbreak{}kk\_\allowbreak{}findings/swarm\_\allowbreak{}smxvenfuf\_\allowbreak{}m1 & 2 & 2 & 0 & 0 & 0 & strong-new & Exact positive Volovich kernel and pure-point spectrum; discrete p-adic WDW spectrum with simple positive ground state. \\
+padic\_\allowbreak{}kk\_\allowbreak{}findings/swarm\_\allowbreak{}smxvenfuf\_\allowbreak{}m2 & 7 & 7 & 0 & 0 & 0 & strong-new & Compact p-adic circle: exact heat/zeta formulas, log-periodic Weyl law, and sharp interpolation obstruction. \\
+padic\_\allowbreak{}kk\_\allowbreak{}findings/swarm\_\allowbreak{}smxvenfuf\_\allowbreak{}m3 & 7 & 4 & 0 & 3 & 0 & mixed & Conductor-momentum zeta Z\_\allowbreak{}R=R\^{}(2s)(zeta(2s-1)/zeta(2s)\^{}2-1), with pole classification and t\^{}(-1) heat asymptotic. \\
+padic\_\allowbreak{}kk\_\allowbreak{}findings/swarm\_\allowbreak{}smxvenfuf\_\allowbreak{}m4 & 6 & 3 & 0 & 3 & 0 & mixed & Exact Igusa zeta for cusp x\^{}2+y\^{}3 and all odd p, plus compact-dual and global-trace obstructions. \\
+padic\_\allowbreak{}kk\_\allowbreak{}findings/swarm\_\allowbreak{}smxvenfuf\_\allowbreak{}m5 & 10 & 8 & 0 & 2 & 0 & mixed & Universal super-polynomial counting for positive additive adelic weights; spectral zeta and Mellin transform diverge everywhere. \\
+padic\_\allowbreak{}kk\_\allowbreak{}findings/swarm\_\allowbreak{}smxvenfuf\_\allowbreak{}m6 & 3 & 2 & 1 & 0 & 0 & mixed & Newton polygon of H\_\allowbreak{}l is one explicit ray, with exact radius, zero-freeness and a Kubota-Leopoldt obstruction. \\
+padic\_\allowbreak{}kk\_\allowbreak{}findings/swarm\_\allowbreak{}smxvenfuf\_\allowbreak{}m7 & 11 & 6 & 3 & 2 & 0 & mixed & No canonical Q\_\allowbreak{}p-valued Einstein-Hilbert action, alongside explicit p-adic Ricci-flat/KK solutions and PDE dichotomies. \\
+padic\_\allowbreak{}kk\_\allowbreak{}findings/swarm\_\allowbreak{}smxvenfuf\_\allowbreak{}m8 & 5 & 2 & 1 & 2 & 0 & mixed & Loxodromic Bruhat-Tits quotient has purely ac band spectrum, no discrete KK tower, and explicit quasinormal ellipse. \\
+padic\_\allowbreak{}kk\_\allowbreak{}findings/swarm\_\allowbreak{}smxveokvc\_\allowbreak{}m1 & 4 & 4 & 0 & 0 & 0 & strong-new & Complete level-1 p-adic tachyon condensate classifications, explicit Green kernel, and resonance obstruction. \\
+padic\_\allowbreak{}kk\_\allowbreak{}findings/swarm\_\allowbreak{}smxveokvc\_\allowbreak{}m2 & 13 & 13 & 0 & 0 & 0 & strong-new & Finite-level zeta zeros lie on the critical line; exact heat/zeta laws and Newton slopes for p-adic circles. \\
+padic\_\allowbreak{}kk\_\allowbreak{}findings/swarm\_\allowbreak{}smxveokvc\_\allowbreak{}m3 & 6 & 6 & 0 & 0 & 0 & strong-new & Complete Newton ray for H\_\allowbreak{}l plus nonconvergence of prime sums and degeneration of finite-sieve p-adic L-functions. \\
+padic\_\allowbreak{}kk\_\allowbreak{}findings/swarm\_\allowbreak{}smxveokvc\_\allowbreak{}m4 & 9 & 6 & 1 & 2 & 0 & mixed & Tate-curve adjacency spectrum is purely absolutely continuous with no eigenvalues; exact local measures and propagators. \\
+padic\_\allowbreak{}kk\_\allowbreak{}findings/swarm\_\allowbreak{}smxveokvc\_\allowbreak{}m6 & 6 & 6 & 0 & 0 & 0 & strong-new & Exact symmetric Z\_\allowbreak{}p determinant laws, rank-2 Newton/Hodge dichotomy, and large-n collapse to p-adic units. \\
+padic\_\allowbreak{}kk\_\allowbreak{}findings/swarm\_\allowbreak{}smxveokvc\_\allowbreak{}m7 & 6 & 2 & 0 & 4 & 0 & mixed & Explicit p-adic analytic Ricci-flat/KK solution families and Kasner rigidity at t=0. \\
+padic\_\allowbreak{}kk\_\allowbreak{}findings/swarm\_\allowbreak{}smxveokvc\_\allowbreak{}m8 & 7 & 7 & 0 & 0 & 0 & strong-new & Weighted adelic Laplacian has explicit compact-resolvent criterion but its spectral zeta diverges for every s>0. \\
+relativistic\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy587bzq\_\allowbreak{}m1 & 2 & 1 & 1 & 0 & 0 & mixed & Global RL oscillator solutions with uniform energy bound; linearized tails decay two powers faster than Caputo tails. \\
+relativistic\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy587bzq\_\allowbreak{}m2 & 2 & 0 & 2 & 0 & 0 & extension-only & Passive shear has finite speed iff lim sigma Ghat(sigma) is finite positive, with exact c=sqrt(M/w). \\
+relativistic\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy587bzq\_\allowbreak{}m3 & 4 & 4 & 0 & 0 & 0 & modest-new & Fixed-base fractional Noether charges are nonlocal endpoint functionals; parameter translation yields a boundary identity. \\
+relativistic\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy587bzq\_\allowbreak{}m4 & 5 & 3 & 2 & 0 & 0 & mixed & No Poincare-equivariant time-directed semilinear or quasilinear fractional wave operator at noninteger orders. \\
+relativistic\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy587bzq\_\allowbreak{}m5 & 3 & 3 & 0 & 0 & 0 & strong-new & Unique periodic response, global algebraic attraction, and sharp amplification threshold for the driven Caputo oscillator. \\
+relativistic\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy587bzq\_\allowbreak{}m6 & 4 & 4 & 0 & 0 & 0 & strong-new & All-dimension Huygens orders and sharp positivity threshold alpha >= (d-1)/2 for Riesz kernels. \\
+relativistic\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy587bzq\_\allowbreak{}m7 & 3 & 2 & 1 & 0 & 0 & mixed & Explicit positive spectral clock and endpoint asymptotics for distributed-order relaxation; strict conservation no-go. \\
+relativistic\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy587bzq\_\allowbreak{}m8 & 3 & 2 & 1 & 0 & 0 & mixed & Caputo relaxation for 1<alpha<2 crosses rest in finite time and admits an absorbing nonnegative-reaction law. \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy591bsg\_\allowbreak{}m1 & 2 & 2 & 0 & 0 & 0 & modest-new & Order-3/2 fractional q-Sturm-Liouville problem has nonreal eigenvalues near q=1 via a classical nonreal zero. \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy591bsg\_\allowbreak{}m2 & 3 & 0 & 3 & 0 & 0 & extension-only & Optimal floor(log\_\allowbreak{}p n) Lipschitz loss and sharp mod-p\^{}m dependence modulus for fractional partition polynomials. \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy591bsg\_\allowbreak{}m3 & 4 & 4 & 0 & 0 & 0 & strong-new & Only positive even unshifted theta moments lie in the rational-characteristic system or its finite AH completions. \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy591bsg\_\allowbreak{}m4 & 2 & 2 & 0 & 0 & 0 & strong-new & For every odd N, Landen modular equation collapses mod 2 to (X+k)\^{}d(N), with sharp 2-adic bounds. \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy591bsg\_\allowbreak{}m5 & 2 & 2 & 0 & 0 & 0 & strong-new & Fractional q-Airy cusp constant is algebraic with exp(pi\^{}2/(15t)); no product/eta form at irrational order. \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy591bsg\_\allowbreak{}m6 & 3 & 3 & 0 & 0 & 0 & strong-new & Character-twisted Lambert series has exact median Borel sum, full pole/residue data, and explicit Stokes jump. \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy591bsg\_\allowbreak{}m7 & 1 & 0 & 1 & 0 & 0 & extension-only & Integer-order poles of the fractional 1phi1 kernel cancel, giving exact single-product limits and continuous Jackson derivatives. \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy591bsg\_\allowbreak{}m8 & 4 & 4 & 0 & 0 & 0 & strong-new & Fractional GJMS anomaly vanishes in odd dimensions and is universally divisible by 4 gamma\^{}2-1. \\
+\midrule \textbf{batch B02 total} & \textbf{149} & \textbf{114} & \textbf{17} & \textbf{18} & \textbf{0} & & \\
+\end{longtable}
+\normalsize
+\subsection*{Batch B03: 40 reports; totals 177 / 137 / 29 / 11 / 0 (items / new / ext / cls / unc)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{5.6cm}rrrrr>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{15.0cm}@{}}
+\toprule
+report (volume / swarm\_dir) & $n_{\mathrm{items}}$ & $n_{\mathrm{new}}$ & $n_{\mathrm{ext}}$ & $n_{\mathrm{cls}}$ & $n_{\mathrm{unc}}$ & label & headline \\
+\midrule
+\endfirsthead
+\toprule
+report (volume / swarm\_dir) & $n_{\mathrm{items}}$ & $n_{\mathrm{new}}$ & $n_{\mathrm{ext}}$ & $n_{\mathrm{cls}}$ & $n_{\mathrm{unc}}$ & label & headline \\
+\midrule
+\endhead
+\midrule \multicolumn{8}{r}{\footnotesize continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy55x32g\_\allowbreak{}m1 & 3 & 3 & 0 & 0 & 0 & strong-new & Globally convergent renormalized fractional-Riesz zero-sum representations of log|xi| on vertical lines; settles archived Open Point 3. \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy55x32g\_\allowbreak{}m2 & 3 & 2 & 1 & 0 & 0 & modest-new & Exact Riemann-Weil endpoint on X\_\allowbreak{}alpha: continuous extension iff alpha>3, with sharp failure for every alpha<=3. \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy55x32g\_\allowbreak{}m3 & 2 & 1 & 1 & 0 & 0 & modest-new & Forward fractional heat semigroup fails to preserve the Laguerre-Polya class for every s>0; new range is s>1 non-integer. \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy55x32g\_\allowbreak{}m4 & 6 & 6 & 0 & 0 & 0 & strong-new & Fractional Li positivity: lacunary order sets fail by an exact no-go, while positivity on any arithmetic progression forces RH. \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy55x32g\_\allowbreak{}m5 & 1 & 1 & 0 & 0 & 0 & modest-new & Exact Laplace-integral branch-cut expansion of the fractional Riesz prime-counting mean near zeta zeros in inverse powers of log x. \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy55x32g\_\allowbreak{}m6 & 3 & 3 & 0 & 0 & 0 & strong-new & Exact degree-two classification of real-rooted quadratic preservation under fractional Riemann-Liouville and Caputo operators. \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy55x32g\_\allowbreak{}m7 & 4 & 4 & 0 & 0 & 0 & strong-new & Compatible finite complex fractional-moment data are realised by finite off-critical-line zero models; moments never determine a model. \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy55x32g\_\allowbreak{}m8 & 6 & 5 & 0 & 1 & 0 & modest-new & Cutoff-dependent and renormalized Hadamard calculus for theta kernels with exact boundary terms and critical-strip Mellin symbols. \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy578f5e\_\allowbreak{}m1 & 5 & 4 & 0 & 1 & 0 & strong-new & Two-dimensional Riesz fractional Laplacian of log|xi|: distributional identity, sharp 1<beta<2 pointwise threshold and sharp L\^{}p singularity. \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy578f5e\_\allowbreak{}m2 & 3 & 3 & 0 & 0 & 0 & strong-new & Fractional generator powers A\^{}s H\_\allowbreak{}0 of the completed xi-function: generalized Balakrishnan representation and sharp real-zero dichotomy. \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy578f5e\_\allowbreak{}m3 & 6 & 3 & 2 & 1 & 0 & modest-new & Cofinite integer moments determine admissible symmetric zero multisets; canonical products, truncation bounds and infinite limiting models. \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy578f5e\_\allowbreak{}m4 & 4 & 3 & 1 & 0 & 0 & modest-new & Variable-order fractional Riesz means: uniform RH bound for alpha>=1, mean-square sharpness, and sharp power-mode thresholds. \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy578f5e\_\allowbreak{}m5 & 5 & 3 & 2 & 0 & 0 & modest-new & Lorentz-Besov endpoint classification of the Riemann-Weil identity and sharp zero-sum threshold at logarithmic order alpha=3. \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy578f5e\_\allowbreak{}m6 & 6 & 4 & 2 & 0 & 0 & strong-new & Exact resonance dichotomy for shifted arithmetic progressions in fractional Li positivity: positivity forces the critical line iff resonance fails. \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy578f5e\_\allowbreak{}m7 & 2 & 1 & 1 & 0 & 0 & modest-new & Exact Hadamard-Sobolev order of zeta kernels and annihilator zero-free thresholds in the Hardy-Beurling-Nyman space. \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy578f5e\_\allowbreak{}m8 & 5 & 3 & 1 & 1 & 0 & modest-new & Arbitrary real-order renormalized Hadamard calculus and general real-characteristic theta-kernel Mellin symbols with endpoint finite parts. \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy567602\_\allowbreak{}m1 & 8 & 7 & 1 & 0 & 0 & strong-new & Isotropic alpha-stable Levy noise in fractional TT gravitational waves: sharp almost-sure energy threshold, tail index, non-causality. \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy567602\_\allowbreak{}m2 & 1 & 1 & 0 & 0 & 0 & modest-new & Generally covariant nonlocal quadratic tensor action on compact Riemannian four-manifolds with fractional TT reduction and off-shell Bianchi identity. \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy567602\_\allowbreak{}m3 & 2 & 2 & 0 & 0 & 0 & strong-new & Explicit Mobius non-uniqueness for the fractional Yamabe exponent versus Lichnerowicz rigidity on the round sphere. \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy567602\_\allowbreak{}m4 & 6 & 5 & 0 & 1 & 0 & strong-new & Exact conformal fractional Green kernel on the cylinder S\^{}n x R, universal positivity, and explicit positive fractional Yamabe solution. \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy567602\_\allowbreak{}m5 & 1 & 1 & 0 & 0 & 0 & modest-new & Regular compactly supported thin-shell sources force a minimal sphere in the 0<s<1 fractional Lichnerowicz problem. \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy567602\_\allowbreak{}m6 & 4 & 3 & 0 & 1 & 0 & modest-new & Scalar-field fractional FLRW minisuperspace: exact Noether defect and weighted-action no-go with a scalar field. \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy567602\_\allowbreak{}m7 & 5 & 4 & 1 & 0 & 0 & strong-new & Multi-plane fractional thin-lens chains: Fermat functional has critical points exactly at the images, with global minimizer and properness. \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy567602\_\allowbreak{}m8 & 4 & 3 & 1 & 0 & 0 & modest-new & Distributional construction, exact response thresholds and renormalization obstruction for fractional Gaussian noise with Hurst index H<1/2. \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings/swarm\_\allowbreak{}smy4v4gqj\_\allowbreak{}m1 & 4 & 3 & 0 & 1 & 0 & modest-new & Hadamard fractional calculus of false theta functions at roots of unity: exact Hurwitz-zeta radial limits and fractional derivatives. \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings/swarm\_\allowbreak{}smy4v4gqj\_\allowbreak{}m2 & 11 & 6 & 4 & 1 & 0 & modest-new & Fractional calculus on the upper half-plane: fractional Laplacians, fractional Maass shifts, and fractional Eichler period asymptotics. \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings/swarm\_\allowbreak{}smy4v4gqj\_\allowbreak{}m3 & 10 & 7 & 3 & 0 & 0 & strong-new & Exact fractional Jackson/Al-Salam/Caputo calculus of q-Pochhammer products, partial theta, Lambert series and q-Mittag-Leffler functions. \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings/swarm\_\allowbreak{}smy4v4gqj\_\allowbreak{}m4 & 6 & 4 & 2 & 0 & 0 & strong-new & Fractional powers of the duplication (Landen) operator: fractional Landen group, fractional AGM, and an algebraicity dichotomy. \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings/swarm\_\allowbreak{}smy4v4gqj\_\allowbreak{}m5 & 6 & 5 & 1 & 0 & 0 & strong-new & Fractional powers of the Dedekind eta function: modularity obstruction, generalized Euler product, and rigorous cusp/coefficient asymptotics. \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings/swarm\_\allowbreak{}smy4v4gqj\_\allowbreak{}m6 & 12 & 9 & 1 & 2 & 0 & strong-new & Fractional Weyl calculus on Lambert and Eisenstein series: Mellin-Barnes asymptotics, modular reciprocities and root-of-unity boundary expansions. \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings/swarm\_\allowbreak{}smy4v4gqj\_\allowbreak{}m7 & 11 & 10 & 1 & 0 & 0 & strong-new & Fractional Laplacian on the circle: Jacobi theta kernels, fractional heat/Green kernels, fractional Lambert series, no-modular-weight obstruction. \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings/swarm\_\allowbreak{}smy4v4gqj\_\allowbreak{}m8 & 7 & 6 & 0 & 1 & 0 & strong-new & Conformal fractional GJMS operators on round spheres: exact heat trace, zeta determinants, Green kernel and fractional Weyl law. \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy53rnyl\_\allowbreak{}m1 & 1 & 1 & 0 & 0 & 0 & modest-new & Scalar Mittag-Leffler kernel E\_\allowbreak{}alpha(-x) has exactly one positive zero (simple) for every 1<alpha<=4/3. \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy53rnyl\_\allowbreak{}m2 & 1 & 1 & 0 & 0 & 0 & modest-new & Nonlinear orbital instability modulo global phase, with mass preserved, of fractional cubic NLS plane waves on the circle for 0<alpha<1. \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy53rnyl\_\allowbreak{}m3 & 4 & 3 & 1 & 0 & 0 & strong-new & Uniform two-parameter boundary-layer expansion as s->1/2 for the spectral fractional Dirichlet problem on (-1,1), with blow-up law. \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy53rnyl\_\allowbreak{}m4 & 1 & 1 & 0 & 0 & 0 & modest-new & Explicit C\^{}1 linear-growth complementarity solutions of the fractional obstacle problem on a half-line for every s in [1/2,1). \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy53rnyl\_\allowbreak{}m5 & 2 & 1 & 1 & 0 & 0 & modest-new & Exact second small-time coefficient K\_\allowbreak{}2(s) in the antipodal fractional heat kernel on S\^{}1 for 1<s<2, plus sign and special values. \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy53rnyl\_\allowbreak{}m6 & 2 & 2 & 0 & 0 & 0 & modest-new & Second-order large-radius asymptotics of Bessel-tempered and untempered fractional heat kernels for every order s in (0,1). \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy53rnyl\_\allowbreak{}m7 & 2 & 2 & 0 & 0 & 0 & modest-new & Zero optimal time radius of positivity for the time-fractional diffusion-wave equation on an interval, from a Mittag-Leffler Fourier cusp. \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy53rnyl\_\allowbreak{}m8 & 2 & 1 & 1 & 0 & 0 & modest-new & Sharp Hardy constant for the spectral Dirichlet fractional Laplacian on the half-line, for every 0<s<1. \\
+\midrule \textbf{batch B03 total} & \textbf{177} & \textbf{137} & \textbf{29} & \textbf{11} & \textbf{0} & & \\
+\end{longtable}
+\normalsize
+\subsection*{Batch B04: 40 reports; totals 139 / 108 / 20 / 11 / 0 (items / new / ext / cls / unc)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{5.6cm}rrrrr>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{15.0cm}@{}}
+\toprule
+report (volume / swarm\_dir) & $n_{\mathrm{items}}$ & $n_{\mathrm{new}}$ & $n_{\mathrm{ext}}$ & $n_{\mathrm{cls}}$ & $n_{\mathrm{unc}}$ & label & headline \\
+\midrule
+\endfirsthead
+\toprule
+report (volume / swarm\_dir) & $n_{\mathrm{items}}$ & $n_{\mathrm{new}}$ & $n_{\mathrm{ext}}$ & $n_{\mathrm{cls}}$ & $n_{\mathrm{unc}}$ & label & headline \\
+\midrule
+\endhead
+\midrule \multicolumn{8}{r}{\footnotesize continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy53zv3c\_\allowbreak{}m1 & 0 & 0 & 0 & 0 & 0 & audited-funnel & \emph{funnel-audited, excluded} \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy53zv3c\_\allowbreak{}m2 & 4 & 3 & 1 & 0 & 0 & strong-new & Exact heat-tensor and trace identities for the quadratic spectral fractional tensor Q\_\allowbreak{}s, plus a flat-torus obstruction: Q\_\allowbreak{}3 is not a curvature tensor \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy53zv3c\_\allowbreak{}m3 & 5 & 0 & 5 & 0 & 0 & extension-only & No initial slope B=U'(0) restores gauge covariance or the cocycle law for Caputo parallel transport of order 1<α<2 \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy53zv3c\_\allowbreak{}m4 & 3 & 3 & 0 & 0 & 0 & modest-new & Linearized convexity preservation at the round circle and an exact nonlinear curvature law giving a one-step minimum-curvature criterion \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy53zv3c\_\allowbreak{}m5 & 3 & 3 & 0 & 0 & 0 & strong-new & Exact Fourier spectrum of the geodesic-kernel fractional Laplacian on S¹: non-compact defect D(s)>0 and heat-trace term A(s)t\^{}\{1−1/(2s)\} \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy53zv3c\_\allowbreak{}m6 & 4 & 2 & 1 & 1 & 0 & mixed & Sharp spectral-dimension threshold s\_\allowbreak{}c(d)=d/2+1 for fractional resistance on discrete d-tori, with exact log N and Epstein-zeta limits \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy53zv3c\_\allowbreak{}m7 & 3 & 2 & 1 & 0 & 0 & strong-new & Nilpotent degree-+1 graded derivations of the de Rham algebra are exactly Lie-algebroid differentials on TM (explicit bijection) \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy53zv3c\_\allowbreak{}m8 & 4 & 4 & 0 & 0 & 0 & strong-new & Exact nonlocal mean curvature of horoballs and geodesic balls for the exponential-cutoff kernel (cosh d−1)\^{}\{−1−α/2\} on H², with exact closed forms \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy55f1fh\_\allowbreak{}m1 & 3 & 3 & 0 & 0 & 0 & modest-new & Regional fractional-harmonic profiles on (0,1): rigidity for s≤1/2, exact boundary layer, and point capacity zero iff s≤1/2 \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy55f1fh\_\allowbreak{}m2 & 4 & 4 & 0 & 0 & 0 & strong-new & Sharp two-sided fractional heat-kernel bounds in the snowflake distance with exact diagonal coefficient A\_\allowbreak{}\{n,s\} t\^{}\{−n/(2s)\} \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy55f1fh\_\allowbreak{}m3 & 9 & 9 & 0 & 0 & 0 & modest-new & Riemann–Liouville and Hadamard fractional parallel transport: singular endpoint obstruction and exact cocycle/gauge defects \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy55f1fh\_\allowbreak{}m4 & 2 & 2 & 0 & 0 & 0 & modest-new & Exact commutator identity [Δ\_\allowbreak{}E,d\_\allowbreak{}∇]=[δ\_\allowbreak{}∇,M\_\allowbreak{}\{F\_\allowbreak{}∇\}] (commutation iff flat) and explicit fractional defects on the Chern-number-1 monopole bundle over S² \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy55f1fh\_\allowbreak{}m5 & 5 & 5 & 0 & 0 & 0 & strong-new & Spectral fractional Green resistance on the quantum star graph: exact kernel, degree-dependent junction constant, metricity iff 1/2<s≤1 \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy55f1fh\_\allowbreak{}m6 & 2 & 0 & 2 & 0 & 0 & extension-only & Exact two-term expansion R\_\allowbreak{}3(γ)=γ/(32π²)+((16π²−45)/(3840π³))γ² on S⁵, giving triangle-inequality failure at the critical endpoint s=3 \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy55f1fh\_\allowbreak{}m7 & 4 & 4 & 0 & 0 & 0 & strong-new & Exact length dissipation, a fractional Sobolev gradient metric, and failure of signed-area monotonicity for fractional curve shortening \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy55f1fh\_\allowbreak{}m8 & 3 & 3 & 0 & 0 & 0 & modest-new & Exact global constant shift C\_\allowbreak{}0(s)<0 of the geodesic-kernel fractional Laplacian on S³: Λ\_\allowbreak{}l(s)−[l(l+2)]\^{}s → C\_\allowbreak{}0(s), with σ\_\allowbreak{}ess=\{−C\_\allowbreak{}0(s)\} \\
+fractional\_\allowbreak{}cosmology\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy5940yz\_\allowbreak{}m1 & 2 & 2 & 0 & 0 & 0 & modest-new & First zero of E\_\allowbreak{}β(−t\^{}β), 1<β<2: unique and simple in the first lobe, 3/2<τ\_\allowbreak{}1(β)<t\_\allowbreak{}0(β)=π/(2 sin(π/β)), and τ\_\allowbreak{}1(β)=π/2−S\_\allowbreak{}*(2−β)+o(2−β) \\
+fractional\_\allowbreak{}cosmology\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy5940yz\_\allowbreak{}m2 & 6 & 5 & 0 & 1 & 0 & strong-new & Exact growth equation for fractional cosmological perturbations on the Caputo–FLRW background, sharp Jeans thresholds and growth indices \\
+fractional\_\allowbreak{}cosmology\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy5940yz\_\allowbreak{}m3 & 5 & 4 & 0 & 1 & 0 & modest-new & Exact exit law and survival series for drifted Caputo stochastic inflation, with tilt-dependent heavy tail and moment threshold β=α \\
+fractional\_\allowbreak{}cosmology\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy5940yz\_\allowbreak{}m4 & 3 & 0 & 3 & 0 & 0 & extension-only & Caputo PBH evaporation with general emission exponent p: exact scaling, p-monotonicity and explicit two-sided lifetime bounds \\
+fractional\_\allowbreak{}cosmology\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy5940yz\_\allowbreak{}m5 & 5 & 5 & 0 & 0 & 0 & strong-new & Caputo–FLRW dust horizons: unique event-horizon maximum, unique event–particle crossing, sharp particle–apparent threshold α=3/4 \\
+fractional\_\allowbreak{}cosmology\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy5940yz\_\allowbreak{}m6 & 1 & 1 & 0 & 0 & 0 & modest-new & Coaxial two-plane fractional point-lens chain has exactly four collinear images, with strict radius ordering and two Einstein rings \\
+fractional\_\allowbreak{}cosmology\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy5940yz\_\allowbreak{}m7 & 4 & 3 & 1 & 0 & 0 & modest-new & Sharp derivative-trace threshold α=3/2 in fractional Λ>0 minisuperspace for 1<α≤2, and the exact fourth-order spectrum at α=2 \\
+fractional\_\allowbreak{}cosmology\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy5940yz\_\allowbreak{}m8 & 5 & 4 & 0 & 1 & 0 & modest-new & Strict Caputo comparison theorem for non-autonomous fractional Raychaudhuri focusing with time-dependent shear, rotation and Ricci \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy59z6f0\_\allowbreak{}m1 & 4 & 4 & 0 & 0 & 0 & strong-new & Exact Riemann–Liouville hyperbolicity criterion for depressed real-rooted cubics and the sharp order threshold α=7/5 \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy59z6f0\_\allowbreak{}m2 & 2 & 2 & 0 & 0 & 0 & modest-new & Global branch-cut identity for the fractional Riesz mean J\_\allowbreak{}α(x) under RH, with absolutely convergent zero-branch sum and signed oscillatory expansion \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy59z6f0\_\allowbreak{}m3 & 2 & 2 & 0 & 0 & 0 & modest-new & Weyl–Marchaud fractional derivative of ζ in the s-variable: exact series, maximal analytic continuation, integer-order rigidity \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy59z6f0\_\allowbreak{}m4 & 4 & 3 & 0 & 1 & 0 & modest-new & Exact fractional jump law for the Riemann–Siegel argument S(T) (Sobolev threshold sp<1) and the exact finite part of the radial zero zeta at s=1 \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy59z6f0\_\allowbreak{}m5 & 2 & 2 & 0 & 0 & 0 & strong-new & Unconditional proof that N\^{}⊥∩H\^{}\{2,1/2\}=\{0\}: vanishing of the critical Sobolev endpoint of the Hardy–Beurling–Nyman annihilator \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy59z6f0\_\allowbreak{}m6 & 3 & 3 & 0 & 0 & 0 & modest-new & Fractional Gram transition T(λ): strictly increasing bijection (−1,∞)→(t\_\allowbreak{}0,∞), plus the fractional derivative/integral zero law for θ \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy59z6f0\_\allowbreak{}m7 & 3 & 1 & 1 & 1 & 0 & mixed & Exact boundedness abscissa β(p)=1/2 for nonlinear fractional moments M\_\allowbreak{}p(σ,T) of ζ on vertical lines for 2≤p≤4, with 1/2≤β(p)≤1−1/⌈p/2⌉ for p>4 \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy59z6f0\_\allowbreak{}m8 & 5 & 0 & 4 & 1 & 0 & extension-only & Sharp Binet–digamma endpoint: order |y|\^{}\{-2\}, sharp constant 1/24, global bound 1/(12y²), |t|≥6 threshold, Binet remainder monotone \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy58ipnt\_\allowbreak{}m1 & 4 & 3 & 0 & 1 & 0 & modest-new & Non-integer fractional de Bruijn flows destroy real-zeroedness: H\_\allowbreak{}s(t,·)∉LP for every non-integer s>0 and t≠0, unconditionally \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy58ipnt\_\allowbreak{}m2 & 2 & 2 & 0 & 0 & 0 & modest-new & Exact Hadamard–Sobolev threshold and critical log divergence for finite zeta-kernel combinations, and triviality of span\{κ\_\allowbreak{}s\}∩N\^{}⊥∩H\^{}\{2,1/2\} \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy58ipnt\_\allowbreak{}m3 & 3 & 1 & 1 & 1 & 0 & mixed & Determinacy of admissible zero multisets by complex affine-ray moments for slopes 0<a≤2, and sharp failure for every slope a>2 \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy58ipnt\_\allowbreak{}m4 & 4 & 4 & 0 & 0 & 0 & modest-new & Fractional Riesz means of the Liouville function: fixed Mellin pole at s=1/2, unconditional lower bound, and exact RH criterion \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy58ipnt\_\allowbreak{}m5 & 2 & 2 & 0 & 0 & 0 & modest-new & Critical weak-L\^{}p endpoint of the 2-D Riesz fractional Laplacian of log|ξ| with exact tail constant, and the β=1 Hadamard finite part \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy58ipnt\_\allowbreak{}m6 & 3 & 1 & 0 & 2 & 0 & modest-new & Exact zero-sampling threshold in the two-parameter Lorentz–logarithmic scale X\_\allowbreak{}\{α,q\}: α≥2 (q=1), α>4−2/q (1<q<∞), α>4 (q=∞) \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy58ipnt\_\allowbreak{}m7 & 2 & 2 & 0 & 0 & 0 & modest-new & Exact constant term 7/4 of the zero heat trace Σ\_\allowbreak{}ρ e\^{}\{−t|ρ|²\} and meromorphic continuation of the radial zero zeta to Re(s)>−1 \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy58ipnt\_\allowbreak{}m8 & 5 & 5 & 0 & 0 & 0 & modest-new & Frozen-order variable-order Hadamard calculus: exact Mellin modes and exact failure of the one-parameter group law for step/smooth orders \\
+\midrule \textbf{batch B04 total} & \textbf{139} & \textbf{108} & \textbf{20} & \textbf{11} & \textbf{0} & & \\
+\end{longtable}
+\normalsize
+\subsection*{Batch B05: 30 reports; totals 140 / 109 / 18 / 13 / 0 (items / new / ext / cls / unc)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{5.6cm}rrrrr>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{15.0cm}@{}}
+\toprule
+report (volume / swarm\_dir) & $n_{\mathrm{items}}$ & $n_{\mathrm{new}}$ & $n_{\mathrm{ext}}$ & $n_{\mathrm{cls}}$ & $n_{\mathrm{unc}}$ & label & headline \\
+\midrule
+\endfirsthead
+\toprule
+report (volume / swarm\_dir) & $n_{\mathrm{items}}$ & $n_{\mathrm{new}}$ & $n_{\mathrm{ext}}$ & $n_{\mathrm{cls}}$ & $n_{\mathrm{unc}}$ & label & headline \\
+\midrule
+\endhead
+\midrule \multicolumn{8}{r}{\footnotesize continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings/swarm\_\allowbreak{}smy45encj\_\allowbreak{}m1 & 6 & 4 & 2 & 0 & 0 & modest-new & Sharp Osterwalder-Schrader threshold for the massive spectral fractional Laplacian: reflection positive iff 0<s<=1, plus exact Kallen-Lehmann density \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings/swarm\_\allowbreak{}smy45encj\_\allowbreak{}m2 & 15 & 6 & 7 & 2 & 0 & mixed & Second-quantized space-fractional KG/Dirac fields: spectrum condition and microcausality fail for every 0<s<1, with exact spacelike commutator tails \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings/swarm\_\allowbreak{}smy45encj\_\allowbreak{}m4 & 11 & 4 & 3 & 4 & 0 & mixed & Spectral fractional Polyakov worldsheet: three obstructions (no unitary completion at D*=26/s, no finite spectators, no classical Weyl invariance) \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings/swarm\_\allowbreak{}smy45encj\_\allowbreak{}m6 & 15 & 11 & 0 & 4 & 0 & strong-new & Reflection-graded N=2 fractional worldline: Witten index 1, index rigidity under odd deformations, finite-cycle SUSY, no fractional spin/statistics \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings/swarm\_\allowbreak{}smy45encj\_\allowbreak{}m7 & 1 & 0 & 1 & 0 & 0 & extension-only & Sharp reflection-positivity threshold for spectral fractional Maxwell transverse sector: positive iff 0<sigma<=1, explicit sigma=2 counterexample \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings/swarm\_\allowbreak{}smy45encj\_\allowbreak{}m8 & 0 & 0 & 0 & 0 & 0 & classical-audit &  \\
+kk\_\allowbreak{}fractional\_\allowbreak{}findings/swarm\_\allowbreak{}smy59k4c7\_\allowbreak{}m1 & 5 & 5 & 0 & 0 & 0 & strong-new & Exact all-temperature bounds and equation of state w\_\allowbreak{}s=s/(3s+1) for a fractional KK tower, with sharp acceleration and Lambda thresholds \\
+kk\_\allowbreak{}fractional\_\allowbreak{}findings/swarm\_\allowbreak{}smy59k4c7\_\allowbreak{}m2 & 4 & 3 & 1 & 0 & 0 & modest-new & Exact phase-space weight, emission threshold and group-velocity trichotomy for fractional KK dispersion, with exact critical mass m\_\allowbreak{}c(alpha) \\
+kk\_\allowbreak{}fractional\_\allowbreak{}findings/swarm\_\allowbreak{}smy59k4c7\_\allowbreak{}m3 & 2 & 2 & 0 & 0 & 0 & modest-new & Fractional KK monopole: exact radius-dependent flux law, pointwise Bianchi obstruction dF\_\allowbreak{}s=0 iff s=1, and exact exterior tail thresholds \\
+kk\_\allowbreak{}fractional\_\allowbreak{}findings/swarm\_\allowbreak{}smy59k4c7\_\allowbreak{}m4 & 4 & 4 & 0 & 0 & 0 & strong-new & Sharp fractional Gregory-Laflamme threshold, exact unstable-mode count and critical exponent for a black string on a spectral fractional circle \\
+kk\_\allowbreak{}fractional\_\allowbreak{}findings/swarm\_\allowbreak{}smy59k4c7\_\allowbreak{}m5 & 3 & 3 & 0 & 0 & 0 & modest-new & Fractional Goldberger-Wise radion: sharp trace threshold at s=1/2, exact effective potential, and certified stabilized minimum at s=3/4 \\
+kk\_\allowbreak{}fractional\_\allowbreak{}findings/swarm\_\allowbreak{}smy59k4c7\_\allowbreak{}m6 & 3 & 2 & 1 & 0 & 0 & modest-new & Exact fractional-p-adic KK dictionary iff spectral exponents match, sharp spectral obstructions, all-order positivity of additive adelic operator \\
+kk\_\allowbreak{}fractional\_\allowbreak{}findings/swarm\_\allowbreak{}smy59k4c7\_\allowbreak{}m7 & 4 & 4 & 0 & 0 & 0 & strong-new & 5D fractional KK tower zeta and one-loop vacuum energy: scale-independence and regularity at w=-1/2 iff s in 1/2 N, exact values and twist \\
+kk\_\allowbreak{}fractional\_\allowbreak{}findings/swarm\_\allowbreak{}smy59k4c7\_\allowbreak{}m8 & 5 & 5 & 0 & 0 & 0 & strong-new & Caputo time-fractional KK tower: exact two-ended asymptotics, trace convergence iff gamma>1, and sharp state-level survival-probability loss \\
+fractional\_\allowbreak{}algebraic\_\allowbreak{}geometry\_\allowbreak{}findings/swarm\_\allowbreak{}smy4yer44\_\allowbreak{}m1 & 5 & 5 & 0 & 0 & 0 & strong-new & Fractional RL period determinant on metric graphs, fractional spectral determinant identities, and sharp heat-kernel positivity threshold 0<s<=1 \\
+fractional\_\allowbreak{}algebraic\_\allowbreak{}geometry\_\allowbreak{}findings/swarm\_\allowbreak{}smy4yer44\_\allowbreak{}m2 & 4 & 3 & 0 & 1 & 0 & modest-new & Classification of fractional Hasse-Schmidt parameter roots by Frobenius level, and no regular iterative Hasse-Schmidt derivation on any elliptic curve \\
+fractional\_\allowbreak{}algebraic\_\allowbreak{}geometry\_\allowbreak{}findings/swarm\_\allowbreak{}smy4yer44\_\allowbreak{}m3 & 6 & 6 & 0 & 0 & 0 & strong-new & When RL fractional integrals/derivatives of rational and algebraic functions on P\^{}1 are algebraic: complete classification and sharp dichotomies \\
+fractional\_\allowbreak{}algebraic\_\allowbreak{}geometry\_\allowbreak{}findings/swarm\_\allowbreak{}smy4yer44\_\allowbreak{}m4 & 6 & 6 & 0 & 0 & 0 & strong-new & Weighted projective line spectrum depends only on a+b; fractional Laplacians are isospectral iff a+b=c+d, recovering canonical weight not isotropy \\
+fractional\_\allowbreak{}algebraic\_\allowbreak{}geometry\_\allowbreak{}findings/swarm\_\allowbreak{}smy4yer44\_\allowbreak{}m5 & 3 & 2 & 1 & 0 & 0 & modest-new & Fractional Green kernel on flat elliptic curves is a shifted Epstein zeta; no nonconstant meromorphic function has meromorphic fractional Laplacian \\
+fractional\_\allowbreak{}algebraic\_\allowbreak{}geometry\_\allowbreak{}findings/swarm\_\allowbreak{}smy4yer44\_\allowbreak{}m6 & 3 & 3 & 0 & 0 & 0 & modest-new & No rational compositional square root for the degree-4 doubling Lattes map on y\^{}2=x\^{}3+1, with explicit contrast and Eisenstein classification \\
+fractional\_\allowbreak{}algebraic\_\allowbreak{}geometry\_\allowbreak{}findings/swarm\_\allowbreak{}smy4yer44\_\allowbreak{}m7 & 11 & 7 & 2 & 2 & 0 & mixed & Fractional-integral semigroup of plane curve branches, fractional-derivative no-go, mixed-order intersection multiplicity, and period resonances \\
+fractional\_\allowbreak{}algebraic\_\allowbreak{}geometry\_\allowbreak{}findings/swarm\_\allowbreak{}smy4yer44\_\allowbreak{}m8 & 3 & 3 & 0 & 0 & 0 & modest-new & Linear Caputo systems: algebraic solutions holomorphic at 0 are equilibria, and complete classification of invariant irreducible algebraic curves \\
+fractional\_\allowbreak{}cosmology\_\allowbreak{}findings/swarm\_\allowbreak{}smy57uud3\_\allowbreak{}m1 & 4 & 4 & 0 & 0 & 0 & strong-new & Caputo-memory stochastic inflation on a bounded plateau: exact survival law, sech Laplace transform, S\_\allowbreak{}alpha(N)\~{}C\_\allowbreak{}alpha N\^{}\{-alpha\}, infinite mean \\
+fractional\_\allowbreak{}cosmology\_\allowbreak{}findings/swarm\_\allowbreak{}smy57uud3\_\allowbreak{}m2 & 3 & 3 & 0 & 0 & 0 & modest-new & Exact time delay of the fractional point lens: image-ratio inversion, Fermat identity and sharp bound Delta T\_\allowbreak{}p>2u, and time-delay distance bias \\
+fractional\_\allowbreak{}cosmology\_\allowbreak{}findings/swarm\_\allowbreak{}smy57uud3\_\allowbreak{}m3 & 2 & 2 & 0 & 0 & 0 & modest-new & Space-time fractional Jeans instability: unstable modes 0<k<k\_\allowbreak{}*(s)=(4 pi G rho\_\allowbreak{}0/c\_\allowbreak{}s\^{}2)\^{}\{1/s\}, independent of alpha, exact Mittag-Leffler modes \\
+fractional\_\allowbreak{}cosmology\_\allowbreak{}findings/swarm\_\allowbreak{}smy57uud3\_\allowbreak{}m4 & 2 & 2 & 0 & 0 & 0 & modest-new & End-anchored fractional slow-roll attractor: exact quadratic solution, spectral observables, finite-e-fold no-go and sharp alpha\_\allowbreak{}max bound \\
+fractional\_\allowbreak{}cosmology\_\allowbreak{}findings/swarm\_\allowbreak{}smy57uud3\_\allowbreak{}m5 & 3 & 3 & 0 & 0 & 0 & modest-new & Apparent-horizon thermodynamics of the exact Caputo-FLRW dust model: monotone surface gravity threshold at alpha=3/4, no first law for positive dust \\
+fractional\_\allowbreak{}cosmology\_\allowbreak{}findings/swarm\_\allowbreak{}smy57uud3\_\allowbreak{}m6 & 2 & 2 & 0 & 0 & 0 & modest-new & Caputo-fractional PBH evaporation: unique finite-time extinction, exact scaling T\_\allowbreak{}*(alpha,A,M0)=s\_\allowbreak{}*(alpha)(M0\^{}3/A)\^{}\{1/alpha\}, explicit bounds on s\_\allowbreak{}* \\
+fractional\_\allowbreak{}cosmology\_\allowbreak{}findings/swarm\_\allowbreak{}smy57uud3\_\allowbreak{}m7 & 4 & 4 & 0 & 0 & 0 & strong-new & Proper-time Caputo Raychaudhuri FLRW model is rigid (only exponential/static histories, no big bang or bounce), with exact resolvent and defect bound \\
+fractional\_\allowbreak{}cosmology\_\allowbreak{}findings/swarm\_\allowbreak{}smy57uud3\_\allowbreak{}m8 & 1 & 1 & 0 & 0 & 0 & modest-new & Fractional Lambda>0 minisuperspace saddle is pointwise nonnegative and strictly positive for 1/2<alpha<1, settling an archived open sign question \\
+\midrule \textbf{batch B05 total} & \textbf{140} & \textbf{109} & \textbf{18} & \textbf{13} & \textbf{0} & & \\
+\end{longtable}
+\normalsize
+\subsection*{Batch B06: 32 reports; totals 94 / 54 / 25 / 15 / 0 (items / new / ext / cls / unc)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{5.6cm}rrrrr>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{15.0cm}@{}}
+\toprule
+report (volume / swarm\_dir) & $n_{\mathrm{items}}$ & $n_{\mathrm{new}}$ & $n_{\mathrm{ext}}$ & $n_{\mathrm{cls}}$ & $n_{\mathrm{unc}}$ & label & headline \\
+\midrule
+\endfirsthead
+\toprule
+report (volume / swarm\_dir) & $n_{\mathrm{items}}$ & $n_{\mathrm{new}}$ & $n_{\mathrm{ext}}$ & $n_{\mathrm{cls}}$ & $n_{\mathrm{unc}}$ & label & headline \\
+\midrule
+\endhead
+\midrule \multicolumn{8}{r}{\footnotesize continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+fractional\_\allowbreak{}interacting\_\allowbreak{}qft\_\allowbreak{}findings/swarm\_\allowbreak{}smy4920nh\_\allowbreak{}m1 & 4 & 1 & 2 & 1 & 0 & mixed & Constant-field quartic-tail counterexample: DGR properties with full O(3) invariance but no clustering or mass gap \\
+fractional\_\allowbreak{}interacting\_\allowbreak{}qft\_\allowbreak{}findings/swarm\_\allowbreak{}smy4920nh\_\allowbreak{}m3 & 4 & 4 & 0 & 0 & 0 & strong-new & DGR properties do not force O(3) invariance or uniqueness; moment determinacy reduces both to Schwinger data \\
+fractional\_\allowbreak{}interacting\_\allowbreak{}qft\_\allowbreak{}findings/swarm\_\allowbreak{}smy4920nh\_\allowbreak{}m4 & 6 & 1 & 4 & 1 & 0 & modest-new & For every s>1, a finite fractional lattice Gaussian violates GKS I and FKG \\
+fractional\_\allowbreak{}interacting\_\allowbreak{}qft\_\allowbreak{}findings/swarm\_\allowbreak{}smy4920nh\_\allowbreak{}m5 & 4 & 2 & 1 & 1 & 0 & mixed & For every fixed s>1, no on-site interaction or mass counterterm can restore RP on large tori \\
+fractional\_\allowbreak{}interacting\_\allowbreak{}qft\_\allowbreak{}findings/swarm\_\allowbreak{}smy4920nh\_\allowbreak{}m6 & 7 & 4 & 2 & 1 & 0 & strong-new & Exact Wick-power L2 threshold s>d(n-1)/(2n), with logarithmic failure at equality \\
+fractional\_\allowbreak{}interacting\_\allowbreak{}qft\_\allowbreak{}findings/swarm\_\allowbreak{}smy4920nh\_\allowbreak{}m7 & 5 & 4 & 1 & 0 & 0 & strong-new & Quartic exponential moments give quantitative OS0; only rotation and clustering remain for DGR OS reconstruction \\
+fractional\_\allowbreak{}interacting\_\allowbreak{}qft\_\allowbreak{}findings/swarm\_\allowbreak{}smy4920nh\_\allowbreak{}m8 & 3 & 1 & 2 & 0 & 0 & modest-new & Exact rational 3D torus reflection-positivity counterexample at s=2 \\
+fractional\_\allowbreak{}krein\_\allowbreak{}space\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy5apaiy\_\allowbreak{}m1 & 0 & 0 & 0 & 0 & 0 & audited-funnel & \emph{funnel-audited, excluded} \\
+fractional\_\allowbreak{}krein\_\allowbreak{}space\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy5apaiy\_\allowbreak{}m2 & 2 & 2 & 0 & 0 & 0 & strong-new & Pinned periodic Weyl covariance fails RP by an exact negative zeta value; every positive mass restores it \\
+fractional\_\allowbreak{}krein\_\allowbreak{}space\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy5apaiy\_\allowbreak{}m3 & 0 & 0 & 0 & 0 & 0 & audited-funnel & \emph{funnel-audited, excluded} \\
+fractional\_\allowbreak{}krein\_\allowbreak{}space\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy5apaiy\_\allowbreak{}m4 & 4 & 4 & 0 & 0 & 0 & strong-new & Exact PT real-spectrum cones/strips, exceptional Jordan boundaries, and a positive metric for a rank-two circle model \\
+fractional\_\allowbreak{}krein\_\allowbreak{}space\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy5apaiy\_\allowbreak{}m5 & 3 & 3 & 0 & 0 & 0 & strong-new & Fractional KL background with q atomic ghosts has global Pick negative index q and exact finite-section thresholds \\
+fractional\_\allowbreak{}krein\_\allowbreak{}space\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy5apaiy\_\allowbreak{}m6 & 3 & 3 & 0 & 0 & 0 & strong-new & Sharp Robin threshold beta\_\allowbreak{}c=-1/G\_\allowbreak{}T: one negative square/eigenvalue below it and a zero mode at it \\
+fractional\_\allowbreak{}krein\_\allowbreak{}space\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy5apaiy\_\allowbreak{}m7 & 4 & 2 & 2 & 0 & 0 & mixed & All-order Caputo order barrier and exact Ostrogradsky inertia for arbitrary quadratic higher-derivative Lagrangians \\
+fractional\_\allowbreak{}krein\_\allowbreak{}space\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy5apaiy\_\allowbreak{}m8 & 0 & 0 & 0 & 0 & 0 & audited-funnel & \emph{funnel-audited, excluded} \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}vii/swarm\_\allowbreak{}smy570aac\_\allowbreak{}m1 & 4 & 2 & 0 & 2 & 0 & mixed & Complete massive spacelike tail, including tan(t mu)=t mu exceptional times and an s=1/2 resonant order jump \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}vii/swarm\_\allowbreak{}smy570aac\_\allowbreak{}m2 & 1 & 1 & 0 & 0 & 0 & strong-new & No finite Stieltjes interpolant for |n|\^{}\{-alpha\}, 0<alpha<2; finite-N certificates diverge \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}vii/swarm\_\allowbreak{}smy570aac\_\allowbreak{}m3 & 3 & 0 & 2 & 1 & 0 & extension-only & Full local free scalar stress tensor has positive ANEC but pointwise null energy unbounded below \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}vii/swarm\_\allowbreak{}smy570aac\_\allowbreak{}m4 & 2 & 1 & 1 & 0 & 0 & mixed & Uniform mass mixture gives a non-Gaussian O(d)-invariant RP clustering field with no mass gap \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}vii/swarm\_\allowbreak{}smy570aac\_\allowbreak{}m5 & 2 & 1 & 0 & 1 & 0 & mixed & Exact nonzero three-loop anisotropic mixing coefficient I\_\allowbreak{}3(11/12) \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}vii/swarm\_\allowbreak{}smy570aac\_\allowbreak{}m6 & 5 & 4 & 1 & 0 & 0 & strong-new & A symmetric hyperbolic collar at P arctan P=1 is a nondegenerate Steklov-determinant local minimum \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}vii/swarm\_\allowbreak{}smy570aac\_\allowbreak{}m7 & 1 & 0 & 1 & 0 & 0 & extension-only & Interval L1-Caputo endpoint covariance satisfies C\_\allowbreak{}00<C\_\allowbreak{}NN for every N>=2 and 0<alpha<1 \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}vii/swarm\_\allowbreak{}smy570aac\_\allowbreak{}m8 & 5 & 1 & 3 & 1 & 0 & modest-new & Exact zeta, eta and determinant formulas for conformal fractional Laplacians on every 3D lens-space twist \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy56e487\_\allowbreak{}m1 & 3 & 1 & 1 & 1 & 0 & mixed & Unique source-free U(1) pair flux; fractional cycle kernel requires all N(N-1)/2 site pairs \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy56e487\_\allowbreak{}m2 & 0 & 0 & 0 & 0 & 0 & audited-funnel & \emph{funnel-audited, excluded} \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy56e487\_\allowbreak{}m3 & 2 & 2 & 0 & 0 & 0 & strong-new & Small-order Weyl law N\_\allowbreak{}alpha(E)\~{}W\_\allowbreak{}alpha(E), with eigenvalues accumulating at every E>kappa \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy56e487\_\allowbreak{}m4 & 0 & 0 & 0 & 0 & 0 & audited-funnel & \emph{funnel-audited, excluded} \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy56e487\_\allowbreak{}m5 & 5 & 2 & 1 & 2 & 0 & mixed & Exact Airy spectra/eigenfunctions for (alpha,p)=(1,2),(2,1), plus all integer spectral zeta values \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy56e487\_\allowbreak{}m6 & 3 & 2 & 0 & 1 & 0 & strong-new & Sharp alpha=1 exterior cosine-kernel tail: tau\^{}\{-d\} oscillation with explicit leading and subleading constants \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy56e487\_\allowbreak{}m7 & 1 & 1 & 0 & 0 & 0 & strong-new & Real-time phase-space Fresnel limit equals the fractional Schrödinger propagator for every real Schwartz potential \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy56e487\_\allowbreak{}m8 & 2 & 1 & 1 & 0 & 0 & mixed & Uniform CPTP order interval for bounded time-fractional Lindblad flows is exactly 0<alpha<=1 \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy4zfn80\_\allowbreak{}m5 & 6 & 4 & 0 & 2 & 0 & strong-new & Correct area-normalized torus determinant yields raw/full modular anomalies; twisted sectors are anomaly-free \\
+\midrule \textbf{batch B06 total} & \textbf{94} & \textbf{54} & \textbf{25} & \textbf{15} & \textbf{0} & & \\
+\end{longtable}
+\normalsize
+\subsection*{Batch B07: 40 reports; totals 134 / 122 / 10 / 2 / 0 (items / new / ext / cls / unc)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{5.6cm}rrrrr>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{15.0cm}@{}}
+\toprule
+report (volume / swarm\_dir) & $n_{\mathrm{items}}$ & $n_{\mathrm{new}}$ & $n_{\mathrm{ext}}$ & $n_{\mathrm{cls}}$ & $n_{\mathrm{unc}}$ & label & headline \\
+\midrule
+\endfirsthead
+\toprule
+report (volume / swarm\_dir) & $n_{\mathrm{items}}$ & $n_{\mathrm{new}}$ & $n_{\mathrm{ext}}$ & $n_{\mathrm{cls}}$ & $n_{\mathrm{unc}}$ & label & headline \\
+\midrule
+\endhead
+\midrule \multicolumn{8}{r}{\footnotesize continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+fractional\_\allowbreak{}open\_\allowbreak{}qft\_\allowbreak{}findings/swarm\_\allowbreak{}smy4nezdq\_\allowbreak{}m1 & 5 & 4 & 1 & 0 & 0 & strong-new & Nonlocal O(N) counterexamples to axiomatic Goldstone inference, a thermodynamic Goldstone theorem, and the sharp 2s=d threshold \\
+fractional\_\allowbreak{}open\_\allowbreak{}qft\_\allowbreak{}findings/swarm\_\allowbreak{}smy4nezdq\_\allowbreak{}m2 & 5 & 5 & 0 & 0 & 0 & strong-new & Exact zero-mode inequality, Brascamp–Lieb converse, and an exact Curie–Weiss double-well phase transition for fractional Φ⁴ \\
+fractional\_\allowbreak{}open\_\allowbreak{}qft\_\allowbreak{}findings/swarm\_\allowbreak{}smy4nezdq\_\allowbreak{}m3 & 5 & 5 & 0 & 0 & 0 & strong-new & Obstructions to O(3) rotation invariance: B3 overgroup maximality, harmonic ladder, finite-jet invisibility, product-Poisson non-isotropy \\
+fractional\_\allowbreak{}open\_\allowbreak{}qft\_\allowbreak{}findings/swarm\_\allowbreak{}smy4nezdq\_\allowbreak{}m4 & 3 & 2 & 0 & 1 & 0 & modest-new & Bounded non-Gaussian d=3 measure with clustering but no mass gap; exact 1D Ising transfer family separating clustering, gap and uniqueness \\
+fractional\_\allowbreak{}open\_\allowbreak{}qft\_\allowbreak{}findings/swarm\_\allowbreak{}smy4nezdq\_\allowbreak{}m5 & 7 & 5 & 2 & 0 & 0 & strong-new & Sharp zero-radius theorem: the Taylor series of Z\_\allowbreak{}C(λ) at λ=0 has radius exactly 0 in every finite volume, uniformly in DGR scaling \\
+fractional\_\allowbreak{}open\_\allowbreak{}qft\_\allowbreak{}findings/swarm\_\allowbreak{}smy4nezdq\_\allowbreak{}m6 & 3 & 2 & 1 & 0 & 0 & modest-new & Momentum-space Ward no-go: no finite-order local conserved stress tensor generates translations at non-polynomial symbols; 3D scaling/spin obstruction \\
+fractional\_\allowbreak{}open\_\allowbreak{}qft\_\allowbreak{}findings/swarm\_\allowbreak{}smy4nezdq\_\allowbreak{}m7 & 6 & 6 & 0 & 0 & 0 & strong-new & Exact algebraic BRST results: nilpotency on nonlocal Abelian actions, non-Abelian gauge-invariance rigidity forcing K=cI, and positivity limits \\
+fractional\_\allowbreak{}open\_\allowbreak{}qft\_\allowbreak{}findings/swarm\_\allowbreak{}smy4nezdq\_\allowbreak{}m8 & 4 & 4 & 0 & 0 & 0 & strong-new & One-loop RG: every B3-invariant anisotropy in fractional Φ⁴\_\allowbreak{}3 is linearly irrelevant at the Wilson–Fisher fixed point; marginal-symbol caveat \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy4zvbn2\_\allowbreak{}m1 & 3 & 3 & 0 & 0 & 0 & strong-new & Exact sharp Hardy constants at s=1/2 on (-1,1): Q(u) ≥ (2/π)∫u²/(1−x²) and ≥ (1/π)∫u²/dist(x,∂), both sharp \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy4zvbn2\_\allowbreak{}m2 & 5 & 5 & 0 & 0 & 0 & strong-new & Exact H\^{}s norm of the linearized propagator (linear-in-time growth), m=0 Jordan obstruction, gauge-hyperplane bound, Euclidean contrast for α>1 \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy4zvbn2\_\allowbreak{}m3 & 6 & 5 & 1 & 0 & 0 & strong-new & Pointwise comparison, unique crossing, exact crossover asymptotics and diffusive limit for the Bessel-tempered s=1/2 heat kernel \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy4zvbn2\_\allowbreak{}m4 & 3 & 3 & 0 & 0 & 0 & strong-new & Complete nodal set of the 1D half-wave kernel K\_\allowbreak{}\{1/2\}(t,x), location of its zeros, and the vanishing-mass tail \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy4zvbn2\_\allowbreak{}m5 & 4 & 4 & 0 & 0 & 0 & strong-new & Exact spectral Green kernel of (−Δ\_\allowbreak{}D)\^{}\{1/2\} on (−1,1), closed-form u\_\allowbreak{}S, and the strict pointwise ordering u\_\allowbreak{}S < u\_\allowbreak{}I (hence G\_\allowbreak{}S < G\_\allowbreak{}I) \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy4zvbn2\_\allowbreak{}m6 & 4 & 4 & 0 & 0 & 0 & strong-new & Explicit quadratic-obstacle solution on B\_\allowbreak{}R in R\^{}n with contact radius R√(1−2s/n), sharp no-go at s≥n/2, global uniqueness for 0<s<n/2 \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy4zvbn2\_\allowbreak{}m7 & 2 & 2 & 0 & 0 & 0 & modest-new & E\_\allowbreak{}\{α,2\}(−x)>0 for all x>0 and α∈(1,3/2], so zero positive zeros at α=3/2; certified sign failure at α=8/5 \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy4zvbn2\_\allowbreak{}m8 & 5 & 5 & 0 & 0 & 0 & strong-new & Spectral zeta of (−Δ)\^{}\{1/2\} on a flat torus is a non-holomorphic Eisenstein series: exact SL2(Z) anomaly, determinant ρ|η|², no holomorphic law \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy594pev\_\allowbreak{}m1 & 6 & 4 & 2 & 0 & 0 & strong-new & Affine-ray determinacy criterion: moments determine any reduced-admissible zero model iff z=e\^{}\{−2πib/a\} is transcendental or of degree ≥ ρ(a) \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy594pev\_\allowbreak{}m2 & 2 & 2 & 0 & 0 & 0 & modest-new & H\_\allowbreak{}2(155,·) has at least one non-real zero (not in Laguerre–Pólya class), via an interval-arithmetic certificate; sharp critical time 3/32 \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy594pev\_\allowbreak{}m3 & 4 & 4 & 0 & 0 & 0 & strong-new & Exact first-order defect and sign reversal for U\_\allowbreak{}α=D\_\allowbreak{}x W\_\allowbreak{}\{1−α(·)\}: negative K\_\allowbreak{}U(0) versus positive K\_\allowbreak{}V(0); exact step-order formula \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy594pev\_\allowbreak{}m4 & 3 & 3 & 0 & 0 & 0 & strong-new & Exact zero-sampling threshold in the three-parameter Lorentz scale X\_\allowbreak{}\{α,β;q\}: sampling holds iff condition (T\_\allowbreak{}\{α,β;q\}), with explicit failure sequence \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy594pev\_\allowbreak{}m5 & 4 & 4 & 0 & 0 & 0 & strong-new & RH iff λ(c+qn)≥0 for all n≥0 for any 0<q≤1; exact single-quartet classification; explicit multi-quartet zero-sum obstruction at q=16/5 \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy594pev\_\allowbreak{}m6 & 3 & 3 & 0 & 0 & 0 & strong-new & Explicit single element in X\_\allowbreak{}3 with ∫ĝφ=+∞ closes the archimedean-integral gap; single-element thresholds for all α≤3 and point evaluation α≤1 \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy594pev\_\allowbreak{}m7 & 3 & 3 & 0 & 0 & 0 & strong-new & Threshold law g∈H\^{}\{2,α\} iff 0≤α<β−1/2 extended to countably infinite zeta-kernel series, with exact log coefficient and summability criterion \\
+riemann\_\allowbreak{}hypothesis\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy594pev\_\allowbreak{}m8 & 3 & 3 & 0 & 0 & 0 & strong-new & Exact β→2⁻ endpoint expansion D\_\allowbreak{}R\^{}β log|ξ| = −2π∑m\_\allowbreak{}ρδ\_\allowbreak{}ρ + (β−2)S₂ + O((β−2)²) with explicit finite-part distribution S₂ \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}vi/swarm\_\allowbreak{}smy56pqbi\_\allowbreak{}m1 & 2 & 2 & 0 & 0 & 0 & modest-new & Growth dichotomy at s≥1/2: nonzero-source solutions have linear growth ax+b; no nontrivial sublinear or superlinear solutions; sharp at s=1/2 \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}vi/swarm\_\allowbreak{}smy56pqbi\_\allowbreak{}m2 & 1 & 0 & 1 & 0 & 0 & extension-only & Sharp Hardy inequality for the spectral Dirichlet fractional Laplacian on the half-space in every d≥1, with exact constant and deficit identity \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}vi/swarm\_\allowbreak{}smy56pqbi\_\allowbreak{}m3 & 4 & 4 & 0 & 0 & 0 & strong-new & Uniform all-order small-time expansion of the spectral fractional heat kernel on T\^{}d with diagonal layer and remainder O(t\^{}\{N+1\}) \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}vi/swarm\_\allowbreak{}smy56pqbi\_\allowbreak{}m4 & 5 & 4 & 0 & 1 & 0 & strong-new & Complete first non-polynomial polyhomogeneous tail term for the space-fractional wave equation, resolving the cancellation case and all resonances \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}vi/swarm\_\allowbreak{}smy56pqbi\_\allowbreak{}m5 & 2 & 2 & 0 & 0 & 0 & modest-new & Sharp fixed-time far-field asymptotics of the 1D time-fractional diffusion-wave fundamental solution for 1<α<2, and eventual positivity \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}vi/swarm\_\allowbreak{}smy56pqbi\_\allowbreak{}m6 & 2 & 2 & 0 & 0 & 0 & modest-new & Nonlinear orbital instability of focusing fractional cubic NLS plane waves on the circle in the multi-mode regime 4A²≥S₂, α>1 \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}vi/swarm\_\allowbreak{}smy56pqbi\_\allowbreak{}m7 & 3 & 3 & 0 & 0 & 0 & strong-new & Unique transition parameter α*∈(1.422,1.423): E\_\allowbreak{}α(−x) has one positive zero below α*, three above, and a tangential double zero at α* \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}vi/swarm\_\allowbreak{}smy56pqbi\_\allowbreak{}m8 & 3 & 3 & 0 & 0 & 0 & strong-new & Exact Besov diagram: U\_\allowbreak{}β∈B\^{}σ\_\allowbreak{}\{p,q\} iff σ<1−β+1/p, or σ=1−β+1/p with q=∞; sharp B\^{}\{3/2−β\}\_\allowbreak{}\{2,∞\} but not H\^{}\{3/2−β\} \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy518nlu\_\allowbreak{}m1 & 2 & 2 & 0 & 0 & 0 & modest-new & Positivity of e\^{}\{−tΔ₀\^{}s\} on S¹ fails for every s>1; the exact positivity range on S¹ is 0<s≤1 \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy518nlu\_\allowbreak{}m2 & 3 & 3 & 0 & 0 & 0 & strong-new & Exact second variation of the periodic fractional half-slab and volume-preserving long-wavelength instability on elongated flat tori \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy518nlu\_\allowbreak{}m3 & 2 & 2 & 0 & 0 & 0 & modest-new & Exact second-order nonabelian Picard defect for Caputo fractional parallel transport on a two-step path, with constants and matrix counterexample \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy518nlu\_\allowbreak{}m4 & 2 & 1 & 1 & 0 & 0 & modest-new & Sharp metric law: ρ\_\allowbreak{}\{α,p\}(x,y)=κ\_\allowbreak{}\{α,p\}d(x,y) on every geodesic space, proving the triangle inequality for the one-step intrinsic Gagliardo cost \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy518nlu\_\allowbreak{}m5 & 2 & 2 & 0 & 0 & 0 & modest-new & Exact positivity set of distance-2 entries of L\^{}s on an explicit six-vertex graph: sign flips at s*≈6.46807 for the pairs (0,5),(3,4) \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy518nlu\_\allowbreak{}m6 & 1 & 1 & 0 & 0 & 0 & modest-new & Two-term heat trace on closed surfaces: Tr e\^{}\{−tΔ\_\allowbreak{}g\^{}s\} = |M|Γ(1+1/s)t\^{}\{−1/s\}/(4π) + (1/24π)∫R\_\allowbreak{}g + O(t\^{}\{1/2\}); gives 1/3 on S² \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy518nlu\_\allowbreak{}m7 & 1 & 1 & 0 & 0 & 0 & modest-new & Complete normal linearization of spectral fractional curve shortening at a round circle in R\^{}n: out-of-plane multipliers λ\_\allowbreak{}m\^{}(⊥)=−m\^{}\{2α\}, all damped \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy518nlu\_\allowbreak{}m8 & 1 & 0 & 1 & 0 & 0 & extension-only & Sharp critical-line staircase rate: N\^{}\{p−1\}I(g\_\allowbreak{}N)→E\_\allowbreak{}p>0, explicit two-sided bounds, and removal of the archived log factor \\
+\midrule \textbf{batch B07 total} & \textbf{134} & \textbf{122} & \textbf{10} & \textbf{2} & \textbf{0} & & \\
+\end{longtable}
+\normalsize
+\subsection*{Batch B08: 37 reports; totals 172 / 136 / 28 / 8 / 0 (items / new / ext / cls / unc)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{5.6cm}rrrrr>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{15.0cm}@{}}
+\toprule
+report (volume / swarm\_dir) & $n_{\mathrm{items}}$ & $n_{\mathrm{new}}$ & $n_{\mathrm{ext}}$ & $n_{\mathrm{cls}}$ & $n_{\mathrm{unc}}$ & label & headline \\
+\midrule
+\endfirsthead
+\toprule
+report (volume / swarm\_dir) & $n_{\mathrm{items}}$ & $n_{\mathrm{new}}$ & $n_{\mathrm{ext}}$ & $n_{\mathrm{cls}}$ & $n_{\mathrm{unc}}$ & label & headline \\
+\midrule
+\endhead
+\midrule \multicolumn{8}{r}{\footnotesize continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+fractional\_\allowbreak{}open\_\allowbreak{}qft\_\allowbreak{}iii\_\allowbreak{}findings/swarm\_\allowbreak{}smy4re7kw\_\allowbreak{}m1 & 11 & 11 & 0 & 0 & 0 & strong-new & Exact lattice/continuum strain Ward identities and nonlocal stress kernel for DGR fractional Phi\^{}4\_\allowbreak{}3; no local quadratic stress tensor for 0<s<1. \\
+fractional\_\allowbreak{}open\_\allowbreak{}qft\_\allowbreak{}iii\_\allowbreak{}findings/swarm\_\allowbreak{}smy4re7kw\_\allowbreak{}m2 & 6 & 5 & 1 & 0 & 0 & strong-new & Harmonic null-cone obstruction and finite-jet rigidity for RP fractional covariances, exact OS Wick bounds, and a telegraph non-O(3) counterexample. \\
+fractional\_\allowbreak{}open\_\allowbreak{}qft\_\allowbreak{}iii\_\allowbreak{}findings/swarm\_\allowbreak{}smy4re7kw\_\allowbreak{}m3 & 7 & 5 & 2 & 0 & 0 & modest-new & Exact flat-background stress kernel of spectral fractional actions, locality dichotomy, and Weyl law for the fractional zeta determinant. \\
+fractional\_\allowbreak{}open\_\allowbreak{}qft\_\allowbreak{}iii\_\allowbreak{}findings/swarm\_\allowbreak{}smy4re7kw\_\allowbreak{}m4 & 9 & 8 & 1 & 0 & 0 & strong-new & Two-loop linearized self-energy for every even harmonic, exact anisotropic RG tower, kinetic-quartic mixing and positivity obstruction at s=1. \\
+fractional\_\allowbreak{}open\_\allowbreak{}qft\_\allowbreak{}iii\_\allowbreak{}findings/swarm\_\allowbreak{}smy4re7kw\_\allowbreak{}m5 & 5 & 3 & 2 & 0 & 0 & modest-new & Two-sided local-moment bounds and a sharp nonconvex zero-mode/susceptibility criterion for fractional lattice Phi\^{}4, with complete-graph benchmark. \\
+fractional\_\allowbreak{}open\_\allowbreak{}qft\_\allowbreak{}iii\_\allowbreak{}findings/swarm\_\allowbreak{}smy4re7kw\_\allowbreak{}m6 & 9 & 6 & 3 & 0 & 0 & modest-new & Lattice no-go for exact O(3), pure-gauge Haar randomization, action-level covariant symbol, and obstructions to unconditional interacting comparison. \\
+fractional\_\allowbreak{}open\_\allowbreak{}qft\_\allowbreak{}iii\_\allowbreak{}findings/swarm\_\allowbreak{}smy4re7kw\_\allowbreak{}m7 & 9 & 1 & 2 & 6 & 0 & mixed & Exactly solvable fractional O(N) Phi\^{}4 at large N: fractional phase diagram, non-clustering broken state, algebraic clustering without OS gap. \\
+fractional\_\allowbreak{}open\_\allowbreak{}qft\_\allowbreak{}iii\_\allowbreak{}findings/swarm\_\allowbreak{}smy4re7kw\_\allowbreak{}m8 & 7 & 3 & 3 & 1 & 0 & mixed & Two-loop mass counterterm and renormalized two-point function for DGR fractional Phi\^{}4\_\allowbreak{}3, with s=1 log endpoint and conditional SD identity. \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy57rzgn\_\allowbreak{}m1 & 3 & 3 & 0 & 0 & 0 & strong-new & Explicit short-time high-harmonic tail of integer spectral powers on S\^{}n and failure of finite propagation for integer m>=2. \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy57rzgn\_\allowbreak{}m2 & 4 & 4 & 0 & 0 & 0 & strong-new & Fixed-(Omega,Q) Kerr-Newman-AdS ensemble: exact Davies equation, tricritical arc with no m>=4 points, and fractional critical coefficients. \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy57rzgn\_\allowbreak{}m3 & 2 & 2 & 0 & 0 & 0 & modest-new & Flat-torus fractional conformal Laplacian has sign-changing Green kernel, and nonnegative sources are obstructed on conformally flat tori. \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy57rzgn\_\allowbreak{}m4 & 4 & 3 & 1 & 0 & 0 & strong-new & Fractional GW energy under inverse-gamma fractional noise: exact cumulant criterion, sharp almost-sure threshold and heavy-tail index a. \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy57rzgn\_\allowbreak{}m5 & 9 & 0 & 9 & 0 & 0 & extension-only & Two-sheeted Wheeler-DeWitt operator: doubled deficiency indices, 2x2 Hermitian extension family, coupled secular spectra and no zero mode. \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy57rzgn\_\allowbreak{}m6 & 2 & 1 & 1 & 0 & 0 & modest-new & Smooth regular sources force a rotational minimal sphere for every 0<s<1 in the fractional Lichnerowicz problem, with arbitrarily strong sources. \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy57rzgn\_\allowbreak{}m7 & 9 & 9 & 0 & 0 & 0 & strong-new & Exact extended-source magnification transport identity and ball formula for the fractional point lens, with sharp order threshold s=1. \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy57rzgn\_\allowbreak{}m8 & 5 & 5 & 0 & 0 & 0 & strong-new & H>=1 frontier of the fractional Gaussian-noise GW model: sharp positivity obstruction, degenerate H=1 endpoint and discontinuous UV thresholds. \\
+fractional\_\allowbreak{}krein\_\allowbreak{}space\_\allowbreak{}findings/swarm\_\allowbreak{}smy58rl4k\_\allowbreak{}m1 & 3 & 2 & 0 & 1 & 0 & mixed & Exact Pontryagin index of finite-cycle reflection forms for rational spectral fractional covariances; index 2 for (lambda\^{}2+mu\^{}4)\^{}\{-1\} for all N>=6. \\
+fractional\_\allowbreak{}krein\_\allowbreak{}space\_\allowbreak{}findings/swarm\_\allowbreak{}smy58rl4k\_\allowbreak{}m2 & 5 & 5 & 0 & 0 & 0 & strong-new & Krein-space self-adjoint extensions of a fractional Sturm-Liouville point interaction: exact spectrum, Krein collision window, neutral nonreal pair. \\
+fractional\_\allowbreak{}krein\_\allowbreak{}space\_\allowbreak{}findings/swarm\_\allowbreak{}smy58rl4k\_\allowbreak{}m3 & 3 & 3 & 0 & 0 & 0 & strong-new & Krein-Langer index of the fractional power Pick kernel z\^{}alpha on C\_\allowbreak{}+ classified for all 0<alpha<=2. \\
+fractional\_\allowbreak{}krein\_\allowbreak{}space\_\allowbreak{}findings/swarm\_\allowbreak{}smy58rl4k\_\allowbreak{}m4 & 3 & 3 & 0 & 0 & 0 & strong-new & Krein-space spectrum of the fractional Laplacian with finite-rank indefinite weights, sharp two-mode thresholds and exact truncation indices. \\
+fractional\_\allowbreak{}krein\_\allowbreak{}space\_\allowbreak{}findings/swarm\_\allowbreak{}smy58rl4k\_\allowbreak{}m5 & 3 & 3 & 0 & 0 & 0 & strong-new & Four-site PT-symmetric fractional lattice operator: sharp exceptional point, explicit positive metric and Pontryagin index one. \\
+fractional\_\allowbreak{}krein\_\allowbreak{}space\_\allowbreak{}findings/swarm\_\allowbreak{}smy58rl4k\_\allowbreak{}m6 & 2 & 2 & 0 & 0 & 0 & modest-new & Exact Pontryagin index of the periodic Grunwald-Letnikov Hermitian form and asymptotic index on the zero-extension path. \\
+fractional\_\allowbreak{}krein\_\allowbreak{}space\_\allowbreak{}findings/swarm\_\allowbreak{}smy58rl4k\_\allowbreak{}m7 & 3 & 3 & 0 & 0 & 0 & strong-new & Exact Pontryagin index of truncated fractional KL Hankel matrices and sharp coupling threshold c\_\allowbreak{}* for a two-term ghost density. \\
+fractional\_\allowbreak{}krein\_\allowbreak{}space\_\allowbreak{}findings/swarm\_\allowbreak{}smy58rl4k\_\allowbreak{}m8 & 4 & 4 & 0 & 0 & 0 & strong-new & Boundary-defect identity and Pontryagin index one of the Caputo work form, with energy increase for the fractional oscillator of order 1<alpha<2. \\
+friction\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy54hzfw\_\allowbreak{}m1 & 3 & 2 & 1 & 0 & 0 & modest-new & Herglotz KYP storage for every positive-real discrete kernel, Szego spectral-factor realization, and sharp zero-arc obstruction. \\
+friction\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy54hzfw\_\allowbreak{}m2 & 6 & 6 & 0 & 0 & 0 & strong-new & Nonlinear compositions of fractional kernels: bidegree law, (0,0) restoration by Sign o K, play/stop obstruction and dissipativity no-go. \\
+friction\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy54hzfw\_\allowbreak{}m3 & 3 & 2 & 1 & 0 & 0 & modest-new & Power potentials in the fractional convex inclusion: unique global solution, no finite-time extinction, and exact algebraic tail t\^{}\{-alpha/(p-1)\}. \\
+friction\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy54hzfw\_\allowbreak{}m4 & 2 & 2 & 0 & 0 & 0 & modest-new & Exact static-friction profile and sharp (b,T) permanent-arrest threshold bT <= beta\_\allowbreak{}* = 6.6292866... for the signed Sonine pair. \\
+friction\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy54hzfw\_\allowbreak{}m5 & 1 & 1 & 0 & 0 & 0 & modest-new & Two complete hysteresis loops at distinct frequencies uniquely determine a fractional Kelvin-Voigt springpot with unknown spring and odd friction. \\
+friction\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy54hzfw\_\allowbreak{}m6 & 5 & 5 & 0 & 0 & 0 & strong-new & No finite-dimensional nonlinear autonomous state realization of the R4 fractional relaxation element, with sharpness examples. \\
+friction\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy54hzfw\_\allowbreak{}m7 & 2 & 2 & 0 & 0 & 0 & modest-new & Sharp Caputo-to-Weyl periodic transient for the linear fractionally damped oscillator, with exact algebraic tails and exponential remainder. \\
+friction\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy54hzfw\_\allowbreak{}m8 & 1 & 1 & 0 & 0 & 0 & modest-new & Power-singular positive Sonine kernel with strictly positive cosine transform but negative storage modulus at omega\_\allowbreak{}0=2pi/3. \\
+fractional\_\allowbreak{}krein\_\allowbreak{}space\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy5elw3c\_\allowbreak{}m2 & 5 & 4 & 1 & 0 & 0 & strong-new & Positivity-preservation threshold 0<s<=1 for the fractional discrete Laplacian on Z\^{}d (d>=2): kernel characterization and small-tangent obstruction. \\
+fractional\_\allowbreak{}krein\_\allowbreak{}space\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy5elw3c\_\allowbreak{}m4 & 8 & 8 & 0 & 0 & 0 & strong-new & Inertia dichotomy for signed distributed-order fractional Fourier multipliers on the torus, with an explicit oscillating counterexample. \\
+fractional\_\allowbreak{}krein\_\allowbreak{}space\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy5elw3c\_\allowbreak{}m5 & 2 & 2 & 0 & 0 & 0 & modest-new & Positive-power Riesz kernels on spheres as Pontryagin forms: alternating finite-index windows and mass-regularization threshold. \\
+fractional\_\allowbreak{}krein\_\allowbreak{}space\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy5elw3c\_\allowbreak{}m6 & 3 & 3 & 0 & 0 & 0 & strong-new & Two-dimensional finite-size Weyl law for bandlimited Toeplitz compressions with O(dN) error bound and sharpness. \\
+fractional\_\allowbreak{}krein\_\allowbreak{}space\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy5elw3c\_\allowbreak{}m7 & 4 & 4 & 0 & 0 & 0 & strong-new & Krein-Langer index of the 2x2 matrix-valued fractional Pick kernel: complete classification and boundary-symbol criterion. \\
+\midrule \textbf{batch B08 total} & \textbf{172} & \textbf{136} & \textbf{28} & \textbf{8} & \textbf{0} & & \\
+\end{longtable}
+\normalsize
+\subsection*{Batch B09: 40 reports; totals 161 / 89 / 51 / 19 / 2 (items / new / ext / cls / unc)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{5.6cm}rrrrr>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{15.0cm}@{}}
+\toprule
+report (volume / swarm\_dir) & $n_{\mathrm{items}}$ & $n_{\mathrm{new}}$ & $n_{\mathrm{ext}}$ & $n_{\mathrm{cls}}$ & $n_{\mathrm{unc}}$ & label & headline \\
+\midrule
+\endfirsthead
+\toprule
+report (volume / swarm\_dir) & $n_{\mathrm{items}}$ & $n_{\mathrm{new}}$ & $n_{\mathrm{ext}}$ & $n_{\mathrm{cls}}$ & $n_{\mathrm{unc}}$ & label & headline \\
+\midrule
+\endhead
+\midrule \multicolumn{8}{r}{\footnotesize continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+fractional\_\allowbreak{}open\_\allowbreak{}qft\_\allowbreak{}ii\_\allowbreak{}findings/swarm\_\allowbreak{}smy4pcj4c\_\allowbreak{}m1 & 3 & 1 & 2 & 0 & 0 & modest-new & Algebraic tail |x|\^{}-(3+2s) persists for the interacting convex massive fractional Phi\^{}4 measure on Z\^{}3, with clustering but no OS spectral gap. \\
+fractional\_\allowbreak{}open\_\allowbreak{}qft\_\allowbreak{}ii\_\allowbreak{}findings/swarm\_\allowbreak{}smy4pcj4c\_\allowbreak{}m2 & 8 & 6 & 1 & 1 & 0 & modest-new & Exact two-loop linearized anisotropic mixing kernel in fractional Phi\^{}4\_\allowbreak{}3 and all-order vanishing of anisotropic UV counterterms \\
+fractional\_\allowbreak{}open\_\allowbreak{}qft\_\allowbreak{}ii\_\allowbreak{}findings/swarm\_\allowbreak{}smy4pcj4c\_\allowbreak{}m3 & 10 & 5 & 4 & 0 & 1 & modest-new & Integral vs spectral lattice fractional Laplacian for DGR Phi\^{}4\_\allowbreak{}3: same continuum limit and tail constant, jump rates differ 11.9-fold \\
+fractional\_\allowbreak{}open\_\allowbreak{}qft\_\allowbreak{}ii\_\allowbreak{}findings/swarm\_\allowbreak{}smy4pcj4c\_\allowbreak{}m4 & 7 & 2 & 3 & 2 & 0 & mixed & GHS and Lebowitz inequalities hold for every DGR finite-volume fractional Phi\^{}4\_\allowbreak{}3 measure but do not force O(3) invariance \\
+fractional\_\allowbreak{}open\_\allowbreak{}qft\_\allowbreak{}ii\_\allowbreak{}findings/swarm\_\allowbreak{}smy4pcj4c\_\allowbreak{}m5 & 6 & 3 & 2 & 1 & 0 & strong-new & Reflection positivity forbids homogeneous marginal h\_\allowbreak{}4 cubic anisotropy for all 0<s<1, with a sharp exception at s=1 \\
+fractional\_\allowbreak{}open\_\allowbreak{}qft\_\allowbreak{}ii\_\allowbreak{}findings/swarm\_\allowbreak{}smy4pcj4c\_\allowbreak{}m6 & 9 & 7 & 1 & 0 & 1 & strong-new & Ward-identity no-go for local stress tensors built from arbitrary Wick composites; exact nonlocal canonical tensor and fractional-Maxwell no-go \\
+fractional\_\allowbreak{}open\_\allowbreak{}qft\_\allowbreak{}ii\_\allowbreak{}findings/swarm\_\allowbreak{}smy4pcj4c\_\allowbreak{}m7 & 9 & 6 & 2 & 1 & 0 & strong-new & Haar O(3)-averaging destroys reflection positivity of DGR fractional Phi\^{}4\_\allowbreak{}3 limits; any common limit with a rotated family is O(3)-invariant \\
+fractional\_\allowbreak{}open\_\allowbreak{}qft\_\allowbreak{}ii\_\allowbreak{}findings/swarm\_\allowbreak{}smy4pcj4c\_\allowbreak{}m8 & 6 & 3 & 2 & 1 & 0 & modest-new & Weighted fractional Sobolev norms are O(3)-isometries; uniform rotational equicontinuity fails and the graph norm is the exact minimal fix \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy55p1ko\_\allowbreak{}m1 & 3 & 3 & 0 & 0 & 0 & strong-new & Fractional Lichnerowicz orders s in [3/2,2): logarithmic fundamental solution at s=3/2, growing power |x|\^{}(2s-3), and a global obstruction \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy55p1ko\_\allowbreak{}m2 & 4 & 3 & 1 & 0 & 0 & modest-new & Exact Laplace solution and two-term late-time asymptotics of the fractional gravitational-wave memory equation on power-law FLRW backgrounds \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy55p1ko\_\allowbreak{}m3 & 5 & 4 & 1 & 0 & 0 & strong-new & Order barrier for the Caputo Jacobi equation above alpha=2: nonunique solutions, arbitrary first conjugate points, three-mode Mittag-Leffler basis \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy55p1ko\_\allowbreak{}m4 & 5 & 2 & 1 & 2 & 0 & mixed & No non-integer fractional power of the self-adjoint d'Alembertian on the Einstein static cylinder is causal; exact causal kernel and tail theorem \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy55p1ko\_\allowbreak{}m5 & 5 & 1 & 3 & 1 & 0 & extension-only & Higher-dim fractional thin-lens screens: barrier 0<s<d, exact deflection K\_\allowbreak{}\{d,s\} m r\^{}-(d+1-s), two images, universal s=2 magnification endpoint \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy55p1ko\_\allowbreak{}m6 & 7 & 3 & 2 & 2 & 0 & mixed & Operator-order and self-adjoint-extension classification of the Wheeler-DeWitt Hamiltonian on the half-line, thresholds beta=5 and g=-1/4 \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy55p1ko\_\allowbreak{}m7 & 3 & 2 & 1 & 0 & 0 & modest-new & Exact local second and fourth moments of the fractional gravitational-wave energy density in the Gaussian fractional-noise model \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy55p1ko\_\allowbreak{}m8 & 4 & 3 & 1 & 0 & 0 & modest-new & Kerr-Newman-AdS at fixed (a,Q): exact Davies cubic, exact tricritical arc with gamma=4/3, and no order-5/4 Davies points \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy54xc8w\_\allowbreak{}m1 & 3 & 0 & 2 & 1 & 0 & extension-only & Two-sided Marchaud-Weyl derivatives on the line: adjointness, unitary/contraction thresholds, and the sharp alpha-stable probability threshold \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy54xc8w\_\allowbreak{}m2 & 0 & 0 & 0 & 0 & 0 & audited-funnel & \emph{funnel-audited, excluded} \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy54xc8w\_\allowbreak{}m3 & 0 & 0 & 0 & 0 & 0 & audited-funnel & \emph{funnel-audited, excluded} \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy54xc8w\_\allowbreak{}m4 & 6 & 3 & 1 & 2 & 0 & modest-new & Complete-positivity threshold for the Caputo fractional Liouville equation: CPTP for alpha<=1, positivity fails for 1<alpha<=2 at small t \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy54xc8w\_\allowbreak{}m5 & 3 & 1 & 2 & 0 & 0 & modest-new & Sharp exterior asymptotics of the free fractional Klein-Gordon cosine kernel in every dimension d>=2, with exact leading constant \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy54xc8w\_\allowbreak{}m6 & 6 & 3 & 3 & 0 & 0 & modest-new & Sharp L\^{}2 maximal regularity and operator-domain thresholds for the time-fractional probability-source identity with unbounded generators \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy54xc8w\_\allowbreak{}m7 & 7 & 4 & 3 & 0 & 0 & modest-new & Exact leading logarithmic resolvent asymptotic of the critical fractional Coulomb operator at alpha=1, with exact coefficient and angular-sector gaps \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy54xc8w\_\allowbreak{}m8 & 2 & 2 & 0 & 0 & 0 & modest-new & No finite complex measure has the free space-fractional characteristic function; a rigorous phase-space Fresnel path integral is constructed \\
+kk\_\allowbreak{}open\_\allowbreak{}questions\_\allowbreak{}findings/swarm\_\allowbreak{}smy5auys4\_\allowbreak{}m1 & 0 & 0 & 0 & 0 & 0 & audited-funnel & \emph{funnel-audited, excluded} \\
+kk\_\allowbreak{}open\_\allowbreak{}questions\_\allowbreak{}findings/swarm\_\allowbreak{}smy5auys4\_\allowbreak{}m2 & 1 & 1 & 0 & 0 & 0 & modest-new & No all-place Mertens identity of binary type exists for any positive-definite integral quadratic form in d>=3 variables; archimedean pole mismatch \\
+kk\_\allowbreak{}open\_\allowbreak{}questions\_\allowbreak{}findings/swarm\_\allowbreak{}smy5auys4\_\allowbreak{}m3 & 3 & 2 & 1 & 0 & 0 & modest-new & Complete classification of Ricci-flat planar-warped 5D null-KK metrics (only the flat case and the family p\_\allowbreak{}pm=(1+-sqrt3)/4), with torsion dictionary \\
+kk\_\allowbreak{}open\_\allowbreak{}questions\_\allowbreak{}findings/swarm\_\allowbreak{}smy5auys4\_\allowbreak{}m4 & 4 & 0 & 1 & 3 & 0 & extension-only & Absolute IIA RR 1-form normalization from 11D supergravity and D6/KK-monopole charge quantization: the KK vector C\_\allowbreak{}1 is the RR 1-form \\
+kk\_\allowbreak{}open\_\allowbreak{}questions\_\allowbreak{}findings/swarm\_\allowbreak{}smy5auys4\_\allowbreak{}m5 & 2 & 1 & 1 & 0 & 0 & modest-new & Boosted Kerr black string in D=5: exact thermodynamics, first law and Smarr, 4D EMD dictionary and sharp extremality bound \\
+kk\_\allowbreak{}open\_\allowbreak{}questions\_\allowbreak{}findings/swarm\_\allowbreak{}smy5auys4\_\allowbreak{}m6 & 6 & 4 & 2 & 0 & 0 & modest-new & Charged dilatonic 5D KK black string with exactly charge-independent Gregory-Laflamme threshold and a sharp entropy inequality \\
+kk\_\allowbreak{}open\_\allowbreak{}questions\_\allowbreak{}findings/swarm\_\allowbreak{}smy5auys4\_\allowbreak{}m7 & 4 & 3 & 1 & 0 & 0 & modest-new & Gauss-Bonnet second variation on product KK vacua: failure of a common rescaling and exact KK-sector ratios of the quadratic actions \\
+kk\_\allowbreak{}open\_\allowbreak{}questions\_\allowbreak{}findings/swarm\_\allowbreak{}smy5auys4\_\allowbreak{}m8 & 4 & 3 & 1 & 0 & 0 & modest-new & Exact leading post-Newtonian KK-graviton spectral power from a circular binary on M\^{}1,3 x S\^{}1\_\allowbreak{}R, with a sharp threshold theorem \\
+friction\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy56pqk6\_\allowbreak{}m1 & 1 & 1 & 0 & 0 & 0 & modest-new & Caputo-to-Weyl transient theorem: the nonlinearly damped fractional oscillator converges to the periodic Weyl state for small Lipschitz friction \\
+friction\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy56pqk6\_\allowbreak{}m2 & 3 & 2 & 1 & 0 & 0 & modest-new & Fractional moving-set sweeping for nested intervals, boxes and shrinking balls: explicit projection solutions and uniqueness up to first arrest \\
+friction\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy56pqk6\_\allowbreak{}m3 & 1 & 0 & 1 & 0 & 0 & extension-only & Full limit lim\_\allowbreak{}\{t->inf\} t\^{}gamma u(t) for the power-potential fractional convex inclusion for every p>1, completing the archived liminf bound \\
+friction\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy56pqk6\_\allowbreak{}m4 & 3 & 2 & 1 & 0 & 0 & modest-new & Two complete hysteresis loops determine k, alpha, c and the whole (possibly asymmetric) friction law g of a fractional Kelvin-Voigt interface \\
+friction\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy56pqk6\_\allowbreak{}m5 & 4 & 0 & 2 & 2 & 0 & extension-only & Lossless KYP realizations of positive-real kernels: minimal Herglotz-Hardy model of dimension dim H\^{}2(mu), finite-dimensional iff mu finitely atomic \\
+friction\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy56pqk6\_\allowbreak{}m6 & 1 & 1 & 0 & 0 & 0 & modest-new & Global existence and uniqueness of the periodic solution of the forced fractional oscillator with cubic (superlinear) friction \\
+friction\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy56pqk6\_\allowbreak{}m7 & 2 & 1 & 1 & 0 & 0 & modest-new & Vector-valued finite-time arrest for nonnegative Sonine pairs: fractional dry-friction inclusion arrests in finite time in every dimension d>=2 \\
+friction\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy56pqk6\_\allowbreak{}m8 & 1 & 1 & 0 & 0 & 0 & modest-new & An explicit counterexample theorem: a Sonine pair whose two members are both strictly positive while its storage modulus is negative at omega\_\allowbreak{}0=11/60. \\
+\midrule \textbf{batch B09 total} & \textbf{161} & \textbf{89} & \textbf{51} & \textbf{19} & \textbf{2} & & \\
+\end{longtable}
+\normalsize
+\subsection*{Batch B10: 36 reports; totals 120 / 67 / 52 / 1 / 0 (items / new / ext / cls / unc)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{5.6cm}rrrrr>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{15.0cm}@{}}
+\toprule
+report (volume / swarm\_dir) & $n_{\mathrm{items}}$ & $n_{\mathrm{new}}$ & $n_{\mathrm{ext}}$ & $n_{\mathrm{cls}}$ & $n_{\mathrm{unc}}$ & label & headline \\
+\midrule
+\endfirsthead
+\toprule
+report (volume / swarm\_dir) & $n_{\mathrm{items}}$ & $n_{\mathrm{new}}$ & $n_{\mathrm{ext}}$ & $n_{\mathrm{cls}}$ & $n_{\mathrm{unc}}$ & label & headline \\
+\midrule
+\endhead
+\midrule \multicolumn{8}{r}{\footnotesize continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy53ro7n\_\allowbreak{}m1 & 2 & 2 & 0 & 0 & 0 & modest-new & Constructs a conserved Hermitian KL-diagonal stress tensor for the OS fractional generalized free field, plus an optional pair-sector completion. \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy53ro7n\_\allowbreak{}m2 & 4 & 4 & 0 & 0 & 0 & strong-new & General-genus fractional Maxwell factorization, flux trichotomy, and genus-dependent Weyl and nonconstant Polyakov laws. \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy53ro7n\_\allowbreak{}m3 & 3 & 1 & 2 & 0 & 0 & modest-new & Exact second shape variation of the annular Steklov determinant, with strict mean-zero local minimality and a disk limiting corollary. \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy53ro7n\_\allowbreak{}m4 & 5 & 4 & 1 & 0 & 0 & strong-new & Exact general-order sphere zeta values and S² determinants, with functional equation and general-s Polyakov anomaly. \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy53ro7n\_\allowbreak{}m5 & 3 & 2 & 1 & 0 & 0 & modest-new & Three-loop MS field-renormalization cancellation for fractional Phi\^{}4, generalized to 0<s<1, plus a bubble-chain four-point subsector. \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy53ro7n\_\allowbreak{}m6 & 5 & 4 & 1 & 0 & 0 & strong-new & If-and-only-if Bernstein/Stieltjes classification of OS-positive thermal memory kernels, with sharp zero-mode and transfer-matrix obstructions. \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy53ro7n\_\allowbreak{}m7 & 7 & 7 & 0 & 0 & 0 & strong-new & Exact CP² zeta determinants for A, P₂ and P₄, with multiplicative anomaly, Weyl scaling, and fractional determinants. \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy53ro7n\_\allowbreak{}m8 & 4 & 2 & 2 & 0 & 0 & mixed & Positive-energy fractional Dirac field for 0<α<1, spinor ghost no-go, canonical-CAR obstruction, and sharpness at α=1. \\
+relativistic\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy5akore\_\allowbreak{}m1 & 2 & 2 & 0 & 0 & 0 & strong-new & Ambient tangent Caputo no-go on the mass hyperboloid, plus a global passive vector law in the velocity-ball chart. \\
+relativistic\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy5akore\_\allowbreak{}m2 & 0 & 0 & 0 & 0 & 0 & audited-funnel & \emph{funnel-audited, excluded} \\
+relativistic\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy5akore\_\allowbreak{}m3 & 4 & 1 & 3 & 0 & 0 & modest-new & Pointwise Caputo prolongation forces every C² target map to be affine, blocking nonlinear fixed-base Noether symmetries. \\
+relativistic\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy5akore\_\allowbreak{}m4 & 3 & 1 & 2 & 0 & 0 & modest-new & Continuous vanishing Caputo restoring forces never stop in finite time and have exact power-law tails. \\
+relativistic\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy5akore\_\allowbreak{}m5 & 4 & 2 & 2 & 0 & 0 & mixed & Complete signed-endpoint classification for distributed-order relaxation, with pure-endpoint table, asymptotics, and kinetic conservation threshold. \\
+relativistic\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy5akore\_\allowbreak{}m6 & 1 & 1 & 0 & 0 & 0 & modest-new & An explicit Fujita-type nonexistence threshold for causal time-fractional semilinear waves of order 1<γ<2. \\
+relativistic\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy5akore\_\allowbreak{}m7 & 1 & 1 & 0 & 0 & 0 & modest-new & Sharp positive-initial-slope positivity threshold and exact tail for proper-time Caputo relaxation at order α=3/2. \\
+relativistic\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy5akore\_\allowbreak{}m8 & 0 & 0 & 0 & 0 & 0 & audited-funnel & \emph{funnel-audited, excluded} \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}vii/swarm\_\allowbreak{}smy59stgp\_\allowbreak{}m1 & 0 & 0 & 0 & 0 & 0 & audited-funnel & \emph{funnel-audited, excluded} \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}vii/swarm\_\allowbreak{}smy59stgp\_\allowbreak{}m2 & 2 & 0 & 2 & 0 & 0 & extension-only & Anisotropic quadratic and product Bessel-tempered kernels with sharp tails and exponential-moment thresholds. \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}vii/swarm\_\allowbreak{}smy59stgp\_\allowbreak{}m3 & 3 & 1 & 2 & 0 & 0 & modest-new & Explicit local oscillatory asymptotics of the space-fractional wave kernel at the source, with zero accumulation and non-integrability. \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}vii/swarm\_\allowbreak{}smy59stgp\_\allowbreak{}m4 & 1 & 0 & 1 & 0 & 0 & extension-only & Explicit non-optimized two-sided bounds for untempered symmetric stable heat kernels in every dimension and order. \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}vii/swarm\_\allowbreak{}smy59stgp\_\allowbreak{}m5 & 3 & 2 & 1 & 0 & 0 & modest-new & Exact origin value and local/far-field asymptotics for 1D diffusion–wave kernels, with failure of positivity for α>2s. \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}vii/swarm\_\allowbreak{}smy59stgp\_\allowbreak{}m6 & 2 & 2 & 0 & 0 & 0 & modest-new & Sharp Lambert-W crossover between algebraic and exponential Mittag–Leffler regimes, plus a fixed-x first-order profile. \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}vii/swarm\_\allowbreak{}smy59stgp\_\allowbreak{}m7 & 2 & 0 & 1 & 1 & 0 & mixed & Integer-power fractional obstacle solutions on balls via a hypergeometric root polynomial, generalizing archived p=1,2 cases. \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}vii/swarm\_\allowbreak{}smy59stgp\_\allowbreak{}m8 & 2 & 0 & 2 & 0 & 0 & extension-only & Sharp restricted fractional Hardy inequalities on intervals for all 0<s<1, with remainder and non-attainment. \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy530777\_\allowbreak{}m1 & 3 & 2 & 1 & 0 & 0 & modest-new & Fixed-index fractional-oscillator eigenvalues cluster at κ as α→0+, with first-order asymptotics and explicit two-sided bounds. \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy530777\_\allowbreak{}m2 & 3 & 2 & 1 & 0 & 0 & strong-new & Finite-cycle fractional dynamics admit no submaximal local bond current; exact Fourier-support and aliasing thresholds classify when one exists. \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy530777\_\allowbreak{}m3 & 1 & 1 & 0 & 0 & 0 & modest-new & Complete entrywise positivity threshold for imaginary-time spectral fractional Laplacians on every finite cycle. \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy530777\_\allowbreak{}m4 & 6 & 2 & 4 & 0 & 0 & mixed & Explicit critical Sobolev counterexample and sharp band-limited constant, plus cutoff delta-well logarithmic renormalization. \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy530777\_\allowbreak{}m5 & 6 & 4 & 2 & 0 & 0 & strong-new & Critical fractional Coulomb zero resonance, power classification, Friedrichs spectrum, and threshold resolvent scaling. \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy530777\_\allowbreak{}m6 & 2 & 2 & 0 & 0 & 0 & strong-new & Sharp subluminal fractional Klein–Gordon tails and explicit complex stationary-point classification. \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy530777\_\allowbreak{}m7 & 0 & 0 & 0 & 0 & 0 & audited-funnel & \emph{funnel-audited, excluded} \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy530777\_\allowbreak{}m8 & 4 & 1 & 3 & 0 & 0 & modest-new & A non-atomic Pollard–Feller representation proves the global strict bound |E\_\allowbreak{}α(-iy)|<1 for 0<α<1 and y>0. \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy4yp98g\_\allowbreak{}m2 & 9 & 3 & 6 & 0 & 0 & mixed & Higher-dimensional twisted Epstein reciprocity, simple trivial zeros, rational-twist kernels, odd-value arithmetic, and a complex-twist no-go. \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy4yp98g\_\allowbreak{}m3 & 4 & 1 & 3 & 0 & 0 & modest-new & Sharp q→1 expansions and complex-parameter limits, with a genuinely non-O(1-q) fractional rate on continuous data. \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy4yp98g\_\allowbreak{}m5 & 8 & 5 & 3 & 0 & 0 & strong-new & Fractional partition polynomials receive arithmetic and zero classifications, varying-α asymptotics, and sharp failure obstructions. \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy4yp98g\_\allowbreak{}m7 & 11 & 5 & 6 & 0 & 0 & mixed & Rational-level Landen–Hecke reciprocity and resultant coefficients, exact branch norms, and CM specialisations/minimal polynomials. \\
+\midrule \textbf{batch B10 total} & \textbf{120} & \textbf{67} & \textbf{52} & \textbf{1} & \textbf{0} & & \\
+\end{longtable}
+\normalsize
+\subsection*{Batch B11: 39 reports; totals 134 / 107 / 23 / 4 / 0 (items / new / ext / cls / unc)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{5.6cm}rrrrr>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{15.0cm}@{}}
+\toprule
+report (volume / swarm\_dir) & $n_{\mathrm{items}}$ & $n_{\mathrm{new}}$ & $n_{\mathrm{ext}}$ & $n_{\mathrm{cls}}$ & $n_{\mathrm{unc}}$ & label & headline \\
+\midrule
+\endfirsthead
+\toprule
+report (volume / swarm\_dir) & $n_{\mathrm{items}}$ & $n_{\mathrm{new}}$ & $n_{\mathrm{ext}}$ & $n_{\mathrm{cls}}$ & $n_{\mathrm{unc}}$ & label & headline \\
+\midrule
+\endhead
+\midrule \multicolumn{8}{r}{\footnotesize continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy52f1ow\_\allowbreak{}m1 & 6 & 5 & 1 & 0 & 0 & strong-new & Exact zeta functions, zeta-determinants, ratio and Weyl-anomaly no-go for GJMS P4 versus (-Delta)\^{}2 on S\^{}6 \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy52f1ow\_\allowbreak{}m2 & 7 & 7 & 0 & 0 & 0 & modest-new & Full local conformal anomaly and finite nonconstant-Weyl Polyakov formula for P\_\allowbreak{}\{1/2\} on S\^{}2, with general-order structural formula \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy52f1ow\_\allowbreak{}m3 & 3 & 3 & 0 & 0 & 0 & strong-new & Two-loop MS beta function of the marginal fractional Phi\^{}4\_\allowbreak{}3 model at s=3/4 with exact b1,b2 and no O(g\^{}2) field renormalization \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy52f1ow\_\allowbreak{}m4 & 5 & 5 & 0 & 0 & 0 & strong-new & Fractional Maxwell on S\^{}2: flux-sector obstruction, BGW completion with exact theta-vacuum, determinant and trace anomaly \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy52f1ow\_\allowbreak{}m5 & 6 & 6 & 0 & 0 & 0 & strong-new & Exact fractional Steklov spectra and zeta determinants on the flat Mobius band and round annulus, with eta and massive product formulas \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy52f1ow\_\allowbreak{}m6 & 3 & 2 & 1 & 0 & 0 & modest-new & Entire-kinetic zeta on the p-adic Tate-curve worldsheet: log-periodic pole obstruction and exact fractional determinant \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy52f1ow\_\allowbreak{}m7 & 4 & 4 & 0 & 0 & 0 & strong-new & Curved-space zeta anomaly of conformal versus spectral fractional Dirac operators on round spheres in every dimension d \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy52f1ow\_\allowbreak{}m8 & 3 & 3 & 0 & 0 & 0 & strong-new & Timelike branches and real-symbol no-go, exact timelike stress identities, and finite-mode Fock failure for the spectral fractional scalar \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy50crzj\_\allowbreak{}m1 & 5 & 4 & 1 & 0 & 0 & strong-new & Zeta determinants, Weyl-anomaly no-go and unitarity obstruction for GJMS P4 versus (-Delta)\^{}2 on the round four-sphere \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy50crzj\_\allowbreak{}m2 & 5 & 5 & 0 & 0 & 0 & strong-new & Exact zeta determinant, constant-Weyl anomaly and spectral-fractional mismatch of the conformal fractional Laplacian P\_\allowbreak{}\{1/2\} on S\^{}2 \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy50crzj\_\allowbreak{}m3 & 3 & 2 & 1 & 0 & 0 & modest-new & Fractional Phi\^{}4\_\allowbreak{}3 at one loop: exact fish integrals, marginal beta function and sharp power-counting classification \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy50crzj\_\allowbreak{}m4 & 6 & 5 & 0 & 1 & 0 & strong-new & Fractional Maxwell on a flat two-torus: exact BRST partition, modular/Weyl anomalies and local stress-tensor no-go \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy50crzj\_\allowbreak{}m5 & 4 & 3 & 1 & 0 & 0 & modest-new & Massive fractional Steklov/Dirichlet-to-Neumann operator on a flat annulus: exact determinant, anomaly and reflection positivity \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy50crzj\_\allowbreak{}m6 & 5 & 4 & 0 & 1 & 0 & strong-new & One-loop obstruction between spectral fractional and entire-kinetic scalars on the flat two-torus: zeta pole, trace-log collapse and KL no-go \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy50crzj\_\allowbreak{}m7 & 3 & 3 & 0 & 0 & 0 & strong-new & Fractional Dirac operator on the flat torus and plane: exact determinants, nonlocal stress and locality no-go, constant-Weyl anomaly \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy50crzj\_\allowbreak{}m8 & 3 & 3 & 0 & 0 & 0 & strong-new & Nonlocal stress tensor of the spectral fractional scalar: null-energy threshold, explicit counterexample and torus modular Ward identity \\
+relativistic\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy59d7ve\_\allowbreak{}m1 & 2 & 2 & 0 & 0 & 0 & strong-new & Exact super-exponential tail and full moment class of the inverse-clock relativistic telegraph process for all 0<alpha<1 \\
+relativistic\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy59d7ve\_\allowbreak{}m2 & 1 & 0 & 1 & 0 & 0 & extension-only & Sharp finite-propagation criterion for passive memory kernels in the linearised relativistic sound sector \\
+relativistic\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy59d7ve\_\allowbreak{}m3 & 4 & 0 & 4 & 0 & 0 & extension-only & Fixed-base fractional Noether theorem for proper-time Caputo actions of order 1<alpha<2, with terminal derivative term \\
+relativistic\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy59d7ve\_\allowbreak{}m4 & 2 & 2 & 0 & 0 & 0 & modest-new & Compatibility obstruction x0=0 and exact linear tail for the Riemann-Liouville relativistic oscillator of order 1<alpha<2 \\
+relativistic\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy59d7ve\_\allowbreak{}m5 & 3 & 1 & 2 & 0 & 0 & mixed & General periodic forcing, 1<alpha<2 sinusoidal response and resonance geometry for the driven linearised fractional oscillator \\
+relativistic\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy59d7ve\_\allowbreak{}m6 & 6 & 5 & 0 & 1 & 0 & strong-new & Massive fractional propagators in all spacetime dimensions: exact Bessel kernels, full-cone support and positivity failure at every order \\
+relativistic\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy59d7ve\_\allowbreak{}m7 & 4 & 4 & 0 & 0 & 0 & strong-new & Distributed-order proper-time relaxation beyond positive interior measures: endpoint atoms, signed-kernel criterion and sharp counterexample \\
+relativistic\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy59d7ve\_\allowbreak{}m8 & 2 & 2 & 0 & 0 & 0 & modest-new & Threshold (Coulomb) forces in proper-time Caputo relaxation 0<alpha<2: finite stopping, impact reaction and positive-slope obstruction \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy54b9w9\_\allowbreak{}m1 & 3 & 3 & 0 & 0 & 0 & strong-new & Fractional Lambda>0 minisuperspace Euler problem: two-sided Sturm-Liouville spectrum, exact trace identity and unique de Sitter saddle \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy54b9w9\_\allowbreak{}m2 & 2 & 1 & 1 & 0 & 0 & modest-new & Exact Bunch-Davies solution and horizon-crossing factor for the fractional de Sitter tensor mode (0<alpha<1) \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy54b9w9\_\allowbreak{}m3 & 3 & 3 & 0 & 0 & 0 & strong-new & Path-independent fractional order on a multidimensional thermodynamic manifold: no-go, canonical fiberwise construction, RN-AdS signature \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy54b9w9\_\allowbreak{}m4 & 3 & 3 & 0 & 0 & 0 & modest-new & Sharp rotation and shear thresholds in the fractional Raychaudhuri equation, independent of alpha and fractional length scale \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy54b9w9\_\allowbreak{}m5 & 4 & 3 & 0 & 1 & 0 & strong-new & Lorentz-covariant causal positive-definite noise kernels in 4D: sharp no-go and exact Riesz-distribution classification \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy54b9w9\_\allowbreak{}m6 & 4 & 4 & 0 & 0 & 0 & strong-new & Higher-order fractional Lichnerowicz initial data 1<s<3/2: unique decaying solutions, divergent ADM flux and s=5/4 transition \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy54b9w9\_\allowbreak{}m7 & 2 & 0 & 2 & 0 & 0 & extension-only & Direct maximum-principle and heat-semigroup positivity witnesses for spectral fractional Laplacians on spheres for every alpha>1 \\
+fractional\_\allowbreak{}general\_\allowbreak{}relativity\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy54b9w9\_\allowbreak{}m8 & 1 & 1 & 0 & 0 & 0 & modest-new & Finite-offset demagnification of the fractional point lens at u=3/2 for every low order 0<s<=1, with uniform bound mu\_\allowbreak{}tot<565/567 \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy52eqrp\_\allowbreak{}m2 & 2 & 1 & 1 & 0 & 0 & modest-new & Exact closed-form evaluation of the open constant I\_\allowbreak{}\{2,1/2\} and the sharp L\^{}2 boundary-gradient constant at alpha=1/2 \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy52eqrp\_\allowbreak{}m3 & 1 & 1 & 0 & 0 & 0 & modest-new & Fractional quartic obstacle A(R\^{}2-|x|\^{}2)\_\allowbreak{}+\^{}2 on balls in R\^{}n: exact solution, sharp threshold and uniqueness \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy52eqrp\_\allowbreak{}m4 & 3 & 0 & 3 & 0 & 0 & extension-only & Higher-dimensional Bessel-tempered heat kernels at s=1/2 and the general-order first diffusive correction \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy52eqrp\_\allowbreak{}m5 & 1 & 0 & 1 & 0 & 0 & extension-only & Exact small-time asymptotics of the antipodal fractional heat kernel on S\^{}1 for 1<s<2 with negative leading coefficient \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy52eqrp\_\allowbreak{}m6 & 3 & 3 & 0 & 0 & 0 & strong-new & Non-attainment of the critical logarithmic Hardy constant on the half-line: attainment in H\^{}\{1/2\}, minimizer tails, non-attainment in H\^{}\{1/2\}\_\allowbreak{}0 \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy52eqrp\_\allowbreak{}m7 & 3 & 0 & 3 & 0 & 0 & extension-only & Sharpened positivity/zero threshold for E\_\allowbreak{}\{alpha,2\}(-x): positivity on (1,79/50] and certified negative value at alpha=1.59911521 \\
+fractional\_\allowbreak{}pde\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy52eqrp\_\allowbreak{}m8 & 4 & 4 & 0 & 0 & 0 & strong-new & Exact fractional heat trace on a flat two-torus for general order s in (0,1): Poisson, Mellin-Barnes, small-a expansion and modular law \\
+\midrule \textbf{batch B11 total} & \textbf{134} & \textbf{107} & \textbf{23} & \textbf{4} & \textbf{0} & & \\
+\end{longtable}
+\normalsize
+\subsection*{Batch B12: 39 reports; totals 119 / 110 / 8 / 1 / 0 (items / new / ext / cls / unc)}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{5.6cm}rrrrr>{\raggedright\arraybackslash}p{1.75cm}>{\raggedright\arraybackslash}p{15.0cm}@{}}
+\toprule
+report (volume / swarm\_dir) & $n_{\mathrm{items}}$ & $n_{\mathrm{new}}$ & $n_{\mathrm{ext}}$ & $n_{\mathrm{cls}}$ & $n_{\mathrm{unc}}$ & label & headline \\
+\midrule
+\endfirsthead
+\toprule
+report (volume / swarm\_dir) & $n_{\mathrm{items}}$ & $n_{\mathrm{new}}$ & $n_{\mathrm{ext}}$ & $n_{\mathrm{cls}}$ & $n_{\mathrm{unc}}$ & label & headline \\
+\midrule
+\endhead
+\midrule \multicolumn{8}{r}{\footnotesize continued on next page} \\
+\endfoot
+\bottomrule
+\endlastfoot
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}vi/swarm\_\allowbreak{}smy550znf\_\allowbreak{}m1 & 4 & 4 & 0 & 0 & 0 & strong-new & Closed general-d zeta determinant formula for the conformal fractional Laplacian P\_\allowbreak{}s on S\^{}d, and sharp failure of pure-Q\_\allowbreak{}4 normalization on S\^{}4 \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}vi/swarm\_\allowbreak{}smy550znf\_\allowbreak{}m2 & 4 & 4 & 0 & 0 & 0 & strong-new & Exact Stieltjes classification of single-temperature reflection-positive memory kernels, with sharp zero-mode threshold and obstructions \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}vi/swarm\_\allowbreak{}smy550znf\_\allowbreak{}m3 & 4 & 3 & 1 & 0 & 0 & strong-new & Pointwise and averaged null-energy positivity for the KL-diagonal fractional stress tensor in d>=2, plus pair-sector rigidity obstruction \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}vi/swarm\_\allowbreak{}smy550znf\_\allowbreak{}m4 & 6 & 6 & 0 & 0 & 0 & strong-new & Sharp d>=2 no-go for finite-variance O(d)-invariant reflection-positive Gaussian fields, with explicit cusp counterexample and sharp d=1 construction \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}vi/swarm\_\allowbreak{}smy550znf\_\allowbreak{}m5 & 3 & 1 & 2 & 0 & 0 & modest-new & All-orders vanishing of the MS field renormalization Z\_\allowbreak{}phi=1 and gamma\_\allowbreak{}phi=0 in fractional Phi\^{}4 for 0<s<1 \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}vi/swarm\_\allowbreak{}smy550znf\_\allowbreak{}m6 & 2 & 2 & 0 & 0 & 0 & modest-new & Complete simultaneous second shape variation of the Steklov zeta determinant on a planar annulus, with Morse index and sharp non-extremality \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}vi/swarm\_\allowbreak{}smy550znf\_\allowbreak{}m7 & 4 & 4 & 0 & 0 & 0 & strong-new & Exact monopole-Laplacian and twisted-Dirac spectra, zeta functions, fractional determinants and heat-trace data on S\^{}2, with flux jump in zeta(0) \\
+fractional\_\allowbreak{}qft\_\allowbreak{}string\_\allowbreak{}findings\_\allowbreak{}vi/swarm\_\allowbreak{}smy550znf\_\allowbreak{}m8 & 4 & 4 & 0 & 0 & 0 & strong-new & Exact supercritical spectrum, eta invariant and absolute zeta determinant formula for the conformal fractional Laplacian P\_\allowbreak{}s on round spheres \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy4wuytj\_\allowbreak{}m1 & 1 & 1 & 0 & 0 & 0 & modest-new & Fractional quantum modularity of weight 1/2-2s and explicit cocycle for Z\_\allowbreak{}\{chi,h/k\}(s) on Gamma\_\allowbreak{}chi, with period integral \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy4wuytj\_\allowbreak{}m2 & 4 & 3 & 0 & 1 & 0 & modest-new & Exact all-s CM half-twist values and arithmetic value table for rational-twist Dirichlet series, with higher-dimensional torus Mellin-Barnes expansion \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy4wuytj\_\allowbreak{}m3 & 5 & 5 & 0 & 0 & 0 & modest-new & Unconditional q->1\^{}- convergence of fractional q-integrals, Jackson derivatives, Caputo/Riemann-Liouville q-derivatives and q-Mittag-Leffler solutions \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy4wuytj\_\allowbreak{}m5 & 2 & 2 & 0 & 0 & 0 & modest-new & Complete asymptotic expansion and individual asymptotics for fractional partition numbers p\_\allowbreak{}alpha(n), 0<alpha<1, with eventual strict monotonicity \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy4wuytj\_\allowbreak{}m6 & 5 & 5 & 0 & 0 & 0 & strong-new & Exact Borel structure, non-Borel-summability no-go, rigorous median resummation and sharp remainder bounds for fractional Weyl-Lambert expansions \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy4wuytj\_\allowbreak{}m7 & 4 & 4 & 0 & 0 & 0 & strong-new & Fractional Landen-Hecke correspondences: algebraicity iff N\^{}s rational, modular-equation factorization, complex-s natural boundaries, fractional AGM \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}ii/swarm\_\allowbreak{}smy4wuytj\_\allowbreak{}m8 & 5 & 5 & 0 & 0 & 0 & strong-new & Exact determinant formula, meromorphic continuation, zeta(0) and heat coefficients for fractional GJMS P\_\allowbreak{}\{2gamma\} on round S\^{}n at general order \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy57rz97\_\allowbreak{}m1 & 4 & 4 & 0 & 0 & 0 & strong-new & Complete spherical-harmonic classification of homogeneous solutions of the critical fractional Coulomb equation in the strip 1-d<nu<1 \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy57rz97\_\allowbreak{}m2 & 1 & 0 & 1 & 0 & 0 & extension-only & Real-time phase-space Fresnel path-integral representation for the fractional Schrodinger equation with quadratic confining potential \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy57rz97\_\allowbreak{}m3 & 2 & 2 & 0 & 0 & 0 & modest-new & Small-order Weyl law N\_\allowbreak{}alpha(E)=(1+o(1))W\_\allowbreak{}\{alpha,4\}(E) with quantitative O(alpha\^{}\{5/4\}) bound for the 1D quartic fractional oscillator \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy57rz97\_\allowbreak{}m4 & 4 & 2 & 2 & 0 & 0 & modest-new & Strict off-diagonal negativity and full-support pair flux of spectral fractional graph Laplacians for 0<alpha<2, with exact kernels and thresholds \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy57rz97\_\allowbreak{}m5 & 0 & 0 & 0 & 0 & 0 & audited-funnel & \emph{funnel-audited, excluded} \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy57rz97\_\allowbreak{}m6 & 0 & 0 & 0 & 0 & 0 & audited-funnel & \emph{funnel-audited, excluded} \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy57rz97\_\allowbreak{}m7 & 2 & 2 & 0 & 0 & 0 & modest-new & Nonzero Hermitian initial derivative rho\_\allowbreak{}1 forces loss of positivity for Caputo-Lindblad dynamics with dephasing and detuning in 1<alpha<3/2 \\
+fractional\_\allowbreak{}quantum\_\allowbreak{}mechanics\_\allowbreak{}findings\_\allowbreak{}v/swarm\_\allowbreak{}smy57rz97\_\allowbreak{}m8 & 3 & 3 & 0 & 0 & 0 & modest-new & Sharp tau\^{}\{-d\} exterior asymptotics and sharp envelope of the free fractional Klein-Gordon sine propagator at alpha=1 in dimensions d>=2 \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy52qsdd\_\allowbreak{}m1 & 1 & 1 & 0 & 0 & 0 & modest-new & Exact constrained second variation and Rayleigh-Plateau threshold instability of Euclidean fractional CMC cylinders under axisymmetric perturbations \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy52qsdd\_\allowbreak{}m2 & 5 & 5 & 0 & 0 & 0 & strong-new & Sharp threshold alpha*p>m for non-degeneracy of the intrinsic m-dimensional Gagliardo energy on [0,1]\^{}m, with sharp Morrey exponent \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy52qsdd\_\allowbreak{}m3 & 2 & 2 & 0 & 0 & 0 & modest-new & Complete third-order nonabelian Caputo Picard defect with explicit nonzero coefficients Delta\_\allowbreak{}0(alpha), Delta\_\allowbreak{}1(alpha) and cocycle/gauge obstructions \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy52qsdd\_\allowbreak{}m4 & 3 & 3 & 0 & 0 & 0 & modest-new & Exact order-(2s-2) symbol of the normalized geodesic-distance Slobodeckij operator minus the spectral fractional Laplacian, in terms of R and Ric \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy52qsdd\_\allowbreak{}m5 & 3 & 3 & 0 & 0 & 0 & modest-new & Exact critical spectral fractional resistance R\_\allowbreak{}2 on S\^{}2 (dilogarithm formula), quadratic tensor Q\_\allowbreak{}s, and polyhomogeneous expansion at s=3 \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy52qsdd\_\allowbreak{}m6 & 3 & 3 & 0 & 0 & 0 & modest-new & Exact positivity set (1,infinity) for distance-two entries of the spectral fractional Laplacian on cycles, and sign pattern for 1<s<2 \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy52qsdd\_\allowbreak{}m7 & 3 & 3 & 0 & 0 & 0 & modest-new & Fractional de Rham-Hodge theorem on an interval with absolute boundary conditions: decomposition, boundary Stokes defect, heat trace and determinant \\
+fractional\_\allowbreak{}differential\_\allowbreak{}geometry\_\allowbreak{}findings\_\allowbreak{}iii/swarm\_\allowbreak{}smy52qsdd\_\allowbreak{}m8 & 3 & 3 & 0 & 0 & 0 & modest-new & Exact extinction, spherical-harmonic linearization multiplier mu\_\allowbreak{}k(alpha,n), and full sign theorem on S\^{}2 for fractional hypersurface shortening \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy57ytle\_\allowbreak{}m1 & 2 & 2 & 0 & 0 & 0 & modest-new & Rigidity: E\_\allowbreak{}a(z) is a same-base q-Pochhammer product iff a=q, and explicit values for every backward iterate of the Kummer point \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy57ytle\_\allowbreak{}m2 & 5 & 3 & 2 & 0 & 0 & modest-new & p-adic interpolation, Lucas/Frobenius congruences and exact rational denominators for fractional partition polynomials p\_\allowbreak{}alpha(n) \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy57ytle\_\allowbreak{}m3 & 3 & 3 & 0 & 0 & 0 & modest-new & Explicit vector-valued quasimodular and scalar almost holomorphic modular completions of even fractional theta moments F\_\allowbreak{}\{2j\} \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy57ytle\_\allowbreak{}m4 & 2 & 2 & 0 & 0 & 0 & modest-new & Exact cusp asymptotics of the partial-theta fractional q-transform with a logarithmic transition at alpha=1, and no product/eta evaluation \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy57ytle\_\allowbreak{}m5 & 1 & 1 & 0 & 0 & 0 & modest-new & Exact median Borel resummation M(t)=L(t)-P(t) and Stokes jump S\_\allowbreak{}+-S\_\allowbreak{}-=-(4 pi i/t)L(4 pi\^{}2/t) for the Lambert divisor series \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy57ytle\_\allowbreak{}m6 & 3 & 3 & 0 & 0 & 0 & modest-new & q-Mittag-Leffler determinant, zero-free disk |mu|<Gamma\_\allowbreak{}q(alpha+2), and meromorphic continuation for fractional q-Sturm-Liouville Dirichlet problem \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy57ytle\_\allowbreak{}m7 & 3 & 3 & 0 & 0 & 0 & modest-new & Proof that the odd-level Landen branch polynomials P\_\allowbreak{}N(X,k) lie in Z[k][X] for every odd N, via norm factorization and an algebraic descent lemma \\
+fractional\_\allowbreak{}qseries\_\allowbreak{}modular\_\allowbreak{}findings\_\allowbreak{}iv/swarm\_\allowbreak{}smy57ytle\_\allowbreak{}m8 & 4 & 4 & 0 & 0 & 0 & modest-new & Proof of the Barnes-grouped-product multiplicative anomaly identity for fractional GJMS determinants on round spheres for all n>=2 \\
+\midrule \textbf{batch B12 total} & \textbf{119} & \textbf{110} & \textbf{8} & \textbf{1} & \textbf{0} & & \\
+\end{longtable}
+\normalsize
+\end{document}

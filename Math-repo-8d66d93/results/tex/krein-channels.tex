@@ -1,0 +1,1255 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,
+  pdftitle={Quantum channels on Krein spaces}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ph}{\varphi}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\title{Quantum channels on Krein spaces\\[0.4em]
+{\large complete positivity, entropy, and the physical trace}}
+\author{M.~Truong, D.~Smittle, A.~Truong, and Open Math}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent A Krein space is a Hilbert space with an indefinite inner product fixed by a fundamental
+symmetry $\eta=\eta^*=\eta^{-1}$. Quantum channels, complete positivity, Kraus decompositions,
+Stinespring dilations and the twisted partial-transpose criterion all have versions adapted to this setting, and they are
+in the literature for finite dimension. This paper is about what happens next: which quantities
+survive as information-theoretic objects, and what the indefinite metric does to them. The central
+observation is that a Krein state is $\rho=\eta D$ with $D\ge0$, so that $|\rho|=D$: the object
+carrying the probabilities is $D$, not $\rho$, and $\rho$ is $D$ composed with the metric. Every
+entropy functional must therefore be a function of $D$, and the data-processing inequality must be
+applied to the completely positive map $D\mapsto\Psi_T(D)$. The definition itself is not new --- it is
+the metric-transformed von Neumann entropy already used in the pseudo-Hermitian literature --- and what
+is at issue here is its monotonicity under a channel class. The entropy of the normalised $D$ is
+then non-negative, concave on each slice of constant $\operatorname{Tr}D$, and vanishes exactly on the
+pure states; it is monotone under every
+physical channel whose $D$-picture is unital and trace preserving. But \emph{no} continuous functional of the
+spectrum of $\widehat D$ is monotone under all physical channels: the dephasing and a pinching
+channel force opposite Schur-monotonicity, so every spectral entropy --- von Neumann, R\'enyi,
+Tsallis, purity --- fails, and the failure is quantifiable, with an explicit pinching family whose
+entropy leaves its initial value at an exactly computable parameter and decreases to zero. The
+metric-twisted relative entropy is worse than false: it is the ordinary relative entropy of
+unnormalised operators, and an exact two-term identity locates the obstruction in two logarithmic
+trace terms which cancel precisely when the $D$-picture is trace preserving --- so for a physical
+channel the naive data-processing inequality for it holds exactly when the $D$-picture is trace
+preserving and fails otherwise, and it is
+not claimed. The natural quantitative repair also fails:
+the entropy defect is \emph{not} bounded by its value at a uniform reference point --- which for the
+signatures in question need not even be a state, since no maximally mixed Krein state exists when the
+negative index is at least the positive one --- and an explicit physical channel in two dimensions
+gives a defect of $0.1631$ against a bound of $0.0758$. The
+result is a no-go with a sharp positive part: the entropy is monotone on the class of channels whose
+$D$-picture is unital and trace preserving up to a common positive scale, and no larger spectral
+class is monotone. Neither hypothesis can be dropped: in the degenerate case $\eta=1$ the setting is
+ordinary quantum mechanics, where entropy fails to be monotone under the reset channel. The
+entanglement theory of these spaces behaves less like its ordinary counterpart than the channel
+theory does, and it is developed in a companion paper \cite{entanglement}; here we record only the
+definition of $\eta$-separability and the fact that the ordinary partial trace does not preserve the
+Krein state cone. The indefinite mass
+tower of the companion papers is treated last: its arithmetic coefficient is attached to the
+operator and to a cone, not to any state, so it is at most an entropy density and not an
+entanglement entropy, and the chamber--wedge split is not a bipartition at all: it carries no state, and
+the sector on its negative side has no Fock factor.
+\end{abstract}
+
+\tableofcontents
+
+\section{Conventions, and two cones that must not be confused}
+
+Throughout $K$ is a Krein space: a Hilbert space with a bounded self-adjoint involution $\eta$,
+$\eta^2=1$, and two pairings
+\[
+  \langle x,y\rangle_\eta=\langle x,\eta y\rangle\ (\text{Hilbert}),\qquad
+  [x,y]=\langle x,\eta y\rangle\ (\text{indefinite}),
+\]
+the notation being deliberately redundant: the Hilbert pairing is $\langle\cdot,\eta\,\cdot\rangle$
+and the indefinite one is the same expression without the metric. Write $\eta$-adjoint
+$X^\#=\eta X^*\eta$. The space splits as $K=K_+\oplus K_-$ with $\eta=\pm1$ on $K_\pm$, and
+$d_\pm=\dim K_\pm$ are the positive and negative indices.
+
+\begin{definition}[$\eta$-positive]
+For self-adjoint $A$, write $A\ge_\eta0$ if $[x,Ax]\ge0$ for every $x$, i.e.\ if $\langle x,\eta Ax\rangle\ge0$
+for every $x$. Since $\eta A$ is then self-adjoint, this is equivalent to $\eta A\ge0$ in the ordinary
+Hilbert sense.
+\end{definition}
+
+\begin{remark}[two normalisations in the literature, and which one this paper uses]\label{rem:conventions}
+The indefinite-metric literature normalises the state by requiring $J\rho$ itself to be a density
+operator: Felipe-Sosa and Felipe define a quantum $J$-state as a matrix $B$ such that $JB$ is a
+quantum state \cite{fsf20}, and the convention is restated in \cite{jones26} as ``a $J$-quantum
+state is an operator $P$ such that $JP$ is a quantum state''. Under that convention the states are
+$\{\eta D:D\text{ a density operator}\}$, normalised by $\operatorname{Tr}D=1$, and the state
+variable is an honest density operator, so the entropy of a state is $S_{\mathrm{vN}}(D)$.
+This paper uses the other slice of the same cone, $\operatorname{Tr}\rho=1$, i.e.
+$\operatorname{Tr}(\eta D)=1$, in which $\rho$ itself is the trace-one operator and the ghost
+content $\operatorname{Tr}D-1\ge0$ (Remark~\ref{rem:normalisation}) is a parameter of the state.
+The two slices are genuinely different --- the state variable $D=\operatorname{diag}(\tfrac12,\tfrac12)$
+is admissible in the first and not in the second ($\operatorname{Tr}(\eta D)=0$), while
+$D=\operatorname{diag}(2,1)$ is admissible in the second and not the first
+($\operatorname{Tr}D=3$); the states themselves are $\operatorname{diag}(\tfrac12,-\tfrac12)$ and
+$\operatorname{diag}(2,-1)$ ---
+and the results of \S\ref{sec:dpi} are statements about the second. The choice is not cosmetic: in
+the first normalisation the entropy is that of a density operator and the question of monotonicity
+takes its ordinary form, while in the second the state carries a ghost fraction and the obstruction
+of Theorem~\ref{thm:nomonotone} appears. The two conventions are not rivals and neither is an error:
+Bag, Rohilla and Trivedi \cite{brt24} work on the first slice --- their Definition~5.3 normalises a
+$U$-state by $\operatorname{Tr}(U^*\rho)=1$ --- and their Definition~5.1 asks a
+$(U_A,U_B)$-channel to be trace preserving in the \emph{ordinary} sense, which is precisely the
+condition that preserves their normalisation. The present paper works on the second slice and
+therefore uses the condition that preserves $\operatorname{Tr}\rho=1$; the two theories are the
+same dictionary applied to different state spaces, and the no-go below is a statement about the
+second. What does change between them is which trace condition counts as physical, and that is
+settled once and for all in Remark~\ref{rem:whichtrace}.
+\end{remark}
+
+\begin{lemma}[the $\eta$-positive cone is the twist of the PSD cone]\label{lem:cone}
+$\{A:A^\#=A,\ A\ge_\eta0\}=\{\eta D:D\ge0,\ D=D^*\}$, and the map $D\mapsto\eta D$ is a linear
+bijection of the PSD cone onto it.
+\end{lemma}
+\begin{proof}
+If $A=\eta D$ with $D\ge0$ then $\eta A=D\ge0$ and $A^\#=\eta(\eta D)^*\eta=\eta D\eta\eta=\eta D=A$.
+Conversely if $A^\#=A$ and $A\ge_\eta0$ put $D=\eta A$; then $D\ge0$ and $A=\eta D$.
+\end{proof}
+
+\begin{remark}[what the index controls: components, not emptiness]\label{rem:components}
+The positive cone $C_\eta=\{x:q_\eta(x)>0\}$ is open for every bounded $\eta$, since $q_\eta$ is
+continuous, so its interior is non-empty whenever $\mathrm{pos.ind}(\eta)\ge1$; the negative index,
+finite or infinite, is irrelevant to that. What the index controls is the number of components. On a
+\emph{real} Krein space with $\mathrm{pos.ind}(\eta)=1$, $q_\eta(x)>0$ forces the sign of the single
+positive coordinate, so $C_\eta$ has exactly two components, and choosing one is the choice of a
+physical half --- which is what PT-symmetric quantum mechanics does. For $\mathrm{pos.ind}(\eta)\ge2$
+one rotates inside $H_+$ to flip that sign, so $C_\eta$ is connected and no canonical half exists; in
+the complex case $C_\eta$ is path-connected always. The correct reading of ``finite index is what
+makes PT work'' is therefore not non-emptiness but the existence of a canonical component, and the
+tower, whose positive index is infinite, has none.
+\end{remark}
+
+\begin{remark}[double positivity]\label{rem:doublepos}
+The states that are positive both in the Krein and in the Hilbert sense,
+$\mathcal S_\eta\cap\{\rho\ge0\}$, are exactly the PSD operators on $H_+$ of trace one, since
+$\rho\ge0$ together with $\rho^\#=\rho$ forces $[\rho,\eta]=0$. This sector is strictly smaller than
+$\mathcal S_\eta$: it does not contain $\operatorname{diag}(2,-1)$. On it the ordinary von Neumann
+entropy is defined and obeys the ordinary data-processing inequality for channels that are both
+completely positive and Krein. The two entropy constructions are therefore not rivals: the ordinary
+one lives on the double-positive sector and the one of \S\ref{sec:dpi} lives on all of
+$\mathcal S_\eta$.
+\end{remark}
+
+There is a second cone in the literature, the \emph{square cone} $\{B^\#B:B\in B(K)\}$, and the two
+are different: with $\eta=\operatorname{diag}(1,-1)$, the operator $\operatorname{diag}(0,1)$ is
+$B^\#B$ for $B=\operatorname{diag}(0,1)$, while $\operatorname{diag}(0,1)=\eta D$ would require
+$D=\operatorname{diag}(0,-1)$, which is not positive. The two cones must not be conflated: the
+quadratic-form reading is the one in which the state condition below is stated, and it is the
+reading used throughout. This fork is a genuine definitional choice and it is recorded as such.
+
+\begin{definition}[Krein state]\label{def:state}
+$\mathcal S_\eta=\{\rho:\rho^\#=\rho,\ \rho\text{ trace class},\ \operatorname{Tr}\rho=1,\
+\rho\ge_\eta0\}$.
+\end{definition}
+
+\noindent
+By Lemma~\ref{lem:cone} every state is $\rho=\eta D$ with $D\ge0$ trace class and
+$\operatorname{Tr}(\eta D)=1$; and conversely.
+
+\section{Channels: $\eta$-complete positivity, Kraus, and physical channels}\label{sec:cp}
+
+\begin{definition}[$\eta$-CP]
+$T:B(K)\to B(K)$ is $\eta$-completely positive if $(\mathrm{id}_n\otimes T)(A)\ge_\eta0$ for every
+$n$ and every $A\ge_\eta0$ in $B(\mathbb C^n\otimes K)$.
+\end{definition}
+
+The reduction below is not new machinery: it is the observation, used in \cite{jones26} to prove a
+data-processing inequality for $J$-fidelity, that a $(J_1,J_2)$-channel is the same thing as a map
+whose $D$-picture $J_2\Phi(J_1\,\cdot\,)$ is a channel.
+
+\begin{theorem}[$\eta$-CP is ordinary CP after the twist]\label{thm:cp}
+Let $\Psi_T(A)=\eta\,T(\eta A)$. Then $T$ is $\eta$-CP if and only if $\Psi_T$ is completely positive
+in the ordinary sense.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:cone} applied fibrewise, $A\ge_\eta0$ means $A=(\eta_n\otimes\eta)D$ with $D\ge0$,
+and $B\ge_\eta0$ means $B=(\eta_n\otimes\eta)E$ with $E\ge0$. Since
+$(\eta_n\otimes\eta)(\mathrm{id}_n\otimes T)(\eta_n\otimes\eta)=\mathrm{id}_n\otimes\Psi_T$, the
+defining condition is exactly positivity of $\mathrm{id}_n\otimes\Psi_T$ for every $n$.
+\end{proof}
+
+\begin{theorem}[Kraus form]\label{thm:kraus}
+$T$ is $\eta$-CP if and only if $T(\rho)=\sum_jK_j\rho K_j^\#$ for bounded $K_j$; among these, $T$ is
+\emph{ordinarily} trace preserving if and only if $\sum_jK_j^\#K_j=1$. With $M_j=\eta K_j\eta$ the
+Kraus operators of the $D$-picture, the $D$-picture is trace preserving if and only if
+$\sum_jM_j^*M_j=1$; the two conditions are inequivalent and neither implies the other.
+\end{theorem}
+\begin{proof}
+If $T$ is $\eta$-CP then $\Psi_T(A)=\sum_jM_jAM_j^*$ by ordinary Kraus, and $K_j=\eta M_j\eta$ gives
+$K_j^\#=\eta K_j^*\eta=M_j^*$ and $K_j\rho K_j^\#=\eta M_j(\eta\rho)M_j^*$, so the sum is
+$\eta\Psi_T(\eta\rho)=T(\rho)$. Conversely $T(\rho)=\sum_jK_j\rho K_j^\#$ gives
+$\Psi_T(A)=\sum_jM_jAM_j^*$ with $M_j=\eta K_j\eta$. Trace preservation:
+$\operatorname{Tr}T(\rho)=\operatorname{Tr}(\rho\sum_jK_j^\#K_j)$.
+\end{proof}
+
+\begin{definition}[physical channel]\label{def:physical}
+$T$ is a \emph{physical channel} (in the wide sense) if it is $\eta$-CP and \emph{ordinarily} trace
+preserving, $\operatorname{Tr}T(\rho)=\operatorname{Tr}\rho$ for every $\rho$. Equivalently $\Psi_T$
+is completely positive and $\Psi_T^*(\eta)=\eta$.
+\end{definition}
+
+\begin{remark}[which trace is the physical one]\label{rem:whichtrace}
+Ordinary trace preservation is not an arbitrary choice of convention, and the indefinite trace is
+not the physical condition here. The state space of Definition~\ref{def:state} is the slice
+$\operatorname{Tr}\rho=1$ of the cone, so the functional that has to be preserved is
+$\rho\mapsto\operatorname{Tr}\rho$; a map that did not preserve it would not map this state space
+into itself. Requiring instead $\operatorname{Tr}(\eta T(\rho))=\operatorname{Tr}(\eta\rho)$
+preserves $\operatorname{Tr}(\eta D)$, which is the \emph{other} slice --- the normalisation
+$\operatorname{Tr}D=1$ of Remark~\ref{rem:conventions}, on which \cite{brt24} and \cite{fsf20}
+work. In the $D$-picture the two conditions read $\Psi_T^*(\eta)=\eta$ and $\Psi_T^*(I)=I$
+respectively, and they are inequivalent: on signature $(1,1)$ the map
+$\Psi(X)=\operatorname{Tr}(X)|e_1\rangle\langle e_1|$ has $\Psi^*(I)=I$ while its $T$ is not
+ordinarily trace preserving, and
+$\Psi_c(X)=X+c|w\rangle\langle w|\operatorname{Tr}X$ with $w$ $\eta$-null has
+$\Psi_c^*(\eta)=\eta$ while $\Psi_c^*(I)=(1+c\|w\|^2)I\neq I$. The reading matters for the
+\emph{witness}, not for the conclusion: under the indefinite-trace reading the pinching $\Psi_c$
+of Theorem~\ref{thm:nomonotone} would be excluded, and that pinching is the counterexample. So the
+paper states the reading once and uses it throughout.
+\end{remark}
+
+\begin{remark}[the wide class is genuinely wider]\label{rem:wide}
+It is natural to ask for more: that $T$ map the positive sector's states into themselves, i.e.\ that
+$T(\mathcal P)\subseteq\mathcal P$ for $\mathcal P=\{\rho\in\mathcal S_\eta:\Pi_-\rho\Pi_-=0\}$.
+That is a strictly stronger condition. The hyperbolic rotation
+$R=\begin{pmatrix}\cosh t&\sinh t\\ \sinh t&\cosh t\end{pmatrix}$ is a Krein isometry,
+$R^\#R=1$, so $T(\rho)=R\rho R^\#$ is $\eta$-CP and trace preserving; but it sends the positive-sector
+state $\operatorname{diag}(1,0)$ to an operator whose $\Pi_-$-compression is $-\sinh^2t$, so
+$\mathcal P$ is not preserved. The monotonicity theorem of \S\ref{sec:dpi} is stated for the wide class; the narrow class is the
+class of channels that respect the positivity structure of the companion paper, and it does not
+restore monotonicity either (a sector-preserving channel of signature $(2,1)$ that resets the
+positive sector is an explicit counterexample).
+\end{remark}
+
+\begin{proposition}[the Krein gap is the ordinary gap]\label{prop:gap}
+$T(\rho)=\eta\rho^{T}\eta$ is $\eta$-positive and not $\eta$-CP: its $D$-picture is
+$\Psi_T(B)=\eta T(\eta B)=B^{T}$, the transpose, which is positive and not completely positive.
+So the positivity/complete-positivity gap for indefinite metric is exactly the ordinary one under the
+dictionary $\Psi=\eta\,T(\eta\,\cdot\,)$.
+\end{proposition}
+\begin{proof}
+Substituting $T(\eta B)=\eta(\eta B)^{T}\eta=\eta B^{T}\eta^{T}\eta=\eta B^{T}$ (using $\eta=\eta^T=\eta^{-1}$)
+gives $\Psi_T(B)=\eta T(\eta B)=\eta\,\eta B^{T}=B^{T}$, the transpose. So the $D$-picture of $T$ is the
+transpose, which is positive: $B\ge0\Rightarrow B^{T}\ge0$. It is not completely positive: for $d\ge2$
+the partial transpose $\operatorname{id}\otimes(\cdot)^T$ fails to preserve positivity (a maximally
+entangled projection has a partial transpose with a negative eigenvalue), and complete positivity of
+$\Psi_T$ is exactly that preservation on $M_d\otimes M_d$. Since $T$ is $\eta$-positive iff $\Psi_T$ is
+positive and $\eta$-CP iff $\Psi_T$ is CP, the gap coincides with the ordinary one.
+\end{proof}
+
+\begin{proposition}[the chamber projection is a filter, the chamber dephasing is a channel]\label{prop:chamber}
+Let $\Pi_\pm$ be complementary orthogonal projections with $\Pi_+-\Pi_-=\kappa$ a grading.
+Then (i) $\rho\mapsto\Pi_+\rho\Pi_+$ is $\eta$-CP but not trace preserving, and is not a channel;
+(ii) $\Psi(D)=\Pi_+D\Pi_++\Pi_-D\Pi_-$ is completely positive and unital with $\Psi^*(\kappa)=\kappa$,
+so the corresponding $T$ is a physical channel.
+\end{proposition}
+\begin{proof}
+(i) The map $\rho\mapsto\Pi_+\rho\Pi_+$ has $D$-picture $B\mapsto\Pi_+\eta B\Pi_+$ up to the metric signs,
+which is a composition of the CP maps $B\mapsto\Pi_+B$ and $B\mapsto B\Pi_+$, hence $\eta$-CP; but
+$\operatorname{Tr}(\eta\,\Pi_+\rho\Pi_+)=\operatorname{Tr}(\Pi_+\eta\Pi_+\rho)$ and $\Pi_+\eta\Pi_+=\Pi_+$,
+so the trace drops by the weight of $\Pi_-$, and it is not trace preserving, hence not a channel.
+
+(ii) $\Psi=\Pi_+(\cdot)\Pi_++\Pi_-(\cdot)\Pi_-$ is a sum of two CP maps, hence CP; it is unital because
+$\Pi_++\Pi_-=\mathbb 1$; and $\kappa\Pi_\pm=\pm\Pi_\pm$ gives
+$\Psi^*(\kappa)=\Pi_+\kappa\Pi_++\Pi_-\kappa\Pi_-=\Pi_+-\Pi_-=\kappa$, which is the compatibility with the
+metric that makes the corresponding $T$ physical.
+\end{proof}
+
+\section{The state space, and what infinite negative index does}\label{sec:states}
+
+\begin{theorem}[states]\label{thm:states}
+$\mathcal S_\eta=\{\eta D: D\ge0\text{ trace class},\ \operatorname{Tr}(\eta D)=1\}$. It is convex and
+non-empty if and only if $d_+\ge1$, independently of $d_-$. Its extreme points are
+$\eta|v\rangle\langle v|$ with $[v,v]=1$. If $d_-=\infty$ it is not bounded in trace norm.
+\end{theorem}
+\begin{proof}
+The description is Lemma~\ref{lem:cone} with the trace condition. Non-emptiness: a unit vector in
+$K_+$ gives $D=|v\rangle\langle v|$ with $\operatorname{Tr}(\eta D)=1$. Extremality: a state is
+extreme iff $D$ is rank one. Unboundedness: take $D=tP_++sP_-$ with $t-s=1$, $t,s\ge0$; then
+$\operatorname{Tr}|\eta D|=t+s$ is unbounded.
+\end{proof}
+
+\begin{remark}[the normalisation is the whole story]\label{rem:normalisation}
+For a state, $\operatorname{Tr}D=1+2\operatorname{Tr}(P_-D)\ge1$, with equality exactly when the
+state has no negative-norm component. So ``the state lives on $K_+$'' is the condition
+$\operatorname{Tr}D=1$, and $\operatorname{Tr}D-1$ measures the ghost content. The state condition
+$\operatorname{Tr}(\eta D)=1$ is an indefinite slice of the PSD cone: non-compact and unbounded,
+where $\operatorname{Tr}D=1$ would be compact. This, and not an empty cone, is what infinite
+negative index does.
+\end{remark}
+
+\section{Entropy: what is defined, what is monotone, and what is not}\label{sec:dpi}
+
+The object that carries the probabilities is $D=\eta\rho$, not $\rho$: by Lemma~\ref{lem:cone} $D$ is
+positive and $\rho$ is its twist by the metric. The first consequence is an identity that explains why
+the obvious entropies fail.
+
+\begin{lemma}[the modulus of a state is $D$]\label{lem:modulus}
+For $\rho=\eta D$ with $D\ge0$, $\rho^*\rho=D\eta\eta D=D^2$, so $|\rho|:=\sqrt{\rho^*\rho}=D$.
+\end{lemma}
+\begin{proof}
+With $\rho=\eta D$ and $\eta^*=\eta$, $\eta^2=\mathbb 1$ and $D^*=D$,
+$\rho^*\rho=(\eta D)^*(\eta D)=D\eta\eta D=D^2$, so the positive square root of $\rho^*\rho$ is $D$
+because $D\ge0$.
+\end{proof}
+
+\noindent
+So $-\operatorname{Tr}\rho\log|\rho|=-\operatorname{Tr}(\eta D\log D)$ is not the von Neumann
+entropy of anything: it is the entropy of $D$ weighted by the metric. The correct definition
+normalises $D$ first.
+
+\begin{definition}[entropy of a Krein state]\label{def:entropy}
+For $\rho=\eta D\in\mathcal S_\eta$ put $\widehat D=D/\operatorname{Tr}D$ and
+$S(\rho):=S_{\mathrm{vN}}(\widehat D)=-\operatorname{Tr}(\widehat D\log\widehat D)$.
+\end{definition}
+
+\begin{remark}[the definition is not new]\label{rem:entropydef}
+Von Neumann entropy of the metric-transformed state is already used in the PT-symmetric and
+pseudo-Hermitian literature: Fring and Frith define $S_\eta=-\operatorname{tr}[\rho_\eta\ln\rho_\eta]$
+for the Dyson-mapped density operator $\rho_\eta$ and study its time dependence \cite{fringfrith}, and
+the same construction underlies the subsequent work on entropy in non-Hermitian systems
+\cite{goulartpato,abumoiseli}. This paper does not introduce it. What is at issue here is not the
+definition but its \emph{monotonicity under a channel class}, and that question is not asked there.
+\end{remark}
+
+\noindent
+$\operatorname{Tr}D=1+2\operatorname{Tr}(P_-D)\ge1$ (Remark~\ref{rem:normalisation}), so
+$\widehat D$ is a density operator and $S\ge0$; $S$ vanishes exactly on the extreme points of
+Theorem~\ref{thm:states}, and it is concave --- but on slices, not on the whole state space.
+
+\begin{remark}[concavity is a concavity on slices, and that is sharp]\label{rem:concavity}
+On a set of constant $\operatorname{Tr}D=c$ the map $D\mapsto\widehat D=D/c$ is affine, so
+$S=S_{\mathrm{vN}}\circ(D\mapsto D/\operatorname{Tr}D)$ is concave there, $S_{\mathrm{vN}}$ being
+concave on density operators. It is \emph{not} concave on $\mathcal S_\eta$, because a convex
+combination of two states of different ghost content is not the corresponding combination of their
+normalised $D$'s. With $\eta=\operatorname{diag}(1,-1)$,
+\[
+  D_1=\begin{pmatrix}2&1\\1&1\end{pmatrix},\qquad D_2=\begin{pmatrix}3&2\\2&2\end{pmatrix},
+\]
+both positive semidefinite with $\operatorname{Tr}(\eta D)=1$, one has $S(D_1)=0.381264$ and
+$S(D_2)=0.297159$, while
+\[
+  S\bigl(\tfrac12(D_1+D_2)\bigr)=0.335322\;<\;0.339212=\tfrac12\bigl(S(D_1)+S(D_2)\bigr).
+\]
+So what holds is a concavity on slices, and the global form is false; nothing below uses the global
+form, and the statements of \S\ref{sec:dpi} are unaffected.
+\end{remark}
+
+\subsection{Monotonicity: the sharp class, and the counterexample}
+
+A channel acts on states by $T(\eta D)=\eta\Psi(D)$ and on the normalised object by the
+\emph{nonlinear} map
+\begin{equation}\label{eq:state-map}
+  \Upsilon_\Psi(\widehat D)=\frac{\Psi(\widehat D)}{\operatorname{Tr}\Psi(\widehat D)},
+  \qquad S(T\rho)=S_{\mathrm{vN}}\big(\Upsilon_\Psi(\widehat D)\big),
+\end{equation}
+so the question is whether $S_{\mathrm{vN}}$ is monotone under $\Upsilon_\Psi$.
+
+\begin{theorem}[sufficient condition]\label{thm:dpi}
+Suppose the $D$-picture is unital and trace preserving, $\Psi(I)=\Psi^*(I)=I$, \emph{and completely
+positive} --- which holds automatically when $\Psi=\Psi_T$ for an $\eta$-CP $T$, by
+Theorem~\ref{thm:cp}. Then $\Upsilon_\Psi=\Psi$ on density operators, and $S(T\rho)\ge S(\rho)$.
+\end{theorem}
+\begin{proof}
+$\operatorname{Tr}\Psi(X)=\operatorname{Tr}(X\Psi^*(I))=\operatorname{Tr}X$, so
+$\Upsilon_\Psi=\Psi$. Write $S(X)=\log d-D_{\mathrm{vN}}(X\|I/d)$. Since $\Psi$ is completely positive
+and $\Psi(I/d)=I/d$, the data-processing inequality gives
+$D_{\mathrm{vN}}(\Psi X\|I/d)\le D_{\mathrm{vN}}(X\|I/d)$, hence $S(\Psi X)\ge S(X)$.
+\end{proof}
+
+\begin{remark}[both hypotheses are needed, and this is where the Hilbert analogy misleads]
+\label{rem:bothneeded}
+In ordinary quantum mechanics entropy is \emph{not} monotone under every trace-preserving map: the
+reset $\rho\mapsto|0\rangle\langle0|\operatorname{Tr}\rho$ is completely positive and trace preserving
+and sends every state to entropy $0$. What the data-processing inequality gives is monotonicity of the
+\emph{relative} entropy, and entropy itself follows only when $\Phi(I/d)=I/d$, i.e.\ when $\Phi$ is
+unital. The same applies here: what must be unital is the $D$-picture, and the degenerate case
+$\eta=1$ reduces the theorem to exactly the Hilbert statement, which is the sharpest check on the
+hypothesis.
+\end{remark}
+
+\begin{proposition}[a unital physical channel is automatically trace preserving in the $D$-picture]
+\label{prop:unital}
+Let $\Psi$ be completely positive with $\Psi(I)=I$ and $\Psi^*(\eta)=\eta$. Then $\Psi^*(I)=I$.
+Consequently a physical channel that is Krein-unital, $T(\eta)=\eta$, satisfies both hypotheses of
+Theorem~\ref{thm:dpi} and the entropy is monotone under it, in every dimension and every signature.
+In signature $(1,1)$ such a $\Psi$ is moreover a partial dephasing; in general every Kraus operator
+of $\Psi$ is block diagonal with respect to $K_+\oplus K_-$, and the class is exactly
+$\{\Psi_++\Psi_-:\Psi_\pm\text{ doubly stochastic on }K_\pm\}$, which in signatures $(2,1)$ and
+$(2,2)$ is strictly larger than the dephasings.
+\end{proposition}
+\begin{proof}
+Let $P=P_+$, $Q=I-P$, so $\eta=P-Q$ and $\operatorname{Tr}P=p$. By $\Psi^*(\eta)=\eta$,
+\[
+  \operatorname{Tr}\big(\eta\,\Psi(P)\big)=\operatorname{Tr}\big(\Psi^*(\eta)P\big)
+  =\operatorname{Tr}(\eta P)=p .
+\]
+Complete positivity gives $0\le\Psi(P)\le\Psi(I)=I$. In the block decomposition by $P,Q$ write
+$\Psi(P)=\begin{pmatrix}X_{11}&X_{12}\\X_{12}^*&X_{22}\end{pmatrix}$ with $X_{11}\le I_p$ and
+$X_{22}\ge0$. The displayed trace identity is $\operatorname{Tr}X_{11}-\operatorname{Tr}X_{22}=p$,
+so $\operatorname{Tr}X_{11}=p+\operatorname{Tr}X_{22}\ge p$ while $\operatorname{Tr}X_{11}\le p$;
+hence $\operatorname{Tr}X_{22}=0$, $X_{22}=0$ and $X_{11}=I_p$. Then
+$I-\Psi(P)=\begin{pmatrix}0&-X_{12}\\-X_{12}^*&I_q\end{pmatrix}\ge0$ forces $X_{12}=0$, so
+$\Psi(P)=P$ and similarly $\Psi(Q)=Q$. Kadison--Schwarz in the two orders,
+$\Psi(X)^*\Psi(X)\le\Psi(X^*X)$ and $\Psi(X)\Psi(X)^*\le\Psi(XX^*)$, confines $\Psi$ to the two
+diagonal blocks and to the off-diagonal block on each side. On a diagonal block $P$ (the case $Q$
+is identical with $\eta=-1$ there)
+\[
+  \operatorname{Tr}\Psi(X)=\operatorname{Tr}\big(\eta\Psi(X)\big)
+  =\operatorname{Tr}\big(\Psi^*(\eta)X\big)=\operatorname{Tr}(\eta X)=\operatorname{Tr}X,
+\]
+so $\Psi$ preserves the trace there, and it preserves the trace on the off-diagonal blocks because
+those have trace zero in and out. Hence $\Psi^*(I)=I$. For the block structure, write a Kraus operator as
+$A_k=\begin{pmatrix}P_k&R_k\\S_k&T_k\end{pmatrix}$ in the $P,Q$ decomposition and use
+$\operatorname{Tr}\big(P\Psi(I)\big)=p$ and $\operatorname{Tr}\big(P\Psi^*(\eta)\big)=p$: the first is
+$\sum_k\big(\|P_k\|^2+\|R_k\|^2\big)$ and the second is $\sum_k\big(\|P_k\|^2-\|S_k\|^2\big)$, so
+$\sum_k\big(\|R_k\|^2+\|S_k\|^2\big)=0$ and every $A_k$ is block diagonal. For $(1,1)$ the blocks are
+at most one-dimensional and $\Psi$ is determined by $\Psi(E_{11})=E_{11}$, $\Psi(E_{22})=E_{22}$ and
+$\Psi(E_{12})=\gamma E_{12}$ with $|\gamma|\le1$, a partial dephasing.
+\end{proof}
+
+\noindent
+The earlier version of this proposition asserted only the $(1,1)$ case and reported a random search
+in dimension $3$ as ``consistent with a rigidity phenomenon''. That was misleading: the class is
+not empty in dimension $\ge3$, it is exactly the class of maps that are doubly stochastic, and the
+statement above is the correct one. Its consequence for the paper is the sharpening of
+\S\ref{sec:dpi}: within the physical channels, monotonicity of $S$ holds on the Krein-unital
+subclass, and a failure therefore requires a physical channel with $T(\eta)\neq\eta$ --- which is
+what the pinching of Theorem~\ref{thm:nomonotone} is.
+
+\begin{theorem}[no monotonicity in general]\label{thm:nomonotone}
+There are physical channels under which $S$ decreases, and no continuous functional of the spectrum
+of $\widehat D$ is monotone increasing under all physical channels.
+\end{theorem}
+\begin{proof}
+\emph{The counterexample.} Let $w$ be $\eta$-null and
+$\Psi_c(X)=X+c\,|w\rangle\langle w|\operatorname{Tr}X$ for $c>0$. It is completely positive
+($\mathrm{id}+c\,K(\cdot)K^*$ with $K=|w\rangle\langle\mathbb 1|$) and
+$\Psi_c^*(\eta)=\eta+c\langle w,\eta w\rangle I=\eta$, so it is physical. On
+$\widehat D=\operatorname{diag}(\tfrac34,\tfrac14)$ the output is
+$(\widehat D+c|w\rangle\langle w|)/(1+c)$, whose larger eigenvalue is
+\begin{equation}\label{eq:lamc}
+  \lambda_+(c)=\tfrac12+\frac{\sqrt{1+4c^2}}{4(1+c)},
+\end{equation}
+and $\lambda_+(c)=\tfrac34$ exactly when $3c^2=2c$, i.e.\ $c_*=\tfrac23$. At $c=c_*$ the output
+spectrum equals the input's, $\{\tfrac34,\tfrac14\}$; for every $c>c_*$ the output is strictly more
+pure, so $S$ strictly decreases. Numerically $S=0.562335$ at $c=0$, $0.589514$ at the maximum
+$c=\tfrac14$, and $0.527529,\ 0.183175,\ 0.031184,\ 0.004296$ at $c=1,10,100,1000$.
+
+\emph{The no-go.} Suppose $F=f(\lambda(\widehat D))$ is continuous and monotone under every physical
+channel. (i) The dephasing $\Psi_d=\sum_\pm P_\pm(\cdot)P_\pm$ is physical and unital; its output
+spectrum is the diagonal of the input, which is majorised by the input spectrum, so monotonicity
+under $\Psi_d$ forces $f$ to be Schur-concave. (ii) The pincher $\Psi_c$ sends $\widehat D$ to
+$(\widehat D+c|w\rangle\langle w|)/(1+c)\to|w\rangle\langle w|$, so monotonicity and continuity force
+$f((1,0))\ge f(\lambda)$ for every realised spectrum $\lambda$. But $(1,0)$ majorises every
+probability vector, so Schur-concavity gives $f((1,0))\le f(\lambda)$. Hence $f$ is constant.
+\end{proof}
+
+\begin{remark}[the monotone class is closed under scaling]\label{rem:scaling}
+The state map $\Upsilon_\Psi(X)=\Psi(X)/\operatorname{Tr}\Psi(X)$ is unchanged when $\Psi$ is
+multiplied by a positive constant, so monotonicity is a property of $\Psi$ up to scale and the
+hypothesis of Theorem~\ref{thm:dpi} may be weakened to $\Psi(I)=\Psi^*(I)=\lambda I$ with the same
+$\lambda$; equivalently $\Psi=\lambda\Phi$ with $\Phi$ completely positive, trace preserving and
+unital. Scale alone is \emph{not} enough, and the counterexample is the paper's own pinching:
+$\Psi_c^*(I)=(1+c\|w\|^2)I\propto I$ for every $c$, yet $S$ decreases for $c>c_*$ by
+Theorem~\ref{thm:nomonotone}. Unitality alone is not enough either, but only from dimension $3$ on,
+and never inside the physical class: by Proposition~\ref{prop:unital} a physical channel with
+$\Psi(I)=I$ is automatically trace preserving in the $D$-picture, so for a physical channel the
+hypothesis of Theorem~\ref{thm:dpi} is exactly Krein-unitality. The pinching is accordingly a
+physical channel that is \emph{not} Krein-unital, and that is where its failure comes from.
+Proposition~\ref{prop:unitalalone} records the dimension threshold when the physicality hypothesis
+is dropped.
+\end{remark}
+
+\begin{proposition}[unitality alone, and the exact dimension threshold]\label{prop:unitalalone}
+Let $\Psi$ be completely positive and unital, $\Psi(I)=I$. If $d=2$ then
+$S(\Upsilon_\Psi(\widehat D))\ge S(\widehat D)$ for every state $\widehat D$. For $d=3$ the
+inequality fails: with
+\[
+  \Psi(X)=\operatorname{diag}(X_{11},X_{22},X_{22}),\qquad
+  \widehat D=\operatorname{diag}(\tfrac35,\tfrac1{20},\tfrac7{20}),
+\]
+one has $\Psi(\widehat D)=\operatorname{diag}(\tfrac35,\tfrac1{20},\tfrac1{20})$,
+$\operatorname{Tr}\Psi(\widehat D)=\tfrac7{10}$, and
+\[
+  \Upsilon_\Psi(\widehat D)=\operatorname{diag}(\tfrac67,\tfrac1{14},\tfrac1{14}),\qquad
+  S(\widehat D)=0.8237197\ldots,\qquad S(\Upsilon_\Psi(\widehat D))=0.5091373\ldots .
+\]
+The loss of entropy can be as large as $\log(d-1)$.
+\end{proposition}
+\begin{proof}
+Complete positivity of the displayed $\Psi$ is its Kraus form $X\mapsto\sum_iK_iXK_i^*$ with
+$K_1=|e_1\rangle\langle e_1|$, $K_2=|e_2\rangle\langle e_2|$ and $K_3=|e_3\rangle\langle e_2|$;
+$\sum_iK_iK_i^*=I$ is unitality, and the two entropies follow from the displayed spectra.
+
+For $d=2$: $S$ is unitarily invariant and $\Psi\mapsto U^*\Psi(U\,\cdot\,U^*)U$ preserves complete
+positivity and unitality, so take $\widehat D=\operatorname{diag}(\lambda,1-\lambda)$. Put
+$A=\Psi(|e_1\rangle\langle e_1|)\ge0$ and $B=\Psi(|e_2\rangle\langle e_2|)=I-A\ge0$, and write
+$A=\tfrac12(tI+u\cdot\sigma)$ with $t=\operatorname{Tr}A$ and $u\in\mathbb R^3$. Then $A\ge0$ means
+$|u|\le t$, while $B\ge0$ means $|u|\le2-t$, so $|u|\le\min(t,2-t)$. Moreover
+\[
+  \Psi(\widehat D)=\tfrac12\big(\beta I+(2\lambda-1)\,u\cdot\sigma\big),\qquad
+  \beta=\operatorname{Tr}\Psi(\widehat D)=\lambda t+(1-\lambda)(2-t)\ \ge\ \min(t,2-t)\ \ge\ |u|,
+\]
+so the normalised output $\Upsilon_\Psi(\widehat D)$ has Bloch radius
+$|2\lambda-1|\,|u|/\beta\le|2\lambda-1|$, which is the input's. The qubit entropy is
+$h((1+R)/2)$, increasing in the radius $R$, so the inequality follows.
+\end{proof}
+
+\begin{remark}[why there is no repair by another entropy]\label{rem:norepair}
+Theorem~\ref{thm:nomonotone} is not a defect of von Neumann's formula. Every spectral entropy
+(R\'enyi, Tsallis, the purity, min- and max-entropy) is a symmetric function of the spectrum and
+falls under the same two-channel argument: the dephasing and the pincher force opposite
+Schur-monotonicity, so no direction of entropy flow is available. What survives is the class of
+Theorem~\ref{thm:dpi}, on which $S$ is a genuine monotone, and the ordinary entropy of the
+double-positive sector (Remark~\ref{rem:doublepos}), on which $\rho$ itself is a density operator.
+\end{remark}
+
+\subsection{The relative entropy, and why the earlier statement fails}
+
+The natural companion of the previous subsection is a relative entropy, and here the notation
+$D=\eta\rho$ is a trap. Define
+\[
+  D_\eta(\rho\|\sigma)=\operatorname{Tr}\big(\eta\rho(\log\eta\rho-\log\eta\sigma)\big)
+  =D_{\mathrm{vN}}(D_\rho\|D_\sigma),
+\]
+the ordinary relative entropy of the \emph{unnormalised} operators $D_\rho,D_\sigma$. Two things go
+wrong, and they are worth stating precisely because a data-processing inequality for this object
+would look like a theorem and would say nothing.
+
+\begin{proposition}[$D_\eta$ is not non-negative]\label{prop:notnonneg}
+With $\eta=\operatorname{diag}(1,-1)$, the states $\rho=\operatorname{diag}(1,0)$ and
+$\sigma=\operatorname{diag}(2,-1)$ have $D_\eta(\rho\|\sigma)=0-\log 2=-\log2$. Along the pincher
+family of Theorem~\ref{thm:nomonotone} the same quantity falls to $-0.4050$ at $c=50$. It is
+nevertheless bounded below. Since $\upsilon=\operatorname{Tr}D_\sigma=3$ and
+$\tau=\operatorname{Tr}D_\rho\ge1$ for every Krein state, Proposition~\ref{prop:twoterm} gives
+\[
+  D_\eta(\rho\|\sigma)=\tau\bigl[D_{\mathrm{vN}}(X\|Y)+\log(\tau/3)\bigr]
+  \ \ge\ \tau\log(\tau/3)\ \ge\ -3/e\ =\ -1.1036\ldots,
+\]
+the minimum being attained at $\tau=3/e$. So $D_\eta$ is negative but not unbounded below, and the
+failure of monotonicity is a trace mismatch rather than a divergence.
+\end{proposition}
+\begin{proof}
+The first clause is exact: with $\eta=\operatorname{diag}(1,-1)$ the two $D$-pictures are
+$\eta\rho=\operatorname{diag}(1,0)$ and $\eta\sigma=\operatorname{diag}(2,-1)$, both diagonal and with
+$\ker(\eta\sigma)\subseteq\ker(\eta\rho)$, so
+$D_\eta(\rho\|\sigma)=\operatorname{Tr}(\eta\rho\log\eta\rho)-\operatorname{Tr}(\eta\rho\log\eta\sigma)
+=0-\log2$. The second clause is an evaluation along the pincher family of
+Theorem~\ref{thm:nomonotone}, the state of that family being compared with the same
+$\sigma=\operatorname{diag}(2,-1)$; the value $-0.4050$ is computed from that pair. The lower bound is
+Proposition~\ref{prop:twoterm} with $\upsilon=3$.
+\end{proof}
+
+\begin{proposition}[the exact two-term identity, and the true hypothesis]\label{prop:twoterm}
+Let $\tau=\operatorname{Tr}D_\rho$, $\upsilon=\operatorname{Tr}D_\sigma$,
+$X=D_\rho/\tau$, $Y=D_\sigma/\upsilon$, and primes for the images. Then
+\[
+  D_\eta(\rho\|\sigma)=\tau\big[D_{\mathrm{vN}}(X\|Y)+\log(\tau/\upsilon)\big],
+\]
+and the ordinary data-processing inequality applies to the normalised pair. Hence, for a
+\emph{physical} channel $T$ --- that is, $T$ is $\eta$-CP and ordinarily trace preserving, so that
+$\Psi_T$ is completely positive with $\Psi_T^*(\eta)=\eta$ (Definition~\ref{def:physical}) --- the
+naive inequality $D_\eta(T\rho\|T\sigma)\le D_\eta(\rho\|\sigma)$ holds for \emph{every} pair of
+states if and only if the $D$-picture is trace preserving, $\Psi_T^*(I)=I$. The hypothesis
+$\Psi_T^*(\eta)=\eta$ is not removable in the ``only if'' direction: without it the statement is
+false, and the proof below exhibits a completely positive $\Psi$ with
+$\Psi^*(I)=\mathbb 1+\lambda\eta\ne\mathbb 1$ for which the inequality nevertheless holds for every
+pair. Outside the trace-preserving class the inequality fails, and the failure is a divergence whose
+slope is fixed by the mismatch of the ordinary traces.
+\end{proposition}
+\begin{proof}
+By definition $D_\eta(\rho\|\sigma)=\operatorname{Tr}(D_\rho\log D_\rho)-\operatorname{Tr}(D_\rho\log D_\sigma)$.
+Write $D_\rho=\tau X$, $D_\sigma=\upsilon Y$ with $\operatorname{Tr}X=\operatorname{Tr}Y=1$. Then
+$D_\rho\log D_\rho-D_\rho\log D_\sigma=\tau\bigl[X(\log X+\log\tau\,\mathbb 1)-X(\log Y+\log\upsilon\,\mathbb 1)\bigr]$,
+and taking traces,
+\[
+  D_\eta(\rho\|\sigma)=\tau\bigl[D_{\mathrm{vN}}(X\|Y)+\log(\tau/\upsilon)\bigr].
+\]
+
+\emph{Sufficiency.} Let $\Psi=\Psi_T$ with $\Psi^*(I)=I$. Then
+$\tau'=\operatorname{Tr}\Psi(D_\rho)=\operatorname{Tr}(\Psi^*(I)D_\rho)=\tau$ and $\upsilon'=\upsilon$,
+so $\Psi(D_\rho)=\tau\Psi(X)$, $\Psi(D_\sigma)=\upsilon\Psi(Y)$; applying the identity above to the
+image pair and the ordinary data-processing inequality to the completely positive trace-preserving
+map $\Psi$ and the density operators $X,Y$,
+\[
+  D_\eta(T\rho\|T\sigma)=\tau\bigl[D_{\mathrm{vN}}(\Psi(X)\|\Psi(Y))+\log(\tau/\upsilon)\bigr]
+  \le\tau\bigl[D_{\mathrm{vN}}(X\|Y)+\log(\tau/\upsilon)\bigr]=D_\eta(\rho\|\sigma).
+\]
+
+\emph{Necessity.} Assume the inequality for every pair of states. Since $T$ is physical,
+$\Psi^*(\eta)=\eta$, so $\operatorname{Tr}(\eta\Psi(D))=\operatorname{Tr}(\eta D)=1$: the images
+$\Psi(D)$ are again $D$-pictures of states.
+
+(i) \emph{An interior state.} If $d_+,d_-\ge1$, choose $t\in(0,1)$ with $(d_+-d_-)+tn>0$, which is
+possible because $|d_+-d_-|<d_++d_-=n$; then
+$D_0=(\mathbb 1+t\eta)/\bigl((d_+-d_-)+tn\bigr)$ is positive definite (eigenvalues
+$(1\pm t)/((d_+-d_-)+tn)$ on $K_\pm$) with $\operatorname{Tr}(\eta D_0)=1$.
+
+(ii) \emph{A local probe.} Fix Hermitian $\Delta$ with $\operatorname{Tr}(\eta\Delta)=0$ and
+$\varepsilon_0>0$ such that $D_0+\varepsilon\Delta\succ0$ for $|\varepsilon|\le\varepsilon_0$. Then
+$\eta(D_0+\varepsilon\Delta)$ is a Krein state for every such $\varepsilon$, so with
+$Q=\Psi(D_0)$
+\[
+  D_{\mathrm{vN}}\bigl(\Psi(D_0+\varepsilon\Delta)\big\|Q\bigr)
+  \le D_{\mathrm{vN}}\bigl(D_0+\varepsilon\Delta\big\|D_0\bigr)
+  \qquad(|\varepsilon|\le\varepsilon_0).
+\]
+The right-hand side is finite because $D_0\succ0$; hence
+$\operatorname{supp}\Psi(D_0+\varepsilon\Delta)\subseteq\operatorname{supp}Q$ for both signs of
+$\varepsilon$, and $\langle v|\Psi(\Delta)|v\rangle=0$ for every $v\in\ker Q$.
+
+(iii) \emph{Differentiation.} By (ii), $P(\varepsilon)=Q+\varepsilon\Psi(\Delta)$ vanishes on
+$\ker Q$, preserves $\operatorname{supp}Q$ and is positive definite there for small $\varepsilon$;
+on that subspace $Q\succ0$, so $\varepsilon\mapsto D_{\mathrm{vN}}(P(\varepsilon)\|Q)$ is
+differentiable at $0$ and
+$\frac{d}{d\varepsilon}D_{\mathrm{vN}}(P(\varepsilon)\|Q)
+=\operatorname{Tr}\bigl(\Psi(\Delta)(\log Q+\mathbb 1)\bigr)-\operatorname{Tr}(\Psi(\Delta)\log Q)
+=\operatorname{Tr}\Psi(\Delta)$. Likewise
+$\frac{d}{d\varepsilon}D_{\mathrm{vN}}(D_0+\varepsilon\Delta\|D_0)=\operatorname{Tr}\Delta$. Both
+functions vanish at $\varepsilon=0$, and the inequality holds on both sides of $0$, so
+\[
+  \operatorname{Tr}\bigl(\Psi^*(I)\Delta\bigr)=\operatorname{Tr}\Psi(\Delta)=\operatorname{Tr}\Delta
+  \qquad\text{for every Hermitian }\Delta\text{ with }\operatorname{Tr}(\eta\Delta)=0.
+\]
+
+(iv) \emph{The form of $\Psi^*(I)$.} Hermitian operators with $\operatorname{Tr}(\eta\Delta)=0$ form
+the kernel of a non-zero real linear functional, so $\Psi^*(I)-\mathbb 1$ is a multiple of $\eta$:
+$\Psi^*(I)=\mathbb 1+\lambda\eta$, $\lambda\in\mathbb R$.
+
+(v) \emph{Positivity.} $\Psi^*$ is completely positive and $\Psi^*(\eta)=\eta$; with
+$P_\pm=\tfrac12(\mathbb 1\pm\eta)\succeq0$,
+\[
+  \Psi^*(P_+)=\tfrac12\bigl(\mathbb 1+\lambda\eta+\eta\bigr)\succeq0,\qquad
+  \Psi^*(P_-)=\tfrac12\bigl(\mathbb 1+\lambda\eta-\eta\bigr)\succeq0 .
+\]
+Both are diagonal on $K_+\oplus K_-$; the eigenvalues of $\Psi^*(P_+)$ are $1+\lambda/2$ on $K_+$
+and $-\lambda/2$ on $K_-$, and those of $\Psi^*(P_-)$ are $\lambda/2$ on $K_+$ and $1-\lambda/2$ on
+$K_-$. Hence $\lambda\ge0$ and $\lambda\le0$, so $\lambda=0$ and $\Psi^*(I)=\mathbb 1$.
+
+\emph{Why the hypothesis is needed.} Step (v) is the only place where $\Psi^*(\eta)=\eta$ enters,
+and it cannot be dropped. Let $\eta=\operatorname{diag}(1,-1)$ and $0<\lambda<1$. The map
+$\Psi(D)=(1+\lambda)P_+DP_+ +(1-\lambda)P_-DP_-$ is completely positive, with
+$\Psi^*(I)=\mathbb 1+\lambda\eta\ne\mathbb 1$ and $\Psi^*(\eta)=\eta+\lambda\mathbb 1\ne\eta$, yet
+$D_{\mathrm{vN}}(\Psi(D_\rho)\|\Psi(D_\sigma))\le D_{\mathrm{vN}}(D_\rho\|D_\sigma)$ for every pair
+of states. Indeed, writing a state as
+$D=\bigl(\begin{smallmatrix}1+c&b\\ b&c\end{smallmatrix}\bigr)$,
+\[
+  D_{\mathrm{vN}}(\Psi(D_\rho)\|\Psi(D_\sigma))
+  =R+\lambda\,g(c_\rho,c_\sigma),\qquad
+  g(c,c')=(1+c)\log\frac{1+c}{1+c'}-c\log\frac{c}{c'},
+\]
+where $R=D_{\mathrm{vN}}(\Phi(D_\rho)\|\Phi(D_\sigma))\le D_{\mathrm{vN}}(D_\rho\|D_\sigma)$ for the
+grading dephasing $\Phi$ (completely positive and trace preserving), and
+$\partial_cg=\log\bigl(c'(1+c)/(c(1+c'))\bigr)$ vanishes at $c=c'$ and changes sign there, so $g\le0$
+with its maximum $0$ at $c=c'$.
+\end{proof}
+
+\noindent
+A data-processing inequality $D_\eta(T\rho\|T\sigma)\le D_\eta(\rho\|\sigma)$ is therefore not
+rescuable by reinterpreting it. When the $D$-picture is trace preserving it holds, by the ordinary
+data-processing inequality applied to the normalised pair, and it is the correct statement. When the
+$D$-picture is not trace preserving it \emph{fails}, and the failure is quantitative rather than
+vacuous: along the pinching family of Theorem~\ref{thm:nomonotone},
+$\Psi_c(D)=D+c|w\rangle\langle w|\operatorname{Tr}D$ is completely positive with
+$\Psi_c^*(\eta)=\eta$, $\Psi_c^*(I)=(1+c)\mathbb 1$ and
+$\operatorname{Tr}\Psi_c(D)=(1+c)\operatorname{Tr}D$, so the two-term identity reads, with
+$\tau=\operatorname{Tr}D_\rho$, $\upsilon=\operatorname{Tr}D_\sigma$ and
+$X_c=\Psi_c(D_\rho)/\tau'$, $Y_c=\Psi_c(D_\sigma)/\upsilon'$,
+\[
+  D_\eta(T_c\rho\|T_c\sigma)
+  =(1+c)\tau\Bigl[D_{\mathrm{vN}}(X_c\|Y_c)+\log\frac{\tau}{\upsilon}\Bigr],
+  \qquad X_c,Y_c\longrightarrow|w\rangle\langle w| .
+\]
+The number $\operatorname{Tr}D_\rho\log(\operatorname{Tr}D_\rho/\operatorname{Tr}D_\sigma)$ is the
+\emph{slope} of the divergence, not its limit: the left-hand side grows like
+$c\,\tau\log(\tau/\upsilon)$ and so exceeds $D_{\mathrm{vN}}(D_\rho\|D_\sigma)$ for all large $c$
+exactly when $\tau>\upsilon$ (for $\tau<\upsilon$ the same family drives it to $-\infty$). For
+instance at $c=1$ with $D_\rho=\operatorname{diag}(2,1)$ and
+$D_\sigma=\operatorname{diag}(\tfrac32,\tfrac12)$ the left-hand side is $2.457244065266$ against
+$D_{\mathrm{vN}}(D_\rho\|D_\sigma)=2\log2-2\log\tfrac32-\log\tfrac12=1.268511325464$.
+The corrected statement, the identity of Proposition~\ref{prop:twoterm}, locates the obstruction in
+the two logarithmic trace terms, which cancel exactly when the $D$-picture is trace preserving.
+The correct object is the relative
+entropy of the \emph{normalised} $D$'s,
+$D_{\mathrm{vN}}(\widehat D_\rho\|\widehat D_\sigma)\ge0$; whether it is monotone under
+$\Upsilon_\Psi$ is the same question as the monotonicity of $S$, and by
+Theorem~\ref{thm:nomonotone} it has no answer of the hoped-for kind for spectral functionals. The
+paper therefore states monotonicity only where Theorem~\ref{thm:dpi} gives it.
+
+\begin{proposition}[the natural deficit bound fails]\label{prop:deficit}
+The entropy defect $S(\widehat D)-S(\Upsilon_\Psi(\widehat D))$ is \emph{not} maximised at the
+maximally mixed state: there is no bound of the form
+\[
+  S(\widehat D)-S\big(\Upsilon_\Psi(\widehat D)\big)\ \le\ \log d-S\big(\Psi(I)/\operatorname{Tr}\Psi(I)\big).
+\]
+A counterexample with $d=2$: the convex combination of the dephasing, four $\eta$-unitary conjugations
+$V(\cdot)V^*$ with $V^*\eta V=\eta$ (boosts of parameter $-1.2,-0.5,0.4,1.0$) and three pinchers
+($c=0.5,2,10$), with weights
+$(0.0088,0.0758,0.0670,0.2248,0.2599,0.2909,0.0711,0.0016)$ normalised to sum to $1$, is physical ---
+every piece satisfies $\Psi^*(\eta)=\eta$ and convex combinations preserve it, verified at the optimum
+--- and on the state $D=\tfrac12\bigl(\begin{smallmatrix}1&0.5172\\0.5172&1\end{smallmatrix}\bigr)$,
+of eigenvalues $0.2414$ and $0.7586$ in the eigenbasis $w=(1,1)/\sqrt2$, the defect is $0.1631$
+against a bound of $0.0758$. The eigenvalues alone do not determine the defect: it ranges over
+$[-0.1374,\,0.1631]$ as the eigenbasis rotates.
+\end{proposition}
+\begin{proof}
+The bound would follow from $S(\widehat D)-S(\Upsilon_\Psi(\widehat D))\le\log d-S(\Psi(I)/\operatorname{Tr}\Psi(I))$
+by maximality of the entropy at the uniform state. The convex combination described in the statement has
+a strictly larger defect than the right-hand side. The bound at the mixture is read off the mixture's
+own $\Psi(I)$, not the pieces': the dephasing is unital and does attain its bound, but a boost gives
+$\Psi_t(I)=V_t^2\ne I$ and a pincher $\Psi_c(I)=I+c|w\rangle\langle w|\ne I$, so the pieces sit at
+different bounds. What fails is concavity --- the output entropy is not a concave function of the
+channel --- so a mixture can beat every member. Hence no bound of this shape holds.
+\end{proof}
+
+\begin{remark}[there is no maximally mixed state when $p\le q$]\label{rem:nomaxmixed}
+Proposition~\ref{prop:deficit} uses the maximally mixed state as its reference point, and on a Krein
+space that state need not exist. A spectrum $\lambda$ of $\widehat D$ is realised by some Krein
+state if and only if $\sum_{i\le p}\lambda_i^\downarrow>\tfrac12$. Indeed $D=tU\Lambda U^*$ gives
+$\operatorname{Tr}(\eta D)=t\operatorname{Tr}(U^*\eta U\Lambda)$ with $t=\operatorname{Tr}D>0$, and
+$U^*\eta U$ runs over $2P-I$ for rank-$p$ projections $P$, so the largest attainable value of the
+second factor is $2\sum_{i\le p}\lambda_i^\downarrow-1$ by the Ky Fan maximum principle, and it
+must be positive. The uniform spectrum is therefore attainable exactly when $p>q$. For $p\le q$ ---
+in particular for one Krein qubit and for two Krein qubits, the cases the companion paper works in
+--- there is no maximally mixed Krein state, the state set is unbounded,
+and $\sup S=\tfrac12\log(4pq)\le\log d$, with equality exactly when $p=q$, is approached but never
+attained. The bound in
+Proposition~\ref{prop:deficit} is a statement about the number $\log d$ and not about the entropy of
+a state, and it is the weaker bound for that reason.
+\end{remark}
+
+\begin{remark}[it is spectral entropy that fails, not everything]\label{rem:fidelity}
+The no-go of Theorem~\ref{thm:nomonotone} is a statement about \emph{spectral} functionals. It does not
+say that nothing monotone exists in an indefinite metric: Jones proves a data-processing inequality for
+$J$-fidelity, $F_{J_1}(P,Q)\le F_{J_2}(\Phi P,\Phi Q)$ for a $(J_1,J_2)$-channel \cite{jones26}, using
+the same $D$-picture reduction. So the sharp form of the result is that fidelity survives where entropy
+does not, and the paper should be read that way.
+\end{remark}
+
+\begin{remark}[what the metric does and does not destroy]\label{rem:scope}
+The indefinite metric does not destroy the notion of entropy: $S$ is well defined, non-negative and
+concave on each slice of constant $\operatorname{Tr}D$ (Remark~\ref{rem:concavity}). It destroys the \emph{monotonicity} of every spectral entropy
+under the full channel set, because the metric-twisted trace preservation of \S2 is not trace
+preservation of the $D$-picture, and the normalisation \eqref{eq:state-map} is nonlinear. In ordinary
+Hilbert space entropy is monotone under unital trace-preserving maps and fails for general ones; the
+Krein setting breaks the equivalence between the two conditions rather than introducing a new
+phenomenon.
+\end{remark}
+
+\section{Entanglement: a pointer}\label{sec:entanglement}
+
+Let $K=K_A\otimes K_B$ with $\eta=\eta_A\otimes\eta_B$. The entanglement theory of these spaces is
+developed in a separate paper \cite{entanglement} and is not repeated here. What this paper needs
+from it is the definition and one structural fact about the partial trace, because the tower of
+\S\ref{sec:tower} turns on whether a decomposition into superselected sectors is a bipartition.
+
+\begin{definition}[$\eta$-separable]\label{def:separable}
+$\rho$ is $\eta$-separable if $\rho=\sum_ip_i\rho_A^i\otimes\rho_B^i$ with $p_i\ge0$, $\sum_ip_i=1$
+and each $\rho_X^i$ a Krein state on $K_X$.
+\end{definition}
+
+\noindent
+Two results of \cite{entanglement} are used below. First, the ordinary partial trace of a Krein state
+is always Krein-self-adjoint of trace one, so it fails to be a Krein state exactly when
+$\eta_A(\operatorname{Tr}_B\rho)\not\ge0$, and that failure is exhibited there by an exact rational
+example with $\operatorname{spec}(\eta_A\rho_A)=\{-(1+\sqrt5)/2,\ (\sqrt5-1)/2\}$. Second, the partial-transpose
+criterion is necessary but \emph{not} sufficient in the Krein $2\otimes2$ case: a state which is a
+classical mixture of two product states, and which passes the criterion, can still be
+$\eta$-entangled. Neither statement is used in the entropy theory of \S\ref{sec:dpi}; they matter here
+only because they show that ``marginal'' and ``subsystem'' are not interchangeable notions in an
+indefinite metric, which is the caveat attached to Proposition~\ref{prop:superselection}.
+
+\section{The indefinite-mass tower}\label{sec:tower}
+
+The companion paper \cite{kreinpaper} studies a real scalar on $\R_t\times\R^3\times T^2$ whose
+internal operator has one wrong sign, so that the mode masses are
+$M^2_{n_4n_0}=m^2+(2\pi/L_4)^2(n_4^2-r^2n_0^2)$, and shows that the coefficient of the logarithmic
+divergence of the cone-restricted lattice sum is an arithmetic invariant $a_\eta$ \cite{rapidity}.
+Four statements connect that object to the present framework --- one positive, fixing what the
+setting is, and three negative --- together with two remarks on what the coefficient is.
+
+\begin{proposition}[the tower realises the setting, block by block]\label{prop:towerrealises}
+Write $a_{\mathbf k,n}=\mathbf k^2+M_n^2=\mathbf k^2+m^2+(2\pi/L_4)^2Q$ with
+$Q=n_4^2-r^2n_0^2$. The fundamental symmetry of the indefinite energy form is
+$\kappa_*=\operatorname{sgn}(a_{\mathbf k,n})$. Every block with $a<0$ has signature $(1,1)$ and every
+block with $a>0$ is positive definite, so the one-particle Krein space is a direct sum of Krein qubits
+--- one per tachyonic $(\mathbf k,n)$ --- and of positive-definite blocks; the $2\times2$ examples of
+\S\ref{sec:dpi} are the blocks of that sum. Moreover $Q>0$ implies $a\ge m^2>0$: the cone of
+\cite{rapidity} lies entirely in the healthy region, so the cone-regularised sector is the
+\emph{positive-definite} part of the mode space, and $a_\eta$ is the density at which healthy modes
+accumulate at the boundary $Q=0$.
+\end{proposition}
+\begin{proof}
+$\kappa_*$ is a Fourier multiplier, hence block diagonal in the mode basis, and by the block-metric
+theorem of \cite{kreinpaper} its value on a block with $a<0$ has signature $(1,1)$ while a block with
+$a>0$ is positive definite. The last claim is $a=m^2+(2\pi/L_4)^2Q\ge m^2$ for $Q>0$.
+\end{proof}
+
+\begin{proposition}[$a_\eta$ is not an entanglement quantity]\label{prop:anotent}
+$a_\eta$ is a functional of the operator $P$ and of the cone $Q=n_4^2-r^2n_0^2>0$; it is not a
+functional of any state $\rho\in\mathcal S_\eta$. It is therefore at most an \emph{entropy density},
+and not an entanglement entropy.
+\end{proposition}
+\begin{proof}
+$a_\eta$ is defined as the coefficient of $\log\Lambda$ in $\sum_{Q>0,\,|n|\le\Lambda}Q^{-3}$, a sum
+over lattice points with no state in it. Every statement in \S\S\ref{sec:dpi}--\ref{sec:entanglement}
+is a statement about $\rho$; none of them changes when $a_\eta$ is changed by changing the lattice,
+and conversely.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=0.46]
+  \def\r{1.4142}
+  % chambers Q>0: |n4| > r|n0|
+  \fill[blue!9] (0,0) -- (-6.2,{6.2*\r}) -- (6.2,{6.2*\r}) -- cycle;
+  \fill[blue!9] (0,0) -- (-6.2,{-6.2*\r}) -- (6.2,{-6.2*\r}) -- cycle;
+  % wedge Q<0: |n4| < r|n0|
+  \fill[red!9] (0,0) -- (6.2,{6.2*\r}) -- (6.2,{-6.2*\r}) -- cycle;
+  \fill[red!9] (0,0) -- (-6.2,{6.2*\r}) -- (-6.2,{-6.2*\r}) -- cycle;
+  % null lines
+  \draw[dashed,thick,black!70] (-6.2,{-6.2*\r}) -- (6.2,{6.2*\r});
+  \draw[dashed,thick,black!70] (-6.2,{6.2*\r}) -- (6.2,{-6.2*\r});
+  % axes
+  \draw[->,thick] (-6.9,0) -- (7.1,0) node[right] {$n_0$};
+  \draw[->,thick] (0,-9.6) -- (0,9.8) node[above] {$n_4$};
+  % lattice
+  \foreach \a in {-5,...,5}{%
+    \foreach \b in {-8,...,8}{%
+      \fill[black!80] (\a,\b) circle (1.25pt);}}
+  % labels
+  \node[align=center,font=\scriptsize,blue!45!black] at (0,7.9)
+    {$Q>0$: healthy, $M_n^2>0$};
+  \node[font=\scriptsize,blue!45!black] at (0,-7.9) {$Q>0$};
+  \node[align=left,font=\scriptsize,red!45!black,anchor=west] at (3.05,2.05)
+    {$Q<0$\\$M_n^2<0$};
+  \node[font=\scriptsize,red!45!black,anchor=east] at (-3.05,-2.05) {$Q<0$};
+  \node[rotate=54.7,font=\scriptsize,fill=blue!9,inner sep=1pt] at (3.1,{3.1*\r+0.0}) {$Q=0$};
+  \node[rotate=-54.7,font=\scriptsize,fill=blue!9,inner sep=1pt] at (-3.1,{3.1*\r}) {$Q=0$};
+\end{tikzpicture}
+\caption{The mode lattice of the tower at $r=L_4/L_0$, drawn at $r=\surd2$ in the plane of the
+two winding numbers. The null lines $Q=n_4^2-r^2n_0^2=0$ are dashed. Above and below them,
+$Q>0$: there $M_n^2=m^2+(2\pi/L_4)^2Q>0$ for every $m$, so the chamber is the healthy part of the
+mode space and it is the sector that carries $a_\eta$. Between them $Q<0$, and for $m=0$ that wedge
+is exactly the tachyonic set $M_n^2<0$.}
+\label{fig:towerlattice}
+\end{figure}
+
+\begin{proposition}[separation: no state functional can equal $a_\eta$]\label{prop:separation}
+Call a \emph{state functional} of the tower a function of the graded Krein space $(K,\eta)$, of a
+bipartition and of a state $\rho$, invariant under graded Krein isometries. No such functional equals
+$a_\eta$. For every $r$ the positive and negative parts are both infinite-dimensional, so a graded
+isometry carries $(K,\eta(r))$ to $(K,\eta(r'))$ and every state functional takes the same value on the
+two, whereas $a_\eta$ does not: it vanishes for rational $r$, because the positive values of $Q$ are
+then bounded away from zero and the sum converges, and it is positive at every quadratic irrational,
+where the Pell orbits of $Q=m$ produce the logarithm. A finite witness makes the point without the
+infinite-dimensional argument: on the seven modes
+$(1,0),(0,1),(2,0),(2,1),(1,2),(2,2),(3,1)$ the grading $\eta$ is $(+,-,+,+,-,-,+)$ at $r=\varphi$ and
+at $r=\surd2$ alike, so the identity is a graded isometry on that window, while the cone sums already
+differ at height $8$.
+\end{proposition}
+\begin{proof}
+A state functional is by definition invariant under graded Krein isometries. For every $r>0$ the
+positive and negative parts of the one-particle space are both infinite-dimensional (the index theorem of \cite{kreinpaper}),
+and any two such graded spaces are isomorphic as graded Krein spaces: both are $\ell^2\oplus\ell^2$ with
+the standard indefinite form. So a graded isometry carries $(K,\eta(r))$ to $(K,\eta(r'))$, and a state
+functional takes the same value at the two. But $a_\eta(r)=0$ at every rational $r$ --- the positive
+values of $Q$ are then bounded away from $0$, so $\sum_{Q>0}Q^{-3}$ converges --- and $a_\eta(r)>0$ at
+every quadratic irrational, so $a_\eta$ separates points that no state functional does.
+\end{proof}
+
+\begin{remark}[an even shorter separation argument]\label{rem:separation2}
+The isomorphism argument can be replaced by two lines that need nothing infinite-dimensional.
+$a_\eta$ depends only on $Q(n)=n_4^2-r^2n_0^2$, hence only on $r$, whereas
+$\eta_n=\operatorname{sgn}(m^2+c^2Q)$ depends on the mass. At $r=\surd2$ and $2\pi/L_4=1$ the modes
+$(1,1)$, $(0,1)$ and $(3,2)$ carry $\eta=(-1,-1,+1)$ at $m=\tfrac12$ and $\eta=(+,+,+)$ at
+$m=\tfrac32$: the grading changes
+while $a_\eta$ does not. So $a_\eta$ is not a functional of the graded space $(K,\eta)$ at all, only of
+the ratio $r$.
+\end{remark}
+
+\begin{remark}[what $a_\eta$ is, if one insists on reading it as a density]\label{rem:density}
+The only state that weights modes by $Q^{-3}$ is
+$\widehat D_\Lambda\propto Q^{-3}\mathbb 1_{\text{cone}}/Z$, and its entropy is
+$\log Z+O(1)=\log\log\Lambda+O(1)$, while $Z$ itself grows like $a_\eta\log\Lambda$. So $a_\eta$ is a
+density of states per unit $\log\Lambda$, and reading it as an entropy mistakes the normalisation of a
+measure for the entropy of a state. Its \emph{normalisation} is fixed independently, by the sector
+identity of \cite{rapidity}: at $r=\surd2$ the two-sided magnitude box sum has measured slope
+$5.2431$ against the predicted $4a_\eta=5.2283$, an agreement of $0.3\%$ that a coefficient differing
+by a factor of two would miss by $100\%$. Statements about $a_\eta$ that are used below --- that it
+vanishes at rational $r$, that it scales under $r\mapsto1/r$, that it is a density --- are
+convention-free in form, but its numerical value is not, and the sector identity is what fixes it.
+\end{remark}
+
+\begin{proposition}[the chamber--wedge split is not a bipartition]\label{prop:superselection}
+The canonical grading $\kappa_*=\operatorname{sgn}(\mathbf k^2+M_n^2)$ commutes with the field
+operator, being a function of the momentum, but that does not make it a superselection rule of the
+kind \S\ref{sec:dpi} uses, for three reasons. First, $\kappa_*$ is diagonal in the mode basis and not
+central, and in this tower there are no superselection sectors at all: the ladder operators generate
+the full matrix algebra on a truncation, so the commutant is trivial. A conserved diagonal charge such
+as $\kappa_*$ or $(-1)^{N_g}$ forbids the free Hamiltonian to \emph{generate} transitions between its
+eigenspaces; it does not forbid coherent superpositions of them, and it does not forbid entanglement
+inside an eigenspace. Second, reading the split as the bipartition $K_+|K_-$ is
+vacuous, because with $\eta=+1$ on $K_+$ and $\eta=-1$ on $K_-$ one has $\eta=-1$ identically on the
+product, so $\operatorname{Tr}(\eta D)=-\operatorname{Tr}D\le0$ for $D\ge0$ and $K_+\otimes K_-$
+carries no Krein state at all. Third, and strongest: on the negative side of $\kappa_*$ the frequency squared is
+$\omega^2=\mathbf k^2+M_n^2<0$, so that sector has no oscillator quantisation and no Fock factor. The
+split is therefore not a bipartition of a quantum system at all --- not because entanglement across it
+is forbidden, and not only because no state lives there.
+\end{proposition}
+\begin{proof}
+Commutativity is the momentum-diagonal form of both operators. For the second part, write
+$\eta=\eta_A\otimes\eta_B$ with $\eta_A=\mathbb 1$ and $\eta_B=-\mathbb 1$; then $\eta=-\mathbb 1$ on
+the product and $\operatorname{Tr}(\eta D)=-\operatorname{Tr}D\le0$ for every $D\ge0$, with equality
+only at $D=0$.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Latex,font=\small]
+  \node[draw,rounded corners=2pt,fill=blue!8,text width=5.0cm,align=left,inner sep=7pt]
+    (T) at (0,0) {\textbf{the tower}\\[3pt]
+      operator $P$ with one wrong sign\\[1pt]
+      $M_n^2=m^2+(2\pi/L_4)^2Q$\\[1pt]
+      ghosts: $M_n^2<0$\\[1pt]
+      cone $Q>0$: healthy\\[1pt]
+      $a_\eta$: arithmetic invariant};
+  \node[draw,rounded corners=2pt,fill=orange!10,text width=5.0cm,align=left,inner sep=7pt]
+    (Q) at (10.6,0) {\textbf{Krein quantum information}\\[3pt]
+      Krein space $(K,\eta)$\\[1pt]
+      Krein state $\rho=\eta D$\\[1pt]
+      $\eta$-separability\\[1pt]
+      charges $\mu$, $M_A$\\[1pt]
+      mod-2 law};
+  \draw[->,thick,blue!45!black] (T.east|-T.north) ++(0,-0.42) coordinate (a)
+      -- node[above,font=\scriptsize,align=center]{the setting is realised\\block by block} (Q.west|-a);
+  \draw[->,thick,red!45!black] (Q.west|-Q.south) ++(0,0.42) coordinate (b)
+      -- node[below,font=\scriptsize,align=center]{$\sigma_X=\eta_n$, and $\mu=\langle(-1)^{N_g}\rangle$:\\the dictionary runs back} (T.east|-b);
+  \draw[->,thick,dashed,black!45] (T.east) -- (Q.west);
+  \node[font=\scriptsize,fill=white,inner sep=1pt] at ($(T.east)!0.30!(Q.west)+(0,0.34)$) {$a_\eta$: no state functional};
+  \draw[red,very thick] ($(T.east)!0.5!(Q.west)+(0,0.30)$) -- ($(T.east)!0.5!(Q.west)+(0,-0.30)$);
+\end{tikzpicture}
+\caption{The bridge of \S\ref{sec:tower}. The upper arrow is
+Proposition~\ref{prop:towerrealises}; the lower one is the reading of the sign datum and of the
+charge $\mu$; the dashed arrow is Propositions~\ref{prop:anotent} and~\ref{prop:separation} ---
+$a_\eta$ is not a state functional, so nothing crosses that way.}
+\label{fig:bridge}
+\end{figure}
+
+\noindent
+So the tower both instantiates the framework and shows its limits (Figure~\ref{fig:bridge}): by
+Proposition~\ref{prop:towerrealises} it realises the setting block by block (Figure~\ref{fig:towerlattice}), the state space, the
+channels and the data-processing theorem apply to it, and yet the arithmetic coefficient that motivated
+the study is not an information-theoretic quantity at all. The direction of the implication is worth stating
+plainly, since it is the reason the two literatures have not met. The tower supplies the physical
+instance of the setting --- an operator whose sign, not a theorist's choice, is the fundamental
+symmetry, with the signature fixed block by block. The information theory supplies what can be said
+about the states on that space: which quantities are observables (the ghost content
+$\operatorname{Tr}D-1=2\operatorname{Tr}(P_-D)$ is one), which are monotone, and which do not exist.
+What does \emph{not} transfer in either direction is a numerical identity between $a_\eta$ and an
+entropic quantity; Proposition~\ref{prop:anotent} says why, and Proposition~\ref{prop:towerrealises}
+says what the coefficient is instead --- a density of healthy modes at the ghost threshold.
+
+One qualification belongs with the last paragraph. The identification of the abstract Krein structure
+with the tower's is a statement about the \emph{indefinite-metric} quantisation, in which the modes are
+oscillators with $[a_i,a_j^\dagger]=\eta_i\delta_{ij}$. In the standard quantisation, built from the
+propagating modes, the Klein--Gordon product on a mode with
+$\omega^2=\mathbf k^2+M_n^2>0$ is $2\omega|f|^2>0$, so the four-dimensional one-particle space is
+Hilbert and $\eta$ is an internal bilinear form on mode profiles rather than a quantisation datum. The
+separation theorem and the density reading are unaffected, being statements about internal spectral
+data; the state-level identifications are.
+
+\section{Conclusion}\label{sec:conclusion}
+
+One structural fact carries the paper: a Krein state is $\rho=\eta D$ with $D\ge0$, so $|\rho|=D$
+(Lemma~\ref{lem:modulus}), the probabilities live in $D$, and every entropy functional is a function
+of $D$ whose data-processing inequality must be applied to the completely positive map
+$D\mapsto\Psi_T(D)$ rather than to $\Psi$ itself.
+
+On that reading more survives than one might expect. $\eta$-complete positivity is ordinary complete
+positivity after the twist (Theorem~\ref{thm:cp}), and the Kraus form follows (Theorem~\ref{thm:kraus}).
+The entropy of the normalised $D$ is non-negative, concave on each slice of constant $\operatorname{Tr}D$,
+vanishes exactly on the pure states, and is
+monotone under the $D$-picture channels that are unital and trace preserving up to a common positive
+scale (Theorem~\ref{thm:dpi}). The index controls the number of components of the positive cone rather
+than its emptiness (Remark~\ref{rem:components}).
+
+What fails, fails structurally. The spectral entropies are not monotone under the full physical class
+(Theorem~\ref{thm:nomonotone}), and the reason is the one of Lemma~\ref{lem:modulus}, with exact
+counterexamples rather than small perturbations; the relative entropy built from $\eta\rho$ is not
+even non-negative (Proposition~\ref{prop:notnonneg}), so a data-processing inequality for it would be
+true and empty; and there is no maximally mixed Krein state when $p\le q$
+(Remark~\ref{rem:nomaxmixed}). Ordinary trace preservation, not Krein unitality, is the physical
+condition throughout.
+
+The paper is finite-dimensional, and \S\ref{sec:tower} is where that ends: the tower realises the
+setting block by block (Proposition~\ref{prop:towerrealises}), but the coefficient it carries is not a
+state functional (Proposition~\ref{prop:anotent}) and the chamber--wedge split is not a bipartition
+(Proposition~\ref{prop:superselection}). What remains open is listed in \S\ref{sec:prior}, and the
+entanglement theory built on these definitions is in \cite{entanglement}.
+
+\section{Prior art, and what is not claimed}\label{sec:prior}
+
+The finite-dimensional channel theory for indefinite metric is published and this paper does not
+introduce it. Felipe-Sosa and Felipe \cite{fsf20} introduce states and quantum channels on spaces
+with an indefinite metric and study completely positive maps between different metrics, with the
+$J$-metric of a fundamental symmetry; Heo \cite{heo23} develops the Choi and Kraus
+$J$-matrix calculus that makes ``physical channel'' checkable, and Bag, Rohilla and Trivedi
+\cite{brt24} give a Stinespring-type representation for
+completely $U$-positive maps, the equivalence of Kraus $U$-decompositions with Choi $U$-matrices, the
+$U$-PPT criterion for separability of quantum $U$-states, entanglement-breaking conditions, and
+explicit $3\otimes3$ $U$-entangled and $U$-separable examples; the Krein case is the special case
+$J=J^*=J^{-1}$ of their $S$-space setting, and the $J$-state literature around it gives the same
+constructions under the names $J$-state, $J$-CP, $J$-channel. Theorems~\ref{thm:cp},
+\ref{thm:kraus} are therefore not new as statements, and are proved here only to
+keep the paper self-contained.
+
+The pseudo-Hermitian and PT-symmetric literature (Mostafazadeh \cite{mostafazadeh} and the
+PT-symmetric open-systems papers) is a different line: there the metric is positive definite, or is
+related to a positive-definite one by a Dyson map, and the object of study is the similarity
+transformation rather than an indefinite cone. Conflating the two is the most common error in this
+area.
+
+What the literature sweep did not find, and what this paper contributes: a data-processing theorem
+for an indefinite metric (Theorem~\ref{thm:dpi}); the observation that the entropy candidates one
+writes down first fail for a structural reason --- the $D$-picture of a physical channel need not be
+unital, and the normalisation \eqref{eq:state-map} is nonlinear --- with exact counterexamples; and the reading of the index as controlling the number of components of the positive
+cone (Remark~\ref{rem:components}) rather than its emptiness. The entanglement theory, including the
+insufficiency of the partial transpose and the failure of the partial trace to preserve the cone, is in
+\cite{entanglement} and is not claimed here. No priority is claimed for any of these, and the searches recorded here were not
+exhaustive.
+
+\noindent
+\emph{Open.} Whether the twisted relative entropy has a variational formula, and whether any of the
+construction survives the passage to the tower's infinite index, where the normalisation ceases to be
+compact. The two other questions this list might suggest are settled: the partial-transpose criterion
+is necessary but not sufficient in the Krein $2\otimes2$ case \cite{entanglement}, and no continuous
+spectral functional is monotone on the full physical class (Theorem~\ref{thm:nomonotone}).
+
+\appendix
+\section{The Lean development}\label{app:lean}
+
+\texttt{results/lean/krein\_channels\_trace.lean}, $329$ lines and $26$ theorems, machine-checks
+the finite-dimensional algebra of \S\ref{sec:states} and of \S\ref{sec:tower}: the block trace,
+the ghost content, and the maximally-mixed dichotomy. It imports Mathlib and nothing else,
+contains no \texttt{sorry}, and every theorem depends only on \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}; the \texttt{\#print axioms} lines are at the
+end of the file. Reproduce with \texttt{cd results/lean \&\& lean krein\_channels\_trace.lean}
+(exit $0$). Three further files are recorded below it: \texttt{KreinConeTwist.lean} for
+Lemma~\ref{lem:cone}, \texttt{krein\_states\_extreme.lean} for the extremal half of
+Theorem~\ref{thm:states}, and \texttt{concavity\_counterexample.lean} for
+Remark~\ref{rem:concavity}. All four carry the same invariants --- Mathlib only, no
+\texttt{sorry}, the three axioms --- and each is run the same way.
+
+As in the companion papers, the body of the formalisation is in the \emph{real symmetric}
+sector. That is a choice of witness and not a limit of the library, and an earlier version of
+this appendix was wrong to say otherwise: it claimed that Mathlib gives $\mathbb C$ no
+\texttt{PartialOrder} instance and that \texttt{Matrix.PosSemidef} cannot be stated over
+$\mathbb C$. It can. \texttt{Complex.partialOrder} exists
+(\texttt{Mathlib/Analysis/Complex/Order.lean}) and under \texttt{open scoped ComplexOrder} the
+complex numbers are a \texttt{StarOrderedRing}; the sibling paper's appendix records a
+complex-form margin lemma checked that way
+(\texttt{krein\_margin\_entry\_complex}). What is claimed here remains real-symmetric, and the
+state $\eta=\operatorname{diag}(1,-1)$ of this paper is real anyway.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+name & statement \\
+\midrule
+\texttt{trace\_eta\_blocks} & $\operatorname{Tr}(\eta D)=\operatorname{Tr}A-\operatorname{Tr}D'$ for $D=\bigl(\begin{smallmatrix}A&B\\C&D'\end{smallmatrix}\bigr)$ \\
+\texttt{ghost\_content} & $\operatorname{Tr}(\eta D)=1$ implies $\operatorname{Tr}D-1=2\operatorname{Tr}(P_-D)=2\operatorname{Tr}D'$ \\
+\texttt{ghost\_content\_nonneg} & hence $0\le\operatorname{Tr}D-1$ when $D'\succeq0$ \\
+\texttt{ghost\_content\_eq\_zero\_iff} & $\operatorname{Tr}D=1$ exactly when the negative-norm block vanishes \\
+\texttt{trace\_A\_ge\_one} & $\operatorname{Tr}A=1+\operatorname{Tr}D'\ge1$, the block form of the margin \\
+\texttt{modulus} & $(\eta D)^{T}(\eta D)=D\,\eta^{2}D=D^{2}$ for $D\succeq0$ \\
+\texttt{krein\_selfAdjoint} & $\eta\rho^{T}\eta=\rho$: states are Krein-self-adjoint \\
+\texttt{vec\_state} & $[v,v]=1$ makes $D=|v\rangle\langle v|$ a state \\
+\texttt{states\_convex} & the state set is convex \\
+\texttt{no\_maximally\_mixed} & $p=q$: no $c$ has $\operatorname{Tr}(\eta(c\mathbb 1))=1$ \\
+\texttt{no\_positive\_maximally\_mixed} & $p\le q$: no $c>0$ has it either \\
+\texttt{maximally\_mixed\_exists} & $q<p$: $c=(p-q)^{-1}$ works, and is unique \\
+\texttt{states\_nonempty} & $p\ge1$: the state set is non-empty \\
+\texttt{no\_state\_fin\_zero} & $p=0$: there is no state at all \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Two of these deserve a word, because both are exactly what the paper says and no more.
+\texttt{modulus} is the identity $(\eta D)^{T}(\eta D)=D^{2}$, which is what follows from
+$D^{T}=D$, $\eta^{T}=\eta$ and $\eta^{2}=\mathbb 1$; the moduli statement $|\rho|=D$ itself
+needs the functional calculus and is \emph{not} in the file. And
+\texttt{no\_positive\_maximally\_mixed} is the $p\le q$ half: for $p<q$ the constant
+$(p-q)^{-1}$ is negative, so $c\mathbb 1$ is not a state, which is why the paper's claim is
+about states and not about scalars. Remark~\ref{rem:nomaxmixed} also asserts the spectral form
+--- that the uniform spectrum is attainable exactly when $p>q$, via the Ky Fan maximum
+principle --- and that is \emph{not} formalised, since the principle is not in Mathlib in a
+usable form. Nothing above is offered as a surrogate for it.
+
+\medskip\noindent
+\texttt{results/lean/KreinConeTwist.lean}, $290$ lines and $16$ theorems, is
+Lemma~\ref{lem:cone}, proved for an arbitrary real fundamental symmetry
+($\eta^{T}=\eta$, $\eta^{2}=\mathbb 1$) and then specialised to the paper's
+$\eta=\operatorname{diag}(\mathbb 1_p,-\mathbb 1_q)$ on $\operatorname{Fin}p\oplus
+\operatorname{Fin}q$.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+name & statement \\
+\midrule
+\texttt{etaAdjoint} & $A^{\#}=\eta A^{T}\eta$, the paper's Krein adjoint over $\mathbb R$ \\
+\texttt{EtaSelfAdjoint}, \texttt{EtaNonneg} & $A^{\#}=A$; and $A^{\#}=A$ together with $\eta A\succeq0$ \\
+\texttt{etaNonnegForm\_iff} & the primitive form $[x,Ax]=x^{T}\eta Ax\ge0$ for all $x$ $\iff$ $\eta A\succeq0$ \\
+\texttt{etaNonneg\_iff\_exists} & $A^{\#}=A$, $A\ge_\eta0$ $\iff$ $A=\eta D$ with $D\succeq0$ \\
+\texttt{etaCone\_eq\_twist} & \textbf{Lemma~\ref{lem:cone}}: $\{A:A^{\#}=A,\,A\ge_\eta0\}=\{\eta D:D\succeq0\}$ \\
+\texttt{twist\_bijOn} & $D\mapsto\eta D$ is a bijection of the PSD cone onto the $\eta$-cone \\
+\texttt{twist\_add}, \texttt{twist\_smul}, \texttt{twist\_injective} & linearity and injectivity, stated separately \\
+\texttt{lemma13\_PQ} & the same two statements at the paper's $\eta$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The definition is not weakened: \texttt{EtaNonneg} is the matrix form and
+\texttt{etaNonnegForm\_iff} proves it equivalent to the paper's form-based relation, and the
+linear bijection is not bundled into a single existential but stated as linearity, injectivity
+and surjectivity onto the cone.
+
+\medskip\noindent
+\texttt{results/lean/krein\_states\_extreme.lean}, $493$ lines and $15$ theorems, is the
+extremal clause of Theorem~\ref{thm:states}. It is proved for an arbitrary real-linear
+functional $\varphi$ with $\varphi D=1$, so it is a statement about the trace-one slice of the
+semidefinite cone rather than about this $\eta$ in particular, and it uses no spectral theorem.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+name & statement \\
+\midrule
+\texttt{sq\_dotProduct\_le} & Cauchy--Schwarz for the form $(x,y)\mapsto x^{T}Dy$ of a PSD $D$ \\
+\texttt{posSemidef\_sub\_rankOne} & $x^{T}Dx>0\Rightarrow D-\dfrac{(Dx)(Dx)^{T}}{x^{T}Dx}\succeq0$ \\
+\texttt{eq\_smul\_vecMulVec\_of\_kill\_orth} & a PSD matrix killing $v^{\perp}$ is a multiple of $vv^{T}$ \\
+\texttt{extreme\_of\_rankOne} & hence a rank-one slice point is extreme \\
+\texttt{not\_extreme\_of\_not\_rankOne} & a non-rank-one slice point splits as $\tfrac12(D+\varepsilon E)+\tfrac12(D-\varepsilon E)$ \\
+\texttt{extreme\_iff\_rankOne} & for any $\varphi$: extreme in $\{A\succeq0:\varphi A=1\}$ $\iff$ $D=vv^{T}$ \\
+\texttt{krein\_state\_extreme\_iff} & \textbf{Theorem~\ref{thm:states}(iii)} at $\eta=\operatorname{diag}(\mathbb 1_p,-\mathbb 1_q)$ \\
+\texttt{krein\_state\_extreme\_iff'} & the same with the paper's normalisation $[v,v]=1$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+One transport is deliberately excluded from the claim. Theorem~\ref{thm:states} states the
+extreme points of $\mathcal S_\eta=\{\eta D:D\succeq0,\ \operatorname{Tr}(\eta D)=1\}$, while
+the file states them for the $D$-slice; the two correspond because $D\mapsto\eta D$ is an
+affine bijection (Lemma~\ref{lem:cone}, checked in the file above), and the image of an extreme
+point under an affine bijection is extreme. That last step is standard and is \emph{not}
+formalised, so what is machine-checked is the slice statement and what is asserted is the
+transport.
+
+\medskip\noindent
+\texttt{results/lean/concavity\_counterexample.lean}, $865$ lines and $75$ theorems, machine-checks
+Remark~\ref{rem:concavity} in full: the two matrices, their ghost contents, the three spectra,
+the three entropies, and the strict inequality between them. The logarithms are not evaluated
+numerically --- they are bracketed by a truncated $\operatorname{artanh}$ series at rational
+comparison points --- so the inequality is proved and not measured.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+name & statement \\
+\midrule
+\texttt{D1\_posSemidef}, \texttt{D2\_posSemidef}, \texttt{Dmid\_posSemidef} & $D_1,D_2\succeq0$ and $\tfrac12(D_1+D_2)\succeq0$ \\
+\texttt{trace\_eta\_D1}, \texttt{trace\_eta\_D2}, \texttt{trace\_eta\_Dmid} & $\operatorname{Tr}(\eta D)=1$ for all three \\
+\texttt{Dmid\_eq} & $D_{\mathrm{mid}}=\tfrac12(D_1+D_2)$, the mixture is the paper's \\
+\texttt{spectrum\_rho1}, \texttt{spectrum\_rho2}, \texttt{spectrum\_rhoM} & the spectra, as $\tfrac12(1\pm\sqrt5/3)$, $\tfrac12(1\pm\sqrt{17}/5)$, $\tfrac12(1\pm\sqrt{10}/4)$ \\
+\texttt{Smat\_D1}, \texttt{Smat\_D2}, \texttt{Smat\_Dmid} & $S$ at the three states, as the binary entropy of the two eigenvalues \\
+\texttt{normalisation\_not\_affine} & the mechanism: $D\mapsto D/\operatorname{Tr}D$ is not affine across slices \\
+\texttt{entropy\_strictly\_subadditive} & $S(D_{\mathrm{mid}})<\tfrac12\bigl(S(D_1)+S(D_2)\bigr)$ \\
+\texttt{concavity\_counterexample} & all clauses of Remark~\ref{rem:concavity} in one statement \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+This is the one place in the four papers where a machine-checked file refutes a claim the
+papers had made rather than supporting one they make: $S$ was asserted concave on
+$\mathcal S_\eta$, and \texttt{paper\_entropy\_not\_concave} is the exact negation at the
+printed matrices. The corrected statement --- concavity on each slice of constant
+$\operatorname{Tr}D$ --- is what the paper now says, and it is not contradicted by the file.
+
+\medskip\noindent
+Proposition~\ref{prop:gap} of \S\ref{sec:cp} --- the $\eta$-positivity gap --- is machine-checked in
+\texttt{results/lean/m5\_local\_maps.lean}, which is filed with the entanglement paper because the
+batch that produced it belonged there. \texttt{prop\_2\_7\_gap} is the computation
+$\Psi(B)=\eta\,T(\eta B)=B^{T}$: the $D$-picture of $\rho\mapsto\eta\rho^{T}\eta$ is the transpose
+itself, neither its negative nor its inverse, which is the convention the $\rho=\eta D$,
+$\operatorname{Tr}(\eta D)=1$ normalisation fixes. \texttt{prop\_2\_7\_not\_completely\_positive}
+is the gap in its usual form: $\tfrac12|\Omega\rangle\langle\Omega|$ on $2\otimes2$ is positive
+semidefinite and its partial transpose has the antisymmetric vector as an eigenvector with
+eigenvalue $-\tfrac12$, so $T$ is $\eta$-positive and not $\eta$-completely positive.
+
+\medskip\noindent
+\emph{What else is not formalised.} The channel theory itself: \S\ref{sec:cp} and \S\ref{sec:dpi}
+turns on complete positivity and on the data-processing inequality, which are statements about
+all Stinespring dilations and all channel decompositions, not about finite matrices; the
+entropy \emph{monotonicity} results need the functional calculus, although the entropy's
+failure of concavity is now decided exactly, as above; and the transport of Theorem~%
+\ref{thm:states}(iii) to $\mathcal S_\eta$ is not formalised, also as above. The Lean
+files cover the part of the paper that is finite-dimensional algebra with rational or real
+entries, and they are cited here only for that part.
+
+\begin{thebibliography}{99}
+\footnotesize
+\bibitem{fringfrith} A.~Fring, T.~Frith, \emph{Eternal life of entropy in non-Hermitian quantum
+systems}, Phys.\ Rev.\ A \textbf{100}, 010102 (2019), \mbox{arXiv:1905.07348}.
+\bibitem{goulartpato} A.~G.~M.~Goulart, M.~P.~Pato, \emph{Entropy in pseudo-Hermitian quantum
+mechanics}, Entropy \textbf{22}, 1109 (2020).
+\bibitem{abumoiseli} A.~Abu Moise, A.~Cox, S.~Merkli, \emph{Entropy of the quantum channel in
+non-Hermitian systems}, Phys.\ Rev.\ A \textbf{108}, 012223 (2023).
+\bibitem{jones26} M.~Jones, \emph{Quantum fidelity on Krein and $S$-spaces}, \mbox{arXiv:2606.09939}.
+\bibitem{fsf20} R.~Felipe-Sosa, R.~Felipe, \emph{$J$-states and quantum channels between
+indefinite metric spaces}, \mbox{arXiv:2009.07759}.
+\bibitem{heo23} J.~Heo, \emph{Quantum $J$-channels on Krein spaces}, Quantum Inf.\ Process.\
+\textbf{22}, Paper No.~16 (2023), \mbox{doi:10.1007/s11128-022-03771-8}.
+\bibitem{brt24} P.~Bag, A.~Rohilla, H.~Trivedi, \emph{Quantum $U$-channels on $S$-spaces},
+\mbox{arXiv:2404.18160}.
+\bibitem{mostafazadeh} A.~Mostafazadeh, \emph{Pseudo-Hermiticity versus PT symmetry},
+\mbox{arXiv:math-ph/0107001}.
+\bibitem{entanglement} M.~Truong, D.~Smittle, A.~Truong, Open Math, \emph{Entanglement on Krein
+spaces: the failure of the partial-transpose criterion, marginals, and the instability of ghost
+entanglement}, companion manuscript (\texttt{krein-entanglement.pdf}).
+\bibitem{kreinpaper} M.~Truong, D.~Smittle, A.~Truong, Open Math, \emph{Krein structures on an
+indefinite-mass Kaluza--Klein tower}, manuscript (\texttt{krein-paper.pdf}).
+\bibitem{rapidity} M.~Truong, D.~Smittle, A.~Truong, Open Math, \emph{The rapidity envelope of the
+cone-restricted indefinite lattice sum}, manuscript (\texttt{rapidity.pdf}).
+\end{thebibliography}
+
+\end{document}

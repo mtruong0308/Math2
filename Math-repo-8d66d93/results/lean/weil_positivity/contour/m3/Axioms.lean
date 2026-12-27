@@ -1,0 +1,42 @@
+import Audit1_TestFunction
+import Audit2_CritLine
+import Audit3_Multiplicity
+import Audit4_Simplicity
+import Audit5_ContourDefect
+import MultZeroCounting
+
+open WeilAudit
+
+#print axioms WeilAudit.bump_apply_zero
+#print axioms WeilAudit.cosTest_evenRealTest
+#print axioms WeilAudit.integral_cosTest_mul_cos_pos
+#print axioms WeilAudit.exists_Phi_ne_zero_critical_line
+#print axioms WeilAudit.zetaZeroMult_pos
+#print axioms WeilAudit.zetaZeroMult_spec
+#print axioms WeilAudit.eventually_norm_logDeriv_sub_center_le
+#print axioms WeilAudit.critLine_bigO_of_critical_zero
+#print axioms WeilAudit.not_integrable_critLine_of_critical_zero
+#print axioms WeilAudit.not_intervalIntegrable_critLine_of_critical_zero
+#print axioms WeilAudit.critLinePartial_eq_zero_of_critical_zero
+#print axioms WeilAudit.critLineIntegrable_imp_no_critical_zero
+#print axioms WeilAudit.zeroSet_eq_empty_of_critLineIntegrable_of_RH
+#print axioms WeilAudit.zeroSide31Mult_eq_zeroSide31_sub_defect
+#print axioms WeilAudit.zeroSide31Mult_eq_zeroSide31_of_simple
+#print axioms WeilAudit.explicitFormula31_of_simple_of_mult
+#print axioms WeilAudit.explicitFormula31Mult_of_simple
+#print axioms WeilAudit.explicitFormula31_of_mult_of_defect
+#print axioms WeilAudit.explicitFormula31Mult_of_defect
+#print axioms WeilAudit.explicitFormula31_iff_mult_of_defect
+#print axioms WeilAudit.multiplicityDefect_convSelf_eq_of_RH
+#print axioms WeilAudit.multiplicityDefect_convSelf_re_nonneg_of_RH
+#print axioms WeilAudit.not_tendsto_multiplicityDefect_convSelf_of_RH
+#print axioms WeilAudit.simple_zeros_of_explicitFormula31_of_mult_of_RH
+#print axioms WeilAudit.explicitFormula31_iff_mult_of_simple
+#print axioms WeilAudit.explicitFormula31_iff_simple_of_mult_of_RH
+#print axioms WeilAudit.not_explicitFormula31_of_multipleZero_of_RH
+#print axioms WeilAudit.tendsto_zeroSide31_of_critical_zero_of_hypotheses
+#print axioms WeilAudit.not_explicitFormula31_of_critical_zero_of_hypotheses
+
+#print axioms WeilMultZC.analyticOrderAt_xiF_eq
+#print axioms WeilMultZC.divisor_xiF_eq
+#print axioms WeilMultZC.multZeroCountingBound

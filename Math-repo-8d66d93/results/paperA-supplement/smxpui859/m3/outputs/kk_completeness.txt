@@ -1,0 +1,5 @@
+classes |A|<=32: 102
+collision groups for (group type, sigma_{k>=1}): 35
+collision pairs checked for polar-bilinear isometry: 76, failures: 0
+collision groups for (group type, sigma_0..sigma_r): 0
+E1 seq: [0, 0, 0, 0] F1 seq: [4, 0, 0, 0]

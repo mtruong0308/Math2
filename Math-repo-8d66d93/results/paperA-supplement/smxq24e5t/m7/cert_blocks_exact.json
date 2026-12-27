@@ -1,0 +1,5277 @@
+{
+ "blocks_exact": [
+  {
+   "block": "('C', 1, 1)",
+   "cyclotomic_N": 8,
+   "exact_c": 1,
+   "formula_c": 1,
+   "ok": true,
+   "order": 2
+  },
+  {
+   "block": "('C', 1, 3)",
+   "cyclotomic_N": 8,
+   "exact_c": 7,
+   "formula_c": 7,
+   "ok": true,
+   "order": 2
+  },
+  {
+   "block": "('C', 2, 1)",
+   "cyclotomic_N": 8,
+   "exact_c": 1,
+   "formula_c": 1,
+   "ok": true,
+   "order": 4
+  },
+  {
+   "block": "('C', 2, 3)",
+   "cyclotomic_N": 8,
+   "exact_c": 3,
+   "formula_c": 3,
+   "ok": true,
+   "order": 4
+  },
+  {
+   "block": "('C', 2, 5)",
+   "cyclotomic_N": 8,
+   "exact_c": 5,
+   "formula_c": 5,
+   "ok": true,
+   "order": 4
+  },
+  {
+   "block": "('C', 2, 7)",
+   "cyclotomic_N": 8,
+   "exact_c": 7,
+   "formula_c": 7,
+   "ok": true,
+   "order": 4
+  },
+  {
+   "block": "('C', 3, 1)",
+   "cyclotomic_N": 16,
+   "exact_c": 1,
+   "formula_c": 1,
+   "ok": true,
+   "order": 8
+  },
+  {
+   "block": "('C', 3, 3)",
+   "cyclotomic_N": 16,
+   "exact_c": 7,
+   "formula_c": 7,
+   "ok": true,
+   "order": 8
+  },
+  {
+   "block": "('C', 3, 5)",
+   "cyclotomic_N": 16,
+   "exact_c": 1,
+   "formula_c": 1,
+   "ok": true,
+   "order": 8
+  },
+  {
+   "block": "('C', 3, 7)",
+   "cyclotomic_N": 16,
+   "exact_c": 7,
+   "formula_c": 7,
+   "ok": true,
+   "order": 8
+  },
+  {
+   "block": "('C', 4, 1)",
+   "cyclotomic_N": 32,
+   "exact_c": 1,
+   "formula_c": 1,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "block": "('C', 4, 3)",
+   "cyclotomic_N": 32,
+   "exact_c": 3,
+   "formula_c": 3,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "block": "('C', 4, 5)",
+   "cyclotomic_N": 32,
+   "exact_c": 5,
+   "formula_c": 5,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "block": "('C', 4, 7)",
+   "cyclotomic_N": 32,
+   "exact_c": 7,
+   "formula_c": 7,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "block": "('C', 5, 1)",
+   "cyclotomic_N": 64,
+   "exact_c": 1,
+   "formula_c": 1,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "block": "('C', 5, 3)",
+   "cyclotomic_N": 64,
+   "exact_c": 7,
+   "formula_c": 7,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "block": "('C', 5, 5)",
+   "cyclotomic_N": 64,
+   "exact_c": 1,
+   "formula_c": 1,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "block": "('C', 5, 7)",
+   "cyclotomic_N": 64,
+   "exact_c": 7,
+   "formula_c": 7,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "block": "('C', 6, 1)",
+   "cyclotomic_N": 128,
+   "exact_c": 1,
+   "formula_c": 1,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "block": "('C', 6, 3)",
+   "cyclotomic_N": 128,
+   "exact_c": 3,
+   "formula_c": 3,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "block": "('C', 6, 5)",
+   "cyclotomic_N": 128,
+   "exact_c": 5,
+   "formula_c": 5,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "block": "('C', 6, 7)",
+   "cyclotomic_N": 128,
+   "exact_c": 7,
+   "formula_c": 7,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "block": "('C', 7, 1)",
+   "cyclotomic_N": 256,
+   "exact_c": 1,
+   "formula_c": 1,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "block": "('C', 7, 3)",
+   "cyclotomic_N": 256,
+   "exact_c": 7,
+   "formula_c": 7,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "block": "('C', 7, 5)",
+   "cyclotomic_N": 256,
+   "exact_c": 1,
+   "formula_c": 1,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "block": "('C', 7, 7)",
+   "cyclotomic_N": 256,
+   "exact_c": 7,
+   "formula_c": 7,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "block": "('C', 8, 1)",
+   "cyclotomic_N": 512,
+   "exact_c": 1,
+   "formula_c": 1,
+   "ok": true,
+   "order": 256
+  },
+  {
+   "block": "('C', 8, 3)",
+   "cyclotomic_N": 512,
+   "exact_c": 3,
+   "formula_c": 3,
+   "ok": true,
+   "order": 256
+  },
+  {
+   "block": "('C', 8, 5)",
+   "cyclotomic_N": 512,
+   "exact_c": 5,
+   "formula_c": 5,
+   "ok": true,
+   "order": 256
+  },
+  {
+   "block": "('C', 8, 7)",
+   "cyclotomic_N": 512,
+   "exact_c": 7,
+   "formula_c": 7,
+   "ok": true,
+   "order": 256
+  },
+  {
+   "block": "('E', 1)",
+   "cyclotomic_N": 8,
+   "exact_c": 0,
+   "formula_c": 0,
+   "ok": true,
+   "order": 4
+  },
+  {
+   "block": "('F', 1)",
+   "cyclotomic_N": 8,
+   "exact_c": 4,
+   "formula_c": 4,
+   "ok": true,
+   "order": 4
+  },
+  {
+   "block": "('E', 2)",
+   "cyclotomic_N": 8,
+   "exact_c": 0,
+   "formula_c": 0,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "block": "('F', 2)",
+   "cyclotomic_N": 8,
+   "exact_c": 0,
+   "formula_c": 0,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "block": "('E', 3)",
+   "cyclotomic_N": 8,
+   "exact_c": 0,
+   "formula_c": 0,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "block": "('F', 3)",
+   "cyclotomic_N": 8,
+   "exact_c": 4,
+   "formula_c": 4,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "block": "('E', 4)",
+   "cyclotomic_N": 16,
+   "exact_c": 0,
+   "formula_c": 0,
+   "ok": true,
+   "order": 256
+  },
+  {
+   "block": "('F', 4)",
+   "cyclotomic_N": 16,
+   "exact_c": 0,
+   "formula_c": 0,
+   "ok": true,
+   "order": 256
+  },
+  {
+   "block": "('E', 5)",
+   "cyclotomic_N": 32,
+   "exact_c": 0,
+   "formula_c": 0,
+   "ok": true,
+   "order": 1024
+  },
+  {
+   "block": "('F', 5)",
+   "cyclotomic_N": 32,
+   "exact_c": 4,
+   "formula_c": 4,
+   "ok": true,
+   "order": 1024
+  },
+  {
+   "block": "('E', 6)",
+   "cyclotomic_N": 64,
+   "exact_c": 0,
+   "formula_c": 0,
+   "ok": true,
+   "order": 4096
+  },
+  {
+   "block": "('F', 6)",
+   "cyclotomic_N": 64,
+   "exact_c": 0,
+   "formula_c": 0,
+   "ok": true,
+   "order": 4096
+  },
+  {
+   "block": "('U', 3, 1, 1)",
+   "cyclotomic_N": 24,
+   "exact_c": 2,
+   "formula_c": 2,
+   "ok": true,
+   "order": 3
+  },
+  {
+   "block": "('U', 3, 1, 2)",
+   "cyclotomic_N": 24,
+   "exact_c": 6,
+   "formula_c": 6,
+   "ok": true,
+   "order": 3
+  },
+  {
+   "block": "('U', 3, 2, 1)",
+   "cyclotomic_N": 72,
+   "exact_c": 0,
+   "formula_c": 0,
+   "ok": true,
+   "order": 9
+  },
+  {
+   "block": "('U', 3, 2, 2)",
+   "cyclotomic_N": 72,
+   "exact_c": 0,
+   "formula_c": 0,
+   "ok": true,
+   "order": 9
+  },
+  {
+   "block": "('U', 3, 3, 1)",
+   "cyclotomic_N": 216,
+   "exact_c": 2,
+   "formula_c": 2,
+   "ok": true,
+   "order": 27
+  },
+  {
+   "block": "('U', 3, 3, 2)",
+   "cyclotomic_N": 216,
+   "exact_c": 6,
+   "formula_c": 6,
+   "ok": true,
+   "order": 27
+  },
+  {
+   "block": "('U', 3, 4, 1)",
+   "cyclotomic_N": 648,
+   "exact_c": 0,
+   "formula_c": 0,
+   "ok": true,
+   "order": 81
+  },
+  {
+   "block": "('U', 3, 4, 2)",
+   "cyclotomic_N": 648,
+   "exact_c": 0,
+   "formula_c": 0,
+   "ok": true,
+   "order": 81
+  },
+  {
+   "block": "('U', 3, 5, 1)",
+   "cyclotomic_N": 1944,
+   "exact_c": 2,
+   "formula_c": 2,
+   "ok": true,
+   "order": 243
+  },
+  {
+   "block": "('U', 3, 5, 2)",
+   "cyclotomic_N": 1944,
+   "exact_c": 6,
+   "formula_c": 6,
+   "ok": true,
+   "order": 243
+  },
+  {
+   "block": "('U', 5, 1, 1)",
+   "cyclotomic_N": 40,
+   "exact_c": 0,
+   "formula_c": 0,
+   "ok": true,
+   "order": 5
+  },
+  {
+   "block": "('U', 5, 1, 2)",
+   "cyclotomic_N": 40,
+   "exact_c": 4,
+   "formula_c": 4,
+   "ok": true,
+   "order": 5
+  },
+  {
+   "block": "('U', 5, 2, 1)",
+   "cyclotomic_N": 200,
+   "exact_c": 0,
+   "formula_c": 0,
+   "ok": true,
+   "order": 25
+  },
+  {
+   "block": "('U', 5, 2, 2)",
+   "cyclotomic_N": 200,
+   "exact_c": 0,
+   "formula_c": 0,
+   "ok": true,
+   "order": 25
+  },
+  {
+   "block": "('U', 5, 3, 1)",
+   "cyclotomic_N": 1000,
+   "exact_c": 0,
+   "formula_c": 0,
+   "ok": true,
+   "order": 125
+  },
+  {
+   "block": "('U', 5, 3, 2)",
+   "cyclotomic_N": 1000,
+   "exact_c": 4,
+   "formula_c": 4,
+   "ok": true,
+   "order": 125
+  },
+  {
+   "block": "('U', 7, 1, 1)",
+   "cyclotomic_N": 56,
+   "exact_c": 2,
+   "formula_c": 2,
+   "ok": true,
+   "order": 7
+  },
+  {
+   "block": "('U', 7, 1, 3)",
+   "cyclotomic_N": 56,
+   "exact_c": 6,
+   "formula_c": 6,
+   "ok": true,
+   "order": 7
+  },
+  {
+   "block": "('U', 7, 2, 1)",
+   "cyclotomic_N": 392,
+   "exact_c": 0,
+   "formula_c": 0,
+   "ok": true,
+   "order": 49
+  },
+  {
+   "block": "('U', 7, 2, 3)",
+   "cyclotomic_N": 392,
+   "exact_c": 0,
+   "formula_c": 0,
+   "ok": true,
+   "order": 49
+  },
+  {
+   "block": "('U', 11, 1, 1)",
+   "cyclotomic_N": 88,
+   "exact_c": 2,
+   "formula_c": 2,
+   "ok": true,
+   "order": 11
+  },
+  {
+   "block": "('U', 11, 1, 2)",
+   "cyclotomic_N": 88,
+   "exact_c": 6,
+   "formula_c": 6,
+   "ok": true,
+   "order": 11
+  },
+  {
+   "block": "('U', 11, 2, 1)",
+   "cyclotomic_N": 968,
+   "exact_c": 0,
+   "formula_c": 0,
+   "ok": true,
+   "order": 121
+  },
+  {
+   "block": "('U', 11, 2, 2)",
+   "cyclotomic_N": 968,
+   "exact_c": 0,
+   "formula_c": 0,
+   "ok": true,
+   "order": 121
+  },
+  {
+   "block": "('U', 13, 1, 1)",
+   "cyclotomic_N": 104,
+   "exact_c": 0,
+   "formula_c": 0,
+   "ok": true,
+   "order": 13
+  },
+  {
+   "block": "('U', 13, 1, 2)",
+   "cyclotomic_N": 104,
+   "exact_c": 4,
+   "formula_c": 4,
+   "ok": true,
+   "order": 13
+  },
+  {
+   "block": "('U', 13, 2, 1)",
+   "cyclotomic_N": 1352,
+   "exact_c": 0,
+   "formula_c": 0,
+   "ok": true,
+   "order": 169
+  },
+  {
+   "block": "('U', 13, 2, 2)",
+   "cyclotomic_N": 1352,
+   "exact_c": 0,
+   "formula_c": 0,
+   "ok": true,
+   "order": 169
+  }
+ ],
+ "class_gauss": [
+  {
+   "N": 1,
+   "block_c": 0,
+   "blocks": "()",
+   "cyclotomic_N": 8,
+   "exact_c": 0,
+   "ok": true,
+   "order": 1
+  },
+  {
+   "N": 2,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1),)",
+   "cyclotomic_N": 8,
+   "exact_c": 1,
+   "ok": true,
+   "order": 2
+  },
+  {
+   "N": 2,
+   "block_c": 7,
+   "blocks": "(('C', 1, 3),)",
+   "cyclotomic_N": 8,
+   "exact_c": 7,
+   "ok": true,
+   "order": 2
+  },
+  {
+   "N": 3,
+   "block_c": 2,
+   "blocks": "(('U', 3, 1, 1),)",
+   "cyclotomic_N": 24,
+   "exact_c": 2,
+   "ok": true,
+   "order": 3
+  },
+  {
+   "N": 3,
+   "block_c": 6,
+   "blocks": "(('U', 3, 1, 2),)",
+   "cyclotomic_N": 24,
+   "exact_c": 6,
+   "ok": true,
+   "order": 3
+  },
+  {
+   "N": 4,
+   "block_c": 2,
+   "blocks": "(('C', 1, 1), ('C', 1, 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 2,
+   "ok": true,
+   "order": 4
+  },
+  {
+   "N": 4,
+   "block_c": 0,
+   "blocks": "(('C', 1, 1), ('C', 1, 3))",
+   "cyclotomic_N": 8,
+   "exact_c": 0,
+   "ok": true,
+   "order": 4
+  },
+  {
+   "N": 4,
+   "block_c": 6,
+   "blocks": "(('C', 1, 3), ('C', 1, 3))",
+   "cyclotomic_N": 8,
+   "exact_c": 6,
+   "ok": true,
+   "order": 4
+  },
+  {
+   "N": 4,
+   "block_c": 1,
+   "blocks": "(('C', 2, 1),)",
+   "cyclotomic_N": 8,
+   "exact_c": 1,
+   "ok": true,
+   "order": 4
+  },
+  {
+   "N": 4,
+   "block_c": 3,
+   "blocks": "(('C', 2, 3),)",
+   "cyclotomic_N": 8,
+   "exact_c": 3,
+   "ok": true,
+   "order": 4
+  },
+  {
+   "N": 4,
+   "block_c": 5,
+   "blocks": "(('C', 2, 5),)",
+   "cyclotomic_N": 8,
+   "exact_c": 5,
+   "ok": true,
+   "order": 4
+  },
+  {
+   "N": 4,
+   "block_c": 7,
+   "blocks": "(('C', 2, 7),)",
+   "cyclotomic_N": 8,
+   "exact_c": 7,
+   "ok": true,
+   "order": 4
+  },
+  {
+   "N": 4,
+   "block_c": 0,
+   "blocks": "(('E', 1),)",
+   "cyclotomic_N": 8,
+   "exact_c": 0,
+   "ok": true,
+   "order": 4
+  },
+  {
+   "N": 4,
+   "block_c": 4,
+   "blocks": "(('F', 1),)",
+   "cyclotomic_N": 8,
+   "exact_c": 4,
+   "ok": true,
+   "order": 4
+  },
+  {
+   "N": 5,
+   "block_c": 0,
+   "blocks": "(('U', 5, 1, 1),)",
+   "cyclotomic_N": 40,
+   "exact_c": 0,
+   "ok": true,
+   "order": 5
+  },
+  {
+   "N": 5,
+   "block_c": 4,
+   "blocks": "(('U', 5, 1, 2),)",
+   "cyclotomic_N": 40,
+   "exact_c": 4,
+   "ok": true,
+   "order": 5
+  },
+  {
+   "N": 6,
+   "block_c": 3,
+   "blocks": "(('C', 1, 1), ('U', 3, 1, 1))",
+   "cyclotomic_N": 24,
+   "exact_c": 3,
+   "ok": true,
+   "order": 6
+  },
+  {
+   "N": 6,
+   "block_c": 7,
+   "blocks": "(('C', 1, 1), ('U', 3, 1, 2))",
+   "cyclotomic_N": 24,
+   "exact_c": 7,
+   "ok": true,
+   "order": 6
+  },
+  {
+   "N": 6,
+   "block_c": 1,
+   "blocks": "(('C', 1, 3), ('U', 3, 1, 1))",
+   "cyclotomic_N": 24,
+   "exact_c": 1,
+   "ok": true,
+   "order": 6
+  },
+  {
+   "N": 6,
+   "block_c": 5,
+   "blocks": "(('C', 1, 3), ('U', 3, 1, 2))",
+   "cyclotomic_N": 24,
+   "exact_c": 5,
+   "ok": true,
+   "order": 6
+  },
+  {
+   "N": 7,
+   "block_c": 2,
+   "blocks": "(('U', 7, 1, 1),)",
+   "cyclotomic_N": 56,
+   "exact_c": 2,
+   "ok": true,
+   "order": 7
+  },
+  {
+   "N": 7,
+   "block_c": 6,
+   "blocks": "(('U', 7, 1, 3),)",
+   "cyclotomic_N": 56,
+   "exact_c": 6,
+   "ok": true,
+   "order": 7
+  },
+  {
+   "N": 8,
+   "block_c": 3,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 3,
+   "ok": true,
+   "order": 8
+  },
+  {
+   "N": 8,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 3))",
+   "cyclotomic_N": 8,
+   "exact_c": 1,
+   "ok": true,
+   "order": 8
+  },
+  {
+   "N": 8,
+   "block_c": 7,
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 1, 3))",
+   "cyclotomic_N": 8,
+   "exact_c": 7,
+   "ok": true,
+   "order": 8
+  },
+  {
+   "N": 8,
+   "block_c": 2,
+   "blocks": "(('C', 1, 1), ('C', 2, 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 2,
+   "ok": true,
+   "order": 8
+  },
+  {
+   "N": 8,
+   "block_c": 4,
+   "blocks": "(('C', 1, 1), ('C', 2, 3))",
+   "cyclotomic_N": 8,
+   "exact_c": 4,
+   "ok": true,
+   "order": 8
+  },
+  {
+   "N": 8,
+   "block_c": 6,
+   "blocks": "(('C', 1, 1), ('C', 2, 5))",
+   "cyclotomic_N": 8,
+   "exact_c": 6,
+   "ok": true,
+   "order": 8
+  },
+  {
+   "N": 8,
+   "block_c": 0,
+   "blocks": "(('C', 1, 1), ('C', 2, 7))",
+   "cyclotomic_N": 8,
+   "exact_c": 0,
+   "ok": true,
+   "order": 8
+  },
+  {
+   "N": 8,
+   "block_c": 5,
+   "blocks": "(('C', 1, 1), ('F', 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 5,
+   "ok": true,
+   "order": 8
+  },
+  {
+   "N": 8,
+   "block_c": 1,
+   "blocks": "(('C', 3, 1),)",
+   "cyclotomic_N": 16,
+   "exact_c": 1,
+   "ok": true,
+   "order": 8
+  },
+  {
+   "N": 8,
+   "block_c": 7,
+   "blocks": "(('C', 3, 3),)",
+   "cyclotomic_N": 16,
+   "exact_c": 7,
+   "ok": true,
+   "order": 8
+  },
+  {
+   "N": 8,
+   "block_c": 1,
+   "blocks": "(('C', 3, 5),)",
+   "cyclotomic_N": 16,
+   "exact_c": 1,
+   "ok": true,
+   "order": 8
+  },
+  {
+   "N": 8,
+   "block_c": 7,
+   "blocks": "(('C', 3, 7),)",
+   "cyclotomic_N": 16,
+   "exact_c": 7,
+   "ok": true,
+   "order": 8
+  },
+  {
+   "N": 9,
+   "block_c": 0,
+   "blocks": "(('U', 3, 2, 1),)",
+   "cyclotomic_N": 72,
+   "exact_c": 0,
+   "ok": true,
+   "order": 9
+  },
+  {
+   "N": 9,
+   "block_c": 0,
+   "blocks": "(('U', 3, 2, 2),)",
+   "cyclotomic_N": 72,
+   "exact_c": 0,
+   "ok": true,
+   "order": 9
+  },
+  {
+   "N": 9,
+   "block_c": 4,
+   "blocks": "(('U', 3, 1, 1), ('U', 3, 1, 1))",
+   "cyclotomic_N": 24,
+   "exact_c": 4,
+   "ok": true,
+   "order": 9
+  },
+  {
+   "N": 9,
+   "block_c": 0,
+   "blocks": "(('U', 3, 1, 1), ('U', 3, 1, 2))",
+   "cyclotomic_N": 24,
+   "exact_c": 0,
+   "ok": true,
+   "order": 9
+  },
+  {
+   "N": 10,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('U', 5, 1, 1))",
+   "cyclotomic_N": 40,
+   "exact_c": 1,
+   "ok": true,
+   "order": 10
+  },
+  {
+   "N": 10,
+   "block_c": 5,
+   "blocks": "(('C', 1, 1), ('U', 5, 1, 2))",
+   "cyclotomic_N": 40,
+   "exact_c": 5,
+   "ok": true,
+   "order": 10
+  },
+  {
+   "N": 10,
+   "block_c": 7,
+   "blocks": "(('C', 1, 3), ('U', 5, 1, 1))",
+   "cyclotomic_N": 40,
+   "exact_c": 7,
+   "ok": true,
+   "order": 10
+  },
+  {
+   "N": 10,
+   "block_c": 3,
+   "blocks": "(('C', 1, 3), ('U', 5, 1, 2))",
+   "cyclotomic_N": 40,
+   "exact_c": 3,
+   "ok": true,
+   "order": 10
+  },
+  {
+   "N": 11,
+   "block_c": 2,
+   "blocks": "(('U', 11, 1, 1),)",
+   "cyclotomic_N": 88,
+   "exact_c": 2,
+   "ok": true,
+   "order": 11
+  },
+  {
+   "N": 11,
+   "block_c": 6,
+   "blocks": "(('U', 11, 1, 2),)",
+   "cyclotomic_N": 88,
+   "exact_c": 6,
+   "ok": true,
+   "order": 11
+  },
+  {
+   "N": 12,
+   "block_c": 4,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('U', 3, 1, 1))",
+   "cyclotomic_N": 24,
+   "exact_c": 4,
+   "ok": true,
+   "order": 12
+  },
+  {
+   "N": 12,
+   "block_c": 0,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('U', 3, 1, 2))",
+   "cyclotomic_N": 24,
+   "exact_c": 0,
+   "ok": true,
+   "order": 12
+  },
+  {
+   "N": 12,
+   "block_c": 2,
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('U', 3, 1, 1))",
+   "cyclotomic_N": 24,
+   "exact_c": 2,
+   "ok": true,
+   "order": 12
+  },
+  {
+   "N": 12,
+   "block_c": 6,
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('U', 3, 1, 2))",
+   "cyclotomic_N": 24,
+   "exact_c": 6,
+   "ok": true,
+   "order": 12
+  },
+  {
+   "N": 12,
+   "block_c": 0,
+   "blocks": "(('C', 1, 3), ('C', 1, 3), ('U', 3, 1, 1))",
+   "cyclotomic_N": 24,
+   "exact_c": 0,
+   "ok": true,
+   "order": 12
+  },
+  {
+   "N": 12,
+   "block_c": 4,
+   "blocks": "(('C', 1, 3), ('C', 1, 3), ('U', 3, 1, 2))",
+   "cyclotomic_N": 24,
+   "exact_c": 4,
+   "ok": true,
+   "order": 12
+  },
+  {
+   "N": 12,
+   "block_c": 3,
+   "blocks": "(('C', 2, 1), ('U', 3, 1, 1))",
+   "cyclotomic_N": 24,
+   "exact_c": 3,
+   "ok": true,
+   "order": 12
+  },
+  {
+   "N": 12,
+   "block_c": 7,
+   "blocks": "(('C', 2, 1), ('U', 3, 1, 2))",
+   "cyclotomic_N": 24,
+   "exact_c": 7,
+   "ok": true,
+   "order": 12
+  },
+  {
+   "N": 12,
+   "block_c": 5,
+   "blocks": "(('C', 2, 3), ('U', 3, 1, 1))",
+   "cyclotomic_N": 24,
+   "exact_c": 5,
+   "ok": true,
+   "order": 12
+  },
+  {
+   "N": 12,
+   "block_c": 1,
+   "blocks": "(('C', 2, 3), ('U', 3, 1, 2))",
+   "cyclotomic_N": 24,
+   "exact_c": 1,
+   "ok": true,
+   "order": 12
+  },
+  {
+   "N": 12,
+   "block_c": 7,
+   "blocks": "(('C', 2, 5), ('U', 3, 1, 1))",
+   "cyclotomic_N": 24,
+   "exact_c": 7,
+   "ok": true,
+   "order": 12
+  },
+  {
+   "N": 12,
+   "block_c": 3,
+   "blocks": "(('C', 2, 5), ('U', 3, 1, 2))",
+   "cyclotomic_N": 24,
+   "exact_c": 3,
+   "ok": true,
+   "order": 12
+  },
+  {
+   "N": 12,
+   "block_c": 1,
+   "blocks": "(('C', 2, 7), ('U', 3, 1, 1))",
+   "cyclotomic_N": 24,
+   "exact_c": 1,
+   "ok": true,
+   "order": 12
+  },
+  {
+   "N": 12,
+   "block_c": 5,
+   "blocks": "(('C', 2, 7), ('U', 3, 1, 2))",
+   "cyclotomic_N": 24,
+   "exact_c": 5,
+   "ok": true,
+   "order": 12
+  },
+  {
+   "N": 12,
+   "block_c": 2,
+   "blocks": "(('E', 1), ('U', 3, 1, 1))",
+   "cyclotomic_N": 24,
+   "exact_c": 2,
+   "ok": true,
+   "order": 12
+  },
+  {
+   "N": 12,
+   "block_c": 6,
+   "blocks": "(('E', 1), ('U', 3, 1, 2))",
+   "cyclotomic_N": 24,
+   "exact_c": 6,
+   "ok": true,
+   "order": 12
+  },
+  {
+   "N": 12,
+   "block_c": 6,
+   "blocks": "(('F', 1), ('U', 3, 1, 1))",
+   "cyclotomic_N": 24,
+   "exact_c": 6,
+   "ok": true,
+   "order": 12
+  },
+  {
+   "N": 12,
+   "block_c": 2,
+   "blocks": "(('F', 1), ('U', 3, 1, 2))",
+   "cyclotomic_N": 24,
+   "exact_c": 2,
+   "ok": true,
+   "order": 12
+  },
+  {
+   "N": 13,
+   "block_c": 0,
+   "blocks": "(('U', 13, 1, 1),)",
+   "cyclotomic_N": 104,
+   "exact_c": 0,
+   "ok": true,
+   "order": 13
+  },
+  {
+   "N": 13,
+   "block_c": 4,
+   "blocks": "(('U', 13, 1, 2),)",
+   "cyclotomic_N": 104,
+   "exact_c": 4,
+   "ok": true,
+   "order": 13
+  },
+  {
+   "N": 14,
+   "block_c": 3,
+   "blocks": "(('C', 1, 1), ('U', 7, 1, 1))",
+   "cyclotomic_N": 56,
+   "exact_c": 3,
+   "ok": true,
+   "order": 14
+  },
+  {
+   "N": 14,
+   "block_c": 7,
+   "blocks": "(('C', 1, 1), ('U', 7, 1, 3))",
+   "cyclotomic_N": 56,
+   "exact_c": 7,
+   "ok": true,
+   "order": 14
+  },
+  {
+   "N": 14,
+   "block_c": 1,
+   "blocks": "(('C', 1, 3), ('U', 7, 1, 1))",
+   "cyclotomic_N": 56,
+   "exact_c": 1,
+   "ok": true,
+   "order": 14
+  },
+  {
+   "N": 14,
+   "block_c": 5,
+   "blocks": "(('C', 1, 3), ('U', 7, 1, 3))",
+   "cyclotomic_N": 56,
+   "exact_c": 5,
+   "ok": true,
+   "order": 14
+  },
+  {
+   "N": 15,
+   "block_c": 2,
+   "blocks": "(('U', 3, 1, 1), ('U', 5, 1, 1))",
+   "cyclotomic_N": 120,
+   "exact_c": 2,
+   "ok": true,
+   "order": 15
+  },
+  {
+   "N": 15,
+   "block_c": 6,
+   "blocks": "(('U', 3, 1, 1), ('U', 5, 1, 2))",
+   "cyclotomic_N": 120,
+   "exact_c": 6,
+   "ok": true,
+   "order": 15
+  },
+  {
+   "N": 15,
+   "block_c": 6,
+   "blocks": "(('U', 3, 1, 2), ('U', 5, 1, 1))",
+   "cyclotomic_N": 120,
+   "exact_c": 6,
+   "ok": true,
+   "order": 15
+  },
+  {
+   "N": 15,
+   "block_c": 2,
+   "blocks": "(('U', 3, 1, 2), ('U', 5, 1, 2))",
+   "cyclotomic_N": 120,
+   "exact_c": 2,
+   "ok": true,
+   "order": 15
+  },
+  {
+   "N": 16,
+   "block_c": 4,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 4,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 16,
+   "block_c": 2,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 3))",
+   "cyclotomic_N": 8,
+   "exact_c": 2,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 16,
+   "block_c": 0,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 1, 3))",
+   "cyclotomic_N": 8,
+   "exact_c": 0,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 16,
+   "block_c": 3,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 2, 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 3,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 16,
+   "block_c": 5,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 2, 3))",
+   "cyclotomic_N": 8,
+   "exact_c": 5,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 16,
+   "block_c": 7,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 2, 5))",
+   "cyclotomic_N": 8,
+   "exact_c": 7,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 16,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 2, 7))",
+   "cyclotomic_N": 8,
+   "exact_c": 1,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 16,
+   "block_c": 6,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('F', 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 6,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 16,
+   "block_c": 2,
+   "blocks": "(('C', 1, 1), ('C', 3, 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 2,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 16,
+   "block_c": 0,
+   "blocks": "(('C', 1, 1), ('C', 3, 3))",
+   "cyclotomic_N": 16,
+   "exact_c": 0,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 16,
+   "block_c": 0,
+   "blocks": "(('C', 1, 3), ('C', 3, 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 0,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 16,
+   "block_c": 6,
+   "blocks": "(('C', 1, 3), ('C', 3, 3))",
+   "cyclotomic_N": 16,
+   "exact_c": 6,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 16,
+   "block_c": 2,
+   "blocks": "(('C', 2, 1), ('C', 2, 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 2,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 16,
+   "block_c": 4,
+   "blocks": "(('C', 2, 1), ('C', 2, 3))",
+   "cyclotomic_N": 8,
+   "exact_c": 4,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 16,
+   "block_c": 6,
+   "blocks": "(('C', 2, 1), ('C', 2, 5))",
+   "cyclotomic_N": 8,
+   "exact_c": 6,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 16,
+   "block_c": 0,
+   "blocks": "(('C', 2, 1), ('C', 2, 7))",
+   "cyclotomic_N": 8,
+   "exact_c": 0,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 16,
+   "block_c": 1,
+   "blocks": "(('C', 2, 1), ('E', 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 1,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 16,
+   "block_c": 5,
+   "blocks": "(('C', 2, 1), ('F', 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 5,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 16,
+   "block_c": 6,
+   "blocks": "(('C', 2, 3), ('C', 2, 3))",
+   "cyclotomic_N": 8,
+   "exact_c": 6,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 16,
+   "block_c": 2,
+   "blocks": "(('C', 2, 3), ('C', 2, 7))",
+   "cyclotomic_N": 8,
+   "exact_c": 2,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 16,
+   "block_c": 3,
+   "blocks": "(('C', 2, 3), ('E', 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 3,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 16,
+   "block_c": 7,
+   "blocks": "(('C', 2, 3), ('F', 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 7,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 16,
+   "block_c": 1,
+   "blocks": "(('C', 4, 1),)",
+   "cyclotomic_N": 32,
+   "exact_c": 1,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 16,
+   "block_c": 3,
+   "blocks": "(('C', 4, 3),)",
+   "cyclotomic_N": 32,
+   "exact_c": 3,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 16,
+   "block_c": 5,
+   "blocks": "(('C', 4, 5),)",
+   "cyclotomic_N": 32,
+   "exact_c": 5,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 16,
+   "block_c": 7,
+   "blocks": "(('C', 4, 7),)",
+   "cyclotomic_N": 32,
+   "exact_c": 7,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 16,
+   "block_c": 0,
+   "blocks": "(('E', 1), ('E', 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 0,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 16,
+   "block_c": 4,
+   "blocks": "(('E', 1), ('F', 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 4,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 16,
+   "block_c": 0,
+   "blocks": "(('E', 2),)",
+   "cyclotomic_N": 8,
+   "exact_c": 0,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 16,
+   "block_c": 0,
+   "blocks": "(('F', 2),)",
+   "cyclotomic_N": 8,
+   "exact_c": 0,
+   "ok": true,
+   "order": 16
+  },
+  {
+   "N": 17,
+   "block_c": 0,
+   "blocks": "(('U', 17, 1, 1),)",
+   "cyclotomic_N": 136,
+   "exact_c": 0,
+   "ok": true,
+   "order": 17
+  },
+  {
+   "N": 17,
+   "block_c": 4,
+   "blocks": "(('U', 17, 1, 3),)",
+   "cyclotomic_N": 136,
+   "exact_c": 4,
+   "ok": true,
+   "order": 17
+  },
+  {
+   "N": 18,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('U', 3, 2, 1))",
+   "cyclotomic_N": 72,
+   "exact_c": 1,
+   "ok": true,
+   "order": 18
+  },
+  {
+   "N": 18,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('U', 3, 2, 2))",
+   "cyclotomic_N": 72,
+   "exact_c": 1,
+   "ok": true,
+   "order": 18
+  },
+  {
+   "N": 18,
+   "block_c": 5,
+   "blocks": "(('C', 1, 1), ('U', 3, 1, 1), ('U', 3, 1, 1))",
+   "cyclotomic_N": 24,
+   "exact_c": 5,
+   "ok": true,
+   "order": 18
+  },
+  {
+   "N": 18,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('U', 3, 1, 1), ('U', 3, 1, 2))",
+   "cyclotomic_N": 24,
+   "exact_c": 1,
+   "ok": true,
+   "order": 18
+  },
+  {
+   "N": 18,
+   "block_c": 7,
+   "blocks": "(('C', 1, 3), ('U', 3, 2, 1))",
+   "cyclotomic_N": 72,
+   "exact_c": 7,
+   "ok": true,
+   "order": 18
+  },
+  {
+   "N": 18,
+   "block_c": 7,
+   "blocks": "(('C', 1, 3), ('U', 3, 2, 2))",
+   "cyclotomic_N": 72,
+   "exact_c": 7,
+   "ok": true,
+   "order": 18
+  },
+  {
+   "N": 18,
+   "block_c": 3,
+   "blocks": "(('C', 1, 3), ('U', 3, 1, 1), ('U', 3, 1, 1))",
+   "cyclotomic_N": 24,
+   "exact_c": 3,
+   "ok": true,
+   "order": 18
+  },
+  {
+   "N": 18,
+   "block_c": 7,
+   "blocks": "(('C', 1, 3), ('U', 3, 1, 1), ('U', 3, 1, 2))",
+   "cyclotomic_N": 24,
+   "exact_c": 7,
+   "ok": true,
+   "order": 18
+  },
+  {
+   "N": 19,
+   "block_c": 2,
+   "blocks": "(('U', 19, 1, 1),)",
+   "cyclotomic_N": 152,
+   "exact_c": 2,
+   "ok": true,
+   "order": 19
+  },
+  {
+   "N": 19,
+   "block_c": 6,
+   "blocks": "(('U', 19, 1, 2),)",
+   "cyclotomic_N": 152,
+   "exact_c": 6,
+   "ok": true,
+   "order": 19
+  },
+  {
+   "N": 20,
+   "block_c": 2,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('U', 5, 1, 1))",
+   "cyclotomic_N": 40,
+   "exact_c": 2,
+   "ok": true,
+   "order": 20
+  },
+  {
+   "N": 20,
+   "block_c": 6,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('U', 5, 1, 2))",
+   "cyclotomic_N": 40,
+   "exact_c": 6,
+   "ok": true,
+   "order": 20
+  },
+  {
+   "N": 20,
+   "block_c": 0,
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('U', 5, 1, 1))",
+   "cyclotomic_N": 40,
+   "exact_c": 0,
+   "ok": true,
+   "order": 20
+  },
+  {
+   "N": 20,
+   "block_c": 4,
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('U', 5, 1, 2))",
+   "cyclotomic_N": 40,
+   "exact_c": 4,
+   "ok": true,
+   "order": 20
+  },
+  {
+   "N": 20,
+   "block_c": 6,
+   "blocks": "(('C', 1, 3), ('C', 1, 3), ('U', 5, 1, 1))",
+   "cyclotomic_N": 40,
+   "exact_c": 6,
+   "ok": true,
+   "order": 20
+  },
+  {
+   "N": 20,
+   "block_c": 2,
+   "blocks": "(('C', 1, 3), ('C', 1, 3), ('U', 5, 1, 2))",
+   "cyclotomic_N": 40,
+   "exact_c": 2,
+   "ok": true,
+   "order": 20
+  },
+  {
+   "N": 20,
+   "block_c": 1,
+   "blocks": "(('C', 2, 1), ('U', 5, 1, 1))",
+   "cyclotomic_N": 40,
+   "exact_c": 1,
+   "ok": true,
+   "order": 20
+  },
+  {
+   "N": 20,
+   "block_c": 5,
+   "blocks": "(('C', 2, 1), ('U', 5, 1, 2))",
+   "cyclotomic_N": 40,
+   "exact_c": 5,
+   "ok": true,
+   "order": 20
+  },
+  {
+   "N": 20,
+   "block_c": 3,
+   "blocks": "(('C', 2, 3), ('U', 5, 1, 1))",
+   "cyclotomic_N": 40,
+   "exact_c": 3,
+   "ok": true,
+   "order": 20
+  },
+  {
+   "N": 20,
+   "block_c": 7,
+   "blocks": "(('C', 2, 3), ('U', 5, 1, 2))",
+   "cyclotomic_N": 40,
+   "exact_c": 7,
+   "ok": true,
+   "order": 20
+  },
+  {
+   "N": 20,
+   "block_c": 5,
+   "blocks": "(('C', 2, 5), ('U', 5, 1, 1))",
+   "cyclotomic_N": 40,
+   "exact_c": 5,
+   "ok": true,
+   "order": 20
+  },
+  {
+   "N": 20,
+   "block_c": 1,
+   "blocks": "(('C', 2, 5), ('U', 5, 1, 2))",
+   "cyclotomic_N": 40,
+   "exact_c": 1,
+   "ok": true,
+   "order": 20
+  },
+  {
+   "N": 20,
+   "block_c": 7,
+   "blocks": "(('C', 2, 7), ('U', 5, 1, 1))",
+   "cyclotomic_N": 40,
+   "exact_c": 7,
+   "ok": true,
+   "order": 20
+  },
+  {
+   "N": 20,
+   "block_c": 3,
+   "blocks": "(('C', 2, 7), ('U', 5, 1, 2))",
+   "cyclotomic_N": 40,
+   "exact_c": 3,
+   "ok": true,
+   "order": 20
+  },
+  {
+   "N": 20,
+   "block_c": 0,
+   "blocks": "(('E', 1), ('U', 5, 1, 1))",
+   "cyclotomic_N": 40,
+   "exact_c": 0,
+   "ok": true,
+   "order": 20
+  },
+  {
+   "N": 20,
+   "block_c": 4,
+   "blocks": "(('E', 1), ('U', 5, 1, 2))",
+   "cyclotomic_N": 40,
+   "exact_c": 4,
+   "ok": true,
+   "order": 20
+  },
+  {
+   "N": 20,
+   "block_c": 4,
+   "blocks": "(('F', 1), ('U', 5, 1, 1))",
+   "cyclotomic_N": 40,
+   "exact_c": 4,
+   "ok": true,
+   "order": 20
+  },
+  {
+   "N": 20,
+   "block_c": 0,
+   "blocks": "(('F', 1), ('U', 5, 1, 2))",
+   "cyclotomic_N": 40,
+   "exact_c": 0,
+   "ok": true,
+   "order": 20
+  },
+  {
+   "N": 21,
+   "block_c": 4,
+   "blocks": "(('U', 3, 1, 1), ('U', 7, 1, 1))",
+   "cyclotomic_N": 168,
+   "exact_c": 4,
+   "ok": true,
+   "order": 21
+  },
+  {
+   "N": 21,
+   "block_c": 0,
+   "blocks": "(('U', 3, 1, 1), ('U', 7, 1, 3))",
+   "cyclotomic_N": 168,
+   "exact_c": 0,
+   "ok": true,
+   "order": 21
+  },
+  {
+   "N": 21,
+   "block_c": 0,
+   "blocks": "(('U', 3, 1, 2), ('U', 7, 1, 1))",
+   "cyclotomic_N": 168,
+   "exact_c": 0,
+   "ok": true,
+   "order": 21
+  },
+  {
+   "N": 21,
+   "block_c": 4,
+   "blocks": "(('U', 3, 1, 2), ('U', 7, 1, 3))",
+   "cyclotomic_N": 168,
+   "exact_c": 4,
+   "ok": true,
+   "order": 21
+  },
+  {
+   "N": 22,
+   "block_c": 3,
+   "blocks": "(('C', 1, 1), ('U', 11, 1, 1))",
+   "cyclotomic_N": 88,
+   "exact_c": 3,
+   "ok": true,
+   "order": 22
+  },
+  {
+   "N": 22,
+   "block_c": 7,
+   "blocks": "(('C', 1, 1), ('U', 11, 1, 2))",
+   "cyclotomic_N": 88,
+   "exact_c": 7,
+   "ok": true,
+   "order": 22
+  },
+  {
+   "N": 22,
+   "block_c": 1,
+   "blocks": "(('C', 1, 3), ('U', 11, 1, 1))",
+   "cyclotomic_N": 88,
+   "exact_c": 1,
+   "ok": true,
+   "order": 22
+  },
+  {
+   "N": 22,
+   "block_c": 5,
+   "blocks": "(('C', 1, 3), ('U', 11, 1, 2))",
+   "cyclotomic_N": 88,
+   "exact_c": 5,
+   "ok": true,
+   "order": 22
+  },
+  {
+   "N": 23,
+   "block_c": 2,
+   "blocks": "(('U', 23, 1, 1),)",
+   "cyclotomic_N": 184,
+   "exact_c": 2,
+   "ok": true,
+   "order": 23
+  },
+  {
+   "N": 23,
+   "block_c": 6,
+   "blocks": "(('U', 23, 1, 5),)",
+   "cyclotomic_N": 184,
+   "exact_c": 6,
+   "ok": true,
+   "order": 23
+  },
+  {
+   "N": 24,
+   "block_c": 5,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('U', 3, 1, 1))",
+   "cyclotomic_N": 24,
+   "exact_c": 5,
+   "ok": true,
+   "order": 24
+  },
+  {
+   "N": 24,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('U', 3, 1, 2))",
+   "cyclotomic_N": 24,
+   "exact_c": 1,
+   "ok": true,
+   "order": 24
+  },
+  {
+   "N": 24,
+   "block_c": 3,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('U', 3, 1, 1))",
+   "cyclotomic_N": 24,
+   "exact_c": 3,
+   "ok": true,
+   "order": 24
+  },
+  {
+   "N": 24,
+   "block_c": 7,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('U', 3, 1, 2))",
+   "cyclotomic_N": 24,
+   "exact_c": 7,
+   "ok": true,
+   "order": 24
+  },
+  {
+   "N": 24,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 1, 3), ('U', 3, 1, 1))",
+   "cyclotomic_N": 24,
+   "exact_c": 1,
+   "ok": true,
+   "order": 24
+  },
+  {
+   "N": 24,
+   "block_c": 5,
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 1, 3), ('U', 3, 1, 2))",
+   "cyclotomic_N": 24,
+   "exact_c": 5,
+   "ok": true,
+   "order": 24
+  },
+  {
+   "N": 24,
+   "block_c": 4,
+   "blocks": "(('C', 1, 1), ('C', 2, 1), ('U', 3, 1, 1))",
+   "cyclotomic_N": 24,
+   "exact_c": 4,
+   "ok": true,
+   "order": 24
+  },
+  {
+   "N": 24,
+   "block_c": 0,
+   "blocks": "(('C', 1, 1), ('C', 2, 1), ('U', 3, 1, 2))",
+   "cyclotomic_N": 24,
+   "exact_c": 0,
+   "ok": true,
+   "order": 24
+  },
+  {
+   "N": 24,
+   "block_c": 6,
+   "blocks": "(('C', 1, 1), ('C', 2, 3), ('U', 3, 1, 1))",
+   "cyclotomic_N": 24,
+   "exact_c": 6,
+   "ok": true,
+   "order": 24
+  },
+  {
+   "N": 24,
+   "block_c": 2,
+   "blocks": "(('C', 1, 1), ('C', 2, 3), ('U', 3, 1, 2))",
+   "cyclotomic_N": 24,
+   "exact_c": 2,
+   "ok": true,
+   "order": 24
+  },
+  {
+   "N": 24,
+   "block_c": 0,
+   "blocks": "(('C', 1, 1), ('C', 2, 5), ('U', 3, 1, 1))",
+   "cyclotomic_N": 24,
+   "exact_c": 0,
+   "ok": true,
+   "order": 24
+  },
+  {
+   "N": 24,
+   "block_c": 4,
+   "blocks": "(('C', 1, 1), ('C', 2, 5), ('U', 3, 1, 2))",
+   "cyclotomic_N": 24,
+   "exact_c": 4,
+   "ok": true,
+   "order": 24
+  },
+  {
+   "N": 24,
+   "block_c": 2,
+   "blocks": "(('C', 1, 1), ('C', 2, 7), ('U', 3, 1, 1))",
+   "cyclotomic_N": 24,
+   "exact_c": 2,
+   "ok": true,
+   "order": 24
+  },
+  {
+   "N": 24,
+   "block_c": 6,
+   "blocks": "(('C', 1, 1), ('C', 2, 7), ('U', 3, 1, 2))",
+   "cyclotomic_N": 24,
+   "exact_c": 6,
+   "ok": true,
+   "order": 24
+  },
+  {
+   "N": 24,
+   "block_c": 7,
+   "blocks": "(('C', 1, 1), ('F', 1), ('U', 3, 1, 1))",
+   "cyclotomic_N": 24,
+   "exact_c": 7,
+   "ok": true,
+   "order": 24
+  },
+  {
+   "N": 24,
+   "block_c": 3,
+   "blocks": "(('C', 1, 1), ('F', 1), ('U', 3, 1, 2))",
+   "cyclotomic_N": 24,
+   "exact_c": 3,
+   "ok": true,
+   "order": 24
+  },
+  {
+   "N": 24,
+   "block_c": 3,
+   "blocks": "(('C', 3, 1), ('U', 3, 1, 1))",
+   "cyclotomic_N": 48,
+   "exact_c": 3,
+   "ok": true,
+   "order": 24
+  },
+  {
+   "N": 24,
+   "block_c": 7,
+   "blocks": "(('C', 3, 1), ('U', 3, 1, 2))",
+   "cyclotomic_N": 48,
+   "exact_c": 7,
+   "ok": true,
+   "order": 24
+  },
+  {
+   "N": 24,
+   "block_c": 1,
+   "blocks": "(('C', 3, 3), ('U', 3, 1, 1))",
+   "cyclotomic_N": 48,
+   "exact_c": 1,
+   "ok": true,
+   "order": 24
+  },
+  {
+   "N": 24,
+   "block_c": 5,
+   "blocks": "(('C', 3, 3), ('U', 3, 1, 2))",
+   "cyclotomic_N": 48,
+   "exact_c": 5,
+   "ok": true,
+   "order": 24
+  },
+  {
+   "N": 24,
+   "block_c": 3,
+   "blocks": "(('C', 3, 5), ('U', 3, 1, 1))",
+   "cyclotomic_N": 48,
+   "exact_c": 3,
+   "ok": true,
+   "order": 24
+  },
+  {
+   "N": 24,
+   "block_c": 7,
+   "blocks": "(('C', 3, 5), ('U', 3, 1, 2))",
+   "cyclotomic_N": 48,
+   "exact_c": 7,
+   "ok": true,
+   "order": 24
+  },
+  {
+   "N": 24,
+   "block_c": 1,
+   "blocks": "(('C', 3, 7), ('U', 3, 1, 1))",
+   "cyclotomic_N": 48,
+   "exact_c": 1,
+   "ok": true,
+   "order": 24
+  },
+  {
+   "N": 24,
+   "block_c": 5,
+   "blocks": "(('C', 3, 7), ('U', 3, 1, 2))",
+   "cyclotomic_N": 48,
+   "exact_c": 5,
+   "ok": true,
+   "order": 24
+  },
+  {
+   "N": 25,
+   "block_c": 0,
+   "blocks": "(('U', 5, 2, 1),)",
+   "cyclotomic_N": 200,
+   "exact_c": 0,
+   "ok": true,
+   "order": 25
+  },
+  {
+   "N": 25,
+   "block_c": 0,
+   "blocks": "(('U', 5, 2, 2),)",
+   "cyclotomic_N": 200,
+   "exact_c": 0,
+   "ok": true,
+   "order": 25
+  },
+  {
+   "N": 25,
+   "block_c": 0,
+   "blocks": "(('U', 5, 1, 1), ('U', 5, 1, 1))",
+   "cyclotomic_N": 40,
+   "exact_c": 0,
+   "ok": true,
+   "order": 25
+  },
+  {
+   "N": 25,
+   "block_c": 4,
+   "blocks": "(('U', 5, 1, 1), ('U', 5, 1, 2))",
+   "cyclotomic_N": 40,
+   "exact_c": 4,
+   "ok": true,
+   "order": 25
+  },
+  {
+   "N": 26,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('U', 13, 1, 1))",
+   "cyclotomic_N": 104,
+   "exact_c": 1,
+   "ok": true,
+   "order": 26
+  },
+  {
+   "N": 26,
+   "block_c": 5,
+   "blocks": "(('C', 1, 1), ('U', 13, 1, 2))",
+   "cyclotomic_N": 104,
+   "exact_c": 5,
+   "ok": true,
+   "order": 26
+  },
+  {
+   "N": 26,
+   "block_c": 7,
+   "blocks": "(('C', 1, 3), ('U', 13, 1, 1))",
+   "cyclotomic_N": 104,
+   "exact_c": 7,
+   "ok": true,
+   "order": 26
+  },
+  {
+   "N": 26,
+   "block_c": 3,
+   "blocks": "(('C', 1, 3), ('U', 13, 1, 2))",
+   "cyclotomic_N": 104,
+   "exact_c": 3,
+   "ok": true,
+   "order": 26
+  },
+  {
+   "N": 27,
+   "block_c": 2,
+   "blocks": "(('U', 3, 3, 1),)",
+   "cyclotomic_N": 216,
+   "exact_c": 2,
+   "ok": true,
+   "order": 27
+  },
+  {
+   "N": 27,
+   "block_c": 6,
+   "blocks": "(('U', 3, 3, 2),)",
+   "cyclotomic_N": 216,
+   "exact_c": 6,
+   "ok": true,
+   "order": 27
+  },
+  {
+   "N": 27,
+   "block_c": 2,
+   "blocks": "(('U', 3, 1, 1), ('U', 3, 2, 1))",
+   "cyclotomic_N": 72,
+   "exact_c": 2,
+   "ok": true,
+   "order": 27
+  },
+  {
+   "N": 27,
+   "block_c": 2,
+   "blocks": "(('U', 3, 1, 1), ('U', 3, 2, 2))",
+   "cyclotomic_N": 72,
+   "exact_c": 2,
+   "ok": true,
+   "order": 27
+  },
+  {
+   "N": 27,
+   "block_c": 6,
+   "blocks": "(('U', 3, 1, 2), ('U', 3, 2, 1))",
+   "cyclotomic_N": 72,
+   "exact_c": 6,
+   "ok": true,
+   "order": 27
+  },
+  {
+   "N": 27,
+   "block_c": 6,
+   "blocks": "(('U', 3, 1, 2), ('U', 3, 2, 2))",
+   "cyclotomic_N": 72,
+   "exact_c": 6,
+   "ok": true,
+   "order": 27
+  },
+  {
+   "N": 27,
+   "block_c": 6,
+   "blocks": "(('U', 3, 1, 1), ('U', 3, 1, 1), ('U', 3, 1, 1))",
+   "cyclotomic_N": 24,
+   "exact_c": 6,
+   "ok": true,
+   "order": 27
+  },
+  {
+   "N": 27,
+   "block_c": 2,
+   "blocks": "(('U', 3, 1, 1), ('U', 3, 1, 1), ('U', 3, 1, 2))",
+   "cyclotomic_N": 24,
+   "exact_c": 2,
+   "ok": true,
+   "order": 27
+  },
+  {
+   "N": 28,
+   "block_c": 4,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('U', 7, 1, 1))",
+   "cyclotomic_N": 56,
+   "exact_c": 4,
+   "ok": true,
+   "order": 28
+  },
+  {
+   "N": 28,
+   "block_c": 0,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('U', 7, 1, 3))",
+   "cyclotomic_N": 56,
+   "exact_c": 0,
+   "ok": true,
+   "order": 28
+  },
+  {
+   "N": 28,
+   "block_c": 2,
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('U', 7, 1, 1))",
+   "cyclotomic_N": 56,
+   "exact_c": 2,
+   "ok": true,
+   "order": 28
+  },
+  {
+   "N": 28,
+   "block_c": 6,
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('U', 7, 1, 3))",
+   "cyclotomic_N": 56,
+   "exact_c": 6,
+   "ok": true,
+   "order": 28
+  },
+  {
+   "N": 28,
+   "block_c": 0,
+   "blocks": "(('C', 1, 3), ('C', 1, 3), ('U', 7, 1, 1))",
+   "cyclotomic_N": 56,
+   "exact_c": 0,
+   "ok": true,
+   "order": 28
+  },
+  {
+   "N": 28,
+   "block_c": 4,
+   "blocks": "(('C', 1, 3), ('C', 1, 3), ('U', 7, 1, 3))",
+   "cyclotomic_N": 56,
+   "exact_c": 4,
+   "ok": true,
+   "order": 28
+  },
+  {
+   "N": 28,
+   "block_c": 3,
+   "blocks": "(('C', 2, 1), ('U', 7, 1, 1))",
+   "cyclotomic_N": 56,
+   "exact_c": 3,
+   "ok": true,
+   "order": 28
+  },
+  {
+   "N": 28,
+   "block_c": 7,
+   "blocks": "(('C', 2, 1), ('U', 7, 1, 3))",
+   "cyclotomic_N": 56,
+   "exact_c": 7,
+   "ok": true,
+   "order": 28
+  },
+  {
+   "N": 28,
+   "block_c": 5,
+   "blocks": "(('C', 2, 3), ('U', 7, 1, 1))",
+   "cyclotomic_N": 56,
+   "exact_c": 5,
+   "ok": true,
+   "order": 28
+  },
+  {
+   "N": 28,
+   "block_c": 1,
+   "blocks": "(('C', 2, 3), ('U', 7, 1, 3))",
+   "cyclotomic_N": 56,
+   "exact_c": 1,
+   "ok": true,
+   "order": 28
+  },
+  {
+   "N": 28,
+   "block_c": 7,
+   "blocks": "(('C', 2, 5), ('U', 7, 1, 1))",
+   "cyclotomic_N": 56,
+   "exact_c": 7,
+   "ok": true,
+   "order": 28
+  },
+  {
+   "N": 28,
+   "block_c": 3,
+   "blocks": "(('C', 2, 5), ('U', 7, 1, 3))",
+   "cyclotomic_N": 56,
+   "exact_c": 3,
+   "ok": true,
+   "order": 28
+  },
+  {
+   "N": 28,
+   "block_c": 1,
+   "blocks": "(('C', 2, 7), ('U', 7, 1, 1))",
+   "cyclotomic_N": 56,
+   "exact_c": 1,
+   "ok": true,
+   "order": 28
+  },
+  {
+   "N": 28,
+   "block_c": 5,
+   "blocks": "(('C', 2, 7), ('U', 7, 1, 3))",
+   "cyclotomic_N": 56,
+   "exact_c": 5,
+   "ok": true,
+   "order": 28
+  },
+  {
+   "N": 28,
+   "block_c": 2,
+   "blocks": "(('E', 1), ('U', 7, 1, 1))",
+   "cyclotomic_N": 56,
+   "exact_c": 2,
+   "ok": true,
+   "order": 28
+  },
+  {
+   "N": 28,
+   "block_c": 6,
+   "blocks": "(('E', 1), ('U', 7, 1, 3))",
+   "cyclotomic_N": 56,
+   "exact_c": 6,
+   "ok": true,
+   "order": 28
+  },
+  {
+   "N": 28,
+   "block_c": 6,
+   "blocks": "(('F', 1), ('U', 7, 1, 1))",
+   "cyclotomic_N": 56,
+   "exact_c": 6,
+   "ok": true,
+   "order": 28
+  },
+  {
+   "N": 28,
+   "block_c": 2,
+   "blocks": "(('F', 1), ('U', 7, 1, 3))",
+   "cyclotomic_N": 56,
+   "exact_c": 2,
+   "ok": true,
+   "order": 28
+  },
+  {
+   "N": 29,
+   "block_c": 0,
+   "blocks": "(('U', 29, 1, 1),)",
+   "cyclotomic_N": 232,
+   "exact_c": 0,
+   "ok": true,
+   "order": 29
+  },
+  {
+   "N": 29,
+   "block_c": 4,
+   "blocks": "(('U', 29, 1, 2),)",
+   "cyclotomic_N": 232,
+   "exact_c": 4,
+   "ok": true,
+   "order": 29
+  },
+  {
+   "N": 30,
+   "block_c": 3,
+   "blocks": "(('C', 1, 1), ('U', 3, 1, 1), ('U', 5, 1, 1))",
+   "cyclotomic_N": 120,
+   "exact_c": 3,
+   "ok": true,
+   "order": 30
+  },
+  {
+   "N": 30,
+   "block_c": 7,
+   "blocks": "(('C', 1, 1), ('U', 3, 1, 1), ('U', 5, 1, 2))",
+   "cyclotomic_N": 120,
+   "exact_c": 7,
+   "ok": true,
+   "order": 30
+  },
+  {
+   "N": 30,
+   "block_c": 7,
+   "blocks": "(('C', 1, 1), ('U', 3, 1, 2), ('U', 5, 1, 1))",
+   "cyclotomic_N": 120,
+   "exact_c": 7,
+   "ok": true,
+   "order": 30
+  },
+  {
+   "N": 30,
+   "block_c": 3,
+   "blocks": "(('C', 1, 1), ('U', 3, 1, 2), ('U', 5, 1, 2))",
+   "cyclotomic_N": 120,
+   "exact_c": 3,
+   "ok": true,
+   "order": 30
+  },
+  {
+   "N": 30,
+   "block_c": 1,
+   "blocks": "(('C', 1, 3), ('U', 3, 1, 1), ('U', 5, 1, 1))",
+   "cyclotomic_N": 120,
+   "exact_c": 1,
+   "ok": true,
+   "order": 30
+  },
+  {
+   "N": 30,
+   "block_c": 5,
+   "blocks": "(('C', 1, 3), ('U', 3, 1, 1), ('U', 5, 1, 2))",
+   "cyclotomic_N": 120,
+   "exact_c": 5,
+   "ok": true,
+   "order": 30
+  },
+  {
+   "N": 30,
+   "block_c": 5,
+   "blocks": "(('C', 1, 3), ('U', 3, 1, 2), ('U', 5, 1, 1))",
+   "cyclotomic_N": 120,
+   "exact_c": 5,
+   "ok": true,
+   "order": 30
+  },
+  {
+   "N": 30,
+   "block_c": 1,
+   "blocks": "(('C', 1, 3), ('U', 3, 1, 2), ('U', 5, 1, 2))",
+   "cyclotomic_N": 120,
+   "exact_c": 1,
+   "ok": true,
+   "order": 30
+  },
+  {
+   "N": 31,
+   "block_c": 2,
+   "blocks": "(('U', 31, 1, 1),)",
+   "cyclotomic_N": 248,
+   "exact_c": 2,
+   "ok": true,
+   "order": 31
+  },
+  {
+   "N": 31,
+   "block_c": 6,
+   "blocks": "(('U', 31, 1, 3),)",
+   "cyclotomic_N": 248,
+   "exact_c": 6,
+   "ok": true,
+   "order": 31
+  },
+  {
+   "N": 32,
+   "block_c": 5,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 5,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 3,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 3))",
+   "cyclotomic_N": 8,
+   "exact_c": 3,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 1, 3))",
+   "cyclotomic_N": 8,
+   "exact_c": 1,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 4,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 2, 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 4,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 6,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 2, 3))",
+   "cyclotomic_N": 8,
+   "exact_c": 6,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 0,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 2, 5))",
+   "cyclotomic_N": 8,
+   "exact_c": 0,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 2,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 2, 7))",
+   "cyclotomic_N": 8,
+   "exact_c": 2,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 7,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('F', 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 7,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 3,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 3, 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 3,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 3, 3))",
+   "cyclotomic_N": 16,
+   "exact_c": 1,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 3, 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 1,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 7,
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 3, 3))",
+   "cyclotomic_N": 16,
+   "exact_c": 7,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 3,
+   "blocks": "(('C', 1, 1), ('C', 2, 1), ('C', 2, 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 3,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 5,
+   "blocks": "(('C', 1, 1), ('C', 2, 1), ('C', 2, 3))",
+   "cyclotomic_N": 8,
+   "exact_c": 5,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 7,
+   "blocks": "(('C', 1, 1), ('C', 2, 1), ('C', 2, 5))",
+   "cyclotomic_N": 8,
+   "exact_c": 7,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('C', 2, 1), ('C', 2, 7))",
+   "cyclotomic_N": 8,
+   "exact_c": 1,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 2,
+   "blocks": "(('C', 1, 1), ('C', 4, 1))",
+   "cyclotomic_N": 32,
+   "exact_c": 2,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 4,
+   "blocks": "(('C', 1, 1), ('C', 4, 3))",
+   "cyclotomic_N": 32,
+   "exact_c": 4,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 6,
+   "blocks": "(('C', 1, 1), ('C', 4, 5))",
+   "cyclotomic_N": 32,
+   "exact_c": 6,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 0,
+   "blocks": "(('C', 1, 1), ('C', 4, 7))",
+   "cyclotomic_N": 32,
+   "exact_c": 0,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('E', 2))",
+   "cyclotomic_N": 8,
+   "exact_c": 1,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 7,
+   "blocks": "(('C', 1, 3), ('C', 1, 3), ('C', 3, 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 7,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 5,
+   "blocks": "(('C', 1, 3), ('C', 1, 3), ('C', 3, 3))",
+   "cyclotomic_N": 16,
+   "exact_c": 5,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 0,
+   "blocks": "(('C', 1, 3), ('C', 4, 1))",
+   "cyclotomic_N": 32,
+   "exact_c": 0,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 2,
+   "blocks": "(('C', 1, 3), ('C', 4, 3))",
+   "cyclotomic_N": 32,
+   "exact_c": 2,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 4,
+   "blocks": "(('C', 1, 3), ('C', 4, 5))",
+   "cyclotomic_N": 32,
+   "exact_c": 4,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 6,
+   "blocks": "(('C', 1, 3), ('C', 4, 7))",
+   "cyclotomic_N": 32,
+   "exact_c": 6,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 7,
+   "blocks": "(('C', 1, 3), ('E', 2))",
+   "cyclotomic_N": 8,
+   "exact_c": 7,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 2,
+   "blocks": "(('C', 2, 1), ('C', 3, 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 2,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 0,
+   "blocks": "(('C', 2, 1), ('C', 3, 3))",
+   "cyclotomic_N": 16,
+   "exact_c": 0,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 2,
+   "blocks": "(('C', 2, 1), ('C', 3, 5))",
+   "cyclotomic_N": 16,
+   "exact_c": 2,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 0,
+   "blocks": "(('C', 2, 1), ('C', 3, 7))",
+   "cyclotomic_N": 16,
+   "exact_c": 0,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 4,
+   "blocks": "(('C', 2, 3), ('C', 3, 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 4,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 4,
+   "blocks": "(('C', 2, 3), ('C', 3, 5))",
+   "cyclotomic_N": 16,
+   "exact_c": 4,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 6,
+   "blocks": "(('C', 2, 5), ('C', 3, 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 6,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 6,
+   "blocks": "(('C', 2, 5), ('C', 3, 5))",
+   "cyclotomic_N": 16,
+   "exact_c": 6,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 1,
+   "blocks": "(('C', 3, 1), ('E', 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 1,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 5,
+   "blocks": "(('C', 3, 1), ('F', 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 5,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 7,
+   "blocks": "(('C', 3, 3), ('E', 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 7,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 3,
+   "blocks": "(('C', 3, 3), ('F', 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 3,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 1,
+   "blocks": "(('C', 3, 5), ('E', 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 1,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 5,
+   "blocks": "(('C', 3, 5), ('F', 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 5,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 7,
+   "blocks": "(('C', 3, 7), ('E', 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 7,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 3,
+   "blocks": "(('C', 3, 7), ('F', 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 3,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 1,
+   "blocks": "(('C', 5, 1),)",
+   "cyclotomic_N": 64,
+   "exact_c": 1,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 7,
+   "blocks": "(('C', 5, 3),)",
+   "cyclotomic_N": 64,
+   "exact_c": 7,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 1,
+   "blocks": "(('C', 5, 5),)",
+   "cyclotomic_N": 64,
+   "exact_c": 1,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 32,
+   "block_c": 7,
+   "blocks": "(('C', 5, 7),)",
+   "cyclotomic_N": 64,
+   "exact_c": 7,
+   "ok": true,
+   "order": 32
+  },
+  {
+   "N": 64,
+   "block_c": 6,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 6,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 4,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 3))",
+   "cyclotomic_N": 8,
+   "exact_c": 4,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 2,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 1, 3))",
+   "cyclotomic_N": 8,
+   "exact_c": 2,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 5,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 2, 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 5,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 7,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 2, 3))",
+   "cyclotomic_N": 8,
+   "exact_c": 7,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 2, 5))",
+   "cyclotomic_N": 8,
+   "exact_c": 1,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 3,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 2, 7))",
+   "cyclotomic_N": 8,
+   "exact_c": 3,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 0,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('F', 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 0,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 4,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 3, 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 4,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 2,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 3, 3))",
+   "cyclotomic_N": 16,
+   "exact_c": 2,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 2,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 3, 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 2,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 0,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 3, 3))",
+   "cyclotomic_N": 16,
+   "exact_c": 0,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 4,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 2, 1), ('C', 2, 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 4,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 6,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 2, 1), ('C', 2, 3))",
+   "cyclotomic_N": 8,
+   "exact_c": 6,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 0,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 2, 1), ('C', 2, 5))",
+   "cyclotomic_N": 8,
+   "exact_c": 0,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 2,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 2, 1), ('C', 2, 7))",
+   "cyclotomic_N": 8,
+   "exact_c": 2,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 3,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 4, 1))",
+   "cyclotomic_N": 32,
+   "exact_c": 3,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 5,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 4, 3))",
+   "cyclotomic_N": 32,
+   "exact_c": 5,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 7,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 4, 5))",
+   "cyclotomic_N": 32,
+   "exact_c": 7,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 4, 7))",
+   "cyclotomic_N": 32,
+   "exact_c": 1,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 2,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('E', 2))",
+   "cyclotomic_N": 8,
+   "exact_c": 2,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 0,
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 1, 3), ('C', 3, 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 0,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 6,
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 1, 3), ('C', 3, 3))",
+   "cyclotomic_N": 16,
+   "exact_c": 6,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 4, 1))",
+   "cyclotomic_N": 32,
+   "exact_c": 1,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 3,
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 4, 3))",
+   "cyclotomic_N": 32,
+   "exact_c": 3,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 5,
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 4, 5))",
+   "cyclotomic_N": 32,
+   "exact_c": 5,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 7,
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 4, 7))",
+   "cyclotomic_N": 32,
+   "exact_c": 7,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 0,
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('E', 2))",
+   "cyclotomic_N": 8,
+   "exact_c": 0,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 3,
+   "blocks": "(('C', 1, 1), ('C', 2, 1), ('C', 3, 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 3,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('C', 2, 1), ('C', 3, 3))",
+   "cyclotomic_N": 16,
+   "exact_c": 1,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 5,
+   "blocks": "(('C', 1, 1), ('C', 2, 3), ('C', 3, 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 5,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 7,
+   "blocks": "(('C', 1, 1), ('C', 2, 5), ('C', 3, 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 7,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 6,
+   "blocks": "(('C', 1, 1), ('C', 3, 1), ('F', 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 6,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 4,
+   "blocks": "(('C', 1, 1), ('C', 3, 3), ('F', 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 4,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 2,
+   "blocks": "(('C', 1, 1), ('C', 5, 1))",
+   "cyclotomic_N": 64,
+   "exact_c": 2,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 0,
+   "blocks": "(('C', 1, 1), ('C', 5, 3))",
+   "cyclotomic_N": 64,
+   "exact_c": 0,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 2,
+   "blocks": "(('C', 1, 1), ('C', 5, 5))",
+   "cyclotomic_N": 64,
+   "exact_c": 2,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 0,
+   "blocks": "(('C', 1, 1), ('C', 5, 7))",
+   "cyclotomic_N": 64,
+   "exact_c": 0,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 7,
+   "blocks": "(('C', 1, 3), ('C', 1, 3), ('C', 4, 1))",
+   "cyclotomic_N": 32,
+   "exact_c": 7,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 1,
+   "blocks": "(('C', 1, 3), ('C', 1, 3), ('C', 4, 3))",
+   "cyclotomic_N": 32,
+   "exact_c": 1,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 3,
+   "blocks": "(('C', 1, 3), ('C', 1, 3), ('C', 4, 5))",
+   "cyclotomic_N": 32,
+   "exact_c": 3,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 5,
+   "blocks": "(('C', 1, 3), ('C', 1, 3), ('C', 4, 7))",
+   "cyclotomic_N": 32,
+   "exact_c": 5,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 6,
+   "blocks": "(('C', 1, 3), ('C', 1, 3), ('E', 2))",
+   "cyclotomic_N": 8,
+   "exact_c": 6,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 0,
+   "blocks": "(('C', 1, 3), ('C', 5, 1))",
+   "cyclotomic_N": 64,
+   "exact_c": 0,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 6,
+   "blocks": "(('C', 1, 3), ('C', 5, 3))",
+   "cyclotomic_N": 64,
+   "exact_c": 6,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 0,
+   "blocks": "(('C', 1, 3), ('C', 5, 5))",
+   "cyclotomic_N": 64,
+   "exact_c": 0,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 6,
+   "blocks": "(('C', 1, 3), ('C', 5, 7))",
+   "cyclotomic_N": 64,
+   "exact_c": 6,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 3,
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('C', 2, 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 3,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 5,
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('C', 2, 3))",
+   "cyclotomic_N": 8,
+   "exact_c": 5,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 7,
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('C', 2, 5))",
+   "cyclotomic_N": 8,
+   "exact_c": 7,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 1,
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('C', 2, 7))",
+   "cyclotomic_N": 8,
+   "exact_c": 1,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 2,
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('E', 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 2,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 6,
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('F', 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 6,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 7,
+   "blocks": "(('C', 2, 1), ('C', 2, 3), ('C', 2, 3))",
+   "cyclotomic_N": 8,
+   "exact_c": 7,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 3,
+   "blocks": "(('C', 2, 1), ('C', 2, 3), ('C', 2, 7))",
+   "cyclotomic_N": 8,
+   "exact_c": 3,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 4,
+   "blocks": "(('C', 2, 1), ('C', 2, 3), ('E', 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 4,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 0,
+   "blocks": "(('C', 2, 1), ('C', 2, 3), ('F', 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 0,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 2,
+   "blocks": "(('C', 2, 1), ('C', 4, 1))",
+   "cyclotomic_N": 32,
+   "exact_c": 2,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 4,
+   "blocks": "(('C', 2, 1), ('C', 4, 3))",
+   "cyclotomic_N": 32,
+   "exact_c": 4,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 6,
+   "blocks": "(('C', 2, 1), ('C', 4, 5))",
+   "cyclotomic_N": 32,
+   "exact_c": 6,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 0,
+   "blocks": "(('C', 2, 1), ('C', 4, 7))",
+   "cyclotomic_N": 32,
+   "exact_c": 0,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 1,
+   "blocks": "(('C', 2, 1), ('E', 1), ('E', 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 1,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 5,
+   "blocks": "(('C', 2, 1), ('E', 1), ('F', 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 5,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 1,
+   "blocks": "(('C', 2, 1), ('F', 2))",
+   "cyclotomic_N": 8,
+   "exact_c": 1,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 5,
+   "blocks": "(('C', 2, 3), ('C', 2, 3), ('C', 2, 7))",
+   "cyclotomic_N": 8,
+   "exact_c": 5,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 6,
+   "blocks": "(('C', 2, 3), ('C', 2, 3), ('E', 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 6,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 2,
+   "blocks": "(('C', 2, 3), ('C', 2, 3), ('F', 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 2,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 4,
+   "blocks": "(('C', 2, 3), ('C', 4, 1))",
+   "cyclotomic_N": 32,
+   "exact_c": 4,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 6,
+   "blocks": "(('C', 2, 3), ('C', 4, 3))",
+   "cyclotomic_N": 32,
+   "exact_c": 6,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 0,
+   "blocks": "(('C', 2, 3), ('C', 4, 5))",
+   "cyclotomic_N": 32,
+   "exact_c": 0,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 2,
+   "blocks": "(('C', 2, 3), ('C', 4, 7))",
+   "cyclotomic_N": 32,
+   "exact_c": 2,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 3,
+   "blocks": "(('C', 2, 3), ('E', 1), ('E', 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 3,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 7,
+   "blocks": "(('C', 2, 3), ('E', 1), ('F', 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 7,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 2,
+   "blocks": "(('C', 3, 1), ('C', 3, 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 2,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 0,
+   "blocks": "(('C', 3, 1), ('C', 3, 3))",
+   "cyclotomic_N": 16,
+   "exact_c": 0,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 2,
+   "blocks": "(('C', 3, 1), ('C', 3, 5))",
+   "cyclotomic_N": 16,
+   "exact_c": 2,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 0,
+   "blocks": "(('C', 3, 1), ('C', 3, 7))",
+   "cyclotomic_N": 16,
+   "exact_c": 0,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 6,
+   "blocks": "(('C', 3, 3), ('C', 3, 3))",
+   "cyclotomic_N": 16,
+   "exact_c": 6,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 6,
+   "blocks": "(('C', 3, 3), ('C', 3, 7))",
+   "cyclotomic_N": 16,
+   "exact_c": 6,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 1,
+   "blocks": "(('C', 4, 1), ('E', 1))",
+   "cyclotomic_N": 32,
+   "exact_c": 1,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 5,
+   "blocks": "(('C', 4, 1), ('F', 1))",
+   "cyclotomic_N": 32,
+   "exact_c": 5,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 3,
+   "blocks": "(('C', 4, 3), ('E', 1))",
+   "cyclotomic_N": 32,
+   "exact_c": 3,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 7,
+   "blocks": "(('C', 4, 3), ('F', 1))",
+   "cyclotomic_N": 32,
+   "exact_c": 7,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 5,
+   "blocks": "(('C', 4, 5), ('E', 1))",
+   "cyclotomic_N": 32,
+   "exact_c": 5,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 1,
+   "blocks": "(('C', 4, 5), ('F', 1))",
+   "cyclotomic_N": 32,
+   "exact_c": 1,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 7,
+   "blocks": "(('C', 4, 7), ('E', 1))",
+   "cyclotomic_N": 32,
+   "exact_c": 7,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 3,
+   "blocks": "(('C', 4, 7), ('F', 1))",
+   "cyclotomic_N": 32,
+   "exact_c": 3,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 1,
+   "blocks": "(('C', 6, 1),)",
+   "cyclotomic_N": 128,
+   "exact_c": 1,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 3,
+   "blocks": "(('C', 6, 3),)",
+   "cyclotomic_N": 128,
+   "exact_c": 3,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 5,
+   "blocks": "(('C', 6, 5),)",
+   "cyclotomic_N": 128,
+   "exact_c": 5,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 7,
+   "blocks": "(('C', 6, 7),)",
+   "cyclotomic_N": 128,
+   "exact_c": 7,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 0,
+   "blocks": "(('E', 1), ('E', 1), ('E', 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 0,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 4,
+   "blocks": "(('E', 1), ('E', 1), ('F', 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 4,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 0,
+   "blocks": "(('E', 1), ('E', 2))",
+   "cyclotomic_N": 8,
+   "exact_c": 0,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 0,
+   "blocks": "(('E', 1), ('F', 2))",
+   "cyclotomic_N": 8,
+   "exact_c": 0,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 4,
+   "blocks": "(('F', 1), ('E', 2))",
+   "cyclotomic_N": 8,
+   "exact_c": 4,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 4,
+   "blocks": "(('F', 1), ('F', 2))",
+   "cyclotomic_N": 8,
+   "exact_c": 4,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 0,
+   "blocks": "(('E', 3),)",
+   "cyclotomic_N": 8,
+   "exact_c": 0,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 64,
+   "block_c": 4,
+   "blocks": "(('F', 3),)",
+   "cyclotomic_N": 8,
+   "exact_c": 4,
+   "ok": true,
+   "order": 64
+  },
+  {
+   "N": 81,
+   "block_c": 0,
+   "blocks": "(('U', 3, 4, 1),)",
+   "cyclotomic_N": 648,
+   "exact_c": 0,
+   "ok": true,
+   "order": 81
+  },
+  {
+   "N": 81,
+   "block_c": 0,
+   "blocks": "(('U', 3, 4, 2),)",
+   "cyclotomic_N": 648,
+   "exact_c": 0,
+   "ok": true,
+   "order": 81
+  },
+  {
+   "N": 81,
+   "block_c": 4,
+   "blocks": "(('U', 3, 1, 1), ('U', 3, 3, 1))",
+   "cyclotomic_N": 216,
+   "exact_c": 4,
+   "ok": true,
+   "order": 81
+  },
+  {
+   "N": 81,
+   "block_c": 0,
+   "blocks": "(('U', 3, 1, 1), ('U', 3, 3, 2))",
+   "cyclotomic_N": 216,
+   "exact_c": 0,
+   "ok": true,
+   "order": 81
+  },
+  {
+   "N": 81,
+   "block_c": 0,
+   "blocks": "(('U', 3, 1, 2), ('U', 3, 3, 1))",
+   "cyclotomic_N": 216,
+   "exact_c": 0,
+   "ok": true,
+   "order": 81
+  },
+  {
+   "N": 81,
+   "block_c": 4,
+   "blocks": "(('U', 3, 1, 2), ('U', 3, 3, 2))",
+   "cyclotomic_N": 216,
+   "exact_c": 4,
+   "ok": true,
+   "order": 81
+  },
+  {
+   "N": 81,
+   "block_c": 0,
+   "blocks": "(('U', 3, 2, 1), ('U', 3, 2, 1))",
+   "cyclotomic_N": 72,
+   "exact_c": 0,
+   "ok": true,
+   "order": 81
+  },
+  {
+   "N": 81,
+   "block_c": 0,
+   "blocks": "(('U', 3, 2, 1), ('U', 3, 2, 2))",
+   "cyclotomic_N": 72,
+   "exact_c": 0,
+   "ok": true,
+   "order": 81
+  },
+  {
+   "N": 81,
+   "block_c": 4,
+   "blocks": "(('U', 3, 1, 1), ('U', 3, 1, 1), ('U', 3, 2, 1))",
+   "cyclotomic_N": 72,
+   "exact_c": 4,
+   "ok": true,
+   "order": 81
+  },
+  {
+   "N": 81,
+   "block_c": 4,
+   "blocks": "(('U', 3, 1, 1), ('U', 3, 1, 1), ('U', 3, 2, 2))",
+   "cyclotomic_N": 72,
+   "exact_c": 4,
+   "ok": true,
+   "order": 81
+  },
+  {
+   "N": 81,
+   "block_c": 0,
+   "blocks": "(('U', 3, 1, 1), ('U', 3, 1, 2), ('U', 3, 2, 1))",
+   "cyclotomic_N": 72,
+   "exact_c": 0,
+   "ok": true,
+   "order": 81
+  },
+  {
+   "N": 81,
+   "block_c": 0,
+   "blocks": "(('U', 3, 1, 1), ('U', 3, 1, 2), ('U', 3, 2, 2))",
+   "cyclotomic_N": 72,
+   "exact_c": 0,
+   "ok": true,
+   "order": 81
+  },
+  {
+   "N": 81,
+   "block_c": 0,
+   "blocks": "(('U', 3, 1, 1), ('U', 3, 1, 1), ('U', 3, 1, 1), ('U', 3, 1, 1))",
+   "cyclotomic_N": 24,
+   "exact_c": 0,
+   "ok": true,
+   "order": 81
+  },
+  {
+   "N": 81,
+   "block_c": 4,
+   "blocks": "(('U', 3, 1, 1), ('U', 3, 1, 1), ('U', 3, 1, 1), ('U', 3, 1, 2))",
+   "cyclotomic_N": 24,
+   "exact_c": 4,
+   "ok": true,
+   "order": 81
+  },
+  {
+   "N": 128,
+   "block_c": 7,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 7,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 5,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 3))",
+   "cyclotomic_N": 8,
+   "exact_c": 5,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 3,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 1, 3))",
+   "cyclotomic_N": 8,
+   "exact_c": 3,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 6,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 2, 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 6,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 0,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 2, 3))",
+   "cyclotomic_N": 8,
+   "exact_c": 0,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 2,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 2, 5))",
+   "cyclotomic_N": 8,
+   "exact_c": 2,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 4,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 2, 7))",
+   "cyclotomic_N": 8,
+   "exact_c": 4,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('F', 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 1,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 5,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 3, 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 5,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 3,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 3, 3))",
+   "cyclotomic_N": 16,
+   "exact_c": 3,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 3,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 3, 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 3,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 3, 3))",
+   "cyclotomic_N": 16,
+   "exact_c": 1,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 5,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 2, 1), ('C', 2, 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 5,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 7,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 2, 1), ('C', 2, 3))",
+   "cyclotomic_N": 8,
+   "exact_c": 7,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 2, 1), ('C', 2, 5))",
+   "cyclotomic_N": 8,
+   "exact_c": 1,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 3,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 2, 1), ('C', 2, 7))",
+   "cyclotomic_N": 8,
+   "exact_c": 3,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 4,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 4, 1))",
+   "cyclotomic_N": 32,
+   "exact_c": 4,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 6,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 4, 3))",
+   "cyclotomic_N": 32,
+   "exact_c": 6,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 0,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 4, 5))",
+   "cyclotomic_N": 32,
+   "exact_c": 0,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 2,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 4, 7))",
+   "cyclotomic_N": 32,
+   "exact_c": 2,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 3,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('E', 2))",
+   "cyclotomic_N": 8,
+   "exact_c": 3,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 1, 3), ('C', 3, 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 1,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 7,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 1, 3), ('C', 3, 3))",
+   "cyclotomic_N": 16,
+   "exact_c": 7,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 2,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 4, 1))",
+   "cyclotomic_N": 32,
+   "exact_c": 2,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 4,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 4, 3))",
+   "cyclotomic_N": 32,
+   "exact_c": 4,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 6,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 4, 5))",
+   "cyclotomic_N": 32,
+   "exact_c": 6,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 0,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 4, 7))",
+   "cyclotomic_N": 32,
+   "exact_c": 0,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('E', 2))",
+   "cyclotomic_N": 8,
+   "exact_c": 1,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 4,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 2, 1), ('C', 3, 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 4,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 2,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 2, 1), ('C', 3, 3))",
+   "cyclotomic_N": 16,
+   "exact_c": 2,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 6,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 2, 3), ('C', 3, 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 6,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 0,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 2, 5), ('C', 3, 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 0,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 7,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 3, 1), ('F', 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 7,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 5,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 3, 3), ('F', 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 5,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 3,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 5, 1))",
+   "cyclotomic_N": 64,
+   "exact_c": 3,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 5, 3))",
+   "cyclotomic_N": 64,
+   "exact_c": 1,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 3,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 5, 5))",
+   "cyclotomic_N": 64,
+   "exact_c": 3,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 5, 7))",
+   "cyclotomic_N": 64,
+   "exact_c": 1,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 0,
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 1, 3), ('C', 4, 1))",
+   "cyclotomic_N": 32,
+   "exact_c": 0,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 2,
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 1, 3), ('C', 4, 3))",
+   "cyclotomic_N": 32,
+   "exact_c": 2,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 4,
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 1, 3), ('C', 4, 5))",
+   "cyclotomic_N": 32,
+   "exact_c": 4,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 6,
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 1, 3), ('C', 4, 7))",
+   "cyclotomic_N": 32,
+   "exact_c": 6,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 7,
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 1, 3), ('E', 2))",
+   "cyclotomic_N": 8,
+   "exact_c": 7,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 5, 1))",
+   "cyclotomic_N": 64,
+   "exact_c": 1,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 7,
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 5, 3))",
+   "cyclotomic_N": 64,
+   "exact_c": 7,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 5, 5))",
+   "cyclotomic_N": 64,
+   "exact_c": 1,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 7,
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 5, 7))",
+   "cyclotomic_N": 64,
+   "exact_c": 7,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 4,
+   "blocks": "(('C', 1, 1), ('C', 2, 1), ('C', 2, 1), ('C', 2, 1))",
+   "cyclotomic_N": 8,
+   "exact_c": 4,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 6,
+   "blocks": "(('C', 1, 1), ('C', 2, 1), ('C', 2, 1), ('C', 2, 3))",
+   "cyclotomic_N": 8,
+   "exact_c": 6,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 0,
+   "blocks": "(('C', 1, 1), ('C', 2, 1), ('C', 2, 1), ('C', 2, 5))",
+   "cyclotomic_N": 8,
+   "exact_c": 0,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 2,
+   "blocks": "(('C', 1, 1), ('C', 2, 1), ('C', 2, 1), ('C', 2, 7))",
+   "cyclotomic_N": 8,
+   "exact_c": 2,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 3,
+   "blocks": "(('C', 1, 1), ('C', 2, 1), ('C', 4, 1))",
+   "cyclotomic_N": 32,
+   "exact_c": 3,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 5,
+   "blocks": "(('C', 1, 1), ('C', 2, 1), ('C', 4, 3))",
+   "cyclotomic_N": 32,
+   "exact_c": 5,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 7,
+   "blocks": "(('C', 1, 1), ('C', 2, 1), ('C', 4, 5))",
+   "cyclotomic_N": 32,
+   "exact_c": 7,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('C', 2, 1), ('C', 4, 7))",
+   "cyclotomic_N": 32,
+   "exact_c": 1,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 5,
+   "blocks": "(('C', 1, 1), ('C', 2, 3), ('C', 4, 1))",
+   "cyclotomic_N": 32,
+   "exact_c": 5,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 7,
+   "blocks": "(('C', 1, 1), ('C', 2, 3), ('C', 4, 3))",
+   "cyclotomic_N": 32,
+   "exact_c": 7,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('C', 2, 3), ('C', 4, 5))",
+   "cyclotomic_N": 32,
+   "exact_c": 1,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 3,
+   "blocks": "(('C', 1, 1), ('C', 2, 3), ('C', 4, 7))",
+   "cyclotomic_N": 32,
+   "exact_c": 3,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 3,
+   "blocks": "(('C', 1, 1), ('C', 3, 1), ('C', 3, 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 3,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('C', 3, 1), ('C', 3, 3))",
+   "cyclotomic_N": 16,
+   "exact_c": 1,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 7,
+   "blocks": "(('C', 1, 1), ('C', 3, 3), ('C', 3, 3))",
+   "cyclotomic_N": 16,
+   "exact_c": 7,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 6,
+   "blocks": "(('C', 1, 1), ('C', 4, 1), ('F', 1))",
+   "cyclotomic_N": 32,
+   "exact_c": 6,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 0,
+   "blocks": "(('C', 1, 1), ('C', 4, 3), ('F', 1))",
+   "cyclotomic_N": 32,
+   "exact_c": 0,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 2,
+   "blocks": "(('C', 1, 1), ('C', 4, 5), ('F', 1))",
+   "cyclotomic_N": 32,
+   "exact_c": 2,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 4,
+   "blocks": "(('C', 1, 1), ('C', 4, 7), ('F', 1))",
+   "cyclotomic_N": 32,
+   "exact_c": 4,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 2,
+   "blocks": "(('C', 1, 1), ('C', 6, 1))",
+   "cyclotomic_N": 128,
+   "exact_c": 2,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 4,
+   "blocks": "(('C', 1, 1), ('C', 6, 3))",
+   "cyclotomic_N": 128,
+   "exact_c": 4,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 6,
+   "blocks": "(('C', 1, 1), ('C', 6, 5))",
+   "cyclotomic_N": 128,
+   "exact_c": 6,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 0,
+   "blocks": "(('C', 1, 1), ('C', 6, 7))",
+   "cyclotomic_N": 128,
+   "exact_c": 0,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 5,
+   "blocks": "(('C', 1, 1), ('F', 1), ('E', 2))",
+   "cyclotomic_N": 8,
+   "exact_c": 5,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 1,
+   "blocks": "(('C', 1, 1), ('E', 3))",
+   "cyclotomic_N": 8,
+   "exact_c": 1,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 5,
+   "blocks": "(('C', 1, 1), ('F', 3))",
+   "cyclotomic_N": 8,
+   "exact_c": 5,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 7,
+   "blocks": "(('C', 1, 3), ('C', 1, 3), ('C', 5, 1))",
+   "cyclotomic_N": 64,
+   "exact_c": 7,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 5,
+   "blocks": "(('C', 1, 3), ('C', 1, 3), ('C', 5, 3))",
+   "cyclotomic_N": 64,
+   "exact_c": 5,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 7,
+   "blocks": "(('C', 1, 3), ('C', 1, 3), ('C', 5, 5))",
+   "cyclotomic_N": 64,
+   "exact_c": 7,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 5,
+   "blocks": "(('C', 1, 3), ('C', 1, 3), ('C', 5, 7))",
+   "cyclotomic_N": 64,
+   "exact_c": 5,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 1,
+   "blocks": "(('C', 1, 3), ('C', 3, 1), ('C', 3, 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 1,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 7,
+   "blocks": "(('C', 1, 3), ('C', 3, 1), ('C', 3, 3))",
+   "cyclotomic_N": 16,
+   "exact_c": 7,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 5,
+   "blocks": "(('C', 1, 3), ('C', 3, 3), ('C', 3, 3))",
+   "cyclotomic_N": 16,
+   "exact_c": 5,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 0,
+   "blocks": "(('C', 1, 3), ('C', 6, 1))",
+   "cyclotomic_N": 128,
+   "exact_c": 0,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 2,
+   "blocks": "(('C', 1, 3), ('C', 6, 3))",
+   "cyclotomic_N": 128,
+   "exact_c": 2,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 4,
+   "blocks": "(('C', 1, 3), ('C', 6, 5))",
+   "cyclotomic_N": 128,
+   "exact_c": 4,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 6,
+   "blocks": "(('C', 1, 3), ('C', 6, 7))",
+   "cyclotomic_N": 128,
+   "exact_c": 6,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 7,
+   "blocks": "(('C', 1, 3), ('E', 3))",
+   "cyclotomic_N": 8,
+   "exact_c": 7,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 3,
+   "blocks": "(('C', 1, 3), ('F', 3))",
+   "cyclotomic_N": 8,
+   "exact_c": 3,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 3,
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('C', 3, 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 3,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 1,
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('C', 3, 3))",
+   "cyclotomic_N": 16,
+   "exact_c": 1,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 3,
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('C', 3, 5))",
+   "cyclotomic_N": 16,
+   "exact_c": 3,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 1,
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('C', 3, 7))",
+   "cyclotomic_N": 16,
+   "exact_c": 1,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 5,
+   "blocks": "(('C', 2, 1), ('C', 2, 3), ('C', 3, 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 5,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 5,
+   "blocks": "(('C', 2, 1), ('C', 2, 3), ('C', 3, 5))",
+   "cyclotomic_N": 16,
+   "exact_c": 5,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 7,
+   "blocks": "(('C', 2, 1), ('C', 2, 5), ('C', 3, 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 7,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 7,
+   "blocks": "(('C', 2, 1), ('C', 2, 5), ('C', 3, 5))",
+   "cyclotomic_N": 16,
+   "exact_c": 7,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 2,
+   "blocks": "(('C', 2, 1), ('C', 3, 1), ('E', 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 2,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 6,
+   "blocks": "(('C', 2, 1), ('C', 3, 1), ('F', 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 6,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 0,
+   "blocks": "(('C', 2, 1), ('C', 3, 3), ('E', 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 0,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 4,
+   "blocks": "(('C', 2, 1), ('C', 3, 3), ('F', 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 4,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 2,
+   "blocks": "(('C', 2, 1), ('C', 3, 5), ('E', 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 2,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 6,
+   "blocks": "(('C', 2, 1), ('C', 3, 5), ('F', 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 6,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 0,
+   "blocks": "(('C', 2, 1), ('C', 3, 7), ('E', 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 0,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 4,
+   "blocks": "(('C', 2, 1), ('C', 3, 7), ('F', 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 4,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 2,
+   "blocks": "(('C', 2, 1), ('C', 5, 1))",
+   "cyclotomic_N": 64,
+   "exact_c": 2,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 0,
+   "blocks": "(('C', 2, 1), ('C', 5, 3))",
+   "cyclotomic_N": 64,
+   "exact_c": 0,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 2,
+   "blocks": "(('C', 2, 1), ('C', 5, 5))",
+   "cyclotomic_N": 64,
+   "exact_c": 2,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 0,
+   "blocks": "(('C', 2, 1), ('C', 5, 7))",
+   "cyclotomic_N": 64,
+   "exact_c": 0,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 4,
+   "blocks": "(('C', 2, 3), ('C', 5, 1))",
+   "cyclotomic_N": 64,
+   "exact_c": 4,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 2,
+   "blocks": "(('C', 2, 3), ('C', 5, 3))",
+   "cyclotomic_N": 64,
+   "exact_c": 2,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 4,
+   "blocks": "(('C', 2, 3), ('C', 5, 5))",
+   "cyclotomic_N": 64,
+   "exact_c": 4,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 2,
+   "blocks": "(('C', 2, 3), ('C', 5, 7))",
+   "cyclotomic_N": 64,
+   "exact_c": 2,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 6,
+   "blocks": "(('C', 2, 5), ('C', 5, 1))",
+   "cyclotomic_N": 64,
+   "exact_c": 6,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 4,
+   "blocks": "(('C', 2, 5), ('C', 5, 3))",
+   "cyclotomic_N": 64,
+   "exact_c": 4,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 6,
+   "blocks": "(('C', 2, 5), ('C', 5, 5))",
+   "cyclotomic_N": 64,
+   "exact_c": 6,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 4,
+   "blocks": "(('C', 2, 5), ('C', 5, 7))",
+   "cyclotomic_N": 64,
+   "exact_c": 4,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 0,
+   "blocks": "(('C', 2, 7), ('C', 5, 1))",
+   "cyclotomic_N": 64,
+   "exact_c": 0,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 6,
+   "blocks": "(('C', 2, 7), ('C', 5, 3))",
+   "cyclotomic_N": 64,
+   "exact_c": 6,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 0,
+   "blocks": "(('C', 2, 7), ('C', 5, 5))",
+   "cyclotomic_N": 64,
+   "exact_c": 0,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 6,
+   "blocks": "(('C', 2, 7), ('C', 5, 7))",
+   "cyclotomic_N": 64,
+   "exact_c": 6,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 2,
+   "blocks": "(('C', 3, 1), ('C', 4, 1))",
+   "cyclotomic_N": 32,
+   "exact_c": 2,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 4,
+   "blocks": "(('C', 3, 1), ('C', 4, 3))",
+   "cyclotomic_N": 32,
+   "exact_c": 4,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 6,
+   "blocks": "(('C', 3, 1), ('C', 4, 5))",
+   "cyclotomic_N": 32,
+   "exact_c": 6,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 0,
+   "blocks": "(('C', 3, 1), ('C', 4, 7))",
+   "cyclotomic_N": 32,
+   "exact_c": 0,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 1,
+   "blocks": "(('C', 3, 1), ('E', 1), ('E', 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 1,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 5,
+   "blocks": "(('C', 3, 1), ('E', 1), ('F', 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 5,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 1,
+   "blocks": "(('C', 3, 1), ('E', 2))",
+   "cyclotomic_N": 16,
+   "exact_c": 1,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 1,
+   "blocks": "(('C', 3, 1), ('F', 2))",
+   "cyclotomic_N": 16,
+   "exact_c": 1,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 0,
+   "blocks": "(('C', 3, 3), ('C', 4, 1))",
+   "cyclotomic_N": 32,
+   "exact_c": 0,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 4,
+   "blocks": "(('C', 3, 3), ('C', 4, 5))",
+   "cyclotomic_N": 32,
+   "exact_c": 4,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 7,
+   "blocks": "(('C', 3, 3), ('E', 1), ('E', 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 7,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 3,
+   "blocks": "(('C', 3, 3), ('E', 1), ('F', 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 3,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 7,
+   "blocks": "(('C', 3, 3), ('E', 2))",
+   "cyclotomic_N": 16,
+   "exact_c": 7,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 7,
+   "blocks": "(('C', 3, 3), ('F', 2))",
+   "cyclotomic_N": 16,
+   "exact_c": 7,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 2,
+   "blocks": "(('C', 3, 5), ('C', 4, 1))",
+   "cyclotomic_N": 32,
+   "exact_c": 2,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 6,
+   "blocks": "(('C', 3, 5), ('C', 4, 5))",
+   "cyclotomic_N": 32,
+   "exact_c": 6,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 1,
+   "blocks": "(('C', 3, 5), ('E', 1), ('E', 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 1,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 5,
+   "blocks": "(('C', 3, 5), ('E', 1), ('F', 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 5,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 7,
+   "blocks": "(('C', 3, 7), ('E', 1), ('E', 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 7,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 3,
+   "blocks": "(('C', 3, 7), ('E', 1), ('F', 1))",
+   "cyclotomic_N": 16,
+   "exact_c": 3,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 1,
+   "blocks": "(('C', 5, 1), ('E', 1))",
+   "cyclotomic_N": 64,
+   "exact_c": 1,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 5,
+   "blocks": "(('C', 5, 1), ('F', 1))",
+   "cyclotomic_N": 64,
+   "exact_c": 5,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 7,
+   "blocks": "(('C', 5, 3), ('E', 1))",
+   "cyclotomic_N": 64,
+   "exact_c": 7,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 3,
+   "blocks": "(('C', 5, 3), ('F', 1))",
+   "cyclotomic_N": 64,
+   "exact_c": 3,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 1,
+   "blocks": "(('C', 5, 5), ('E', 1))",
+   "cyclotomic_N": 64,
+   "exact_c": 1,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 5,
+   "blocks": "(('C', 5, 5), ('F', 1))",
+   "cyclotomic_N": 64,
+   "exact_c": 5,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 7,
+   "blocks": "(('C', 5, 7), ('E', 1))",
+   "cyclotomic_N": 64,
+   "exact_c": 7,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 3,
+   "blocks": "(('C', 5, 7), ('F', 1))",
+   "cyclotomic_N": 64,
+   "exact_c": 3,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 1,
+   "blocks": "(('C', 7, 1),)",
+   "cyclotomic_N": 256,
+   "exact_c": 1,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 7,
+   "blocks": "(('C', 7, 3),)",
+   "cyclotomic_N": 256,
+   "exact_c": 7,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 1,
+   "blocks": "(('C', 7, 5),)",
+   "cyclotomic_N": 256,
+   "exact_c": 1,
+   "ok": true,
+   "order": 128
+  },
+  {
+   "N": 128,
+   "block_c": 7,
+   "blocks": "(('C', 7, 7),)",
+   "cyclotomic_N": 256,
+   "exact_c": 7,
+   "ok": true,
+   "order": 128
+  }
+ ],
+ "class_gauss_mismatches": 0,
+ "mismatches": 0,
+ "n_blocks": 70,
+ "n_class_gauss": 523
+}

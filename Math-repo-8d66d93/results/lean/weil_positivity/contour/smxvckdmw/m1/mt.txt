@@ -1,0 +1,7 @@
+MainTheorems.lean:152:22: warning: This simp argument is unused:
+  norm_norm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [one_mul, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

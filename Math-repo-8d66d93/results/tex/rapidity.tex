@@ -1,0 +1,3088 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[htt]{hyphenat}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,
+  pdftitle={The rapidity envelope of the cone-restricted indefinite lattice sum: sector coefficients in the Kaluza-Klein tower, and the golden-ratio coefficient}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ph}{\varphi}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+
+\title{The rapidity envelope of the cone-restricted\\ indefinite lattice sum\\[0.4em]
+{\large sector coefficients in the Kaluza--Klein tower,\\ and the golden-ratio coefficient}}
+\author{M.~Truong, D.~Smittle, A.~Truong, and Open Math}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A six-dimensional Kaluza--Klein tower with one compact \emph{time} direction reduces to a mode
+sum $\sum Q^{-3}$ over an indefinite form $Q=n_4^2-r^2n_0^2$ of signature $(1,1)$, and that sum
+diverges: the terms do not tend to zero, no summation order repairs it, and the mock-modular
+completion of indefinite theta series annihilates it rather than evaluating it. The paper's
+central result is what this divergence \emph{is}. Split the lattice into its four sectors --- the
+two chambers $Q>0$ and the two halves of the wedge $|n_4|<r|n_0|$, where $Q<0$. In a chamber the
+near-null ladder is the Pell orbit of a primitive pair, one step per $\log\varepsilon$ of
+$\log\Lambda$, and with both signs of $n_0$ its density per unit $\log\Lambda$ is
+$2/\log\varepsilon$; since $Q$ is constant on an orbit when $r'=-r$ --- in particular at every
+$r=\sqrt D$, which is what the numbers below are --- the orbit sum being
+$P^+_D(3)=1.1323887\ldots$, the chamber contributes exactly
+\[
+  a_\eta\log\Lambda+O(1),\qquad a_\eta=2\zeta(6)P^+_D(3)/\log\varepsilon .
+\]
+So the cone's coefficient is not an artefact of the rapidity variable: it is the coefficient of
+the \emph{ordinary magnitude cutoff} of the same series, read in one chamber, and what the cone
+restriction --- keeping $n_4>k|n_0|$ with $k$ strictly above the light-cone slope --- does is
+select that chamber, at the price that it is a choice of causal structure. The wedge does not
+mirror it: its coefficient is $a_\eta^-=2\zeta(6)P^-_D(3)/\log\varepsilon$, the orbit sum running
+over \emph{negative} invariants, so the signed box sum is $2(a_\eta-a_\eta^-)\log\Lambda+O(1)$
+and the two constants agree whenever the fundamental unit of $\mathbb Z[\sqrt D]$ has norm
+$-1$. At $r=\sqrt2$ it does and the signed sum is bounded (it stays in $\pm2.3$); at $r=\sqrt3$
+it does not, $a_\eta/a_\eta^-=6.14$, and the signed sum grows at $2(a_\eta-a_\eta^-)=2.60$ per
+unit $\log\Lambda$. The cancellation is a property of the discriminant, not of the tower. The
+restriction itself is not new --- a subcone
+restriction is the standard repair for an indefinite lattice sum (Zagier 1975; Kopp 2021), and
+Hecke's log-periodicity is the classical form of the same count --- but the comparison with the
+magnitude cutoff of the same series is, and it is that comparison which identifies the coefficient
+rather than merely defining it. In the rapidity coordinate the sector sum becomes
+a staircase with exactly computable jumps at the rationals, and its linear envelope defines
+$a_\eta(r)$.
+
+That coefficient is then computed. At the golden ratio
+\[
+  a_\eta(\varphi)=\frac{5\sqrt5}{8\varphi^3\log\varphi}\,\zeta(3)L(3,\chi_5)
+  =0.7044788044263496\ldots,
+\]
+from an exact renormalisation of the cone by the square of the continued-fraction shift, with no
+equidistribution input; the same argument gives the amplitude at every real quadratic irrational
+as an explicit unit-orbit sum, a Dirichlet $L$-value wherever the class characters are genus
+characters, and an exact identity whose remainder is a $\Delta$-periodic staircase of width
+exactly $2\zeta(6)$. The exact error of $F_k/\varphi^k$ about $1/\sqrt5$, the mass squared
+$q_{2m}=2\varphi/\sqrt5-\varphi^{-4m}/\sqrt5$ with the exact error
+$|q_{2m}-2\varphi/\sqrt5|=\varphi^{-4m}/\sqrt5$, and the spacing
+$\eta_{m+1}-\eta_m\to2\log\varphi$ are proved, all four machine-checked in Lean~4 on Mathlib, and
+the thirty amplitudes at $r=\sqrt D$, $D\le47$, are certified to $2\times10^{-14}$ with six of
+them exact in closed form. For general $r$ the existence of the amplitude is reduced to an
+explicit Abel limit; no criterion in the digits alone is known, and the amplitude is not a
+function of the continued-fraction digits --- a single digit multiplies it by $\varphi^3$ --- so
+the invariant is $r^3a_\eta$, not $a_\eta$. \S\ref{sec:exists} states where the reduction stops.
+\end{abstract}
+
+\tableofcontents
+
+\section{The six-dimensional scalar and its two-time reduction}\label{sec:6d}
+
+\subsection{Signature, action, field equation}
+
+Take $M^6=\mathbb{R}^{3,1}\times S^1_{L_4}\times S^1_{L_0}$ with the flat metric of signature
+$(-,+,+,+,+,-)$,
+\begin{equation}\label{eq:metric}
+  ds^2=-dt^2+dx_1^2+dx_2^2+dx_3^2+dy_4^2-dt_0^2,
+  \qquad y_4\sim y_4+L_4,\quad t_0\sim t_0+L_0 ,
+\end{equation}
+so that $t$ and $t_0$ are both timelike and the compact direction $t_0$ is a circle of
+circumference $L_0$. For a real scalar of mass $m$,
+\begin{equation}\label{eq:action}
+  S[\Phi]=-\frac12\int d^6x\,\sqrt{|g|}\,
+  \bigl(g^{MN}\partial_M\Phi\,\partial_N\Phi+m^2\Phi^2\bigr),\qquad \sqrt{|g|}=1 ,
+\end{equation}
+The background \eqref{eq:metric} is flat, hence an exact vacuum solution of the
+six-dimensional Einstein equations for every $L_4,L_0>0$, and in a flat region $G_{MN}=0$
+forces $T_{MN}=0$: the scalar is a \emph{test} field, and the fixed-background truncation is
+exact at the level of the background rather than an approximation to it. What fails below is
+not the field equations but global hyperbolicity.
+
+Its variation gives $\Box_6\Phi-m^2\Phi=0$ with
+\begin{equation}\label{eq:box}
+  \Box_6=g^{MN}\partial_M\partial_N
+  =-\partial_t^2+\Delta_3+\partial_{y_4}^2-\partial_{t_0}^2 .
+\end{equation}
+The sign of the $t_0$ term is the whole content of the signature: the second timelike
+direction enters $\Box_6$ with a minus, exactly as the first does.
+
+\subsection{The tower}
+
+Periodicity in $y_4$ and $t_0$ gives the expansion
+\begin{equation}\label{eq:expansion}
+  \Phi=\frac{1}{\sqrt{L_4L_0}}\sum_{n_0,n_4\in\mathbb Z}\phi_{n_0n_4}(t,\mathbf x)\,
+  \exp\Bigl(i\frac{2\pi n_4}{L_4}y_4-i\frac{2\pi n_0}{L_0}t_0\Bigr),
+  \qquad \phi_{-n_0,-n_4}=\phi^{*}_{n_0n_4},
+\end{equation}
+the prefactor being fixed by
+$\int_0^{L_4}\!\!\int_0^{L_0}e^{i(p_4-p_4')y_4-i(p_0-p_0')t_0}=L_4L_0\,\delta_{p_4p_4'}\delta_{p_0p_0'}$
+and the reality condition by $\Phi^*=\Phi$. Inserting \eqref{eq:expansion} into
+\eqref{eq:action} and integrating over the two circles,
+\begin{equation}\label{eq:modeaction}
+  S=\sum_{n_0,n_4}\int d^4x\left(
+  -\tfrac12\eta^{\mu\nu}\partial_\mu\phi^*_{n_0n_4}\partial_\nu\phi_{n_0n_4}
+  -\tfrac12M^2_{n_0n_4}\lvert\phi_{n_0n_4}\rvert^2\right),
+\end{equation}
+that is, one four-dimensional Klein--Gordon field per unordered pair
+$\{\pm(n_0,n_4)\}$ --- the reality condition $\phi_{-n_0,-n_4}=\phi^*_{n_0n_4}$ identifies the
+two --- with
+\begin{equation}\label{eq:mass}
+  M^2_{n_0n_4}=Q(n_0,n_4)+m^2,\qquad
+  Q=\Bigl(\frac{2\pi n_4}{L_4}\Bigr)^{2}-\Bigl(\frac{2\pi n_0}{L_0}\Bigr)^{2},
+\end{equation}
+and each mode obeys $\bigl(-\partial_t^2+\Delta_3-M^2_{n_0n_4}\bigr)\phi_{n_0n_4}=0$. Three
+properties of \eqref{eq:mass} are used below.
+
+\smallskip\noindent
+\emph{(i) The tower is unbounded below.} For $m=0$, $M^2<0$ exactly when
+$\lvert n_0\rvert L_4>\lvert n_4\rvert L_0$; for $m>0$ the condition is
+$\lvert n_0\rvert L_4>L_0\bigl(m^2L_4^2/4\pi^2+n_4^2\bigr)^{1/2}$. Either way, for every fixed
+$n_4$ all sufficiently large $\lvert n_0\rvert$ are tachyonic, for every $L_4,L_0$ and every
+$m$. This is not a zero-point ambiguity --- a shift of all
+masses --- but the sign of the mass operator, and no subtraction removes it. It is the
+momentum-space image of the closed timelike direction: through every point of $M^6$ there
+passes the closed curve $s\mapsto(t,\mathbf x,y_4,t_0+s)$, $s\in[0,L_0)$, whose tangent
+$\partial_{t_0}$ is timelike, $g(\partial_{t_0},\partial_{t_0})=-1$, and which returns to its
+starting point. The pathology is not a property of some
+subgroup of the isometries; the compact time circle is itself a closed timelike curve.
+
+\emph{(ii) The gap at zero, and when it closes.} $Q=0$ requires $n_4L_0=\pm n_0L_4$, hence
+$L_4/L_0\in\mathbb Q$, and at $L_4/L_0=p/q$ in lowest terms the solutions are the \emph{two} lattice lines
+$(n_0,n_4)=(qt,\pm pt)$, $t\in\mathbb Z$; with $|n_0|,|n_4|\le N$ that is
+$4\lfloor N/\max(p,q)\rfloor+1$ modes including the origin. For irrational ratio nothing is exactly massless, but
+whether $0$ is \emph{approached} depends on how well $L_4/L_0$ is approximable. Since
+\begin{equation}\label{eq:Q-peak}
+  Q=\Bigl(\frac{2\pi}{L_4L_0}\Bigr)^{2}(n_4L_0-n_0L_4)(n_4L_0+n_0L_4),
+\end{equation}
+one has $\inf_{Q\ne0}\lvert Q\rvert>0$ at every badly approximable irrational $L_4/L_0$ (for
+which $|n_4L_0-n_0L_4|\ge c_r/|n_0|$; the homogeneous minimum of an indefinite binary form is
+positive exactly at badly approximable slopes \cite{springborn2017,daninougueira2014}) and also
+at every \emph{rational} ratio. At a rational
+ratio the factors of \eqref{eq:Q-peak} are integers once the lengths are written in units of the
+lattice spacing: with $L_4/L_0=p/q$ in lowest terms, $p,q>0$ and $L_4=ps$, $L_0=qs$, the
+identity \eqref{eq:Q-peak} reads
+\[
+  Q=\Bigl(\frac{2\pi}{L_4q}\Bigr)^{2}(n_4q-n_0p)(n_4q+n_0p),
+  \qquad\text{so}\qquad
+  \lvert Q\rvert\ge\Bigl(\frac{2\pi}{L_4q}\Bigr)^{2}\quad(Q\ne0).
+\]
+This is the correct lower bound: it is of size $L^{-2}$ rather than $L^{-4}$, it coincides with
+the naive $(2\pi/L_4L_0)^{2}$ exactly when $L_4=p$, $L_0=q$ are coprime integers, and for
+$p,q\ge2$ it improves by the factor $4$, because
+$\lvert(n_4q-n_0p)(n_4q+n_0p)\rvert$ is then at least $4$: it is $\ge1$, the value $2$ is
+excluded by parity, and $3$ would force $p=1$ or $q=1$. It fails exactly at the irrational
+ratios with unbounded partial quotients. Every \emph{irrational} ratio with $r^{2}\in\mathbb Q$
+is badly approximable (rational ones are not, having exact zeros), so $r=\sqrt2$ has a gap, of
+size $(2\pi/L_4)^{2}$ in general: in the units $L_0=1$, $L_4=r$, in which the display of
+\eqref{eq:mass} is written, that reads $Q=2\pi^{2}(n_4^{2}-2n_0^{2})\in2\pi^{2}\mathbb Z$ and
+$\min\lvert Q\rvert=2\pi^{2}=19.7392\ldots$, while the tables of \S\ref{sec:cone} use
+$2\pi/L_4=1$, where $Q=n_4^{2}-2n_0^{2}$ and $\min\lvert Q\rvert=1$. Likewise $r=\ph$, with
+minimum $(2\pi/L_4)^{2}$. At a ratio whose partial quotients are unbounded --- $e$ is the standard
+example --- the convergents make $Q\to0$ and $0$ is an accumulation point of the spectrum.
+Whether $\pi$ belongs to this class is open, since it is not known whether its partial
+quotients are unbounded; for $\pi$ the accumulation question is open too.
+
+\emph{(iii) The summand does not tend to zero, uniformly.} Dirichlet's theorem gives, for every
+irrational $L_4/L_0$, infinitely many $(n_0,n_4)$ with $\lvert n_4-rn_0\rvert<1/n_0$, hence
+$\lvert n_4^{2}-r^{2}n_0^{2}\rvert<2r+n_0^{-1}$ and
+\begin{equation}\label{eq:Q-bounded}
+  \lvert Q\rvert<\Bigl(\frac{2\pi}{L_4}\Bigr)^{2}(2r+1),
+\end{equation}
+so $Q^{-3}$ is bounded away from zero along infinitely many modes. (At rational ratio there
+are exact zeros instead.) The two regimes differ only in how the failure looks: at a badly
+approximable ratio $\lvert Q\rvert$ is pinned — $2\pi^{2}$ along the Pell rays at
+$r=\sqrt2$ — while at a ratio with unbounded partial quotients $Q^{-3}$ diverges along the
+convergents. Neither a gap at zero nor its absence saves the sum of \eqref{eq:master}, which
+is why the difficulty is not one of summation order.
+
+\emph{(iv) How fast, and why nothing weaker than a cone will do.} The failure is not only that
+the summand stays away from zero: the box sum grows like a power of $\log\Lambda$ at every
+weight, and the growth rate comes from the same orbit decomposition that gives the amplitude.
+For the norm form $Q(p,q)=p^{2}-(r+r')pq+rr'q^{2}$ of a quadratic irrational with fundamental
+totally positive unit $\varepsilon$, $Q$ is constant on each orbit of $\pm\langle M\rangle$,
+$=m_{\mathcal O}$, and the orbit meets the box $\lvert n\rvert\le\Lambda$ in
+\begin{equation}\label{eq:orbit-count}
+  c_{\mathcal O}(\Lambda)=\frac{4\log\Lambda-2\log\lvert m_{\mathcal O}\rvert+O(1)}{\log\varepsilon}
+\end{equation}
+points --- two tails, since $M$ and $M^{-1}$ both expand, times the pair $\pm n$ --- so at
+$r=\ph$
+\begin{equation}\label{eq:box-rates}
+  \sum_{\lvert n\rvert\le\Lambda}\lvert Q\rvert^{-s}=
+  \begin{cases}
+    \dfrac{8\zeta(s)L(s,\chi_5)}{\log\varepsilon}\log\Lambda+O(1), & s>1,\\[2.2mm]
+    \dfrac{8L(1,\chi_5)}{\log\varepsilon}\log^{2}\Lambda+O(\log\Lambda), & s=1,\\[2.2mm]
+    I_s\,\Lambda^{2-2s}\,(1+o(1)), & 0<s<1,
+  \end{cases}
+\end{equation}
+with $I_s=\iint_{[-1,1]^{2}}\lvert u^{2}-uv-v^{2}\rvert^{-s}du\,dv$ the bulk integral, in the
+square box $\max(\lvert n_0\rvert,\lvert n_4\rvert)\le\Lambda$ that matches it. At $s=\tfrac14$ and
+$\tfrac12$ the ratio is $1.00009$ and $0.99970$ already at $\Lambda=8000$. At $s=\tfrac34$ it is
+$0.9358$ at $\Lambda=2000$ and $0.9638$ at $\Lambda=8000$: here the deficit
+$I_{3/4}\Lambda^{1/2}-S(\Lambda)$ is $9.97\log\Lambda+30.4$ to $1.2\%$ over $250\le\Lambda\le8000$
+--- the near-null orbits of \eqref{eq:orbit-count}, $O(\log\Lambda)$ points against a leading
+$\Lambda^{1/2}$ --- so the $o(1)$ is $O(\log\Lambda/\Lambda^{1/2})$, and at this weight the numbers
+confirm the rate and the trend of the constant, not the constant. The coefficient at $s=3$ is $8.5413$
+for the norm form, $2.8179$ in the model's normalization, and that number is not new: it is
+$2(a_\eta+a_\eta^-)=4a_\eta$, the sector identity of \S\ref{sec:compare}. So the coefficient of
+the unrestricted divergence and the coefficient of the cone's drift are one arithmetic object,
+read at two weights.
+
+Two normalisation checks are worth recording. For the model's own form $n_4^{2}-r^{2}n_0^{2}$ the
+same computation gives $(4/\log\varphi)(\sqrt5/2\varphi)^{s}\zeta(s)L(s,\chi_5)$ at $r=\varphi$
+--- the norm form's constant times $(\sqrt5/2\varphi)^{s}$, the factor by which the two forms'
+orbit invariants differ --- and at $s=1$ that form has coefficient exactly $4/\varphi$, the
+$\varphi$-dependence cancelling against the class number formula
+$L(1,\chi_5)=2\log\varphi/\sqrt5$, against $8/\sqrt5$ for the norm form. And both displays are
+\emph{magnitude} sums: the sign-weighted box sum grows at $2(a_\eta-a_\eta^-)$, which vanishes at
+$\varphi$, so there the signed sum does not grow at all (it oscillates in $[1.28,2.62]$
+asymptotically, the extreme values for $L\le40$ being $0.94$ at $L=1$ and $2.62$ at $L=39$)
+although its magnitude sum diverges. Reading the two as the same object is the easiest
+way to mistake this section for a contradiction with \S\ref{sec:compare}.
+
+The rate $\log\Lambda$ is a property of \emph{badly approximable} ratios, not of irrational
+ratios in general. For the model's own form $n_4^{2}-r^{2}n_0^{2}$ the $n_4$-sum can be done in
+closed form and the outer sum is governed by the partial quotients: at $r=e$ the convergents
+have $\lvert Q\rvert\asymp1/a_{k+1}$, so the near-null points alone contribute
+$(\log\Lambda)^{s+1-o(1)}$, and at a Liouville ratio a positive power of $\Lambda$. Nothing
+weaker than the cone removes this at any weight, which is the precise sense in which the
+regulator of \S\ref{sec:cone} is not a convenience.
+
+\subsection{Plane waves, dispersion, and what ``solving'' means here}\label{sec:planewaves}
+
+On the covering space a plane wave $\Phi=e^{ik_Mx^M}$, $k=(-E,\mathbf k,p_4,p_0)$, solves
+\eqref{eq:box}--\eqref{eq:action} if and only if
+\begin{equation}\label{eq:dispersion}
+  -E^2+\lvert\mathbf k\rvert^2+p_4^2-p_0^2=-m^2,
+  \qquad\text{i.e.}\qquad
+  E^2=\lvert\mathbf k\rvert^2+M^2_{n_0n_4},
+\end{equation}
+and periodicity on the two circles restricts $p_4,p_0$ to the lattice of
+\eqref{eq:mass}. So the whole content of the six-dimensional equation is one dispersion
+relation per mode; \emph{solving} it means classifying \eqref{eq:dispersion}, and the
+classification has three regimes.
+
+\emph{$M^2>0$.} Ordinary waves, $E=\pm\sqrt{\lvert\mathbf k\rvert^2+M^2}$, the usual
+Klein--Gordon field.
+
+\emph{$M^2=0$.} This needs $Q=-m^2$, which for $m=0$ is property (ii) above: a four-dimensional
+massless field, with $E=\pm\lvert\mathbf k\rvert$ and the light-cone dispersion. At a rational
+ratio these are the modes on which $Q^{-3}$ blows up; at an irrational one there are none, and
+the summand fails to decay for the different reason given in (iii) below.
+
+\emph{$M^2<0$.} Then $E^2=\lvert\mathbf k\rvert^2-M^2$ is negative for
+$\lvert\mathbf k\rvert<\lvert M\rvert$, so $E=\pm i\sqrt{\lvert M\rvert^2-\lvert\mathbf k\rvert^2}$
+is purely imaginary and the mode grows like $e^{\lvert\operatorname{Im}E\rvert t}$: a
+tachyonic instability, not an oscillation. The unstable band is
+$\lvert\mathbf k\rvert<\sqrt{-M^2}$, and every mode with $M^2<0$ has one.
+
+The general real solution on the covering space is a superposition of these plane waves,
+\begin{equation}\label{eq:general-solution}
+  \Phi(x)=\sum_{n_0,n_4}\int\frac{d^3k}{(2\pi)^3}\Bigl[
+  a_{n_0n_4}(\mathbf k)\,e^{-iE_{n_0n_4}t+i\mathbf k\cdot\mathbf x}
+  +c.c.\Bigr]e^{i\frac{2\pi n_4}{L_4}y_4-i\frac{2\pi n_0}{L_0}t_0},
+\end{equation}
+with $E_{n_0n_4}=\sqrt{\lvert\mathbf k\rvert^2+M^2_{n_0n_4}}$ --- provided that square root
+is real. When it is not, \eqref{eq:general-solution} still solves the equation, but the split
+into positive and negative frequency, on which both the Feynman propagator and the canonical
+commutator rest, no longer exists: there is no $E>0$ cone to split against. This is where the
+classical theory stops being a quantum field theory, and it is the same obstruction as the
+absence of a well-posed Cauchy problem in \S\ref{sec:ultrahyperbolic}.
+
+For comparison, the classical representation of solutions of the \emph{uncompactified}
+ultrahyperbolic equation is by integration over null directions rather than by a Cauchy
+surface: every sufficiently smooth solution is a superposition of plane waves whose wave
+vector is null, $g^{MN}k_Mk_N=0$. That is the precise sense in which the hyperplane data of a Cauchy
+problem over-determine nothing --- the null cone is not a cone over a point but a
+four-dimensional family of directions, and the equation propagates data along all of them.
+
+
+\subsection{The operator is ultrahyperbolic, so the spectrum is the object}\label{sec:ultrahyperbolic}
+
+Because \eqref{eq:box} has two timelike directions it is \emph{ultrahyperbolic}, of signature
+$(4,2)$, and the classical theory of such equations says what one may and may not do with
+them. The Cauchy problem on a non-characteristic hypersurface is not well posed in the
+smooth category --- the standard example is Hadamard's; Cauchy--Kowalevski still gives a
+unique analytic solution, so it is continuous dependence rather than existence that fails. The mechanism is already visible in the $(2,2)$ model
+$(\partial_{x_1}^2+\partial_{x_2}^2-\partial_{y_1}^2-\partial_{y_2}^2)u=0$, where
+Asgeirsson's theorem equates the mean of a solution over a sphere of radius $r$ in the
+$x$-plane with its mean over the corresponding sphere of the same radius in the
+$y$-plane; data do not propagate at any finite speed, and the general ultrahyperbolic case
+inherits the ill-posedness. The identity itself does not extend to $(4,2)$: the mean of a
+solution over a sphere in a four-dimensional plane and over a circle in a two-dimensional one
+are different functions of the radius --- for $u=\cos(3x_1+4x_2)\cos(5t)$ they are
+$2J_1(5r)/(5r)$ and $J_0(5r)$ --- so it is the failure of well-posedness, not the mean-value
+form, that generalises. There is accordingly no distinguished Hamiltonian bounded below
+and no distinguished Feynman prescription. In \S\ref{sec:cone} we verify that the
+$i\varepsilon$ prescription is inert here: to leading order the imaginary part of the
+regulated sum is $\#\{Q=0\}/\varepsilon^{3}$, the correction being
+$-3\varepsilon\sum_{Q\ne0}Q^{-4}$, so at irrational $L_4/L_0$ it vanishes. At a rational
+ratio it is worse than useless: $\#\{Q=0\}$ is then infinite, the null set being two lattice
+lines, so the imaginary part diverges for every $\varepsilon>0$. It regulates nothing.
+
+What survives all of this is the \emph{spectrum} \eqref{eq:mass} and functions of it, and
+that is what this paper evaluates: a $\zeta$-function of the tower, not a propagator.
+
+\subsection{Why the weight is \texorpdfstring{$s=D/2$}{s = D/2}}
+
+Let $\{\lambda\}$ be a mode spectrum of squared momenta and let the field live in $D$
+dimensions. The one-loop vacuum energy density is obtained, by analytic continuation in
+$\sigma$, from
+\begin{equation}\label{eq:zeta-weight}
+  \frac{E}{V_{D-1}}=\frac12\int\frac{d^{D-1}k}{(2\pi)^{D-1}}\sum_{\lambda}\sqrt{k^2+\lambda}
+  =\frac12\lim_{\sigma\to-\frac12}
+  \frac{\Gamma\bigl(\sigma-\frac{D-1}{2}\bigr)}{(4\pi)^{(D-1)/2}\Gamma(\sigma)}
+  \sum_{\lambda}\lambda^{\frac{D-1}{2}-\sigma},
+\end{equation}
+using
+$\int\frac{d^dk}{(2\pi)^d}(k^2+\lambda)^{-\sigma}
+=\frac{\Gamma(\sigma-d/2)}{(4\pi)^{d/2}\Gamma(\sigma)}\lambda^{d/2-\sigma}$
+with $d=D-1$. At $\sigma=-\tfrac12$ the exponent is $\tfrac{D-1}{2}+\tfrac12=\tfrac D2$, so
+the vacuum energy carries $\lambda^{+D/2}$, that is $\zeta(-D/2)$: a positive power of the
+mode mass, divergent, and not the object of this paper.
+What the paper evaluates is the $\zeta$-function of the tower at $s=D/2=3$, and it is worth
+being precise about what that exponent is and is not. It is \emph{not} the marginal weight of
+the sum actually performed: that sum runs over two compact directions, so
+$\sum Q^{-s}\asymp\sum\lvert n\rvert^{-2s}$ converges for $\Re s>1$, and a heat-trace
+expansion of the cone-restricted sum confirms it, with singularities only at $s=1$ (from the
+two-dimensional mode count) and $s=\tfrac12$ (from the cone's edge). The exponent $3$ comes
+from somewhere else: it is the $D$-dimensional threshold,
+$\sum_{n\in\mathbb Z^D}\lvert n\rvert^{-2s}$ convergent exactly for $2s>D$, equivalently the
+power $\operatorname{Tr}e^{-tH}\sim t^{-D/2}$ at which a $D$-dimensional heat kernel is
+marginal --- the exponent fixed by the five momentum directions being integrated out
+in \eqref{eq:zeta-weight}. With $D=6$ it is $3$, which is the weight of \eqref{eq:master}, and
+it sits comfortably above the threshold $s=1$ of the compact sum rather than on it.
+
+The difference is visible in a number rather than a rationale. The six-dimensional loop with three
+propagators reduces, after $\int d^4k\,(k^2+Q)^{-3}=\pi^2/(2Q)$, to the weight-one sum
+$\sum Q^{-1}$, and there the cone-restricted sum has logarithmic coefficient $2\eta_{\max}/r$
+--- the cone's width in rapidity and nothing else (checked at $r=\sqrt2$, $k=2$: $1.2464505$
+per unit $\log\Lambda$). No arithmetic can appear at that weight: the orbit coefficient would be
+$\sum_{\mathcal O}N_{\mathcal O}^{-1}$, which diverges over primitive orbits. It is at weight $3$
+that $\sum_{\mathcal O}N_{\mathcal O}^{-3}$ converges --- which is the precise sense in which
+$s=D/2$ is what makes $a_\eta$ exist at all.
+
+Here only two of the six directions are compact, so the sum is two-dimensional while the
+weight keeps the six-dimensional exponent. That is what makes the regulated sums of
+\S\ref{sec:cone} absolutely convergent rather than marginal: on a proper cone
+$Q\asymp\lvert n\rvert^{2}$, so $\sum Q^{-s}$ converges for $\Re s>1$, and $s=3$ is well
+above the threshold. In the full chamber and at irrational ratio nothing converges, for the
+reasons given in \S\ref{sec:twosums}; at a rational ratio it does converge once the null
+vectors are deleted, as \S\ref{sec:cone} shows, so the cone is not needed there --- what is
+needed is the deletion.
+
+
+\section{Two sums that must be done at once}\label{sec:twosums}
+
+Compactify one time direction of circumference $L_0$ and one spatial circle of
+circumference $L_4$ in $D=6$. The tower of Kaluza--Klein modes carries momenta $n_0$ around the
+time circle and windings $n_4$ around the spatial one, and the object one would
+like to evaluate is
+\begin{equation}\label{eq:master}
+  S=\sum_{(n_0,n_4)\ne0}Q(n_0,n_4)^{-s},
+  \qquad
+  Q=\Bigl(\frac{2\pi n_4}{L_4}\Bigr)^{2}-\Bigl(\frac{2\pi n_0}{L_0}\Bigr)^{2},
+  \qquad s=\tfrac D2=3 .
+\end{equation}
+$Q$ is indefinite of signature $(1,1)$, and the sum diverges. This is not a
+problem of ordering: the terms do not decay, so no summation order converges and
+the partial sums do not even form a Cauchy sequence. At irrational ratio
+$L_4/L_0$ the box sums oscillate in an envelope, because successive shells land on
+alternating sides of the null cone.
+
+The device that makes \emph{indefinite theta series} convergent does not help
+here, and it is worth saying why, because it is the first thing one tries. In null
+coordinates $u=an_4-bn_0$, $v=an_4+bn_0$ one has $Q=uv$, and the classical
+completion is a linear combination of $1,\ \operatorname{sgn}u,\
+\operatorname{sgn}v,\ \operatorname{sgn}Q$. All four are locally constant off the
+null rays, hence constant on each chamber, so a chamber sum of such a weight
+either diverges or is zero, and a weight that vanishes on all four chambers gives
+the sum $0$ for every datum. The completion kills the sum instead of evaluating
+it.
+
+What does regulate \eqref{eq:master} is a \emph{support condition}: the weight
+must vanish in a neighbourhood of \emph{both} null rays. Smoothing the edge of the
+cone is then irrelevant — the defect is bounded by
+$c_k^{-3}\sum_{\text{strip}}|n|^{-6}\to0$ — so no profile, error function
+included, matters; only where the support sits. And a half-space is not enough:
+$\{n_4>kn_0\}$ contains the other null ray when $n_0<0$, and box sums of $|Q|^{-3}$
+over it grow. The regulator has to be a \emph{wedge}.
+
+\section{The regulator is a cone}\label{sec:cone}
+
+Restrict to
+\begin{equation}\label{eq:cone}
+  n_4>k\,|n_0|,\qquad k>r:=L_4/L_0 .
+\end{equation}
+Because $k$ is \emph{strictly} larger than the light-cone slope, \eqref{eq:cone}
+forces $Q\ge c\,|n|^{2}$ with $c=c(k,r)>0$: the lattice is kept away from the null
+cone by a fixed angle, and the sum converges for \emph{every} ratio, rational or
+not. For $r=\sqrt2$, $s=3$:
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+$k$ & $N=200$ & $N=400$ & $N=800$ \\
+\midrule
+$\sqrt2$ (full chamber) & $7.9255$ & $8.1859$ & $10.1970$ \\
+$1.5$ & $1.2867126198$ & $1.2867126205$ & $1.2867126205$ \\
+$1.6$ & $1.2857050687$ & $1.2857050688$ & $1.2857050688$ \\
+$2.0$ & $1.0248599585$ & $1.0248599585$ & $1.0248599585$ \\
+$3.0$ & $1.0183876301$ & $1.0183876301$ & $1.0183876301$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The rows are $S(k)=\sum_{\lvert n_0\rvert\le N}\sum_{n_4>k\lvert n_0\rvert}(n_4^2-2n_0^2)^{-3}$,
+i.e.\ the cone sum \eqref{eq:cone} at $r=\sqrt2$, $s=3$ in the gauge $2\pi/L_4=1$: the box is
+$\lvert n_0\rvert\le N$ with the $n_4$-sum taken to convergence, so the columns differ only by the
+$n_0$-cutoff and the drift falls by a factor $15.7$ per doubling. Cutting $n_4$ at $2N$ instead
+changes no printed digit (the change is $1.3\times10^{-11}$ in the $k=1.5$, $N=200$ cell). In the
+square box $\max(\lvert n_0\rvert,\lvert n_4\rvert)\le N$ the rows at $N=200$ would read
+$1.2867126157$ and $1.2857050674$, and at $N=400$ $1.2867126202$ rather than $1.2867126205$: the
+table is not that box. The full light-cone chamber $k=r$ does not converge; the strict subcone does, and
+the drift shrinks as $k$ grows. The sum is genuinely simultaneous: inside a strict subcone the object is
+absolutely convergent, so summing over $n_0$ first and over $n_4$ first agree in the
+limit; we verified the two orders to $2\times10^{-14}$ in
+\texttt{results/kk\_simul.py}, which is where that comparison is made, not in the table
+above (whose own drift in $N$ at $k=1.5$ is $7.2\times10^{-10}$ from $N=200$ to $400$ and
+$4.6\times10^{-11}$ from $400$ to $800$, the factor $15.7$ that a truncation at
+$\lvert n_0\rvert\le N$ predicts).
+
+The price is structural. In the rapidity coordinate
+\begin{equation}\label{eq:eta}
+  \eta=\operatorname{artanh}\frac{r\,n_0}{n_4},
+\end{equation}
+the cone \eqref{eq:cone} is the window $|\eta|<\eta_{\max}(k)$ (Fig.~\ref{fig:cone}) with
+$\eta_{\max}(k)=\operatorname{artanh}(r/k)$, so choosing $k$ is choosing
+\emph{(i)} a time orientation and \emph{(ii)} a maximum speed strictly below the
+speed of light on the torus. The regulator is not laid over the causal structure;
+it \emph{is} the causal structure, used as a cutoff.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.62\textwidth]{../figs/cone.pdf}
+\caption{The chamber $n_4>k|n_0|$ (shaded), bounded by the cutoff cone
+$n_4=k|n_0|$ (dashed) and containing the null cone $Q=0$ (solid). The rapidity
+$\eta$ vanishes on the axis and reaches $\eta_{\max}(k)$ on the cutoff; the red
+points are the near-null Fibonacci points $(F_{2m},F_{2m+1})$ at $r=\varphi$, which
+are the lattice points the coefficient counts.}
+\label{fig:cone}
+\end{figure}
+
+At the level of the background nothing better is available. The time circle is a
+closed timelike curve through every point, for every $L_0>0$, and this is a
+property of the quotient rather than of the sum: a rank-two lattice in
+$\R^{1,1}$ contains a timelike vector, because the directions of its vectors are dense in the
+projective line --- for any line $\ell$ the image of the lattice in $\R^{1,1}/\ell$ is a
+non-zero discrete subgroup of $\R$, hence $\delta\mathbb Z$, and vectors with image
+$n\delta$ have directions tending to $\ell$ --- while the timelike directions form a non-empty
+open set. Here the witness is explicit: $(n_4,n_0)=(0,1)$ has $Q=-(2\pi/L_0)^{2}<0$. A rank-one
+lattice has no such vector --- $\mathbb Z(1,0)$ is spacelike throughout --- so it is the rank,
+not the spanning, that the argument uses. A Scherk--Schwarz twist
+$(t_0,x_4)\sim(t_0+L_0,\,x_4+\delta)$ shifts the momentum lattice to
+$p_0=\frac{2\pi}{L_0}(n_0-n_4\delta/L_4)$ and gives $Q_\delta$ a discriminant
+$4a^2b^2>0$ for every $\delta$, with $a=2\pi/L_4$ and $b=2\pi/L_0$ the Kaluza--Klein masses
+(the $\delta^2$ terms cancel): the signature stays $(1,1)$, so
+no twist repairs the causal structure. A Misner boost with a nonzero translation
+does give a chronology horizon, but generates a \emph{dense} subgroup of
+$\R^{1,1}$: the quotient is not a lattice quotient, there is no discrete mode set,
+and $Q$ is no longer the quadratic form of a lattice. Compactifying a spacelike
+direction instead removes the difficulty, the tower and the question together.
+
+Nor does the $+i\varepsilon$ prescription help. At a badly approximable ratio the
+spectrum has a positive minimum --- at $L_4/L_0=\sqrt2$ it is
+$\min_{Q\ne0}|Q|=(2\pi/L_4)^{2}$, i.e. $2\pi^{2}=19.7392\ldots$ in the units $L_0=1$,
+$L_4=\sqrt2$ and $1$ in the units of the tables, attained at the Pell points --- so for every
+$\varepsilon$ below it $|Q+i\varepsilon|\approx|Q|$ and the regulator never touches the degeneracy
+that causes the failure: with $(Q+i\varepsilon)^{-3}$ the imaginary part scales
+exactly linearly in $\varepsilon$ while the real part is unchanged to all printed
+digits, and the order-splitting stays at $6.6\times10^{-6}$ independently of
+$\varepsilon$. The two kinds of ratio fail in different ways, and neither is
+repaired. At irrational ratio the terms do not tend to zero, so no order
+converges. At rational ratio the divergence is confined to the null modes:
+deleting them leaves an absolutely convergent sum — at $L_4/L_0=2$, where
+$Q=\pi^2(n_4^2-4n_0^2)$, the deleted sum is
+$\sum'(n_4^2-4n_0^2)^{-3}=\pi^6/512$ and $S=2^{-9}=0.001953125$ to twelve digits —
+but the naive $i\varepsilon$ still fails there, since
+$\operatorname{Im}S=\#\{Q=0\}/\varepsilon^{3}$ to leading order (the next term is
+$-3\varepsilon\sum_{Q\ne0}Q^{-4}$) is then the whole of what the prescription does.
+
+\subsection{How this differs from a standard regularisation}\label{sec:compare}
+
+It is worth being explicit about what the cone is and what it is not, because the device is
+standard and the comparison is not. Restricting an indefinite lattice sum to a subcone is Kopp's
+\emph{partial indefinite zeta function} $\zeta_Q^C$ \cite{kopp2021}, and the oldest instance of it
+is Zagier's quadrant sum \cite{zagier1975}; what neither does is compare the cone restriction with
+the \emph{magnitude} cutoff of the same series, which is the comparison this paper needs and which
+is not idle, since the two differ in normalisation (the regulator enters one way in the
+$s$-variable and the other way at a fixed magnitude). Standard procedures act on \emph{scale}: a hard cutoff truncates magnitudes, a
+damping factor weights them smoothly, Pauli--Villars subtracts a reference, and $\zeta$-function
+or dimensional regularisation continues in a parameter of the \emph{operator}. Each aims at a
+canonical number, and each fails here for a different reason --- the cutoff sequence oscillates
+without bound, the damping terms either diverge logarithmically or leave the oscillation
+untouched, the $i\varepsilon$ prescription is inert because $\lvert Q\rvert$ is bounded away from
+zero at a badly approximable ratio, and a subtraction needs a reference that is as hard to
+justify as the answer. The cone acts instead on \emph{direction}: it keeps the modes inside a
+wedge and discards everything else, so the sum becomes absolutely convergent and the number it
+returns depends on the wedge. What is canonical is not the value but its derivative in rapidity.
+
+There is a sharp reason why the value cannot be recovered by any convergent weighting of the modes,
+and it is worth stating because it settles the question of principle. Let
+$\varepsilon:\mathbb Z^2\to\{\pm1\}$ be an arbitrary sign attached to each mode --- the general form
+of a prescription that acts pointwise on the modes --- and let $a_\eta(\varepsilon)$ be the coefficient
+of $\log\Lambda$ in the $\varepsilon$-weighted chamber sum. Then no absolutely summable family $c(n)$
+satisfies
+\begin{equation}\label{eq:no-local-weight}
+  a_\eta(\varepsilon)=\sum_{n\in\mathbb Z^2}c(n)\,\varepsilon(n)
+\end{equation}
+for every $\varepsilon$. Indeed let $\varepsilon_j$ be $+1$ on $\{|\eta(n)|<j\}$ and $-1$ on the rest of
+the chamber. Then $\varepsilon_j\to1$ pointwise, while $a_\eta(\varepsilon_j)=-a_\eta$ for every $j$:
+the region $|\eta|<j$ is a strict subcone, absolutely convergent, and contributes no logarithm, and the
+remaining part of the chamber carries the whole of it with the opposite sign. A summable kernel would
+force $a_\eta(\varepsilon_j)\to a_\eta$, and it does not. So no weighting of finite total mass returns
+$a_\eta$: the number lives in the divergence and nowhere else, which is why the regulator has to act on
+direction rather than on scale. (The ladders of \S\ref{sec:allquad} give the same statement in closed
+form, $a_\eta(\varepsilon)=\sum_{\mathcal O}w_{\mathcal O}\mu_{\mathcal O}(\varepsilon)$ with
+$\mu_{\mathcal O}$ the mean of $\varepsilon$ along the orbit.)
+
+Summation order is not an escape either, which is worth one calculation. For fixed $n_0$ the
+inner sum over $n_4$ can be done in closed form,
+\[
+  \sum_{n_4\in\mathbb Z}\bigl(n_4^{2}-r^{2}n_0^{2}\bigr)^{-3}
+  =\frac{1}{8a^{2}}\Bigl(f''(a)-\frac{f'(a)}{a}\Bigr),\qquad
+  f(a)=-\frac{\pi}{a\tan\pi a},\qquad a=rn_0 ,
+\]
+(the factor follows from $f''=2\sum(n^{2}-a^{2})^{-2}+8a^{2}\sum(n^{2}-a^{2})^{-3}$ and
+$f'=2a\sum(n^{2}-a^{2})^{-2}$),
+which is finite for every $n_0$ at irrational $r$. But the resulting outer sum does not
+converge: $f$ has a pole wherever $a$ is an integer, so each term spikes when $rn_0$ approaches
+one, that is exactly at the convergents of $r$, and the partial sums jump among a few discrete
+values --- at $r=\sqrt2$ they read $0.190$, $-4.253$, $-3.817$, $-0.253$, $-3.765$, $-0.314$ at
+$N=5\cdot10^2,10^3,2\cdot10^3,5\cdot10^3,10^4,2\cdot10^4$. So the obstruction is not merely that
+the terms fail to decay (that is \S\ref{sec:twosums}); even after an exact inner summation the
+outer sum oscillates, and it does so at the same near-null pairs that the cone is designed to
+remove. Every scheme above either keeps those pairs and inherits the oscillation, or removes
+them by a choice --- and the cone makes that choice explicitly rather than hiding it in a
+subtraction constant.
+
+One scheme deserves a separate line, because it is the only one that assigns a canonical number:
+analytic continuation. The theta--Mellin construction assigns \emph{nothing} here --- not a
+regularised value at a pole, but nothing at all: with $q=n_4^2-r^2n_0^2$ the sum factorises,
+\[
+  \theta(t)=\sum_{n_0\in\mathbb Z}\sum_{n_4\in\mathbb Z}e^{-tq}
+  =\Bigl(\sum_{n_4\in\mathbb Z}e^{-tn_4^2}\Bigr)\Bigl(\sum_{n_0\in\mathbb Z}e^{tr^2n_0^2}\Bigr)
+  =\vartheta_3(e^{-t})\sum_{n_0\in\mathbb Z}e^{tr^2n_0^2}=+\infty\qquad(t>0),
+\]
+because the $n_4$ factor is the finite positive constant $\vartheta_3(e^{-t})$, independent of
+$n_0$, so the divergence is carried entirely by $\sum_{n_0}$, whose summand grows like
+$e^{tr^2n_0^2}$ and in particular does not tend to $0$; fixing $n_0$ is not enough, since every
+fixed-$n_0$ slice is finite. The continuation that does exist is the Hecke/Epstein unit-orbit split, and it exists
+exactly when $r^2\in\mathbb Q$, where the unit group makes the fundamental domain finite. At
+those ratios it assigns $\zeta_K(3)$, the Dedekind zeta function of $K=\mathbb Q(\sqrt{r^2})$:
+numerically $\zeta_K(3)=1.1520278413\ldots$ at $r=\sqrt2$ and $1.0275480117\ldots$ at
+$r=\ph$. The cone assigns, by Theorem~\ref{thm:allquad},
+\[
+  \frac{2\,\zeta_K(3)}{\log\varepsilon}
+  \Bigl(\frac{r-r'}{2r}\Bigr)^{3}
+  =\begin{cases} a_\eta(r), & \zeta(6)P^+_D(3)=\zeta_K(3),\\[2pt]
+  a_\eta(r)+a_\eta^-(r), & \zeta(6)\bigl(P^+_D(3)+P^-_D(3)\bigr)=\zeta_K(3),\end{cases}
+\]
+according to which of the two conventions of Remark~\ref{rem:orbitconv} the Dedekind value is
+taken in. The two hypotheses are \emph{not} the $D\equiv1,2$ and $D\equiv3\ (\mathrm{mod}\ 4)$
+classes. At $D=5$, where $\mathbb Z[\sqrt D]$ is the conductor-$2$ suborder of
+$\mathbb Z[\varphi]$, neither holds: the orbit sum is
+$\zeta(6)P^+_5(3)=\tfrac{33}{32}\zeta_K(3)$, not $\zeta_K(3)$, and the order zeta is
+$\zeta_{\mathcal O_5}(3)=\tfrac{37}{32}\zeta_K(3)$, not $\zeta(6)P^+_5(3)$ either. Equivalently,
+the cone carries the order zeta up to the generator defect $37/33$:
+$\zeta_{\mathcal O_5}(3)=\tfrac{37}{33}\zeta(6)P^+_5(3)$, the primitive pairs counting only the
+ideals that admit a primitive generator. The displayed alternatives are therefore hypotheses, each to be verified
+where it is used, and not a classification by $D\bmod 4$; every number in
+Appendix~\ref{app:values} comes from the orbit sums and is unaffected. So the two agree up to an explicit factor ---
+which is $2/\log\varepsilon=1.1345927\ldots$ at $\sqrt2$, where $r'=-r$ makes the geometric factor
+$1$, and $0.6855921\ldots$ at $\ph$. So the
+continuation and the cone are not rivals giving different answers to the same question: they
+give the same arithmetic object, the ideal sum, read at $s=3$ in one case and divided by the
+regulator in the other. What the continuation cannot supply is anything at the non-quadratic
+ratios, where $\theta$ diverges and no unit group is available --- and those are precisely the
+ratios at which the amplitude's existence is open.
+
+The same comparison carried out numerically for the remaining schemes gives one result worth
+recording, because it identifies what kind of object $a_\eta$ is. None of them assigns a
+\emph{value}: $e^{-\varepsilon\lvert q\rvert}$ and $e^{-tq^{2}}$ are not regulators at all,
+since the defect sits on the near-null ladder where $\lvert q\rvert$ stays bounded ($\lvert q\rvert=1$
+infinitely often at $r=\sqrt2$), so those weights tend to $1$ exactly where the sum diverges;
+a rational-approximant reference has no limit; Pauli--Villars is undefined when $M^{2}$ is
+attained, which at $\sqrt2$ it is. But the \emph{absolute} versions do assign something, and
+what they assign is $a_\eta$ as a rate:
+\begin{equation}\label{eq:three-rates}
+  S(k)-\zeta(6)\sim a_\eta\operatorname{artanh}\frac rk,\qquad
+  \sum_{\lvert n\rvert\le R}\lvert q\rvert^{-3}\sim2(a_\eta+a_\eta^-)\log R,\qquad
+  \sum' \lvert q\rvert^{-3}e^{-\varepsilon(n_0^{2}+n_4^{2})}\sim2a_\eta\log\frac1\varepsilon ,
+\end{equation}
+with $a_\eta^-$ as in \eqref{eq:sectors-wedge} below; the second is $4a_\eta\log R$ exactly when
+the fundamental unit has norm $-1$, and is checked here at $r=\sqrt2$ (a fitted slope of $5.2$--$5.3$
+against $4a_\eta=5.2283$ over $R=200$ to $3200$, the fit being limited to $\pm0.7$ by the staircase),
+where it does; the third holds as a rate, the slope approaching $2a_\eta$ within $0.5\%$. So
+$a_\eta$ is an asymptotic coefficient of the kind that absolute values extract as a logarithmic
+rate, and the cone is not privileged because it computes a number --- it computes none --- but
+because its rate is in a geometric variable, the rapidity, rather than in an artificial cutoff.
+
+The mechanism behind the middle coefficient of \eqref{eq:three-rates} is worth stating, because
+it answers what the cone actually does. Split the lattice into its four sectors: the two
+chambers $q>0$ and the two halves of the wedge $\lvert n_4\rvert<r\lvert n_0\rvert$, on which
+$q<0$. In a chamber the near-null ladder is the Pell orbit of a primitive pair, one step per
+$\log\varepsilon$ of $\log\Lambda$, and with both signs of $n_0$ the density of ladder points per
+unit $\log\Lambda$ is $2/\log\varepsilon$. Since $Q$ is constant on an orbit when $r'=-r$, the orbit
+contributing its $m_{\mathcal O}^{-3}$ to $P^+_D(3)=\sum_{\mathcal O}m_{\mathcal O}^{-3}$ over
+the primitive orbits with $m_{\mathcal O}>0$,
+\begin{equation}\label{eq:sectors}
+  \sum_{\text{one chamber}}\lvert q\rvert^{-3}
+  =2\zeta(6)\frac{P^+_D(3)}{\log\varepsilon}
+  \Bigl(\frac{r-r'}{2r}\Bigr)^{3}\log\Lambda+O(1)
+  =a_\eta\log\Lambda+O(1).
+\end{equation}
+The factor $\bigl((r-r')/2r\bigr)^{3}$ is the one of \eqref{eq:allquad}: it is $1$ at $r=\sqrt D$,
+where $r'=-r$, and at any other ratio it is what turns the orbit sum into the coefficient --- at
+$\ph$ it is $5\sqrt5/(8\ph^{3})=0.3299150\ldots$, and without it the middle expression would be
+$a_\eta$ multiplied by $3.031084=(2\ph/\sqrt5)^{3}$.
+The same count in the wedge gives a \emph{different} constant, because there the orbits are the
+primitive pairs with $Q<0$:
+\begin{equation}\label{eq:sectors-wedge}
+  \sum_{\text{one wedge half}}\lvert q\rvert^{-3}
+  =a_\eta^-\log\Lambda+O(1),\qquad
+  a_\eta^-:=\frac{2\zeta(6)}{\log\varepsilon}
+  \Bigl(\frac{r-r'}{2r}\Bigr)^{3}
+  \sum_{\mathcal O:\,m_{\mathcal O}<0}
+  \frac{1}{\lvert m_{\mathcal O}\rvert^{3}} .
+\end{equation}
+\begin{proposition}[the coefficients differ when no unit has norm $-1$]\label{prop:converse}
+Let $D>1$ be squarefree and suppose every unit of $\mathbb Z[\sqrt D]$ has norm $+1$. Then
+\[
+  P^+_D-P^-_D\;\ge\;2-\frac{\zeta_{\mathcal O_D}(3)}{\zeta(6)}\;\ge\;2-\frac{\zeta(3)\zeta(2)}{\zeta(6)}
+  \;=\;0.0564036\ldots\;>\;0,
+\]
+where $\zeta_{\mathcal O_D}(s)=\sum_{\mathfrak a}N\mathfrak a^{-s}$ runs over the ideals of
+$\mathcal O_D=\mathbb Z[\sqrt D]$. Consequently $P^+_D\neq P^-_D$, and with the opposite direction
+of \S\ref{sec:compare},
+\[
+  P^+_D=P^-_D\quad\Longleftrightarrow\quad \mathcal O_D \text{ has a unit of norm } -1,
+\]
+for \emph{every} squarefree $D>1$ --- in particular for $D\equiv1\pmod4$, where $\mathcal O_D$ is not
+maximal.
+\end{proposition}
+\begin{proof}
+Primitive pairs correspond to principal ideals of $\mathcal O_D$ with a primitive generator, and
+$m_{\mathcal O}=|Q|=N(\mathfrak a)$ is the order-ideal norm, which is unit-invariant because
+$|N\varepsilon^{k}|=1$. With every unit of $\mathcal O_D$ of norm $+1$ the sign of $Q$ on a principal
+ideal is well defined, so $P^\pm_D$ are the sums of $N\mathfrak a^{-3}$ over the two sign classes and
+$P^+_D+P^-_D$ is the sum over the primitive principal ideals.
+
+\emph{The order zeta.} Every ideal of $\mathcal O_D$ is uniquely $n\mathfrak b$ with $\mathfrak b$
+primitive, and $N(n\mathfrak b)=n^2N\mathfrak b$; so
+$\zeta_{\mathcal O_D}(3)=\zeta(6)\sum_{\mathfrak b\ \mathrm{primitive}}N\mathfrak b^{-3}$ and hence
+$P^+_D+P^-_D\le\zeta_{\mathcal O_D}(3)/\zeta(6)$.
+
+\emph{The positive part.} The orbit of $(1,0)$ has $Q=N(\varepsilon)^{k}=+1$ throughout, so it
+contributes $m_{\mathcal O}=1$ and $P^+_D\ge1$. Hence $P^+_D-P^-_D=2P^+_D-(P^+_D+P^-_D)\ge
+2-\zeta_{\mathcal O_D}(3)/\zeta(6)$.
+
+\emph{Bounding the order zeta.} Every ideal of $\mathcal O_D$ of norm $n$ is a sublattice of index
+$n$ of the lattice $\mathbb Z[\sqrt D]$, and there are exactly $\sigma(n)$ sublattices of index
+$n$ --- this is the count of Hermite normal forms, and it is a count of \emph{sublattices}: the
+ideals of norm $n$ are among them and so number at most $\sigma(n)$. Hence
+\[
+  \zeta_{\mathcal O_D}(3)\le\sum_{n\ge1}\frac{\sigma(n)}{n^{3}}=\zeta(3)\zeta(2)=1.9773044\ldots
+  <2\zeta(6)=2.0346861\ldots,
+\]
+whence $P^+_D-P^-_D\ge2-\zeta(3)\zeta(2)/\zeta(6)=0.0564036\ldots>0$.
+\end{proof}
+
+\noindent
+The bound above is deliberately crude and holds uniformly in $D$ with no case analysis. It can be
+sharpened by computing the ratio $\zeta_{\mathcal O_D}(3)/\zeta_K(3)$, which is a $2$-adic local
+factor: with $q=2^{-3}$ it is $1+q+2q^2=37/32$ for $D\equiv5\pmod8$ and $1-q+2q^2=29/32$ for
+$D\equiv1\pmod8$, and $1$ for $D\equiv2,3\pmod4$ where $\mathcal O_D$ is maximal. Using
+$L(3,\chi_D)\le\zeta(3)$ together with its $p=2$ refinement --- when $\chi_D(2)=-1$ the Euler
+factor of $L$ at $2$ is $(1+q)^{-1}$ against $(1-q)^{-1}$ for $\zeta(3)$, so
+$L(3,\chi_D)\le\frac79\zeta(3)$, and when $2\mid D$ it is $1-q=\frac78$ --- gives
+\[
+  P^+_D-P^-_D\;\ge\;\begin{cases}0.7128456\ldots, & D\equiv1\pmod4,\\[2pt]
+  0.5796917\ldots, & D\equiv2,3\pmod4,\end{cases}
+\]
+so no ratio is close to $1$: the separation is not marginal. The worst case in the first line is
+$D\equiv1\pmod8$: at $D\equiv5\pmod8$ the $37/32$ of the order zeta is more than compensated by
+the $\frac79$, since $2-\frac{37}{32}\cdot\frac79\,\zeta(3)^2/\zeta(6)=0.7227088\ldots>0.7128456\ldots$.
+In the second line the worst case is $D\equiv7\pmod8$, which has no saving at $2$, while
+$D\equiv3\pmod8$ gives $0.8953157\ldots$ and $2\mid D$ gives $0.7572302\ldots$. (The order zeta has been checked
+against a direct enumeration of the ideals of $\mathbb Z[\sqrt{21}]$, whose partial sum over
+$n\le16$ is $1.2412075$ against $\zeta(3)L(3,\chi_{21})\cdot37/32=1.2438502$.)
+
+\noindent
+The
+sharper statement, that the difference is a character sum
+$\zeta(6)(P^+_D-P^-_D)=\frac{2}{h^+}\sum_{\psi(\kappa)=-1}L(3,\psi)$ which collapses to
+$\beta(3)L(3,\chi_{-D})$ exactly when $D$ has class number one, explains why the closed form holds
+at $D=11$ and $D=19$ and fails at $D=15$ (class number two, where the ratio is $3/4$) and at
+$D\equiv2\pmod4$; the mechanism is that $\operatorname{sgn}Q$ is the genus character of
+$\mathbb Q(\sqrt D,i)/\mathbb Q(\sqrt D)$, which is unramified at every finite prime because
+$d_{\mathbb Q(\sqrt D,i)}=16D^2=d_K^2$; it is a class-number-one phenomenon, and the inequality of
+Proposition~\ref{prop:converse} is the part that holds without it. That proposition needs no
+maximality: when $D\equiv1\pmod4$ the argument runs on the ideals of the non-maximal order, and the
+only change is the $2$-adic factor in $\zeta_{\mathcal O_D}$.
+
+Equation \eqref{eq:sectors} is the identification this paper is built on, and it needs no
+rapidity, no continuation and no subtraction: $a_\eta$ \emph{is} the coefficient of the ordinary
+magnitude cutoff, read in one chamber. What the cone does is select the chamber. Whether the
+\emph{signed} box sum cancels its logarithm is a separate question, and the answer is not
+generic: by \eqref{eq:sectors} and \eqref{eq:sectors-wedge},
+\[
+  \sum_{\lvert n\rvert\le\Lambda}q^{-3}=2(a_\eta-a_\eta^-)\log\Lambda+O(1),\qquad
+  \sum_{\lvert n\rvert\le\Lambda}\lvert q\rvert^{-3}=2(a_\eta+a_\eta^-)\log\Lambda+O(1).
+\]
+The two constants agree when the fundamental unit $\varepsilon_0$ of
+$\mathbb Z[\sqrt D]$ has norm $-1$: then $\alpha\mapsto\varepsilon_0\alpha$ is a bijection of the
+primitive pairs with $Q=N$ onto those with $Q=-N$, preserving orbits, so the two orbit sums
+coincide. When the norm is $+1$ no such map exists, and at every discriminant without one that we
+computed they differ --- by a factor $6.14$ at
+$D=3$, $12.94$ at $D=7$, $129$ at $D=23$ (Table~\ref{tab:sectors}). At $r=\sqrt2$, where
+$(1+\sqrt2)(1-\sqrt2)=-1$, they agree, and that is the case of the numerical checks: the absolute
+box sum has a fitted slope of $5.2$--$5.3$ against $4a_\eta=5.2283$, and the signed box sum stays in $\pm2.3$ with
+no growth at all. At $r=\sqrt3$ the chamber coefficient is $a_\eta=1.554078$ (Appendix~\ref{app:values}
+certifies $1.55407846382$; the entries of Table~\ref{tab:sectors} are truncated at the seventh
+decimal) and the wedge coefficient is
+$a_\eta^-=2\zeta_K(3)/\log\varepsilon-a_\eta=0.253245$, its truncated table entry being
+$0.2532422$, so the signed box sum grows at $2(a_\eta-a_\eta^-)=2.6017$ per
+unit $\log\Lambda$. The rise between $\Lambda=10^2$ and $\Lambda=10^4$ is $10.14$, that is $2.20$
+per unit $\log\Lambda$, $15.4\%$ short of that rate --- and the shortfall is not a transient. The
+remainder is the bounded staircase of the orbit count, of period $\log\varepsilon$ in
+$\log\Lambda$, so it does not settle as $\Lambda$ grows: over $129$ decades it stays in
+$[-0.17,3.84]$ with no drift, the running slope from $10^2$ to $e^{300}$ is $2.598$, and the
+period-difference estimator --- the increment of the sum over an interval of length $\Delta$ in
+$\log\Lambda$ --- converges to $2.60$ as $\Delta$ grows ($2.52$--$2.61$ at $\Delta=50$). At $D=2$
+the same sum oscillates in $\pm2.3$ without growth. The four-sector
+cancellation is thus a property of the discriminant and not of
+the tower, and the correct general statement is the pair \eqref{eq:sectors}--\eqref{eq:sectors-wedge}.
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$D$ & $a_\eta$ (one chamber) & $a_\eta^-$ (one wedge half) & $a_\eta/a_\eta^-$ & $\varepsilon_0$ norm \\
+\midrule
+2  & $1.3070789$ & $1.3070789$ & $1.000$ & $-1$ \\
+3  & $1.5540756$ & $0.2532422$ & $6.137$ & $+1$ \\
+5  & $0.7340190$ & $0.7340190$ & $1.000$ & $-1$ \\
+7  & $0.8293519$ & $0.0640786$ & $12.943$ & $+1$ \\
+13 & $0.3155881$ & $0.3155881$ & $1.000$ & $-1$ \\
+23 & $0.5919876$ & $0.0045878$ & $129.0$ & $+1$ \\
+\bottomrule
+\end{tabular}
+\captionof{table}{The two sector coefficients at six discriminants, from
+\texttt{numerics/sector\_coefficients.py}. The values are truncated at the seventh decimal
+($P^+$ summed over $\lvert N\rvert\le250$, so the last two digits are not the certified ones of
+Appendix~\ref{app:values}); the ratio $a_\eta/a_\eta^-$ is the point of the table.}
+\label{tab:sectors}
+\end{minipage}
+\end{center}
+
+\subsection{Relation to previous work}\label{sec:prior}
+
+The individual pieces of this paper are older than it is, and the chain should be stated rather
+than left for a referee. The material belongs to the theory of \emph{indefinite} binary
+quadratic forms, which is not the classical Kronecker theory: the classical limit formula is
+for definite forms, and the indefinite case needed separate work.
+
+\emph{The chamber split is Siegel's, and so is the orbit-summed definition.} For an indefinite
+form the naive lattice sum diverges because every represented integer is represented infinitely
+often; Siegel \cite{siegel1938} defines its zeta function as a pair of sums, $\zeta_1$ over
+non-associated elliptic points ($Q>0$) and $\zeta_0$ over non-associated hyperbolic points
+($Q<0$), taken modulo the unit group, and proves that each has at most a simple pole at $s=n/2$,
+with residue $D^{-1/2}v(S)$ --- $v(S)$ the volume of the fundamental polyhedron, which in the
+binary case is the regulator. In modern language the binary object is the zeta function of an
+ideal class of a real quadratic order, with residue $2\log\varepsilon_0/\sqrt{\Delta}$
+\cite{bks2026}. So the split into a positive and a negative chamber is 1938, and the four sectors
+used here are that split refined by the sign of $n_0$. The sharp cutoff has a literature too: the
+box sum $\alpha_N(s)=\sum_{\max|n|\le N}Q(n)^{-s}$ and its $N$-asymptotics are treated, for
+\emph{positive definite} $Q$ only, in \cite{bbs1989}.
+
+\emph{The cone restriction is not ours.} Zagier \cite{zagier1975} introduces, for an indefinite
+binary form $Q(x,y)=ax^2+bxy+cy^2$ with $b^2-4ac=1$, the quadrant-restricted series
+$Z_Q(s)=\sum_{p\ge1}\sum_{q\ge0}Q(p,q)^{-s}$, proves
+$D^{s/2}\zeta(s,B^{-1})=\sum_{k}Z_{Q_k}(s)$ over the reduced cycle, and shows (p.~167) that
+$Z_Q$ continues to $\operatorname{Re}s>\tfrac12$ with a single pole at $s=1$ and residue
+$\tfrac12\log(w/w')$ --- the logarithm of a unit. So a cone-restricted indefinite binary sum,
+and the fact that its logarithmic divergence carries a computable arithmetic coefficient, are
+both 1975. Kopp \cite{kopp2021} states the position in modern form: for an indefinite form the
+naive series diverges, and "one way to fix this issue is to restrict the sum to a closed
+subcone of the double-cone of positivity"; the double cone with opposite signs on its two
+nappes and a $1/2$ on the boundary is the standard device, and \cite{kopp2023} proves an
+indefinite Kronecker limit formula in difference form.
+
+\emph{The periodicity is Hecke's.} For lattice points in a cone with a quadratic irrational
+slope, the generating Dirichlet series is periodic in the log-variable with period $\log\eta$,
+$\eta$ the fundamental totally positive unit, and its poles lie on
+$-2\ell\pm2\pi i n/\log\eta$; this is Hecke \cite{hecke1921}, restated and proved in
+Duke--Imamo\u{g}lu \cite{duke2004}. The second Kronecker limit formula for a \emph{real}
+quadratic field, giving the constant term at $s=1$ as a universal function of the two roots,
+is also Zagier's \cite{zagier1975}, extended to higher coefficients in
+\cite{vlasenko2013}, and it was still being extended in 2025 \cite{choie2025}. On the
+arithmetic side, that an indefinite Epstein zeta is the zeta function of an ideal class of a
+real quadratic order --- which is why the orbit sums here are $L$-values --- is classical.
+
+\emph{The counting is not new either.} That the primitive lattice points with
+$0<\lvert Q\rvert<\delta$ in a cone and $\lVert(x,y)\rVert\le\rho$ number $\asymp\log\rho$,
+with constants read off the continued fraction of the slope, is Choudhuri--Dani
+\cite{choudhuri2016} --- as upper and lower bounds, not as an exact asymptotic (their
+Theorem~1.1 and Remark~1.2). What is added here is the weight $\lvert Q\rvert^{-3}$, which
+turns that count into the orbit sum and produces the sharp constant $a_\eta$ rather than a
+bounded factor, and the identification of that constant with the cone's rapidity slope.
+
+\emph{The Diophantine-approximation side is classical too.} That the homogeneous minimum of an
+indefinite binary form is positive exactly at badly approximable slopes is the Lagrange-spectrum
+statement \cite{springborn2017,daninougueira2014}, and the distribution of values of quadratic
+forms at integral points is studied in \cite{elsner2009,buterus2022}; none of these papers
+forms the fixed-weight cone sum, its rapidity asymptotic or the coefficient $a_\eta$.
+
+\emph{What is left, and it is narrower than the paper's framing suggested.} Five statements,
+each a change of variable or a computation rather than a new theory:
+\begin{enumerate}\itemsep2pt
+\item the divergence is studied at weight $s=3$ under a \emph{magnitude} cutoff $\lvert n\rvert\le\Lambda$
+rather than at $s=1$ under analytic continuation; in that variable the coefficient is
+\emph{inverse} in the regulator, whereas Zagier's residue is proportional to it;
+\item the chamber's \emph{magnitude} cutoff has the same coefficient $a_\eta$ as the cone, so the
+two are one object read in two variables, while the wedge has a different coefficient
+$a_\eta^-$, the two agreeing if and only if $\mathbb Z[\sqrt D]$ has a unit of norm $-1$: the
+``if'' is the bijection $n\mapsto\varepsilon_0n$, and the ``only if'' is
+Proposition~\ref{prop:converse}, for every squarefree $D$ --- a question one has no reason to ask of
+the $s$-variable, where only a single convergent sector exists;
+\item the coefficient is identified with the Dedekind value over the regulator:
+$a_\eta+a_\eta^-=2\zeta_K(3)/\log\varepsilon$ at $r=\sqrt D$, and $a_\eta=\zeta_K(3)/\log\varepsilon$
+exactly on the discriminants on which a unit has norm $-1$;
+\item the remainder is an exact sawtooth rather than a bounded $O(1)$, with the bound
+$1\le\operatorname{osc}\Psi\le2\zeta(6)$ proved; that the upper bound is attained is what the exact
+evaluation at $\sqrt m$, $m\le10$, exhibits, and it is not proved;
+\item the cutoff coefficient is not a class function of $r$ but $r^3a_\eta$ is, and the
+associated digit-dependence is refuted rather than merely unproved.
+\end{enumerate}
+We claim no priority for any of these; we have not found them stated, and the searches behind
+that statement are recorded in the project's notes (\path{results/novelty-check-flagships.md},
+26 December 2026).
+
+\section{The staircase}\label{sec:staircase}
+
+So the object is a family $S(k)$ indexed by the wedge \eqref{eq:cone}. It is not a
+smooth function of $k$: lowering $k$ past a rational $n_4/n_0=p/q$ admits a whole
+family of lattice points at once. For $n_4/n_0=p/q$ the family is
+$(n_0,n_4)=(\pm qm,pm)$, contributing $Q=m^{2}(p^{2}-r^{2}q^{2})$, so the jump is
+\begin{equation}\label{eq:jump}
+  \Delta S=\frac{2\,\zeta(2s)}{\bigl(p^{2}-r^{2}q^{2}\bigr)^{s}}
+  \qquad(\text{both signs of }n_0),
+\end{equation}
+verified exactly at $r=\sqrt2$, $s=3$: crossing $3/2$ changes $S$ by
+$2.0346861240$, against $2\zeta(6)/(9-8)^{3}=2.0346861240$; crossing $10/7$ by
+$0.2543357655$ against $0.2543357655$; crossing $13/9$ by $0.0059320295$ against
+$0.0059320295$.
+
+The rationals are dense, so $S$ is a monotone staircase with jumps on a dense
+set. At irrational ratio it diverges as $k\downarrow r$, so there is no canonical
+member of the family and no limiting procedure that singles one out; at rational
+ratio the limit $k\downarrow r$ exists once the null vectors are deleted, but it is
+\emph{not} the number computed in \S\ref{sec:cone}: that one is the sum over the full
+lattice with the null modes deleted ($2^{-9}$ at $L_4/L_0=2$), whereas the staircase
+limit is the one-sided chamber sum, which at $r=2$ is $1.0402081541\ldots$ in the gauge
+of the table above. The two differ by the region $|n_4|<2|n_0|$, on which $Q<0$. Compactifying on a timelike circle also flips the sign of the graviphoton's Maxwell
+term. Writing $g_{55}=\epsilon e^{2\phi}$, $g_{5\mu}=\epsilon e^{2\phi}A_\mu$, the reduced
+Ricci scalar contains $-\tfrac{\epsilon}{4}e^{2\phi}F^{2}$: the spacelike case $\epsilon=+1$
+reproduces the textbook $-\tfrac14F^{2}$, and the timelike case $\epsilon=-1$ gives
+$+\tfrac14F^{2}$, a ghost. So the two-time compactification is not only acausal but has a
+wrong-sign vector in its gravitational sector; we record this without using it, since the
+paper works at fixed background, and prove the sign in Appendix~\ref{app:ghost}.
+
+But the staircase has a
+\emph{linear envelope in the rapidity},
+\begin{equation}\label{eq:envelope}
+  S(k)=a_\eta\,\eta_{\max}(k)+O(1),
+  \qquad \eta_{\max}(k)=\operatorname{artanh}\frac rk,
+\end{equation}
+\emph{when $a_\eta(r)$ exists} --- which by \S\ref{sec:exists} is the case at every quadratic
+irrational $r>1$, and fails for almost every $r$, where $a_\eta=+\infty$ and the statement is
+vacuous. The envelope is a theorem at the ratios of \S\S\ref{sec:amp}--\ref{sec:exists}, not a
+general one.
+i.e.\ logarithmic in $1/(k-r)$ with an arithmetic coefficient; Fig.~\ref{fig:staircase}
+shows the staircase and its envelope at $r=\sqrt2$. That coefficient is the subject of
+this paper.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.66\textwidth]{../figs/staircase.pdf}
+\caption{The staircase at $r=\sqrt2$, computed from the jump formula
+\eqref{eq:jump}, plotted against the opening angle $\eta_{\max}(k)$. The jumps sit
+at every rational $n_4/n_0>r$ (the dense set), the heaviest of them at the Pell
+rapidities $2m\log(1+\sqrt2)$; the dashed line is the envelope
+\eqref{eq:envelope} with $a_\eta=1.3070823\ldots$.}
+\label{fig:staircase}
+\end{figure}
+
+At rational ratio the wedge can be opened all the way: for $L_4/L_0=3/2$ the
+near-nulls sit only at $Q=0$, the exact null vectors, which any cone removes, so
+even the full chamber converges ($S\to1.4340326$). The trade is therefore exact:
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+ratio & can the wedge be opened to the light cone? & what regulates \\
+\midrule
+rational & yes & the cone alone (null vectors removed) \\
+irrational & no & the cone plus a strict speed limit \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Two exact ends of the family are worth recording. As $k\to\infty$ the whole
+timelike tower is deleted and only $n_0=0$ survives, giving
+$S(\infty)=\zeta(6)(L_4/2\pi)^{6}=L_4^{6}/60480$. In the units of the table
+above, where $2\pi/L_4=1$, that is $\zeta(6)=1.0173431\ldots$, which a direct sum
+at $k=400$ reproduces to $4\times10^{-14}$; for $L_4=\sqrt2$ in physical units it
+is $1.3227513\times10^{-4}$. The two differ by $(L_4/2\pi)^6=1/(8\pi^6)$, and it is
+worth keeping them apart, since every number in this paper's tables is quoted in
+the first convention. And at the
+light cone the divergence is a genuine logarithm whose slope per $\ln N$ is
+independent of the smoothing width to $2.8\%$ as measured in \texttt{results/kk-simul.md}
+\S4b (1.457 and 1.425 in the platform's units). What is different for irrational $r$ is
+where the near-nulls sit: at $r=\ph$ the Fibonacci pairs $(n_0,n_4)=(F_{2m},F_{2m+1})$ give
+$Q_k\to(2\pi/L_4)^{2}\cdot2\ph/\sqrt5$, i.e. $2\ph/\sqrt5=1.4472135955\ldots$ in the units
+$2\pi/L_4=1$ of the tables and $8\pi^{2}/(\ph\sqrt5)=21.8231325228639102\ldots$ at $L_4=\ph$,
+$L_0=1$, so those points sit at fixed $Q$ and angular offset $|n|^{-2}$ from the null ray — indistinguishable from
+the light cone at any finite resolution. That is why the coefficient in
+\eqref{eq:envelope} has to be computed arithmetically rather than read off from a
+continuum approximation.
+
+\section{The amplitude}\label{sec:amplitude-def}
+
+Write the chamber as $Q(n)>0$ and, for $T>0$,
+\begin{equation}\label{eq:Phi}
+  \Phi_r(T)=\sum_{\substack{n_4>r|n_0|\\ |\eta|<T}}Q(n)^{-3},
+  \qquad
+  a_\eta(r)=\lim_{T\to\infty}\frac{\Phi_r(T)}{T},
+\end{equation}
+the bound $|\eta|<T$ rather than $0<\eta<T$ because $\eta=\operatorname{artanh}(rn_0/n_4)$ is
+\emph{signed}: the chamber carries both signs of $n_0$, and the two contribute equally. With
+this convention
+\begin{equation}\label{eq:Phi-S}
+  S(k)=\Phi_r\bigl(\operatorname{artanh}(r/k)\bigr),
+\end{equation}
+the axis $n_0=0$ being \emph{inside} $\Phi_r(T)$: it carries $\eta=0<T$, so its $\zeta(6)$ is
+already contained there, and that constant is what the $O(1)$ of \eqref{eq:allquad} absorbs.
+Pulling the axis out instead gives $S(k)=\zeta(6)+2\Phi(\operatorname{artanh}(\ph/k))$, the form
+used in the proof of Theorem~\ref{thm:amplitude}, where $\Phi$ is the one-cone sum. The rest of this paper is mathematics: what $a_\eta(\ph)$ is, and why.
+
+\section{The golden-ratio data}\label{sec:data}
+
+\begin{definition}[golden ratio]\label{def:phi}
+Let
+\[
+  \ph \;=\; \frac{1+\sqrt5}{2}\;\in\;\R .
+\]
+Let $F_0=0$, $F_1=1$, $F_{k+2}=F_{k+1}+F_k$ be the Fibonacci numbers.
+For $k\in\N$ put
+\[
+  G_k \;=\; \frac{F_k}{\ph^k},
+  \qquad
+  L \;=\; \frac{\ph^{-1}}{1+\ph^{-2}} .
+\]
+For $m\in\N$ define the mass squared of the $2m$-th Fibonacci point
+\[
+  q_{2m} \;=\; F_{2m+1}^{\,2}-\ph^2 F_{2m}^{\,2},
+\]
+and the exponential of twice its rapidity
+\[
+  E_m \;=\; \bigl(F_{2m+1}+\ph F_{2m}\bigr)\bigl(\ph^{2m}\bigr),
+  \qquad \text{so that}\quad
+  e^{2\eta_m}=E_m .
+\]
+\end{definition}
+
+The rapidity is the coordinate in which the cone $n_4>k\lvert n_0\rvert$
+becomes a rapidity window $\lvert\eta\rvert<\eta_{\max}$; see
+\cite{kk-simul}.  The point of the definitions above is that $q_{2m}$ and $E_m$
+are \emph{the same data} in two normalisations: $E_m=e^{2\eta_m}$ and
+$q_{2m}$ is the mass squared.
+
+\begin{remark}[what is Mathlib's]\label{rem:mathlib}
+The proofs below are self-contained, starting from $\ph=(1+\sqrt5)/2$.  The Lean
+file is not: it imports \texttt{Mathlib.NumberTheory.Real.GoldenRatio}, which
+already contains Lemma~\ref{lem:phi-basic}, Binet's formula and the gap identity
+of Theorem~\ref{thm:gap} in the form $F_{k+1}-\ph F_k=\psi^k$
+(\texttt{fib\_succ\_sub\_goldenRatio\_mul\_fib}), together with
+$\ph\psi=-1$, $\ph+\psi=1$, $\ph-\psi=\sqrt5$ and $\ph^{-1}=-\psi$; and
+\texttt{Mathlib.Analysis.SpecificLimits.Fibonacci} (S.~Broshi, 2025), which
+contains Proposition~\ref{prop:ratio}.  What the Lean file adds is the exact
+error formula, its absolute-value form, the closed form and the bound for
+$q_{2m}$, and the spacing theorems --- the rows marked ``Lean'' in the table at
+the end.  The remaining rows are proved here on paper and are not formalised.
+\end{remark}
+
+\section{Arithmetic of \texorpdfstring{$\ph$}{phi}}\label{sec:phi}
+
+\begin{lemma}\label{lem:phi-basic}
+$\ph^2=\ph+1$, $\ph>0$, $\ph>1$, and $\ph^{-1}=\ph-1$.
+\end{lemma}
+
+\begin{proof}
+Expanding the square,
+\[
+  \ph^2=\Bigl(\frac{1+\sqrt5}{2}\Bigr)^{2}
+      =\frac{1+2\sqrt5+5}{4}=\frac{3+\sqrt5}{2}
+      =\frac{1+\sqrt5}{2}+1=\ph+1 . \tag{$\ast$}
+\]
+Positivity is clear.  From $(\ast)$, $\ph(\ph-1)=\ph^2-\ph=1$, whence
+$\ph^{-1}=\ph-1$; and $\ph>1$ follows from $\ph-1=1/\ph>0$.
+\end{proof}
+
+\begin{lemma}\label{lem:phi-gt-one}
+$\ph\ge1$ and hence $\ph^{k}\ge1$ for all $k\in\N$.
+\end{lemma}
+
+\begin{proof}
+Immediate from Lemma~\ref{lem:phi-basic} and $\ph^{k}\ge1$ for $\ph\ge1$.
+\end{proof}
+
+\section{The gap identity}\label{sec:gap}
+
+\begin{theorem}[gap identity]\label{thm:gap}
+For every $k\in\N$,
+\[
+  \ph^{k}\bigl(F_{k+1}-\ph F_k\bigr)\;=\;(-1)^{k}. \tag{1}
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Base case} $k=0$: $\ph^0(F_1-\ph F_0)=1-0=1=(-1)^0$.
+
+\emph{Step.}  Using $F_{k+2}=F_{k+1}+F_k$ and $\ph-1=\ph^{-1}$
+(Lemma~\ref{lem:phi-basic}),
+\begin{align*}
+  F_{k+2}-\ph F_{k+1}
+   &= F_{k+1}+F_k-\ph F_{k+1}
+    = F_k-(\ph-1)F_{k+1}\\
+   &= F_k-\ph^{-1}F_{k+1}
+    = -\ph^{-1}\bigl(F_{k+1}-\ph F_k\bigr).
+\end{align*}
+Multiplying by $\ph^{k+1}$ and using the induction hypothesis,
+\[
+  \ph^{k+1}\bigl(F_{k+2}-\ph F_{k+1}\bigr)
+   = \ph^{k+1}\cdot\bigl(-\ph^{-1}\bigr)\bigl(F_{k+1}-\ph F_k\bigr)
+   = -\ph^{k}\bigl(F_{k+1}-\ph F_k\bigr)
+   = -(-1)^{k}=(-1)^{k+1}. \qedhere
+\]
+\end{proof}
+
+\begin{corollary}[chamber membership]\label{cor:chamber}
+$F_{k+1}>\ph F_k$ holds if and only if $k$ is even.  Consequently only the
+even indices $k=2m$ occur inside the chamber $n_4>\ph n_0$, and consecutive
+chamber points differ by $k\mapsto k+2$.
+\end{corollary}
+
+\begin{proof}
+By (1), $F_{k+1}-\ph F_k=(-1)^k\ph^{-k}$, which is positive exactly when $k$
+is even.
+\end{proof}
+
+\section{Fibonacci growth and the ratio limit}\label{sec:growth}
+
+\begin{lemma}\label{lem:fib-ge}
+$F_k\ge k-1$ for every $k\in\N$ (with $k-1$ interpreted in $\N$, so $0-1=0$).
+\end{lemma}
+
+\begin{proof}
+Strong induction on $k$.  For $k=0,1,2$ the claim reads $F_0\ge0$, $F_1\ge0$,
+$F_2\ge1$, all true.  For $k\ge3$, using $F_{k-2}\ge1$ and the induction
+hypothesis on $k-1$,
+\[
+  F_k=F_{k-1}+F_{k-2}\ \ge\ (k-2)+1\ =\ k-1 . \qedhere
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:fib-tendsto}
+$F_k\to\infty$, and $F_k>0$ for $k\ge1$.
+\end{corollary}
+\begin{proof}
+$F_1=F_2=1>0$ and $F_{k+1}=F_k+F_{k-1}$, so by induction $F_k>0$ for $k\ge1$. Also
+$F_{k+1}=F_k+F_{k-1}\ge F_k$ for $k\ge2$ with $F_2=1$, so $F_k$ is non-decreasing from $k=2$ and
+increases by at least $1$ every two steps ($F_{k+2}=F_{k+1}+F_k\ge F_k+1$); hence $F_k\to\infty$.
+\end{proof}
+
+\begin{proposition}[ratio limit]\label{prop:ratio}
+$\displaystyle \frac{F_{k+1}}{F_k}\longrightarrow \ph$ as $k\to\infty$.
+\end{proposition}
+
+\begin{proof}
+Dividing (1) by $\ph^kF_k\neq0$ (valid for $k\ge1$) gives the exact identity
+\[
+  \frac{F_{k+1}}{F_k}-\ph
+  \;=\;\frac{(-1)^{k}}{\ph^{k}F_k}. \tag{2}
+\]
+By Lemma~\ref{lem:phi-gt-one} and Corollary~\ref{cor:fib-tendsto},
+$\ph^{k}F_k\ge F_k\to\infty$, hence the right side of (2) tends to $0$ in
+absolute value, and $F_{k+1}/F_k\to\ph$.
+\end{proof}
+
+\begin{corollary}\label{cor:even-ratio}
+$\displaystyle \frac{F_{2m+2}}{F_{2m}}\longrightarrow \ph^{2}$.
+\end{corollary}
+
+\begin{proof}
+Write the ratio as a product and apply Proposition~\ref{prop:ratio} to each
+factor:
+\[
+  \frac{F_{2m+2}}{F_{2m}}
+  =\frac{F_{2m+2}}{F_{2m+1}}\cdot\frac{F_{2m+1}}{F_{2m}}
+  \longrightarrow \ph\cdot\ph=\ph^{2}. \qedhere
+\]
+\end{proof}
+
+\section{The exact error about the limit}\label{sec:err}
+
+\begin{lemma}[recursion]\label{lem:G-step}
+$\displaystyle G_{k+1}=G_k+\frac{(-1)^{k}}{\ph^{2k+1}}$.
+\end{lemma}
+
+\begin{proof}
+By definition and (2),
+\[
+  G_{k+1}-G_k
+  =\frac{F_{k+1}}{\ph^{k+1}}-\frac{F_k}{\ph^{k}}
+  =\frac{F_{k+1}-\ph F_k}{\ph^{k+1}}
+  =\frac{(-1)^{k}\ph^{-k}}{\ph^{k+1}}
+  =\frac{(-1)^{k}}{\ph^{2k+1}} . \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[exact error]\label{thm:exact-error}
+For every $k\in\N$,
+\[
+  L-G_k \;=\; \frac{(-1)^{k}}{\ph^{2k+1}\bigl(1+\ph^{-2}\bigr)} .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{Base case} $k=0$: $L-G_0=L-0=L=\ph^{-1}/(1+\ph^{-2})$, which is the
+right side with $k=0$.
+
+\emph{Step.}  By Lemma~\ref{lem:G-step} and the induction hypothesis,
+\begin{align*}
+  L-G_{k+1}
+   &= (L-G_k)-\frac{(-1)^{k}}{\ph^{2k+1}}\\
+   &= \frac{(-1)^{k}}{\ph^{2k+1}}\Bigl[\frac{1}{1+\ph^{-2}}-1\Bigr]
+    = \frac{(-1)^{k}}{\ph^{2k+1}}\cdot\frac{-\ph^{-2}}{1+\ph^{-2}}\\
+   &= \frac{(-1)^{k+1}}{\ph^{2k+3}\bigl(1+\ph^{-2}\bigr)} ,
+\end{align*}
+which is the claimed form with $k$ replaced by $k+1$.
+\end{proof}
+
+\begin{corollary}\label{cor:L-bound}
+$\lvert L-G_k\rvert\le \ph^{-(2k+1)}$ for every $k$.
+\end{corollary}
+
+\begin{proof}
+Since $1+\ph^{-2}\ge1$,
+$\lvert L-G_k\rvert=\ph^{-(2k+1)}/(1+\ph^{-2})\le\ph^{-(2k+1)}$.
+\end{proof}
+
+\begin{lemma}\label{lem:L-value}
+$\displaystyle L=\frac{1}{\sqrt5}$.
+\end{lemma}
+
+\begin{proof}
+Multiplying numerator and denominator by $\ph^{2}$,
+\[
+  L=\frac{\ph^{-1}}{1+\ph^{-2}}=\frac{\ph}{\ph^{2}+1}
+   =\frac{\ph}{\ph+2},
+\]
+using $\ph^{2}=\ph+1$.  Now $\ph/(\ph+2)=1/\sqrt5$ is equivalent to
+$\ph\sqrt5=\ph+2$; and indeed, with $\ph=(1+\sqrt5)/2$,
+\[
+  \ph\sqrt5=\frac{\sqrt5+5}{2}=\frac{1+\sqrt5}{2}+2=\ph+2 . \qedhere
+\]
+\end{proof}
+
+\section{The mass squared of the dominant family}\label{sec:q}
+
+\begin{lemma}\label{lem:q-formula}
+For every $m\in\N$,
+\[
+  q_{2m} \;=\; 2\ph\,G_{2m}+\ph^{-4m}.
+\]
+\end{lemma}
+
+\begin{proof}
+Evaluating (1) at the even index $2m$ gives $F_{2m+1}-\ph F_{2m}=\ph^{-2m}$,
+that is
+\[
+  F_{2m+1}=\ph F_{2m}+\ph^{-2m}.
+\]
+Substituting into $q_{2m}$,
+\begin{align*}
+  q_{2m}
+   &= \bigl(\ph F_{2m}+\ph^{-2m}\bigr)^{2}-\ph^{2}F_{2m}^{\,2}\\
+   &= 2\ph F_{2m}\ph^{-2m}+\ph^{-4m}
+    = 2\ph\,\frac{F_{2m}}{\ph^{2m}}+\ph^{-4m}
+    = 2\ph\,G_{2m}+\ph^{-4m}. \qedhere
+\end{align*}
+\end{proof}
+
+\begin{proposition}[exact value]\label{prop:q-closed}
+For every $m\in\N$,
+\[
+  q_{2m} \;=\; \frac{2\ph}{\sqrt5}-\frac{\ph^{-4m}}{\sqrt5}
+  \;=\; \frac{2\ph}{\sqrt5}-\frac{\psi^{4m}}{\sqrt5} ,
+\]
+the second form because $4m$ is even and $\psi=-\ph^{-1}$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:q-formula}, $q_{2m}=2\ph G_{2m}+\ph^{-4m}$.  By
+Theorem~\ref{thm:exact-error} at $k=2m$ and Lemma~\ref{lem:L-value},
+\[
+  \frac{1}{\sqrt5}-G_{2m}
+  =\frac{1}{\ph^{4m+1}\bigl(1+\ph^{-2}\bigr)}
+  =\frac{1}{\ph^{4m}\sqrt5},
+\]
+because $\ph\bigl(1+\ph^{-2}\bigr)=\ph+\ph^{-1}=2\ph-1=\sqrt5$.  Hence
+$G_{2m}=1/\sqrt5-\ph^{-4m}/\sqrt5$, and
+\begin{align*}
+  q_{2m}
+   &= \frac{2\ph}{\sqrt5}-\frac{2\ph\,\ph^{-4m}}{\sqrt5}+\ph^{-4m}
+    = \frac{2\ph}{\sqrt5}+\ph^{-4m}\Bigl(1-\frac{2\ph}{\sqrt5}\Bigr)\\
+   &= \frac{2\ph}{\sqrt5}-\frac{\ph^{-4m}}{\sqrt5},
+\end{align*}
+since $1-2\ph/\sqrt5=(\sqrt5-2\ph)/\sqrt5=-1/\sqrt5$. \qedhere
+\end{proof}
+
+Fig.~\ref{fig:error} plots the bound against the truth.
+
+\begin{theorem}[two-sided bound]\label{thm:two-sided}
+For every $m\in\N$,
+\[
+  \Bigl\lvert\, q_{2m}-\frac{2\ph}{\sqrt5}\,\Bigr\rvert
+  \;=\; \frac{1}{\sqrt5\,\ph^{4m}}
+  \;\le\; \frac{1}{\ph^{4m}} .
+\]
+\end{theorem}
+
+\begin{proof}
+Immediate from Proposition~\ref{prop:q-closed} and $\sqrt5\ge1$.  The cruder
+bound $3\ph^{-4m}$ follows from the triangle inequality via
+Corollary~\ref{cor:L-bound}; the exact value is both stronger and simpler.
+\end{proof}
+
+\begin{corollary}[the limiting weight]\label{cor:weight}
+Writing $w_m=q_{2m}^{-3}$, we have
+\[
+  \Bigl\lvert q_{2m}-\frac{2\ph}{\sqrt5}\Bigr\rvert\le\frac{1}{\ph^{4m}}
+  \quad\Longrightarrow\quad
+  q_{2m}\longrightarrow\frac{2\ph}{\sqrt5},
+  \qquad
+  \text{weight}\;\longrightarrow\;
+  \Bigl(\frac{2\ph}{\sqrt5}\Bigr)^{-3}
+  =\frac{5\sqrt5}{8\ph^{3}} .
+\]
+\end{corollary}
+
+\begin{proof}
+The limit of $q_{2m}$ is immediate from Theorem~\ref{thm:two-sided}, and the
+limit of the weight follows by continuity of $x\mapsto x^{-3}$ off $x=0$.
+Directly,
+$\bigl(2\ph/\sqrt5\bigr)^{-3}=\bigl(\sqrt5/(2\ph)\bigr)^{3}
+=5\sqrt5/(8\ph^{3})$.
+\end{proof}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.60\textwidth]{../figs/error.pdf}
+\caption{The mass squared of the $2m$-th Fibonacci point against its limit: the
+dots are $|q_{2m}-2\ph/\sqrt5|$ computed at $60$ digits, the dashed line is the
+exact error $\ph^{-4m}/\sqrt5$ (Theorem~\ref{thm:two-sided}), the dotted line the
+bound $\ph^{-4m}$.}
+\label{fig:error}
+\end{figure}
+
+\section{The rapidity spacing}\label{sec:spacing}
+
+\begin{theorem}[exact rapidity]\label{thm:Efib}
+For every $k\in\N$,
+\[
+  \bigl(F_{k+1}+\ph F_k\bigr)(-1)^{k}\ph^{k}
+  \;=\;(-1)^{k}\,2\,\ph^{k+1}F_k+1 .
+\]
+\end{theorem}
+
+\begin{proof}
+From (1), $F_{k+1}=\ph F_k+(-1)^{k}\ph^{-k}$, hence
+$F_{k+1}+\ph F_k=2\ph F_k+(-1)^{k}\ph^{-k}$.  Multiplying by $(-1)^{k}\ph^{k}$,
+\[
+  (-1)^{k}\ph^{k}\bigl(2\ph F_k+(-1)^{k}\ph^{-k}\bigr)
+  =(-1)^{k}\,2\,\ph^{k+1}F_k+(-1)^{2k}
+  =(-1)^{k}\,2\,\ph^{k+1}F_k+1 . \qedhere
+\]
+\end{proof}
+
+\begin{corollary}\label{cor:E-even}
+For even $k=2m$ this reads
+\[
+  e^{2\eta_m}\;=\;E_m\;=\;2\,\ph^{2m+1}F_{2m}+1\;\ge\;1 ,
+\]
+with equality exactly at $m=0$; so $\eta_m$ is real, $\eta_m\ge0$, and
+$\eta_m>0$ for $m\ge1$.  Inserting
+$F_{2m}=\ph^{2m}G_{2m}$ and the exact error of Theorem~\ref{thm:exact-error}
+gives the Fibonacci-free form
+\[
+  E_m\;=\;\frac{2\ph^{4m+1}-1}{\sqrt5},
+\]
+which is the form used in the Lean proof of Theorem~\ref{thm:spacing}.
+\end{corollary}
+\begin{proof}
+Insert $k=2m$ into Theorem~\ref{thm:Efib}: $E_m=2\ph^{2m+1}F_{2m}+1$ with $F_{2m}>0$ for $m\ge1$ and
+$F_0=0$, so $E_m\ge1$ with equality exactly at $m=0$. Since $e^{2\eta_m}=E_m$ and $E_m\ge1$, $\eta_m$ is
+real and non-negative, and strictly positive for $m\ge1$.
+\end{proof}
+
+Fig.~\ref{fig:spacing} shows the convergence.
+
+\begin{theorem}[spacing]\label{thm:spacing}
+With $E_m=2\ph^{2m+1}F_{2m}+1$ and $e^{2\eta_m}=E_m$,
+\[
+  \frac{E_{m+1}}{E_m}\longrightarrow\ph^{4},
+  \qquad\text{hence}\qquad
+  \eta_{m+1}-\eta_m\longrightarrow 2\log\ph .
+\]
+\end{theorem}
+
+\begin{proof}
+Dividing numerator and denominator by $\ph^{2m+1}F_{2m}$,
+\[
+  \frac{E_{m+1}}{E_m}
+  =\frac{2\ph^{2m+3}F_{2m+2}+1}{2\ph^{2m+1}F_{2m}+1}
+  =\frac{2\ph^{2}\dfrac{F_{2m+2}}{F_{2m}}
+          +\dfrac{1}{\ph^{2m+1}F_{2m}}}
+         {2+\dfrac{1}{\ph^{2m+1}F_{2m}}} .
+\]
+By Corollary~\ref{cor:even-ratio} the first quotient tends to $\ph^{2}$, and by
+Corollary~\ref{cor:fib-tendsto} the term $1/(\ph^{2m+1}F_{2m})$ tends to $0$.
+Hence
+\[
+  \frac{E_{m+1}}{E_m}\longrightarrow
+  \frac{2\ph^{2}\cdot\ph^{2}+0}{2+0}=\ph^{4}.
+\]
+Finally $2(\eta_{m+1}-\eta_m)=\log E_{m+1}-\log E_m=\log(E_{m+1}/E_m)\to\log\ph^{4}=4\log\ph$,
+so $\eta_{m+1}-\eta_m\to2\log\ph$.
+\end{proof}
+
+\begin{remark}[density]
+The spacing of consecutive chamber points in rapidity \emph{tends} to
+$2\log\ph$ (Theorem~\ref{thm:spacing}); it is $1.1242\ldots$ at $m=0$ and decreases
+monotonically to $0.9624\ldots$, so the asymptotic density of near-null chamber points
+per unit rapidity is $1/(2\log\ph)$. That density is not $a_\eta$ up to a factor of $2$:
+with $\Sigma_*=\tfrac{5\sqrt5}{8\ph^{3}}\zeta(3)L(3,\chi_5)=0.3390035\ldots$ one has
+$a_\eta=\dfrac{2}{2\log\ph}\,\Sigma_*$, the $2$ being the two signs of $n_0$ and
+$\Sigma_*$, not $2$, the remaining factor.
+\end{remark}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.60\textwidth]{../figs/spacing.pdf}
+\caption{The rapidity spacing of consecutive chamber points tends to
+$2\log\ph=0.9624236\ldots$ (Theorem~\ref{thm:spacing}); the error decays like
+$\ph^{-4m}$, i.e.\ like $\ph^{-2k}$ with $k=2m$.}
+\label{fig:spacing}
+\end{figure}
+
+\section{The amplitude coefficient}\label{sec:amp}
+
+Section~\ref{sec:spacing} gives the density of chamber points in rapidity. What
+remains is the coefficient itself.  An earlier version of this analysis could bound
+it only from below and attributed the missing upper bound to the equidistribution
+of $\{n\ph\}$; that attribution was wrong.  For a quadratic irrational the
+renormalisation is exact, and the amplitude is a closed-form orbit sum --- a Dirichlet
+$L$-value whenever the class characters of the relevant order are genus characters, which is
+the case at every quadratic ratio computed in this paper.
+
+\begin{theorem}[amplitude]\label{thm:amplitude}
+Let $\mathcal C=\{n_4>\ph|n_0|\}$ be the chamber and $q(n_0,n_4)=n_4^2-\ph^2n_0^2$.
+Then
+\begin{align*}
+  a_\eta&:=2\lim_{T\to\infty}\frac1T\sum_{\substack{(n_0,n_4)\in\mathcal C\\ 0<\eta<T}}q^{-3}
+  =\frac{5\sqrt5}{8\ph^3\log\ph}\,\zeta(3)L(3,\chi_5)\\
+  &=\frac{5\sqrt5}{8\ph^3\log\ph}\,\zeta_{\mathbb Q(\sqrt5)}(3)
+  =0.7044788044263496\ldots,
+\end{align*}
+where $\chi_5$ is the character of conductor~$5$ and the factor $2$ counts the two signs of $n_0$:
+the one-cone sum below has limit $a_\eta/2$. More precisely, for the one-cone sum
+\[
+  \Phi(T)=\sum_{q\ge1}\ \sum_{\substack{p>\ph q\\ \eta(p,q)<T}}
+  \bigl(p^2-\ph^2q^2\bigr)^{-3},
+  \qquad \eta(p,q)=\operatorname{artanh}\frac{\ph q}{p},
+\]
+one has, with $\Sigma_*=\tfrac{5\sqrt5}{8\ph^{3}}\zeta(3)L(3,\chi_5)=0.33900353119\ldots$,
+\[
+  \Bigl|\Phi(T)-\frac{T}{2\log\ph}\Sigma_*\Bigr|\le0.42\quad(T\ge1.1242),
+  \qquad\text{hence}\qquad
+  S(k)=\zeta(6)+a_\eta\operatorname{artanh}\frac{\ph}{k}+O(1)
+\]
+on the cone $n_4>k|n_0|$, the $O(1)$ bounded by $1.6$ for all $k>\ph$. (The two constants
+$0.42$ and $1.6$ come from the exact evaluation of $\Phi$ in Appendix~\ref{app:num}, not from a
+constant extracted from the proof, which yields $O(1)$ without one.)
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (rays).}  Every point of the chamber with $n_0>0$ is $m(q,p)$ with
+$m\ge1$, $\gcd(p,q)=1$, $p>\ph q$; along the ray $q$ scales by $m^2$ and $\eta$ is
+unchanged, so summing over all points costs a factor $\zeta(6)=\sum_m m^{-6}$.
+The chamber $n_0<0$ is the mirror image $(p,q)\mapsto(p,-q)$, which preserves $q$
+and $\eta$, and the axis $n_0=0$ contributes
+$\sum_{n_4\ge1}n_4^{-6}=\zeta(6)$.  Since $\eta(p,q)<\operatorname{artanh}(\ph/k)
+\iff p>kq$, this gives $S(k)=\zeta(6)+2\Phi(\operatorname{artanh}(\ph/k))$.
+
+\emph{Step 2 (renormalisation).}  Let $M=\begin{pmatrix}2&1\\1&1\end{pmatrix}$ act
+by $M(p,q)=(2p+q,\,p+q)$ and put $\mathcal D=\{q\ge1,\ p\ge2q\}$.  Then
+\[
+  \mathcal C=\bigsqcup_{k\ge0}M^k(\mathcal D). \tag{12.1}
+\]
+Indeed $M\in SL_2(\mathbb Z)$ is a bijection of $\mathbb Z^2$, and
+$(P,R)=M(p,q)$ satisfies $P-\ph R=(p-\ph q)/\ph^2$, so $M$ maps $\mathcal C$ into
+itself; moreover $P\le2R-1\iff q\ge1$, so $M(\mathcal C)$ is exactly
+$\{\ph R<P\le2R-1\}=\mathcal C\setminus\mathcal D$.  Iterating $M^{-1}$ sends
+$q\mapsto2q-p<\ph^{-2}q$, so the process reaches $\mathcal D$ in at most
+$\log_{\ph^2}q$ steps.
+
+\emph{Step 3 (orbit law and counting).}  For $d=(p,q)\in\mathcal D$ put
+$x=p-\ph q$, $z=(p+\ph q)/(p-\ph q)$ and $N=p^2-pq-q^2$.  Writing
+$(p_k,q_k)=M^kd$, $x_k=p_k-\ph q_k$, $z_k=e^{2\eta_k}$, one has
+\[
+  x_k=x\ph^{-2k},\qquad
+  z_k+\frac1{\sqrt5}=\ph^{4k}\Bigl(z+\frac1{\sqrt5}\Bigr),\qquad
+  Q_k=x^2\Bigl(z+\frac1{\sqrt5}\bigl(1-\ph^{-4k}\bigr)\Bigr), \tag{12.2}
+\]
+the last because $Q_k=x_k^2z_k$.  Hence $Q_k\uparrow Q_\infty=x^2(z+1/\sqrt5)$,
+and since $N=x(p+\ph q-q)=x(p+q/\ph)$ one checks
+\[
+  Q_\infty=\frac{2\ph}{\sqrt5}\,N . \tag{12.3}
+\]
+By (12.2) the set $\{k:\eta_k<T\}$ is an initial segment, and because
+$1<z\le(2+\ph)/(2-\ph)$ for $d\in\mathcal D$,
+\[
+  \#\{k\ge0:\eta_k<T\}=\frac{T}{2\log\ph}+O(1) \tag{12.4}
+\]
+uniformly in $d$ (the error is at most $1.193$).
+
+\emph{Step 4 (summation).}  By (12.1)--(12.4), and since
+$|Q_k^{-3}-Q_\infty^{-3}|\le3(Q_\infty-Q_k)Q_k^{-4}$ is summable over $k$ and over
+$d$ with a bounded total,
+\[
+  \Phi(T)=\frac{T}{2\log\ph}\sum_{d\in\mathcal D}\frac{1}{Q_\infty(d)^3}+O(1)
+  =\frac{T}{2\log\ph}\Bigl(\frac{2\ph}{\sqrt5}\Bigr)^{-3}
+   \sum_{d\in\mathcal D}\frac1{N(d)^3}+O(1). \tag{12.5}
+\]
+
+\emph{Step 5 (arithmetic).}  For every $N\ge1$,
+\[
+  \#\{d\in\mathcal D:\ N(d)=N\}=\sum_{e\mid N}\chi_5(e). \tag{12.6}
+\]
+Here $d\mapsto p-q\ph$ identifies $\mathbb Z^2$ with $\mathbb Z[\ph]=\mathcal O_K$,
+$K=\mathbb Q(\sqrt5)$, and $N$ with the norm; $\mathcal D$ is a fundamental domain
+for the unit group $\langle\ph^2\rangle$ on the cone (Step 2), so the left side
+counts elements of norm $N$ up to units, i.e.\ ideals of norm $N$.  Since $K$ has
+class number $1$ and discriminant $5$, that count is $\sum_{e\mid N}\chi_5(e)$.
+Summing (12.6) against $N^{-3}$,
+\[
+  \sum_{d\in\mathcal D}\frac1{N(d)^3}
+  =\sum_{N\ge1}\frac{1}{N^3}\sum_{e\mid N}\chi_5(e)=\zeta(3)L(3,\chi_5). \tag{12.7}
+\]
+Combining (12.5) and (12.7) and the factor $2$ of Step 1,
+\[
+  a_\eta=\frac{2}{2\log\ph}\Bigl(\frac{2\ph}{\sqrt5}\Bigr)^{-3}\zeta(3)L(3,\chi_5)
+  =\frac{5\sqrt5}{8\ph^3\log\ph}\,\zeta(3)L(3,\chi_5). \qedhere
+\]
+\end{proof}
+
+\begin{remark}[numerical value and checks]\label{rem:ampnum}
+One computes
+\[
+  \zeta(3)L(3,\chi_5)=1.20205690315959\ldots\times0.85482476664854\ldots
+  =1.02754801174167\ldots,
+\]
+hence $a_\eta=0.7044788044263496\ldots$.  Two checks: the stratum $p=2q$ of
+$\mathcal D$ has $N=q^2$ and contributes
+$\zeta(6)(2\ph/\sqrt5)^{-3}/\log\ph=0.6974823714\ldots$, which is the lower bound
+obtained from the Fibonacci family alone, so the identity says that the whole
+amplitude exceeds that family by exactly the factor
+$\zeta(3)L(3,\chi_5)/\zeta(6)=1.010031\ldots$; and the same argument at
+$r=\sqrt2$, where the unit group replaces the contracting renormalisation and the
+weight is exactly invariant, reproduces the known
+$A/\log(1+\sqrt2)=1.15202784/0.8813736=1.307082$.
+\end{remark}
+
+\begin{remark}[what is genuinely used]\label{rem:noorbits}
+The weight $q$ is \emph{not} preserved by $M$: the integer automorphs of
+$x^2-\ph^2y^2$ are only $\pm I$ and $\pm\operatorname{diag}(1,-1)$, so there are no
+exact-$q$ orbits, and $T(n_0,n_4)=(n_4+n_0,n_0)$ does not scale $q$ by a constant.
+What survives is that $q$ \emph{converges} geometrically along the $M$-orbits,
+to $(2\ph/\sqrt5)N$, so the drift is summable and only shifts the $O(1)$ term.
+This is why the amplitude is computable at a quadratic irrational and why the
+Weyl input is unnecessary; for a general badly approximable $r$ no such integral
+substitution exists, and the limit can fail outright; \S\ref{sec:exists} says exactly how
+far the general case is from the quadratic one.
+\end{remark}
+
+\subsection{The exact identity for \texorpdfstring{$r=\sqrt m$}{r = sqrt m}}
+
+When $r^{2}=m$ is an integer the renormalisation is exact at every $T$, not only
+asymptotically. Let $\varepsilon=u+v\sqrt m$ be the least solution of
+$u^{2}-mv^{2}=1$ and $\Delta=\log\varepsilon$. The map
+\[
+  \sigma(p,q)=(up+mvq,\ vp+uq)\in SL_2(\mathbb Z)
+\]
+preserves $N=p^{2}-mq^{2}$, sends $p-rq\mapsto\varepsilon^{-1}(p-rq)$ and
+$p+rq\mapsto\varepsilon(p+rq)$, and hence shifts $\eta$ by exactly $\Delta$; it maps
+the chamber $\{q\ge1,\ p>rq\}$ into itself. Call $\rho$ \emph{reduced} if
+$\sigma^{-1}\rho$ is not in the chamber, i.e.\ if $p/q\ge u/v$; the reduced pairs are
+exactly the orbit representatives, and a reduced pair has $N_\rho\ge q^{2}/v^{2}$ and
+$\eta_\rho\le\Delta$.
+
+\begin{theorem}[exact identity, and the second-order term]\label{thm:exact}
+For $r=\sqrt m$ and $T>0$,
+\begin{equation}\label{eq:exact}
+  \Phi_{\sqrt m}(T)=2\zeta(6)\sum_{\rho}\frac{1}{N_\rho^{3}}
+  \max\Bigl(0,\Bigl\lceil\frac{T-\eta_\rho}{\Delta}\Bigr\rceil\Bigr),
+\end{equation}
+the sum over reduced primitive pairs. (The axis $n_0=0$ carries $\eta=0$ and is excluded by
+$0<\eta<T$; a sum without the rapidity cutoff, such as $S(k)$, carries it as an extra
+$\zeta(6)$, which is why the factor $2\zeta(6)$ appears in the display below.) Put
+$S_0=\sum_\rho N_\rho^{-3}$, $S_1=\sum_\rho N_\rho^{-3}\eta_\rho$,
+$\theta_\rho=\eta_\rho/\Delta\in(0,1]$ and
+$\Psi(\tau)=\sum_\rho N_\rho^{-3}\{\tau-\theta_\rho\}$. Then for $T\ge\Delta$ and
+$T$ off the jump set $\{\eta_\rho+k\Delta\}$,
+\begin{equation}\label{eq:second}
+  \Phi_{\sqrt m}(T)=a_\eta(\sqrt m)\,T+c-2\zeta(6)\,\Psi\Bigl(\frac{T}{\Delta}\Bigr),
+  \qquad
+  a_\eta=\frac{2\zeta(6)}{\Delta}S_0,\quad
+  c=2\zeta(6)\Bigl(S_0-\frac{S_1}{\Delta}\Bigr),
+\end{equation}
+$a_\eta$ being the value of Theorem~\ref{thm:amplitude}. So $R(T)=\Phi_{\sqrt m}(T)-a_\eta T$
+is periodic of period $\Delta$ (a staircase with a downward jump
+$2\zeta(6)N_\rho^{-3}$ at $T\equiv\eta_\rho$), it has \emph{no} limit, and
+\begin{equation}\label{eq:osc}
+  \limsup_{T}R-\liminf_{T}R=2\zeta(6),
+\end{equation}
+exactly. The mechanism is the orbit of $(u,v)$: it has $N_\rho=1$ and rapidity exactly
+$\Delta$, so $\theta_\rho=1$ and that orbit alone supplies a downward jump of the full size
+$N_\rho^{-3}=1$, which is the largest available; since $\Psi$ rises with slope $S_0$ between
+jumps and drops by $N_\rho^{-3}$, its oscillation is
+$\max_\rho[S_0\theta_\rho+\sum_{\theta'\ge\theta_\rho}N'^{-3}]
+-\min_\rho[S_0\theta_\rho+\sum_{\theta'>\theta_\rho}N'^{-3}]$, which equals $1$ for every
+$\sqrt m$ tested ($m\le10$) with a margin $2.9\times10^{-4}$ to the runner-up. So the $O(1)$ of
+Theorem~\ref{thm:allquad} oscillates over a band of width exactly $2\zeta(6)=2.0346861\ldots$,
+independent of $m$. At a general quadratic ratio the same argument gives $2\zeta(6)w_{\mathcal O}$
+for the dominant orbit, i.e.\ $2\zeta(6)\bigl(\frac{r-r'}{2r}\bigr)^{3}$ when it is the one of
+invariant $1$: numerically $0.6713$ at $\ph$, against $0.6696$ measured.
+\end{theorem}
+
+\begin{proof}
+Every pair of the chamber is $\sigma^k\rho$ with $k\ge0$ and $\rho$ reduced, exactly
+once (descend by $\sigma^{-1}$: the $q$-coordinate becomes $uq-vp<q$), and the $k$-th
+point has $\eta=\eta_\rho+k\Delta$ and weight $N_\rho^{-3}$. Hence the number of its
+points below $T$ is $\max(0,\lceil(T-\eta_\rho)/\Delta\rceil)$, and summing over the
+orbits is legitimate because $\sum_\rho N_\rho^{-3}\le v\zeta(5/2)$: a reduced pair of
+norm $n$ has $q\le v\sqrt n$ and at most one $p$ per $q$. This gives \eqref{eq:exact}.
+For $T\ge\Delta\ge\eta_\rho$ write $\lceil x\rceil=x+1-\{x\}$ with
+$x=(T-\eta_\rho)/\Delta$; inserting into \eqref{eq:exact} gives \eqref{eq:second},
+the series converging absolutely. Finally $\Psi$ is $1$-periodic with a downward jump
+$N_\rho^{-3}$ at $\tau\equiv\theta_\rho$, so
+$\max_\rho N_\rho^{-3}\le\operatorname{osc}\Psi\le S_0$, which is \eqref{eq:osc}.
+\end{proof}
+
+\noindent
+So the $O(1)$ of \S\ref{sec:amp} is not a constant: it is a sawtooth, and \eqref{eq:second}
+is its exact form. The harmonics of $\Psi$ are $\sum_\rho N_\rho^{-3}e^{-2\pi ik\theta_\rho}$,
+twists of the orbit sum by a continuous character, so the second-order term --- unlike
+the slope --- is not a Dirichlet $L$-value. The orbit sums themselves are: at $D=2$
+one has $\zeta(6)\sum_\rho N_\rho^{-3}=\zeta(3)L(3,\chi_8)=1.1520278413\ldots$, hence
+\[
+  a_\eta(\sqrt2)=\frac{2\zeta(3)L(3,\chi_8)}{\log(3+2\sqrt2)}=1.3070823294767\ldots,
+\]
+the analogue of the golden-ratio value $\zeta(3)L(3,\chi_5)$; at $D=3$,
+$\zeta(6)\sum_\rho N_\rho^{-3}=\frac12[\zeta(3)L(3,\chi_{12})+\beta(3)L(3,\chi_{-3})]$.
+The factor $\zeta(6)$ here is the ray multiplicity: it converts the primitive-orbit sum into the
+sum over all pairs, which at $D=2$ --- where the two signs coincide --- is the ideal sum
+$\zeta_K(3)=\zeta(3)L(3,\chi_8)$. At $D=3$ the two signs do not coincide, and the combination of
+$L$-values displayed here is the multiplicity times the \emph{chamber} sum $P^+$ alone; the ideal
+sum there is $\zeta(6)(P^++P^-)=\zeta_K(3)$, as in Appendix~\ref{app:values}.
+
+\subsection{Every quadratic irrational}\label{sec:allquad}
+
+Theorem~\ref{thm:amplitude} used the golden ratio twice: the cone is a disjoint union of
+$M^k\mathcal D$, and the weight has a limit along the $M$-orbits. Neither step is about
+$\ph$. What both need is a unit, and every real quadratic order has one.
+
+Let $r>1$ be a real quadratic irrational with conjugate $r'$, and suppose that $r\in\mathbb Z[r]$
+with $r+r',rr'\in\mathbb Z$, so that
+\begin{equation}\label{eq:Qquad}
+  Q(p,q)=p^2-(r+r')pq+rr'q^2=(p-rq)(p-r'q)\in\mathbb Z
+  \qquad(p,q\in\mathbb Z).
+\end{equation}
+This holds for every $r=\sqrt D$ and every metallic mean $[a;a,a,\dots]$; if
+$r\notin\mathbb Z[r]$ one replaces $\mathbb Z[r]$ by the order it generates and $Q$ by a
+positive rational multiple, which changes neither the orbits nor the constant below. Let
+$\varepsilon=d+c\,r>1$ ($c,d\in\mathbb Z$) be the fundamental totally positive unit of
+$\mathbb Z[r]$, and
+\begin{equation}\label{eq:Mgen}
+  M=\begin{pmatrix} d+c(r+r') & -c\,rr'\\ c & d\end{pmatrix}\in SL_2(\mathbb Z),
+  \qquad M(r,1)=\varepsilon\,(r,1),
+\end{equation}
+which generates $\{g\in SL_2(\mathbb Z):\ Q\circ g=Q\}$ up to sign, that group being
+$\pm\langle M\rangle$ since $-I$ preserves $Q$.
+
+\begin{theorem}[amplitude at a quadratic irrational]\label{thm:allquad}
+The group $\Gamma=\langle M\rangle$ acts freely on the primitive pairs $(p,q)$ with
+$p>rq$, $q\ge1$, and each orbit meets that set in a ray $\{k\ge k_0\}$. $Q$ is constant on
+each orbit $\mathcal O$, $m_{\mathcal O}:=Q|_{\mathcal O}\in\mathbb Z_{>0}$, and with
+$\eta_{\mathcal O}$ the rapidity of any point of $\mathcal O$, each $\mathcal O$ counted
+\emph{once}, through the ray $\{k\ge k_0\}$ in which it meets the chamber,
+\begin{equation}\label{eq:allquad}
+  a_\eta(r)=\frac{2\zeta(6)}{\log\varepsilon}
+  \Bigl(\frac{r-r'}{2r}\Bigr)^{3}\sum_{\mathcal O}\frac1{m_{\mathcal O}^3},
+  \qquad
+  \Phi_r(T)=a_\eta(r)\,T+O(1).
+\end{equation}
+If $r'=-r$, so that $r^2\in\mathbb Q$, the orbit identity is exact at every $s$:
+\begin{equation}\label{eq:allquad-exact}
+  Z_r(s)=2\zeta(6)\sum_{\mathcal O}\frac{e^{-s\eta_{\mathcal O}}}{m_{\mathcal O}^3}\,
+  \frac{1}{1-e^{-s\log\varepsilon}},
+\end{equation}
+so $\mathcal L_r=Z_r/s$ has poles exactly at $s\in\frac{2\pi
+i}{\log\varepsilon}\mathbb Z$, and \eqref{eq:allquad} is the residue at $s=0$.
+\end{theorem}
+
+\begin{proof}
+\emph{(a) Along an orbit.} $Q$ vanishes exactly on the lines $p=rq$ and $p=r'q$, so $M$
+permutes them, and by \eqref{eq:Mgen} the line $p=rq$ is the expanding one: with
+$(p_k,q_k)=M^k(p_0,q_0)$ and $u_k=p_k-rq_k$, $v_k=p_k+rq_k$ one has
+$u_k=\varepsilon^{-k}u_0$, $q_k=E\varepsilon^{k}+O(\varepsilon^{-k})$ with $E>0$, hence
+$q_k\to\infty$ and
+\[
+  u_kq_k\longrightarrow\frac{m_{\mathcal O}}{r-r'},\qquad
+  \frac{v_k}{q_k}\longrightarrow2r,\qquad
+  u_kv_k\longrightarrow\frac{2r\,m_{\mathcal O}}{r-r'} .
+\]
+Therefore $\eta_{k+1}-\eta_k=\log\varepsilon+O(\varepsilon^{-2k})$, the weights
+$W(p_k,q_k)=(u_kv_k)^{-3}$ tend geometrically to
+$w_{\mathcal O}=\bigl(\frac{r-r'}{2rm_{\mathcal O}}\bigr)^{3}$, and
+$\#\{k\ge0:\eta_k<T\}=\frac{T}{\log\varepsilon}+O(1)$, so the orbit contributes
+$w_{\mathcal O}\frac{T}{\log\varepsilon}+O(w_{\mathcal O})$.
+
+\emph{(b) The remainders sum.} Iterating $M^{-1}$ shows that every orbit contains an element
+with $1\le q\le C_r$, the bound depending on $r$ only; at that element
+$u\le(r-r')^{-1}m_{\mathcal O}$ and $p=rq+u$, so the number of orbits with
+$m_{\mathcal O}\in[X,2X)$ is $O_r(X)$. Then
+$\sum_{\mathcal O}m_{\mathcal O}^{-3}\le C_r\sum_k2^{-2k}<\infty$, and the
+$O(w_{\mathcal O})$ remainders of (a) sum to $O(1)$.
+
+\emph{(c) Summation.} The primitive chamber pairs are the disjoint union of the orbits'
+rays, so summing (a) over $\mathcal O$ and multiplying by the ray multiplicity $2\zeta(6)$
+of the ray reduction gives \eqref{eq:allquad}.
+
+\emph{(d) The exact identity.} If $r'=-r$ then $v_k=p_k+rq_k$ and $u_kv_k=m_{\mathcal O}$
+identically, so $m_{\mathcal O}$ is preserved rather than approached and
+$\eta_{k+1}-\eta_k=\log\varepsilon$ exactly. Since
+$(p-rq)^{\frac s2-3}(p+rq)^{-\frac s2-3}=m_{\mathcal O}^{-3}e^{-s\eta}$, the orbit's
+contribution to $Z_r(s)$ is a geometric series of ratio $e^{-s\log\varepsilon}$, which is
+\eqref{eq:allquad-exact}.
+\end{proof}
+
+\begin{remark}[the orbit convention, and what it is not]\label{rem:orbitconv}
+The sum in \eqref{eq:allquad} runs over orbits of $\pm\langle M\rangle$, each orbit meeting the
+chamber $p>rq$, $q\ge1$ in a single ray and being counted once there; this is the convention of
+Appendix~\ref{app:values}, where the same object is written $P^+_D(3)$ for $r=\sqrt D$. It is
+\emph{not} in general the ideal sum divided by $\zeta(6)$: at $D=2$ one has
+$\zeta(6)P^+_2(3)=\zeta(3)L(3,\chi_8)$, whereas for $D\equiv3\pmod4$ it is the \emph{pair}
+$P^+_D+P^-_D$ of chamber and wedge sums that equals $\zeta_K(3)$
+(Appendix~\ref{app:values}). The two conventions differ by exactly $2\zeta(6)$, so a formula
+quoted without its convention can be off by that factor; each of the two displayed forms of
+$a_\eta$ in this paper is therefore stated beside the sum it uses.
+\end{remark}
+
+\begin{remark}[the known values, and a check that is not circular]\label{rem:allquad}
+At $r=\ph$ one has $\varepsilon=\ph^2$, $\varepsilon=d+cr$ with $c=d=1$, and
+$\bigl(\frac{\ph-\psi}{2\ph}\bigr)^{3}=\frac{5\sqrt5}{8\ph^{3}}$; with $c=d=1$,
+$M=\begin{pmatrix}2&1\\1&1\end{pmatrix}$ is the renormalisation of \S\ref{sec:amp}, and
+\eqref{eq:allquad} is Theorem~\ref{thm:amplitude} once one inserts
+$\zeta(6)\sum_{\mathcal O}m_{\mathcal O}^{-3}=\zeta(3)L(3,\chi_5)=1.0275480\ldots$, i.e.
+$\sum_{\mathcal O}m_{\mathcal O}^{-3}=1.0100309\ldots$. That number does not have to be
+inferred from Appendix~\ref{app:values}: at $\ph$ the orbit sum can be enumerated directly.
+Since $M^{-1}$ leaves the chamber exactly when $p/q\ge2$, the set
+$\{p\ge2q,\ q\ge1,\ \gcd(p,q)=1\}$ contains exactly one point of each orbit --- the first
+point of its ray --- and with $p=2q+t$ the invariant reads $m=q^{2}+3qt+t^{2}$, so
+\begin{equation}\label{eq:phisum}
+  \sum_{\mathcal O}\frac{1}{m_{\mathcal O}^{3}}
+  =\sum_{q\ge1}\ \sum_{\substack{t\ge0\\ \gcd(t,q)=1}}
+  \frac{1}{(q^{2}+3qt+t^{2})^{3}}
+  =1.010030981817790\ldots,
+\end{equation}
+the double sum converging like $q^{-4}$: since $q^{2}+3qt+t^{2}\ge q^{2}+t^{2}$ for $t\ge0$,
+the tails are $\sum_{q>Q}\sum_{t}\le\frac{3\pi}{32}Q^{-4}$ and
+$\sum_{q\le Q}\sum_{t>Q}\le\frac15Q^{-4}$, below $4\times10^{-18}$ at $Q=20000$
+($2.4\times10^{8}$ terms). Hence
+$\zeta(6)\sum_{\mathcal O}m_{\mathcal O}^{-3}=1.027548011741670$ against
+$\zeta(3)L(3,\chi_5)=1.0275480117416705$, a difference of $1.2\times10^{-16}$. This is a
+numerical check and not a certificate --- the truncated sum is accumulated in extended
+precision, so the agreement measures truncation and rounding rather than proving
+\eqref{eq:allquad} --- but it tests what a wrong constant would break: the prefactor of
+\eqref{eq:allquad} at a ratio that is neither $\sqrt D$ nor a renormalisation of one, and
+the $\zeta(6)$ inside it. At $r=\sqrt D$ one has $r'=-r$, the
+factor $\bigl(\frac{r-r'}{2r}\bigr)^{3}=1$, and \eqref{eq:allquad} is the formula of
+Appendix~\ref{app:values}, whose thirty entries come from the orbit sum and are
+certified in Appendix~\ref{app:values}.
+
+The nontrivial check is a quadratic irrational that generates the same order as one already
+computed, since then $m_{\mathcal O}$ and $\varepsilon$ are the same and only the geometric
+factor changes. The two ratios $r=\sqrt2$ and $r=1+\sqrt2$ generate the same order,
+$\mathbb Z[\sqrt2]$, with the same unit $\varepsilon=3+2\sqrt2$. The first gives
+$2\zeta(6)\cdot1.1323887529/\log(3+2\sqrt2)=1.3070823$, the second
+\begin{equation}\label{eq:cnt1}
+  \frac{2\zeta(6)}{\log(3+2\sqrt2)}
+  \Bigl(\frac{2\sqrt2}{2+2\sqrt2}\Bigr)^{3}\cdot1.1323887529=0.2627368 ,
+\end{equation}
+and direct summation of the chamber at $r=1+\sqrt2$ gives $0.262744\pm2\times10^{-5}$.
+Two different ratios, one order, one orbit sum: \eqref{eq:allquad} predicts both.
+\end{remark}
+
+\begin{remark}[the metallic means]\label{rem:metallic}
+For $r_a=[a;a,a,\dots]=\frac{a+\sqrt{a^2+4}}{2}$ the unit is $\varepsilon=r_a^2$, so
+\eqref{eq:allquad} reads
+\[
+  a_\eta(r_a)=\frac{\zeta(6)}{\log r_a}
+  \Bigl(\frac{r_a-r_a'}{2r_a}\Bigr)^{3}\Sigma_a,
+  \qquad
+  \Sigma_a=\sum_{\mathcal O}\frac1{m_{\mathcal O}^3},
+\]
+with $\Sigma_a$ an orbit sum in the order $\mathbb Z[\sqrt{a^2+4}]$. No single
+Dirichlet $L$-value serves all $a$: $\Sigma_a$ is an arithmetic invariant of the order
+$\mathbb Z[\sqrt{a^2+4}]$, which is $\mathbb Z[\sqrt2]$ for $a=2$
+(so $\Sigma_2=\Sigma_{\sqrt2}=1.13238875\ldots$, the check of Remark~\ref{rem:allquad}) but
+an order of a different discriminant for every other $a$ --- for even $a$ it is
+$\mathbb Z[\sqrt{a^2+4}]$, of discriminant $4(a^2+4)$, and for odd $a$ it is
+$\mathbb Z[(1+\sqrt{a^2+4})/2]$, of discriminant $a^2+4$. What \eqref{eq:allquad} gives is
+the reduction of the amplitude at the metallic means to that invariant, and a closed form
+in Dirichlet $L$-values exactly when every class character of the order is a genus
+character, i.e.\ when the class group has exponent $\le2$ (then
+$\zeta_{\mathbb Z[\sqrt{a^2+4}]}(3)=\sum_\chi L(3,\chi)$ over the class characters, each of
+which is a Dirichlet character). For $a=1$ and $a=2$ the class number is $1$ and
+\eqref{eq:allquad} is Theorem~\ref{thm:amplitude} and Appendix~\ref{app:values} at $D=2$;
+when the exponent exceeds $2$ the class characters are no longer Dirichlet characters and
+the orbit sum is an Artin $L$-value instead.
+\end{remark}
+
+\section{When the amplitude exists}\label{sec:exists}
+
+The amplitude exists at every quadratic irrational $r>1$ (Theorem~\ref{thm:allquad}) and is
+$+\infty$ for almost every $r$ (the digits of the Gauss map have $\mathbb E[a^3]=\infty$).
+Between those two extremes the question --- for which $r$ does $\lim_T\Phi_r(T)/T$ exist ---
+has a clean answer as an analytic statement, and none in terms of the continued fraction
+digits alone. This section says exactly what is and is not known; it is the honest boundary
+of the theorem of \S\ref{sec:amp}.
+
+\begin{theorem}[the amplitude is a residue at $s=0$]\label{thm:abel}
+For irrational $r>1$ and $s>0$ let
+\[
+  \mathcal L_r(s):=\int_0^\infty\Phi_r(T)e^{-sT}\,dT=\frac{Z_r(s)}{s},
+  \qquad
+  Z_r(s)=2\zeta(6)\!\!\sum_{\substack{p>rq\\ \gcd(p,q)=1}}\!\!
+  (p-rq)^{\frac s2-3}(p+rq)^{-\frac s2-3},
+\]
+the identity holding also with both sides $+\infty$ (which can happen for
+Liouville-type $r$). Then for every $A\in[0,\infty]$,
+\[
+  a_\eta(r)\ \text{exists and equals}\ A
+  \quad\Longleftrightarrow\quad
+  \lim_{s\to0^+}s\,Z_r(s)=A .
+\]
+\end{theorem}
+
+\begin{proof}
+Since $e^{-s\eta(p,q)}=\bigl(\frac{p-rq}{p+rq}\bigr)^{s/2}$ and
+$W=(p^2-r^2q^2)^{-3}$, summing the Stieltjes measure $d\Phi_r$ term by term (monotone
+convergence) gives $\mathcal L_r(s)=Z_r(s)/s$. Monotonicity of $\Phi_r$ is the only
+Diophantine input: with $d\Phi_r\ge0$,
+$sZ_r(s)=s\int_0^\infty e^{-sT}d\Phi_r(T)$, and the two implications are the
+Hardy--Littlewood--Karamata Tauberian theorem and its elementary Abelian converse.
+\end{proof}
+
+\begin{proposition}[what a near-null truncation can and cannot do]\label{thm:ladder}
+Let $\mathcal S_C=\{(p,q):\ q\ge1,\ p>rq,\ q(p-rq)\le C\}$ be the near-null ladder --- the
+pairs, not only the primitive ones, because the ladder of Lemma~\ref{lem:onet} runs over all
+denominators $q$ and the ray multiplicity is already inside it --- and let
+$L_{\mathcal O}=m_{\mathcal O}/(r-r')$ be the limit of $q(p-rq)$ along a unit orbit
+$\mathcal O$ of a quadratic $r$. Then the Ces\`aro mean
+$\frac1T\sum_{\mathcal S_C,\eta<T}(p^2-r^2q^2)^{-3}$ converges for every $C$, but its limit is
+\[
+  \frac1{\Delta}\sum_{\mathcal O:\,L_{\mathcal O}\le C}w_{\mathcal O},
+  \qquad w_{\mathcal O}=\Bigl(\frac{r-r'}{2rm_{\mathcal O}}\Bigr)^{3},
+\]
+$\mathcal S_C$ is one-sided ($q\ge1$, $p>rq$), so this is half of the two-sided amplitude:
+the limit is $\tfrac12a_\eta(r)$, and it is \emph{strictly} less as soon as $C<\sup_{\mathcal O}L_{\mathcal O}$.
+So truncating to the near-null ladder does not compute the amplitude: the truncation is by
+$\xi_q=q(p-rq)$, but along an orbit $\xi$ \emph{increases} to $L_{\mathcal O}$
+($\xi_k=(m_{\mathcal O}-u_k^{2})/(r-r')$ with $u_k=p_k-rq_k=\varepsilon^{-k}u_0\downarrow0$), so
+for $C<L_{\mathcal O}$ all but finitely many points of the orbit are removed, and with them a
+full share $w_{\mathcal O}/\Delta$ of the slope. The
+truncation that is harmless is by norm, not by $\xi$, and the general statement with no
+truncation at all is Theorem~\ref{thm:abel}.
+\end{proposition}
+
+\begin{proof}
+Inserting the orbit parametrisation of Theorem~\ref{thm:allquad} (stated for $r=\sqrt m$ in
+Theorem~\ref{thm:exact} and extended to every quadratic $r>1$ in
+Theorem~\ref{thm:allquad}, with $m_{\mathcal O}$ and $\eta_{\mathcal O}$ as there): a point of
+$\mathcal S_C$ in $\mathcal O$ has $\eta=\eta_{\mathcal O}+k\Delta$ and weight tending to
+$w_{\mathcal O}$, and it is in $\mathcal S_C$ exactly when $\xi_k=q_k(p_k-rq_k)\le C$. Since
+$\xi_k\uparrow L_{\mathcal O}$ geometrically, that holds for all $k$ when $L_{\mathcal O}\le C$
+and for an initial segment $\{k<k_0\}$ when $L_{\mathcal O}>C$; in the first case the number of
+such $k$ with $\eta_k<T$ is $T/\Delta+O(1)$, in the second it is $O(1)$. Summing over orbits
+gives the limit; by Theorem~\ref{thm:allquad} it is $a_\eta$ only when every orbit is kept,
+since the orbits with $L_{\mathcal O}>C$ contribute $O(1)$ to $\Phi$ and hence nothing to the
+slope.
+\end{proof}
+
+\begin{remark}[how much is lost, at the two ratios computed here]\label{rem:deficit}
+At $r=\sqrt2$ an orbit has $w_{\mathcal O}=m_{\mathcal O}^{-3}$ and $L_{\mathcal O}=m_{\mathcal O}/(2\sqrt2)$,
+so $C=1$ keeps exactly the orbits of invariants $1$ and $2$: $1+\tfrac18=1.125$ out of
+$\zeta(6)\cdot1.1323888\ldots=1.1520278\ldots$, i.e. $2.35\%$ of the amplitude, and no choice
+of $T$ recovers it. At $r=\ph$ one has $L_{\mathcal O}=m_{\mathcal O}/\sqrt5$ with
+$m_{\mathcal O}=p^2-pq-q^2$, whose smallest values are $1,5,11,\ldots$, so $C=1$ keeps the
+Fibonacci orbit alone: $1$ out of $\zeta(3)L(3,\chi_5)=1.0275480\ldots$, i.e. $2.68\%$. The
+live orbits differ in the two cases --- two of them at $\sqrt2$, one at $\ph$ --- and the
+losses differ accordingly.
+
+Note that this is not the same as the comparison of Remark~\ref{rem:ampnum}. There the family
+of the single primitive orbit $(2,1)$ *together with all its ray multiples* was compared with
+the whole amplitude, giving the factor $1.010031$; the ladder at $C=1$ also cuts the
+multiples, since $(4,2),(6,3),\dots$ are orbits of their own with larger invariants
+$4,9,\dots$ and larger $L_{\mathcal O}$, and that extra loss is what turns $0.99\%$ into
+$2.68\%$.
+\end{remark}
+
+\begin{remark}[what a digit criterion would have to do]\label{rem:criterion}
+Proposition~\ref{thm:ladder} shows that the near-null ladder is not by itself the answer, and
+even its untruncated form is not a digit criterion: the weight at a point depends on the whole
+continued fraction tail. Three facts delimit how far one can go.
+\begin{enumerate}\itemsep2pt
+\item \emph{The clock.} Put
+$N(T)=\max\{n\ge0:\ a_{n+1}q_n^2\le e^{2T}/r\}$, the last index whose convergent has
+entered the rapidity window. This level is determined exactly by
+$X_n=\log q_n+\frac12\log a_{n+1}$, which is strictly increasing, through
+$N(T)=\max\{n:\ X_n\le T-\frac12\log r\}$. The normalisation
+$\log q_n=\sum_{i\le n}\lambda_{a_i}+O(1)$, with $\lambda_a=\log\frac12(a+\sqrt{a^2+4})$ the
+logarithm of the dominant eigenvalue of the digit-$a$ transfer matrix, is \emph{false}: for the
+digits $1,2,1,2,\dots$ the difference is $-\sigma n+O(1)$ with
+$\sigma=\frac12(\lambda_1+\lambda_2)-\frac12\log(2+\sqrt3)=0.022814\ldots$. The clock
+$\Lambda(N)=\log q_N+\log q_{N+1}$ is correct for the sequences we use; we know of no
+normalisation that is correct in general.
+\item \emph{The ladder is not the convergents.} At $\ph$ all digits are $1$, so there are no
+semiconvergents, yet $(3,1),(4,1),(9,4),\dots$ satisfy $q(p-\ph q)\le C$ and lie in the norm
+classes $m=p^2-pq-q^2=5,11,29,\dots$ of \S\ref{sec:amp}. They account for the $0.99\%$ by
+which the amplitude exceeds the Fibonacci orbit alone ($0.0069964$ of $0.7044788$), and
+dropping the ray multiplicity $\zeta(6)$ would cost a further $1.7\%$ ($0.6855921$). Both
+errors are of the size of the answer; nothing shorter than the full ladder can be correct.
+\item \emph{Bounded digits do not suffice.} For digits in long blocks
+$(1^{L_1},M^{L_1},1^{L_2},M^{L_2},\dots)$ with $L_j=M^{3j}$ the ratio $\Phi_r(T)/T$
+alternates between the block densities --- of order $(M/r)^3/\log M$ inside an $M$-block,
+since $q\delta_q\asymp1/(2M)$ there and consecutive rapidities are $\log M$ apart, and of
+order $1$ inside a $1$-block, which is the golden-ratio regime --- so it does not converge
+although $r$ is badly approximable. The two densities are a factor of order $M^3/\log M$
+apart, some ten orders of magnitude at $M=10^4$.
+Conversely unbounded digits do not force divergence: at $a_n=2$ except $a_{n_j}=j$ with
+$n_j=2^{2^j}$ one has $\Phi_r(T)=\Theta(T)$.
+\end{enumerate}
+Two-sidedly, bounded digits do control the ratio. If all $a_n\le M$ and $r\le R$, then a
+dyadic block decomposition --- with the single input
+$\#\{q\le N:\ \lVert qr\rVert\le u\}\le1+2K\,Nu$, $K=(M+1)(M+2)$, which is what badly
+approximability buys --- gives
+\[
+  \frac{1}{(2r+1)^{3}\log(M+1)}
+  \le\ \liminf_{T}\frac{\Phi_r(T)}{T}\ \le\ \limsup_{T}\frac{\Phi_r(T)}{T}
+  \ \le\ \frac{72\,K^{3}}{(2r)^{3}\log2} ,
+\]
+the lower bound from the odd convergents, for which $p_n=\lceil q_nr\rceil$,
+$q_n\delta_{q_n}\ge1/(2(M+1))$ (the local identity
+$q_n\delta_{q_n}=\alpha'_{n+1}/(1+(q_{n-1}/q_n)\alpha'_{n+1})$) and hence
+$w_{q_n}=\bigl(\delta_{q_n}(2rq_n+\delta_{q_n})\bigr)^{-3}\ge(2r+1)^{-3}$, since
+$q_n\delta_{q_n}\le1$ gives $\delta_{q_n}(2rq_n+\delta_{q_n})\le2r+1$.
+An earlier version of this display carried the factor $\bigl((M+2)/(2r+1)\bigr)^{3}$ instead,
+which is not a lower bound at all: it is $0.842$ at $M=2$, $r=\ph$, where the limit is
+$0.7045$. The error was to use $q_n\delta_{q_n}\ge1/(2(M+1))$, a lower bound on
+$\delta$, as though it bounded $w$ from below; $w$ is decreasing in $\delta$, so that
+inequality bounds it from above. The bound above is weaker and correct. So at a badly approximable
+$r$ the amplitude is finite and positive whenever it exists, and what a criterion has to
+decide is only whether the ratio settles --- never whether it stays finite.
+
+What is missing is a criterion in the digits alone: the existence question does reduce to an
+explicit analytic statement (Theorem~\ref{thm:abel}), but not to the convergence of a weighted
+mean over an explicit set of denominators whose weights would be functions of finitely many
+digits, and no reduction to the multiset $\{a_{n+1}^3\}$ can decide it.
+\end{remark}
+
+\subsection{Density-zero changes: a false conjecture and the right invariant}\label{sec:sparse}
+
+Everything in \S\ref{sec:amp} rests on an exact renormalisation, which exists only at a
+quadratic irrational. The quadratic ratios are not isolated, and the first guess at how they
+sit among their neighbours is wrong in an instructive way, so it is recorded here rather than
+quietly dropped.
+
+Write $r_a=[a_0;a_1,a_2,\dots]$. The tempting statement is that $a_\eta$ is a function of
+the digit sequence alone, hence unchanged by altering $o(N)$ of the first $N$ digits. That is
+\emph{false}, and the reason is an exact identity.
+
+\begin{proposition}[shifts and reciprocals]\label{prop:shift}
+Let $r>1$ be irrational.
+\emph{(i)} For $k\in\mathbb Z$ with $r+k>0$,
+\begin{equation}\label{eq:shift}
+  a_\eta(r+k)=\Bigl(\frac{r}{r+k}\Bigr)^{3}a_\eta(r),
+  \qquad\text{and}\qquad
+  \Phi_{r+k}(T)=\Bigl(\frac{r}{r+k}\Bigr)^{3}\Phi_r(T)+O(1),
+\end{equation}
+whenever either side exists.
+\emph{(ii)} For $s>0$ arbitrary, with $a_\eta^-$ the wedge coefficient of
+\eqref{eq:sectors-wedge},
+\begin{equation}\label{eq:reciprocity}
+  a_\eta(1/s)=s^{6}a_\eta^-(s),
+\end{equation}
+and the special form $a_\eta(1/s)=s^{6}a_\eta(s)$ holds if and only if
+$a_\eta^-(s)=a_\eta(s)$ --- which for $s=\sqrt D$ is the case exactly when
+$\mathbb Z[\sqrt D]$ has a unit of norm $-1$ (Table~\ref{tab:sectors}).
+\end{proposition}
+
+\begin{proof}
+\emph{(i)} $\lceil q(r+k)\rceil-q(r+k)=\lceil qr\rceil-qr$ exactly, since $qk\in\mathbb Z$. So
+$\delta_q$, and therefore $\xi_q=q\delta_q$, is unchanged; so is $q$ and hence, by
+Lemma~\ref{lem:onet}, both the set of counted denominators and their clock. Only the weight
+moves, and $w_q=(2r)^{-3}\xi_q^{-3}\bigl(1+\xi_q/(2rq^2)\bigr)^{-3}$ carries the factor
+$(2r)^{-3}$: $w_q(r+k)/w_q(r)\to\bigl(r/(r+k)\bigr)^{3}$, the residual factor
+$\bigl(1+\xi_q/(2rq^2)\bigr)^{-3}$ differing by $O(q^{-2})$, which is summable over $q$.
+
+\emph{(ii)} $Q_s(n_0,n_4)=n_4^{2}-s^{2}n_0^{2}$ is invariant under the swap
+$(n_0,n_4)\mapsto(n_4,n_0)$ up to a factor: $Q_s(n_4,n_0)=n_0^{2}-s^{2}n_4^{2}=-s^{2}Q_{1/s}(n_0,n_4)$.
+So $\lvert Q_s(An)\rvert^{-3}=s^{-6}\lvert Q_{1/s}(n)\rvert^{-3}$ on corresponding pairs, and the swap is a
+bijection of the lattice. What it does to the \emph{sectors} is the point: with
+$m=(m_0,m_4)=(n_4,n_0)$, the image of the chamber of $Q_{1/s}$, $n_4>(1/s)\lvert n_0\rvert$, is
+$\{m_0=n_4>0,\ \lvert m_4\rvert=\lvert n_0\rvert<s\,m_0\}$, which is one half of the \emph{wedge}
+of $Q_s$ and not its chamber. The rapidity survives the swap in the forced orientation:
+$\operatorname{artanh}\bigl((1/s)n_0/n_4\bigr)=\operatorname{artanh}\bigl(m_4/(s\,m_0)\bigr)$, so
+the chamber rapidity of $n$ at $1/s$ is the wedge rapidity of $m$ at $s$. Hence the chamber
+staircase of $1/s$ is the wedge staircase of $s$ multiplied by $s^{6}$, which is
+\eqref{eq:reciprocity}. The two coefficients agree
+only when the orbit sum is blind to the sign of $Q$, i.e.\ when some unit has norm $-1$.
+\end{proof}
+
+\begin{corollary}[the conjecture, refuted]\label{cor:refuted}
+The amplitude is not a function of the digit sequence. The two sequences
+\[
+  a=(1,1,1,\dots),\qquad a'=(2,1,1,\dots)
+\]
+differ in exactly one digit --- a set of density zero --- and give
+$r_a=1/\ph=0.6180\ldots$ and $r_{a'}=1/\ph^{2}=0.3820\ldots$, with
+\begin{equation}\label{eq:refutation}
+  \frac{a_\eta(r_{a'})}{a_\eta(r_a)}
+  =\frac{\ph^{12}a_\eta(\ph^{2})}{\ph^{6}a_\eta(\ph)}
+  =\ph^{6}\Bigl(\frac{1}{\ph}\Bigr)^{3}=\ph^{3}=4.2360\ldots,
+\end{equation}
+using (ii) twice and then (i) with $k=1$ at $r=\ph$ --- both applications being at $s=\ph$ and
+$s=\ph^{2}$, where $\mathbb Z[\sqrt5]$ has the unit $\ph$ of norm $-1$, so that $a_\eta^-=a_\eta$
+and \eqref{eq:reciprocity} is available in its strong form; the two are not related by any single
+shift, which is why the ratio is not a power of $\ph$ that a glance would suggest. Numerically
+the period-difference estimator of Appendix~\ref{app:num} gives $4.238$ for the left side, the
+$0.05\%$ being its own accuracy.
+\end{corollary}
+\begin{proof}
+The two sequences differ in one digit, a set of density zero. By the shift identity
+\eqref{eq:shift} the coefficient is not invariant: $a_\eta(r+k)=(r/(r+k))^{3}a_\eta(r)$, so moving one
+continued-fraction digit multiplies the coefficient by $(\ph/(\ph+1))^{3}=\ph^{-3}\ne1$. Hence no
+function of the digit sequence can give the coefficient, and the refutation is a computation rather than
+an estimate.
+\end{proof}
+
+\noindent
+A second instance is exact rather than numerical, because both ratios involved are quadratic and
+Theorem~\ref{thm:allquad} applies to each. With $r=\ph=[1;1,1,\dots]$ and
+$\tilde r=3-\ph=[1;2,1,1,\dots]$, which differ only at the second digit,
+\begin{equation}\label{eq:exact-instance}
+  a_\eta(3-\ph)=\frac{20+9\sqrt5}{25}\,a_\eta(\ph)
+  =1.6049844719\ldots\times0.7044788044\ldots=1.1306775419\ldots,
+\end{equation}
+and indeed $\bigl(\ph/(3-\ph)\bigr)^{3}=(20+9\sqrt5)/25$ to the last digit. Two independent
+evaluations of \eqref{eq:allquad}, one for each field element, produce the same algebraic factor;
+so \eqref{eq:shift} holds exactly on this pair, which has a common tail and is not merely an
+integer shift.
+
+\noindent
+So a density-zero change of the digits need not preserve $a_\eta$: changing the \emph{first}
+digit moves $r$ by $O(1)$, and the amplitude moves with it. What \eqref{eq:shift} identifies
+is the quantity that does not move:
+
+\begin{corollary}[the invariant]\label{cor:invariant}
+$\kappa(r):=r^{3}a_\eta(r)$ is invariant under integer shifts of $r$, and $\kappa$ depends
+on $r$ only through $r\bmod 1$.
+\end{corollary}
+\begin{proof}
+By the shift identity \eqref{eq:shift}, $a_\eta(r+k)=(r/(r+k))^{3}a_\eta(r)$ for $k\in\mathbb Z$ wherever either
+side exists. Multiplying by $(r+k)^{3}$ gives $(r+k)^{3}a_\eta(r+k)=r^{3}a_\eta(r)$, i.e.\
+$\kappa(r+k)=\kappa(r)$. So $\kappa$ is invariant under integer shifts and depends on $r$ only through
+$r\bmod 1$.
+\end{proof}
+
+\noindent
+For the pair of Corollary~\ref{cor:refuted} the numerics give $\kappa=2.9836$ and $2.9849$
+against $2.9842$ at $\ph$ --- agreement to $0.05\%$, the estimator's precision, as
+Corollary~\ref{cor:invariant} requires.
+For a pair of sequences with a \emph{common tail} ($a_n=a'_n$ for every $n\ge1$) the ratio
+$a_\eta(r_a)/a_\eta(r_{a'})=(r_{a'}/r_a)^{3}$ is not merely numerical: it follows from
+\eqref{eq:prefactor}, because $\operatorname{frac}(qr)$ agrees for every $q$ and only the
+prefactor and a constant clock shift move. Extending that to tails agreeing only from some
+$J$ on reduces to $T_n(r)/T_n(r')\to1$, which we have checked to $13$ digits but not proved.
+The conjecture that survives is therefore about
+$\kappa$, and it is weaker than the one refuted:
+
+\begin{conjecture}[density-zero invariance of the invariant]\label{conj:kappa}
+Let $a,a'$ be bounded digit sequences agreeing off a set $S$ with $\#(S\cap[1,N])=o(N)$.
+If $\kappa(r_a)$ exists and is finite, then $\kappa(r_{a'})$ exists and equals $\kappa(r_a)$.
+\end{conjecture}
+
+\noindent
+Conjecture~\ref{conj:kappa} is compatible with \eqref{eq:shift} and with
+Corollary~\ref{cor:refuted}: an integer shift changes $r$ by an integer and leaves
+$\kappa$ alone, while a change of the first digit changes $r$ by $O(1)$ and changes $\kappa$
+only insofar as the \emph{fractional} structure of $r$ changes --- which for a change at
+position $j$ is by $O(q_j^{-2})$, and which is what the conjecture asserts is asymptotically
+nothing.
+
+\medskip\noindent
+\emph{The estimate the conjecture now needs.} Group the denominators into levels,
+$q_{n-1}<q\le q_n$, and put
+\begin{equation}\label{eq:level}
+  L_n=2\!\!\sum_{q_{n-1}<q\le q_n}\!\!w_q,\qquad
+  \Lambda_n=\log\frac{q_{n+1}}{q_n}=\log\Bigl(a_{n+1}+\frac{q_{n-1}}{q_n}\Bigr),
+\end{equation}
+so that $\sum_{n\le N}\Lambda_n=\log q_{N+1}+O(1)$ is the clock and, when the limit exists,
+$a_\eta$ is the ratio of the accumulated sums. The requirement is
+
+\medskip
+\noindent\textbf{Estimate (U).} \emph{There is $C=C(M)$ such that for all digit sequences
+$a,a'$ bounded by $M$ and all $N$, writing $\tilde L_n:=r^{3}L_n$ for the level mass
+normalised by the prefactor,}
+\begin{equation}\label{eq:U}
+\begin{gathered}
+  \Bigl|\sum_{n\le N}\tilde L_n(a)-\sum_{n\le N}\tilde L_n(a')\Bigr|
+  \le C\,\#\{j\le N:\ a_j\ne a'_j\},\\
+  \Bigl|\sum_{n\le N}\Lambda_n(a)-\sum_{n\le N}\Lambda_n(a')\Bigr|
+  \le C\,\#\{j\le N:\ a_j\ne a'_j\}.
+\end{gathered}
+\end{equation}
+
+\noindent
+The normalisation is exact, not cosmetic. Since $w_q=\xi_q^{-3}(2r+\xi_q/q^{2})^{-3}$ with
+$\xi_q=q\delta_q$, each level satisfies
+\begin{equation}\label{eq:prefactor}
+  L_n(r)=(2r)^{-3}\,T_n(r)\bigl(1+\vartheta_n\bigr),\qquad
+  T_n(r)=2\!\!\sum_{q_{n-1}<q\le q_n}\!\!\xi_q(r)^{-3},\qquad
+  |\vartheta_n|\le\frac{3}{2r\,q_{n-1}},
+\end{equation}
+and the relative errors are summable because $q_{n-1}$ grows geometrically: $T_n$ is the
+digit functional and $(2r)^{-3}$ is the only place the slope enters the level mass to leading
+order. With $L_n$ unnormalised, however, the first half of
+\eqref{eq:U} is \emph{false}, and $\ph$ against $\ph^{2}$ shows it. Those two have the
+same digits from $a_1$ on, hence \emph{identical} denominators $q_n$ and identical level
+blocks, while $w_q$ carries the factor $(2r)^{-3}$; so
+$L_n(\ph^{2})/L_n(\ph)\to\ph^{-3}=0.2360680$, and the cumulative difference is
+$(1-\ph^{-3})\sum_{n\le N}L_n$, which grows linearly. A numerical check confirms the
+pointwise ratio $0.240,0.246,0.2367,0.2362,\dots\to\ph^{-3}$. Dividing by the prefactor
+--- which is what $\tilde L_n$ does --- removes exactly this drift and leaves the question
+whether what remains is $O(1)$ per changed digit.
+
+Given \eqref{eq:U}, Conjecture~\ref{conj:kappa} follows in one line. That the implication is
+a theorem, with no hidden finiteness hypothesis --- existence transfers as well as the value
+--- is machine-checked in \texttt{results/lean/sparsity\_reduction.lean} (Lean~4 on Mathlib,
+no \texttt{sorry}, axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}
+only), which also records that the density-zero hypothesis cannot be weakened to $O(N)$. The
+boundary of what is checked there is worth stating exactly: \eqref{eq:U} enters as a hypothesis
+(\texttt{hU1}, \texttt{hU2}) and is never discharged, and the level masses are an abstract
+sequence --- the file does not define $w_q$ or $\xi_q$, does not prove the prefactor identity
+\eqref{eq:prefactor}, and never mentions $r^3$ or $\kappa$, so instantiating that sequence with
+$\tilde L_n$ is a step taken here and not a formal one. What is machine-checked is the transfer,
+not the estimate.
+
+\begin{remark}[the guess that fails twice]\label{rem:a3fails}
+Two natural guesses about $L_n$ are wrong, and both were checked before being written here.
+First, a per-level law $L_n\approx(2r)^{-3}a_{n+2}^{3}$: at $r=\ph$ changing the single digit
+$a_7$ from $1$ to $6$ changes the level-$7$ mass from $0.672$ to $1.344$, a factor $2$, not
+the factor $216$ a cube would give. Second, the influence of a digit is not local: the same
+single change moves the cumulative mass to level $14$ by $+1.59$ $(M=2)$, $+4.27$ $(M=3)$,
+$+22.6$ $(M=6)$ and $+575$ $(M=20)$, essentially independently of the position
+$j\in\{5,7,9,11\}$, while the accumulated clock moves by $0.37,0.64,1.17,2.25$. So the
+influence is bounded and additive rather than local, and \eqref{eq:U} is the estimate to prove.
+Its growth in $M$ is \emph{cubic}, not quadratic: the movement is fitted by
+$K\bigl[(M+c)^{3}-(1+c)^{3}\bigr]$ with $K=2(2r)^{-3}$ and $c=2/\ph=1.236\ldots$, which over
+$M\le20$ mimics $M^{2}$ (apparent exponents $2.4$--$2.8$) and is unmistakably cubic by
+$M=10^{5}$. An earlier version of this remark reported the apparent exponent as if it were the
+law; the offset $c$ is what makes a cubic look quadratic over one decade.
+\end{remark}
+
+\begin{remark}[what the numerics can and cannot show]\label{rem:numerics-limit}
+Ratio-of-$\Phi$ evidence is worthless here unless $T$ is large. At these $r$ the remainder
+$\Phi_r(T)-a_\eta T$ is a bounded staircase comparable to $a_\eta T$ until $T$ is well past
+the range usually computed, so $\Phi_r(T)/T$ drifts steadily --- at a ratio with spikes of
+$10$ at levels $15,31,63,127$ it falls from $0.699$ at $T=5$ to $0.495$ at $T=9$ --- and a
+ratio quoted from that range measures the staircase, not the slope. The period-difference
+estimator used in Corollary~\ref{cor:refuted} is immune to this because it differences over
+one period of the staircase; the raw ratio is not. A worked instance of how badly this can go:
+at $r=\ph$ the increments of $\Phi$ over the window $6\le T\le10$ are $0.339008\pm5\times10^{-6}$
+per unit $T$, five figures of agreement, and that number is $\Sigma_*=0.3390035$ --- which is
+$a_\eta\log\ph$, some $48\%$ short of $a_\eta$; the factor $2\log\ph=0.962$ and the $3.8\%$ belong to
+\emph{twice} the increment. Over the same window
+$\Phi(T)/T$ reads $0.3489$, still short of the one-sided limit $a_\eta/2=0.3522$. Neither is a
+measurement of the limit; both
+are measurements of where in the staircase one stopped.
+\end{remark}
+
+\section{What the coefficient means}\label{sec:meaning}
+
+Two ratios pin the envelope \eqref{eq:envelope} in closed form, and they behave
+very differently:
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+$r$ & $a_\eta(r)$ & density (both signs) \\
+\midrule
+$\sqrt2$ (integer form, units of $\mathbb{Z}[\sqrt2]$) & $1.3070823294767$ & $1/\log(1+\sqrt2)=1.1346$ \\
+$\ph$ (irrational form, no exact orbits) & $0.7044788044263496$ & $1/\log\ph=2.0781$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The physical content is a statement about the staircase \eqref{eq:jump}, not
+about a vacuum energy: $a_\eta$ is the slope of the envelope of $S(k)$ against the
+rapidity, i.e.\ the number of near-null modes per unit rapidity weighted by
+$Q^{-3}$. It is finite, arithmetic, and takes a different value at each ratio computed here. For
+$r=\sqrt2$ it is the orbit sum
+$\sum_{\text{orbits}}q^{-3}/\log(1+\sqrt2)$ with
+$\sum_{\text{orbits}}q^{-3}=1.1520278$, because $n_4^2-2n_0^2$ is an integer and
+the units $3+2\sqrt2$ act on the lattice. At $r=\ph$ the form is irrational, its
+only integer automorphs are $\pm I$ and $\pm\operatorname{diag}(1,-1)$, and there
+are no exact-$q$ orbits at all — which is why the coefficient looked inaccessible
+and why it was conjectured that its upper bound would need the equidistribution of
+$\{n\ph\}$. The theorem of \S\ref{sec:amp} shows that this is not so: the
+quadratic irrationality of $\ph$ supplies an exact renormalisation of the cone,
+and the coefficient is an algebraic multiple of a Dirichlet $L$-value,
+$\frac{5\sqrt5}{8\ph^3\log\ph}\,\zeta(3)L(3,\chi_5)$. The density $1/(2\log\ph)$ per sign
+of $n_0$ is what survives of the continuum intuition; the amplitude is arithmetic.
+
+What is \emph{not} claimed is that the family $S(k)$ has a preferred member. It
+does not: the staircase is monotone with dense jumps, and every $k>r$ is an
+equally legitimate causal cutoff. The envelope slope is the cutoff-independent
+content of the family, and it is what has been computed.
+
+\section{Conclusion}\label{sec:conclusion}
+
+The result this paper has to report is not a value but an identification: the amplitude
+$a_\eta$ is the coefficient of a logarithmic divergence that the \emph{ordinary} magnitude
+cutoff already possesses --- read in one chamber --- and what the cone does is select that
+chamber.
+
+Concretely, split $\mathbb Z^2$ into its four sectors, the two chambers $q>0$ and the two
+halves of the wedge $|n_4|<r|n_0|$ on which $q<0$. In a chamber the near-null ladder is the
+Pell orbit of a primitive pair, advancing one step per $\log\varepsilon$ of $\log\Lambda$, and
+with both signs of $n_0$ its density per unit $\log\Lambda$ is $2/\log\varepsilon$. Because the
+orbit sum is $P^+_D(3)=1.1323887\ldots$ and $a_\eta=2\zeta(6)P^+_D(3)/\log\varepsilon$ by
+Theorem~\ref{thm:allquad}, each chamber contributes exactly $a_\eta\log\Lambda+O(1)$. Two
+consequences follow, and they are the content of \S\ref{sec:compare}.
+
+\emph{The logarithm is not an artefact of the regulator.} It is the coefficient of the ordinary
+magnitude cutoff of the same series, read in one chamber, and the cone restriction to
+$n_4>k|n_0|$ does not create it: it selects the chamber, and in the rapidity coordinate the same
+coefficient appears as a slope rather than as a divergence. This is the precise sense in which
+the regulator \emph{is} a choice of causal structure: the support restriction and the choice of
+time orientation are the same act. The identification has been checked twice: the absolute box
+sum has a fitted slope of $5.2$--$5.3$ against $4a_\eta=5.2283$ at $\sqrt2$, and an independent damping route
+reproduces $2a_\eta\log(1/\varepsilon)$ to $0.1\%$.
+
+\emph{The wedge does not mirror the chamber, and that is arithmetic.} The two wedge halves carry
+$a_\eta^-=2\zeta(6)P^-_D(3)/\log\varepsilon$, with the orbit sum over negative invariants, so the
+signed box sum is $2(a_\eta-a_\eta^-)\log\Lambda+O(1)$ and the absolute one
+$2(a_\eta+a_\eta^-)\log\Lambda+O(1)$. The two constants agree when the fundamental unit
+has norm $-1$ --- then $\alpha\mapsto\varepsilon_0\alpha$ matches $Q=N$ with $Q=-N$ --- which is
+the case at $\sqrt2$, where the signed sum oscillates in $\pm2.3$, and fails at $\sqrt3$, where
+$a_\eta/a_\eta^-=6.14$ and the signed sum has slope $2(a_\eta-a_\eta^-)=2.6017$ per unit
+$\log\Lambda$; the two-point value over the window $\Lambda\in[10^2,10^4]$ is $2.20$, $15.4\%$
+below it, because that window is $3.497$ staircase periods of the orbit count and not a whole
+number of them (Remark~\ref{rem:numerics-limit}). The four-sector cancellation is a property of the discriminant, not of the tower; what
+holds at every ratio is the pair \eqref{eq:sectors}--\eqref{eq:sectors-wedge}.
+
+\emph{The device is standard; the comparison is not.} A subcone restriction is the standard repair
+for an indefinite lattice sum --- Kopp's partial indefinite zeta function \cite{kopp2021}, of
+which Zagier's quadrant sum \cite{zagier1975} is the oldest instance --- and the chamber split goes
+back to Siegel \cite{siegel1938}. What we have not found stated anywhere is the comparison at a
+fixed magnitude cutoff: Zagier's coefficient lives in the analytic-continuation variable and is
+proportional to the regulator, whereas the box cutoff gives its inverse, and no source separates
+the chamber's coefficient from the wedge's and asks when they agree.
+
+\emph{No standard scheme assigns the value.} Of the seven procedures examined in
+\S\ref{sec:compare}, two assign nothing because the terms are not a null sequence, two assign
+nothing because they are not regulators of the relevant defect, one assigns a different object
+(the vacuum energy, not the tower $\zeta$-function), and one --- absolute damping, absolute box
+--- assigns $a_\eta$ as a rate, which is the same identification in another variable. Only the
+analytic continuation assigns a canonical number, $\zeta_K(3)$, and it exists only where
+$r^2\in\mathbb Q$; the cone's value is that number divided by the regulator and multiplied by
+the geometry. So $a_\eta$ is an asymptotic coefficient of exactly the kind that absolute values
+extract as a logarithmic rate, and the cone's privilege is that its rate is in a geometric
+variable rather than in an artificial cutoff.
+
+\emph{What the coefficient is not.} Two readings suggest themselves and neither survives. It is not
+an information-theoretic quantity: the coefficient is attached to the operator and to the cone, not to
+any state, so it is at most an entropy density and not an entanglement entropy, and the chamber--wedge
+split is not an entangling bipartition at all --- the product of its two sides carries no state, as
+\cite{kreinchannels} shows --- so neither reading has a state to attach to; the framework, and the
+entropy no-go that rules the stronger reading out, are in \cite{kreinchannels}. Nor is it a quantity of the theory's
+own Hilbert space: the operator that carries the tower is the Laplace--Beltrami operator of exactly one
+metric, of signature $(2,4)$, and what that does to positivity, spectrality and the canonical grading
+is worked out in \cite{kreinpaper}. Both are companion papers to this one, and both take the lattice
+sum computed here as input.
+
+\emph{Where the bridge is, and where it is not.} The coefficient is not a state functional, but the
+tower does supply the physical instance of the setting that \cite{kreinchannels} and
+\cite{kreinentanglement} develop. Three statements are worth separating (Figure~\ref{fig:bridge}). First, the fundamental
+symmetry of the indefinite energy form is a Fourier multiplier, so the one-particle Krein space is a
+direct sum of Krein qubits --- one per tachyonic block, each of signature $(1,1)$ by
+the block-metric theorem of \cite{kreinpaper} --- together with positive-definite blocks; the two-dimensional examples
+of those papers are the blocks of this sum, not analogies to it. Second, the cone that defines the
+coefficient lies in the healthy region: since $a=\mathbf k^2+M_n^2\ge m^2$ whenever
+$Q=n_4^2-r^2n_0^2>0$, the cone-regularised sector is the \emph{positive-definite} part of the mode
+space, and $a_\eta$ is the density at which healthy modes accumulate at the ghost threshold $Q=0$
+rather than a count of ghosts or a property of any state. Third, what those papers add is the other
+half of the dictionary: on that space, which quantities are observables (the ghost content is one),
+which are monotone, and which provably do not exist --- no continuous faithful entanglement measure,
+and no additive one. What does not exist in either direction is a numerical identity between
+$a_\eta$ and an entropic quantity, and the reason is the second statement: the sum defining $a_\eta$
+contains no state. The second statement also fixes what is conditional: the identification of the
+tower's Krein structure with the abstract one holds in the indefinite-metric quantisation, whereas in
+the standard quantisation the four-dimensional one-particle space is Hilbert --- the Klein--Gordon
+product on a propagating mode is $2\omega|f|^2>0$ --- and $\eta$ is an internal form on mode profiles.
+The arithmetic part of the dictionary is unaffected either way.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>=Latex,font=\small]
+  \node[draw,rounded corners=2pt,fill=blue!8,text width=5.0cm,align=left,inner sep=7pt]
+    (T) at (0,0) {\textbf{the tower}\\[3pt]
+      operator $P$ with one wrong sign\\[1pt]
+      $M_n^2=m^2+(2\pi/L_4)^2Q$\\[1pt]
+      ghosts: $M_n^2<0$\\[1pt]
+      cone $Q>0$: healthy\\[1pt]
+      $a_\eta$: arithmetic invariant};
+  \node[draw,rounded corners=2pt,fill=orange!10,text width=5.0cm,align=left,inner sep=7pt]
+    (Q) at (10.6,0) {\textbf{Krein quantum information}\\[3pt]
+      Krein space $(K,\eta)$\\[1pt]
+      Krein state $\rho=\eta D$\\[1pt]
+      $\eta$-separability\\[1pt]
+      charges $\mu$, $M_A$\\[1pt]
+      mod-2 law};
+  \draw[->,thick,blue!45!black] (T.east|-T.north) ++(0,-0.42) coordinate (a)
+      -- node[above,font=\scriptsize,align=center]{the setting is realised\\block by block} (Q.west|-a);
+  \draw[->,thick,red!45!black] (Q.west|-Q.south) ++(0,0.42) coordinate (b)
+      -- node[below,font=\scriptsize,align=center]{$\sigma_X=\eta_n$, and $\mu=\langle(-1)^{N_g}\rangle$:\\the dictionary runs back} (T.east|-b);
+  \draw[->,thick,dashed,black!45] (T.east) -- (Q.west);
+  \node[font=\scriptsize,fill=white,inner sep=1pt] at ($(T.east)!0.30!(Q.west)+(0,0.34)$) {$a_\eta$: no state functional};
+  \draw[red,very thick] ($(T.east)!0.5!(Q.west)+(0,0.30)$) -- ($(T.east)!0.5!(Q.west)+(0,-0.30)$);
+\end{tikzpicture}
+\caption{The bridge described in the text. The tower supplies the physical instance of the setting; the
+companions supply the dictionary, which runs back through the sign datum and the charge $\mu$. The
+arithmetic coefficient crosses in neither direction: the cone-restricted sum contains no state, so
+there is no state functional for it to be.}
+\label{fig:bridge}
+\end{figure}
+
+That settled, the coefficient itself is arithmetic. At every quadratic ratio it is an explicit
+unit-orbit sum, and a Dirichlet $L$-value wherever the class characters are genus characters:
+$\zeta(3)L(3,\chi_5)$ at the golden ratio, and
+$[\zeta(3)L(3,\chi_{4D})+\beta(3)L(3,\chi_{-D})]/\log\varepsilon_D$ at $D=3,7,23,31,47$.
+Two features are worth keeping. The coefficient is
+computed by an exact renormalisation of the cone with no equidistribution input anywhere, and it
+is \emph{not} a function of the continued-fraction digits --- a single digit multiplies it by
+$\varphi^3$ --- so the quantity that survives a sparse change is $r^3a_\eta$, not $a_\eta$.
+That refutation is one of the three places where this paper corrects its own earlier claims, the
+others being the normalisation of the $L$-value table and the width of the staircase, which is
+exactly $2\zeta(6)$ rather than merely bounded.
+
+On the numerical side the thirty entries are certified rather than computed: each lies in a
+proved enclosure of width at most $2\times10^{-14}$, with the truncation tail bounded and then
+checked against the actual tail, and nine of them have closed forms.
+
+What remains open is narrower than it looks. No non-quadratic ratio is known to have a finite
+positive amplitude: the quadratic ones are solved, almost every ratio is infinite, some are
+worse than infinite, and the middle is empty as far as proof goes. No criterion in the digits
+alone is known, and the refutation above shows it cannot take the naive form. What is left of
+that hope is Estimate~(U) on the normalised level masses, which would give invariance of
+$r^3a_\eta$ and is the single statement separating what is proved from what is conjectured.
+Beyond that: the class groups that decide which metallic means admit closed forms, the rest of
+the numerics (the plateau scans and the massless counts are still observations), and --- if the
+construction is ever to be more than a regularisation of a mode sum --- a variant that removes
+the closed timelike curves rather than parametrising them. On the last point this paper is
+deliberately negative: what is proved is that the obvious variants do not work, not that none
+can.
+
+\section*{What is proved}
+\addcontentsline{toc}{section}{What is proved}
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{@{}lll@{}}
+\toprule
+statement & where & Lean name \\
+\midrule
+$\ph^2=\ph+1$, $\ph^{-1}=\ph-1$ & Mathlib & \texttt{goldenRatio\_sq}, \texttt{inv\_goldenRatio}\\
+$\ph\psi=-1$, $\ph+\psi=1$, $\ph-\psi=\sqrt5$ & Mathlib & \texttt{goldenRatio\_mul\_goldenConj}\\
+Binet, $F_{k+1}-\ph F_k=\psi^k$ & Mathlib & \texttt{coe\_fib\_eq}, \texttt{fib\_succ\_sub\_goldenRatio\_mul\_fib}\\
+$F_{k+1}/F_k\to\ph$ & Mathlib & \texttt{tendsto\_fib\_succ\_div\_fib\_atTop}\\
+\midrule
+cone sum converges for $k>r$ (all ratios) & paper, \S\ref{sec:cone} & ---\\
+jumps $\Delta S=2\zeta(2s)/(p^2-r^2q^2)^s$ & paper, \S\ref{sec:staircase} & ---\\
+envelope $S(k)=a_\eta\eta_{\max}+O(1)$ & paper, \S\ref{sec:amplitude-def} & ---\\
+sector coefficients: chamber $a_\eta$, wedge $a_\eta^-$ & paper, \S\ref{sec:compare} & ---\\
+$a_\eta=a_\eta^-$ if the unit has norm $-1$ & paper, \S\ref{sec:compare} & ---\\
+\midrule
+$1/\sqrt5-G_k$ exact, $\lvert\cdot\rvert$ & \textbf{Lean} & \texttt{sub\_G}, \texttt{abs\_sub\_G}\\
+$q_{2m}=2\ph/\sqrt5-\ph^{-4m}/\sqrt5$ & \textbf{Lean} & \texttt{qFib\_closed}\\
+$\lvert q_{2m}-2\ph/\sqrt5\rvert=\ph^{-4m}/\sqrt5$ & \textbf{Lean} & \texttt{qFib\_exact}\\
+$\lvert q_{2m}-2\ph/\sqrt5\rvert\le\ph^{-4m}$ & \textbf{Lean} & \texttt{qFib\_bound}\\
+$e^{2\eta_m}=2\ph^{2m+1}F_{2m}+1=(2\ph^{4m+1}-1)/\sqrt5$ & \textbf{Lean} & \texttt{E\_eq}, \texttt{E\_closed}\\
+$E_{m+1}/E_m\to\ph^4$, $\eta_{m+1}-\eta_m\to2\log\ph$ & \textbf{Lean} & \texttt{Etwo\_ratio}, \texttt{eta\_spacing}\\
+\midrule
+$a_\eta(\ph)=\frac{5\sqrt5}{8\ph^3\log\ph}\zeta(3)L(3,\chi_5)$ & paper, Thm.~\ref{thm:amplitude} & ---\\
+$a_\eta(r)$ for every quadratic $r$ & paper, Thm.~\ref{thm:allquad} & ---\\
+exact $\sqrt m$ identity, remainder a $\Delta$-periodic staircase & paper, Thm.~\ref{thm:exact} & ---\\
+amplitude $=$ residue at $s=0$ & paper, Thm.~\ref{thm:abel} & ---\\
+near-null truncation is by norm, not by $\xi$ & paper, Prop.~\ref{thm:ladder} & ---\\
+\midrule
+\textbf{not} proved: a finite amplitude for any non-quadratic $r$ & --- & ---\\
+\textbf{not} claimed: a preferred member of the family $S(k)$ & --- & ---\\
+\bottomrule
+\end{tabular}
+\captionof{table}{Status of each result, and which part of it is machine-checked.}
+\end{center}
+
+\appendix
+\section{The numerical method}\label{app:num}
+
+The numbers of \S\S\ref{sec:staircase}--\ref{sec:meaning} were obtained from the following
+reduction, which is the sharp form of the definition \eqref{eq:Phi} and is what makes those
+sums finite rather than truncated in $q$. The entries of Appendix~\ref{app:values} are the
+exception in method, being orbit sums truncated at a finite $N$ with a bounded tail; they are
+certified there, and they have to be, since no closed form of the reduction applies at a
+general $D$.
+
+\begin{lemma}[one term per denominator]\label{lem:onet}
+For every irrational $r>1$ and $T>0$, with $\delta_q=\lceil qr\rceil-qr$,
+$W_r(q)=\bigl(\delta_q(2rq+\delta_q)\bigr)^{-3}$ and $\eta_r(q)=\operatorname{artanh}(rq/\lceil qr\rceil)$,
+\[
+  0\le\Phi_r(T)-\zeta(6)-2\sum_{q\ge1}W_r(q)\,\mathbf 1\{\eta_r(q)<T\}\le 2\zeta(3)^2(2r)^{-3}.
+\]
+\end{lemma}
+
+\begin{proof}
+The axis $n_0=0$ contributes $\sum_{n_4\ge1}n_4^{-6}=\zeta(6)$ exactly (its rapidity is $0<T$).
+For fixed $q\ge1$ the points of the chamber are $p=\lceil qr\rceil+j$, $j\ge0$, with
+$p^2-r^2q^2=(\delta_q+j)(2rq+\delta_q+j)$ and $\eta<T\iff \delta_q+j>q(r\coth T-r)$.
+The $j=0$ term is exactly $W_r(q)$ when it is admitted, and the total of the $j\ge1$
+terms is at most $\sum_{j\ge1}(2rqj)^{-3}=\zeta(3)(2rq)^{-3}$; summing over $q$ and
+doubling for the two signs of $n_0$ gives the bound. The inequality is one-sided
+because every discarded term is positive. $\qed$
+\end{proof}
+
+\noindent
+Three features make this a clean numerical object. The sum has \emph{no
+truncation error in $q$}: $\delta_q<1$ forces $q<Q_T=(e^{2T}-1)/(2r)$, so the sum
+is finite and is evaluated exactly. There is \emph{no cancellation} in $\delta_q$:
+for $r=\ph$ one uses $\lceil q\ph\rceil=(q+\lfloor\sqrt{5q^2}\rfloor)/2+1$ and
+$\delta_q=(N^2-5q^2)/\bigl(2(N+q\sqrt5)\bigr)$ with $N=2\lceil q\ph\rceil-q$, whose
+numerator is an exact integer; for $r=\sqrt2$ the same with $p^2-2q^2$. And the
+$O(1)$ error is bounded, not estimated: $2\zeta(3)^2(2r)^{-3}=0.085$ at $\ph$ and
+$0.128$ at $\sqrt2$, against sums of size $T$.
+
+The limit is extracted from the staircase by the period-averaged density
+\[
+  L(Q)=4\,\frac{S(Q)-S(Q/\rho)}{\log\rho},
+  \qquad S(Q)=\sum_{q<Q}W_r(q)\mathbf 1\{q\delta_q>1\},
+\]
+where $\rho$ is one convergent period in $Q$ ($\rho=\ph^4$ at $\ph$,
+$\rho=(3+2\sqrt2)^2$ at $\sqrt2$); if $S(Q)=\tfrac L4\log Q+c+p(\log Q)$ with $p$
+periodic of period $\log\rho$, then $L(Q)=L$ identically, and the observed
+constancy of $L(Q)$ over three decades is the measure of how well that holds.
+
+The pipeline was certified against quantities that are \emph{proved}, not against
+itself:
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+check & proved value & computed & agreement \\
+\midrule
+convergents only, $\ph$ & $0.685592105$ & $0.685592124$ & $2\times10^{-8}$ \\
+convergents only, $\sqrt2$ & $1.134592657$ & $1.134592657$ & $10^{-10}$ \\
+full sum, $\ph$ & $0.7044788044263496$ & $0.704479\pm2\times10^{-5}$ & inside error \\
+full sum, $\sqrt2$ & $1.3070823294767$ & $1.3070823\pm2\times10^{-5}$ & inside error \\
+\bottomrule
+\end{tabular}
+\end{center}
+Both benchmarks therefore pass, and the figures above were drawn from the same
+data. The period-averaged estimator $L(Q)$ is sharper wherever the staircase is
+exactly periodic in $\log Q$, which it is at $r=\sqrt2$: there, over
+$10^3\le Q\le10^6$, its median is $1.307082323$ against the proved
+$1.3070823294767$, an agreement of $6\times10^{-9}$ (spread $5\times10^{-6}$), and its
+convergents-only counterpart reproduces $1.134592657$ to every printed digit. The certification numbers above are produced by the scripts in
+\texttt{results/numerics/} (exact integer arithmetic for $\delta_q$, the finite sum
+over $q<Q_T$, and the period-averaged estimator);
+\texttt{results/phi\_rapidity\_check.py} independently checks the identities of
+\S\S\ref{sec:err}--\ref{sec:spacing}, and the four figures are drawn by the scripts
+in \texttt{results/figs/}.
+
+\section{The Lean development}\label{app:lean}
+
+\texttt{results/lean/phi\_rapidity.lean} is $276$ lines and imports Mathlib's
+\texttt{Fibonacci} module (which itself imports \texttt{GoldenRatio}) together with
+\texttt{Mathlib.Tactic}, and nothing else. It contains no
+\texttt{sorry}, and every theorem depends only on
+\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}:
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+name & statement \\
+\midrule
+\texttt{sub\_G} & $1/\sqrt5-G_k=(-1)^k/(\ph^{2k}\sqrt5)$ \\
+\texttt{abs\_sub\_G} & $\lvert 1/\sqrt5-G_k\rvert=1/(\ph^{2k}\sqrt5)$ \\
+\texttt{qFib\_closed} & $q_{2m}=2\ph/\sqrt5-\psi^{4m}/\sqrt5$ \\
+\texttt{qFib\_exact} & $\lvert q_{2m}-2\ph/\sqrt5\rvert=\ph^{-4m}/\sqrt5$ \\
+\texttt{qFib\_bound} & $\lvert q_{2m}-2\ph/\sqrt5\rvert\le\ph^{-4m}$ \\
+\texttt{E\_eq} & $(F_{2m+1}+\ph F_{2m})\ph^{2m}=2\ph^{2m+1}F_{2m}+1$, the right side being the file's definition of \texttt{E} \\
+\texttt{E\_closed} & $E_m=(2\ph^{4m+1}-1)/\sqrt5$ \\
+\texttt{E\_pos} & $E_m>0$ \\
+\texttt{Etwo\_ratio} & $E_{m+1}/E_m\to\ph^4$ \\
+\texttt{rapidity\_spacing} & $2(\eta_{m+1}-\eta_m)\to4\log\ph$, with $\eta_m:=\tfrac12\log E_m$ in the file \\
+\texttt{eta\_spacing} & $\eta_{m+1}-\eta_m\to2\log\ph$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Reproduce with \texttt{cd results/lean \&\& lean phi\_rapidity.lean} (exit $0$);
+\texttt{\#print axioms} on each name returns the three axioms above. The amplitude
+theorem of \S\ref{sec:amp} and the values of \S\ref{sec:meaning} are \emph{not}
+formalised. The file covers the definitions of \S\ref{sec:data} and the results of
+\S\S\ref{sec:err}--\ref{sec:spacing}; the arithmetic of
+\S\S\ref{sec:phi}--\ref{sec:growth} --- the gap identity and the ratio limit --- is
+Mathlib's, quoted rather than reproved.
+
+\medskip\noindent
+\texttt{results/lean/sparsity\_reduction.lean} is $382$ lines, imports Mathlib, contains no
+\texttt{sorry}, and every theorem likewise depends only on the three axioms. It formalises the
+reduction of \S\ref{sec:sparse} --- not the estimate, and not the modelling:
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}l p{11.2cm}@{}}
+\toprule
+name & statement \\
+\midrule
+\texttt{clock\_identity} & $\sum_{n<N}\log(q_{n+1}/q_n)=\log q_N-\log q_0$ for $q_n>0$ \\
+\texttt{cfDenom} & the recursion $q_{n+1}=a_{n+1}q_n+q_{n-1}$ with $q_0=1$, $q_1=a_1$ \\
+\texttt{cfDenom\_ge\_pow} & $2^{N/2}\le q_N$ when every $a_n\ge1$ \\
+\texttt{clock\_growth} & $(\log 2/4)N\le\log q_N$ for $N\ge2$ when every $a_n\ge1$ \\
+\texttt{cesaro\_ratio\_invariance} & if $s_N/N\to0$, $\lvert F-F'\rvert\le Cs_N$, $\lvert G-G'\rvert\le Cs_N$ and $G,G'\ge cN$, then $F/G\to L$ implies $F'/G'\to L$ \\
+\texttt{conjecture\_A\_given\_U} & the same with $s_N=\#\{j<N:a_j\ne a'_j\}$; \texttt{hU1}, \texttt{hU2} are exactly \eqref{eq:U} \\
+\texttt{conjecture\_A\_modulo\_U} & the same with the clock realised by \texttt{cfDenom}, so linear growth is discharged by \texttt{clock\_growth} \\
+\texttt{density\_zero\_sharp} & with $s_N=N$ every other hypothesis holds and the conclusion fails \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Reproduce with \texttt{cd results/lean \&\& lean sparsity\_reduction.lean} (exit $0$);
+\texttt{\#print axioms} on each of the eight names returns the three axioms, except the
+definition \texttt{cfDenom}, which depends on none. The
+estimate \eqref{eq:U} itself, the prefactor identity \eqref{eq:prefactor} and the
+identification of the abstract mass sequence with $\tilde L_n$ are \emph{not} in either file;
+\S\ref{sec:sparse} states where that boundary lies.
+
+\medskip\noindent
+\texttt{results/lean/rapidity\_kappa.lean} is $508$ lines, imports Mathlib and nothing else,
+contains no \texttt{sorry}, and every theorem depends only on the three axioms. It formalises
+the sector algebra of \S\ref{sec:cone} and the invariance of \S\ref{sec:exists}, and it is
+purely algebraic: no series, no limit, no equidistribution.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+name & statement \\
+\midrule
+\texttt{ShiftLaw} & $a(r+k)=\bigl(r/(r+k)\bigr)^{3}a(r)$ for $r>0$, $r+k>0$, $k\in\mathbb Z$ (Proposition~\ref{prop:shift}(i)) \\
+\texttt{kappa}, \texttt{kappa\_shift} & \textbf{Corollary~\ref{cor:invariant}}: $\kappa(r)=r^{3}a(r)$ is invariant under $r\mapsto r+k$ \\
+\texttt{kappa\_periodic}, \texttt{kappa\_nat\_shift}, \texttt{kappa\_eq\_of\_sub\_int} & $\kappa$ depends only on $r\bmod 1$ \\
+\texttt{periodic\_kappa\_of\_mul\_shift} & the global $1$-periodicity from the multiplied law, with no side condition \\
+\texttt{Q\_pos\_iff}, \texttt{Q\_neg\_iff}, \texttt{Q\_eq\_zero\_iff} & chamber, wedge and null cone of $Q_r(n_4,n_0)=n_4^{2}-r^{2}n_0^{2}$ \\
+\texttt{sector\_trichotomy}, \texttt{Q\_neg\_n0}, \texttt{Q\_neg\_n4} & the sectors cover, and the two symmetries of Theorem~\ref{thm:amplitude} \\
+\texttt{Q\_swap}, \texttt{weight\_swap} & $Q_s(n_4,n_0)=-s^{2}Q_{1/s}(n_0,n_4)$ and the weight relation behind $a_\eta(1/s)=s^{6}a_\eta^{-}(s)$ \\
+\texttt{chamber\_swap\_iff} & the swap carries the chamber of $Q_{1/s}$ onto one half of the wedge of $Q_s$, which is why the reciprocal formula carries $a_\eta^{-}$ \\
+\texttt{fib\_chamber\_iff} & $\ph F_k<F_{k+1}\iff k$ even (Corollary~\ref{cor:chamber}) \\
+\texttt{fib\_ge}, \texttt{fib\_tendsto\_atTop}, \texttt{fib\_ratio\_tendsto}, \texttt{fib\_even\_ratio\_tendsto} & the Fibonacci block of \S\S\ref{sec:growth}--\ref{sec:spacing} \\
+\texttt{G\_step}, \texttt{sub\_G}, \texttt{G\_tendsto}, \texttt{G\_bound} & the exact error of \S\ref{sec:err}, reproved locally \\
+\texttt{qFib\_formula}, \texttt{qFib\_tendsto}, \texttt{weight\_constant}, \texttt{weight\_tendsto} & $q_{2m}=2\ph G_{2m}+\ph^{-4m}$ and $q_{2m}^{-3}\to 5\sqrt5/(8\ph^{3})$ \\
+\texttt{Efib} & Theorem~\ref{thm:Efib} in the general-$k$ form \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The one thing to be exact about is what \texttt{kappa\_shift} says. It is
+Corollary~\ref{cor:invariant} as printed --- \emph{if} $a$ obeys the shift law then $r^{3}a(r)$
+is $1$-periodic --- and it does not assert the shift law for $a_\eta$, which is
+Proposition~\ref{prop:shift}(i) and is analytic. So the file checks the reduction that the
+corollary performs, and leaves the input to it where \S\ref{sec:exists} leaves it. The
+numbering in the file follows the printed paper: \texttt{cor:invariant} is 14.7 and
+\texttt{cor:refuted} is 14.6.
+
+\medskip\noindent
+Nine files from the formalisation round that followed close the arithmetic of the paper. All are
+in \texttt{results/lean/}, import Mathlib only, contain no \texttt{sorry}, and carry
+\texttt{\#print axioms} lines returning the three standard axioms.
+
+\noindent
+\texttt{converse\_finite.lean}, $504$ lines and $41$ theorems, is the arithmetic of
+Proposition~\ref{prop:converse} with two structural steps left as hypotheses. \texttt{Z\_two},
+\texttt{Z\_four}, \texttt{Z\_six} are the zeta values; \texttt{Z\_three\_bounds} is
+$1.196<\zeta(3)\le1.2021$ from ten terms plus the telescoping tail
+$1/m^{3}\le\tfrac12\bigl(1/((m-1)m)-1/(m(m+1))\bigr)$; \texttt{two\_sub\_zeta\_ratio\_gt} is
+$0.056<2-\zeta(3)\zeta(2)/\zeta(6)$, the paper's $0.0564036$ with its sign;
+\texttt{sigma\_series\_eq\_zeta} is $\sum_n\sigma(n)/n^{3}=\zeta(2)\zeta(3)$ by a
+$\sigma$-antidiagonal fibration; \texttt{order\_zeta\_le} is the general bound the proof needs ---
+for any $c$ with $c(n)\le\sigma(n)$, $\sum_nc(n)/n^{3}\le\zeta(2)\zeta(3)$;
+\texttt{hnf\_card\_eq\_sigma} counts the triples $\{ad=n,\ 0\le b<d\}$ by $\sigma(n)$; and
+\texttt{local\_factor\_inert}, \texttt{local\_factor\_split} are $37/32$ and $29/32$.
+\texttt{prop\_converse\_conditional} states the conclusion
+$2-\zeta(3)\zeta(2)/\zeta(6)\le P^{+}-P^{-}$ with $P^{+}\ne P^{-}$, carrying $P^{+}\ge1$ and the
+mass bound as explicit hypotheses. What is missing, and what the file's report names: the order
+zeta $\zeta_{O_D}(3)$ of a non-maximal order, and the bijection between these triples and the
+index-$n$ sublattices. The count of triples is here; the geometry is not.
+
+\noindent
+\texttt{hnf.lean}, $526$ lines, supplies the geometry. \texttt{exists\_hnf} gives every subgroup
+of $\mathbb Z^{2}$ of non-zero index the Hermite form $\langle(a,b),(0,d)\rangle$ with
+$ad=\mathrm{index}$ and $0\le b<d$; \texttt{hnf\_unique} gives uniqueness; and
+\texttt{card\_index\_eq\_sigma} is the count, $\#\{H\le\mathbb Z^{2}:H.\mathrm{index}=n\}=\sigma(n)$
+for every $n>0$, with nothing assumed. So the two halves of Proposition~\ref{prop:converse}'s
+bound are now both machine-checked: the number of sublattices of index $n$ is exactly $\sigma(n)$,
+and the ideals of norm $n$ are among them.
+
+\noindent
+\texttt{b3\_order\_zeta.lean}, $851$ lines, supplies the other side. It builds
+$\mathbb Z[\sqrt D]\cong\mathbb Z^{2}$ additively, defines the ideal norm as the index under that
+identification, and proves \texttt{idealLattice\_injective} unconditionally and
+\texttt{card\_ideals\_le\_sigma}, $\#\{\mathfrak a:N\mathfrak a=n\}\le\sigma(n)$. It also settles
+the reading of the sentence this appendix corrects:
+\texttt{paper\_lattice\_ideal\_claim\_false} refutes the equality form at $D=2$, $n=2$, where
+$\{(a,b):a\equiv b\pmod 2\}$ has index $2$, contains $1+\sqrt2$ and does not contain
+$(1+\sqrt2)^{2}=3+2\sqrt2$, so it is not the lattice of any ideal --- while $(\sqrt2)=2\mathbb
+Z+\sqrt2\mathbb Z$ does have index $2$. The inclusion is therefore strict, which is why only the
+inequality is available.
+
+\noindent
+\texttt{prop31\_unconditional.lean}, $1447$ lines, composes the three files above into one
+theorem. It keeps a single copy of the Hermite count, proves the bridge
+\texttt{hnfSub\_eq\_hnfLat} (the range of $(m,n)\mapsto(ma,mb+nd)$ is the subgroup generated by
+$(a,b)$ and $(0,d)$), and discharges the hypothesis under which
+\texttt{b3\_order\_zeta.lean} had stated its count: \texttt{card\_ideals\_le\_sigma} now reads
+$\#\{\mathfrak a:\ N\mathfrak a=n\}\le\sigma(n)$ for every $n>0$ and every $D$, with nothing
+assumed. On top of it the file proves \texttt{orderZeta\_le}
+($\zeta_{\mathcal O_D}(3)\le\zeta(2)\zeta(3)$), \texttt{orderZeta\_lt\_two\_zeta\_six}, and
+\texttt{prop31}, which is the display of Proposition~\ref{prop:converse} with both middle
+inequalities as theorems: from $P^+\ge1$ and $P^++P^-\le\zeta_{\mathcal O_D}(3)/\zeta(6)$ it
+concludes $P^+-P^-\ge2-\zeta_{\mathcal O_D}(3)/\zeta(6)\ge2-\zeta(3)\zeta(2)/\zeta(6)$ and
+$P^+\ne P^-$. Everything else in the file is the two sources verbatim, with the conditional
+statements retained under the suffix \texttt{\_of\_hnf}; the $21$ \texttt{\#print axioms} lines
+report the three standard axioms, and there is no \texttt{sorry}. What the composition still does
+not formalise is what neither source did: the identification of primitive pairs with the two sign
+classes of principal ideals, and the resulting $P^\pm=\zeta_{\mathcal O_D}(3)/\zeta(6)$.
+
+\noindent
+\texttt{rider\_12\_2.lean}, $121$ lines, is Corollary~\ref{cor:E-even} in its sharp form:
+\texttt{one\_le\_E} ($E_m\ge1$), \texttt{E\_eq\_one\_iff} ($=1$ exactly at $m=0$),
+\texttt{one\_lt\_E}, and \texttt{eta\_nonneg}, \texttt{eta\_pos}, \texttt{eta\_eq\_zero\_iff}
+through \texttt{exp\_two\_eta}. The earlier file had only $E_m>0$.
+
+\noindent
+\texttt{amplitude\_phi.lean}, $768$ lines and $62$ theorems, is the renormalisation at the heart of
+Theorem~\ref{thm:amplitude}. \texttt{chamber\_decomposition} is (12.1) as an
+existence-and-uniqueness, $C=\bigsqcup_{k\ge0}M^{k}D$ for $M(p,q)=(2p+q,p+q)$ and
+$D=\{q\ge1,\ 2q\le p\}$, obtained from the descent $q\mapsto2q-p$ and its termination;
+\texttt{X\_iter}, \texttt{Z\_iter} and \texttt{Q\_iter} are (12.2) with the exact
+error $Q_\infty-Q_k=x^{2}\varphi^{-4k}/\sqrt5$; \texttt{Qinf\_eq\_paper} is (12.3),
+$Q_\infty=2\varphi N/\sqrt5$; \texttt{count\_bounds} is (12.4) with explicit constants,
+uniformly in the orbit; \texttt{Fund.fibre\_finite} is the finiteness input for Step~4; and
+\texttt{amplitude\_constant} is
+$(2\varphi/\sqrt5)^{-3}\cdot2/(2\log\varphi)=5\sqrt5/(8\varphi^{3}\log\varphi)$, the printed
+constant. At the time this file was written, Steps~4 and 5 of the printed proof were \emph{not}
+formalised --- the summation over orbits, and the identity $\#\{d\in D:N(d)=N\}=\sum_{e\mid N}\chi_5(e)$
+--- and the file's report records the grep by which the second is absent: Mathlib has no reduction
+theory of binary quadratic forms. Step~4 was closed afterwards, by the files described below, and
+Step~5's analytic half by \texttt{step5\_chi5.lean}; (12.6) is the one step still open.
+
+\noindent
+\texttt{thm\_13\_4\_orbit.lean}, $1039$ lines and $76$ theorems, is the core of
+Theorem~\ref{thm:exact}: $\sigma\in SL_2(\mathbb Z)$ with $N$ preserved, the multiplicative
+action ($\sigma(p+rq)=\varepsilon(p+rq)$, $\sigma(p-rq)=\varepsilon^{-1}(p-rq)$),
+$\eta\mapsto\eta+\Delta$ with the chamber invariant, the descent $q\mapsto uq-vp$, the orbit
+decomposition (\texttt{orbit\_decomp}, \texttt{orbit\_bijection}: every chamber pair is
+$\sigma^{k}\rho$ for a unique $k\ge0$ and a reduced $\rho$, with reduced $\iff uq\le vp$), the
+counting \texttt{orbit\_count\_eq\_max} in the printed form
+$\max(0,\lceil(T-\eta_\rho)/\Delta\rceil)$, and \texttt{chamber\_sum\_below}, which is the
+display of \eqref{eq:exact} over any \emph{finite} set of orbits. What is not there: the
+infinite sum and its convergence, the $\zeta(6)$ ray multiplicity, and the second-order
+sawtooth. There is no \texttt{tsum} in the file, and its report says so.
+
+\noindent
+\texttt{A1\_lem\_onet.lean}, $633$ lines and $35$ theorems, is the one-cone (axis-free) form of
+Lemma~\ref{lem:onet}. With the paper's definitions \texttt{delta} ($\lceil qr\rceil-qr$),
+\texttt{W}, \texttt{eta} ($\operatorname{artanh}(rq/\lceil qr\rceil)$), \texttt{term} (the
+chamber summand with its rapidity cutoff), \texttt{mainSum}, \texttt{Phi}
+$=2\sum_q\sum_p$ (the axis $n_0=0$ excluded) and \texttt{zeta3}, the end theorem
+\texttt{lem\_onet} is $0\le\Phi_r(T)-2\operatorname{mainSum}_r(T)\le 2\zeta(3)^2(2r)^{-3}$
+for $r>1$ irrational and $T>0$: the printed statement with the axis removed, with the printed
+constant, and not a core of it. The axis contributes $\zeta(6)$, which is why the
+axis-including $\Phi_r(T)$ of Lemma~\ref{lem:onet} carries the extra $-\zeta(6)$; the Lean
+file does not treat the axis.
+
+\noindent
+\texttt{rapidity\_ladder.lean}, $870$ lines and $42$ theorems, is the mechanism of
+Proposition~\ref{thm:ladder}: the ladder points below $T$ form an initial segment with
+$\mathrm{idx}(T)/T\to1/\Delta$, the untruncated ray has mean $w_{\mathcal O}/\Delta$, the
+$\xi$-truncated ray has mean $w_{\mathcal O}/\Delta$ when $L_{\mathcal O}\le C$ and $0$ when
+$C<L_{\mathcal O}$ (\texttt{tendsto\_truncated\_staircase}), the sum over a finite family is
+the printed display, the harmless-truncation dichotomy is
+\texttt{tendsto\_mean\_of\_keeps\_tail}, and countably many rays follow by Tannery's theorem
+with the uniform remainder as an explicit hypothesis
+(\texttt{tendsto\_truncated\_orbits}). \texttt{ladderAmp\_lt\_full} is the strict deficit that
+gives the proposition its point, with the three-ray instance $1+\tfrac18$ against
+$1+\tfrac18+\tfrac1{27}$ at $r=\sqrt2$.
+
+\noindent
+\texttt{phi\_reciprocity.lean}, $351$ lines, is Proposition~\ref{prop:shift}(ii). It proves
+\texttt{Q\_swap} ($Q_s\circ\mathrm{swap}=-s^{2}Q_{1/s}$), \texttt{abs\_Q\_swap},
+\texttt{wt\_swap} ($\mathrm{wt}_{1/s}(n)=s^{6}\mathrm{wt}_s(\mathrm{swap}\,n)$), the sector
+bijection \texttt{chamber\_swap\_iff}, the rapidity transfer \texttt{eta\_transfer}, the
+staircase identity \texttt{stair\_reciprocity} (the chamber staircase of $1/r$ is $r^{6}$ times
+the wedge staircase of $r$, at every $T$), its box form \texttt{box\_reciprocity}, and the limit
+forms \texttt{reciprocity\_limit} and \texttt{special\_form\_iff}, in which existence of the
+amplitude is a hypothesis rather than a conclusion. Two sentences of the printed proof of (ii)
+are wrong and are corrected here: the image of the chamber is
+$\{m_0=n_4>0,\ \lvert m_4\rvert<s\,m_0\}$, not $\{m_4=n_0>0,\ \lvert m_0\rvert<s\,m_4\}$, as
+\texttt{chamber\_swap\_iff} shows in both directions; and $s\,n_0/n_4$ and $(1/s)n_4/n_0$ are
+reciprocal, not equal --- the identity that holds is \texttt{eta\_transfer}.
+
+\noindent
+\texttt{phi\_refuted.lean}, $418$ lines, is Corollary~\ref{cor:refuted}.
+\texttt{ratio\_phi\_cube} derives the printed $\ph^{3}$ from the laws of
+Proposition~\ref{prop:shift} (reciprocity at $s=\ph$ and $s=\ph^{2}$, then the shift at
+$r=\ph$ with $k=1$, where $\ph+1=\ph^{2}$); \texttt{ratio\_cube} is
+$(\ph/(3-\ph))^{3}=(20+9\sqrt5)/25$; and \texttt{prefactor\_ratio} is the computation recorded
+in the audit, that the two \eqref{eq:allquad} prefactors differ by the \emph{negative} of that
+constant.
+
+\noindent
+\texttt{genus\_lvalue.lean}, $405$ lines and $22$ theorems, is the character-theoretic half of
+Theorem~\ref{thm:allquad}: \texttt{genus\_inversion} and \texttt{genus\_average} are the
+orthogonality regrouping of a class sum over the characters of an elementary-abelian-$2$ group,
+and the file records the passage to Dirichlet $L$-series at $3$. The theorem itself --- the orbit
+sum, its convergence and its equality with $a_\eta$ --- is \emph{not} formalised, and neither is
+any restriction on the range of $r$ in \eqref{eq:allquad}.
+
+\noindent
+\texttt{abel\_tauberian.lean}, $825$ lines, is the abstract layer of Theorem~\ref{thm:abel}.
+\texttt{abel\_of\_cesaro} is the Abelian implication: a Ces\`aro mean of $a$ tending to $A$ gives
+$(1-r)\sum_na_nr^{n}\to A$ as $r\uparrow1$. \texttt{abel\_lattice\_of\_cesaro} is the form the
+paper needs, $\sum_na_n/(N\Delta)\to A$ giving $s\sum_na_ne^{-sn\Delta}\to A$ as $s\downarrow0$,
+which is the shape of $sZ_r(s)\to A$ along a ladder whose rapidities step by $\Delta$. And
+\texttt{cesaro\_zero\_of\_abel\_zero} is a Tauberian step for non-negative $a$, but only in the
+case $A=0$. The general Tauberian direction --- the one that would turn ``$sZ_r(s)$ converges''
+into ``$a_\eta$ exists'' --- is \emph{not} formalised, and the file's report says so.
+
+\medskip\noindent
+A third round closed Step~4 of Theorem~\ref{thm:amplitude} and merged it into one theorem.
+\texttt{results/lean/Step4\_complete.lean}, $2018$ lines, contains
+\texttt{step4\_one\_theorem}:
+\[
+  \bigl|\Phi_\varphi(T)-\tfrac{T}{\Delta}(2\varphi/\sqrt5)^{-3}
+  \textstyle\sum_{d\in D}N(d)^{-3}\bigr|\le C_0
+  \qquad\text{for every }T\ge1,
+\]
+with $C_0$ independent of $T$ --- the paper's $O(1)$, with the constant no longer a symbol and
+no hypothesis left. It is the concatenation of four separately written files, each landed and
+checked on its own: \texttt{A1\_fibre\_bound.lean} ($335$ lines; \texttt{fibreCount N}
+$\le\sqrt N$, the number of $d\in D$ with $N(d)=N$, which is what makes the $N^{-3}$ series
+converge),
+\texttt{A2\_summable.lean} ($667$; $\sum_{d\in D}N(d)^{-3}<\infty$ unconditionally, and (12.5),
+$\sum_dQ_\infty^{-3}=(2\varphi/\sqrt5)^{-3}\sum_dN(d)^{-3}$), \texttt{A3\_orbit\_tail.lean}
+($1331$; the per-orbit bound $|\sum_{k<n}Q_k^{-3}-nQ_\infty^{-3}|\le K\,Q(d)^{-3}$ with
+$\sum_dQ(d)^{-3}<\infty$, and the summability of $\eta_dQ_\infty^{-3}$ that lets the $T$-term
+expand to a finite $O(1)$), and \texttt{Step4Assembly.lean} ($1442$; the assembly itself,
+whose prefix is \texttt{amplitude\_phi.lean} byte for byte). The merge needed exactly one edit: a
+duplicate \texttt{Q\_pos\_of\_chamber}, identical in the two files. The same closure was then
+reached independently in \texttt{Step4\_closed.lean} ($1957$ lines, \texttt{step4\_closed} and
+\texttt{step4\_closed\_Nform}), by a different merge of the same pieces; the two agree, which is
+the cross-check a merge of four separately written files needs and which nothing else supplies.
+
+\noindent
+The closure is also checked from outside Lean. \texttt{results/numerics/step4\_numerics.py}
+computes $\Phi_\varphi(T)$ directly over all chamber points with $p\le6000$
+($11\,123\,466$ of them) and finds $K=\sum_{d\in D}Q_\infty(d)^{-3}=0.339003531193800$, which
+reproduces the paper's $\Sigma^{*}=5\sqrt5/(8\varphi^{3})\zeta(3)L(3,\chi_5)$, and
+$2K/\Delta=0.704478804426$, which is $a_\eta(\varphi)$ to every printed digit. The residual
+$\Phi(T)-(T/\Delta)K$ stays in $[-0.3826,-0.0067]$ on $[1,8]$, with the jumps at the upper
+convergents of $\varphi$, as the $O(1)$ requires.
+
+\noindent
+What Step~4 still lacks is nothing. Theorem~\ref{thm:amplitude} now reduces to a single
+arithmetic hypothesis. \texttt{results/lean/step5\_chi5.lean}, $438$ lines, is Step~5:
+\texttt{tsum\_divisorSum\_inv\_cube} is unconditional,
+$\sum_N\bigl(\sum_{e\mid N}\chi_5(e)\bigr)N^{-3}=L(3,\chi_5)\zeta(3)$, and
+\texttt{sum\_over\_D\_inv\_cube} gives $\sum_{d\in D}N(d)^{-3}=L(3,\chi_5)\zeta(3)$ from the one
+input (12.6), that $\#\{d\in D:N(d)=N\}=\sum_{e\mid N}\chi_5(e)$ --- carried as an explicit
+hypothesis, since it is the step that needs the reduction theory of binary quadratic forms.
+Note that $D$ is \emph{not} restricted to primitive pairs, so the $\zeta(6)$ of Step~1 is
+subsumed in this sum rather than multiplying it.
+\texttt{amplitude\_constant\_chi5} then assembles
+$5\sqrt5/(8\varphi^{3}\log\varphi)\cdot\zeta(3)L(3,\chi_5)$. So the only step of
+Theorem~\ref{thm:amplitude} not machine-checked is (12.6) itself.
+
+\noindent
+Step~1's ray decomposition is formalised separately, in \texttt{ray\_zeta\_step1.lean} ($1311$ lines,
+imports Mathlib only, no \texttt{sorry}, $71$ \texttt{\#print axioms} lines all reporting the three
+standard axioms). It works with the one-cone sum $\Phi(T)$ of Theorem~\ref{thm:amplitude}'s proof ---
+$q\ge1$, $p>\ph q$, $\eta<T$ --- and proves \texttt{Phi\_eq\_zeta\_six\_mul\_raySum\_unconditional},
+$\Phi(T)=\zeta(6)\sum_{\text{primitive rays}}Q^{-3}$ with no hypothesis, the summability of the
+windowed ray sum having been discharged from the cone geometry; then \texttt{PhiTwo\_eq\_two\_mul\_Phi},
+which gives the factor $2$ of the both-signs chamber: the mirror $(p,q)\mapsto(p,-q)$ preserves $Q$ and
+negates $\eta$, so the chamber with both signs of $n_0$ carries twice the one-cone weight. The axis is
+separate as \texttt{hasSum\_axis\_zeta\_six} ($\sum_{m\ge1}m^{-6}=\zeta(6)$), and it is \emph{inside}
+$\Phi_r(T)$ at $\eta=0$, which is why \eqref{eq:Phi-S} carries no additive $\zeta(6)$. What the file
+does not do is package the two pieces into the single identity
+$S(k)=\zeta(6)+2\Phi(\operatorname{artanh}(\ph/k))$: $S(k)$ is defined in no Lean file, and the passage
+from $\eta<T$ to $kq<p$ at $T=\operatorname{artanh}(\ph/k)$ is proved in the form
+$\eta<T\Rightarrow\kappa(T)q<p$ with $\kappa=\ph/\tanh T$, not as an equivalence.
+
+\section{Exact values at \texorpdfstring{$r=\sqrt D$}{r = sqrt D}}\label{app:values}
+
+For $r=\sqrt D$ the renormalisation is exact at every $T$ (\S\ref{sec:amp}), so
+\[
+  a_\eta(\sqrt D)=\frac{2\zeta(6)}{\log\varepsilon_D}\,P^+_D(3),
+  \qquad P^+_D(3)=\sum_{\text{primitive orbits of }\langle\varepsilon_D\rangle}\frac{1}{N^{3}},
+\]
+with $\varepsilon_D$ the least solution of $u^2-Dv^2=1$ and the sum taken over
+\emph{primitive} pairs modulo the unit group, as in Theorem~\ref{thm:exact}.
+For some of the thirty entries the sum itself is an $L$-value. At $D=3$,
+\begin{equation}\label{eq:h1-form}
+  a_\eta(\sqrt 3)=\frac{\zeta(3)L(3,\chi_{12})+\beta(3)L(3,\chi_{-3})}{\log(2+\sqrt3)},
+\end{equation}
+which is the formula above rearranged ($\tfrac12[\cdots]$ times $2\zeta(6)$ against $\zeta(6)$),
+and which reproduces the certified entry to all eleven decimals. Replacing
+$(\chi_{12},\chi_{-3})$ by $(\chi_{4D},\chi_{-D})$, the same expression,
+\begin{equation}\label{eq:h1-form-general}
+  \frac{\zeta(3)L(3,\chi_{4D})+\beta(3)L(3,\chi_{-D})}{\log\varepsilon_D},
+\end{equation}
+reproduces the certified value at $D=7,11,19,23,31,43,47$ as well, and fails exactly at $D=15$
+(an overshoot of $13.3\%$), $D=35$ ($+0.94\%$) and $D=39$ ($+14.1\%$). So
+\eqref{eq:h1-form-general} is recorded here as checked at $D=3,7,11,19,23,31,43,47$ --- every entry
+of the table with $D\equiv3\pmod4$ and class number one --- and it fails at the entries with class
+number $2$ and $4$; whether it can be repaired for those is a class-group question of the kind behind
+Theorem~\ref{thm:exact}, and we have not settled it. The entries of the table do not depend on
+this: they are the orbit sums, certified by both routes. The factor
+$\zeta(6)$ is the ray multiplicity: it converts the primitive orbit sum into the sum over all
+pairs. For $D\equiv3\pmod4$ there is no unit of norm $-1$, the two signs are separate orbits,
+and $\zeta(6)(P^+_D(3)+P^-_D(3))=\zeta_K(3)=\zeta(3)L(3,\chi_{4D})=\sum_n(\#\{$ideals of norm
+$n\})\,n^{-3}$, which we have checked to $10^{-9}$ at $D=3,7,11$. It is the \emph{pair} that is
+the ideal sum: at $D=2$, where a norm $-1$ unit exists, the two signs are halves of one orbit
+and the same sum is $2\zeta_K(3)$.
+So the Dirichlet $L$-values belong to $\zeta(6)P^+_D(3)$, not to $P^+_D(3)$:
+$\zeta(6)P^+_2(3)=\zeta(3)L(3,\chi_8)$ and
+$\zeta(6)P^+_3(3)=\tfrac12[\zeta(3)L(3,\chi_{12})+\beta(3)L(3,\chi_{-3})]$, while
+$P^+_2(3)=1.1323887529$ and $P^+_3(3)=1.0058828638$.
+
+\noindent
+The nine discriminants in the table whose fundamental unit has norm $-1$ are
+$D=2$, $5$, $10$, $13$, $17$, $26$, $29$, $37$, $41$; those, and only those, are the ones at
+which the two sector
+coefficients of \S\ref{sec:compare} agree. At the other twenty-one the wedge coefficient
+$a_\eta^-$ is smaller, by the factor recorded in \texttt{numerics/sector\_coefficients.py}:
+$6.14$ at $D=3$, $7.09$ at $D=6$, $12.94$ at $D=7$, $129$ at $D=23$, $483$ at $D=47$.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}ll@{\hspace{2.2em}}ll@{\hspace{2.2em}}ll@{}}
+\toprule
+$D$ & $a_\eta(\sqrt D)$ & $D$ & $a_\eta(\sqrt D)$ & $D$ & $a_\eta(\sqrt D)$ \\
+\midrule
+2 & $1.30708232948$ & 15 & $0.98736043189$ & 33 & $0.55153163068$ \\
+3 & $1.55407846382$ & 17 & $0.48857037595$ & 34 & $0.53918472635$ \\
+5 & $0.73402109142$ & 19 & $0.35913004129$ & 35 & $0.82153643667$ \\
+6 & $0.92274340143$ & 21 & $0.44807392423$ & 37 & $0.40899166621$ \\
+7 & $0.82935383302$ & 22 & $0.36725278445$ & 38 & $0.47381361411$ \\
+10 & $0.56725398061$ & 23 & $0.59198870429$ & 39 & $0.52154633962$ \\
+11 & $0.69138420866$ & 26 & $0.44128107419$ & 41 & $0.24974672524$ \\
+13 & $0.31558949242$ & 29 & $0.21724159006$ & 42 & $0.62676740327$ \\
+14 & $0.67439376005$ & 30 & $0.66200338097$ & 43 & $0.23331572700$ \\
+ &  & 31 & $0.29087751771$ & 46 & $0.22846799892$ \\
+ &  &  &  & 47 & $0.50175316701$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Every entry is now \emph{certified}, not merely computed: each value in the table lies in a
+proved enclosure of width at most $10^{-14}$ (median $1.1\times10^{-15}$, widest
+$6.2\times10^{-15}$), and every one of the thirty is enclosed by \emph{two} routes that share no
+code path beyond integer arithmetic --- a denominator collapse with a closed-form
+Euler--Maclaurin $p$-sum, and a direct enumeration of reduced pairs with $N\le10^{7}$ --- whose
+intervals overlap at all thirty entries. The tails are bounded, not estimated:
+$v^{6}Q^{-5}/5+v^{4}Q^{-4}/(16\sqrt D)$ for the collapse and the lemma of the enumeration for
+the direct route, and the bound was checked against the actual tail at
+$X=10^{2},10^{3},10^{4},10^{5}$. The bound used is not the
+$v\sum N^{-5/2}$ estimate of an earlier version, which at $N=2\times10^{4}$ gives only
+$4.7\times10^{-7}$ and could not support the $10^{-9}$ once claimed here: the tail behaves as
+$C_DX^{-2}$ with $C_D\approx0.3$--$0.5$ nearly independent of $D$, so $N_{\max}=10^{7}$
+suffices for every $D$, including $D=29$ and $D=46$ where $v=1820$ and $3588$.
+That earlier version also mixed two printing conventions, truncating some entries and
+rounding others. The table gives eleven decimals, rounded, and the convention is now stated
+rather than implied: at eleven decimals the rounding is unambiguous for every entry, since the
+widest enclosure, $6.2\times10^{-15}$, is smaller than half a unit in the last place.
+The five entries $D=3,7,23,31,47$ have the closed form
+\eqref{eq:h1-form-general}, checked to $10^{-9}$ against the certified values, and $D=2$
+has its own, $\zeta(3)L(3,\chi_8)$; the remaining twenty-four are certified numerically only.
+The certification scripts and their driver are in \texttt{results/numerics/certify/}:
+\texttt{run\_certify.py collapse D Q} reproduces the closed-form-$p$-sum enclosures and
+\texttt{run\_certify.py enumerate D N} the enumeration ones, which share no code path beyond
+integer arithmetic; both are libraries with this driver rather than stand-alone programs, the
+enclosures themselves are stored in \texttt{cert30.json} and \texttt{cert30\_enumerate.json},
+and \texttt{sweep\_enumerate.py} reruns the thirty and reports the overlap of the two routes.
+
+\section{The sign of the graviphoton coupling}\label{app:ghost}
+
+Section~\ref{sec:cone} records that compactifying on a timelike circle flips the sign of the
+graviphoton's Maxwell term. This appendix proves that statement in a case small enough to
+check line by line, and says exactly what the small case does and does not settle.
+
+\subsection*{D.1 The model}
+
+Take the three-dimensional metric
+\begin{equation}\label{eq:toy}
+  ds_3^2=-dt^2+dx^2+\epsilon\bigl(dz+A(x)\,dt\bigr)^2,\qquad \epsilon=\pm1,
+\end{equation}
+which is the Kaluza--Klein ansatz
+$ds_D^2=g_{\mu\nu}dx^\mu dx^\nu+\epsilon e^{2\phi}(dz+A_\mu dx^\mu)^2$
+with $d=2$, $\phi=0$ and $A=A_t(x)$; $\epsilon=+1$ is a spacelike circle, $\epsilon=-1$ a
+timelike one. We use signature $(-,+,\dots)$, the Riemann convention
+$R^\rho{}_{\sigma\mu\nu}=\partial_\mu\Gamma^\rho_{\nu\sigma}-\partial_\nu\Gamma^\rho_{\mu\sigma}
++\Gamma^\rho_{\mu\lambda}\Gamma^\lambda_{\nu\sigma}-\Gamma^\rho_{\nu\lambda}\Gamma^\lambda_{\mu\sigma}$
+and $R_{\mu\nu}=R^\rho{}_{\mu\rho\nu}$.
+
+Writing $A'=dA/dx$, the metric, its determinant and its inverse are
+\begin{equation}\label{eq:toy-g}
+  g=\begin{pmatrix}-1+\epsilon A^2&0&\epsilon A\\0&1&0\\\epsilon A&0&\epsilon\end{pmatrix},
+  \qquad \det g=-\epsilon,
+  \qquad
+  g^{-1}=\begin{pmatrix}-1&0&A\\0&1&0\\A&0&\epsilon^{-1}-A^2\end{pmatrix},
+\end{equation}
+and one checks $g_{\mu\rho}(g^{-1})^{\rho\nu}=\delta_\mu{}^\nu$ entry by entry. There are
+exactly six nonzero Christoffel symbols,
+\begin{equation}\label{eq:toy-chris}
+  \begin{aligned}
+    \Gamma^t{}_{tx}&=-\tfrac{\epsilon}{2}AA',&
+    \Gamma^t{}_{zx}&=-\tfrac{\epsilon}{2}A',&
+    \Gamma^z{}_{tx}&=\tfrac{A'}{2}\bigl(1+\epsilon A^2\bigr),\\
+    \Gamma^z{}_{zx}&=\tfrac{\epsilon}{2}AA',&
+    \Gamma^x{}_{tt}&=-\epsilon AA',&
+    \Gamma^x{}_{tz}&=-\tfrac{\epsilon}{2}A',
+  \end{aligned}
+\end{equation}
+and the Ricci tensor has four nonzero components,
+\begin{equation}\label{eq:toy-ricci}
+  R_{tt}=-\tfrac{\epsilon}{2}\bigl(A'^2+\epsilon A^2A'^2+2AA''\bigr),\quad
+  R_{tz}=-\tfrac{\epsilon}{2}\bigl(\epsilon AA'^2+A''\bigr),\quad
+  R_{xx}=\tfrac{\epsilon A'^2}{2},\quad
+  R_{zz}=-\tfrac{A'^2}{2};
+\end{equation}
+the terms with $A''$ come from $\partial_x\Gamma^x{}_{tt}=-\epsilon(A'^2+AA'')$, and they
+must cancel in the contraction, since $R$ cannot contain $A''$.
+Contracting with \eqref{eq:toy-g} (using $\epsilon^2=1$),
+\begin{equation}\label{eq:toy-R}
+\begin{split}
+  R&=g^{tt}R_{tt}+2g^{tz}R_{tz}+g^{xx}R_{xx}+g^{zz}R_{zz}\\
+  &=\underbrace{\tfrac{\epsilon}{2}\bigl(\epsilon A^2A'^2+2AA''+A'^2\bigr)
+   -\epsilon A\bigl(\epsilon AA'^2+A''\bigr)}_{\text{from }R_{tt},\,R_{tz}}
+   +\underbrace{\tfrac{\epsilon A'^2}{2}-\tfrac{A'^2}{2}\bigl(\epsilon-A^2\bigr)}_{\text{from }R_{xx},\,R_{zz}}\\[2pt]
+  &=\Bigl(\tfrac{A^2A'^2}{2}-A^2A'^2+\tfrac{A^2A'^2}{2}\Bigr)
+   +\bigl(\epsilon AA''-\epsilon AA''\bigr)
+   +\Bigl(\tfrac{\epsilon A'^2}{2}+\tfrac{\epsilon A'^2}{2}-\tfrac{\epsilon A'^2}{2}\Bigr)
+   \;=\;\tfrac{\epsilon A'^2}{2},
+\end{split}
+\end{equation}
+where the first bracket vanishes, the second shows the $A''$ terms cancelling, and the third
+leaves the answer.
+
+\subsection*{D.2 The sign, and its calibration}
+
+For the field strength of \eqref{eq:toy}, $F_{tx}=-A'$ is the only nonzero component, so
+$F^2:=g^{\mu\alpha}g^{\nu\beta}F_{\mu\nu}F_{\alpha\beta}=2g^{tt}g^{xx}F_{tx}^2=-2A'^2$ and
+\begin{equation}\label{eq:toy-key}
+  R_3=\tfrac{\epsilon A'^2}{2}=-\tfrac{\epsilon}{4}F^2 ,
+\end{equation}
+exactly, with no higher-order terms. Two readings of the same identity fix the convention:
+for $\epsilon=+1$ it is $R\supset-\tfrac14F^2$, the standard Einstein--Maxwell sign, and for a
+static electric field $E_x=F_{x0}=-A'$ it gives $-\tfrac14F^2=\tfrac12E^2>0$, a positive
+energy density; for $\epsilon=-1$ the same algebra gives $+\tfrac14F^2=-\tfrac12E^2<0$.
+
+So the flip is not a convention: the coefficient of $F^2$ in the reduced action carries the
+sign $\epsilon$ of the compact direction, because $g_{zz}=\epsilon$ enters the determinant
+and every inverse metric element that contracts $F$. Nor is it an accident of this ansatz.
+Writing $z=iw$ turns a timelike circle into a spacelike one, and
+$-\bigl(dz+A\,dt\bigr)^2=\bigl(dw-iA\,dt\bigr)^2$: the two theories are the same one with
+$A\mapsto-iA$, and the sign of the $F^2$ term is exactly what that continuation changes,
+since $F^2\mapsto-F^2$.
+
+\subsection*{D.3 What the model does and does not settle}
+
+\emph{It settles the sign.} Equation~\eqref{eq:toy-key} is an identity about the metric
+ansatz, valid for every $A(x)$ and every $\epsilon$. For the paper's own background it is more
+than an analogy: that background is flat and the dilaton is frozen ($\phi=0$), so the six-
+dimensional metric with a single component of $A$ excited is exactly a product of
+\eqref{eq:toy} with flat transverse directions, and Ricci scalars add under products. Hence
+$R_6=-\tfrac{\epsilon}{4}F^2$ with no dilaton terms and no dimensional ambiguity, and the
+reduced action carries $-\tfrac{\epsilon}{4}\sqrt{|g|}\,F^2$ with the same sign in every
+dimension that the transverse space has. The same computation one dimension up, with a
+four-dimensional flat base and $A=A(x_1)$, gives $R=\tfrac{\epsilon A'^2}{2}$ exactly as
+well --- the transverse directions contribute nothing and the surviving combination is the
+same three terms of \eqref{eq:toy-R} --- so the passage from the toy to the physical case is
+a repetition rather than an extrapolation.
+
+\emph{It does not by itself exhibit a ghost.} In $d=2$ the field $A_\mu$ has no local degrees
+of freedom: $F_{\mu\nu}$ has a single independent component, and the $A'^2$ we computed is
+algebraic --- no time derivative appears --- so $A_t$ is an auxiliary field rather than a
+propagating one. The model therefore shows that the term has the wrong sign, not that a
+negative-norm state exists.
+For that one needs $d\ge4$: there the graviphoton is a massless spin-one with $d-2$
+polarisations (two at $d=4$, which is the case at hand), the wrong-sign Maxwell action has Hamiltonian $H=-\tfrac12\int(E^2+B^2)$
+unbounded below, and the equal-time commutator changes sign, so the one-particle states have
+negative norm. In the paper's setting, $6\to4$, both conditions are met and the graviphoton
+of the time circle is a ghost in this sense.
+
+\emph{It also does not decide the Einstein frame.} At $d=2$ the Weyl rescaling
+$g_{\mu\nu}\mapsto e^{-2\phi/(d-2)}g_{\mu\nu}$ is singular, so the passage to the
+Einstein frame cannot be made inside the model. It does not need to be: a conformal factor
+is positive, so the rescaling multiplies the $F^2$ term by a positive function and cannot
+change its sign --- which is why the statement is frame-independent even though the
+coefficient is not.
+
+
+\begin{thebibliography}{9}
+\bibitem{zagier1975} D.~Zagier, A Kronecker limit formula for real quadratic fields,
+\emph{Math.\ Ann.}\ \textbf{213} (1975) 153--184.  The cone-restricted indefinite binary sum
+$Z_Q$, its decomposition into ideal-class zeta functions, and the pole at $s=1$ with residue
+$\tfrac12\log(w/w')$.
+\bibitem{siegel1938} C.~L.~Siegel, \"Uber die Zetafunktionen indefiniter quadratischer Formen,
+\emph{Math.\ Z.}\ \textbf{43} (1938) 682--708, and II, \emph{Math.\ Z.}\ \textbf{44} (1938)
+398--426.  The chamber split $\zeta_1/\zeta_0$ over non-associated elliptic and hyperbolic
+points, and the pole at $s=n/2$ with residue $D^{-1/2}v(S)$.
+\bibitem{bbs1989} D.~Borwein, J.~M.~Borwein and R.~Shail, Analysis of certain lattice sums,
+\emph{J.\ Math.\ Anal.\ Appl.}\ \textbf{143} (1989) 126--137.  The box cutoff
+$\alpha_N(s)$ for a \emph{positive definite} binary form and its $N$-asymptotics.
+\bibitem{bks2026} S.~Baier, S.~Kotyada and U.~K.~Sangale, Gaps between zeros of Epstein
+zeta-functions of binary quadratic forms on the critical line, arXiv:2611.32154 (2026).
+Orbit-summed definition in \S1.1; residue $2\log\varepsilon_0/\sqrt\Delta$ in Cor.~4.4.
+\bibitem{kopp2021} G.~S.~Kopp, Indefinite zeta functions,
+\emph{Res.\ Math.\ Sci.}\ \textbf{8} (2021) Paper 17; arXiv:1912.12364.  Cone and double-cone
+restriction as the standard regularisation of an indefinite lattice sum.
+\bibitem{kopp2023} G.~S.~Kopp, A Kronecker limit formula for indefinite zeta functions,
+\emph{Res.\ Math.\ Sci.}\ \textbf{10} (2023) Paper 24; arXiv:2010.16371.
+\bibitem{choudhuri2016} M.~Choudhuri and S.~G.~Dani, On values of binary quadratic forms at
+integer points, arXiv:1404.5163 (2016).  Theorem~1.1: the number of primitive $(x,y)$ with
+$0<\lvert Q(x,y)\rvert<\delta$ in a cone and $\lVert(x,y)\rVert\le\rho$ is $\asymp\log\rho$,
+with constants from the Hurwitz continued fraction of the slope.
+\bibitem{hecke1921} E.~Hecke, \"Uber analytische Funktionen und die Verteilung von Zahlen mod.
+eins, \emph{Abh.\ Math.\ Sem.\ Univ.\ Hamburg}\ \textbf{1} (1921) 54--76.  Periodicity of the
+cone lattice-point series in the log-variable, period $\log\eta$.
+\bibitem{duke2004} W.~Duke and \"O.~Imamo\u{g}lu, Lattice points in cones and Dirichlet series,
+\emph{Int.\ Math.\ Res.\ Not.}\ \textbf{2004} (2004), no.~53, 2823--2836.  Hecke's theorem restated for cone
+lattice-point counts, with the pole lattice $-2\ell\pm2\pi in/\log\eta$.
+\bibitem{vlasenko2013} M.~Vlasenko and D.~Zagier, Higher Kronecker ``limit'' formulas for real
+quadratic fields, \emph{J.\ Reine Angew.\ Math.}\ \textbf{679} (2013) 23--64.
+\bibitem{choie2025} Y.~Choie and R.~Kumar, Kronecker second limit formula for real quadratic
+fields, arXiv:2510.10554 (2025); \emph{Math.\ Ann.}\ (2026).
+\bibitem{springborn2017} B.~Springborn, \emph{The hyperbolic geometry of Markov's theorem on
+Diophantine approximation and quadratic forms}, Enseign.\ Math.\ \textbf{63} (2017) 333--373,
+arXiv:1702.05061.  The homogeneous minimum $M(f)$ of an indefinite binary form and
+$M(f)=2/L(x)$.
+\bibitem{daninougueira2014} S.~G.~Dani and A.~Nogueira, \emph{Continued fractions for complex
+numbers and values of binary quadratic forms}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{366} (2014)
+3553--3583, arXiv:1102.3754.
+\bibitem{elsner2009} G.~Elsner, \emph{Values of special indefinite quadratic forms}, Acta Arith.\
+\textbf{138} (2009) 201--237, doi:10.4064/aa138-3-1.
+\bibitem{buterus2022} P.~Buterus, F.~G\"otze, T.~Hille and G.~Margulis, \emph{Distribution of
+values of quadratic forms at integral points}, Invent.\ Math.\ \textbf{227} (2022) 857--961,
+doi:10.1007/s00222-021-01086-6.
+\bibitem{kk-simul} The cone-restricted indefinite lattice sum: the staircase, its jumps and the
+causal reading of the cutoff, \texttt{results/kk-simul.pdf}, this project.
+\bibitem{lean} The Lean~4 development, \texttt{results/lean/phi\_rapidity.lean}; built on Mathlib's
+\texttt{GoldenRatio} and \texttt{Fibonacci} modules. Compiles with
+\texttt{lean phi\_rapidity.lean}, no \texttt{sorry}, axioms \texttt{propext},
+\texttt{Classical.choice}, \texttt{Quot.sound} only.
+\bibitem{kk6} The two-time lattice: indefinite signature and cone sums,
+\texttt{results/kk-6d-2time.pdf}, this project.
+\bibitem{kreinpaper} M.~Truong, D.~Smittle, A.~Truong, Open Math, \emph{Krein structures on an
+indefinite-mass Kaluza--Klein tower: grading classification, twisted amplitudes, and the
+non-locality of the arithmetic coefficient}, \texttt{results/krein-paper.pdf}, this project.
+\bibitem{kreinchannels} M.~Truong, D.~Smittle, A.~Truong, Open Math, \emph{Quantum channels on Krein
+spaces: complete positivity, entropy, and the physical trace},
+\texttt{results/krein-channels.pdf}, this project.
+\bibitem{kreinentanglement} M.~Truong, D.~Smittle, A.~Truong, Open Math, \emph{Entanglement on Krein
+spaces: the failure of the partial-transpose criterion, marginals, and the instability of ghost
+entanglement}, \texttt{results/krein-entanglement.pdf}, this project.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,29 @@
+import GoodHeightReduction
+import Corollaries
+
+#print axioms GammaVertical.norm_Gamma_vertical_le
+#print axioms GammaVertical.norm_Gamma_vertical_le_abs
+#print axioms ZetaStripGrowth.zeta_two_add_mul_I_bounds
+#print axioms ZetaStripGrowth.zeta_neg_one_add_mul_I_bound
+#print axioms ZetaStripGrowth.zeta_crude_growth
+#print axioms ZetaStripGrowth.F_bound_strip
+#print axioms ZetaStripGrowth.zeta_strip_growth
+#print axioms ZetaStripGrowth.zeta_deriv_strip_growth
+#print axioms GoodHeightReduction.exists_goodHeight_interval
+#print axioms GoodHeightReduction.goodHeight_hcorr_bound
+#print axioms GoodHeightReduction.contourErrMult_eq_neg_hcorr
+#print axioms GoodHeightReduction.contourShiftMult_of_goodHeightBound
+#print axioms GoodHeightReduction.goodHeightBound_of_lowerBound
+#print axioms GoodHeightReduction.contourShiftMult_of_goodHeightLowerBound
+#print axioms GoodHeightReduction.explicitFormula31Mult_of_goodHeightBound
+#print axioms GoodHeightReduction.explicitFormula31_of_goodHeightBound_simple
+#print axioms GoodHeightReduction.explicitFormula31Mult_of_goodHeightLowerBound
+#print axioms GoodHeightReduction.explicitFormula31_of_goodHeightLowerBound_simple
+#check @GoodHeightReduction.GoodHeightBound
+#check @GoodHeightReduction.GoodHeightLowerBound
+#check @GoodHeightReduction.contourShiftMult_of_goodHeightBound
+#check @GoodHeightReduction.goodHeightBound_of_lowerBound
+#check @GoodHeightReduction.explicitFormula31Mult_of_goodHeightBound
+#check @ZetaStripGrowth.zeta_strip_growth
+#check @ZetaStripGrowth.zeta_deriv_strip_growth
+#check @GammaVertical.norm_Gamma_vertical_le_abs

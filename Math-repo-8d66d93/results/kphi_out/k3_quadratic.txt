@@ -1,0 +1,96 @@
+==============================================================================
+1. Certified amplitudes at r = sqrt(D),  D squarefree
+==============================================================================
+  D         u,v                 S_D      tail  a_eta=2S/log eps
+  2      (3, 2)    1.15202784126049   8.5e-12    1.307082329476
+  3      (2, 1)    1.02332795268314   6.4e-12    1.554078463818
+  5      (9, 4)    1.05965888710827   5.8e-12    0.734021091423
+  6      (5, 2)    1.05766309815893   4.9e-12    0.922743401430
+  7      (8, 3)    1.14809913594308   4.8e-12    0.829353833023
+ 10     (19, 6)    1.03152099252818   4.3e-12    0.567253980611
+ 11     (10, 3)    1.03473350439902   3.8e-12    0.691384208655
+ 13  (649, 180)    1.13116415191755   5.3e-12    0.315589492420
+ 14     (15, 4)    1.14649785625420   3.5e-12    0.674393760046
+ 15      (4, 1)    1.01867805775839   2.9e-12    0.987360431887
+ 17     (33, 8)    1.02341449672001   3.4e-12    0.488570375949
+ 19   (170, 39)    1.04667318681369   3.7e-12    0.359130041290
+ 21    (55, 12)    1.05306282389014   3.2e-12    0.448073924232
+ 22   (197, 42)    1.09741457325180   3.5e-12    0.367252784451
+ 23     (24, 5)    1.14572508175510   2.8e-12    0.591988704290
+ 26    (51, 10)    1.02043527522945   2.8e-12    0.441281074188
+
+  comparison with the thirty-entry table of results/rapidity.tex (selected):
+    D= 2: ours 1.30708232948  rapidity.tex 1.30708232948  diff -3.59e-12
+    D= 3: ours 1.55407846382  rapidity.tex 1.55407846382  diff -1.72e-12
+    D= 5: ours 0.73402109142  rapidity.tex 0.73402109142  diff +3.39e-12
+    D= 6: ours 0.92274340143  rapidity.tex 0.92274340143  diff +4.89e-13
+    D= 7: ours 0.82935383302  rapidity.tex 0.82935383302  diff +2.98e-12
+    D=10: ours 0.56725398061  rapidity.tex 0.56725398061  diff +1.45e-12
+    D=11: ours 0.69138420866  rapidity.tex 0.69138420866  diff -4.70e-12
+    D=13: ours 0.31558949242  rapidity.tex 0.31558949242  diff +1.03e-13
+    D=14: ours 0.67439376005  rapidity.tex 0.67439376005  diff -3.79e-12
+    D=15: ours 0.98736043189  rapidity.tex 0.98736043189  diff -2.80e-12
+  tail-bound check (6.5): actual S_D(Xmax)-S_D(X) vs bound(X)+bound(Xmax)
+    D=2 X=   100: S(1e5)-S(X)=2.861e-05  bound=4.546e-04  OK=True
+    D=2 X=  1000: S(1e5)-S(X)=3.117e-07  bound=5.398e-06  OK=True
+    D=2 X= 10000: S(1e5)-S(X)=3.085e-09  bound=6.483e-08  OK=True
+    D=3 X=   100: S(1e5)-S(X)=1.713e-05  bound=3.070e-04  OK=True
+    D=3 X=  1000: S(1e5)-S(X)=1.914e-07  bound=3.839e-06  OK=True
+    D=3 X= 10000: S(1e5)-S(X)=1.882e-09  bound=4.743e-08  OK=True
+    D=5 X=   100: S(1e5)-S(X)=3.084e-05  bound=3.759e-04  OK=True
+    D=5 X=  1000: S(1e5)-S(X)=3.213e-07  bound=3.976e-06  OK=True
+    D=5 X= 10000: S(1e5)-S(X)=3.200e-09  bound=4.565e-08  OK=True
+    D=7 X=   100: S(1e5)-S(X)=2.559e-05  bound=2.966e-04  OK=True
+    D=7 X=  1000: S(1e5)-S(X)=2.641e-07  bound=3.194e-06  OK=True
+    D=7 X= 10000: S(1e5)-S(X)=2.592e-09  bound=3.705e-08  OK=True
+
+
+==============================================================================
+2. Exact L-value closed forms for S_D (class number one cases)
+==============================================================================
+  D=2: zeta(3)L(3,chi_8)                 formula=   1.15202784126079771  actual=1.15202784126049  diff=3.12e-13
+  D=3: 1/2[z3 L(3,chi12)+beta3 L(3,chi-3)] formula=   1.02332795268332859  actual=1.02332795268314  diff=1.9e-13
+  D=5: (33/32) zeta(3)L(3,chi_5)         formula=   1.05965888710859765  actual=1.05965888710827  diff=3.23e-13
+  D=7: 1/2[z3 L(3,chi28)+beta3 L(3,chi-7)] formula=   1.14809913594333794  actual=1.14809913594308  diff=2.62e-13
+  D=11: 1/2[z3 L(3,chi44)+beta3 L(3,chi-11)] formula=   1.03473350439924858  actual=1.03473350439902  diff=2.26e-13
+  D=19: 1/2[z3 L(3,chi76)+beta3 L(3,chi-19)] formula=      1.04667318681402  actual=1.04667318681369  diff=3.34e-13
+  D=23: 1/2[z3 L(3,chi92)+beta3 L(3,chi-23)] formula=   1.14572508175530419  actual=1.14572508175510  diff=2.02e-13
+
+==============================================================================
+3. Non-square-root quadratic irrationals: orbit sums in the general order
+==============================================================================
+  r=phi^2          T= 3 N= 1 (d,c)=(0,1) u/v=3/1 beta=0.11111 terms=4165833
+      S = 1.02754801174166  (tail <= 9.7e-14)   a_eta = 0.1663048865523972
+  r=1+sqrt2        T= 2 N=-1 (d,c)=(1,2) u/v=5/2 beta=0.04000 terms=4999000
+      S = 1.15202784126075  (tail <= 2.5e-12)   a_eta = 0.2627367847556587
+  r=(3+sqrt13)/2   T= 3 N=-1 (d,c)=(1,3) u/v=10/3 beta=0.01000 terms=3748500
+      S = 1.09688645034421  (tail <= 1.2e-10)   a_eta = 0.149302696762376
+
+  exact consistency checks:
+    r=phi^2: S should equal zeta(3)L(3,chi5) = 1.02754801174167;
+             a_eta(phi^2) should equal a_eta(phi)/phi^3 = 0.1663048865523983
+    r=1+sqrt2: S should equal zeta(3)L(3,chi8) = 1.15202784126080;
+             a_eta = 2 zeta(3)L(3,chi8)/log(3+2sqrt2) * ((2sqrt2)/(2+2sqrt2))^3
+                   = 0.2627367847556691
+    r=(3+sqrt13)/2: S should equal zeta(3)L(3,chi13) = 1.09688645034477;
+             a_eta = 0.1493026967624521  (Z[r]=O_K, h=1)
+
+==============================================================================
+4. Exact sawtooth for r=sqrt(D): oscillation versus its bounds
+==============================================================================
+  For r=sqrt(D), Q is constant on orbits and eta_k = eta_0 + k log eps exactly:
+    Phi_one(T) = sum_d Q(d)^{-3} max(0, ceil((T-eta_0(d))/log eps))
+    E(T) = -c_D + sum_d w_d (1 - {(T-eta_0(d))/log eps})   for T >= log eps
+  Hence osc E = osc Psi, with  max_d w_d <= osc Psi <= W = sum_d w_d.
+  The unit orbit (u,v) and its multiples m(u,v) have Q=m^2, eta_0=log eps, total
+  jump sum_m m^{-6} = zeta(6), so zeta(6) <= osc Psi <= W.
+
+  D= 2: zeta(6)=1.017343062  osc(Psi)=1.017343062  W=1.152027841  max_jump~1.000000  (truncation P=700)
+  D= 3: zeta(6)=1.017343062  osc(Psi)=1.017343062  W=1.023327953  max_jump~1.000000  (truncation P=700)
+  D= 5: zeta(6)=1.017343062  osc(Psi)=1.017343062  W=1.059658887  max_jump~1.000000  (truncation P=700)
+  D= 6: zeta(6)=1.017343062  osc(Psi)=1.017343062  W=1.057663098  max_jump~1.000000  (truncation P=700)
+  D= 7: zeta(6)=1.017343062  osc(Psi)=1.017343062  W=1.148099136  max_jump~1.000000  (truncation P=700)
+  D=10: zeta(6)=1.017343062  osc(Psi)=1.017343059  W=1.031520993  max_jump~1.000000  (truncation P=700)
+  D=11: zeta(6)=1.017343062  osc(Psi)=1.017343062  W=1.034733504  max_jump~1.000000  (truncation P=700)
+  => osc(Psi) = zeta(6) to the displayed accuracy for all seven D tested;
+     the inequality zeta(6) <= osc(Psi) <= W is proved, the equality is numerical here.

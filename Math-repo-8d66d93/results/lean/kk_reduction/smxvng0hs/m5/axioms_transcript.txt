@@ -1,0 +1,367 @@
+KKAll.lean:97:33: warning: This simp argument is unused:
+  Matrix.fromBlocks_apply₂₂
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [kkMetric, kkMetricInv, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂,
+    Matrix.fromBlocks_apply₂₁, Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_one, Matrix.add_apply,
+    Matrix.smul_apply, Matrix.vecMulVec_apply, Matrix.one_apply, c11, Acol, Arow, invCol, invRow, inv11, smul_eq_mul,
+    Sum.inl.injEq, reduceCtorEq, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:99:48: warning: This simp argument is unused:
+  c11
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [kkMetric, kkMetricInv, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂,
+    Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_one,
+    Matrix.add_apply, Matrix.smul_apply, Matrix.vecMulVec_apply, Matrix.one_apply, Acol, Arow, invCol, invRow, inv11,
+    smul_eq_mul, Sum.inl.injEq, reduceCtorEq, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:99:59: warning: This simp argument is unused:
+  Arow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [kkMetric, kkMetricInv, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂,
+    Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_one,
+    Matrix.add_apply, Matrix.smul_apply, Matrix.vecMulVec_apply, Matrix.one_apply, c11, Acol, invCol, invRow, inv11,
+    smul_eq_mul, Sum.inl.injEq, reduceCtorEq, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:99:65: warning: This simp argument is unused:
+  invCol
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [kkMetric, kkMetricInv, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂,
+    Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_one,
+    Matrix.add_apply, Matrix.smul_apply, Matrix.vecMulVec_apply, Matrix.one_apply, c11, Acol, Arow, invRow, inv11,
+    smul_eq_mul, Sum.inl.injEq, reduceCtorEq, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:100:34: warning: This simp argument is unused:
+  reduceCtorEq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [kkMetric, kkMetricInv, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂,
+    Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_one,
+    Matrix.add_apply, Matrix.smul_apply, Matrix.vecMulVec_apply, Matrix.one_apply, c11, Acol, Arow, invCol, invRow,
+    inv11, smul_eq_mul, Sum.inl.injEq, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:100:48: warning: This simp argument is unused:
+  ↓reduceIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [kkMetric, kkMetricInv, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂,
+    Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_one,
+    Matrix.add_apply, Matrix.smul_apply, Matrix.vecMulVec_apply, Matrix.one_apply, c11, Acol, Arow, invCol, invRow,
+    inv11, smul_eq_mul, Sum.inl.injEq, reduceCtorEq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:148:6: warning: This simp argument is unused:
+  Matrix.fromBlocks_apply₂₁
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [kkMetric, kkMetricInv, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂,
+    Matrix.fromBlocks_apply₂₂, Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_one, Matrix.add_apply,
+    Matrix.smul_apply, Matrix.vecMulVec_apply, Matrix.one_apply, c11, Acol, Arow, invCol, invRow, inv11, smul_eq_mul,
+    Sum.inl.injEq, Sum.inr.injEq, reduceCtorEq, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:150:59: warning: This simp argument is unused:
+  Arow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [kkMetric, kkMetricInv, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂,
+    Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_one,
+    Matrix.add_apply, Matrix.smul_apply, Matrix.vecMulVec_apply, Matrix.one_apply, c11, Acol, invCol, invRow, inv11,
+    smul_eq_mul, Sum.inl.injEq, Sum.inr.injEq, reduceCtorEq, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:150:73: warning: This simp argument is unused:
+  invRow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [kkMetric, kkMetricInv, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂,
+    Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_one,
+    Matrix.add_apply, Matrix.smul_apply, Matrix.vecMulVec_apply, Matrix.one_apply, c11, Acol, Arow, invCol, inv11,
+    smul_eq_mul, Sum.inl.injEq, Sum.inr.injEq, reduceCtorEq, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:151:19: warning: This simp argument is unused:
+  Sum.inl.injEq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [kkMetric, kkMetricInv, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂,
+    Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_one,
+    Matrix.add_apply, Matrix.smul_apply, Matrix.vecMulVec_apply, Matrix.one_apply, c11, Acol, Arow, invCol, invRow,
+    inv11, smul_eq_mul, Sum.inr.injEq, reduceCtorEq, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:151:34: warning: This simp argument is unused:
+  Sum.inr.injEq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [kkMetric, kkMetricInv, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂,
+    Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_one,
+    Matrix.add_apply, Matrix.smul_apply, Matrix.vecMulVec_apply, Matrix.one_apply, c11, Acol, Arow, invCol, invRow,
+    inv11, smul_eq_mul, Sum.inl.injEq, reduceCtorEq, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:170:65: warning: This simp argument is unused:
+  Matrix.fromBlocks_apply₁₂
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [kkMetric, kkMetricInv, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₂₁,
+    Matrix.fromBlocks_apply₂₂, Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_one, Matrix.add_apply,
+    Matrix.smul_apply, Matrix.vecMulVec_apply, Matrix.one_apply, c11, Acol, Arow, invCol, invRow, inv11, smul_eq_mul,
+    Sum.inl.injEq, Sum.inr.injEq, reduceCtorEq, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:172:46: warning: This simp argument is unused:
+  Matrix.add_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [kkMetric, kkMetricInv, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂,
+    Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_one,
+    Matrix.smul_apply, Matrix.vecMulVec_apply, Matrix.one_apply, c11, Acol, Arow, invCol, invRow, inv11, smul_eq_mul,
+    Sum.inl.injEq, Sum.inr.injEq, reduceCtorEq, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:173:6: warning: This simp argument is unused:
+  Matrix.vecMulVec_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [kkMetric, kkMetricInv, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂,
+    Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_one,
+    Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, c11, Acol, Arow, invCol, invRow, inv11, smul_eq_mul,
+    Sum.inl.injEq, Sum.inr.injEq, reduceCtorEq, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:173:53: warning: This simp argument is unused:
+  Acol
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [kkMetric, kkMetricInv, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂,
+    Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_one,
+    Matrix.add_apply, Matrix.smul_apply, Matrix.vecMulVec_apply, Matrix.one_apply, c11, Arow, invCol, invRow, inv11,
+    smul_eq_mul, Sum.inl.injEq, Sum.inr.injEq, reduceCtorEq, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:173:65: warning: This simp argument is unused:
+  invCol
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [kkMetric, kkMetricInv, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂,
+    Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_one,
+    Matrix.add_apply, Matrix.smul_apply, Matrix.vecMulVec_apply, Matrix.one_apply, c11, Acol, Arow, invRow, inv11,
+    smul_eq_mul, Sum.inl.injEq, Sum.inr.injEq, reduceCtorEq, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:174:19: warning: This simp argument is unused:
+  Sum.inl.injEq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [kkMetric, kkMetricInv, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂,
+    Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_one,
+    Matrix.add_apply, Matrix.smul_apply, Matrix.vecMulVec_apply, Matrix.one_apply, c11, Acol, Arow, invCol, invRow,
+    inv11, smul_eq_mul, Sum.inr.injEq, reduceCtorEq, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:174:34: warning: This simp argument is unused:
+  Sum.inr.injEq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [kkMetric, kkMetricInv, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂,
+    Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_one,
+    Matrix.add_apply, Matrix.smul_apply, Matrix.vecMulVec_apply, Matrix.one_apply, c11, Acol, Arow, invCol, invRow,
+    inv11, smul_eq_mul, Sum.inl.injEq, reduceCtorEq, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:196:38: warning: This simp argument is unused:
+  Matrix.fromBlocks_apply₁₁
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [kkMetric, kkMetricInv, Matrix.fromBlocks_apply₁₂, Matrix.fromBlocks_apply₂₁,
+    Matrix.fromBlocks_apply₂₂, Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_one, Matrix.add_apply,
+    Matrix.smul_apply, Matrix.vecMulVec_apply, Matrix.one_apply, c11, Acol, Arow, invCol, invRow, inv11, smul_eq_mul,
+    Sum.inl.injEq, Sum.inr.injEq, reduceCtorEq, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:198:46: warning: This simp argument is unused:
+  Matrix.add_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [kkMetric, kkMetricInv, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂,
+    Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_one,
+    Matrix.smul_apply, Matrix.vecMulVec_apply, Matrix.one_apply, c11, Acol, Arow, invCol, invRow, inv11, smul_eq_mul,
+    Sum.inl.injEq, Sum.inr.injEq, reduceCtorEq, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:199:6: warning: This simp argument is unused:
+  Matrix.vecMulVec_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [kkMetric, kkMetricInv, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂,
+    Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_one,
+    Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, c11, Acol, Arow, invCol, invRow, inv11, smul_eq_mul,
+    Sum.inl.injEq, Sum.inr.injEq, reduceCtorEq, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:199:53: warning: This simp argument is unused:
+  Acol
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [kkMetric, kkMetricInv, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂,
+    Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_one,
+    Matrix.add_apply, Matrix.smul_apply, Matrix.vecMulVec_apply, Matrix.one_apply, c11, Arow, invCol, invRow, inv11,
+    smul_eq_mul, Sum.inl.injEq, Sum.inr.injEq, reduceCtorEq, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:199:73: warning: This simp argument is unused:
+  invRow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [kkMetric, kkMetricInv, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂,
+    Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_one,
+    Matrix.add_apply, Matrix.smul_apply, Matrix.vecMulVec_apply, Matrix.one_apply, c11, Acol, Arow, invCol, inv11,
+    smul_eq_mul, Sum.inl.injEq, Sum.inr.injEq, reduceCtorEq, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:200:19: warning: This simp argument is unused:
+  Sum.inl.injEq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [kkMetric, kkMetricInv, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂,
+    Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_one,
+    Matrix.add_apply, Matrix.smul_apply, Matrix.vecMulVec_apply, Matrix.one_apply, c11, Acol, Arow, invCol, invRow,
+    inv11, smul_eq_mul, Sum.inr.injEq, reduceCtorEq, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:200:49: warning: This simp argument is unused:
+  reduceCtorEq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [kkMetric, kkMetricInv, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂,
+    Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_one,
+    Matrix.add_apply, Matrix.smul_apply, Matrix.vecMulVec_apply, Matrix.one_apply, c11, Acol, Arow, invCol, invRow,
+    inv11, smul_eq_mul, Sum.inl.injEq, Sum.inr.injEq, ↓reduceIte]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:200:63: warning: This simp argument is unused:
+  ↓reduceIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [kkMetric, kkMetricInv, Matrix.fromBlocks_apply₁₁, Matrix.fromBlocks_apply₁₂,
+    Matrix.fromBlocks_apply₂₁, Matrix.fromBlocks_apply₂₂, Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_one,
+    Matrix.add_apply, Matrix.smul_apply, Matrix.vecMulVec_apply, Matrix.one_apply, c11, Acol, Arow, invCol, invRow,
+    inv11, smul_eq_mul, Sum.inl.injEq, Sum.inr.injEq, reduceCtorEq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:203:15: warning: This simp argument is unused:
+  invCol
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inv11, c11]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:203:23: warning: This simp argument is unused:
+  inv11
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [invCol, c11]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:203:30: warning: This simp argument is unused:
+  c11
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [invCol, inv11]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:534:4: warning: `ContinuousLinearMap.add_apply` has been deprecated: Use `_root_.add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `_root_.add_apply x`).
+KKAll.lean:686:13: warning: `ContinuousLinearMap.add_apply` has been deprecated: Use `_root_.add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `_root_.add_apply x`).
+KKAll.lean:686:44: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `_root_.smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `_root_.smul_apply x`).
+KKAll.lean:690:37: warning: This simp argument is unused:
+  Pi.add_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [gaugePhi, Pi.mul_apply, Complex.ofReal_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:883:8: warning: `ContinuousLinearMap.add_apply` has been deprecated: Use `_root_.add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `_root_.add_apply x`).
+KKAll.lean:883:39: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `_root_.smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `_root_.smul_apply x`).
+KKAll.lean:883:8: warning: This simp argument is unused:
+  ContinuousLinearMap.add_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ContinuousLinearMap.smul_apply, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:883:39: warning: This simp argument is unused:
+  ContinuousLinearMap.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ContinuousLinearMap.add_apply, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:898:8: warning: This simp argument is unused:
+  Complex.conjCLE_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+KKAll.lean:905:8: warning: `ContinuousLinearMap.sum_apply` has been deprecated: Use `_root_.sum_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sum_apply` to `_root_.sum_apply x`).
+KKAll.lean:905:8: warning: This simp argument is unused:
+  ContinuousLinearMap.sum_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'KK.det_kkMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.kkMetric_mul_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.kkMetric_inv_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.det_kkMetricInv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.qform_kkMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.qform_kkMetricInv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.sqrt_abs_det_kkMetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.lineElem_gauge_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.grad_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.grad_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.gaugeA_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.gaugeMap_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.gaugeA_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.fieldStrength_add_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.fieldStrength_gauge_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.mode_periodic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.mode_periodic_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.large_gauge_holonomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.fderiv_gaugePhi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.covDeriv_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.normSq_gaugePhase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.normSq_covDeriv_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.kkCurrent_gauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.inverse_metric_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.inverse_metric_mode_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.qform_kkMetricInv_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.qform_kkMetricInv_mass_zeroA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.grad_winding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.pd_jcov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.sum_gInv_antisym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.sum_gInv_eom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.divJ_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KK.divJ_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

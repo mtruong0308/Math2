@@ -1,0 +1,25 @@
+import Equivalence
+import FourierDecay
+import AutomaticLimit
+import HorizontalEdge
+import ZeroSumSeries
+#print axioms WeilCritLineRe.contourShiftMult_iff_explicitFormula31Mult
+#print axioms WeilCritLineRe.contourShiftReal_iff_explicitFormula31
+#print axioms WeilCritLineRe.tendsto_zeroSum_of_contourShiftMult
+#print axioms WeilFourier.exists_Phi_decay_strip_pow
+#print axioms WeilFourier.tendsto_horizontal_plus_of_poly_bound
+#print axioms WeilFourier.tendsto_horizontal_minus_of_poly_bound
+#print axioms WeilFourier.horizontal_minus_eq_conj_plus
+#print axioms WeilFourier.horizontalEdgeVanishing_iff_plus
+#print axioms WeilFourier.horizontalEdgeVanishing_of_poly_bound
+#print axioms WeilCritLineRe.exists_tendsto_contourErrorMult
+#print axioms WeilCritLineRe.exists_tendsto_contourErrorReal
+#print axioms WeilCritLineRe.tendsto_lineIntegralTrunc_eq_tsum
+#print axioms WeilCritLineRe.tendsto_contourErrorMult_zero_iff_zeroSum
+#print axioms WeilCritLineRe.tendsto_contourErrorReal_zero_iff_zeroSum
+#print axioms WeilCritLineRe.summable_zeroMult_Phi
+#print axioms WeilCritLineRe.tendsto_sum_zeroSet_zeroMult_Phi
+#print axioms WeilCritLineRe.tendsto_sum_zeroSet_Phi
+#print axioms WeilCritLineRe.contourShiftMult_iff_tsum_value
+#print axioms WeilCritLineRe.contourShiftReal_iff_tsum_value
+#print axioms WeilCritLineRe.analyticOrderNatAt_riemannZeta_le_of_nontrivialZero

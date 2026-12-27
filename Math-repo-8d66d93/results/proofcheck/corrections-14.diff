@@ -1,0 +1,602 @@
+--- a/results/proofcheck/DG-3/source_report.md
++++ b/results/proofcheck/DG-3/source_report.md
+@@ -93,7 +93,7 @@
+ 
+ **Proof.** Put $A_t=L+tI$. To prove inverse positivity, fix $u\in V$ and let $x=A_t^{-1}e_u$. Let $v$ be a vertex where $x_v$ is minimal. Since
+ $$(A_tx)(v)=t x_v+(Lx)(v)=t x_v+\sum_{w\sim v}(x_v-x_w),$$
+-and $x_v-x_w\le0$ for all neighbours $w$ of $v$, one has $t x_v\le e_u(v)$.
++and $x_v-x_w\le0$ for all neighbours $w$ of $v$, one has $t x_v\ge e_u(v)$.
+ 
+ If $v=u$, then $(Lx)(u)\le0$, hence $1=t x_u+(Lx)(u)\le t x_u$, so $x_u\ge1/t>0$; by minimality, $x_w\ge x_u>0$ for all $w$.
+ 
+--- a/results/proofcheck/DG-4/source_report.md
++++ b/results/proofcheck/DG-4/source_report.md
+@@ -1,7 +1,7 @@
+ # Fractional Green-kernel resistance metrics on closed Riemannian manifolds: sharp thresholds, solvable geometries, and failures of metric/geodesic structure
+ 
+ **Member:** m3 (swarm smy3n6sgg)  
+-**Status:** self-contained working report; all numbered results below are proved, and the numerical checks in `verification.py` / `verification_output.txt` corroborate the exact formulas and thresholds. No literature priority is claimed.
++**Status:** self-contained working report; all numbered results below are proved, and the numerical checks in `source_verification.py` / `source_verification_output.txt` corroborate the exact formulas and thresholds. No literature priority is claimed.
+ 
+ ---
+ 
+@@ -23,7 +23,7 @@
+ The series is initially understood distributionally; for $s>n/2$ it converges pointwise and defines a continuous kernel (see Theorem 1). The **fractional resistance** is
+ $$R_s(x,y):=\sum_{j=1}^{\infty}\lambda_j^{-s}\bigl(\varphi_j(x)-\varphi_j(y)\bigr)^2
+    =G_s(x,x)+G_s(y,y)-2G_s(x,y), \tag{0.2}$$
+-with values in $[0,\infty]$. For $s>n/2$ the series is absolutely convergent. We also set
++with values in $[0,\infty]$. For $s>n/2$ the series is absolutely convergent; for $s\le n/2$ the diagonal terms $G_s(x,x)$ are infinite and the identity in (0.2) is not read term by term at $x=y$, where the series gives $R_s(x,x)=0$. We also set
+ $$\rho_s(x,y):=R_s(x,y)^{1/2}. \tag{0.3}$$
+ All sums over $j$ are independent of the choice of orthonormal eigenbasis because they are traces of functions of $L$.
+ 
+@@ -144,7 +144,7 @@
+ $$c_{n,s}d^{2\beta}
+ =-\frac{d^2}{D_{n}}\left(\frac1{\varepsilon}-2\log d+O(1)\right),
+ \qquad D_n:=4^{n/2+1}\pi^{n/2}\Gamma(n/2+1)=\frac{4}{C_n}.$$
+-The divergent $\varepsilon^{-1}$ and the $O(1)$ terms are absorbed into the smooth diagonal part; the finite logarithmic term of $G_s(x,y)$ is $-(2/D_n)d^2\log(1/d)=-(C_n/2)d^2\log(1/d)$. Multiplying by $-2$ in $R_s=G_s(x,x)+G_s(y,y)-2G_s(x,y)$ gives (3.2).
++The divergent $\varepsilon^{-1}$ and the $O(1)$ terms are absorbed into the smooth diagonal part; the finite logarithmic term of $G_s(x,y)$ is $-(2/D_n)d^2\log(1/d)=-(C_n/2)d^2\log(1/d)$. Multiplying by $-2$ in $R_s=G_s(x,x)+G_s(y,y)-2G_s(x,y)$ gives (3.2). Equivalently, the heat-kernel representation gives the same constant directly: at $s=n/2+1$ the bracket is $p_t(x,x)+p_t(y,y)-2p_t(x,y)=2(4\pi t)^{-n/2}(1-e^{-d^2/4t})+O(t^{-n/2+1})$, and $\int_0^1(1-e^{-a/t})\,dt=a\log(1/a)+O(a)$ with $a=d^2/4$, giving $C_nd^2\log(1/d)+O(d^2)$.
+ 
+ For $s>n/2+1$, the singular term is $O(d^{2s-n})=o(d^2)$ (or smoother), so the quadratic term comes from the remainder. To identify it invariantly, define $u_x$ by (2.2). By (HK5), for any $v\in T_xM$,
+ $$\|d u_x(v)\|_{L^2}^2
+@@ -153,7 +153,7 @@
+ $u_{\exp_x v}=u_x+d u_x(v)+o(|v|)$ and therefore
+ $$\|u_{\exp_x v}-u_x\|^2=\|d u_x(v)\|^2+o(|v|^2),$$
+ which is exactly (3.3)--(3.4). Positivity of $Q_s$ follows because $d u_x(v)\neq0$ for $v\neq0$: if it vanished, then $d\varphi_j(x)(v)=0$ for every $j\ge1$; but the heat-kernel derivative asymptotic
+-$\sum_{j\ge1}e^{-t\lambda_j}(d\varphi_j(x)(v))^2=(4\pi t)^{-n/2}(2t)^{-1}|v|^2(1+O(t))$ as $t\downarrow0$ is strictly positive, a contradiction. Finally (3.5) follows from smoothness and positive definiteness of $Q_s$. $\square$
++$\sum_{j\ge1}e^{-t\lambda_j}(d\varphi_j(x)(v))^2=(4\pi t)^{-n/2}(2t)^{-1}|v|^2(1+O(t))$ as $t\downarrow0$ is strictly positive, a contradiction. Finally (3.5) follows from smoothness and positive definiteness of $Q_s$. Smoothness of $Q_s$ in $x$ is not obtained from the Taylor formula above; it follows from the local heat-kernel parametrix: the differentiated kernel $D_t(x)(v,w)=\partial_{x_a}\partial_{y_b}p_t(x,y)|_{y=x}v^aw^b\sim\sum_{m\ge0}a_m(x;v,w)t^{-n/2-1+m}$ has smooth coefficients $a_m$, and subtracting finitely many singular terms with a cutoff, integrating the remainder against $t^{s-1}$ (differentiating in $x$ after subtracting enough terms, possible since $s>n/2+1$), and adding back the subtracted terms with denominators $s-n/2-1+m>0$, gives a $C^\infty$ tensor. $\square$
+ 
+ ---
+ 
+@@ -204,7 +204,7 @@
+ This proves (4.2).
+ 
+ (2) For a $C^1$ curve $\gamma:[a,b]\to M$ with $\gamma'(t_0)\ne0$, choose a small subinterval and partition it into $N$ equal parameter pieces. In the regime $\frac n2<s<\frac n2+1$, each increment satisfies
+-$\rho_s(\gamma(t_i),\gamma(t_{i+1}))\asymp N^{-(s-n/2)}$ with $s-n/2<1$, so the $N$-th partition sum grows like $N^{1-(s-n/2)}\to\infty$. At $s=\frac n2+1$, each increment is $\asymp N^{-1}\sqrt{\log N}$, so the partition sum grows like $\sqrt{\log N}\to\infty$. Hence the length is infinite. For $s>\frac n2+1$, (3.5) gives a finite length bounded by a constant times the Riemannian length. The last assertion about the intrinsic metric follows because the length of every nonconstant smooth curve is infinite. The same partition argument combined with the local lower bounds shows that every rectifiable curve (not necessarily $C^1$) is constant: in the snowflake regime a segment of $\rho_s$-length $L/N$ has Riemannian diameter at most $C(L/N)^{1/(s-n/2)}$, and summing over $N$ segments gives total Riemannian variation $O(N^{1-1/(s-n/2)})\to0$; the critical case is analogous with the $d\sqrt{\log(1/d)}$ profile. $\square$
++$\rho_s(\gamma(t_i),\gamma(t_{i+1}))\asymp N^{-(s-n/2)}$ with $s-n/2<1$, so the $N$-th partition sum grows like $N^{1-(s-n/2)}\to\infty$. At $s=\frac n2+1$, each increment is $\asymp N^{-1}\sqrt{\log N}$, so the partition sum grows like $\sqrt{\log N}\to\infty$. Hence the length is infinite. For $s>\frac n2+1$, (3.5) gives a finite length bounded by a constant times the Riemannian length. The last assertion about the intrinsic metric follows because the length of every nonconstant smooth curve is infinite. The same partition argument combined with the local lower bounds shows that every rectifiable curve (not necessarily $C^1$) is constant: in the snowflake regime a segment of $\rho_s$-length $L/N$ has Riemannian diameter at most $C(L/N)^{1/(s-n/2)}$, and summing over $N$ segments gives total Riemannian variation $O(N^{1-1/(s-n/2)})\to0$; the critical case is analogous with the $d\sqrt{\log(1/d)}$ profile: at $s=\frac n2+1$, writing $D_N=\max_i d_i$ for a partition into pieces of $\rho_s$-length $\ell_i=L/N$ and large $N$, the local asymptotic gives $d_i\le C\ell_i/\sqrt{\log(1/D_N)}$; summing and using $D_N\le\sum_i d_i$ yields $D_N\to0$ and total Riemannian variation $\le CL/\sqrt{\log(1/D_N)}\to0$, so the curve is constant. $\square$
+ 
+ **Corollary 1 (Dimension--order compatibility for Markov resistance metrics).** In the classical subordination range $0<s\le1$, $L^s$ is the generator of the symmetric subordinate Brownian motion and its Green operator yields a Dirichlet-form resistance metric. For $s>1$ the spectral power is not a Dirichlet-form operator: complete monotonicity of $\lambda\mapsto e^{-t\lambda^s}$ fails (indeed near $\lambda=0$ its second derivative is negative for $s>1$), so by the Bernstein/Markov functional-calculus characterization $e^{-tL^s}$ is not a subordinate Markov semigroup; on $S^1$ this is also visible from the negative values of its Fourier kernel $K_{t,s}(\theta)=\frac1{2\pi}[1+2\sum_{k\ge1}e^{-tk^{2s}}\cos(k\theta)]$. Combining the range $0<s\le1$ with the pointwise finiteness condition $s>n/2$ gives a nonempty simultaneous range
+ $$\frac n2<s\le1 \iff n=1.$$
+@@ -236,7 +236,7 @@
+ 3. **(Small-$\theta$ asymptotics.)** As $\theta\downarrow0$,
+    $$\begin{aligned}
+    R_s(\theta)&=\frac{\theta^{2s-1}}{-\Gamma(2s)\cos(\pi s)}\bigl(1+o(1)\bigr),
+-   && \frac12<s<\frac32,\ s\ne \frac32,\\[2mm]
++   && \frac12<s<\frac32,\ s\ne 1,\\[2mm]
+    R_{3/2}(\theta)&=\frac{\theta^2}{\pi}\log\frac1\theta+O(\theta^2),
+    && s=\frac32,\\[2mm]
+    R_s(\theta)&=\frac{\zeta(2s-2)}{\pi}\theta^2+o(\theta^2),
+@@ -258,9 +258,9 @@
+ **(1)** Formula (5.1) follows from (0.2) and the complex Fourier basis: for $k\ne0$, $|e^{ik\theta}-1|^2=2(1-\cos k\theta)$, and $R=2(G(0)-G(\theta))$. The polylogarithm identity is the definition of $\operatorname{Li}_{2s}$. The closed forms follow from the standard Fourier series
+ $$\sum_{k=1}^{\infty}\frac{\cos(k\theta)}{k^2}=\frac{\pi^2}{6}-\frac{\pi\theta}{2}+\frac{\theta^2}{4}, \qquad
+ \sum_{k=1}^{\infty}\frac{\cos(k\theta)}{k^4}=\frac{\pi^4}{90}-\frac{\pi^2\theta^2}{12}+\frac{\pi\theta^3}{12}-\frac{\theta^4}{48},$$
+-for $0\le\theta\le2\pi$, or equivalently from (5.7) at integer $s$.
+-
+-**(2) Necessity of $s>1/2$** was proved in Theorem 1. **Sufficiency for $1/2<s\le1$:** put $f_s(\theta)=R_s(\theta)$. For $s=1$, $f_1$ is concave on $[0,2\pi]$ by (5.3). Let $\frac12<s<1$ and set $a=2-2s\in(0,1)$. Formally differentiating the Fourier series gives
++for $0\le\theta\le2\pi$.
++
++**(2) Necessity of $s>1/2$** was proved in Theorem 1. **Sufficiency for $1/2<s\le1$:** put $f_s(\theta)=R_s(\theta)$. For $s=1$, $f_1$ is concave on $[0,2\pi]$ by (5.3). Let $\frac12<s<1$ and set $a=2-2s\in(0,1)$. Differentiating the Fourier series in the Abel sense (justified by the integral representation below) gives
+ $$f_s''(\theta)=\frac{2}{\pi}\sum_{k=1}^{\infty}k^{2-2s}\cos(k\theta)
+ =\frac{2}{\pi}\sum_{k=1}^{\infty}k^a\cos(k\theta).$$
+ Using the integral representation
+@@ -329,13 +329,13 @@
+    $$R_s^{S^2}(\gamma)=\frac{1}{2\pi}\sum_{l=1}^{\infty}
+    \frac{2l+1}{\bigl[l(l+1)\bigr]^s}\bigl(1-P_l(\cos\gamma)\bigr),\qquad s>1. \tag{6.4}$$
+ 
+-*Proof.* (6.1) is immediate from the Fourier basis. For (6.2), Taylor expand $1-\cos(\ell\cdot v)=\frac12(\ell\cdot v)^2+O(|v|^4)$; the sum converges for $s>(n+2)/2$, and $\mathbb Z^n$ lattice symmetry gives $\sum|\ell|^{-2s}\ell_a\ell_b=\frac1n\delta_{ab}\sum|\ell|^{2-2s}$.
++*Proof.* (6.1) is immediate from the Fourier basis. For (6.2) ($s>\frac n2+1$), split the sum at $|\ell|\le|v|^{-1}$: for $|\ell|\le|v|^{-1}$ use $\left|1-\cos x-\frac{x^2}{2}\right|\le Cx^2\min(1,x^2)$ to get a remainder sum $O(|v|^4\cdot|v|^{-(n+4-2s)})=O(|v|^{2s-n})=o(|v|^2)$ since $2s-n>2$, while for $|\ell|>|v|^{-1}$ one has $0\le1-\cos\le2$ and $\sum_{|\ell|>|v|^{-1}}|\ell|^{-2s}=o(|v|^2)$; the leading term gives $\frac12\sum|\ell|^{-2s}(\ell\cdot v)^2$, and $\mathbb Z^n$ lattice symmetry gives $\sum|\ell|^{-2s}\ell_a\ell_b=\frac1n\delta_{ab}\sum|\ell|^{2-2s}$.
+ 
+ For (6.3), use the addition theorem for spherical harmonics:
+ $$\sum_{m=1}^{N_l}Y_{lm}(x)Y_{lm}(y)=\frac{N_l}{\omega_n}P_l^{(n)}(\cos\gamma),$$
+ and sum $2\lambda_l^{-s}N_l/\omega_n[1-P_l^{(n)}(\cos\gamma)]$ as in the circle case; the factor $2$ comes from $G(x,x)+G(y,y)-2G(x,y)$. On $S^2$, $N_l=2l+1$, $\omega_2=4\pi$, and $\lambda_l=l(l+1)$, giving (6.4). $\square$
+ 
+-**Numerical checks** (see `verification.py` and `verification_output.txt`): on $S^1$, the polylogarithm formula agrees with the closed forms to $10^{-51}$, the triangle inequality holds on a grid for $s=0.6,0.8,1.0$ and fails for $s=1.1,1.4,1.5,2.0$; the small-$\theta$ ratios converge to the predicted constants in (5.7). On $S^2$, the truncated series (6.4) shows the local transition at $s=3/2$: $R_s(2\gamma)/R_s(\gamma)$ is below $2$ for $s=1.2,1.4$, approaches $2$ at $s=1.5$, and exceeds $2$ for $s=1.6,2.0$. On $T^2$, partial sums of $G_s(0)$ at radius $R=10,20,40,80$ grow for $s=1.0$ (logarithmically) and $s=0.8$, while they stabilize for $s=1.2$; and for $s=3.5$ the ratio $R_s(\varepsilon e_1)/\varepsilon^2$ agrees with the exact $Q_s$ coefficient (6.2) to five digits.
++**Numerical checks** (see `source_verification.py` and `source_verification_output.txt`): on $S^1$, the polylogarithm formula agrees with the closed forms to $10^{-51}$, the triangle inequality holds on a grid for $s=0.6,0.8,1.0$ and fails for $s=1.1,1.4,1.5,2.0$; the small-$\theta$ ratios converge to the predicted constants in (5.7). On $S^2$, the truncated series (6.4) shows the local transition at $s=3/2$: $R_s(2\gamma)/R_s(\gamma)$ is below $2$ for $s=1.2,1.4$, approaches $2$ at $s=1.5$, and exceeds $2$ for $s=1.6,2.0$. On $T^2$, partial sums of $G_s(0)$ at radius $R=10,20,40,80$ grow for $s=1.0$ (logarithmically) and $s=0.8$, while they stabilize for $s=1.2$; and for $s=3.5$ the ratio $R_s(\varepsilon e_1)/\varepsilon^2$ agrees with the exact $Q_s$ coefficient (6.2) to five digits.
+ 
+ ---
+ 
+@@ -355,7 +355,7 @@
+ 
+ ## 8. Open points
+ 
+-1. **Global metricity range of $R_s$ in dimensions $n\ge2$.** We proved that $R_s$ is a metric on $S^1$ exactly for $1/2<s\le1$, that it always fails for $s>(n+1)/2$, and that the local triangle inequality holds in the range $s\le(n+1)/2$. The exact global threshold on general closed manifolds for $n\ge2$—in particular at the boundary $s=(n+1)/2$ and in the intermediate interval $(n+1)/2\ge s>n/2$—is not settled here. On $S^2$ and $T^2$ numerical tests at $s=1.4$ and $s=1.5$ are consistent with metricity up to $s=1.5$.
++1. **Global metricity range of $R_s$ in dimensions $n\ge2$.** We proved that $R_s$ is a metric on $S^1$ exactly for $1/2<s\le1$, that it always fails for $s>(n+1)/2$, and that the local triangle inequality holds for $s<(n+1)/2$ (the boundary case $s=(n+1)/2$ is not analysed here). The exact global threshold on general closed manifolds for $n\ge2$—in particular at the boundary $s=(n+1)/2$ and in the intermediate interval $(n+1)/2\ge s>n/2$—is not settled here. On $S^2$ and $T^2$ numerical tests at $s=1.4$ and $s=1.5$ are consistent with metricity up to $s=1.5$.
+ 
+ 2. **Geometric meaning of $Q_s$.** The tensor $Q_s$ in (3.4) is positive definite and smooth for $s>n/2+1$, but its decomposition into $g$ and curvature tensors (e.g. a possible traceless part proportional to the Ricci tensor) is not computed here. On homogeneous spaces it is proportional to $g$ by symmetry.
+ 
+--- a/results/proofcheck/DG-5/source_report.md
++++ b/results/proofcheck/DG-5/source_report.md
+@@ -50,7 +50,7 @@
+ d_g(x,y)^{-n-\alpha}\,\mathrm{d}v_g(y),
+ \tag{1.5}
+ $$
+-with the regional version obtained by restricting $y$ to $\Omega$ when $M$ is noncompact. The principal value is taken with geodesic balls centered at $x$; on a compact manifold and a $C^{1,1}$ boundary the limit exists (Lemma 3 and the standard cancellation of the odd leading singularity). The sign convention is chosen so that if $E_t$ expands in the outward normal direction with speed $\varphi\ge0$, then
++with the regional version obtained by restricting $y$ to $\Omega$ when $M$ is noncompact. The principal value is taken with geodesic balls centered at $x$; on a compact manifold and a $C^{1,1}$ boundary the limit exists (the local estimate in the proof of Theorem 3 and the standard cancellation of the odd leading singularity). The sign convention is chosen so that if $E_t$ expands in the outward normal direction with speed $\varphi\ge0$, then
+ $$
+ \left.\frac{d}{dt}\right|_{t=0}P_\alpha(E_t;M)
+ =\int_{\partial E}H_{\alpha,E}\,\varphi\,\mathrm{d}\sigma_g .
+@@ -211,7 +211,7 @@
+ $$
+ Here $\dot\chi=\varphi\,\delta_{\partial E}$: on the boundary, expanding outward at speed $\varphi$ adds a layer of thickness $t\varphi$, so the distributional derivative of the indicator is the surface measure weighted by $\varphi$. To justify (3.2), delete from the double integral the tube $\{d_g(x,y)<\varepsilon\}\cup\{d_g(x,\partial E)<\varepsilon\}\cup\{d_g(y,\partial E)<\varepsilon\}$ and pass to the limit. On the region between boundaries and away from the diagonal, dominated convergence applies. The singular local contribution is estimated as in Theorem 1(a): after tangential integration it is an integral of $\varphi(x)(u+v)^{-1-\alpha}$ with the odd leading term cancelling under the symmetric geodesic-ball principal value; the remaining even part is integrable for $\alpha<1$. The cutoffs around the diagonal converge to the principal value in (1.5).
+ 
+-Restricting (3.2) to $x\in\partial E$, the value of $\chi(x)$ at a density point can be taken as $1/2$ on the boundary (changing it does not affect the symmetric principal value). Since $\chi=0$ on $E^c$ and $\chi=1$ on $E$, we have
++Restricting (3.2) to $x\in\partial E$, the boundary value is fixed to the symmetric average $\chi(x)=1/2$: changing it by a constant $c$ changes the inner integral by $c\int_{M\setminus B^g_\varepsilon(x)}K_\alpha(x,y)\,\mathrm dv(y)\sim c\,\varepsilon^{-\alpha}/\alpha$, which diverges as $\varepsilon\downarrow0$. With $\chi|_{\partial E}=1/2$, $\chi=0$ on $E^c$ and $\chi=1$ on $E$, we have
+ $$
+ 2\left(\frac12-\chi(y)\right)
+ =\mathbf 1_{E^c}(y)-\mathbf 1_E(y).
+@@ -408,7 +408,7 @@
+ -\int_0^L(L-v)^{-1-\alpha}\mathrm dv
+ \right].
+ $$
+-The divergent cutoff terms near $v=L$ in the first and third integrals cancel; the first then contributes $L^{-\alpha}/\alpha$, the third contributes $-L^{-\alpha}/\alpha$ after subtraction of its cutoff divergence, and the second (the opposite slab face at $v<0$) contributes another $L^{-\alpha}/\alpha$. Their sum is $2L^{-\alpha}/\alpha$, giving the same value (4.3).
++The divergent cutoff terms near $v=L$ in the first and third integrals cancel; the finite part of the first is $0$, the third contributes $+L^{-\alpha}/\alpha$ after subtraction of its cutoff divergence, and the second (the opposite slab face at $v<0$) contributes another $L^{-\alpha}/\alpha$. Their sum is $2L^{-\alpha}/\alpha$, giving the same value (4.3).
+ 
+ **(b)** By rotational and scaling symmetry it suffices to compute at $p=Re_1$ and then set $R=1$. For $y=p+\rho\omega$ with $\omega\in\mathbb S^{m-1}$ and $\rho>0$, the Euclidean ball condition $|p+\rho\omega|\le R$ is
+ $$
+@@ -423,7 +423,7 @@
+ \dfrac{2\rho_0^{-\alpha}-\varepsilon^{-\alpha}}{\alpha}, & \rho_0>\varepsilon.
+ \end{cases}
+ $$
+-Integrating over $\mathbb S^{m-1}$ and letting $\varepsilon\downarrow0$, the $\varepsilon^{-\alpha}$ terms on the two hemispheres cancel because $\mathbb S^{m-1}$ has equal hemispheres under $\omega_1\mapsto-\omega_1$. What remains is
++Integrating over $\mathbb S^{m-1}$ and letting $\varepsilon\downarrow0$, the $\varepsilon^{-\alpha}$ terms on the two hemispheres cancel because $\mathbb S^{m-1}$ has equal hemispheres under $\omega_1\mapsto-\omega_1$. (For finite $\varepsilon$ the branch $\rho_0\le\varepsilon$, i.e.\ $-2R\omega_1\le\varepsilon$, leaves a cap of angular measure $O(\varepsilon)$ carrying $\varepsilon^{-\alpha}/\alpha$; its contribution is $O(\varepsilon^{1-\alpha})\to0$ since $\alpha<1$, and for $m=1$ the cap is absent for small $\varepsilon$.) What remains is
+ $$
+ H_{m,\alpha}^{\mathrm{ball}}(R)
+ =\frac{2}{\alpha}(2R)^{-\alpha}
+--- a/results/proofcheck/DG-6/source_report.md
++++ b/results/proofcheck/DG-6/source_report.md
+@@ -82,8 +82,7 @@
+    $\mathcal E_{\alpha,p}(\gamma)=\lambda^{p}\mathcal E_{\alpha,p}^{(1)}(\gamma)$
+    for the unit norm; the same homogeneity holds in any metric space under
+    uniform scaling of all distances.
+-3. Put $\gamma_T(t):=\gamma(t/T)$ for $t\in[0,T]\setminus\{0\}$ and extend
+-   continuously at the endpoints. Then
++3. Put $\gamma_T(t):=\gamma(t/T)$ for $t\in[0,T]$. Then
+    \[
+    \mathcal E^{T}_{\alpha,p}(\gamma_T)
+    =T^{\,1-\alpha p}\,\mathcal E^{1}_{\alpha,p}(\gamma).
+@@ -114,7 +113,7 @@
+  {q\,(q+1)},\qquad q:=p(1-\alpha)>0.
+ \tag{7}
+ \]
+-In particular, if every two points of $X$ are joined by a Hamiltonian geodesic
++In particular, if every two points of $X$ are joined by a minimizing constant-speed geodesic
+ segment, then
+ \[
+ \rho_{\alpha,p}(x,y)\le
+@@ -305,7 +304,7 @@
+ \]
+ Put $d:=|\sigma-\tau|$ and
+ $K(d):=(4\sinh^2(d/2))^{-1}$. For $d\ge1$, $K(d)\le C e^{-d}$; near $0$,
+-$K(d)\le C d^{-2}$. The support of non-constant differences is contained in an
++$K(d)\le C d^{-2}$; in fact $\sinh(d/2)\ge d/2$ gives the global bound $K(d)\le d^{-2}$ for all $d>0$. The support of non-constant differences is contained in an
+ interval of length $NM+\tfrac12$.
+ 
+ *Far pairs* ($d\ge M/2$): since $|g_N|\le1$,
+@@ -544,7 +543,7 @@
+ u(t)=(\phi(t),0),\qquad
+ v(t)=(\phi(t),\varepsilon\phi(t)(1-\phi(t)))
+ \]
+-are distinct minimizers with equal energy for every $\varepsilon\ne0$: the extra component never exceeds the first in absolute value and vanishes at the endpoints. Thus uniqueness holds in strictly convex finite-dimensional norms such as Euclidean or $\ell^q$ ($1<q<\infty$), but not in arbitrary normed spaces.
++are distinct minimizers with equal energy for every $0<|\varepsilon|\le1$: for such $\varepsilon$ the extra component never exceeds the first in absolute value, and it vanishes at the endpoints. Thus uniqueness holds in strictly convex finite-dimensional norms such as Euclidean or $\ell^q$ ($1<q<\infty$), but not in arbitrary normed spaces.
+ 
+ ### Corollary 8 (no parameterization-free nonzero fractional length)
+ 
+--- a/results/proofcheck/GR-2/source_report.md
++++ b/results/proofcheck/GR-2/source_report.md
+@@ -226,7 +226,7 @@
+ \quad(q\ne2)
+ \tag{3.7}
+ $$
+-(and its logarithmic limit at $q=2$) evaluates to $0$ to between $10^{-52}$ and $10^{-27}$ for $s=0.25,0.50,0.60,0.75$ at $r=1$ in 100-digit arithmetic; see Section 8 of the verification output.
++(and its logarithmic limit at $q=2$) evaluates to $0$ to between $1.0\times10^{-54}$ and $8.9\times10^{-28}$ for $s=0.25,0.50,0.60,0.75$ at $r=1$ in 100-digit arithmetic; see Section 8 of the verification output.
+ 
+ ---
+ 
+@@ -418,9 +418,9 @@
+ $$
+ and differentiating under the integral gives the derivative estimate. Inserting into the ADM flux formula (5.1) gives (5.6). The $s=1$ constant follows from $\kappa_1=4\pi$ and $2\cdot1\cdot Q/(4\pi)=Q/(2\pi)$. ∎
+ 
+-**Corollary 5.4 (positive compact source still has zero mass).** *Under the hypotheses of Theorem 5.3, if in addition $\sigma$ is locally bounded (for example smooth on a neighbourhood of its support), and if $\sigma\ge0$ is not identically zero, then $u(x)>0$ is finite and continuous for all $x\in\mathbb R^3$, so $\psi=1+u>1$ is a globally positive smooth conformal factor. Nevertheless $m_{\rm ADM}=0$ for every $0<s<1$.*
+-
+-**Proof.** The Green kernel $\kappa_s^{-1}|x-y|^{-q}$ is strictly positive for $x\ne y$, so $u(x)=\int G_s(x-y)\sigma(y)dy>0$ if $\sigma\ge0$ and nonzero; under the added local boundedness, the integral is finite at every point and continuous, giving the smooth conformal factor. The mass conclusion is already (5.6). Without local boundedness, one can have $u(x)=+\infty$ at an interior point: for $s=\frac12$ and $\sigma(y)=|y|^{-2}\mathbf 1_{\{|y|<1\}}\in L^1$, one gets $u(0)=+\infty$, while positivity in the extended sense and the zero-mass conclusion remain valid. ∎
++**Corollary 5.4 (positive compact source still has zero mass).** *Under the hypotheses of Theorem 5.3, if in addition $\sigma$ is locally bounded (for example smooth on a neighbourhood of its support), and if $\sigma\ge0$ is not identically zero, then $u(x)>0$ is finite and continuous for all $x\in\mathbb R^3$, so $\psi=1+u>1$ is a globally positive continuous conformal factor (it is smooth whenever $\sigma$ is smooth, e.g.\ $\sigma\in C_c^\infty$). Nevertheless $m_{\rm ADM}=0$ for every $0<s<1$.*
++
++**Proof.** The Green kernel $\kappa_s^{-1}|x-y|^{-q}$ is strictly positive for $x\ne y$, so $u(x)=\int G_s(x-y)\sigma(y)dy>0$ if $\sigma\ge0$ and nonzero; under the added local boundedness, the integral is finite at every point and continuous, giving the continuous conformal factor. The mass conclusion is already (5.6). Without local boundedness, one can have $u(x)=+\infty$ at an interior point: for $s=\frac12$ and $\sigma(y)=|y|^{-2}\mathbf 1_{\{|y|<1\}}\in L^1$, one gets $u(0)=+\infty$, while positivity in the extended sense and the zero-mass conclusion remain valid. ∎
+ 
+ **Remark 5.5 (application to the nonlinear Hamiltonian constraint).** In the fractional Hamiltonian constraint (2.6) at $K_{ij}=0$,
+ $$
+@@ -545,7 +545,7 @@
+ 5. 50-digit sample table for $s=0.1,0.25,0.5,0.75,1$;
+ 6. direct checks of the sign of $R'$ around $r_h$ and of the ADM flux at $r=10^{30}$;
+ 7. numerical integration of the second-end proper distance showing $R/L\to 2q-1$;
+-8. a 100-digit numerical principal-value evaluation of $A_s r^{-q}$ at $r=1$, yielding values between $10^{-52}$ and $10^{-27}$ for $s=0.25,0.5,0.6,0.75$;
++8. a 100-digit numerical principal-value evaluation of $A_s r^{-q}$ at $r=1$, yielding values between $1.0\times10^{-54}$ and $8.9\times10^{-28}$ for $s=0.25,0.5,0.6,0.75$;
+ 9. computation of the Penrose deficit $R_h/2-m_{\rm ADM}$.
+ 
+ Run with
+--- a/results/proofcheck/GR-3/source_report.md
++++ b/results/proofcheck/GR-3/source_report.md
+@@ -183,7 +183,7 @@
+ 2A\,a\,\frac{w'}w\,\dot a=0.
+ \tag{2.10}
+ $$
+-Since $A,a,w>0$, one gets $w'=0$ on every such interval, and by continuity at boundary points. If $\dot a\equiv0$ on an interval, (2.6) and (2.9) reduce to $U(a)=0$ and $U'(a)=0$; for $U=\rho_\Lambda a^3+\rho_{m0}$ with $a>0$ this forces $\rho_\Lambda=\rho_{m0}=0$. $\square$
++Since $A,a,w>0$, one gets $w'=0$ on every such interval, and by continuity at boundary points. If $\dot a\equiv0$ on an interval, (2.6) and (2.9) reduce to $U(a)=0$ and $U'(a)=0$; for $U=\rho_\Lambda a^3+\rho_{m0}$ with $a>0$ this forces $\rho_\Lambda=\rho_{m0}=0$; then $U\equiv0$ and the lapse constraint (2.6) forces $\dot a\equiv0$ on the whole interval, contradicting the nonstatic assumption. Hence a static subinterval cannot coexist with a nonstatic one, and the step ``by continuity at boundary points'' is valid. $\square$
+ 
+ **Consequence for fractional weights.** The choices $w(t)=t^\beta$, $w(t)=(t-t_0)^\beta$, or any nonconstant weight with $\beta\ne0$, have $w'\ne0$ wherever $t>0$ (or $t>t_0$), and therefore are incompatible with an expanding or contracting dust/$\Lambda$ phase if both lapse and scale factor are varied in the usual Einstein–Hilbert minisuperspace action.
+ 
+@@ -283,9 +283,9 @@
+    =Q^2(2\alpha-1)\Gamma(\alpha)^2\,T^{1-2\alpha}.
+    \tag{2.21}
+    $$
+-2. **If $0<\alpha\le\tfrac12$**, then $g_T\notin L^2(0,T)$, the terminal trace is unbounded on $L^2(0,T)$, and for every $Q\ne0$
+-   $$
+-   \inf_{\substack{f\in L^2,\;q(T)=Q}}J_\alpha[q]=0,
++2. **If $0<\alpha\le\tfrac12$**, then $g_T\notin L^2(0,T)$, the terminal trace is unbounded on $L^2(0,T)$, and for every $Q\ne0$, with $D_T:=\{f\in L^2(0,T):\int_0^T(T-s)^{\alpha-1}|f(s)|\,ds<\infty\}$ (a dense subspace containing $C_c^\infty(0,T)$),
++   $$
++   \inf_{\substack{f\in D_T,\;q(T)=Q}}J_\alpha[q]=0,
+    \tag{2.22}
+    $$
+    but the infimum is not attained. Hence there is no stationary point of the constrained finite-action variational problem.
+@@ -334,7 +334,7 @@
+ =+\infty
+ \tag{2.27}
+ $$
+-for $\alpha<\tfrac12$ as a power law, and logarithmically at $\alpha=\tfrac12$. Hence $J_\alpha[q_\varepsilon]=\|f_\varepsilon\|_2^2\to0$ within the classical admissible class. It cannot be attained, because $f=0$ a.e. would imply $q(T)=0\ne Q$. Thus there is no minimizer. $\square$
++for $\alpha<\tfrac12$ as a power law, and logarithmically at $\alpha=\tfrac12$. Hence $J_\alpha[q_\varepsilon]=\|f_\varepsilon\|_2^2\to0$ within the classical admissible class. It cannot be attained, because $f=0$ a.e. would imply $q(T)=0\ne Q$. Thus there is no minimizer. For the last assertion, let $f\in D_T$ with $q(T)=Q\ne0$ be stationary under variations $h\in C_c^\infty(0,T)$ with $\langle g_T,h\rangle=0$ (these preserve the trace and the endpoints); then $2\langle f,h\rangle=0$ for all such $h$, so $f=c\,g_T$ distributionally, which forces $c=0$, hence $f=0$ a.e. and $q(T)=0$, a contradiction. $\square$
+ 
+ ---
+ 
+@@ -438,7 +438,7 @@
+ 4. The standard dust Friedmann constraint (1.9) is not satisfied for $\alpha\ne1$: near $t=0$,
+    $\dot q_*^2\propto t^{2\alpha-2}$ is not constant and $\rho\propto a_*^{-3}\propto t^{-2\alpha}$ has a different exponent from $3H^2\propto t^{-2}$. Equality of exponents requires $2\alpha=2$, i.e. $\alpha=1$.
+ 5. The solution depends explicitly on the future endpoint $T$ in its kernel $(T-s)^{\alpha-1}$. If $q(T)$ is left free, the quadratic form $J_\alpha$ has infimum $0$, attained uniquely at the constant $q=0$; the physical action $S_{\alpha,\mu}^{(0)}[q]=-B\mu^{2-2\alpha}J_\alpha[q]-\text{const}$ with $B>0$ is unbounded below and has only a stationary maximum at $q=0$, not a minimum. Thus nontrivial evolution in the fixed-endpoint stationary problem requires future boundary data.
+-6. At $\alpha=1$, (2.29)–(2.31) reduce to $q_*(t)=Qt/T$ and $a_*(t)=Q^{2/3}(t/T)^{2/3}$, recovering the exact radiation-free flat FLRW dust solution. The limit $\alpha\uparrow1$ is nonuniform near $T$: for every $\alpha<1$, $q_*'(t)\to+\infty$ as $t\uparrow T$, whereas at $\alpha=1$ the derivative is the finite constant $Q/T$.
++6. At $\alpha=1$, (2.29)–(2.31) reduce to $q_*(t)=Qt/T$ and $a_*(t)=Q^{2/3}(t/T)^{2/3}$, recovering the exact dust-only ($\Lambda=0$) flat FLRW solution when the lapse constraint (1.9) is matched, i.e.\ when $B(Q/T)^2=V_0\rho_{m0}$. The limit $\alpha\uparrow1$ is nonuniform near $T$: for every $\alpha<1$, $q_*'(t)\to+\infty$ as $t\uparrow T$, whereas at $\alpha=1$ the derivative is the finite constant $Q/T$.
+ 
+ **Proof.** By Theorem 5 with $Q>0$, the unique minimizer in the admissible class is
+ $$
+@@ -495,7 +495,7 @@
+ 
+ ## 3. Verification
+ 
+-The script `verify.py` in this directory performs symbolic and high-precision numerical checks. Its saved output is `verification_output.txt`. It checks:
++The script `source_verify.py` in this directory performs symbolic and high-precision numerical checks. Its saved output is `source_verification_output.txt`. It checks:
+ 
+ 1. the symbolic elimination of $\ddot a$ and $U'(a)$ from the Euler–Lagrange equation, yielding exactly the residual $2A\,a\dot a\,w'$ in Theorem 2;
+ 2. the Taylor obstruction in Theorem 3, yielding coefficient
+--- a/results/proofcheck/OP-2/source_report.md
++++ b/results/proofcheck/OP-2/source_report.md
+@@ -326,22 +326,26 @@
+    \]
+    Consequently $\operatorname{Ran}T_\alpha$ is dense in $L^2(0,1)$.
+ 
+-**Proof.** Suppose first that $f\in L^2(0,1)$ and $T_\alpha f=0$. By (1.3),
++**Proof.** Let $f\in L^1(0,1)$ with $T_\alpha f=0$. Since $\alpha>1$, $G_\alpha$ is bounded and $I^\alpha f$ is continuous, and $T_\alpha f=I^\alpha f-t(I^\alpha f)(1)$; hence $I^\alpha f(t)=ct$ with $c=(I^\alpha f)(1)$:
+ \[
+  I^\alpha f(t)=c t,\qquad c:=(I^\alpha f)(1).
+ \tag{4.3}
+ \]
+-Set $g:=I^{\alpha-1}f\in L^1(0,1)$. Since $I^1g=I^\alpha f=ct$, differentiation yields $g(t)=c$ a.e. Applying $I^{2-\alpha}$ and using the semigroup law gives
++Set $g:=I^{\alpha-1}f$. Then $g\in L^1(0,1)$ by Tonelli:
++\[
++\int_0^1\!\!\int_0^t (t-s)^{\alpha-2}|f(s)|\,ds\,dt=\frac1{\alpha-1}\int_0^1(1-s)^{\alpha-1}|f(s)|\,ds<\infty.
++\]
++The $L^1$ semigroup identities give $I^1g=I^\alpha f=ct$, hence $g(t)=c$ a.e. Applying $I^{2-\alpha}$ and using the semigroup law gives
+ \[
+  I^1f=I^{2-\alpha}g=c\,\frac{t^{2-\alpha}}{\Gamma(3-\alpha)}.
+ \]
+-Differentiating,
++Differentiating (for $1<\alpha<2$),
+ \[
+  f(t)=\frac{c(2-\alpha)}{\Gamma(3-\alpha)}t^{1-\alpha}
+       =\frac{c}{\Gamma(2-\alpha)}t^{1-\alpha}\quad\text{a.e.}
+ \tag{4.4}
+ \]
+-Conversely, for $f_\alpha$ one has $I^\alpha f_\alpha(t)=t$, hence $T_\alpha f_\alpha(t)=t-t\,(1)=0$. Thus the algebraic kernel in $L^1$ is exactly $\operatorname{span}\{f_\alpha\}$. Now
++Conversely, for $f_\alpha$ one has $I^\alpha f_\alpha(t)=t$, hence $T_\alpha f_\alpha(t)=t-t\,(1)=0$. Thus for $1<\alpha<2$ the algebraic kernel in $L^1$ is exactly $\operatorname{span}\{f_\alpha\}$; at the endpoint $\alpha=2$ the same differentiation gives $g=c$ and $I^0g=c=I^1f$, so the $L^1$ kernel is $\{0\}$. Now
+ \[
+  \|f_\alpha\|_{L^2}^2
+  =\frac{1}{\Gamma(2-\alpha)^2}\int_0^1t^{2-2\alpha}\,dt,
+@@ -542,7 +546,7 @@
+ - the exact integral (4.5) for the $\alpha=3/2$ threshold;
+ - the closed forms (6.3) and the harmonic divergence at $\alpha=1$.
+ 
+-A caveat on the script: for non-dyadic $\alpha$ it passes a Python binary float into `mp.gamma`, which rounds the Gamma argument before arbitrary-precision evaluation and can shift high-index zeros under the alternating cancellation of the series. The $\alpha=3/2$ zeros (dyadic) and the quoted first $\alpha=1.7$ pair are unaffected; higher-index non-dyadic zeros in the source output should be replaced by fresh high-precision values.
++A caveat on the script: for non-dyadic $\alpha$ it passes a Python binary float into `mp.gamma`, which rounds the Gamma argument before arbitrary-precision evaluation and can shift high-index zeros under the alternating cancellation of the series. The $\alpha=3/2$ zeros (dyadic) and the quoted first $\alpha=1.7$ pair are unaffected at the quoted precision; higher-index non-dyadic zeros in the source output should be replaced by fresh high-precision values.
+ 
+ Representative output (`verification_output.txt`):
+ 
+--- a/results/proofcheck/OP-3/source_report.md
++++ b/results/proofcheck/OP-3/source_report.md
+@@ -452,11 +452,12 @@
+ \|M_{F_\alpha}k_w\|^2
+ =(1-|w|^2)\frac1{2\pi}\int_{\mathbb T}
+ \frac{|F_\alpha(e^{it})|^2}{|1-\bar w e^{it}|^2}\,dt
+-\longrightarrow |F_\alpha(w)|^2
+-$$
+-(and continuity at $-1$) gives $\liminf_N\|A_N\|\ge2^\alpha$. Since $\|T_\alpha\|=2^\alpha$, the claim follows. $\square$
+-
+-By Proposition 4.1, the finite sections converge to $T_\alpha$ both strongly and in operator norm, yet their spectra are all the singleton $\{1\}$. This is possible because $T_\alpha$ is not compact and its spectrum is not determined continuously by operator-norm convergence of operators; in fact $\{1\}\subset K_\alpha$ but, for $0<\alpha\le2$, $1\notin\Gamma_\alpha=\sigma_{\mathrm{ess}}(T_\alpha)$ and $\operatorname{dist}(1,\Gamma_\alpha)>0$ (see Corollary 4.4 below).
++=P[|F_\alpha|^2](w)
++\longrightarrow |F_\alpha(-1)|^2=4^\alpha\qquad(w\to-1\ \text{radially}),
++$$
++by the Poisson-kernel approximate identity and continuity of $|F_\alpha|^2$ at $-1$; this gives $\liminf_N\|A_N\|\ge2^\alpha$. Since $\|T_\alpha\|=2^\alpha$, the claim follows. $\square$
++
++By Proposition 4.1, the finite sections converge to $T_\alpha$ strongly and $\|A_N\|_{2\to2}\to\|T_\alpha\|=2^\alpha$, yet their spectra are all the singleton $\{1\}$. (They do not converge in operator norm: $A_N$ has finite rank while $T_\alpha$ is not compact, and the test $f_N=z^{N-1}\in H_N$ gives $P_NT_\alpha P_Nf_N=z^{N-1}$ and hence $\|(T_\alpha-P_NT_\alpha P_N)f_N\|_2\ge|c_1^{(\alpha)}|=\alpha$.) This is possible because $T_\alpha$ is not compact and its spectrum is not determined continuously by strong convergence with convergence of norms; in fact $\{1\}\subset K_\alpha$ but, for $0<\alpha\le2$, $1\notin\Gamma_\alpha=\sigma_{\mathrm{ess}}(T_\alpha)$ and $\operatorname{dist}(1,\Gamma_\alpha)>0$ (see Corollary 4.4 below).
+ 
+ ### Lemma 4.2 (inverse matrix)
+ 
+@@ -617,9 +618,9 @@
+ 0<d_\alpha:=\operatorname{dist}(1,\Gamma_\alpha),
+ \tag{4.15}
+ $$
+-while every finite section has spectrum $\{1\}$. Hence $\bigcup_N\sigma(A_N)=\{1\}$ stays a positive distance away from the essential spectrum of $T_\alpha$, and $\sigma(A_N)$ fails to approximate $\Gamma_\alpha$ even though $A_N\to T_\alpha$ strongly and in norm.
+-
+-**Proof of (4.13).** For $A_N=I-S_N$ with $S_N$ the truncated shift, $A_N^*A_N$ is tridiagonal with diagonal $(2,\dots,2,1)$ and off-diagonals $-1$. Its characteristic equation is solved by the vectors $v^{(k)}_j=\sin((j+1)\varphi)$ with $\varphi=k\pi/(2N+1)$ (or equivalently by direct recurrence from the last row boundary condition); the eigenvalues are $4\cos^2(k\pi/(2N+1))$, $1\le k\le N$. Taking square roots yields (4.13). The asymptotic in (4.14) follows from $\sin(\pi/(4N+2))\sim\pi/(4N+2)$. $\square$
++while every finite section has spectrum $\{1\}$. Hence $\bigcup_N\sigma(A_N)=\{1\}$ stays a positive distance away from the essential spectrum of $T_\alpha$, and $\sigma(A_N)$ fails to approximate $\Gamma_\alpha$ even though $A_N\to T_\alpha$ strongly and $\|A_N\|\to\|T_\alpha\|$.
++
++**Proof of (4.13).** For $A_N=I-S_N$ with $S_N$ the truncated shift, $A_N^*A_N$ is tridiagonal with diagonal $(2,\dots,2,1)$ and off-diagonals $-1$. Its characteristic equation is solved by the vectors $v_j=\sin((j+1)\varphi_r)$ with $\varphi_r=(2r+1)\pi/(2N+1)$, $r=0,\dots,N-1$ (the last-row condition is $\sin((N+1)\varphi)=\sin(N\varphi)$); the eigenvalues are $2-2\cos\varphi_r=4\sin^2(\varphi_r/2)=4\cos^2((N-r)\pi/(2N+1))$, i.e.\ $4\cos^2(k\pi/(2N+1))$, $1\le k\le N$ after $k=N-r$. Taking square roots yields (4.13). The asymptotic in (4.14) follows from $\sin(\pi/(4N+2))\sim\pi/(4N+2)$. $\square$
+ 
+ ---
+ 
+@@ -654,8 +655,8 @@
+ $T_\alpha T_\beta=M_{F_\alpha F_\beta}=M_{F_{\alpha+\beta}}=T_{\alpha+\beta}$. Part 2 was proved in Theorem 2.1(6).
+ 
+ For part 3, first take $\alpha\to0$ and fix $f\in H^2$. For $t\notin2\pi\mathbb Z$, $1-e^{it}\ne0$, hence
+-$F_\alpha(e^{it})\to1$ as $\alpha\to0$. For $0\le\alpha\le\alpha_0$,
+-$|F_\alpha(e^{it})|=|1-e^{it}|^\alpha\le\max(1,2^{\alpha_0})=:M$, so
++$F_\alpha(e^{it})\to1$ as $\alpha\to0$. For $0\le\alpha\le1$,
++$|F_\alpha(e^{it})|=|1-e^{it}|^\alpha\le\max(1,2)=2=:M$, so
+ $|F_\alpha(e^{it})-1|^2|f(e^{it})|^2\le(M+1)^2|f(e^{it})|^2$. Since the exceptional set $t=0$ has measure zero, dominated convergence gives
+ $$
+ \|T_\alpha f-f\|_{H^2}^2
+--- a/results/proofcheck/OP-4/source_report.md
++++ b/results/proofcheck/OP-4/source_report.md
+@@ -343,8 +343,11 @@
+ \frac1\gamma\int_0^R e^{\phi(\rho)-\phi(R)}\,d\rho .
+ \]
+ For \(0\le R\le a\), the exponent in the row sum is at most
+-\(\phi(R)+\delta\le\delta\) because \(\phi(R)\le0\); splitting at \(r=2a\) and using
+-\(\phi'(r)\ge c a^{p-1}(r-a)\) for \(r\ge a\) shows that the total integral is at most
++\(\phi(R)+\delta\le\delta\) because \(\phi(R)\le0\). Since \(\phi'(r)=(r^p-a^p)/\gamma\),
++on \([a,2a]\) one has \(\phi'(r)\ge c_p a^{p-1}(r-a)/\gamma\) with
++\(c_p=\min_{1\le u\le2}(u^p-1)/(u-1)>0\) (\(c_p=2^p-1\) for \(p<1\), \(c_p=p\) for \(p\ge1\)),
++while on \([2a,\infty)\) one has \(r^p-a^p\ge(1-2^{-p})r^p\), so \(\phi'(r)\ge c_p' r^p/\gamma\);
++splitting at \(r=2a\) with these two bounds shows that the total integral is at most
+ \(C_{p,\gamma}(1+a)e^\delta\). For \(R\ge a\), the row exponent is nonpositive and
+ decays away from \(r=R\); the same convexity estimate bounds the integral by
+ \(C_{p,\gamma}(1+a)\). The column integral is handled by the same split at \(R=a\)
+@@ -521,9 +524,9 @@
+ 
+ #### Proof
+ 
+-Again Lemma 3 handles \(\eta\). For \(C>0\) and \(t\le\xi\),
+-\[
+-0<K_C(\xi,t)\le k_C(\xi-t):=\frac1\gamma e^{-C(\xi-t)/\gamma}\mathbf 1_{\xi\ge t}.
++Again Lemma 3 handles \(\eta\). For \(C>0\) and \(t\le\xi\), (2.5) gives \(K_C(\xi,t)\le0\) and
++\[
++|K_C(\xi,t)|\le k_C(\xi-t):=\frac1\gamma e^{-C(\xi-t)/\gamma}\mathbf 1_{\xi\ge t}.
+ \]
+ The kernel \(k_C\) is the one-sided exponential convolution kernel. On \(L^2(\mathbb R)\), its Fourier multiplier is
+ \[
+@@ -543,12 +546,12 @@
+ \]
+ and therefore
+ \[
+-K_C(\xi,t)
++|K_C(\xi,t)|
+ \ge \frac1\gamma e^{-(C+L^p)(\xi-t)/\gamma}.
+ \]
+ Writing \(d:=\xi+L/2\ge1\),
+ \[
+-(R_Cf_C)(\xi)
++|(R_Cf_C)(\xi)|
+ \ge
+ \frac{1}{\sqrt L}\int_0^d\frac1\gamma e^{-(C+L^p)s/\gamma}\,ds
+ =
+--- a/results/proofcheck/PDE-3/source_report.md
++++ b/results/proofcheck/PDE-3/source_report.md
+@@ -21,7 +21,7 @@
+    p_{\lambda,t}(x)\sim C_{d,s}(\lambda,t)\,e^{-\lambda|x|}|x|^{-(d+1)/2-s},
+    \qquad |x|\to\infty,
+    $$
+-   with $C_{d,s}(\lambda,t)$ explicit in (4.3).
++   with $C_{d,s}(\lambda,t)$ explicit in (4.5).
+ 3. **Untempered polynomial tail and transition (Theorem 4.3).** At $\lambda=0$,
+    $$
+    p_{0,t}(x)\sim C_{0,d,s}\,t\,|x|^{-d-2s},
+@@ -39,8 +39,8 @@
+    p_{\lambda,t}(x)=\frac{e^{t\lambda}\lambda t}{\pi\sqrt{x^2+t^2}}\,
+    K_1\!\bigl(\lambda\sqrt{x^2+t^2}\bigr),
+    $$
+-   where $K_1$ is the modified Bessel function. Its asymptotic recovers the general constant in (4.3).
+-7. **Bounded interval spectral problem (Theorem 7.1).** On $(0,\pi)$ with Dirichlet boundary conditions, the tempered spectral operator has eigenvalues $\mu_n(\lambda)=(\lambda^2+n^2)^s-\lambda^{2s}$, positive semigroup, explicit eigenmode solutions, exact spectral gap $\mu_1(\lambda)$, and explicit small- and large-$\lambda$ asymptotics.
++   where $K_1$ is the modified Bessel function. Its asymptotic recovers the general constant in (4.5).
++7. **Bounded interval spectral problem (Theorem 7.1).** On $(0,\pi)$ with Dirichlet boundary conditions, the tempered spectral operator has eigenvalues $\mu_n(\lambda)=(\lambda^2+n^2)^s-\lambda^{2s}$, positive semigroup, explicit eigenmode solutions, exact principal eigenvalue $\mu_1(\lambda)$, and explicit small- and large-$\lambda$ asymptotics.
+ 
+ Numerical checks of every closed constant, moment formula, tail profile and eigenvalue asymptotics are in `verify_tempered.py` and `verification_output.txt`.
+ 
+@@ -120,8 +120,8 @@
+ ### 1.3 Dimensional consistency
+ 
+ If length has unit $L$, then $[x]=L$, $[\xi]=[\lambda]=L^{-1}$, $[\psi_{\lambda,s}]=L^{-2s}$, $[t]=L^{2s}$ (so $t\psi_{\lambda,s}$ is dimensionless) and $[p_{\lambda,t}]=L^{-d}$. The constants below have the matching dimensions:
+-- In (4.3), $[C_{d,s}(\lambda,t)]=L^{s-(d-1)/2}$, and multiplying by the dimensionless factor $e^{-\lambda|x|}$ and by $|x|^{-(d+1)/2-s}$ (dimension $L^{-(d+1)/2+s}$) gives $L^{-d}$.
+-- In (4.4), $[C_{0,d,s}t]=L^{2s}$, and multiplying by $|x|^{-d-2s}$ gives $L^{-d}$.
++- In (4.5), $[C_{d,s}(\lambda,t)]=L^{s-(d-1)/2}$, and multiplying by the dimensionless factor $e^{-\lambda|x|}$ and by $|x|^{-(d+1)/2-s}$ (dimension $L^{-(d+1)/2+s}$) gives $L^{-d}$.
++- In (4.6), $[C_{0,d,s}t]=L^{2s}$, and multiplying by $|x|^{-d-2s}$ gives $L^{-d}$.
+ - $m_2=\int x^2p_{\lambda,t}\,dx$ has dimension $L^2$: indeed $[s t\lambda^{2s-2}]=L^{2s}L^{2-2s}=L^2$; the two terms in $m_4$ have dimension $L^4$; the three terms in $m_6$ have dimension $L^6$.
+ - The exponential-moment parameter $b$ has dimension $L^{-1}$, so the threshold $b=\lambda$ is dimensionally consistent.
+ - On $(0,\pi)$ with $x$ measured in units of length, $[A]=L^{-2}$ and $[\mu_n(\lambda)]=L^{-2s}$.
+@@ -655,7 +655,7 @@
+ 
+ ## 7. Spectral Dirichlet problem on the interval $(0,\pi)$
+ 
+-### Theorem 7.1 (Positivity, exact eigenmodes and spectral gap)
++### Theorem 7.1 (Positivity, exact eigenmodes and principal eigenvalue)
+ 
+ Let $\Omega=(0,\pi)$, $A=-\partial_x^2$ with Dirichlet domain $H^2(0,\pi)\cap H_0^1(0,\pi)$, eigenpairs $(n^2,\phi_n)$ as in §1.2, and $B_{\lambda,s}=(\lambda^2+A)^s-\lambda^{2s}$ for $\lambda\ge0$, $0<s<1$.
+ 
+@@ -676,13 +676,13 @@
+ $$
+ is an exact classical solution on $(0,\pi)\times(0,\infty)$ with $u(0,t)=u(\pi,t)=0$.
+ 
+-**(c) Exact spectral gap and monotonicity.** For every $n\ge1$ and $\lambda\ge0$, $\mu_n(\lambda)>0$; for $\lambda>0$,
++**(c) Exact principal eigenvalue and monotonicity.** For every $n\ge1$ and $\lambda\ge0$, $\mu_n(\lambda)>0$; for $\lambda>0$,
+ $$
+ \frac{d}{d\lambda}\mu_n(\lambda)
+ =2s\lambda\Bigl[(\lambda^2+n^2)^{s-1}-(\lambda^2)^{s-1}\Bigr]<0.
+ \tag{7.3}
+ $$
+-Thus each $\mu_n$ decreases strictly from $\mu_n(0)=n^{2s}$ to $0$ as $\lambda:0\to\infty$. The Dirichlet spectral gap is $\mu_1(\lambda)>0$, and:
++Thus each $\mu_n$ decreases strictly from $\mu_n(0)=n^{2s}$ to $0$ as $\lambda:0\to\infty$. The principal Dirichlet eigenvalue is $\mu_1(\lambda)>0$, and:
+ $$
+ \mu_n(\lambda)=n^{2s}-\lambda^{2s}
+ +\frac{s}{n^{2-2s}}\lambda^2+O(\lambda^4)
+@@ -748,7 +748,7 @@
+ - **Pollard series (3.1):** agrees with high-precision Talbot Laplace inversion of $e^{-ta^s}$ to relative error $\sim10^{-60}$–$10^{-71}$ at $u=1,2$ for $s=0.3,0.75$; large-$u$ ratio to (3.3) moves toward $1$.
+ - **Bessel formula (6.1):** $\int_{\mathbb R}p_{\lambda,t}=1$; moments $m_2,m_4,m_6$ match (5.3) to machine precision; tail ratio to (6.4) approaches $1$ as $x$ grows ($0.9889,0.9963,0.9986$ at $x=8,16,32$ for $\lambda=1.3,t=0.7$).
+ - **Tail constants (4.4)–(4.6):** ratios of the subordination integral to the predicted asymptotics approach $1$ for $d=1,2,3$, $s=0.3,0.5,0.75$, $\lambda=0$ and $\lambda=1$; e.g. for $\lambda=1,t=1,d=2,s=0.5$: ratio $1.0357,1.0215$ at $r=10,20$; for $d=3$: $1.1223,1.0653$; for $\lambda=0,d=1,s=0.75$: $1.0365,1.0127$ at $r=20,40$.
+-- **Interval spectral gap:** numerical values confirm strict decrease of $\mu_1(\lambda)$ and the small-$\lambda$ law $(\mu_1(\lambda)-1+\lambda^{2s})/\lambda^2\to s$ (values $0.49999$ and $0.74999$ for $s=1/2,3/4$ at $\lambda=0.01$).
++- **Interval principal eigenvalue:** numerical values confirm strict decrease of $\mu_1(\lambda)$ and the small-$\lambda$ law $(\mu_1(\lambda)-1+\lambda^{2s})/\lambda^2\to s$ (values $0.49999$ and $0.74999$ for $s=1/2,3/4$ at $\lambda=0.01$).
+ 
+ The slow approach of the ratios for small $s$ (for example $s=0.3$, $d=1$) is expected: the next Pollard term in (3.3) is relatively $O(u^{-s})$, which after the Laplace scaling $u\approx r/(2\lambda)$ produces a relative correction $O(r^{-s})$ in (4.4). The numerical checks do not replace the proofs; they verify constants and signs in the derived formulas.
+ 
+--- a/results/proofcheck/REL-1/source_report.md
++++ b/results/proofcheck/REL-1/source_report.md
+@@ -234,7 +234,7 @@
+ 
+ Since \(p_{\alpha,\lambda}>0\) is integrable, \(E_\alpha(-\lambda t^\alpha)>0\). From (2.7) with \(z=s\to+\infty\), multiplication by \(s\) and monotone convergence give \(\int_0^\infty p_{\alpha,\lambda}(r)\,dr=1\). Because \(e^{-rt}<1\) for every \(r>0\) when \(t>0\), (2.2) gives \(E_\alpha<1\). Differentiation under the integral is justified for \(t>0\) by the exponential factor and the bounds on \(p_{\alpha,\lambda}\); this gives the second formula in (2.3).
+ 
+-The small-time expansion (2.4) is simply the convergent power series of \(E_\alpha\). Termwise differentiation gives \(E_\alpha'(z)=\alpha^{-1}\sum_{n\ge1}n z^{n-1}/\Gamma(\alpha n)\) or equivalently \(E_\alpha'(t)=-\lambda t^{\alpha-1}E_{\alpha,\alpha}(-\lambda t^\alpha)\), whence (2.5). For (2.6), as \(r\downarrow0\),
++The small-time expansion (2.4) is simply the convergent power series of \(E_\alpha\). Termwise differentiation gives \(E_\alpha'(z)=\alpha^{-1}E_{\alpha,\alpha}(z)\) or equivalently \(E_\alpha'(t)=-\lambda t^{\alpha-1}E_{\alpha,\alpha}(-\lambda t^\alpha)\), whence (2.5). For (2.6), as \(r\downarrow0\),
+ \[
+ p_{\alpha,\lambda}(r)
+  =\frac{\sin(\pi\alpha)}{\pi\lambda}\,r^{\alpha-1}
+@@ -382,7 +382,7 @@
+    It satisfies \(\rho\in C([0,\infty))\cap AC[0,T]\) for every \(T>0\),
+    \[
+    0<\rho(\tau)\le\rho_0\quad(\rho_0>0),\qquad
+-   \rho'(\tau)<0\quad(\tau>0),
++   \rho'(\tau)<0\quad(\tau>0,\ \rho_0>0),
+    \tag{3.7}
+    \]
+    and \(\rho(\tau)\to0\) as \(\tau\to\infty\).
+@@ -572,7 +572,7 @@
+ 
+ ### 4.1 Proper-time Caputo applied to the four-velocity
+ 
+-Counterexample 1.3(c) already proves that \(m\,{}^{C}D^\alpha u=-\kappa u\) leaves the mass hyperboloid. A related obstruction holds for the Riemann--Liouville derivative: if \(u(0)\ne0\) is finite and \(u^2=1\), then (2.15) gives a \(t^{-\alpha}\) singularity in \(D_{0+}^{\alpha,\mathrm{RL}}u\) which cannot equal the finite vector \(-\kappa u(0)\) at \(0\), while choosing zero fractional initial datum forces \(u\equiv0\) by uniqueness. Thus neither of the naive proper-time four-vector linear drags is compatible with constant rest mass and finite initial four-velocity.
++Counterexample 1.3(c) already proves that \(m\,{}^{C}D^\alpha u=-\kappa u\) leaves the mass hyperboloid. A related obstruction holds for the Riemann--Liouville derivative: if \(u(0)\ne0\) is finite and \(u^2=1\), the argument of Lemma 2.2(3) applies: with \(g=I^{1-\alpha}u\) one has \(g(0+)=0\) and \(g'=-\kappa u\) bounded near \(0\), so \(g(t)=O(t)\), whereas \(g(t)=u(0)t^{1-\alpha}/\Gamma(2-\alpha)+o(t^{1-\alpha})\) with \(1-\alpha<1\) and \(u(0)\ne0\), a contradiction; thus \(D_{0+}^{\alpha,\mathrm{RL}}u\) cannot equal the finite vector \(-\kappa u(0)\) at \(0\). Choosing zero fractional initial datum forces \(u\equiv0\) by uniqueness. Thus neither of the naive proper-time four-vector linear drags is compatible with constant rest mass and finite initial four-velocity.
+ 
+ The successful equation (3.3) is scalar in the rapidity \(\rho=\operatorname{arcosh}(u\cdot U)\), and then the unit timelike four-velocity is reconstructed nonlinearly by (3.4). It does not differentiate \(u\) componentwise with a linear parallel drag.
+ 
+--- a/results/proofcheck/REL-2/source_report.md
++++ b/results/proofcheck/REL-2/source_report.md
+@@ -377,11 +377,11 @@
+ \Pr\bigl(R/c<E(t)\le 2R/c\bigr)\frac12e^{-2\lambda R/c}>0.
+ \tag{4.7}
+ \]
+-Since $R$ is arbitrary, the support is unbounded in both directions (symmetry). $\square$
++Since $R$ is arbitrary, the support is unbounded in both directions (symmetry). To see that in fact $\operatorname{supp}Z(t)=\mathbb R$, let $I=(x_0-\delta,x_0+\delta)$ be a nonempty bounded open interval and choose $u_2>u_1>0$ with $cu_1>|x_0|+\delta$. By (4.5), $\Pr(u_1<E(t)\le u_2)=\Pr(S(u_1)\le t<S(u_2))>0$. For $u\in(u_1,u_2)$ one has $I\subset(-cu,cu)$, and the continuous part of the telegraph law is strictly positive on $I$, so $F_I(u):=\Pr(X_u\in I)>0$ with $\inf_{u\in[u_1,u_2]}F_I(u)=:m_I>0$ by continuity. Independence gives $\Pr(Z(t)\in I)=\mathbb E[F_I(E(t))]\ge m_I\Pr(u_1<E(t)\le u_2)>0$. Every nonempty open interval therefore has positive probability, so $\operatorname{supp}Z(t)=\mathbb R$. $\square$
+ 
+ ### Remark 4.4 (the deterministic limit $\alpha\uparrow1$ is singular)
+ 
+-In dimensionless convention, as $\alpha\uparrow1$, $q^\alpha\to q$, so (1.2) gives $S(t)\to t$ in distribution and $f_{\alpha,\kappa}(t,\cdot)$ concentrates at $t$. Consequently $p_\lambda(t,x)$ with compact support $[-ct,ct]$ is recovered in the limit. At every $\alpha<1$, however, (4.2) gives positive mass outside the light cone. The causal support property is thus not stable as $\alpha\uparrow1$; it holds only at the integer value $\alpha=1$.
++In the dimensionless convention $c=\kappa=1$, as $\alpha\uparrow1$, $q^\alpha\to q$, so (1.2) gives $S(t)\to t$ in distribution and $f_{\alpha,\kappa}(t,\cdot)$ concentrates at $t$. Consequently $p_\lambda(t,x)$ with compact support $[-ct,ct]$ is recovered in the limit. At every $\alpha<1$, however, (4.2) gives positive mass outside the light cone. The causal support property is thus not stable as $\alpha\uparrow1$; it holds only at the integer value $\alpha=1$.
+ 
+ ---
+ 
+--- a/results/proofcheck/RH-1/source_report.md
++++ b/results/proofcheck/RH-1/source_report.md
+@@ -68,7 +68,7 @@
+ ## 2. The Li generating function and a self-contained Keiper–Li proof
+ 
+ ### Definition 2.1 (Li generator and Li coefficients)
+-For \(|z|<1\), define
++For \(z\) near \(0\), define
+ \[
+ \Lambda(z):=\log\!\left(\frac{\xi\!\left(\frac1{1-z}\right)}{\xi(1)}\right),
+ \tag{2.1}
+@@ -122,7 +122,7 @@
+ \tag{2.6}
+ \]
+ 
+-**Proof.** The singularities of \(\Lambda\) inside \(|z|<1\) can occur only where \(1/(1-z)=\rho\), that is \(z=x_\rho\), or at \(z=1\). By (1.3), the set \(\{x_\rho\}\) is invariant under reciprocal, so zeros with \(\beta<1/2\) map to points of modulus \(>1\) and their reciprocal partners with \(\beta>1/2\) map to points of modulus \(<1\). At \(z=1\), \(s=1/(1-z)\to\infty\) and \(|\log\xi(s)|\) is unbounded; hence \(z=1\) is a singularity. Thus the nearest singularities give (2.5). If a zero with \(\beta>1/2\) exists, its partner \(1-\rho\) has real part \(<1/2\), so absence of \(\beta>1/2\) forces \(\beta=1/2\) for all zeros. \(\square\)
++**Proof.** The singularities of \(\Lambda\) in \(|z|\le1\) can occur only where \(1/(1-z)=\rho\), that is \(z=x_\rho\), or at the boundary point \(z=1\). By (1.3), the set \(\{x_\rho\}\) is invariant under reciprocal, so zeros with \(\beta<1/2\) map to points of modulus \(>1\) and their reciprocal partners with \(\beta>1/2\) map to points of modulus \(<1\). At \(z=1\), \(s=1/(1-z)\to\infty\) and \(|\log\xi(s)|\) is unbounded; hence \(z=1\) is a singularity. Thus the nearest singularities give (2.5). If a zero with \(\beta>1/2\) exists, its partner \(1-\rho\) has real part \(<1/2\), so absence of \(\beta>1/2\) forces \(\beta=1/2\) for all zeros. \(\square\)
+ 
+ ### Theorem 2.4 (Keiper–Li criterion)
+ For all \(n\ge1\), \(\lambda_n\in\mathbb R\), and
+@@ -288,7 +288,7 @@
+ For integers this agrees with the Taylor coefficients of \(\log[P_{\mathcal Z}(1/(1-z))/P_{\mathcal Z}(0)]\).
+ 
+ ### Theorem 4.1 (A quartet invisible to every order in a bounded range)
+-Fix any \(N\ge64\), and put
++Fix any integer \(N\ge64\), and put
+ \[
+ \theta=\frac{2\pi}{N},\qquad a=\theta^4,\qquad r=e^{-a},
+ \qquad x=r e^{i\theta},
+@@ -379,7 +379,7 @@
+ The same holds if positivity is required for all \(\alpha\) in any bounded interval \((0,A]\): choose \(N>A+1\). In particular, positivity of \(\lambda(\alpha)\) for all \(0<\alpha\le1\), or for any bounded range of real orders, is strictly weaker than RH.
+ 
+ ### Corollary 4.3 (No finite initial Li test)
+-For every \(N\ge64\) there is a symmetric entire polynomial model with off-critical zeros such that
++For every integer \(N\ge64\) there is a symmetric entire polynomial model with off-critical zeros such that
+ \[
+ \lambda_1>0,\dots,\lambda_{N-1}>0,\qquad \lambda_N<0.
+ \tag{4.8}
+@@ -528,7 +528,7 @@
+ 
+ 1. RH holds.
+ 2. \(g\) is completely monotone on \((0,\infty)\).
+-3. \(g\) is completely monotone on some tail \((T,\infty)\), \(T\in\mathbb R\).
++3. \(g\) is completely monotone on some tail \((T,\infty)\), \(T>0\).
+ 
+ **Proof.**
+ \((1)\Rightarrow(2)\). Assume RH. By Theorem 2.4, \(\lambda_n\ge0\); by Proposition 2.3 the radius is \(1\), so for every fixed \(t>0\), \(e^{-t}<1\) and the series (6.2) together with all its termwise derivatives converges absolutely (use \(\limsup |\lambda_n|^{1/n}\le1\) and choose \(\rho\) with \(e^{-t}<\rho<1\)). For \(k\ge1\),
+@@ -634,7 +634,7 @@
+ Hence \(q\), and therefore \(D_{0+}^{1/2}p\), has one real zero and two nonreal conjugate zeros (numerically \(3.43567\pm0.35562\,i\) and \(0.62865\)). These nonreal zeros lie in the right half-plane, away from the branch cut \((-\infty,0]\), so they are genuine zeros on the principal branch.
+ 
+ Therefore:
+-- integer differentiation/integration preserves real-rootedness of polynomials (Rolle/Gauss–Lucas and converse via repeated integration up to constants);
++- integer differentiation preserves real-rootedness of polynomials (Rolle/Gauss–Lucas), but integer integration need not, even for a suitably chosen integration constant;
+ - fractional differentiation need not.
+ 
+ Consequently, one cannot infer hyperbolicity of fractional derivatives or fractional Jensen-type sequences from hyperbolicity of the original polynomial without a separate theorem. Counterexample 8.1 is a precise obstruction to overstrong Laguerre–Pólya closure claims under fractional operators.
+--- a/results/proofcheck/RH-4/source_report.md
++++ b/results/proofcheck/RH-4/source_report.md
+@@ -126,7 +126,7 @@
+    and in fact
+    \[
+    \mathrm{RH}\iff
+-   T_\alpha(x)=O_\varepsilon(x^{1/2+\varepsilon})
++   T_\alpha(x)=O_{\alpha,\varepsilon}(x^{1/2+\varepsilon})
+    \quad\text{for every }\varepsilon>0.
+    \tag{1.15}
+    \]
+@@ -151,7 +151,7 @@
+      illustrates the loss: at order \(\alpha=\sqrt x\), its contribution is
+      \(O(x^{\beta/2})=o(x^{1/2})\) while \(\beta>1/2\).
+    - Fractional differentiation has the opposite obstruction: for
+-     \(\alpha<0\), the formal coefficients \(c_\alpha(\rho)\) decay only like
++     \(-1<\alpha<0\), the formal coefficients \(c_\alpha(\rho)\) decay only like
+      \(|\gamma|^{-\alpha-1}\) with \(-\alpha-1\in(-1,0)\). Each coefficient
+      tends to \(0\) as \(|\gamma|\to\infty\), but too slowly for absolute
+      summation against the zero density \(dN(T)\asymp\log T\,dT\); hence
+@@ -240,7 +240,7 @@
+ Here the last identity follows by Fubini (finite sum for each fixed \(x\)).
+ Multiplying by \(\Gamma(\alpha+1)x^{-\alpha}\) gives (3.1). Formula (3.2)
+ follows directly from (1.1). Since \(\alpha>0\), the newly entering term
+-vanishes as \(x\downarrow q\) and as \(x\uparrow q\) from above it behaves like
++vanishes for \(x<q\) and, as \(x\downarrow q\) from above, it behaves like
+ \((x-q)^\alpha\); all finitely many terms with \(n<q\) are analytic near \(q\).
+ Differentiating the local term \(k\) times gives a multiple of
+ \((x-q)^{\alpha-k}\), yielding the stated regularity. \(\square\)
+@@ -424,7 +424,7 @@
+ \]
+ 
+ **Proof.** First suppose \(x\) is not a prime power, so \(x/n\ne1\) for every
+-\(n\). By the inverse Mellin formula, for \(c>1\),
++\(n\) with \(\Lambda(n)\ne0\). By the inverse Mellin formula, for \(c>1\),
+ \[
+ S_\alpha(x)=\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}
+ \left(-\frac{\zeta'(s)}{\zeta(s)}\right)

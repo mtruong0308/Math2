@@ -1,0 +1,23 @@
+Deterministic verification: massive fractional propagator prescriptions
+========================================================================
+PASS: symbolic Gamma reflection used in Stieltjes identity
+PASS: symbolic recurrence d/dm^2 h_alpha = -alpha h_{alpha+1}
+PASS: symbolic jump recurrence under parameter derivative
+PASS: symbolic finite-part Beta coefficient
+PASS: symbolic sign pattern of sin(pi alpha) ([1, 1, -1, -1, 1])
+PASS: Stieltjes identity 0<alpha<1 (complex z) (max abs err=2.4878e-9)
+PASS: Laplace-domain positive KL representation 0<alpha<1 (max abs err=1.70913e-15)
+PASS: finite-part Stieltjes identity 1<alpha<2 (max abs err=4.47994e-31)
+PASS: finite-part regularized limit agrees with convergent formula (abs err=0.000106101)
+PASS: boundary-value jump formula on the cut (max abs err=1.97215e-31)
+PASS: phase relation to standard (p^2-m^2+i0)^(-alpha) (max abs err=2.34875e-31)
+PASS: retarded/advanced boundary identities (complex) (max abs err=1.28358e-15)
+PASS: alpha -> 1- jump density action approaches 1 (delta) (value=0.9999942278)
+PASS: spacetime retarded subordination d=3, alpha=0.9 (abs err=8.2943e-6)
+PASS: spacetime retarded subordination d=1, alpha=0.8 (abs err=1.17707e-6)
+PASS: alpha=1 local d=3 coefficient and interior kernel
+PASS: no-go asymptotic: R(R+m^2)^(-alpha) -> 0 vs positive-measure 1/R (values=['1.0e-5', '1.0e-50', '1.0e-120', '1.0e-200'], lower=1.0)
+PASS: endpoint alpha -> 1- weak convergence to delta (values=['0.9941623', '0.99994227', '0.99999942'])
+PASS: endpoint alpha -> 0+ density on exp(-u) vanishes (values=['0.1051137', '0.010057065'])
+------------------------------------------------------------------------
+ALL CHECKS PASSED

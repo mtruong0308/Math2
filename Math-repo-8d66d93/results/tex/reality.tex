@@ -1,0 +1,2127 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[htt]{hyphenat}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,
+  pdftitle={Reality and enantiomorphy of modular tensor categories}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Autbr}{\operatorname{Aut}^{\mathrm{br}}}
+\newcommand{\Autanti}{\operatorname{Aut}^{\mathrm{anti}}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\pt}{\mathrm{pt}}
+\newcommand{\Ising}{\mathrm{Ising}}
+\newcommand{\Fib}{\mathrm{Fib}}
+\newcommand{\Hall}{\mathcal H}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\re}{\mathrm{re}}
+\newcommand{\im}{\mathrm{im}}
+
+\title{Reality and enantiomorphy of modular tensor categories\\[0.4em]
+{\large pointed classes, $Z_2^T$ structures, Witt invariants, and anomalies}}
+\author{M.~Truong}
+\date{15 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A unitary modular tensor category $\mathcal C$ is \emph{real} (enantiomorphic) when it is braided
+equivalent to its reverse $\mathcal C^{\mathrm{rev}}$. We study when this happens and what it
+forces for bosonic $2+1$ dimensional topological orders. For pointed categories, i.e.\ finite
+metric groups $(A,q)$, we give the exact classification through order $32$ (260 classes, 40 real,
+14 admitting an anti-braided involution), its extension to orders $64$, $81$, $128$ and $256$
+(685 classes and 87 real up to order $64$; 99 classes and 17 real at order $64$; 150 classes,
+14 real and no anti-braided involution at order $128$; 281 classes and 37 real at order $256$).
+Reality is equivalent to conjugation-invariance of the twist spectrum for every finite metric
+group (the general implication is quoted from Geiko--Moore; for odd order we give a
+self-contained proof deciding it layer by layer by determinant classes); for $2$-primary groups
+we reduce the criterion to an explicit congruence on the cyclic blocks of the Wall--Durfee
+decomposition. An anti-braided involution forces a split hyperbolic
+decomposition and a square order. We determine the obstruction to upgrading reality to an
+anti-braided involution, the torsor of Kramers signs, the anomaly indicators, and exact crosscap
+coefficients. For non-pointed categories we settle the Ising-type categories (all eight chiral),
+$\mathrm{SU}(2)_k$ (all chiral), metaplectic $\mathrm{SO}(N)_2$ categories (chiral iff some
+prime $p\equiv3\pmod4$ divides $N$), and the double families (untwisted $D(G)$, cyclic
+$D^\omega(\Z_m)$ for $m\le8$, and $D^\omega(\Z_p)$); we compute Witt orders, show that
+every $2$-torsion class in $\langle W_{\pt},W_{\Ising}\rangle$ has a real pointed
+representative, and give counterexamples separating reality, $2$-torsion, Witt triviality, higher
+central charges and braid images. We also treat $T$-invariant gapped boundaries: Lagrangian
+stabilisation is proved for $p\equiv1\pmod4$ and verified through $|A|=1024$ for $2$-groups,
+while condensation of a proper isotropic subgroup always preserves reality but can create an
+anti-involution at order $64$ and destroy one at order $256$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A two-dimensional bosonic topological order is described by a unitary modular tensor category
+(UMTC) $\mathcal C$: simple objects $a$, fusion rules $N_{ab}^c$, braiding, twists $\theta_a$,
+quantum dimensions $d_a$, and modular $S,T$ matrices. Time reversal acts by conjugating morphisms
+and reversing the braiding. The algebraic shadow is a braided equivalence
+$\mathcal C\to\mathcal C^{\mathrm{rev}}$, where $\mathcal C^{\mathrm{rev}}$ has the same monoidal
+structure and the inverse braiding; $\mathcal C$ is \emph{real} (or enantiomorphic) when such an
+equivalence exists. When the equivalence can be chosen to square to the identity, with coherent
+isomorphism, one has a $\mathbb Z_2^T$ structure and the familiar Kramers signs $\eta_a=T_a^2=\pm1$
+on fixed anyons.
+
+The questions addressed in this paper are: which categories are real; when reality can be upgraded
+to a $\mathbb Z_2^T$ structure; which invariants decide this; and what reality implies for the Witt
+group, for braid representations, and for anomalies and boundary data. The pointed sector is
+tractable: a pointed UMTC is a finite metric group $(A,q)$, and anti-braided equivalences are
+exactly anti-isometries $q(\sigma x)=-q(x)$. The non-pointed part of the study treats the families
+that occur as basic building blocks (Ising-type categories, $\mathrm{SU}(2)_k$, metaplectic
+$\mathrm{SO}(N)_2$, twisted doubles) and the general Witt-group and anomaly statements that do not
+require pointedness.
+
+We collect the main results here; the detailed statements and proofs are in the indicated
+sections. Unless stated otherwise, all finite assertions were checked in exact arithmetic
+(integers, rationals, cyclotomic fields) or by exact scripts; no floating-point comparison
+decides a classification, reality, or Gauss-sum sign. The one exception is the reconstruction
+of the cyclic twisted-double metric group from the Hu--Wan--Wu modular data, which uses
+double-precision Verlinde data followed by an exact check of the resulting quadratic form (a
+machine check, not a formal proof).
+
+\begin{enumerate}
+\item \textbf{Pointed classes.} There are exactly $260$ isomorphism classes of pointed bosonic
+  UMTCs with $|A|\le32$, of which $40$ are real, $14$ admit an anti-braided involution (including
+  the identity of the trivial class), and $26$ do not; $24$ classes have real Gauss sum but are
+  chiral. Through order $64$ there are $685$ classes, $87$ real, $33$ with anti-braided
+  involution, and $88$ with real Gauss sum but chiral. At order $64$ there are $99$ classes,
+  $17$ real and $15$ with anti-braided involution; real classes occur only on $\Z_2^6$ (4),
+  $\Z_4^2\times\Z_2^2$ (9), and $\Z_8^2$ (4); $\Z_8^2$ is the first pure $2$-primary group
+  type carrying both a real class with an anti-braided involution and one without. At order $81$ there are $14$ classes, $4$ real and $2$
+  with involution; all $14$ have real Gauss sum. At order $128$ there are $150$ classes,
+  $14$ real and $34$ with real Gauss sum, no anti-braided involution, and twist-real equals
+  real for all $150$ classes. At order $256$ there are $281$ classes and $37$ real, again
+  twist-real $=$ real for all classes, and the $281$ value distributions on the $22$ group
+  types are pairwise distinct. Section~\ref{sec:pointed}.
+\item \textbf{Odd order and elementary $2$-groups.} For odd $|A|$, reality is equivalent to
+  conjugation-invariance of the twist spectrum; in the Jordan decomposition
+  $(m_k,\delta_k)_k$ it is equivalent to: $m_k$ even or $p\equiv1\pmod4$ for every layer. An
+  anti-braided involution exists iff every layer is hyperbolic, $m_k$ even and
+  $\delta_k=(-1)^{m_k/2}$, in which case exactly one class per group type has one. For
+  elementary abelian $2$-groups the
+  classification and counts are given through $n=6$. Section~\ref{sec:criteria}; proofs in
+  Appendix~\ref{app:odd}.
+\item \textbf{Torsor and Kramers signs.} For a real $\mathcal C$ with $H=\Autbr(\mathcal C)$ and
+  chosen anti-braided $\tau$, any anti-braided equivalence is $g\tau$ and
+  $(g\tau)^2=g\alpha(g)\tau^2$ with $\alpha=\mathrm{Ad}_\tau$. An anti-braided involution exists
+  iff $\tau^{-2}\in\{g\alpha(g)\}$; for abelian $H$ this is the vanishing of the class of
+  $\tau^2$ in $H^\alpha/(1+\alpha)H$. In the pointed case an anti-involution forces $|A|$ to be
+  a square, $|A|=|P|^2 4^m$ with $K=\ker(1-\sigma)$, $P=(1+\sigma)A$; for odd $|A|$ it is
+  equivalent to a split hyperbolic decomposition $A=L\oplus M$. Once $\sigma^2=1$, Kramers
+  signs form a torsor of size $4^m=|K/P|$. Section~\ref{sec:torsor}.
+\item \textbf{Criteria.} For pointed categories: conjugation-invariance of the twist spectrum is
+  equivalent to reality for every finite metric group (proved here for odd order, quoted from
+  Geiko--Moore in general, and for $2$-primary groups independently reduced to an explicit
+  congruence on the cyclic blocks of the Wall--Durfee decomposition); a real Gauss sum
+  ($c\equiv0,4\pmod8$) is strictly weaker, minimal order $9$; all global Frobenius--Schur
+  indicators are automatically real and non-negative; matching of $(S,T)$ up to permutation is
+  equivalent to reality; and real higher Gauss sums are equivalent to twist-spectrum invariance.
+  Section~\ref{sec:criteria}.
+\item \textbf{$T$-invariant gapped boundaries.} For a Lagrangian $L$ one has $L^\perp=L$, so
+  literal Lagrangian condensation is trivial; for a proper isotropic subgroup $K$ an
+  anti-isometry stabilising $K$ always descends, while the anti-involution property can be
+  created at order $64$ and destroyed at order $256$. For odd $p\equiv1\pmod4$ every real
+  pointed $p$-group with a Lagrangian has an anti-isometry-stable Lagrangian; the remaining
+  $p\equiv3\pmod4$ and $2$-primary cases are conjectural and verified through
+  $|A|=1024$. Section~\ref{sec:lstab}.
+\item \textbf{Non-pointed families.} All eight Ising-type categories are chiral; all
+  $\mathrm{SU}(2)_k$ are chiral; a metaplectic category $\mathrm{SO}(N)_2$ is chiral iff some
+  $p\equiv3\pmod4$ divides $N$, and its Witt order is $1$ iff $N$ is a square, $4$ if some
+  $p\equiv3\pmod4$ has odd valuation, and $2$ otherwise; twisted doubles
+  $D^\omega(\Z_p)$ are the pointed categories $(\Z_{p^2},k x^2/p^2)$, and untwisted $D(G)$ are
+  always real. Section~\ref{sec:families}.
+\item \textbf{Witt group.} Reality implies $2[\mathcal C]=0$. Every $2$-torsion class in
+  $\langle W_{\pt},W_{\Ising}\rangle$ lies in $W_{\pt}$ and contains a completely anisotropic
+  real pointed category; hence every $2$-torsion class of a weakly group-theoretical UMTC has a
+  real pointed representative. The exact Witt orders of $\mathrm{SU}(2)_k$ are
+  $8,16,4,32,16$ for $k=1,2,4,6,10$ and infinite otherwise. Section~\ref{sec:witt}.
+\item \textbf{Braid images and higher charges.} Braid images are (within one Witt class) as
+  varied as finite cyclic, finite non-abelian and projectively dense; counterexamples include the
+  Witt-trivial chiral $(\Z_9,x^2/9)$, Fibonacci, and products of Fibonacci with its reverse and
+  with a nonzero $2$-torsion pointed category. Reality forces all higher Gauss sums to be real;
+  $2$-torsion forces $\xi_n$ real for $(n,\mathrm{ord}\,T)=1$; both converses fail (order $12$,
+  and Fibonacci$^{\boxtimes20}$). Section~\ref{sec:braid}.
+\item \textbf{Fermionic companion and anomalies.} The $16$ minimal extensions of the
+  super-modular category $\mathrm{sVec}=\{1,f\}$ split into $8$ pointed and $8$ Ising-type
+  categories; only the $3$-fermion and toric-code
+  members ($\nu=8,16$) are real, and $W_{\Ising}\cong\Z/16$. With conjugation coefficients on
+  $U(1)$ one has $H^2(\Z_2^T,U(1)_{\mathrm{conj}})=\Z_2$ and $H^3=0$; the bosonic anomaly group is
+  $\Z_2^2$ and the fermionic one $\Z_{16}$. For pointed categories the obstruction is
+  $[\Omega]\in A/(1-T)A$, the forced Kramers identity is $\eta(c+Tc)=B(c,Tc)^{-1}$, and
+  $Z(\mathbb{RP}^4)$ is the Arf invariant of the induced quadratic refinement. Crosscap
+  coefficients are computed exactly: the factor-swap identity $M_{(a,b)}=\delta_{ab}$ holds for
+  all UMTCs, and of the $76$ pointed Kramers cases at $|A|\le16$, $34$ are anomalous.
+  Section~\ref{sec:fermion}--\ref{sec:anomaly}.
+\item \textbf{Connections with Krein spaces and quantum algorithms.} Hermitian/Krein
+  form-theoretic analogues of the Witt extension and anti-isometry results, elementary
+  Hermitian involutions from $\Z_2^T$ data, and the relation between braid reversal and
+  complex conjugation are recorded in Section~\ref{sec:connections}; quantum singular value
+  decomposition gives no decision algorithm for the exact finite problems here.
+\item \textbf{Open problems.} A structural anti-involution criterion for $2$-groups, the higher
+  $2$-primary orders beyond $256$, the non-abelian twisted doubles, and the general crosscap
+  classification are left open. Section~\ref{sec:open}.
+\end{enumerate}
+
+\begin{remark}[Provenance: self-contained and quoted inputs]\label{rem:provenance}
+We count as standard (not quoted inputs) ordinary unitarity of $S$, Fourier inversion,
+Sylow theory and Schur--Zassenhaus, finite abelian group duality, and the $\F_2$ Arf
+classification. With that convention, the proofs that are self-contained are:
+Proposition~\ref{prop:first}, Corollary~\ref{cor:ising}, Theorems~\ref{thm:torsor},
+\ref{thm:square}, \ref{thm:oddinv}, \ref{thm:kramers}, \ref{thm:elem2} and
+\ref{thm:lstab}, Propositions~\ref{prop:pointedtorsor}, \ref{prop:coprime},
+\ref{prop:2local}, and Theorem~\ref{thm:order128} (computer-assisted but block-free);
+Proposition~\ref{prop:first} uses the standard fact $[\mathcal C\boxtimes\mathcal
+C^{\mathrm{rev}}]=0$, and Corollary~\ref{cor:ising} the standard Ising-type twist list.
+Theorem~\ref{thm:swap} is a one-line consequence of unitarity of $S$ inside the quoted
+BBJCW crosscap formalism. All other theorem-like statements rest on quoted inputs:
+Theorem~\ref{thm:odd} and the odd-order, order-$81$ and prime-power classification tables
+use Wall's classification; the tables for $|A|\le64$, Proposition~\ref{prop:status} and
+Proposition~\ref{prop:lstab_range} use that classification (and its $2$-primary
+Wall/Durfee form) for enumeration; Theorem~\ref{thm:meta} uses the
+Ardonne--Cheng--Rowell--Wang classification, gauging invariance of Witt classes and the
+DNO structure of $W_{\pt}(p)$; Theorem~\ref{thm:witt} uses DNO's $W_{\pt}$ structure
+and Natale's theorem; Proposition~\ref{prop:higher} uses the $W_{\pt}$ coordinates and
+DGNO; Theorem~\ref{thm:fermion} uses Bruillard et al.\ and DNO; and
+Proposition~\ref{prop:crosscap} uses the BBJCW identity and Orii's formula.
+The general implication (T)$\Rightarrow$(R) of Theorem~\ref{thm:twistcrit} is the quoted
+Theorem~4.2 of Geiko--Moore \cite{GeikoMoore}; the odd-order case is Theorem~\ref{thm:odd},
+and Proposition~\ref{prop:blockcrit} derives the arithmetic form of (T) for $2$-primary
+groups from the Wall/Durfee decomposition and the standard quadratic Gauss sums of the
+blocks. The order-$256$ enumeration of Section~\ref{sec:order256} and the block-multiset
+checks of Section~\ref{sec:checks} use that classification. The statements of
+Section~\ref{sec:connections} are elementary and proved there from the results above and
+standard Hermitian linear algebra.
+\end{remark}
+
+\section{Definitions and first obstructions}\label{sec:defs}
+
+Let $\mathcal C$ be a UMTC (bosonic, finite). We write $\mathbf 1$ for the vacuum, $a$ for simple
+objects, $\theta_a=e^{2\pi i h_a}$ for the twists, $d_a$ for quantum dimensions,
+$D^2=\sum_a d_a^2$, $S$ for the modular $S$-matrix and $T=\operatorname{diag}(\theta_a)$. The
+\emph{Gauss sum} is
+\begin{equation}\label{eq:gausssum}
+  \tau(\mathcal C)=D^{-1}\sum_a d_a^2\,\theta_a=\exp(2\pi i c/8),
+\end{equation}
+where $c$ is the topological central charge mod $8$. The reverse category
+$\mathcal C^{\mathrm{rev}}$ has the same monoidal structure and the inverse braiding; its twists
+are $\theta_a^{-1}=\bar\theta_a$, its $S$-matrix is $\bar S$, and
+$\tau(\mathcal C^{\mathrm{rev}})=\bar\tau(\mathcal C)$.
+
+\begin{definition}[Reality and $\Z_2^T$]\label{def:reality}
+$\mathcal C$ is \emph{real} if there is a braided equivalence
+$F:\mathcal C\to\mathcal C^{\mathrm{rev}}$. An anti-braided autoequivalence (an antiunitary
+symmetry) is a monoidal equivalence $\sigma:\mathcal C\to\mathcal C$ that sends the braiding to
+its inverse, i.e.\ an equivalence $\mathcal C\to\mathcal C^{\mathrm{rev}}$ followed by
+conjugation; on simple objects it is a bijection satisfying
+$\theta_{\sigma(a)}=\bar\theta_a$ and $S_{\sigma a,\sigma b}=\bar S_{ab}$. A \emph{$\Z_2^T$
+structure} is a pair $(\sigma,\alpha)$ with $\sigma$ an anti-braided autoequivalence,
+$\alpha:\sigma^2\Rightarrow\mathrm{id}$ a monoidal natural isomorphism and the coherence
+$\sigma(\alpha_a)=\alpha_{\sigma(a)}$. In particular $\sigma^2$ is naturally isomorphic to the
+identity; on a self-dual anyon with $\sigma(a)=a$ the scalar $\eta_a=\alpha_a$ lies in
+$\{\pm1\}$ and is the local Kramers sign $T_a^2$, while in general $\eta_a=\alpha_a\in\C^\times$
+is a character on the fusion subcategory of $\sigma$-fixed anyons with $\eta_{\mathbf 1}=+1$
+(for $\mathrm{Vec}_{\Z_3}\boxtimes\mathrm{Vec}_{\Z_3}^{\mathrm{rev}}$ with factor swap and
+$\alpha_{(x,y)}=\psi(x)\psi(y)$, $\eta_{(1,1)}=\zeta_3^2$ is not a sign).
+\end{definition}
+
+\begin{definition}[Pointed categories as metric groups]\label{def:metric}
+A pointed UMTC has one simple object per group element, fusion is addition; write it as a metric
+group $(A,q)$: $A$ is finite abelian and $q:A\to\Q/\Z$ satisfies $q(nx)=n^2q(x)$ with polar form
+$b(x,y)=q(x+y)-q(x)-q(y)$ nondegenerate. Then $\theta_a=\exp(2\pi i q(a))$,
+$S_{xy}=B(x,y)/\sqrt{|A|}$ with $B(x,y)=\exp(2\pi i b(x,y))$, and
+$\mathcal C^{\mathrm{rev}}=(A,-q)$. An \emph{anti-isometry} is $\sigma\in\Aut(A)$ with
+$q\circ\sigma=-q$; a $\Z_2^T$ structure in the pointed case is an anti-isometry with
+$\sigma^2=\mathrm{id}$ (the coherence can be chosen uniquely up to the Kramers signs). A
+\emph{Lagrangian} subgroup $L\le A$ has $q|_L=0$ and $|L|^2=|A|$; condensation gives the
+discriminant form $L^\perp/L$ on the condensed category.
+\end{definition}
+
+\begin{proposition}[First obstructions]\label{prop:first}
+Let $\mathcal C$ be a UMTC.
+\begin{enumerate}
+\item If $\mathcal C$ is real then $\tau(\mathcal C)\in\R$, hence
+  $c(\mathcal C)\equiv0$ or $4\pmod8$; the twist multiset
+  $\{\theta_a\}$ is invariant under conjugation; every higher Gauss sum
+  $\tau_n=\sum_a d_a^2\theta_a^n$ ($n\in\Z$) is real; and $2[\mathcal C]=0$ in the Witt group
+  of nondegenerate braided fusion categories.
+\item Conversely, conjugation-invariance of the weighted twist measure
+  $\mu_{\mathcal C}(\lambda)=\sum_{\theta_a=\lambda}d_a^2$ implies the reality of all $\tau_n$;
+  for pointed categories this is equivalent to conjugation-invariance of the twist multiset,
+  and to all $\tau_n$ being real.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+If $F:\mathcal C\to\mathcal C^{\mathrm{rev}}$ is a braided equivalence, then
+$\tau(\mathcal C)=\tau(\mathcal C^{\mathrm{rev}})=\bar\tau(\mathcal C)$, giving
+$\tau^2=|\tau|^2=1$. The twist multiset is sent to its conjugates by $F$. The statement for
+$\tau_n$ is the same argument applied to the twist measure, and for pointed categories it follows
+from Fourier inversion/Newton: $N(a)=\#\{x:q(x)=a\}$ has Fourier transform $\tau_n$, so
+$N(a)=N(-a)$ for all $a$ iff $\tau_n\in\R$ for all $n$. Since $\tau(\mathcal C^{\mathrm{rev}})
+=\bar\tau(\mathcal C)$ and $[\mathcal C^{\mathrm{rev}}]=-[\mathcal C]$ (the
+canonical Lagrangian algebra in $\mathcal C\boxtimes\mathcal C^{\mathrm{rev}}$), reality gives
+$[\mathcal C]=-[\mathcal C]$.
+\end{proof}
+
+\begin{corollary}\label{cor:ising}
+All eight Ising-type categories are chiral. More generally, if $c(\mathcal C)\not\equiv0,4\pmod8$
+then $\mathcal C$ is chiral.
+\end{corollary}
+
+\begin{proof}
+An Ising-type category has simples $1,\psi,\sigma$ with twists $1,-1,\zeta_{16}^m$ ($m$ odd),
+$\zeta_{16}=e^{2\pi i/16}$; its Gauss sum is
+$\tau=\tfrac12(1-1+2\zeta_{16}^m)=\zeta_{16}^m$, which is not real for odd $m$.
+\end{proof}
+
+\section{The anti-braided torsor}\label{sec:torsor}
+
+\begin{theorem}[Involution obstruction]\label{thm:torsor}
+Let $\mathcal C$ be a real UMTC, $H=\Autbr(\mathcal C)$, and choose an anti-braided
+autoequivalence $\tau$. Put $t=\tau^2\in H$ and $\alpha(h)=\tau h\tau^{-1}$. Then:
+\begin{enumerate}
+\item every anti-braided autoequivalence is of the form $g\tau$ with $g\in H$;
+\item $(g\tau)^2=g\,\alpha(g)\,t$;
+\item an anti-braided involution exists iff $t^{-1}\in\{g\alpha(g):g\in H\}$;
+\item if $H$ is abelian (in additive notation), then $\alpha^2=\mathrm{id}$, $t\in H^\alpha$,
+  and an anti-braided involution exists iff the class $[t]$ vanishes in
+  $\hat H^0(\Z_2,H_\alpha)=H^\alpha/(1+\alpha)H$;
+\item if $|H|$ is finite and odd, the extension $1\to H\to H\cup \tau H\to\Z_2\to1$ splits
+  (Schur--Zassenhaus), so an anti-braided involution always exists.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) If $\sigma$ is anti, then $\tau^{-1}\sigma$ is braided, so $\sigma=\tau g$ with $g\in H$
+and, since $H$ is a group, $\sigma=g'\tau$. (2) is immediate:
+$(g\tau)^2=g(\tau g\tau^{-1})\tau^2$. (3) follows. (4) and (5) are the stated cohomological
+criteria.
+\end{proof}
+
+\begin{remark}
+The obstruction is a class in non-abelian $H^2(\Z_2,H_\alpha)$; for abelian $H$ this reduces to
+the Tate group $H^\alpha/(1+\alpha)H$. For a general (non-abelian) $H$ it is not enough that
+the image of $[t]$ in the abelianization vanishes; see the $D_8$ example below. For
+non-pointed categories the obstruction is at the level of equivalence classes; lifting an
+order-$2$ class to a coherent $\Z_2^T$ structure may require additional monoidal
+natural-isomorphism data (in the pointed case strict representatives exist).
+\end{remark}
+
+For pointed categories the torsor has strong arithmetic properties.
+
+\begin{proposition}[Coset and square map, pointed]\label{prop:pointedtorsor}
+Let $(A,q)$ be a pointed metric group, $G=\Autbr(A,q)$ and $S=\Autanti(A,q)\neq\emptyset$.
+Fix $\sigma_0\in S$, put $z=\sigma_0^2\in G$ and $\alpha(g)=\sigma_0 g\sigma_0^{-1}$. Then:
+\begin{enumerate}
+\item $S=\sigma_0 G$ and $|S|=|G|$; $\alpha^2=\operatorname{Inn}(z)$, $\alpha(z)=z$;
+\item on the coset identification $S=\{\sigma_0 g:g\in G\}$ the square map is
+  $f(g)=(\sigma_0 g)^2=\alpha(g)zg$, so $S$ contains an involution iff $\alpha(g)zg=1$ for some $g\in G$;
+\item if $q\neq -q$ then $G\cap S=\emptyset$ and every element of $S$ has even order; if
+  $S$ has no involution, every element of $S$ has order divisible by $4$;
+\item changing $\sigma_0$ to $\sigma_0 h$ changes $(z,\alpha)$ by the usual cocycle
+  equivalence $z\mapsto \alpha(h)zh$, $\alpha\mapsto\operatorname{Inn}(h)\alpha$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+These are immediate from $q(\sigma_0^2 a)=q(a)$ and the definitions; for (3), if $x\in S$ has
+odd order $m$ then $x=(x^2)^{(m+1)/2}\in G$, contradiction, and if $\operatorname{ord}(x)=2m$
+with $m$ odd then $x^m$ is an anti-involution.
+\end{proof}
+
+\begin{theorem}[Pointed square-order obstruction]\label{thm:square}
+If a pointed metric group $(A,q)$ admits an anti-braided involution $\sigma$, then $|A|$ is a
+perfect square. More precisely, with $K=\ker(1-\sigma)$ and $P=\operatorname{im}(1+\sigma)$,
+\[
+  P^\perp=K,\qquad K/P\ \text{is a nondegenerate symplectic }\F_2\text{-space},\qquad
+  |A|=|P|^2\,4^m,\qquad |K/P|=4^m.
+\]
+\end{theorem}
+
+\begin{proof}
+Both $q$ and $\sigma$ respect the primary decomposition, so it suffices to treat a $p$-primary
+group $A_p$. Let $L=\ker(\sigma-1)$; then $L^\perp\subseteq L$ since for $x\in L^\perp$ and any
+$a$, $b(\sigma x-x,a)=-b(x,\sigma a+a)=0$ because $\sigma a+a\in L$. For $x,y\in L$ one has
+$b(x,y)=b(\sigma x,\sigma y)=-b(x,y)$, so $2b(x,y)=0$. If $p$ is odd this forces $b|_L=0$,
+hence $L=L^\perp$ and $|A_p|=|L|^2$. For $p=2$, put $R=L\cap L^\perp=L^\perp$; the form
+$\beta(x,y)=2b(x,y)\bmod 2$ on $L$ is a symmetric alternating $\F_2$-form with radical $R$, and
+$2L\subseteq R$, so $L/R$ is an $\F_2$-vector space with a nondegenerate alternating form; hence
+$\dim_{\F_2}(L/R)$ is even and $|A_2|=|L|\,|R|=(|L/R|)|R|^2$ is a square.
+\end{proof}
+
+For odd order, the condition is exact and structural.
+
+\begin{theorem}[Odd-order criterion]\label{thm:oddinv}
+Let $|A|$ be odd. Then $(A,q)$ admits an anti-braided involution if and only if
+$(A,q)$ is \emph{split hyperbolic}: $A=L\oplus M$ with $q|_L=q|_M=0$, equivalently $b$ pairs
+$L$ and $M$ perfectly. In particular no nontrivial odd-order cyclic pointed category admits an
+anti-braided involution.
+\end{theorem}
+
+\begin{proof}
+If $\sigma^2=1$ is anti, $2$ is invertible on $A$ and $A=A^+\oplus A^-$ with
+$A^\pm=\ker(\sigma\mp1)$; for $x,y\in A^+$, $b(x,y)=b(\sigma x,\sigma y)=-b(x,y)$ gives
+$b|_{A^+}=0$, and similarly for $A^-$; since $b(x,x)=2q(x)$ and $2$ is invertible on $A$,
+also $q|_{A^\pm}=0$. Nondegeneracy pairs $A^+$ and $A^-$ perfectly. Conversely, given
+$A=L\oplus M$ isotropic, $\sigma|_L=\mathrm{id}$, $\sigma|_M=-\mathrm{id}$ satisfies
+$\sigma^2=1$ and $q(\sigma(l+m))=q(l-m)=q(l)+q(m)-b(l,m)=-q(l+m)$ because
+$q(l+m)=b(l,m)$.
+\end{proof}
+
+\begin{proposition}[Coprime products]\label{prop:coprime}
+For $A=\prod_p A_p$ with the orthogonal decomposition $q=\sum_p q_p$, one has
+$\Aut(A,q)=\prod_p\Aut(A_p,q_p)$, $G=\prod_p G_p$, $S=\prod_p S_p$. Hence $(A,q)$ is real iff
+every primary factor is real; the orders occurring in $S$ are the lcm-closure of those in the
+factors; and an anti-braided involution exists iff each primary factor has one. The group
+$G\cup S$ of all $\pm$-isometries need not factor when both signs occur.
+\end{proposition}
+
+\begin{theorem}[Kramers signs]\label{thm:kramers}
+Let $(A,q)$ be pointed and $\sigma$ an anti-braided involution. Then the prescription
+\[
+  \eta_P((1+\sigma)c)=B(c,\sigma c)^{-1}\qquad(c\in A)
+\]
+defines a character $\eta_P:P\to\{\pm1\}$ and extends to a character $\eta:K\to\{\pm1\}$
+satisfying $\eta(\sigma a)=\eta(a)$. The set of all such characters is a torsor over
+$\Hom(K/P,\{\pm1\})$; it has exactly $|K/P|=4^m$ elements. On the fixed subgroup $A^\sigma$ one
+has $\eta(a)\in\{\pm1\}$ and $\eta$ is the local Kramers sign.
+\end{theorem}
+
+\begin{proof}
+For $x=(1+\sigma)c$ one has $\sigma x=x$ and, as in Theorem~\ref{thm:square},
+$q(x)=q(c)+q(\sigma c)+b(c,\sigma c)=b(c,\sigma c)$. Since $x\in K$ also $q(x)=-q(x)$, so
+$2q(x)=0$ and $B(c,\sigma c)=\pm1$. If $(1+\sigma)c=(1+\sigma)d$, put $u=c-d$; then
+$\sigma u=-u$, $0=q(u+\sigma u)=b(u,\sigma u)=-b(u,u)$, and
+$b(c,\sigma c)-b(d,\sigma d)=-b(u,u)=0$; hence $\eta_P$ is well defined. For
+$x=(1+\sigma)c$, $y=(1+\sigma)d$ one has
+$b(c+d,\sigma(c+d))=b(c,\sigma c)+b(d,\sigma d)+b(c,\sigma d)+b(d,\sigma c)$ and
+$b(c,\sigma d)=-b(d,\sigma c)$ (using $b(\sigma u,\sigma v)=-b(u,v)$ twice), so $\eta_P$ is
+a character. To extend it from $P$ to $K$: a character $P\to\{\pm1\}$ of a finite abelian
+$2$-group extends to $K$ iff it is trivial on $P\cap 2K$. If $p=(1+\sigma)c=2k$ with
+$k\in K$, then $\eta_P(p)=b(c,\sigma c)=q(p)=q(2k)=4q(k)=0$ because $2q(k)=0$. Thus
+$\eta_P$ extends to $P+2K$ (trivially on $2K$) and then to $K$. The difference of two
+extensions is a character $K\to\{\pm1\}$ vanishing on $P$, i.e.\ an element of
+$\Hom(K/P,\{\pm1\})$; and $|K/P|=4^m$ by Theorem~\ref{thm:square} because $K/P$ is a
+nondegenerate symplectic $\F_2$-space.
+\end{proof}
+
+\begin{proposition}[The $2$-local reduction]\label{prop:2local}
+If $q\neq -q$, an anti-braided involution lies in a Sylow $2$-subgroup $P$ of $H=G\cup S$ with
+$P\cap G$ a Sylow $2$-subgroup of $G$; hence the odd part of $G$ never obstructs an involution.
+For abelian $G=G_{\mathrm{odd}}\times G_2$, $G_{\mathrm{odd}}=(1+\alpha)G_{\mathrm{odd}}
+\oplus G_{\mathrm{odd}}^\alpha$; the obstruction is the $2$-primary Tate class.
+\end{proposition}
+
+\begin{remark}[Non-abelian obstruction is not detected by the abelianization]\label{rem:d8}
+For the anisotropic form on $\Z_3^2$ (order $9$), $G\cong D_8$ with $z=r^2\in[G,G]$ and
+$\alpha(r)=r^{-1}$, $\alpha(s)=rs$. The class of $z$ vanishes in
+$G^{\mathrm{ab}}/(1+\bar\alpha)G^{\mathrm{ab}}$, but $\alpha(g)zg=1$ has no solution: for
+$g=r^a$ the product is $r^2$, and for $g=r^as$ it is $r^{-2a-1}\neq1$. So the pointed class has
+no anti-braided involution although the abelianized obstruction vanishes.
+\end{remark}
+
+\section{Pointed metric groups: classification and criteria}\label{sec:pointed}
+
+\subsection{Method and exact enumeration}\label{sec:method}
+
+A finite metric group $(A,q)$ decomposes by the Sylow decomposition into primary components,
+$A=\prod_p A_p$, $q=\sum_p q_p$, and two forms are isometric iff all primary parts are. For a
+$p$-primary group, $q$ is determined by its values on a generating set and the bilinear polar
+form; $q$ is nondegenerate iff its kernel is zero. Enumerating all nondegenerate forms and
+quotienting by the action of $\Aut(A)$ gives the isoclasses. The automorphism group is generated
+by the diagonal units, transvections and swaps of equal-exponent coordinates, and its order was
+checked against the closed formula
+\[
+ |\Aut(A)|=\prod_k |\mathrm{GL}(m_k,p)|\;p^{\sum_{i,j}\min(k_i,k_j)-\sum_k m_k^2}
+\]
+for abelian $p$-groups $A=\bigoplus_k(\Z/p^k)^{m_k}$. The number-theoretic classification of
+metric groups used is the standard one (Wall; Skoruppa; see \cite{BasakJohnson,Zhu25}).
+
+The computations reproduce an independent earlier enumeration of all classes of order at most
+$32$ field by field (isoclass, twists, $|\Autbr|$, $|\Autanti|$, anti-braided orders, involution
+flag and value distribution), and the small-order counts $9$ at order $4$ and $12$ at order $8$
+(both different from a frequently quoted $5$ and $16$; $5$ is the count on $\Z_2^2$ alone).
+
+\subsection{The master table for $|A|\le32$}\label{sec:table32}
+
+Table~\ref{tab:32} lists, for each order $N\le32$, the number of isoclasses, of real classes,
+of classes with real Gauss sum, and of classes that admit an anti-braided involution. The sums are: $260$ isoclasses, $40$ real, $14$ with an anti-braided
+involution, $24$ with real Gauss sum but chiral, and none with conjugation-invariant twist
+spectrum but chiral.
+
+\begin{table}[ht]\centering
+\small
+\caption{Pointed bosonic MTCs with $|A|\le 32$: number of isoclasses, real classes, classes
+with real Gauss sum, and classes with an anti-braided involution.}\label{tab:32}
+\begin{tabular}{rrrrrr@{\qquad}rrrrrr}
+\toprule
+$N$ & cls & real & Gauss & inv & & $N$ & cls & real & Gauss & inv\\
+\midrule
+1 & 1 & 1 & 1 & 1 & & 17 & 2 & 2 & 2 & 0\\
+2 & 2 & 0 & 0 & 0 & & 18 & 8 & 0 & 0 & 0\\
+3 & 2 & 0 & 0 & 0 & & 19 & 2 & 0 & 0 & 0\\
+4 & 9 & 3 & 3 & 3 & & 20 & 18 & 6 & 6 & 0\\
+5 & 2 & 2 & 2 & 0 & & 21 & 4 & 0 & 4 & 0\\
+6 & 4 & 0 & 0 & 0 & & 22 & 4 & 0 & 0 & 0\\
+7 & 2 & 0 & 0 & 0 & & 23 & 2 & 0 & 0 & 0\\
+8 & 12 & 2 & 2 & 0 & & 24 & 24 & 0 & 4 & 0\\
+9 & 4 & 2 & 4 & 1 & & 25 & 4 & 4 & 4 & 1\\
+10 & 4 & 0 & 0 & 0 & & 26 & 4 & 0 & 0 & 0\\
+11 & 2 & 0 & 0 & 0 & & 27 & 8 & 0 & 0 & 0\\
+12 & 18 & 0 & 4 & 0 & & 28 & 18 & 0 & 4 & 0\\
+13 & 2 & 2 & 2 & 0 & & 29 & 2 & 2 & 2 & 0\\
+14 & 4 & 0 & 0 & 0 & & 30 & 8 & 0 & 0 & 0\\
+15 & 4 & 0 & 0 & 0 & & 31 & 2 & 0 & 0 & 0\\
+16 & 30 & 8 & 10 & 8 & & 32 & 48 & 6 & 10 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The $40$ real classes occur at orders: $1:1$, $4:3$, $5:2$, $8:2$, $9:2$, $13:2$, $16:8$,
+$17:2$, $20:6$, $25:4$, $29:2$, $32:6$. The $14$ classes with an anti-braided involution are
+the trivial category, all $3$ real classes on $\Z_2^2$, the split hyperbolic class on $\Z_3^2$,
+all $4$ real classes on $\Z_2^4$, all $4$ on $\Z_4^2$, and the split hyperbolic class on
+$\Z_5^2$; they factor as products of these primary splitting classes. The remaining $26$ real
+classes have anti-order profiles $\{4\}\!:20$, $\{4,8\}\!:1$, $\{4,12\}\!:5$ (so the possible
+anti-braided orders are $4,8,12$). The anti-order profiles of all $40$ real classes, by order,
+are:
+\begin{center}\small
+\begin{tabular}{rl}
+$N=1$: & $\{1\}$\\
+$4$: & $\{1,2\}$, $\{1,2,3\}$, $\{2\}$\\
+$5,8,13,17,29$: & $\{4\}$ (two classes each)\\
+$9$: & $\{2,4\}$, $\{4,8\}$\\
+$16$: & $\{1,2,3,4,5,6\}$, $\{1,2,3,4,6\}$, $\{2,4\}\times4$, $\{2,4,6\}\times2$\\
+$20$: & $\{4\}\times4$, $\{4,12\}\times2$\\
+$25$: & $\{2,4\}$, $\{4\}\times2$, $\{4,12\}$\\
+$32$: & $\{4\}\times4$, $\{4,12\}\times2$\\
+\end{tabular}
+\end{center}
+
+All $40$ real classes have $c\equiv0$ ($23$ classes) or $4$ ($17$ classes) modulo $8$.
+
+\subsection{Beyond 32: order 64 and 81}\label{sec:64}
+
+The enumeration is carried out exactly at order $64$ and $81$ as well. Table~\ref{tab:64}
+summarises the $11$ abelian groups of order $64$; totals are $99$ classes, $17$ real, $15$ with
+an anti-braided involution, $29$ with real Gauss sum. Real classes occur only on
+$\Z_2^6$ ($4$), $\Z_4^2\times\Z_2^2$ ($9$), and $\Z_8^2$ ($4$).
+
+\begin{table}[ht]\centering
+\small
+\caption{Order $64$: classes, real classes and classes with anti-braided involution, by group
+type.}\label{tab:64}
+\begin{tabular}{lrrr}
+\toprule
+$A$ & classes & real & anti-involution\\
+\midrule
+$\Z_2^6$ & 6 & 4 & 4\\
+$\Z_4\times\Z_2^4$ & 8 & 0 & 0\\
+$\Z_4^2\times\Z_2^2$ & 17 & 9 & 9\\
+$\Z_8\times\Z_2^3$ & 8 & 0 & 0\\
+$\Z_4^3$ & 8 & 0 & 0\\
+$\Z_8\times\Z_4\times\Z_2$ & 4 & 0 & 0\\
+$\Z_{16}\times\Z_2^2$ & 20 & 0 & 0\\
+$\Z_8^2$ & 8 & 4 & 2\\
+$\Z_{16}\times\Z_4$ & 8 & 0 & 0\\
+$\Z_{32}\times\Z_2$ & 8 & 0 & 0\\
+$\Z_{64}$ & 4 & 0 & 0\\
+\midrule
+total & 99 & 17 & 15\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At order $64$ the Gauss sum is real for $29$ classes, the twist spectrum is conjugation-invariant
+for exactly the $17$ real classes, and the anti-braided orders occurring are
+$\{1,2,3,4,5,6,7,8,9,10,12,15\}$; the new orders $7,9,10,15$ all arise on $\Z_2^6$ from the
+element orders of $O^+(6,2)$ (order $40320$) and $O^-(6,2)$ (order $51840$). On $\Z_8^2$ both
+phenomena coexist: $q=3x^2/16+y^2/16$ is real with anti-orders $\{4\}$ (no involution),
+$q=7x^2/16+y^2/16$ and $q=xy/8$ have anti-orders $\{2,4\}$, and
+$q=(x^2+xy+y^2)/8$ has anti-orders $\{4,12\}$ (no involution). Thus $\Z_8^2$ is the first
+pure $2$-primary group type carrying both a real class with an anti-braided involution and a
+real class without one.
+
+At order $81$ there are $14$ classes, $4$ real, $2$ with anti-braided involution, and all $14$
+have real Gauss sum; the anti-braided orders are $\{2,4,6,8,20,24\}$. Related prime-power data:
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$N$ & classes & real & involution & anti-orders (over real)\\
+\midrule
+$125$ & 8 & 8 & 0 & $4,12,20$\\
+$169$ & 4 & 4 & 1 & $2,4,6,12,28$\\
+$243$ & 24 & 0 & 0 & ---\\
+$289$ & 4 & 4 & 1 & $2,4,8,12,16,36$\\
+$343$ & 8 & 0 & 0 & ---\\
+$361$ & 4 & 2 & 1 & $2,4,6,8,18,40$\\
+$529$ & 4 & 2 & 1 & $2,4,16,22,48$\\
+$841$ & 4 & 4 & 1 & $2,4,12,14,20,28,60$\\
+$961$ & 4 & 2 & 1 & $2,4,6,10,30,64$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular at order $125$ every class is real and none has an anti-braided involution, the
+first prime-power order with this property.
+
+\subsection{Minimal counterexamples}\label{sec:minimal}
+
+Table~\ref{tab:minimal} collects the smallest examples separating the notions.
+
+\begin{table}[ht]\centering
+\small
+\caption{Minimal pointed examples.}\label{tab:minimal}
+\begin{tabular}{p{0.30\linewidth}p{0.62\linewidth}}
+\toprule
+property & minimal example\\
+\midrule
+real, no anti-involution & $N=5$: $\Z_5$, $q=x^2/5$ (anti $x\mapsto2x,3x$, both order $4$)\\
+real, square order, no anti-involution & $N=9$: $\Z_3^2$, $q=(x^2+y^2)/3$ (anisotropic; $\Autbr\cong D_8$, orders $\{4,8\}$)\\
+real, $2$-primary, no anti-involution & $N=8$: $\Z_4\times\Z_2$, $q=3x^2/8+y^2/4$ (two anti-isometries, order $4$)\\
+real, Witt-trivial, no anti-involution & $N=25$: $\Z_{25}$, $q=a^2/25$ or $8a^2/25$ (order-$4$ anti only)\\
+real Gauss sum, chiral & $N=9$: $\Z_9$, $q=\pm x^2/9$ ($\tau=1$, $c=0$)\\
+real Gauss sum, not $2$-torsion & $N=12$: $\Z_2^2\times\Z_3$, values $(1/4,1/4,2/3)$ ($\tau=1$, class order $4$)\\
+chiral metabolic (Witt-trivial) & $N=9$: $(\Z_9,x^2/9)$\\
+non-real form in nonzero $2$-torsion class & $N=32$: $\Z_2\times\Z_{16}$, values $(1/4,3/32)$ among four\\
+chiral Witt-trivial, non-pointed & $SO(9)_2$ (dimension $36$, rank $8$, $\tau=1$)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=4pt, text width=4.25cm},
+  key/.style={draw, rounded corners=2pt, align=center, inner sep=4pt, text width=4.5cm, fill=blue!8},
+  note/.style={font=\scriptsize, text=red!70!black, align=center}]
+\node[key] (R) at (0,2.5) {\textbf{Reality}\\ $\mathcal C\simeq\mathcal C^{\mathrm{rev}}$};
+\node[box] (I) at (-4.7,4.15) {\textbf{Anti-braided involution (I)}\\ $\sigma:\mathcal C\to\mathcal C$, $\sigma^2\simeq\mathrm{id}$};
+\node[box] (T) at (4.8,2.5) {\textbf{Twist spectrum conjugation-invariant (T)}\\ $\{\theta_a\}=\{\bar\theta_a\}$; all $\tau_n$ real};
+\node[box] (G) at (4.8,0.55) {\textbf{Real Gauss sum (G)}\\ $c(\mathcal C)\equiv0,4\pmod8$};
+\node[box] (W) at (-4.8,0.55) {\textbf{Witt $2$-torsion}\\ $2[\mathcal C]=0$ in $W$};
+\draw[-{Latex[length=2mm]}] (I) -- (R);
+\draw[{Latex[length=2mm]}-{Latex[length=2mm]}] (R) -- (T) node[midway, above, font=\scriptsize, black] {pointed};
+\draw[-{Latex[length=2mm]}] (R) -- (G);
+\draw[-{Latex[length=2mm]}] (R) -- (W);
+\node[note] at (-2.3,5.15) {(R)$\not\Rightarrow$(I): $(\Z_5,x^2/5)$, anti-isometries of order $4$};
+\node[note] at (4.8,-0.95) {(G)$\not\Rightarrow$(R): $(\Z_9,x^2/9)$, Witt-trivial and chiral};
+\node[note] at (-4.8,-0.95) {($W$)$\not\Rightarrow$(R): order-$32$ class $(\Z_2\times\Z_{16},\frac14,\frac3{32})$};
+\end{tikzpicture}
+\caption{Reality and its invariants. For pointed categories (T)$\Leftrightarrow$(R); the other implications are strict, with minimal separating examples indicated.}
+\label{fig:invariants}
+\end{figure}
+
+\subsection{Criteria}\label{sec:criteria}
+
+Let $(A,q)$ be pointed. Besides reality (R), let (T) be conjugation-invariance of the twist
+multiset $\{\theta_a\}$, (G) reality of the Gauss sum, and (I) existence of an anti-braided
+involution.
+
+\begin{theorem}[Odd-order theorem]\label{thm:odd}
+Let $p$ be an odd prime, $A=\bigoplus_{k\ge1}(\Z/p^k)^{m_k}$, and
+$V_k=A[p^k]/A[p^{k-1}]$ with the induced nondegenerate symmetric $\F_p$-bilinear form
+$\beta_k(x,y)=p^{k-1}b(x,y)\bmod1$ of determinant class $\delta_k\in\F_p^\times/(\F_p^\times)^2$.
+Then:
+\begin{enumerate}
+\item the isometry class of $(A,q)$ is determined by $(m_k,\delta_k)_k$, and for fixed $A$ there
+  are $2^{\#\{k:m_k>0\}}$ classes;
+\item $(A,q)$ is real iff for every $k$ with $m_k>0$: $m_k$ is even or $p\equiv1\pmod4$;
+\item an anti-braided involution exists iff for every $k$: $m_k$ is even and
+  $\delta_k=(-1)^{m_k/2}$ in $\F_p^\times/(\F_p^\times)^2$; in that case exactly one class per
+  group type has one;
+\item the twist spectrum is conjugation-invariant iff $(A,q)$ is real;
+\item for $p\equiv3\pmod4$, $\tau_1$ is real iff $\#\{i:k_i\text{ odd}\}$ is even; this is
+  strictly weaker than reality (e.g.\ $\Z_9$, $q=x^2/9$).
+\end{enumerate}
+\end{theorem}
+
+Part (1) is the classical classification of odd-order metric groups (Wall). The proof of
+(2)--(5) is in Appendix~\ref{app:odd}.
+
+\begin{theorem}[Elementary abelian $2$-groups]\label{thm:elem2}
+Let $A=(\Z/2)^n$ and $q:A\to\Q/\Z$ be a nondegenerate quadratic form.
+\begin{enumerate}
+\item If the polar form $b$ is alternating (equivalently $q$ takes values in $\{0,1/2\}$; this
+  happens iff $n$ is even) there are exactly two isoclasses for $n\ge2$ (for $n=0$ there is
+  one), distinguished by the Arf invariant.
+  If $b$ is non-alternating then $b\cong I_n$, $q$ is determined by
+  $u\in\{1,3\}^n$ via $q(e_i)=u_i/4$, and isoclasses are the $O_I(n,2)$-orbits on $\{1,3\}^n$.
+  The numbers of classes for $n=1,\dots,6$ are $2,5,4,6,4,6$.
+\item The even classes are real with $\sigma=\mathrm{id}$ anti. The numbers of real odd classes
+  for $n=1,\dots,6$ are $0,1,0,2,0,2$; all these admit an anti-braided involution for $n=2,4,6$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Status of the criteria]\label{prop:status}
+For pointed categories:
+\begin{enumerate}
+\item[(i)] (T)$\Leftrightarrow$ reality holds for every finite metric group: for odd order it is
+  Theorem~\ref{thm:odd}, in general it is the quoted Geiko--Moore theorem
+  (Theorem~\ref{thm:twistcrit}); for $2$-primary groups the criterion takes the explicit block
+  form of Proposition~\ref{prop:blockcrit}. It is verified by exact enumeration for all
+  $|A|\le128$ and at order $256$.
+\item[(ii)] (G) is necessary for reality but not sufficient; minimal counterexample $N=9$,
+  $(\Z_9,\pm x^2/9)$.
+\item[(iii)] all higher Gauss sums $\tau_n$ real $\Leftrightarrow$ (T); minimal failure of
+  $\tau_1$ real $\Rightarrow$ all $\tau_n$ real is again $\Z_9$ ($\tau_3=\pm3i\sqrt3$).
+\item[(iv)] all global Frobenius--Schur indicators of a pointed category are real and
+  non-negative, and agree for $\mathcal C$ and $\mathcal C^{\mathrm{rev}}$; they detect no
+  chirality (minimal counterexample $N=2$, $q(1)=1/4$).
+\item[(v)] $(S,T)$ equal to its conjugate up to permutation $\Leftrightarrow$ reality.
+\end{enumerate}
+\end{proposition}
+
+For (iv): the pointed global indicator is
+$\nu_n(\mathcal C)=|G_n|^2/|A|=\sum_{c\in A[n]}e^{-2\pi i n q(c)}=\nu_n(\mathcal
+C^{\mathrm{rev}})$. For (v): matching $T$ alone is (T); the permutation preserving $S$ as well
+is a group automorphism by Verlinde, hence an anti-isometry.
+
+\medskip
+\noindent\textbf{The twist-spectrum criterion.}
+For a pointed category $(A,q)$ put
+\[
+  \tau_n(q)=\sum_{a\in A}e^{2\pi i\,n\,q(a)}\qquad(n\in\mathbb Z);
+\]
+for pointed categories $d_a=1$, so this is the higher Gauss sum of Section~\ref{sec:higher}.
+
+\begin{lemma}[Fourier form of twist-reality]\label{lem:fourier}
+Let $L$ be a common denominator of $q$. The following are equivalent:
+\begin{enumerate}
+\item[(a)] $N(v)=N(-v)$ for all $v\in\mathbb Q/\mathbb Z$;
+\item[(b)] the multiset $\{\theta_a:a\in A\}$ is closed under complex conjugation;
+\item[(c)] $\tau_n(q)\in\mathbb R$ for all $n\in\mathbb Z$, equivalently for all $n\ge1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a)$\Leftrightarrow$(b) is the definition of twist-reality. For (a)$\Leftrightarrow$(c), view
+$d_v=N(v)$ as a function on $\mathbb Z/L$ and
+$\widehat d_n=\sum_v d_v e^{2\pi i nv/L}=\tau_n(q)$. Fourier inversion gives
+$d_v=L^{-1}\sum_n\widehat d_n\,e^{-2\pi i nv/L}$, and $\tau_{-n}=\overline{\tau_n}$; hence
+$\tau_n\in\mathbb R$ for all $n$ iff $d_v=d_{-v}$ for all $v$.
+\end{proof}
+
+\begin{theorem}[Twist-spectrum criterion]\label{thm:twistcrit}
+For every finite metric group $(A,q)$ the following are equivalent:
+\begin{enumerate}
+\item[(a)] $(A,q)$ is real, i.e.\ there is $\sigma\in\Aut(A)$ with $q(\sigma a)=-q(a)$ for all
+  $a\in A$;
+\item[(b)] $(A,q)$ is twist-real, i.e.\ $N(v)=N(-v)$ for all $v\in\mathbb Q/\mathbb Z$;
+\item[(c)] all higher Gauss sums $\tau_n(q)$, $n\ge1$, are real.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a)$\Rightarrow$(b): an anti-isometry $\sigma$ maps $\{a:q(a)=v\}$ bijectively onto
+$\{a:q(a)=-v\}$. (b)$\Leftrightarrow$(c) is Lemma~\ref{lem:fourier}. (b)$\Rightarrow$(a): for
+odd $|A|$ this is Theorem~\ref{thm:odd}(4); for arbitrary finite metric groups it is
+Theorem~4.2 of Geiko--Moore \cite{GeikoMoore}, which states that a nondegenerate finite
+quadratic form $(D,q)$ is isomorphic to $(D,-q)$ if and only if all Gauss sums $\tau_n(q)$ are
+real. For $2$-primary groups the hypothesis admits the explicit arithmetic form of
+Proposition~\ref{prop:blockcrit}.
+\end{proof}
+
+\begin{proposition}[$2$-adic block criterion]\label{prop:blockcrit}
+Let $(A,q)$ be a $2$-primary metric group and let
+\[
+  (A,q)\cong\bigoplus_i C_{r_i}(t_i)\ \oplus\ \bigoplus_j E_{s_j}\ \oplus\ \bigoplus_k F_{u_k}
+\]
+be a Wall--Durfee decomposition, where $C_r(t)$ is $\mathbb Z/2^r$ with $q(x)=t x^2/2^{r+1}$
+($t$ odd), and $E_r$, $F_r$ are the rank-two blocks on $(\mathbb Z/2^r)^2$ with
+$q(x,y)=xy/2^r$ and $q(x,y)=(x^2+xy+y^2)/2^r$. Then $(A,q)$ is twist-real if and only if
+\begin{equation}\label{eq:blockcrit}
+  \sum_{i:\,r_i>\ell} t_i\equiv0\pmod4
+  \qquad\text{for every }\ell\ge0\text{ such that no }r_i=\ell .
+\end{equation}
+Equivalently, the sum of the $t_i$ over every maximal run of consecutive exponents $r_i$ is
+$0\bmod4$.
+\end{proposition}
+\begin{proof}
+Let $n=2^\ell s$ with $s$ odd. The map $\zeta\mapsto\zeta^s$ is a Galois automorphism of the
+cyclotomic field commuting with complex conjugation, and it sends $\tau_{2^\ell}(q)$ to
+$\tau_n(q)$; hence all $\tau_n(q)$ are real iff $\tau_{2^\ell}(q)$ is real for every
+$\ell\ge0$. By multiplicativity of Gauss sums, $\tau_{2^\ell}(q)$ is the product of the block
+sums. For odd $u$,
+\[
+  \tau_{2^\ell}(C_r(u))=
+  \begin{cases}
+  2^{(r+\ell)/2}(-1)^{(r-\ell)\epsilon(u)}\,\zeta_8^{\,u}, & 0\le\ell<r,\\
+  0, & \ell=r,\\
+  2^r, & \ell>r,
+  \end{cases}
+\]
+\[
+  \tau_{2^\ell}(E_r)=
+  \begin{cases}2^{r+\ell},&\ell<r,\\ 2^{2r},&\ell\ge r,\end{cases}
+  \qquad\qquad
+  \tau_{2^\ell}(F_r)=
+  \begin{cases}(-1)^{r-\ell}2^{r+\ell},&\ell<r,\\ 2^{2r},&\ell\ge r.\end{cases}
+\]
+where $\zeta_8=e^{2\pi i/8}$ and $\epsilon(u)\in\{0,1\}$ is given by
+$(-1)^{\epsilon(u)}=(2/u)$ (so $\epsilon(u)=0$ for $u\equiv1,7\pmod8$ and $1$ for
+$u\equiv3,5\pmod8$); these are the standard quadratic Gauss sums (complete the square; see
+also \cite{BasakJohnson,Zhu25}). All $E$- and $F$-factors are real and nonzero. If some
+$r_i=\ell$, a cyclic factor vanishes and $\tau_{2^\ell}(q)=0$ is real. Otherwise every cyclic
+block with $r_i>\ell$ contributes the phase $\zeta_8^{t_i}$ up to a real sign and every block
+with $r_i<\ell$ contributes a positive real number, so $\tau_{2^\ell}(q)$ is a nonzero real
+multiple of $\zeta_8^{\sum_{r_i>\ell}t_i}$. Since $\zeta_8^m$ is real iff $m\equiv0\pmod4$,
+this proves \eqref{eq:blockcrit}. For the maximal-run reformulation, note that for $\ell$ in a
+gap $\{i:r_i>\ell\}$ is a union of whole maximal runs, and each maximal run is isolated as
+the difference of the sets belonging to two consecutive gaps (with $\ell=0$ as the bottom
+gap).
+\end{proof}
+
+Combining Theorem~\ref{thm:twistcrit} with Proposition~\ref{prop:blockcrit}: for a
+$2$-primary metric group, reality is equivalent to the congruence \eqref{eq:blockcrit}. The
+criterion \eqref{eq:blockcrit} was checked against exact value-distribution symmetry on all
+$4987$ Wall--Durfee block multisets of total exponent $\le9$ (orders through $512$), with no
+mismatch; all $861$ twist-real multisets among them admit explicit verified anti-isometries,
+as do all $308$ twist-real cyclic-only multisets at exponent $10$ (order $1024$).
+
+\subsection{Order $64$ and $81$ criteria checks}\label{sec:checks}
+
+The $2$-primary twist-spectrum criterion was checked for all primary $2$-groups of order $64$
+and all primary $3$-groups of order $81$; the elementary group $\Z_2^6$ was treated by a
+separate linear-algebra reduction (not contained in Theorem~\ref{thm:elem2}). The complete
+order-128 enumeration in Section~\ref{sec:order128} checks all $150$ classes: the criterion
+(T) $\Leftrightarrow$ (R) holds for every one of them, so it is verified for all
+$|A|\le128$. At order $256$ the complete census of Section~\ref{sec:order256} confirms it on
+all $281$ classes ($37$ twist-real, $37$ real). Independently of order bounds, the block
+criterion of Proposition~\ref{prop:blockcrit} agrees with exact value-distribution symmetry on
+all $4987$ block multisets of total exponent $\le9$ (orders through $512$), and all $861$
+twist-real multisets there (together with all $308$ twist-real cyclic-only multisets at
+exponent $10$, order $1024$) have explicit verified anti-isometries.
+
+Appendix~\ref{app:tables} records the verification status of each table entry.
+
+
+\subsection{Order $128$}\label{sec:order128}
+
+The classification through order $64$ (Section~\ref{sec:64}) and the odd-order theorem
+(Theorem~\ref{thm:odd}) leave the $2$-primary groups of order $128$ as the first case not
+covered by the tables.
+There are fifteen abelian groups of order 128, corresponding to the partitions of 7:
+\[
+\begin{gathered}
+ \Z_{128},\ \Z_{64}\times\Z_2,\ \Z_{32}\times\Z_4,\ \Z_{32}\times\Z_2^2,\
+ \Z_{16}\times\Z_8,\ \Z_{16}\times\Z_4\times\Z_2,\ \Z_{16}\times\Z_2^3,\\
+ \Z_8^2\times\Z_2,\ \Z_8\times\Z_4^2,\ \Z_8\times\Z_4\times\Z_2^2,\
+ \Z_8\times\Z_2^4,\ \Z_4^3\times\Z_2,\ \Z_4^2\times\Z_2^3,\
+ \Z_4\times\Z_2^5,\ \Z_2^7 .
+\end{gathered}
+\]
+The exact enumeration at order 128 is as follows.
+
+\begin{theorem}[Order 128]\label{thm:order128}
+On the fifteen abelian groups $A$ of order 128:
+\begin{enumerate}
+\item there are exactly $150$ isoclasses of metric groups (arising from $67$ isoclasses of
+  nondegenerate symmetric bilinear forms), distributed as in Table~\ref{tab:128};
+\item $14$ classes are real, $14$ are twist-real, $34$ have real first Gauss sum
+  ($\tau_1$), and none admits an anti-braided involution; real and twist-real classes occur
+  only on $\Z_{16}\times\Z_8$ ($4$), $\Z_8\times\Z_4\times\Z_2^2$ ($6$),
+  $\Z_4^3\times\Z_2$ ($2$) and $\Z_4\times\Z_2^5$ ($2$);
+\item twist-real $\Leftrightarrow$ real for all $150$ classes: every twist-real class has an
+  explicit anti-isometry, and every other class has an explicit $v$ with $N(v)\ne N(-v)$;
+\item all higher Gauss sums $\tau_r$ are real exactly for the twist-real (equivalently real)
+  classes; the first non-real $\tau_r$ occurs at $r=1$ for $116$, at $r=4$ for $12$ and at
+  $r=8$ for $8$ of the $136$ chiral classes, while $20$ chiral classes have real $\tau_1$;
+\item no class admits an anti-braided involution, as forced by the square-order obstruction
+  since $128$ is not a square. The anti-braided orders over real classes are
+  $\{4,8,12,20\}$; order $20$ is new for $2$-primary groups, and the minimal anti-braided
+  order is $4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]\centering
+\small
+\caption{Pointed bosonic MTCs of order 128 by group type.}\label{tab:128}
+\begin{tabular}{lrrrrr}
+\toprule
+$A$ & classes & real & twist-real & Gauss-real & anti-braided orders\\
+\midrule
+$\Z_{128}$ & 4 & 0 & 0 & 0 & --\\
+$\Z_{64}\times\Z_2$ & 8 & 0 & 0 & 4 & --\\
+$\Z_{32}\times\Z_4$ & 16 & 0 & 0 & 8 & --\\
+$\Z_{32}\times\Z_2^2$ & 20 & 0 & 0 & 0 & --\\
+$\Z_{16}\times\Z_8$ & 8 & 4 & 4 & 4 & 4,8\\
+$\Z_{16}\times\Z_4\times\Z_2$ & 8 & 0 & 0 & 0 & --\\
+$\Z_{16}\times\Z_2^3$ & 16 & 0 & 0 & 8 & --\\
+$\Z_8^2\times\Z_2$ & 10 & 0 & 0 & 0 & --\\
+$\Z_8\times\Z_4^2$ & 12 & 0 & 0 & 0 & --\\
+$\Z_8\times\Z_4\times\Z_2^2$ & 12 & 6 & 6 & 6 & 4,12\\
+$\Z_8\times\Z_2^4$ & 16 & 0 & 0 & 0 & --\\
+$\Z_4^3\times\Z_2$ & 4 & 2 & 2 & 2 & 4,12\\
+$\Z_4^2\times\Z_2^3$ & 8 & 0 & 0 & 0 & --\\
+$\Z_4\times\Z_2^5$ & 4 & 2 & 2 & 2 & 4,12,20\\
+$\Z_2^7$ & 4 & 0 & 0 & 0 & --\\
+\midrule
+total & 150 & 14 & 14 & 34 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The $14$ real classes have the following anti-braided order profiles
+(order: multiplicity): on $\Z_{16}\times\Z_8$, four classes with $(4:8,\ 8:8)$; on
+$\Z_8\times\Z_4\times\Z_2^2$, two with $(4:32)$ and four with $(4:128,\ 12:64)$; on
+$\Z_4^3\times\Z_2$, two with $(4:64,\ 12:32)$; on $\Z_4\times\Z_2^5$, two with
+$(4:512,\ 12:640,\ 20:288)$. The multiplicities sum to $|\Aut(q)|$ in each case. At order
+$64$ the corresponding data are $99$ classes, $17$ real, $29$ with real Gauss sum and $15$
+anti-involutions (anti-braided orders $1,2,3,4,5,6,7,8,9,10,12,15$); at order $128$ the
+square obstruction removes every anti-involution and the minimal anti-braided order rises
+to $4$.
+
+The enumeration was obtained twice independently: once from the $2$-primary block
+classification and once by a block-free method (exhaustive bilinear-form enumeration plus
+the affine torsor of quadratic refinements, with exact backtracking isometries). The
+second method was checked against direct brute-force orbit enumeration on $13$ of the $15$
+group types, against the $O_I(7,2)$ classification for $\Z_2^7$, and against an exhaustive
+$4{,}194{,}304$-tuple bilinear enumeration for $\Z_4\times\Z_2^5$; both methods reproduce
+all $2$-primary $2$-group data for orders $2^k$, $k\le6$, and agree pointwise at order
+$128$.
+
+\subsection{Order $256$}\label{sec:order256}
+
+The next $2$-power is $256$. By the Wall--Durfee classification a metric group of exponent
+dividing $256$ is an orthogonal sum of cyclic blocks $C_r(t)$ with $t\in\{1,-1,5,-5\}\bmod8$
+for $r\ge3$, $t\in\{1,3\}$ for $r=2$, $t=1$ for $r=1$, and of the rank-two blocks $E_r,F_r$.
+These reduced generators give $286$ block multisets of total exponent $8$; exact bilinear
+deduplication leaves $128$ isoclasses of nondegenerate symmetric bilinear forms over the $22$
+abelian groups of order $256$. Each bilinear class has exactly $2^{\operatorname{rank}A}$
+quadratic refinements; grouping the refinements by exact value distribution and testing
+isometry inside each group yields the following census.
+
+\begin{theorem}[Order $256$]\label{thm:order256}
+On the $22$ abelian groups $A$ of order $256$:
+\begin{enumerate}
+\item there are exactly $281$ isoclasses of metric groups, arising from $128$ isoclasses of
+  nondegenerate symmetric bilinear forms, distributed as in Table~\ref{tab:256};
+\item $37$ classes are twist-real and $37$ are real, and twist-real $\Leftrightarrow$ real for
+  all $281$ classes: every twist-real class has an explicit anti-isometry, and every other
+  class an explicit $v$ with $N(v)\ne N(-v)$;
+\item the twist-real classes occur only on $\Z_2^8$ ($4$ of $6$), $\Z_4^2\times\Z_2^4$
+  ($10$ of $18$), $\Z_4^4$ ($6$ of $10$), $\Z_8\times\Z_4^2\times\Z_2$ ($2$ of $8$),
+  $\Z_8^2\times\Z_2^2$ ($11$ of $31$) and $\Z_{16}^2$ ($4$ of $8$);
+\item the $281$ pairs $(A,N)$ (group type together with the value distribution) are pairwise
+  distinct: at order $256$ the value distribution determines the isoclass.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]\centering
+\small
+\caption{Pointed bosonic MTCs of order $256$ by group type; twist-real equals real in every
+row.}\label{tab:256}
+\begin{tabular}{lrr@{\qquad}lrr}
+\toprule
+$A$ & classes & twist-real & $A$ & classes & twist-real\\
+\midrule
+$\Z_2^8$ & 6 & 4 & $\Z_{16}\times\Z_2^4$ & 24 & 0\\
+$\Z_4\times\Z_2^6$ & 8 & 0 & $\Z_{16}\times\Z_4\times\Z_2^2$ & 16 & 0\\
+$\Z_4^2\times\Z_2^4$ & 18 & 10 & $\Z_{16}\times\Z_4^2$ & 20 & 0\\
+$\Z_4^3\times\Z_2^2$ & 12 & 0 & $\Z_{16}\times\Z_8\times\Z_2$ & 8 & 0\\
+$\Z_4^4$ & 10 & 6 & $\Z_{16}^2$ & 8 & 4\\
+$\Z_8\times\Z_2^5$ & 8 & 0 & $\Z_{32}\times\Z_2^3$ & 16 & 0\\
+$\Z_8\times\Z_4\times\Z_2^3$ & 4 & 0 & $\Z_{32}\times\Z_4\times\Z_2$ & 16 & 0\\
+$\Z_8\times\Z_4^2\times\Z_2$ & 8 & 2 & $\Z_{32}\times\Z_8$ & 8 & 0\\
+$\Z_8^2\times\Z_2^2$ & 31 & 11 & $\Z_{64}\times\Z_2^2$ & 20 & 0\\
+$\Z_8^2\times\Z_4$ & 12 & 0 & $\Z_{64}\times\Z_4$ & 16 & 0\\
+ & & & $\Z_{128}\times\Z_2$ & 8 & 0\\
+ & & & $\Z_{256}$ & 4 & 0\\
+\midrule
+\multicolumn{6}{l}{total: $281$ classes, $37$ twist-real $=$ real}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The enumeration is exact integer arithmetic. The same program reproduces the $2$-primary
+counts at orders $2^k$, $k\le7$: classes $2,9,12,30,48,99,150$ and twist-real classes
+$0,3,2,8,6,17,14$ (Sections~\ref{sec:table32}, \ref{sec:64} and \ref{sec:order128}). No
+anti-braided involution count was determined at order $256$.
+
+
+\section{T-invariant gapped boundaries: $L$-stabilisation and condensation}\label{sec:lstab}
+
+The gapped boundaries of a pointed MTC $(A,q)$ are its Lagrangian subgroups $L\le A$.
+Given an anti-isometry $\sigma$ (Definition~\ref{def:metric}), a boundary is $T$-invariant
+when $\sigma(L)=L$. We ask whether a real pointed metric group with a Lagrangian admits
+an anti-isometry-stable Lagrangian, and what an anti-isometry stabilising an isotropic
+subgroup does after condensation.
+
+\subsection{Stable Lagrangians}\label{sec:lstab_stable}
+
+For a Lagrangian $L$ one has $b|_L=0$ (since $q|_L=0$) and $|L|^2=|A|$, so
+$L\subseteq L^\perp$ and $|L^\perp|=|A|/|L|=|L|$; hence $L^\perp=L$. The literal
+Lagrangian quotient $L^\perp/L$ is therefore trivial. Both questions reduce to primary
+components: for $A=\bigoplus_pA_p$, $(A,q)$ is real iff every $(A_p,q_p)$ is, $L$ is
+Lagrangian iff every $L\cap A_p$ is, and $\sigma(L)=L$ iff $\sigma(L\cap A_p)=L\cap A_p$
+for all $p$.
+
+Four notions must be separated:
+(i) some anti-isometry permutes the Lagrangian set (automatic: if $\sigma$ is an
+anti-isometry and $L$ is Lagrangian, then $\sigma(L)$ is isotropic of order
+$\sqrt{|A|}$);
+(ii) some anti-isometry stabilises some Lagrangian;
+(iii) some anti-involution stabilises some Lagrangian;
+(iv) a Lagrangian is fixed pointwise.
+The last two are strictly stronger than (ii): for $(\Z_{25},a^2/25)$ the same unique
+Lagrangian $L=5\Z_{25}$ shows that (ii) can hold without (iii) or (iv) --- it is
+characteristic, so every anti-isometry stabilises it, while all anti-isometries have
+order $4$ and act on $L$ as multiplication by $\pm2\ne1$.
+
+\begin{theorem}[Odd primary, $p\equiv1\pmod4$]\label{thm:lstab}
+Let $p\equiv1\pmod4$ and let $(A,q)$ be a real pointed $p$-group with a Lagrangian.
+Then there is an anti-isometry $\rho$ stabilising every subgroup of $A$, hence every
+Lagrangian.
+\end{theorem}
+
+\begin{proof}
+Choose $r$ with $r^2\equiv-1\pmod{p^e}$, where $p^e$ is the exponent of $A$.
+Multiplication by $r$ is an automorphism $\rho$ of $A$. On every cyclic block
+$O(p,k,u)$ one has $q(rx)=r^2ux^2/p^k=-q(x)\pmod1$, so $\rho$ is an anti-isometry.
+Every subgroup is closed under integer scalars, so $\rho(L)=L$.
+\end{proof}
+
+\begin{remark}[The naive $p\equiv3\bmod4$ pairing fails]\label{rem:naivep3}
+For $p\equiv3\pmod4$, an anti-isometry need not permute the cyclic Wall summands and
+send each coefficient class to its negative. On $A=(\Z_9)^2$ with $q(x,y)=(x^2+y^2)/9$
+the Wall decomposition has two $O(3,2,1)$ summands (square-class counts $2$ versus $0$),
+yet the form is real: $M=\bigl(\begin{smallmatrix}1&4\\-4&1\end{smallmatrix}\bigr)$
+satisfies $M^TM\equiv-I\pmod9$. Its Lagrangian is unique, $L=3A$, and every anti-isometry
+stabilises it (anti-isometry orders $4,8,24$; no anti-involution). The naive count is not
+an invariant because $\operatorname{diag}(1,1)\cong\operatorname{diag}(2,2)$ over $\Z/9$.
+\end{remark}
+
+\begin{conjecture}\label{conj:lstab}
+Every real finite pointed metric group with a Lagrangian admits an anti-isometry
+stabilising some Lagrangian.
+\end{conjecture}
+
+\begin{proposition}[Verified range]\label{prop:lstab_range}
+Conjecture~\ref{conj:lstab} is proved for odd $p\equiv1\pmod4$
+(Theorem~\ref{thm:lstab}) and verified by exact enumeration in the following cases: all
+primary $3$-power orders $9,81,729$; the odd prime squares $49,121,361,529,961$; and all
+$2$-primary block multisets through $|A|=1024$. Table~\ref{tab:lstab} lists the scan;
+counts are of block multisets (duplicates are harmless for a no-counterexample
+statement). For $N=1024$ the five disjoint chunks (rank $\le4$, ranks $5$--$6$, ranks
+$\ge7$ with maximal block index $\ge3$, maximal index $2$, and elementary) give $1184$,
+$2270$, $600$, $972$ and $91$ multisets with subtotals $160+354+0+180+47=741$ real and
+$87+178+0+90+24=379$ real with a Lagrangian.
+\end{proposition}
+
+\begin{table}[ht]\centering
+\small
+\caption{$L$-stabilisation scan: block multisets, real forms, real forms with a Lagrangian,
+and those with an anti-isometry-stable Lagrangian.}\label{tab:lstab}
+\begin{tabular}{rrrrrr}
+\toprule
+$N$ & block multisets & real & real with Lagrangian & stable & counterexamples\\
+\midrule
+4 & 9 & 3 & 2 & 2 & 0\\
+9 & 5 & 3 & 1 & 1 & 0\\
+16 & 58 & 14 & 8 & 8 & 0\\
+25 & 5 & 5 & 4 & 4 & 0\\
+36 & 45 & 9 & 2 & 2 & 0\\
+49 & 5 & 3 & 1 & 1 & 0\\
+64 & 298 & 52 & 29 & 29 & 0\\
+81 & 20 & 8 & 6 & 6 & 0\\
+256 & 1309 & 207 & 108 & 108 & 0\\
+625 & 20 & 20 & 14 & 14 & 0\\
+729 & 65 & 19 & 7 & 7 & 0\\
+1024 & 5117 & 741 & 379 & 379 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The stronger statement that the isometry group acts transitively on Lagrangians of a
+fixed element-order type was also checked without failure (e.g.\ at $N=256$, $171$ forms
+and $6662$ pairs; at $N=729$, $35$ forms and $9865$ pairs; at $N=625$, $14$ forms and
+$206$ pairs); when transitivity holds, composing with an isometry taking $\sigma L$ to
+$L$ gives an anti-isometry stabilising $L$.
+
+\subsection{Condensation: creation and loss of anti-involutions}\label{sec:lstab_cond}
+
+Let $K\subset A$ be isotropic and stable under an anti-isometry $\sigma$. Since
+$q(x+k)=q(x)+q(k)+b(x,k)=q(x)$ for $x\in K^\perp$, $k\in K$, the form descends to
+$Q=K^\perp/K$ and is nondegenerate there. Since $\sigma$ preserves $K^\perp$ and $K$, it
+induces an anti-isometry $\bar\sigma$ of $Q$; in particular the condensed pointed MTC is
+always real. Its anti-involution and Kramers data can change.
+
+\paragraph{Creation at order $64$.}
+For
+\[
+ A_0=(\Z/8)^2,\qquad q_{A_0}(x,y)=\frac{x^2+3y^2}{16}\pmod1,\qquad K_0=\{0,(4,4)\}
+\]
+the subgroup $K_0$ is isotropic of order $2$, and every anti-isometry of $A_0$ has order
+$4$ (anti-isometry orders $\{4\}$; no anti-involution). The maps
+$e_1\mapsto(2,3)$, $e_2\mapsto(1,6)$ define an order-$4$ anti-isometry $\sigma_0$ with
+$\sigma_0(K_0)=K_0$. The quotient $Q_0=K_0^\perp/K_0$ has group $(\Z/4)^2$ and
+discriminant form $q(1,0)=3/4$, $q(0,1)=1/4$, $b((1,0),(0,1))=3/4\pmod1$; its
+anti-isometry orders are $\{2,4,6\}$, with an anti-involution $\tau(e_1)=(1,2)$,
+$\tau(e_2)=(2,3)$ and $|K/P|=1$ Kramers choice. Thus condensation creates both an
+anti-involution and a $\Z_2^T$ structure.
+
+\paragraph{Loss at order $256$.}
+With
+\[
+ A_1=(\Z/2)^2\times(\Z/8)^2,\qquad
+ q_{A_1}(a,b,c,d)=\frac{a^2}{4}+\frac{3b^2}{4}+\frac{c^2+7d^2}{16}\pmod1,\qquad
+ K_1=\{0,(1,1,0,4)\},
+\]
+$K_1$ is isotropic of order $2$. The source has the anti-involution $\tau(e_1)=e_2$,
+$\tau(e_2)=e_1$, $\tau(e_3)=3e_4$, $\tau(e_4)=3e_3$; an anti-isometry stabilising
+$K_1$ is given by
+\[
+ \sigma(e_1)=e_2,\quad \sigma(e_2)=e_1+4e_3+4e_4,\quad
+ \sigma(e_3)=e_1+2e_3+e_4,\quad \sigma(e_4)=e_1+3e_3+2e_4,
+\]
+of order $4$; no anti-involution of $A_1$ stabilises $K_1$. The quotient
+$Q_1=K_1^\perp/K_1$ has group $(\Z/8)^2$ and is isometric to $(A_0,q_{A_0})$, hence has
+no anti-involution. Thus
+\[
+ (A_1,q_{A_1})\ \longrightarrow\ (Q_1,q_{Q_1})\cong(A_0,q_{A_0})\ \longrightarrow\ (Q_0,q_{Q_0})
+\]
+is a chain $256\to64\to16$ with involution property yes $\to$ no $\to$ yes.
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,
+  nd/.style={draw, rounded corners=2pt, align=center, inner sep=5pt, text width=4.15cm}]
+\node[nd, fill=green!8] (A1) at (-5.0,0) {\textbf{Order $256$}\\ $(A_1,q_{A_1})$\\ anti-involution: \textbf{yes}};
+\node[nd, fill=red!8] (Q1) at (0,0) {\textbf{Order $64$}\\ $(Q_1,q_{Q_1})\cong(A_0,q_{A_0})$\\ anti-involution: \textbf{no}};
+\node[nd, fill=green!8] (Q0) at (5.0,0) {\textbf{Order $16$}\\ $(Q_0,q_{Q_0})$\\ anti-involution: \textbf{yes}};
+\draw[-{Latex[length=2mm]}] (A1) -- (Q1) node[midway, above, font=\scriptsize] {$K_1$};
+\draw[-{Latex[length=2mm]}] (Q1) -- (Q0) node[midway, above, font=\scriptsize] {$K_0$};
+\end{tikzpicture}
+\caption{Condensation creates and destroys anti-involutions: the chain $256\to64\to16$ of \S\ref{sec:lstab_cond} has anti-involution property yes $\to$ no $\to$ yes, while reality, the normalized Gauss sum and the Witt class are preserved.}
+\label{fig:condensation}
+\end{figure}
+
+An exhaustive scan of all real sources of orders $4,9,16,25,36,49,64,81$ and all
+non-trivial isotropic $K$ finds creation first at order $64$ (12 source/$K$ instances)
+and no loss through order $81$. In the $2$-primary case the first square-order quotient
+without anti-involution is order $64$ and an isotropic $K$ of order $2$ forces source
+order at least $4\cdot64=256$; $A_1$ attains this. Odd-primary candidates are larger
+(order-$9$ anisotropic quotients need source order at least $81$, with no loss checked at
+$81$; order-$25$ failures need source order at least $625$).
+
+Kramers signs exist whenever condensation creates or retains an anti-involution: if
+$\sigma^2=1$ and $\sigma(K)=K$, then $\bar\sigma^2=1$, and Theorem~\ref{thm:kramers}
+applies to the quotient. The Witt class and normalized Gauss sum are unchanged by
+condensation (for $Q=K^\perp/K$ the metric group is Witt-equivalent to $A$); in the
+examples above all four categories are metabolic with Gauss sum $+1$, so the $\Z_2^T$
+obstruction toggles while the Witt-type invariants stay constant. The full bosonic
+anomaly class is not computed here.
+
+\subsection{Infinite families}\label{sec:lstab_families}
+
+Three infinite families of real pointed metric groups without anti-involutions are:
+
+\begin{enumerate}
+\item[(a)] \emph{Cyclic odd family.} Let $n>1$ be an odd square all of whose prime
+  divisors are $1\pmod4$, $A=\Z/n$ and $q(a)=c\,a^2/n$ with $\gcd(c,n)=1$. Choose $k$
+  with $k^2\equiv-1\pmod n$; then $a\mapsto ka$ is an anti-isometry, every anti-isometry
+  has order $4$, the unique Lagrangian is $\sqrt n\,\Z/n$, and there is no
+  anti-involution. This includes $(\Z_{25},a^2/25)$ and all $p^{2r}$ with
+  $p\equiv1\pmod4$.
+\item[(b)] \emph{Odd two-generator family.} Let $p\equiv3\pmod4$, $m\ge1$,
+  $A=(\Z/p^{2m})^2$, $q(x,y)=u(x^2+y^2)/p^{2m}$ with $p\nmid u$. The unique Lagrangian
+  is $L=p^m(\Z/p^{2m})^2$. Reality: choose $a,b$ with $a^2+b^2\equiv-1\pmod{p^{2m}}$;
+  then $M=\bigl(\begin{smallmatrix}a&b\\-b&a\end{smallmatrix}\bigr)$ has
+  $M^TM\equiv-I$, so multiplication by $M$ is an anti-isometry. An anti-involution would
+  give $M^2=I$ over $\F_p$ with eigenspaces $V_\pm$, and $q(v)=q(Mv)=-q(v)$ on $V_\pm$
+  would make them totally isotropic, contradicting the anisotropy of $x^2+y^2$. The
+  minimal member $p=3,m=1$ has order $81$.
+\item[(c)] \emph{$2$-adic two-generator family.} Let $k=2m+1\ge3$ be odd and $u,v$ odd
+  units with $u+v\equiv4\pmod8$; let $A=(\Z/2^k)^2$,
+  $q(x,y)=(ux^2+vy^2)/2^{k+1}$. The unique Lagrangian is
+  $L=\langle(2^m,2^m),(0,2^{m+1})\rangle$. The form is real (checked at $k=3$ and lifted
+  by Hensel lifting from a base matrix at $k=5$), and no anti-involution exists: a
+  residue check over $(\Z/8)^4$ with $q\bmod16$ has zero solutions for $(u,v)=(1,3)$ and
+  $(5,7)$. The minimal member is $k=3$, order $64$.
+\end{enumerate}
+
+For the square orders, these examples cover $25$ (a), $49$ and $121$ (split hyperbolic),
+$64$ (c) and $81$ (b), while $36=4\cdot9$, $100=4\cdot25$ and $144=16\cdot9$ reduce to
+products of primary components (and inherit the $\Z_{25}$ obstruction through a
+$25$-factor); $125$ is not a square and so admits no Lagrangian. Beyond these, the
+$p\equiv3\pmod4$ proof, the general $2$-primary case beyond order $1024$, and a
+structural criterion for anti-braided involutions on $2$-groups remain open.
+
+\section{Non-pointed families}\label{sec:families}
+
+\subsection{Ising-type categories}
+
+There are eight Ising-type UMTCs (Kitaev's $16$-fold way \cite{Bru16}, odd part): simples $1,\psi,\sigma$
+with $d=(1,1,\sqrt2)$, $\theta_1=1$, $\theta_\psi=-1$,
+$\theta_\sigma=\zeta_{16}^m$ for odd $m\bmod16$. Their Gauss sum is $\tau=\zeta_{16}^m$.
+Hence by Corollary~\ref{cor:ising} all eight are chiral; they form four conjugate pairs
+$m\leftrightarrow16-m$. Since the three twists are distinct, $\Autbr=1$.
+The doubled category $\Ising\boxtimes\Ising^{\rev}$ is real (exchange of factors) and has
+Gauss sum $1$.
+
+\subsection{$\mathrm{SU}(2)_k$}
+
+For $k\ge1$, the category $\mathcal C(\mathfrak{sl}_2,k)$ has
+$c=3k/(k+2)\in(0,3)$, so $\tau=e^{2\pi i c/8}$ is never real and all $\mathrm{SU}(2)_k$ are
+chiral. Its Witt class has finite order only for
+$k\in\{1,2,4,6,10\}$: orders $8,16,4,32,16$ respectively, and infinite order for all other
+$k$ (using the DMNO/DNO relations \cite{DMNO13,DNO13}); no class is $2$-torsion. Products of
+Ising-type
+categories satisfy $\ord[\Ising^{\boxtimes n}]=16/\gcd(16,n)$.
+
+\subsection{Metaplectic categories $\mathrm{SO}(N)_2$}\label{sec:metaplectic}
+
+Let $N>1$ be odd. A metaplectic UMTC with fusion rules $\mathrm{SO}(N)_2$ \cite{GRR18} has simple objects
+$1,Z$ (dimension $1$), $X_1,X_2$ (dimension $\sqrt N$), and $Y_1,\dots,Y_{(N-1)/2}$
+(dimension $2$). For $N=3$ (the smallest case, $\mathrm{SO}(3)_2\simeq\mathrm{SU}(2)_4$) the
+simples are $1,Z,X_1,X_2,Y_1$ with dimensions $1,1,\sqrt3,\sqrt3,2$, and
+$Y_1^{\otimes2}=1\oplus Z\oplus Y_1$. By the Ardonne--Cheng--Rowell--Wang classification
+\cite{ACRW16}, every such category is a $\Z_2$ gauging of the particle--hole symmetry
+$j\mapsto-j$ of a cyclic category $\mathcal C(\Z_N,q_k)$ with
+$q_k(j)=e^{2\pi i k j^2/N}$, $(k,N)=1$. Gauging preserves Witt classes \cite{CGPW15}, so
+$[M]=[\mathcal C(\Z_N,q_k)]\in W_{\pt}$ for every metaplectic category $M$ with given $N$.
+
+\begin{theorem}[Metaplectic]\label{thm:meta}
+Let $N=\prod p_i^{a_i}>1$ be odd. Every metaplectic UMTC with fusion rules $\mathrm{SO}(N)_2$
+has the same Witt order
+\[
+  \ord[M]=
+  \begin{cases}
+    1,& N\ \text{is a perfect square},\\
+    4,& \text{some }p_i\equiv3\pmod4\text{ has }a_i\text{ odd},\\
+    2,& \text{otherwise}.
+  \end{cases}
+\]
+Thus $2[M]=0$ iff $v_p(N)$ is even for every $p\equiv3\pmod4$, and $[M]=0$ iff $N$ is a
+square. Moreover $M$ is chiral iff some prime $p\equiv3\pmod4$ divides $N$; if all prime
+divisors are $1\pmod4$ then $M$ is real with an order-$2$ anti-braided equivalence.
+\end{theorem}
+
+\begin{proof}
+For $N=p^a$, $q_c(x)=cx^2/p^a$ on $\Z_{p^a}$: if $a=2b$ is even, $p^b\Z_{p^{2b}}$ is
+Lagrangian and the class is $0$. If $a$ is odd, no Lagrangian exists because $|\Z_{p^a}|$ is
+not a square, and the Gauss sum is $(\frac cp)\tau_p(1)$ with $\tau_p(1)=1$ for $p\equiv1\pmod4$
+and $i$ for $p\equiv3\pmod4$; hence the class has order $2$ for $p\equiv1\pmod4$ and order $4$
+for $p\equiv3\pmod4$. The prime decomposition gives the order formula.
+
+For chirality: the dimension-$2$ simples are exactly the $Y_j$, with twist
+$q_k(j)=e^{2\pi i k j^2/N}$ ($k$ a unit). If $M$ were real, the conjugate twist
+$e^{-2\pi i k/N}$ would be $e^{2\pi i k j^2/N}$ for some $j$, so $j^2\equiv-1\pmod N$; this
+is impossible when some $p\equiv3\pmod4$ divides $N$. If all primes are $1\pmod4$, choose
+$u^2\equiv-1\pmod N$; then $j\mapsto uj$ is an anti-isometry of $\mathcal C(\Z_N,q_k)$
+commuting with the gauging symmetry and its square is the gauging symmetry, trivial after
+gauging, so the gauged category is real with an order-$2$ anti-braided symmetry.
+\end{proof}
+
+The smallest examples: $\mathrm{SO}(9)_2$ (dimension $36$, rank $8$) is Witt-trivial and chiral;
+$\mathrm{SO}(45)_2$ (dimension $180$, rank $26$) has nonzero order-$2$ class and is chiral;
+$\mathrm{SO}(5)_2$ (dimension $20$) is real with order-$2$ class; $\mathrm{SO}(25)_2$
+(dimension $100$) is real and Witt-trivial.
+
+\subsection{Twisted and untwisted Drinfeld doubles}\label{sec:doubles}
+
+For every finite group $G$, untwisted $D(G)=Z(\mathrm{Vec}_G)$ is real: inversion
+$g\mapsto g^{-1}$ on $\mathrm{Vec}_G$ induces an order-$2$ anti-braided symmetry. For
+$D^\omega(G)$, the Witt class vanishes (it is a Drinfeld center). For cyclic groups the
+pointed structure is accessible from the Hu--Wan--Wu modular data \cite{HWW}. For prime $p$ and
+$0\ne[\omega]\in H^3(\Z_p,U(1))\cong\Z_p$,
+$D^\omega(\Z_p)\cong(\Z_{p^2},q_k(n)=e^{2\pi i k n^2/p^2})$: it is chiral for
+$p\equiv3\pmod4$, and for $p\equiv1\pmod4$ it is real with all anti-braided autoequivalences
+of order $4$. For $2\le m\le8$ the cyclic twisted doubles $D^\omega(\Z_m)$ (with cocycle
+class $k\in H^3(\Z_m,U(1))\cong\Z_m$) have the following exact data \cite{HWW}:
+\begin{center}\small
+\begin{tabular}{rrll}
+\toprule
+$m$ & $k$ & $A$ & real?\\
+\midrule
+$2$ & $0,1$ & $\Z_2^2$ & yes\\
+$3$ & $0$ & $\Z_3^2$ & yes\\
+$3$ & $1,2$ & $\Z_9$ & no\\
+$4$ & $0,2$ & $\Z_4^2$ & yes\\
+$4$ & $1,3$ & $\Z_8\times\Z_2$ & no\\
+$5$ & $0$ & $\Z_5^2$ & yes\\
+$5$ & $1,\dots,4$ & $\Z_{25}$ & yes (anti-orders $\{4\}$ only)\\
+$6$ & $0,3$ & $\Z_3^2\times\Z_2^2$ & yes\\
+$6$ & $1,2,4,5$ & $\Z_9\times\Z_2^2$ & no\\
+$7$ & $0$ & $\Z_7^2$ & yes\\
+$7$ & $1,\dots,6$ & $\Z_{49}$ & no\\
+$8$ & $0,4$ & $\Z_8^2$ & yes\\
+$8$ & $1,3,5,7$ & $\Z_{32}\times\Z_2$ & no\\
+$8$ & $2,6$ & $\Z_{16}\times\Z_4$ & no\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular, among $m=4,6,8$ the cyclic twisted doubles are real exactly for $k=0$ and
+$k=m/2$; for $m=3,7$ only $k=0$ is real; and $k=1$ for $m=4$ gives a chiral Witt-trivial
+pointed category on $\Z_8\times\Z_2$.
+
+\section{Witt group and $2$-torsion}\label{sec:witt}
+
+Let $W$ be the Witt group of nondegenerate braided fusion categories, $W_{\pt}$ the subgroup of
+pointed classes, $W_{\Ising}\subset W$ the subgroup generated by Ising-type classes. We have
+$[\mathcal C^{\rev}]=-[\mathcal C]$, so reality implies $2[\mathcal C]=0$.
+
+\begin{theorem}[$2$-torsion]\label{thm:witt}
+Every $2$-torsion class in $\langle W_{\pt},W_{\Ising}\rangle$ lies in $W_{\pt}$ and has a
+completely anisotropic real pointed representative. Consequently every $2$-torsion Witt class
+of a weakly group-theoretical UMTC contains a completely anisotropic real pointed UMTC.
+\end{theorem}
+
+\begin{proof}
+$W_{\pt}$ has exponent $8$, $W_{\Ising}\cong\Z/16$ and $W_{\Ising}\cap W_{\pt}=2W_{\Ising}$.
+If $2(b+k\alpha)=0$ with $k$ odd, then $2k\alpha$ has order $8$ while $2b$ has order at most
+$4$ (since $8b=0$), impossible; so $k$ is even and the class lies in $W_{\pt}$. For
+$W_{\pt}(p)$: for $p\equiv3\pmod4$, $W_{\pt}(p)\cong\Z/4$ and the $2$-torsion classes have real
+representatives $0$ and $(\Z_p^2,(x^2+y^2)/p)$; for $p\equiv1\pmod4$, all classes are real via
+scalar multiplication by $i$; for $p=2$, the four $2$-torsion classes are represented by
+$\mathrm{Vec}$, the $3$-fermion theory, and two $\Z_2\times\Z_4$ forms (all real and completely
+anisotropic). The final statement uses Natale's theorem \cite{Nat13} that every weakly group-theoretical
+UMTC has Witt class in $\langle W_{\pt}, W_{\Ising}\rangle$.
+\end{proof}
+
+The pointed Witt groups have the structure
+$W_{\pt}(2)\cong\Z/8\oplus\Z/2$, $W_{\pt}(p)\cong\Z/4$ for $p\equiv3\pmod4$ and
+$W_{\pt}(p)\cong(\Z/2)^2$ for $p\equiv1\pmod4$; in $W_{\pt}$ every $2$-torsion class has a
+real completely anisotropic representative. (The Witt class of a metric group $(A,q)$ is computed by
+Gauss sums and the reduction to anisotropic cores; for $|A|\le100$ there are $24$ chiral
+metabolic classes, with counts $9:2$, $16:2$, $36:4$, $49:2$, $64:8$, $81:6$.)
+
+The exact Witt orders for the non-pointed families are: for
+$\mathcal C(\mathfrak{sl}_2,k)$ the finite orders occur only for $k=1,2,4,6,10$, with orders
+$8,16,4,32,16$ respectively; every other $k$ has infinite order. All are chiral and none is
+$2$-torsion; Ising-type classes are odd powers of the generator of
+$W_{\Ising}\cong\Z/16$.
+
+\section{Braid images and higher central charges}\label{sec:braid}
+
+\subsection{Braid images}
+
+For simples $a_1,\dots,a_n$ the braid group $B_n$ acts on
+$\Hom_{\mathcal C}(\mathbf 1,a_1\otimes\dots\otimes a_n)$; we call its image (or projective
+image) the braid image. Reality, Witt triviality, $2$-torsion or a real Gauss sum do not
+determine whether this image is finite, abelian, non-abelian or dense. Table~\ref{tab:braid}
+summarises exact computations.
+
+\begin{table}[ht]\centering
+\small
+\caption{Braid images versus Witt class and reality. $C_9=(\Z_9,x^2/9)$,
+$P=(\Z_5,x^2/5)$, $\varphi=(1+\sqrt5)/2$.}\label{tab:braid}
+\begin{tabular}{p{0.30\linewidth}p{0.16\linewidth}p{0.10\linewidth}p{0.36\linewidth}}
+\toprule
+category, object & Witt class & real? & braid image\\
+\midrule
+$C_9$, any object & $0$ & no & cyclic, order dividing $9$; $\mu_9$ on the object $1$, $n=9$\\
+$P$, any object & $[P]\ne0$, $2[P]=0$ & yes & cyclic, order dividing $5$; $\mu_5$\\
+Ising, $\sigma$, $n=4$ & --- & no & order $192$; projective $24\cong S_4$ (one-qubit Clifford)\\
+$\Ising\boxtimes\Ising^{\rev}$, $(\sigma,1)$ & $0$ & yes & order $192$\\
+$\Ising\boxtimes\Ising^{\rev}$, $(\sigma,\sigma)$ & $0$ & yes & order $24\cong S_4$\\
+Fibonacci, $\tau$, $n=4$ & --- & no & projectively dense in $\mathrm{PU}(2)$\\
+$\Fib\boxtimes\Fib^{\rev}$, $(\tau,1)$ & $0$ & yes & projectively dense in $\mathrm{PU}(2)$\\
+$P\boxtimes\Fib\boxtimes\Fib^{\rev}$ & $[P]\ne0$, $2[P]=0$ & yes & projectively dense in $\mathrm{PU}(2)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For pointed categories every braid image is abelian: on a fusion space of dimension $1$ the
+braiding is scalar, with phase $e^{2\pi i b(a,a)/2}$ for odd order; e.g.\ for $C_9$ the
+generator orders are $(1,9,9,1,9,9,1,9,9)$ and for $P$ they are $(1,5,5,5,5)$. The Fibonacci
+density uses $\operatorname{tr}(A'B'^{-1})=\varphi^{-2}$ (whose Galois conjugate
+$(3+\sqrt5)/2>2$ forces infinite order) and
+$\operatorname{tr}[A'^2,B'^2]=(9-5\sqrt5)/2\ne\pm2$ (excluding $O(2)$), after the
+closed-subgroup classification of $\mathrm{SO}(3)$. In particular:
+Witt-trivial classes contain finite-cyclic, finite non-abelian and dense examples, and a
+nonzero $2$-torsion class has both a finite-cyclic representative $P$ and a dense one.
+
+\subsection{Higher Gauss sums and Frobenius--Schur indicators}\label{sec:higher}
+
+Define the higher Gauss sums $\tau_n(\mathcal C)=\sum_a d_a^2\theta_a^n$ and, when
+$\tau_n\ne0$, the higher central charges $\xi_n=\tau_n/|\tau_n|$. Reality forces
+$\tau_n\in\R$ for all $n$ (equivalently the weighted twist measure is conjugation-invariant);
+$2[\mathcal C]=0$ forces $\xi_n\in\{\pm1\}$ for $\gcd(n,\operatorname{ord}T)=1$ \cite{NSW18}.
+
+\begin{proposition}\label{prop:higher}
+Neither condition is sufficient.
+\begin{enumerate}
+\item The minimal pointed example with real first Gauss sum and $\xi_n\in\{\pm1\}$ for all
+  $n$ coprime to $\operatorname{ord}T$, yet $2[\mathcal C]\ne0$, is order $12$:
+  $\mathcal C_{12}=\mathcal C(\Z_2^2,q_2)\boxtimes\mathcal C(\Z_3,a^2/3)$ with
+  $q_2=[0,1/4,1/4,1/2]$, class order $4$, $\tau_1=-2\sqrt3$, all coprime $\xi_n=\pm1$, and
+  $\tau_3$ non-real. There are four such classes at order $12$, all on
+  $\Z_2\times\Z_6$.
+\item $\xi_n=1$ for all $n$ does not imply Witt-triviality: the Fibonacci category satisfies
+  $\xi_n(\Fib^{\boxtimes20})=1$ for all $n$ while $[\Fib]$ has infinite order.
+\item Witt-trivial classes can have non-real higher charges at non-coprime degrees: $C_9$ has
+  $\xi_3=i$; the first non-pointed example is $\mathrm{SO}(9)_2$ with
+  \[
+    \tau_n(\mathrm{SO}(9)_2)=2\tau_n(C_9)+9(1+(-1)^n),
+  \]
+  so $\xi_n=1$ for $(n,18)=1$ while $\xi_3=i$.
+\end{enumerate}
+\end{proposition}
+
+The pointed criterion for real higher central charges \cite{NWZ20} is: writing the
+$W_{\pt}$ coordinates as $(a,b)\in\Z/8\oplus\Z/2$ in $W_{\pt}(2)$ and $a_p\in\Z/4$ for
+primes $p\equiv3\pmod4$ (the $p\equiv1\pmod4$ components and the $\Z/2$ coordinate contribute
+only signs), one has $\xi_n(C)\in\{\pm1\}$ for all $n$ coprime to $\operatorname{ord}T$
+(equivalently $\xi_1(C)\in\{\pm1\}$) iff $a\equiv0\pmod2$ and
+$[a\equiv2\pmod4]+\#\{p\equiv3\ (4):a_p\ \text{odd}\}\equiv0\pmod2$; the stronger $2[C]=0$
+requires $a\equiv0\pmod4$ and every $a_p$ even. Counts for $|A|\le16$: $20$ real, $28$ with
+real $\tau_1$, $28$ with all coprime higher charges real, $24$ with $2[C]=0$, $13$
+Witt-trivial.
+
+\section{Fermionic time reversal and the $16$-fold way}\label{sec:fermion}
+
+A fermionic UMTC contains a distinguished fermion $f$ ($\theta_f=-1$); its minimal modular
+extensions are governed by Kitaev's $16$-fold way. The $16$ minimal extensions of
+$\mathrm{sVec}=\{1,f\}$ are the $8$ pointed metric groups of order $4$ with a fermion (the four
+$\Z_4$ forms with $c=1,3,5,7$ and the four $\Z_2^2$ forms with $c=0,2,4,6$) and the $8$
+Ising-type categories $S_\nu$, $\nu=1,3,\dots,15$, with $\theta_\sigma=\zeta_{16}^\nu$ and
+$c=\nu/2\pmod8$.
+
+\begin{theorem}[Fermionic reality and Witt]\label{thm:fermion}
+\begin{enumerate}
+\item $S_\nu^{\rev}=S_{-\nu}$, so $S_\nu$ is real iff $\nu\equiv-\nu\pmod{16}$, i.e.\
+  $\nu=8$ (the $3$-fermion theory) or $\nu=16$ (the toric code), both $2$-torsion forms with
+  $q=-q$. The other $14$ are chiral.
+\item $\ker(W\to sW)=W_{\Ising}\cong\Z/16$, generated by any Ising-type class; the classes
+  satisfy $[S_\nu]=\nu[\Ising]$ in $W_{\Ising}$. Hence all Ising-type categories are chiral of
+  order $16$; $W_{\Ising}[2]=\{0,[3\text{-fermion}]\}$; and
+  $W_{\Ising}\cap W_{\pt}(2)=\langle 2[\Ising]\rangle\cong\Z/8$.
+\item Let $B$ be super-modular with a minimal modular extension $C$. The $16$ extensions
+  $C_\nu$ have $c(C_\nu)=c(C)+\nu/2\pmod8$, and $\beta(B)=2c(C)\pmod1$ is an invariant of
+  $B$. If $\beta(B)\ne0$ none of the $16$ extensions is real; if $\beta(B)=0$ exactly two have
+  $c\equiv0,4\pmod8$. In particular $PSU(2)_6$ is self-reverse with $\beta=\tfrac12$, so all
+  $16$ of its minimal extensions are chiral.
+\end{enumerate}
+\end{theorem}
+
+The fermionic time-reversal anomaly is a $\Z_{16}$ class. For a pointed bosonic category $(A,q)$
+with a fermion, $T$ acting trivially on anyon labels and Kramers character
+$\chi_x(p)=B(p,x)=e^{2\pi i b(p,x)}\in\{\pm1\}$ ($x\in A[2]$), the
+Wang--Levin--Tachikawa--Yonekura indicator \cite{TTY17} (see also the fermionic
+anomaly-indicator formalisms \cite{Tata23,Debray25}) equals the Gauss sum of the quadratic
+form $\bar q\chi_x$ (whose twists are $e^{-2\pi i q(p)}\chi_x(p)$):
+\[
+  \mathrm{WL}=\tau(\bar q\chi_x),\qquad
+  \nu=2c(\bar q\chi_x)\pmod{16};
+\]
+all $|A/2A|$ characters are admissible. The $16$ Kitaev phases have only
+$\nu\equiv0,8\pmod{16}$ real (i.e.\ $\nu=16$ and $\nu=8$ in the $1,\dots,16$ labelling), and
+several fermionic pointed categories of order $\le16$ are real but admit no $\Z_2^T$ structure
+at all. Exact census (corrected from a slip in the preliminary notes): real pointed MTCs with a
+fermion and $c\equiv0,4\pmod8$ of order at most $16$ number $9$; $6$ admit a $\Z_2^T$ structure
+and $3$ do not (two order-$8$ classes on $\Z_2\times\Z_4$, where only order-$4$ anti-braided
+equivalences exist, and one order-$16$ class on $\Z_4^2$ where involutions exist but none fixes
+a fermion).
+
+\section{Anomalies, Kramers signs, and crosscap data}\label{sec:anomaly}
+
+\subsection{Cohomology of time reversal}
+
+With the antiunitary action of $T$ on $U(1)$ (complex conjugation), the periodic resolution
+gives $H^0=\Z_2$, $H^1=0$, $H^2=\Z_2$, $H^3=0$, $H^4=\Z_2$ for $Z_2^T$. With trivial
+coefficients the unitary $\Z_2$ calculation instead gives $H^1=H^3=\Z_2$, $H^2=H^4=0$. So the
+statement that the anomaly lies in $H^3(\Z_2^T,U(1))=\Z_2$ is the unitary statement, not the
+time-reversal one. The true bosonic $2+1$ dimensional anomaly group is
+$\Omega_4^{\text{unoriented}}=\Z_2\times\Z_2$ generated by $\mathbb{RP}^4$ and $\mathbb{CP}^2$
+\cite{WL16}; the fermionic one is $\Z_{16}$ \cite{WL16,TTY17}.
+
+\subsection{The pointed obstruction and Kramers signs}\label{sec:obstruction}
+
+For pointed $(A,q)$ with anti-isometry $T$ (here written for the object permutation), the
+exact $(F,R)$-data of Lee--Tachikawa \cite{LT18} provide an obstruction
+$[\Omega]\in A/(1-T)A$. If $[\Omega]=0$, the allowed Kramers signs form a torsor over
+$A^T/(1+T)A$ and obey
+\[
+  \eta(c+Tc)=B(c,Tc)^{-1}\qquad(\forall c\in A).
+\]
+The anomaly indicators are
+\[
+  Z(\mathbb{RP}^4)=\frac{1}{\sqrt{|A|}}\sum_{a\in A^T}\theta(a)\eta(a),\qquad
+  Z(\mathbb{CP}^2)=\frac{1}{\sqrt{|A|}}\sum_{a\in A}\theta(a).
+\]
+On $\mathcal C=A^T/(1+T)A$ the induced pairing $B$ is nondegenerate alternating of even rank
+$2m$; $q_{\mathcal C}(a)=\theta(a)\eta(a)$ is a quadratic refinement and $Z(\mathbb{RP}^4)$
+its Arf invariant. There are $2^{m-1}(2^m+1)$ choices with $Z(\mathbb{RP}^4)=+1$ and
+$2^{m-1}(2^m-1)$ with $-1$ (for $m\ge1$; for $m=0$ the single choice has sign $+1$).
+
+\begin{example}[Toric code]
+$A=\Z_2^2$, $q(e)=q(m)=0$, $q(f)=1/2$, $T=\mathrm{id}$: the four characters give
+$Z(\mathbb{RP}^4)=+1$ for $\eta\equiv1$ and for the two single-minus patterns, and $-1$ for
+$\eta_e=\eta_m=-1$. Hence $\eta(a)=-1$ does not imply an anomaly. For $T$ swapping $e$ and
+$m$, the fixed subgroup is $\{0,f\}$ and $\eta(f)=B(e,m)^{-1}=-1$ is forced, with
+$Z(\mathbb{RP}^4)=Z(\mathbb{CP}^2)=+1$. For the $3$-fermion theory $T=\mathrm{id}$,
+$Z(\mathbb{RP}^4)=-1$ for the trivial character and $+1$ for the other three while
+$Z(\mathbb{CP}^2)=-1$ for all four.
+\end{example}
+
+\begin{example}[No $Z_2^T$ even when real]
+On $\Z_2\times\Z_4$ (the real order-$8$ class with $q(1,0)=1/4$, $q(0,1)=1/8$, $q(1,1)=7/8$)
+the anti-braided torsor has two elements, both of order $4$, so there is no involution. On
+$\Z_3^2$ the hyperbolic and anisotropic isoclasses share the set of twist values
+$\{1,\zeta_3,\zeta_3^2\}$ (their twist multisets differ: $\{0^{5},(\tfrac13)^{2},(\tfrac23)^{2}\}$
+and $\{0^{1},(\tfrac13)^{4},(\tfrac23)^{4}\}$, respectively), yet the first admits
+involutions and the second has anti-orders $\{4,8\}$ only. Thus equality of the set of twist
+values does not decide the existence of a $\Z_2^T$ structure.
+\end{example}
+
+\subsection{Crosscap states}\label{sec:crosscap}
+
+For a UMTC and a $\Z_2^T$ structure, the crosscap coefficients $M_a$ in
+$|\mathrm{CC}\rangle=\sum_a M_a|a\rangle$ obey the Barkeshli--Bonderson--Jian--Cheng--Walker \cite{BBJCW}
+identity
+\[
+  \frac{1}{|\mathcal B^T|}\sum_a\theta_a M_a^2=Z(\mathbb{RP}^4)Z(\mathbb{CP}^2)
+\]
+and Orii's anomaly formula \cite{Orii} $Z(\mathbb{RP}^4)Z(\mathbb{CP}^2)=\theta_{\mathcal M}$.
+
+\begin{proposition}[Pointed checks]\label{prop:crosscap}
+For the $25$ order-$2$ anti-braided conjugacy classes of pointed categories with $|A|\le16$
+and their $76$ Kramers-sign assignments:
+\begin{enumerate}
+\item the BBJCW identity and Orii's formula hold in all $76$ cases; $\theta$ is constant on
+  $\operatorname{supp}(M)$ with values in $\{\pm1\}$;
+\item the Dehn-twist criterion $M_a>0\Rightarrow\theta_a=1$ fails in exactly $34$ of $76$
+  cases, precisely those with $\theta_{\mathcal M}=-1$ ($5$ at $|A|=4$, $29$ at $|A|=16$);
+  the minimal anomalous cases are the toric code eTmT and the $3$-fermion category with a
+  fermionic Kramers sign $-1$;
+\item Orii's higher anomaly formula $\eta_n\xi_n=\mathrm{phase}(\sum_{a\in\mathcal M^n}
+  \theta_a^n)$ holds for every admissible $n$ in all $76$ cases;
+\item at order $25$ there is one order-$2$ anti-braided class (hyperbolic $\Z_5^2$), with
+  $M=1$ on a Lagrangian of size $5$ and no anomaly.
+\end{enumerate}
+\end{proposition}
+
+\begin{theorem}[Factor swap]\label{thm:swap}
+Let $\mathcal C$ be any UMTC. On $\mathcal C\boxtimes\mathcal C^{\mathrm{rev}}$ with the
+factor swap $\tau(a,b)=(b,a)$ and $\eta_{(i,i)}=1$ on the invariant diagonal anyons,
+\[
+  M_{(a,b)}=\sum_i S_{ai}\overline{S_{bi}}=\delta_{ab}.
+\]
+Hence $M_a\in\{0,1\}$, the support is the diagonal, all support twists are $1$, $M_0=1$,
+$Z(\mathbb{RP}^4)=Z(\mathbb{CP}^2)=1$ and the BBJCW identity holds identically.
+\end{theorem}
+
+\begin{proof}
+$\sum_i S_{ai}\bar S_{bi}=(SS^\dagger)_{ab}=\delta_{ab}$ by unitarity of $S$.
+\end{proof}
+
+\begin{example}[Doubles]
+For $G=S_3,A_4,D_8,D_{10},D_{12},Q_8,S_3\times C_2$, the canonical time-reversal
+$\tau_T(C,\pi)=(C,\pi^*)$ and reflection $\tau_r(C,\pi)=(C^{-1},\pi)$ are anti-braided
+involutions satisfying $\tau_r\circ\mathrm{dual}=\tau_T$. With the Kitaev signs
+$\eta_{(C,\pi)}=\nu_\pi$ (Frobenius--Schur indicator) all $M_a$ are nonnegative integers
+supported on bosonic anyons, $M_0$ equals the number of conjugacy classes $C$ with $g^2=1$, and
+$Z(\mathbb{RP}^4)=Z(\mathbb{CP}^2)=1$. For $D(Q_8)$ the Levin--Wen assignment $\eta\equiv1$
+gives an integral crosscap state with $M_0=3$; among the $2^{15}$ sign assignments with
+$\eta_{\mathrm{vac}}=1$, exactly $8$ give nonnegative integral $M_a$ and pass the BBJCW identity.
+For $D(S_3)$ the unconventional involution exchanging the classes $C\leftrightarrow F$ and
+$G\leftrightarrow H$ is exact: among the $8$ sign assignments with $\eta_A=1$, only
+$\eta_B=-1$ gives integral $M_a$, and only $\eta_E=-\eta_D$ is compatible with the identity;
+$\eta_D=-1$ gives $M_E=2$, $\theta_E=-1$, $Z(\mathbb{RP}^4)=-1$, an anomalous boundary.
+\end{example}
+
+\section{Connections with Krein spaces and quantum algorithms}\label{sec:connections}
+
+Recall that a \emph{Krein space} is a finite-dimensional complex vector space $V$ with a
+Hermitian involution $\eta$ having positive-dimensional $+1$ and $-1$ eigenspaces; the form
+$[u,v]=\langle u,\eta v\rangle$ is indefinite, and the signature $(p,q)$ of $\eta$ classifies
+$[\,\cdot\,,\cdot\,]$ together with $\dim V$. We record here the exact points of contact
+between the results of this note and (i) Hermitian/Krein linear algebra and (ii) quantum
+singular value decomposition and quantum algorithms. The contacts are form-theoretic and, in
+the pointed sector, elementary; none is used in the classification above.
+
+\subsection*{Hermitian forms and finite metric groups}
+
+A non-degenerate Hermitian form $h$ on a finite-dimensional complex vector space $V$ has an
+orthogonal basis of vectors of norm $\pm1$; its isometry class is determined by the signature,
+non-degenerate subspaces split orthogonally with additive signature, and every isometry out of
+a non-degenerate subspace extends to an isometry of $V$ (Witt extension). The metric-group
+analogue is the following.
+
+\begin{proposition}[Splitting and odd-order Witt extension]\label{prop:wittmetric}
+Let $(A,q)$ be a finite metric group and let $B\le A$ be non-degenerate for the polar form $b$.
+Then $A=B\oplus B^\perp$ orthogonally. If $|A|$ is odd, every isometry $\varphi:B\to B'$
+between non-degenerate subgroups extends to an isometry of $A$, and Witt cancellation holds:
+$B\oplus C\cong B\oplus D$ implies $C\cong D$.
+\end{proposition}
+\begin{proof}
+The map $A\to B^*$, $a\mapsto b(a,\cdot)|_B$, is surjective because $B$ is non-degenerate; its
+kernel is $B^\perp$, and $B\cap B^\perp=\operatorname{rad}(b|_B)=0$. Hence $A=B\oplus B^\perp$.
+Assume now that $|A|$ is odd. By Theorem~\ref{thm:odd}(1), on a fixed $p$-primary group type
+the isometry class is determined by $(m_k,\delta_k)_k$, orthogonal sums add the $m_k$ and
+multiply the $\delta_k$, and the primary components are characteristic. If
+$B\oplus C\cong B\oplus D$, comparing these invariants prime by prime gives $m_k(C_p)=m_k(D_p)$
+and, after cancelling the unit $\delta_k(B_p)$ at every level with $m_k(B_p)>0$,
+$\delta_k(C_p)=\delta_k(D_p)$; hence $C_p\cong D_p$ for all $p$ and $C\cong D$. Finally, if
+$B,B'\le A$ are non-degenerate and isometric, then $A=B\oplus B^\perp=B'\oplus B'^\perp$;
+applying cancellation to $B\oplus B^\perp\cong B'\oplus B'^\perp\cong B\oplus B'^\perp$
+gives $B^\perp\cong B'^\perp$, and $\varphi$ extends as
+$\varphi\oplus\psi:B\oplus B^\perp\to B'\oplus B'^\perp$ for any isometry
+$\psi:B^\perp\to B'^\perp$.
+\end{proof}
+
+\begin{remark}[Failure of Witt extension in the $2$-primary case]\label{rem:wittmetric2}
+The odd-order hypothesis is necessary. With $C_r(t)=(\Z/2^r,tx^2/2^{r+1})$ put
+\[
+ B_2=C_1(1)\oplus C_2(7),\qquad
+ C=C_1(1)\oplus C_3(3),\qquad
+ C'=C_1(3)\oplus C_3(1)\cong -C .
+\]
+Then $B_2\cong(\Z/2\times\Z/4,\ x^2/4+7y^2/8)$,
+$C\cong(\Z/2\times\Z/8,\ x^2/4+3y^2/16)$ and
+$C'\cong(\Z/2\times\Z/8,\ 3x^2/4+y^2/16)$. The form $C$ is chiral: $N_C(3/16)=2$ while
+$N_C(13/16)=0$. Hence $C\not\cong C'$, but an explicit isometry
+$B_2\oplus C\to B_2\oplus C'$ is given in the coordinates of
+$(\Z/2\times\Z/4)\oplus(\Z/2\times\Z/8)$ by sending the four generators to
+\[
+(0,2,1,0),\qquad (0,1,1,2),\qquad (1,0,0,0),\qquad (0,1,1,3).
+\]
+Thus $B_2\oplus C\cong B_2\oplus C'$ although $C\not\cong C'$, so Witt cancellation and the
+isometry extension assertion both fail for $2$-primary metric groups. In the ambient group
+$B_2\oplus C$ the subgroup $B_2$ and the image of $B_2$ under this isometry are isometric
+non-degenerate subgroups with non-isometric orthogonal complements $C$ and $C'\cong -C$.
+\end{remark}
+
+\begin{remark}[Minimal positive rank and its carry]\label{rem:smin}
+For a finite metric group $(A,q)$ let $s_{\min}(A,q)$ be the least rank of an even positive
+definite lattice with discriminant form $(A,q)$. By Nikulin's existence theorem, with
+$\ell(A)=\max_p\ell_p(A)$ and $r_0=\min\{r\ge\ell(A):r\equiv c(A,q)\pmod8\}$, one has
+$s_{\min}(A,q)\in\{r_0,r_0+8\}$, the second case occurring exactly when $r_0=\ell(A)$ and
+the boundary determinant condition fails. In particular $s_{\min}\equiv c\pmod8$
+(Milgram), and the carry $d(A,B)=(s_{\min}(A\oplus B)-s_{\min}(A)-s_{\min}(B))/8$ lies in
+$\{-2,-1,0\}$. With $\hat c(c)\in\{1,\dots,8\}$ the minimal positive representative
+($\hat c(0)=8$), the defect $\tau(A)=(s_{\min}(A)-\hat c(c(A)))/8$ (with $\tau(0)=0$)
+is given for $A\ne0$, in terms of the positive-definite boundary bit
+$\varepsilon^+_{\ell(A)}(A)\in\{0,1\}$ (equal to $1$ exactly when the boundary determinant
+conditions hold at rank $\ell(A)$), by the closed formula
+\[
+ \tau(A)=\left\lfloor\frac{\ell(A)-\hat c(c(A))}{8}\right\rfloor
+ +1-\mathbf 1_{\{\ell(A)\equiv c(A)\pmod 8\}}\,\varepsilon^+_{\ell(A)}(A)
+ =\left\lceil\frac{\ell(A)-\hat c(c(A))}{8}\right\rceil
+ +\mathbf 1_{\{\ell(A)\equiv c(A)\pmod 8,\ \varepsilon^+_{\ell(A)}(A)=0\}}.
+\]
+Equivalently, writing $\ell=8a+b$ with $0\le b\le7$ and $\bar c=c\bmod8$,
+$\tau(A)=a+\mathbf 1_{\{b>\bar c\}}-\mathbf 1_{\{c=0\}}
++\mathbf 1_{\{b=\bar c,\ \varepsilon^+_\ell(A)=0\}}$, so $\tau$ is determined by
+$(\ell,c,\varepsilon^+_\ell)$ and hence by the local $p$-adic data. The identity
+$d(A,B)+d(A\oplus B,C)=d(B,C)+d(A,B\oplus C)$ holds for every
+integer-valued function $s\equiv c\pmod8$ (both sides telescope); the content is the
+canonical class $[d]=-c^*[\varepsilon]$, with $\varepsilon(a,b)=\lfloor(a+b)/8\rfloor$
+the standard carry cocycle, which is independent of $s$ and nonzero: for
+$x=(\Z/3,x^2/3)$ and $y=(\Z/3,2x^2/3)$ one has $x\oplus x\cong y\oplus y$ while
+$c(x)=2$, $c(y)=6$, so an additive integer lift of $c$ is impossible.
+\end{remark}
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\scriptsize,
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, text width=4.45cm},
+  root/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, text width=10.8cm, fill=blue!6},
+  leaf/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, text width=4.6cm, fill=green!7},
+  fail/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, text width=4.6cm, fill=red!7}]
+\node[root] (root) at (0,3.25) {$A\ne0$: $\ell=\ell(A)=\max_p\ell_p(A)$, $c=c(A,q)\in\mathbb Z/8$\\[1pt] $r_0=\min\{r\ge\ell: r\equiv c\pmod 8\}$};
+\node[box] (left) at (-3.6,1.15) {$r_0>\ell$ (so $\ell\not\equiv c\pmod8$):\\[1pt] $s_{\min}=r_0$,\quad $\tau=\lfloor(\ell-\hat c(c))/8\rfloor+1$};
+\node[box] (right) at (3.6,1.15) {$r_0=\ell$ (so $\ell\equiv c\pmod8$):\\[1pt] compute the boundary bit $\varepsilon^+_\ell(A)$};
+\node[leaf] (ok) at (-2.0,-1.05) {$\varepsilon^+_\ell=1$:\\[1pt] $s_{\min}=\ell$,\quad $\tau=(\ell-\hat c(c))/8$};
+\node[fail] (bad) at (3.2,-1.05) {$\varepsilon^+_\ell=0$:\\[1pt] $s_{\min}=\ell+8$,\quad $\tau=(\ell-\hat c(c))/8+1$};
+\node[box, text width=10.8cm, fill=yellow!8] (sum) at (0,-2.65) {Equivalently $\tau(A)=\lfloor(\ell-\hat c(c))/8\rfloor+1-\mathbf 1_{\{\ell\equiv c\,(8)\}}\,\varepsilon^+_\ell(A)$; $\tau$ is determined by $(\ell,c,\varepsilon^+_\ell)$ and hence by the local $p$-adic data};
+\draw[-{Latex[length=2mm]}] (root) -- (left);
+\draw[-{Latex[length=2mm]}] (root) -- (right);
+\draw[-{Latex[length=2mm]}] (right) -- (ok);
+\draw[-{Latex[length=2mm]}] (right) -- (bad);
+\draw[-{Latex[length=2mm]}] (left.south) |- (sum.west);
+\draw[-{Latex[length=2mm]}] (ok) -- (sum);
+\draw[-{Latex[length=2mm]}] (bad) -- (sum);
+\end{tikzpicture}
+\caption{Decision tree for the minimal positive-definite rank $s_{\min}$ and the carry defect $\tau$ of Remark~\ref{rem:smin}; $\varepsilon^+_\ell(A)$ is the conjunction of Nikulin's determinant conditions at the primes with $\ell_p(A)=\ell$.}
+\label{fig:smin-tau}
+\end{figure}
+
+The analogy with Hermitian forms fails at anti-isometries as well. On a non-degenerate Hermitian space
+an anti-isometry $J$ ($h(Jx,Jy)=-h(x,y)$) exists if and only if $p=q$; if $J^2=1$ then
+$V=V_+\perp V_-$ with $V_\pm$ isotropic and perfectly paired. In odd-order metric groups the
+analogous statement is Theorem~\ref{thm:oddinv}; in the $2$-primary case Theorem~\ref{thm:square}
+adds the symplectic correction $K/P$ of dimension $2m$. Anti-isometry extension, however, fails
+even when both the subgroup and the ambient group are real.
+
+\begin{proposition}[Anti-isometry extension fails]\label{prop:antiext}
+Let
+\[
+ B=\bigl(\Z_4\times\Z_2,\ q_B(x,y)=\tfrac{x^2}{8}+\tfrac{y^2}{4}+\tfrac{xy}{2}\bigr),\quad
+ C=\bigl(\Z_8\times\Z_2,\ q_C(x,y)=\tfrac{3x^2}{16}+\tfrac{y^2}{4}\bigr),\quad
+ A=B\oplus C .
+\]
+Then $B$ is real, $C$ is chiral, and $A$ is real; no anti-isometry of $A$ restricts to an
+anti-isometry of $B$. Hence the anti-isometries of $B$ do not extend to $A$.
+\end{proposition}
+\begin{proof}
+The map $(x,y)\mapsto(x+2y\bmod 4,\ x+y\bmod 2)$ is an anti-isometry of $B$. For $C$ one has
+$\tau_1(C)=4$, $\tau_2(C)=0$, $\tau_3(C)=4$ and $\tau_4(C)=8(1-i)\notin\R$, so $C$ is chiral
+by Theorem~\ref{thm:twistcrit} (equivalently, $C$ has no anti-isometry, as checked over the
+$16$ automorphisms of $\Z_8\times\Z_2$). For $A=B\oplus C$, exact enumeration of its $128$ elements gives $N_A(v)=N_A(-v)$ for all
+$v\in\Q/\Z$; since $A$ has group type
+$\Z_8\times\Z_4\times\Z_2^2$, Theorem~\ref{thm:order128}(iii) and Table~\ref{tab:128} imply
+that $A$ is real. An anti-isometry of $A$ preserving $B$ would restrict to an anti-isometry of
+$B^\perp=C$, which does not exist; hence no anti-isometry of $B$ extends to $A$.
+\end{proof}
+
+\begin{remark}[Lagrangians]\label{rem:lagherm}
+In a balanced Hermitian space every isomorphism $g:L\to L'$ between Lagrangians extends to an
+anti-isometry of the ambient space, and the identity extends to an anti-involution fixing $L$
+pointwise. For $(\Z_{25},a^2/25)$ the unique Lagrangian $L=5\Z_{25}$ is characteristic, and
+the anti-isometries $a\mapsto ka$ with $k=7,18$ (the solutions of $k^2\equiv-1\pmod{25}$) act
+on $L$ as multiplication by $\pm2$, so the identity of $L$ does not extend to an anti-isometry
+of $\Z_{25}$. Likewise condensation of an isotropic subgroup preserves balancedness in the
+Hermitian case, while in metric groups it can create or destroy anti-involutions
+(\S\ref{sec:lstab_cond}).
+\end{remark}
+
+\subsection*{Hermitian involutions from $\Z_2^T$ data}
+
+\begin{proposition}[Pointed anomaly as a signature]\label{prop:anomsig}
+Let $(A,q)$ be pointed with anti-braided involution $\sigma$ ($q\circ\sigma=-q$,
+$\sigma^2=1$), put $K=A^\sigma$, $P=(1+\sigma)A$, and let $\eta:K\to\{\pm1\}$ be a Kramers
+character as in Theorem~\ref{thm:kramers}. On
+$V_\sigma=\bigoplus_{a\in K}\operatorname{End}(a)$ with the standard positive-definite
+Hermitian form, the diagonal operator $D_\eta=(\theta(a)\eta(a))_{a\in K}$ is a Hermitian
+involution. If its signature is $(p,q)$ then
+\[
+ p+q=|K|=|P|4^m,\qquad
+ p-q=\sum_{a\in K}\theta(a)\eta(a)=\sqrt{|A|}\,Z(\mathbb{RP}^4)=\pm |P|2^m,
+\]
+so for $m\ge1$, $p,q=|P|2^{m-1}(2^m\pm1)$ with the sign fixed by $Z(\mathbb{RP}^4)$, while
+for $m=0$ the signature is $(|P|,0)$.
+\end{proposition}
+\begin{proof}
+For $a\in K$, $q(a)=q(\sigma a)=-q(a)$ gives $2q(a)=0\pmod1$, so $\theta(a)=\pm1$ and
+$D_\eta^2=1$. The identity $p-q=\sum_{a\in K}\theta(a)\eta(a)$ is the signature formula for a
+diagonal involution, and the right-hand side equals $\sqrt{|A|}\,Z(\mathbb{RP}^4)$ by the
+anomaly formula of \S\ref{sec:obstruction}. On $K/P$ the form is non-degenerate symplectic of
+dimension $2m$ (Theorem~\ref{thm:square}), and $\theta(a)\eta(a)$ is the quadratic refinement
+whose Arf sum is $Z(\mathbb{RP}^4)$; the sum over $K$ is $|P|$ times its Gauss sum, hence
+$\pm|P|2^m$. Solving with $p+q=|K|=|P|4^m$ gives the displayed values; for $m=0$ one has
+$K=P$ and $\theta\eta=1$ on $K$.
+\end{proof}
+
+\begin{proposition}[Fixed-tuple fusion-space involutions]\label{prop:fixedsig}
+Let $(\sigma,\alpha)$ be a $\Z_2^T$ structure on a UMTC $\mathcal C$ and let
+$a_1,\dots,a_n$ be simple objects with $\sigma(a_i)=a_i$. Put
+$V=\Hom_{\mathcal C}(\mathbf1,a_1\otimes\cdots\otimes a_n)$. Then $\sigma$ induces a
+$\C$-linear operator $U$ on $V$ with $U^2=1$; after averaging the positive-definite unitary form
+on $V$ over $\{1,U\}$, $U$ is unitary, hence Hermitian, and
+\[
+ [v,w]_\sigma:=\langle v,Uw\rangle
+\]
+is a Hermitian form with signature $(p,q)$ satisfying $p+q=\dim V$ and
+$p-q=\Tr(U|_V)$. It is positive definite if and only if $U=+1$ and negative definite if and
+only if $U=-1$.
+\end{proposition}
+\begin{proof}
+Monoidality and naturality of $\alpha$ give $U^2=\prod_i\alpha_{a_i}$; since $V\ne0$ the unit
+object occurs in $a_1\otimes\cdots\otimes a_n$, and $\eta_a=\alpha_a$ is a character on the
+$\sigma$-fixed fusion subcategory with $\eta_{\mathbf1}=1$ (Definition~\ref{def:reality}), so
+$\prod_i\alpha_{a_i}=1$. Averaging a positive Hermitian form over the two-element group
+generated by $U$ makes $U$ unitary; $U^2=1$ then makes it self-adjoint. The trace is $p-q$.
+\end{proof}
+
+\begin{corollary}[Centre factor swap]\label{cor:centresig}
+Let $\mathcal C$ be a UMTC and $a$ a simple object. Put
+$M=\dim\Hom_{\mathcal C}(\mathbf1,a^{\otimes n})$. On
+$Z(\mathcal C)\cong\mathcal C\boxtimes\mathcal C^{\mathrm{rev}}$ with the factor swap $\tau$
+and $\eta_{(i,i)}=1$ as in Theorem~\ref{thm:swap}, the fixed simple $X=(a,a)$ gives
+\[
+ (p,q)=\Bigl(\frac{M(M+1)}2,\ \frac{M(M-1)}2\Bigr).
+\]
+In particular the form is indefinite if and only if $M\ge2$.
+\end{corollary}
+\begin{proof}
+$\Hom_{Z(\mathcal C)}(\mathbf1,X^{\otimes n})\cong
+\Hom_{\mathcal C}(\mathbf1,a^{\otimes n})\otimes\Hom_{\mathcal C}(\mathbf1,a^{\otimes n})$
+and $\tau$ acts as the flip $u\otimes v\mapsto v\otimes u$, with $+1$ on $\mathrm{Sym}^2$ and
+$-1$ on $\Lambda^2$. The dimensions are $M(M+1)/2$ and $M(M-1)/2$.
+\end{proof}
+
+The constructions of Propositions~\ref{prop:anomsig}, \ref{prop:fixedsig} and
+Corollary~\ref{cor:centresig} use only the definition of a Krein space, not the dilation
+theorem or the complexity class of \cite{kreinqc}; they are independent of chirality: chiral
+categories also produce indefinite centre signatures (Ising gives $M_4=2$ and $(3,1)$;
+metaplectic $\mathrm{SO}(3)_2$ gives $M_4=3$ and $(6,3)$).
+
+\subsection*{Braid reversal and complex conjugation}
+
+For a tuple $\mathbf a=(a_1,\dots,a_n)$ in a UMTC $\mathcal C$ put
+$V_{\mathbf a}=\Hom_{\mathcal C}(\mathbf1,a_1\otimes\cdots\otimes a_n)$ and let
+$\rho_{\mathbf a}:B_n\to U(V_{\mathbf a})$ be the braid representation. Let $\iota_n$ be the
+automorphism of $B_n$ with $\iota_n(s_i)=s_i^{-1}$.
+
+\begin{proposition}\label{prop:braidrev}
+If $F:\mathcal C\to\mathcal C^{\mathrm{rev}}$ is a braided equivalence, then
+$F\rho_{\mathbf a}(b)F^{-1}=\rho_{F\mathbf a}(\iota_n(b))$ for every $b\in B_n$. If
+$T=UK$ is an antiunitary operator reversing crossings, then
+$U\overline{\rho_{\mathbf a}(b)}U^{-1}=\rho_{F\mathbf a}(\iota_n(b))$.
+\end{proposition}
+\begin{proof}
+The inverse braiding in $\mathcal C^{\mathrm{rev}}$ replaces each braid generator by its
+inverse, so both identities hold on $s_i$ and hence on all words because $\iota_n$ is an
+automorphism; for (2) one uses $K\rho K^{-1}=\overline{\rho}$.
+\end{proof}
+
+If $F$ fixes the ordered tuple $\mathbf a$, Proposition~\ref{prop:braidrev}(1) gives
+$\Tr\rho_{\mathbf a}(b)=\Tr\rho_{\mathbf a}(\iota_n(b))$ for all $b\in B_n$; at $b=s_i$
+unitarity gives $\Tr\rho_{\mathbf a}(s_i)\in\R$. An antiunitary $T$ alone gives only
+$\overline{\Tr\rho_{\mathbf a}(b)}=\Tr\rho_{F\mathbf a}(\iota_n(b))$, a tautology when
+$F\mathbf a=\mathbf a$, so it imposes no reality condition. The distinction is sharp: for the
+standard two-dimensional $B_4$ representations of Ising (object $\sigma$) and Fibonacci
+(object $\tau$), with
+\[
+ F=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},\quad
+ D=\operatorname{diag}(\zeta_{16}^{-1},\zeta_{16}^{3})
+\]
+and
+\[
+ F=\begin{pmatrix}\varphi^{-1}&\varphi^{-1/2}\\ \varphi^{-1/2}&-\varphi^{-1}\end{pmatrix},\quad
+ D=\operatorname{diag}(e^{-4\pi i/5},e^{3\pi i/5}),
+\]
+the generators $D$ and $FDF$ are symmetric unitary matrices, so
+$\overline{\rho(s_i)}=\rho(s_i)^{-1}=\rho(\iota_4(s_i))$ and $T=K$ is an antiunitary
+symmetry with $T^2=+1$, although both categories are chiral; the generator traces
+$\sqrt2\,\zeta_{16}$ and $e^{-4\pi i/5}+e^{3\pi i/5}$ are non-real. Thus antiunitary braid
+symmetry does not detect categorical reality; the linear anti-braided equivalence does force
+real traces.
+
+\subsection*{Quantum singular value decomposition}
+
+Quantum singular value transformation \cite{GSLW19} block-encodes an operator $A$ and applies a
+polynomial to its singular values up to additive error; quantum singular value decomposition
+(QSVD) is the associated family of singular-value estimation and filtering algorithms. The
+decision problems of this note are exact finite algebraic predicates, and the relevant
+operators are unitary: $S$, $T$ and all braid generators have all singular values $1$. We
+record the gap statement that controls approximate estimation of pointed Gauss sums.
+
+\begin{lemma}[Gauss-sum gap]\label{lem:gaussgap}
+For every finite metric group $(A,q)$ and every $n\ge1$, either $\tau_n(q)\in\R$ or
+$|\operatorname{Im}\tau_n(q)|\ge1$.
+\end{lemma}
+\begin{proof}
+Decompose $A$ into primary parts. For an odd prime $p$ each layer is diagonalised as in
+Theorem~\ref{thm:odd}; a nonzero quadratic Gauss sum $G(a;p^k)$ has phase in $\mu_4$ and
+modulus $p^{e/2}$ with $e\ge0$. For $p=2$ the Wall--Durfee block formulas in the proof of
+Proposition~\ref{prop:blockcrit} show that a nonzero block contributes either a real power of
+$2$ or $2^a\zeta_8^u$ with $a\ge0$, and with $a\ge\frac12$ when $u$ is odd. Multiplying the
+primary factors gives $\tau_n(q)=0$ or $M\zeta_8^u$ with $M\ge1$, and $M\ge\sqrt2$ when $u$ is
+odd; the imaginary part is then $0$, at least $1$ (if $u\equiv2\pmod4$), or at least
+$\sqrt2/\sqrt2=1$ (if $u$ is odd).
+\end{proof}
+
+For the family $A=(\Z_2)^n$ with $q(x)=\frac14\sum_i x_i$ one has $\tau_1(q)=(1+i)^n$; for
+$n\equiv2\pmod4$ this equals $\pm2^{n/2}i$, so the normalised overlap has imaginary part
+$2^{-n/2}$ and amplitude estimation to that accuracy requires $\Omega(2^{n/2})$ queries,
+whereas exact evaluation uses $O(\log n)$ multiplications. More generally QSVT acts on
+singular values by a polynomial, is basis-covariant and approximate, and therefore cannot
+output the discrete data (permutations, anti-isometries, cohomology classes) that decide
+reality. The genuine quantum-information connections in this direction are representational:
+braid generators are quantum gates (Ising gives Clifford gates, Fibonacci gives universal
+gates) and additive approximation of the Jones polynomial at $e^{2\pi i/5}$ is BQP-complete
+\cite{AJL06}; neither decides reality or chirality. The closest QSVT-topological-order
+algorithm \cite{LimKim25} extracts the chiral central charge, which does not determine reality
+(for example $C_9=(\Z_9,x^2/9)$ has $\tau=1$ and is chiral).
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \textbf{Self-contained twist-spectrum criterion.} The implication (T)$\Rightarrow$(R)
+  of Theorem~\ref{thm:twistcrit} is quoted from Geiko--Moore \cite{GeikoMoore}; for odd order
+  it is proved here (Theorem~\ref{thm:odd}), and for $2$-primary groups
+  Proposition~\ref{prop:blockcrit} gives the explicit arithmetic form of (T). A
+  self-contained proof of (T)$\Rightarrow$(R) for all orders, not relying on
+  \cite{GeikoMoore} or on the classification of finite quadratic forms, is not given here.
+\item \textbf{Anti-involutions for $2$-groups.} The square-order condition is necessary but not
+  sufficient; the exact $2$-primary criterion beyond the torsor equation
+  $\alpha(g)zg=1$ is open. At order $64$ there are two $2$-primary real classes without
+  involutions on $\Z_8^2$.
+\item \textbf{Higher $2$-primary orders.} Up to order $256$ the classifications are
+  complete (Section~\ref{sec:order256}); order $512$ and beyond, and the structural
+  $2$-primary questions above, remain open.
+\item \textbf{Non-pointed criteria.} A categorical criterion for the existence of a
+  $\Z_2^T$ structure on a general UMTC (beyond the torsor obstruction for doubles and
+  metaplectic categories), and the classification of crosscap states and anomalies for
+  non-pointed categories.
+\item \textbf{Twisted doubles.} Non-abelian twisted doubles beyond untwisted $D(G)$ are open;
+  for cyclic groups the exact table for $m\le8$ is known.
+\item \textbf{Gapped boundaries.} A real pointed category with a Lagrangian has an
+  anti-isometry-stable Lagrangian for odd $p\equiv1\pmod4$ (proved) and in the verified
+  $2$-primary range through $|A|=1024$; the general $p\equiv3\pmod4$ and $2$-primary
+  cases remain conjectural. Anti-involutions can be created or destroyed under
+  condensation, so an anti-involution-stable Lagrangian is a strictly stronger object
+  than a stable one.
+\end{enumerate}
+
+\subsection*{Open bridge questions from Section~\ref{sec:connections}}
+
+The following six questions arise from the form-theoretic and quantum-algorithmic
+connections recorded in Section~\ref{sec:connections}.
+
+\begin{enumerate}\setcounter{enumi}{6}
+\item \textbf{Signature mod $8$ and lattice realisation.} Is there a natural Hermitian/Krein
+  lattice construction whose signature modulo $8$ is the Gauss-sum phase $c(A,q)$ of
+  \eqref{eq:gausssum} and which respects anti-isometries and condensation? Only the external
+  Milgram/Kawauchi--Kojima statement is known, and it is non-injective.
+\item \textbf{Anti-isometry extension criterion.} Characterise when an anti-isometry of a
+  non-degenerate real subgroup $B\le A$ extends to a real $A$ (equivalently, when
+  $B^\perp$ is real up to the residue of $B$). The examples of
+  Proposition~\ref{prop:antiext} and Remark~\ref{rem:lagherm} are known, but no general
+  criterion is; the minimal order of such a failure ($128$ is one example) is also open.
+\item \textbf{Non-pointed anomaly as a natural signature.} Is there a weighted
+  ($d_a^2$) or centre-based construction generalising Proposition~\ref{prop:anomsig} and
+  retaining more than the sign of $Z(\mathbb{RP}^4)$?
+\item \textbf{Complexity of the $2$-primary anti-involution criterion.} The exact
+  $2$-primary criterion stated earlier in this section is open; its decision version is in NP,
+  and only a Grover $\sqrt{|G|}$-type analogy and no QSVT encoding are available.
+\item \textbf{Centre factor-swap signature.} Does the signature
+  $\bigl(M(M+1)/2,\,M(M-1)/2\bigr)$ of Corollary~\ref{cor:centresig} detect chirality,
+  multiplicities or Frobenius--Schur indicators beyond $M$ itself, and how does it depend
+  on the chosen $\Z_2^T$ structure $(\sigma,\alpha)$?
+\item \textbf{QSVD Schmidt spectra.} For braid-generated states $\rho(\beta)|0\rangle$ in
+  large fusion spaces, can QSVD/variational QSVD extract a categorical invariant (rank drop,
+  gap, chirality) faster than exact classical algebra? No theorem links a Schmidt-spectral
+  property to reality or chirality, and finite precision cannot certify density or exact order.
+\end{enumerate}
+
+\section{Conclusion}\label{sec:conclusion}
+
+In the pointed sector reality is strictly stronger than a real Gauss sum or a $2$-torsion
+Witt class, separated by small examples, while conjugation-invariance of the twist spectrum
+is equivalent to reality for every finite metric group (proved here for odd order, quoted
+from Geiko--Moore in general, and for $2$-primary groups also reduced to the explicit block
+congruence \eqref{eq:blockcrit}); for general categories the weighted twist measure is the
+correct invariant. The anti-braided torsor
+computes, in principle, when reality upgrades to a $\Z_2^T$ structure, and its pointed
+cohomology reduces the question to a symplectic $\F_2$-space and, for odd order, to split
+hyperbolic forms. For non-pointed categories the same questions have determinate answers for
+the elementary families: Ising-type categories and $\mathrm{SU}(2)_k$ are always chiral,
+metaplectic and double categories split according to their primes, and every $2$-torsion
+class in the subgroup generated by pointed and Ising classes has a real pointed
+representative. The form-theoretic and quantum-algorithmic connections are collected in
+Section~\ref{sec:connections}. The finite classifications and the anomaly/crosscap data are exact; the main
+open questions are the structure of anti-involutions for $2$-groups and the classifications
+beyond order $256$.
+
+\appendix
+
+\section{Odd-order theorem and elementary $2$-groups}\label{app:odd}
+
+\begin{proof}[Proof of Theorem~\ref{thm:odd}]
+For odd $p$, $2$ is invertible so $q(x)=\frac12 b(x,x)$, and a nondegenerate symmetric
+bilinear form over $\Z/p^k$ diagonalises by Gram--Schmidt. Grouping the diagonal summands by
+order $p^k$ gives an orthogonal decomposition $A=\bigoplus_k A_k$ with
+$A_k\cong(\Z/p^k)^{m_k}$, and the layer forms $\beta_k$ on $V_k$ are invariants. Over
+$\Z/p^k$ two nondegenerate symmetric forms of equal rank are isometric iff their determinants
+agree in square classes (the odd-primary case of Wall's classification), giving (1).
+
+For (2): an isometry $\sigma$ preserves the characteristic subgroups $A[p^k]$ and satisfies
+$\beta_k(\sigma_kx,\sigma_ky)=-\beta_k(x,y)$, so
+$\det\beta_k=(-1)^{m_k}\det\beta_k$ in $\F_p^\times/(\F_p^\times)^2$. This forces $m_k$ even
+when $p\equiv3\pmod4$; when $p\equiv1\pmod4$, multiplication by $v$ with $v^2=-1$ works. When
+$p\equiv3\pmod4$ and all $m_k$ are even, $(-1)^{m_k}=1$ is a square, so $-b|_{A_k}$ has the
+same rank and determinant class as $b|_{A_k}$ and is isometric to it; combine the isometries
+over $k$.
+
+For (3): if $\sigma^2=1$, then on $V_k$ the eigenspaces $V_\pm$ satisfy
+$\beta_k(V_+ ,V_+)=0=\beta_k(V_-,V_-)$, and nondegeneracy pairs them, so $m_k=2\dim V_+$ is
+even and $\delta_k=(-1)^{m_k/2}$. Conversely if $m_k$ is even and
+$\delta_k=(-1)^{m_k/2}$, the form is hyperbolic, and over $\Z/p^k$ the form is isometric to
+the hyperbolic form; the involution $(u,v)\mapsto(u,-v)$ on hyperbolic planes, conjugated
+back, gives the anti-involution.
+
+For (4) and (5): Fourier inversion gives $N(a)=\frac{1}{|A|}\sum_r\tau_r e^{-2\pi i r a}$, so
+$N(a)=N(-a)$ for all $a$ iff every $\tau_r$ is real. For a diagonal form
+$q=\sum_i u_i x_i^2/p^{k_i}$ one has $\tau_r=\prod_iG(ru_i;p^{k_i})$ with the classical Gauss
+sums: for $p\equiv1\pmod4$ all factors are real; for $p\equiv3\pmod4$,
+$G(a;p^m)=p^{m/2}$ for $m$ even and $p^{(m-1)/2}(a/p)\sqrt p\,i$ for $m$ odd. Hence
+$\tau_r$ is real for all $r$ iff for every $j\ge0$ the number
+$N(j)=\#\{i:k_i>j,\ k_i-j\ \text{odd}\}$ is even. Since
+$N(j)\equiv N(j-2)-m_{j-1}\pmod2$, this holds iff all $m_k$ are even, which is (2). The
+formula for $\tau_1$ is the case $j=0$: $N(0)=\#\{i:k_i\text{ odd}\}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:elem2}]
+Over $\F_2$, $x\mapsto b(x,x)$ is linear. If it vanishes, $b$ is alternating and determined
+by its dimension; for even $n$ the quadratic refinements $q:A\to\frac12\Z/\Z$ are classified
+by the Arf invariant (two classes). If $b$ is not alternating, Gram--Schmidt gives
+$b\cong I_n$; then $2q(e_i)=b(e_i,e_i)=\frac12$, so $q(e_i)\in\{1/4,3/4\}$, and with
+$u_i=4q(e_i)\in\{1,3\}$ one has $q(x)=\frac14\sum u_ix_i$. An automorphism of $A$ preserves
+$q$ iff $A^Tu=u\bmod4$, and isoclasses are the $O_I(n,2)$-orbits on $\{1,3\}^n$, giving the
+counts $2,5,4,6,4,6$. The reality statements are worked out by the same normal forms; the
+even classes have $-q=q$, and the odd classes are real exactly when $-u$ lies in the orbit of
+$u$.
+\end{proof}
+
+\section{Verification notes}\label{app:tables}
+
+All enumeration tables in Section~\ref{sec:pointed} were produced by exact enumeration, or by
+the quoted classification together with Theorems~\ref{thm:odd}--\ref{thm:elem2}, and
+independently cross-checked: the $260$ classes of order at most $32$ agree field-by-field with
+an earlier enumeration and with a separate re-enumeration; the $685$ classes through order
+$64$ reproduce a third exact computation; and the $99$-class, $17$-real, $15$-involution
+order-$64$ table and the order-$81$ table were checked by re-running the complete pipeline
+(primary enumeration, assembly, pointwise comparison against the $260$ records, table
+generation). At order $243$, $22$ of the $24$ classes are brute-forced and the two classes on
+$(\Z/3)^5$ come from the quoted classification plus Theorem~\ref{thm:odd}; at order $64$, the
+six classes on $\Z_2^6$ come from the elementary classification of Theorem~\ref{thm:elem2}.
+The odd-order layer theorem was checked against the $50$ odd-primary $(p,\mathrm{ns})$-records
+with no failure; the elementary $2$-group theorem was checked separately against the
+$O_I(n,2)$ and $\mathrm{Sp}(n,2)$ orbit computations for $n\le6$; the automorphism-group order
+formula was checked against GAP for $54$ group types. The $L$-stabilisation scan of
+Section~\ref{sec:lstab} was rerun at every listed order through $1024$ and reproduced the
+table ($5117$ block multisets, $741$ real, $379$ real with Lagrangian, $379$ stable,
+$0$ counterexamples); the order-$64$ and $256$ condensation examples, the odd-order and
+$2$-adic families and the transitivity checks at $N=625,729$ were also rerun. The order-$256$
+census of Section~\ref{sec:order256} was produced by exact integer enumeration: $286$
+reduced Wall block multisets, $128$ bilinear classes, $2^{\operatorname{rank}A}$ refinements
+per bilinear class, exact backtracking isometries and value-distribution partitioning; the
+same code reproduces the $2$-primary counts for orders $2^k$, $k\le7$. The block criterion
+of Proposition~\ref{prop:blockcrit} was checked against exact value-distribution symmetry on
+all $4987$ Wall--Durfee block multisets of total exponent $\le9$ with $0$ mismatches, and all
+$861$ twist-real multisets there, together with all $308$ twist-real cyclic-only multisets at
+exponent $10$, admit verified explicit anti-isometries.
+
+\begin{thebibliography}{99}
+
+\bibitem{ACRW16}
+E.~Ardonne, M.~Cheng, E.~C.~Rowell, Z.~Wang,
+\emph{Classification of metaplectic modular categories}, J. Algebra \textbf{466} (2016)
+141--146, arXiv:1601.05460.
+
+\bibitem{BBJCW}
+M.~Barkeshli, P.~Bonderson, C.-M.~Jian, M.~Cheng, K.~Walker, arXiv:1612.07792.
+
+\bibitem{Bru16}
+P.~Bruillard, C.~Galindo, T.~Hagge, S.-H.~Ng, J.~Plavnik, E.~C.~Rowell, Z.~Wang,
+\emph{Fermionic modular categories and the 16-fold way}, J. Math. Phys. \textbf{58}
+(2017) 041704, arXiv:1603.09294.
+
+\bibitem{CGPW15}
+S.~X.~Cui, C.~Galindo, J.~Y.~Plavnik, Z.~Wang,
+\emph{On gauging symmetry of modular categories}, arXiv:1510.03475.
+
+\bibitem{DMNO13}
+A.~Davydov, M.~M\"uger, D.~Nikshych, V.~Ostrik,
+\emph{The Witt group of non-degenerate braided fusion categories},
+J. Reine Angew. Math. \textbf{677} (2013), arXiv:1009.2117.
+
+\bibitem{DNO13}
+A.~Davydov, D.~Nikshych, V.~Ostrik,
+\emph{On the structure of the Witt group of braided fusion categories},
+Selecta Math. \textbf{19} (2013), arXiv:1109.5558.
+
+\bibitem{GRR18}
+P.~Gustafson, E.~C.~Rowell, Y.~Ruan,
+\emph{Metaplectic categories, gauging and property F}, arXiv:1808.00698.
+
+\bibitem{GeikoMoore}
+R.~Geiko, G.~W.~Moore,
+\emph{When does a three-dimensional Chern--Simons--Witten theory have a time reversal
+symmetry?}, arXiv:2209.04519.
+
+\bibitem{HWW}
+Y.~Hu, Y.~Wan, Y.-S.~Wu,
+\emph{Twisted quantum double model of topological phases in two dimensions},
+arXiv:1211.3695.
+
+\bibitem{LT18}
+Lee and Tachikawa, arXiv:1805.02738.
+
+\bibitem{Nat13}
+S.~Natale,
+\emph{On weakly group-theoretical non-degenerate braided fusion categories},
+arXiv:1301.6078.
+
+\bibitem{NSW18}
+S.-H.~Ng, A.~Schopieray, Y.~Wang,
+\emph{Higher Gauss sums of modular categories}, arXiv:1812.11234.
+
+\bibitem{NWZ20}
+S.-H.~Ng, E.~C.~Rowell, Y.~Wang, Q.~Zhang,
+\emph{Higher central charges and Witt groups}, arXiv:2002.03570.
+
+\bibitem{Orii}
+Orii, arXiv:2502.13532.
+
+\bibitem{TTY17}
+Y.~Tachikawa, K.~Yonekura,
+\emph{More on time-reversal anomaly of 2+1d topological phases}, arXiv:1611.01601.
+
+\bibitem{Tata23}
+S.~Tata, R.~Kobayashi, D.~Bulmash, M.~Barkeshli,
+\emph{Anomalies in (2+1)D fermionic topological phases and (3+1)D path integral state sums for
+fermionic SPTs}, Comm.\ Math.\ Phys.\ \textbf{397} (2023) 199--336,
+doi:10.1007/s00220-022-04484-w.
+
+\bibitem{Debray25}
+A.~Debray, W.~Ye, M.~Yu,
+\emph{Bosonization and anomaly indicators of (2+1)-D fermionic topological orders},
+Comm.\ Math.\ Phys.\ \textbf{406} (2025), Paper No.~178, doi:10.1007/s00220-025-05344-z.
+
+\bibitem{WL16}
+Wang and Levin, arXiv:1610.04624.
+
+\bibitem{BasakJohnson}
+Basak and Johnson, arXiv:1405.7950.
+
+\bibitem{Zhu25}
+X.-J.~Zhu,
+\emph{Quadratic Gauss sums over $\Z^n/c\Z^n$: explicit formulas, a duality theorem, and
+applications to Weil representations and cubic hypersurfaces over $\F_p$}, arXiv:2512.15334.
+
+\bibitem{GSLW19}
+A.~Gily\'en, Y.~Su, G.~H.~Low, N.~Wiebe,
+\emph{Quantum singular value transformation and beyond: exponential improvements for quantum
+matrix arithmetics}, STOC 2019, arXiv:1806.01838.
+
+\bibitem{AJL06}
+D.~Aharonov, V.~Jones, Z.~Landau,
+\emph{A polynomial quantum algorithm for approximating the Jones polynomial}, STOC 2006,
+arXiv:quant-ph/0511096.
+
+\bibitem{LimKim25}
+I.~T.~Lim, I.~H.~Kim,
+\emph{A quantum algorithm for modular flow}, arXiv:2508.16826.
+
+\bibitem{kreinqc}
+M.~Truong, T.~Nguyen,
+\emph{Krein spaces and quantum computation: the class is $\mathrm{PostBQP}$}, note, December
+2026.
+
+\end{thebibliography}
+
+\end{document}

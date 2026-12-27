@@ -1,0 +1,8580 @@
+{
+ "boundary_failures": [
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('C', 2, 3), ('E', 1))",
+   "c": 5,
+   "ell": 5,
+   "s_min": 13,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('C', 2, 3), ('C', 2, 7))",
+   "c": 4,
+   "ell": 4,
+   "s_min": 12,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 3, 1), ('C', 3, 5))",
+   "c": 3,
+   "ell": 3,
+   "s_min": 11,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('E', 1), ('F', 1))",
+   "c": 6,
+   "ell": 6,
+   "s_min": 14,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 4, 3), ('E', 1))",
+   "c": 4,
+   "ell": 4,
+   "s_min": 12,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 3), ('C', 4, 1), ('E', 1))",
+   "c": 4,
+   "ell": 4,
+   "s_min": 12,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 3), ('C', 4, 7))",
+   "c": 3,
+   "ell": 3,
+   "s_min": 11,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 3), ('C', 2, 3), ('C', 4, 5))",
+   "c": 3,
+   "ell": 3,
+   "s_min": 11,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 4, 5), ('E', 1), ('E', 1))",
+   "c": 5,
+   "ell": 5,
+   "s_min": 13,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 3, 1), ('C', 3, 7), ('F', 1))",
+   "c": 4,
+   "ell": 4,
+   "s_min": 12,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 3), ('E', 3))",
+   "c": 3,
+   "ell": 3,
+   "s_min": 11,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 3, 1), ('C', 5, 5))",
+   "c": 2,
+   "ell": 2,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 4, 1), ('E', 1), ('F', 1))",
+   "c": 5,
+   "ell": 5,
+   "s_min": 13,
+   "tau": 1
+  },
+  {
+   "blocks": "(('F', 1), ('E', 3))",
+   "c": 4,
+   "ell": 4,
+   "s_min": 12,
+   "tau": 1
+  },
+  {
+   "blocks": "(('E', 1), ('F', 3))",
+   "c": 4,
+   "ell": 4,
+   "s_min": 12,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 6, 7), ('F', 1))",
+   "c": 3,
+   "ell": 3,
+   "s_min": 11,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 6, 3), ('E', 1))",
+   "c": 3,
+   "ell": 3,
+   "s_min": 11,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 4, 3), ('E', 2))",
+   "c": 3,
+   "ell": 3,
+   "s_min": 11,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 3), ('C', 6, 7))",
+   "c": 2,
+   "ell": 2,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 7), ('C', 6, 3))",
+   "c": 2,
+   "ell": 2,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 4, 3), ('C', 4, 7))",
+   "c": 2,
+   "ell": 2,
+   "s_min": 10,
+   "tau": 1
+  }
+ ],
+ "c_distribution": {
+  "0": 47,
+  "1": 32,
+  "2": 37,
+  "3": 32,
+  "4": 32,
+  "5": 32,
+  "6": 37,
+  "7": 32
+ },
+ "classes": [
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 2, 1), ('C', 3, 1))",
+   "c": 5,
+   "delta_m6": 0,
+   "ell": 5,
+   "eps": 1,
+   "idx": 0,
+   "mods": [
+    2,
+    2,
+    2,
+    4,
+    8
+   ],
+   "n_decompositions": 32,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 5,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 2, 3), ('C', 3, 1))",
+   "c": 7,
+   "delta_m6": 2,
+   "ell": 5,
+   "eps": 1,
+   "idx": 1,
+   "mods": [
+    2,
+    2,
+    2,
+    4,
+    8
+   ],
+   "n_decompositions": 32,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 2, 1), ('C', 3, 3))",
+   "c": 3,
+   "delta_m6": 6,
+   "ell": 5,
+   "eps": 1,
+   "idx": 2,
+   "mods": [
+    2,
+    2,
+    2,
+    4,
+    8
+   ],
+   "n_decompositions": 32,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 11,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 2, 5), ('C', 3, 1))",
+   "c": 1,
+   "delta_m6": 4,
+   "ell": 5,
+   "eps": 1,
+   "idx": 3,
+   "mods": [
+    2,
+    2,
+    2,
+    4,
+    8
+   ],
+   "n_decompositions": 32,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 2, 1), ('C', 2, 7))",
+   "c": 4,
+   "delta_m6": 6,
+   "ell": 6,
+   "eps": 1,
+   "idx": 4,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_decompositions": 28,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 12,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 2, 1), ('C', 2, 3))",
+   "c": 0,
+   "delta_m6": 2,
+   "ell": 6,
+   "eps": 1,
+   "idx": 5,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_decompositions": 28,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 2, 1), ('C', 2, 1))",
+   "c": 6,
+   "delta_m6": 0,
+   "ell": 6,
+   "eps": 1,
+   "idx": 6,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_decompositions": 27,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 2, 1), ('C', 2, 5))",
+   "c": 2,
+   "delta_m6": 4,
+   "ell": 6,
+   "eps": 1,
+   "idx": 7,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_decompositions": 27,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 2, 7))",
+   "c": 5,
+   "delta_m6": 6,
+   "ell": 7,
+   "eps": 1,
+   "idx": 8,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4
+   ],
+   "n_decompositions": 26,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 13,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 2, 1))",
+   "c": 7,
+   "delta_m6": 0,
+   "ell": 7,
+   "eps": 1,
+   "idx": 9,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4
+   ],
+   "n_decompositions": 26,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 2, 5))",
+   "c": 3,
+   "delta_m6": 4,
+   "ell": 7,
+   "eps": 1,
+   "idx": 10,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4
+   ],
+   "n_decompositions": 26,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 11,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 2, 3))",
+   "c": 1,
+   "delta_m6": 2,
+   "ell": 7,
+   "eps": 1,
+   "idx": 11,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4
+   ],
+   "n_decompositions": 26,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 2, 1), ('C', 2, 1), ('C', 2, 1))",
+   "c": 5,
+   "delta_m6": 0,
+   "ell": 5,
+   "eps": 1,
+   "idx": 12,
+   "mods": [
+    2,
+    2,
+    4,
+    4,
+    4
+   ],
+   "n_decompositions": 21,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 5,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 2, 1), ('C', 2, 1), ('C', 2, 3))",
+   "c": 7,
+   "delta_m6": 2,
+   "ell": 5,
+   "eps": 1,
+   "idx": 13,
+   "mods": [
+    2,
+    2,
+    4,
+    4,
+    4
+   ],
+   "n_decompositions": 21,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 2, 1), ('C', 2, 1), ('C', 2, 7))",
+   "c": 3,
+   "delta_m6": 6,
+   "ell": 5,
+   "eps": 1,
+   "idx": 14,
+   "mods": [
+    2,
+    2,
+    4,
+    4,
+    4
+   ],
+   "n_decompositions": 21,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 11,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 2, 1), ('C', 2, 1), ('C', 2, 5))",
+   "c": 1,
+   "delta_m6": 4,
+   "ell": 5,
+   "eps": 1,
+   "idx": 15,
+   "mods": [
+    2,
+    2,
+    4,
+    4,
+    4
+   ],
+   "n_decompositions": 21,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 2, 1), ('C', 2, 1), ('C', 3, 1))",
+   "c": 4,
+   "delta_m6": 0,
+   "ell": 4,
+   "eps": 1,
+   "idx": 16,
+   "mods": [
+    2,
+    4,
+    4,
+    8
+   ],
+   "n_decompositions": 20,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 4,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 2, 1), ('C', 2, 3), ('C', 3, 1))",
+   "c": 6,
+   "delta_m6": 2,
+   "ell": 4,
+   "eps": 1,
+   "idx": 17,
+   "mods": [
+    2,
+    4,
+    4,
+    8
+   ],
+   "n_decompositions": 20,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 2, 1), ('C', 2, 1), ('C', 3, 3))",
+   "c": 2,
+   "delta_m6": 6,
+   "ell": 4,
+   "eps": 1,
+   "idx": 18,
+   "mods": [
+    2,
+    4,
+    4,
+    8
+   ],
+   "n_decompositions": 20,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 2, 1), ('C', 2, 5), ('C', 3, 1))",
+   "c": 0,
+   "delta_m6": 4,
+   "ell": 4,
+   "eps": 1,
+   "idx": 19,
+   "mods": [
+    2,
+    4,
+    4,
+    8
+   ],
+   "n_decompositions": 20,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 3))",
+   "c": 6,
+   "delta_m6": 6,
+   "ell": 8,
+   "eps": 1,
+   "idx": 20,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "n_decompositions": 13,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 14,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('F', 1))",
+   "c": 2,
+   "delta_m6": 2,
+   "ell": 8,
+   "eps": 1,
+   "idx": 21,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "n_decompositions": 13,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 1, 3))",
+   "c": 4,
+   "delta_m6": 4,
+   "ell": 8,
+   "eps": 1,
+   "idx": 22,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "n_decompositions": 12,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 12,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1))",
+   "c": 0,
+   "delta_m6": 0,
+   "ell": 8,
+   "eps": 1,
+   "idx": 23,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "n_decompositions": 12,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 3, 3))",
+   "c": 4,
+   "delta_m6": 6,
+   "ell": 6,
+   "eps": 1,
+   "idx": 24,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    8
+   ],
+   "n_decompositions": 10,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 12,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 3, 1))",
+   "c": 6,
+   "delta_m6": 0,
+   "ell": 6,
+   "eps": 1,
+   "idx": 25,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    8
+   ],
+   "n_decompositions": 10,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 3, 1))",
+   "c": 4,
+   "delta_m6": 6,
+   "ell": 6,
+   "eps": 1,
+   "idx": 26,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    8
+   ],
+   "n_decompositions": 10,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 12,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 3, 3))",
+   "c": 2,
+   "delta_m6": 4,
+   "ell": 6,
+   "eps": 1,
+   "idx": 27,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    8
+   ],
+   "n_decompositions": 10,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 3, 3), ('F', 1))",
+   "c": 6,
+   "delta_m6": 0,
+   "ell": 6,
+   "eps": 1,
+   "idx": 28,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    8
+   ],
+   "n_decompositions": 10,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 3, 1), ('F', 1))",
+   "c": 0,
+   "delta_m6": 2,
+   "ell": 6,
+   "eps": 1,
+   "idx": 29,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    8
+   ],
+   "n_decompositions": 10,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 1, 3), ('C', 3, 1))",
+   "c": 2,
+   "delta_m6": 4,
+   "ell": 6,
+   "eps": 1,
+   "idx": 30,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    8
+   ],
+   "n_decompositions": 10,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 1, 3), ('C', 3, 3))",
+   "c": 0,
+   "delta_m6": 2,
+   "ell": 6,
+   "eps": 1,
+   "idx": 31,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    8
+   ],
+   "n_decompositions": 10,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 3), ('C', 2, 3), ('E', 1))",
+   "c": 7,
+   "delta_m6": 2,
+   "ell": 5,
+   "eps": 1,
+   "idx": 32,
+   "mods": [
+    2,
+    2,
+    4,
+    4,
+    4
+   ],
+   "n_decompositions": 8,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 3), ('C', 2, 3), ('F', 1))",
+   "c": 3,
+   "delta_m6": 6,
+   "ell": 5,
+   "eps": 0,
+   "idx": 33,
+   "mods": [
+    2,
+    2,
+    4,
+    4,
+    4
+   ],
+   "n_decompositions": 8,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 11,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('C', 2, 3), ('E', 1))",
+   "c": 5,
+   "delta_m6": 8,
+   "ell": 5,
+   "eps": 0,
+   "idx": 34,
+   "mods": [
+    2,
+    2,
+    4,
+    4,
+    4
+   ],
+   "n_decompositions": 8,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 13,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('C', 2, 3), ('F', 1))",
+   "c": 1,
+   "delta_m6": 4,
+   "ell": 5,
+   "eps": 1,
+   "idx": 35,
+   "mods": [
+    2,
+    2,
+    4,
+    4,
+    4
+   ],
+   "n_decompositions": 8,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('C', 2, 1), ('C', 2, 1))",
+   "c": 4,
+   "delta_m6": 0,
+   "ell": 4,
+   "eps": 1,
+   "idx": 36,
+   "mods": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "n_decompositions": 8,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 4,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 3), ('C', 2, 3), ('C', 2, 7))",
+   "c": 6,
+   "delta_m6": 2,
+   "ell": 4,
+   "eps": 1,
+   "idx": 37,
+   "mods": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "n_decompositions": 7,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('F', 2))",
+   "c": 2,
+   "delta_m6": 6,
+   "ell": 4,
+   "eps": 0,
+   "idx": 38,
+   "mods": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "n_decompositions": 7,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('C', 2, 1), ('C', 2, 3))",
+   "c": 6,
+   "delta_m6": 2,
+   "ell": 4,
+   "eps": 0,
+   "idx": 39,
+   "mods": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "n_decompositions": 7,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('C', 2, 1), ('C', 2, 7))",
+   "c": 2,
+   "delta_m6": 6,
+   "ell": 4,
+   "eps": 1,
+   "idx": 40,
+   "mods": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "n_decompositions": 7,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('C', 2, 3), ('C', 2, 3))",
+   "c": 0,
+   "delta_m6": 4,
+   "ell": 4,
+   "eps": 1,
+   "idx": 41,
+   "mods": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "n_decompositions": 7,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('E', 2))",
+   "c": 4,
+   "delta_m6": 6,
+   "ell": 6,
+   "eps": 1,
+   "idx": 42,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_decompositions": 6,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 12,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('F', 1), ('E', 2))",
+   "c": 6,
+   "delta_m6": 0,
+   "ell": 6,
+   "eps": 1,
+   "idx": 43,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_decompositions": 6,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('E', 2))",
+   "c": 2,
+   "delta_m6": 4,
+   "ell": 6,
+   "eps": 1,
+   "idx": 44,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_decompositions": 6,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 3), ('E', 1), ('E', 1))",
+   "c": 4,
+   "delta_m6": 6,
+   "ell": 6,
+   "eps": 0,
+   "idx": 45,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_decompositions": 6,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 12,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 3), ('E', 1), ('F', 1))",
+   "c": 0,
+   "delta_m6": 2,
+   "ell": 6,
+   "eps": 1,
+   "idx": 46,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_decompositions": 6,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 1), ('F', 1), ('F', 2))",
+   "c": 5,
+   "delta_m6": 0,
+   "ell": 5,
+   "eps": 1,
+   "idx": 47,
+   "mods": [
+    2,
+    2,
+    4,
+    4,
+    4
+   ],
+   "n_decompositions": 6,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 5,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 1), ('E', 1), ('F', 2))",
+   "c": 1,
+   "delta_m6": 4,
+   "ell": 5,
+   "eps": 0,
+   "idx": 48,
+   "mods": [
+    2,
+    2,
+    4,
+    4,
+    4
+   ],
+   "n_decompositions": 6,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('C', 2, 1), ('F', 1))",
+   "c": 7,
+   "delta_m6": 2,
+   "ell": 5,
+   "eps": 0,
+   "idx": 49,
+   "mods": [
+    2,
+    2,
+    4,
+    4,
+    4
+   ],
+   "n_decompositions": 6,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('C', 2, 1), ('E', 1))",
+   "c": 3,
+   "delta_m6": 6,
+   "ell": 5,
+   "eps": 1,
+   "idx": 50,
+   "mods": [
+    2,
+    2,
+    4,
+    4,
+    4
+   ],
+   "n_decompositions": 6,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 11,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 2, 3), ('C', 4, 5))",
+   "c": 2,
+   "delta_m6": 6,
+   "ell": 4,
+   "eps": 1,
+   "idx": 51,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_decompositions": 6,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 2, 1), ('C', 4, 7))",
+   "c": 2,
+   "delta_m6": 6,
+   "ell": 4,
+   "eps": 1,
+   "idx": 52,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_decompositions": 6,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 2, 3), ('C', 4, 1))",
+   "c": 6,
+   "delta_m6": 2,
+   "ell": 4,
+   "eps": 1,
+   "idx": 53,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_decompositions": 6,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 2, 1), ('C', 4, 3))",
+   "c": 6,
+   "delta_m6": 2,
+   "ell": 4,
+   "eps": 1,
+   "idx": 54,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_decompositions": 6,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 2, 1), ('C', 4, 5))",
+   "c": 0,
+   "delta_m6": 4,
+   "ell": 4,
+   "eps": 1,
+   "idx": 55,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_decompositions": 6,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 2, 3), ('C', 4, 3))",
+   "c": 0,
+   "delta_m6": 4,
+   "ell": 4,
+   "eps": 1,
+   "idx": 56,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_decompositions": 6,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 2, 1), ('C', 4, 1))",
+   "c": 4,
+   "delta_m6": 0,
+   "ell": 4,
+   "eps": 1,
+   "idx": 57,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_decompositions": 6,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 4,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 2, 3), ('C', 4, 7))",
+   "c": 4,
+   "delta_m6": 0,
+   "ell": 4,
+   "eps": 1,
+   "idx": 58,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_decompositions": 6,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 4,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('C', 2, 1), ('C', 2, 5))",
+   "c": 0,
+   "delta_m6": 4,
+   "ell": 4,
+   "eps": 0,
+   "idx": 59,
+   "mods": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "n_decompositions": 6,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('C', 2, 3), ('C', 2, 7))",
+   "c": 4,
+   "delta_m6": 8,
+   "ell": 4,
+   "eps": 0,
+   "idx": 60,
+   "mods": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "n_decompositions": 6,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 12,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('E', 1), ('E', 1))",
+   "c": 2,
+   "delta_m6": 4,
+   "ell": 6,
+   "eps": 1,
+   "idx": 61,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_decompositions": 5,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 3), ('C', 2, 3), ('E', 1), ('E', 1))",
+   "c": 6,
+   "delta_m6": 0,
+   "ell": 6,
+   "eps": 1,
+   "idx": 62,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_decompositions": 5,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 3, 1), ('C', 3, 5))",
+   "c": 3,
+   "delta_m6": 8,
+   "ell": 3,
+   "eps": 0,
+   "idx": 63,
+   "mods": [
+    4,
+    8,
+    8
+   ],
+   "n_decompositions": 5,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 11,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 3, 1), ('C', 3, 1))",
+   "c": 3,
+   "delta_m6": 0,
+   "ell": 3,
+   "eps": 1,
+   "idx": 64,
+   "mods": [
+    4,
+    8,
+    8
+   ],
+   "n_decompositions": 5,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 3,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 3, 3), ('C', 3, 3))",
+   "c": 7,
+   "delta_m6": 4,
+   "ell": 3,
+   "eps": 1,
+   "idx": 65,
+   "mods": [
+    4,
+    8,
+    8
+   ],
+   "n_decompositions": 5,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 3, 3), ('C', 3, 7))",
+   "c": 7,
+   "delta_m6": 4,
+   "ell": 3,
+   "eps": 0,
+   "idx": 66,
+   "mods": [
+    4,
+    8,
+    8
+   ],
+   "n_decompositions": 5,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 3, 1), ('C', 3, 7))",
+   "c": 1,
+   "delta_m6": 6,
+   "ell": 3,
+   "eps": 1,
+   "idx": 67,
+   "mods": [
+    4,
+    8,
+    8
+   ],
+   "n_decompositions": 5,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 3, 1), ('C', 3, 3))",
+   "c": 1,
+   "delta_m6": 6,
+   "ell": 3,
+   "eps": 0,
+   "idx": 68,
+   "mods": [
+    4,
+    8,
+    8
+   ],
+   "n_decompositions": 5,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 3), ('C', 3, 1), ('C', 3, 1))",
+   "c": 5,
+   "delta_m6": 2,
+   "ell": 3,
+   "eps": 0,
+   "idx": 69,
+   "mods": [
+    4,
+    8,
+    8
+   ],
+   "n_decompositions": 5,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 5,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 3), ('C', 3, 1), ('C', 3, 5))",
+   "c": 5,
+   "delta_m6": 2,
+   "ell": 3,
+   "eps": 1,
+   "idx": 70,
+   "mods": [
+    4,
+    8,
+    8
+   ],
+   "n_decompositions": 5,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 5,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 1), ('E', 1), ('E', 1), ('F', 1))",
+   "c": 5,
+   "delta_m6": 6,
+   "ell": 7,
+   "eps": 0,
+   "idx": 71,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 13,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 1), ('E', 1), ('E', 1), ('E', 1))",
+   "c": 1,
+   "delta_m6": 2,
+   "ell": 7,
+   "eps": 1,
+   "idx": 72,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 3), ('E', 1), ('E', 1), ('F', 1))",
+   "c": 7,
+   "delta_m6": 0,
+   "ell": 7,
+   "eps": 1,
+   "idx": 73,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 3), ('E', 1), ('E', 1), ('E', 1))",
+   "c": 3,
+   "delta_m6": 4,
+   "ell": 7,
+   "eps": 0,
+   "idx": 74,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 11,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 1, 3), ('E', 2))",
+   "c": 0,
+   "delta_m6": 2,
+   "ell": 6,
+   "eps": 1,
+   "idx": 75,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('E', 1), ('F', 1))",
+   "c": 6,
+   "delta_m6": 8,
+   "ell": 6,
+   "eps": 0,
+   "idx": 76,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 14,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 3), ('C', 2, 3), ('E', 1), ('F', 1))",
+   "c": 2,
+   "delta_m6": 4,
+   "ell": 6,
+   "eps": 0,
+   "idx": 77,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 4, 3), ('E', 1))",
+   "c": 4,
+   "delta_m6": 8,
+   "ell": 4,
+   "eps": 0,
+   "idx": 78,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 12,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 4, 3), ('F', 1))",
+   "c": 0,
+   "delta_m6": 4,
+   "ell": 4,
+   "eps": 1,
+   "idx": 79,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 4, 1), ('F', 1))",
+   "c": 6,
+   "delta_m6": 2,
+   "ell": 4,
+   "eps": 0,
+   "idx": 80,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 4, 1), ('E', 1))",
+   "c": 2,
+   "delta_m6": 6,
+   "ell": 4,
+   "eps": 1,
+   "idx": 81,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 3), ('C', 4, 1), ('E', 1))",
+   "c": 4,
+   "delta_m6": 8,
+   "ell": 4,
+   "eps": 0,
+   "idx": 82,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 12,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 3), ('C', 4, 1), ('F', 1))",
+   "c": 0,
+   "delta_m6": 4,
+   "ell": 4,
+   "eps": 1,
+   "idx": 83,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 3), ('C', 4, 3), ('E', 1))",
+   "c": 6,
+   "delta_m6": 2,
+   "ell": 4,
+   "eps": 1,
+   "idx": 84,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 3), ('C', 4, 3), ('F', 1))",
+   "c": 2,
+   "delta_m6": 6,
+   "ell": 4,
+   "eps": 0,
+   "idx": 85,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 3, 1), ('C', 3, 3))",
+   "c": 2,
+   "delta_m6": 6,
+   "ell": 4,
+   "eps": 1,
+   "idx": 86,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 3), ('C', 1, 3), ('C', 3, 1), ('C', 3, 3))",
+   "c": 6,
+   "delta_m6": 2,
+   "ell": 4,
+   "eps": 1,
+   "idx": 87,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 3, 1), ('C', 3, 3))",
+   "c": 0,
+   "delta_m6": 4,
+   "ell": 4,
+   "eps": 1,
+   "idx": 88,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 3, 1), ('E', 2))",
+   "c": 2,
+   "delta_m6": 6,
+   "ell": 4,
+   "eps": 1,
+   "idx": 89,
+   "mods": [
+    2,
+    4,
+    4,
+    8
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 3, 3), ('E', 2))",
+   "c": 0,
+   "delta_m6": 4,
+   "ell": 4,
+   "eps": 1,
+   "idx": 90,
+   "mods": [
+    2,
+    4,
+    4,
+    8
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 3), ('C', 3, 3), ('E', 2))",
+   "c": 6,
+   "delta_m6": 2,
+   "ell": 4,
+   "eps": 1,
+   "idx": 91,
+   "mods": [
+    2,
+    4,
+    4,
+    8
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 3), ('C', 3, 1), ('E', 2))",
+   "c": 0,
+   "delta_m6": 4,
+   "ell": 4,
+   "eps": 1,
+   "idx": 92,
+   "mods": [
+    2,
+    4,
+    4,
+    8
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 3, 1), ('C', 4, 1))",
+   "c": 3,
+   "delta_m6": 0,
+   "ell": 3,
+   "eps": 1,
+   "idx": 93,
+   "mods": [
+    2,
+    8,
+    16
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 3,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 3, 1), ('C', 4, 5))",
+   "c": 7,
+   "delta_m6": 4,
+   "ell": 3,
+   "eps": 1,
+   "idx": 94,
+   "mods": [
+    2,
+    8,
+    16
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 3, 1), ('C', 4, 7))",
+   "c": 1,
+   "delta_m6": 6,
+   "ell": 3,
+   "eps": 1,
+   "idx": 95,
+   "mods": [
+    2,
+    8,
+    16
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 3, 1), ('C', 4, 3))",
+   "c": 5,
+   "delta_m6": 2,
+   "ell": 3,
+   "eps": 1,
+   "idx": 96,
+   "mods": [
+    2,
+    8,
+    16
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 5,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 3), ('C', 3, 1), ('C', 4, 3))",
+   "c": 3,
+   "delta_m6": 0,
+   "ell": 3,
+   "eps": 1,
+   "idx": 97,
+   "mods": [
+    2,
+    8,
+    16
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 3,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 3), ('C', 3, 1), ('C', 4, 7))",
+   "c": 7,
+   "delta_m6": 4,
+   "ell": 3,
+   "eps": 1,
+   "idx": 98,
+   "mods": [
+    2,
+    8,
+    16
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 3), ('C', 3, 1), ('C', 4, 1))",
+   "c": 1,
+   "delta_m6": 6,
+   "ell": 3,
+   "eps": 1,
+   "idx": 99,
+   "mods": [
+    2,
+    8,
+    16
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 3), ('C', 3, 1), ('C', 4, 5))",
+   "c": 5,
+   "delta_m6": 2,
+   "ell": 3,
+   "eps": 1,
+   "idx": 100,
+   "mods": [
+    2,
+    8,
+    16
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 5,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 3), ('C', 4, 1))",
+   "c": 5,
+   "delta_m6": 2,
+   "ell": 3,
+   "eps": 0,
+   "idx": 101,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 5,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 3), ('C', 4, 5))",
+   "c": 1,
+   "delta_m6": 6,
+   "ell": 3,
+   "eps": 1,
+   "idx": 102,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 3), ('C', 4, 3))",
+   "c": 7,
+   "delta_m6": 4,
+   "ell": 3,
+   "eps": 1,
+   "idx": 103,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 3), ('C', 4, 7))",
+   "c": 3,
+   "delta_m6": 8,
+   "ell": 3,
+   "eps": 0,
+   "idx": 104,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_decompositions": 4,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 11,
+   "tau": 1
+  },
+  {
+   "blocks": "(('E', 1), ('E', 1), ('E', 1), ('E', 1))",
+   "c": 0,
+   "delta_m6": 0,
+   "ell": 8,
+   "eps": 1,
+   "idx": 105,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "n_decompositions": 3,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 4, 1))",
+   "c": 5,
+   "delta_m6": 0,
+   "ell": 5,
+   "eps": 1,
+   "idx": 106,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_decompositions": 3,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 5,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 4, 3))",
+   "c": 7,
+   "delta_m6": 2,
+   "ell": 5,
+   "eps": 1,
+   "idx": 107,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_decompositions": 3,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 4, 7))",
+   "c": 3,
+   "delta_m6": 6,
+   "ell": 5,
+   "eps": 1,
+   "idx": 108,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_decompositions": 3,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 11,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 4, 5))",
+   "c": 1,
+   "delta_m6": 4,
+   "ell": 5,
+   "eps": 1,
+   "idx": 109,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_decompositions": 3,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 4, 7), ('F', 1))",
+   "c": 5,
+   "delta_m6": 0,
+   "ell": 5,
+   "eps": 1,
+   "idx": 110,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_decompositions": 3,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 5,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 4, 1), ('F', 1))",
+   "c": 7,
+   "delta_m6": 2,
+   "ell": 5,
+   "eps": 1,
+   "idx": 111,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_decompositions": 3,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 4, 5), ('F', 1))",
+   "c": 3,
+   "delta_m6": 6,
+   "ell": 5,
+   "eps": 1,
+   "idx": 112,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_decompositions": 3,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 11,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 4, 3), ('F', 1))",
+   "c": 1,
+   "delta_m6": 4,
+   "ell": 5,
+   "eps": 1,
+   "idx": 113,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_decompositions": 3,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 4, 3))",
+   "c": 5,
+   "delta_m6": 0,
+   "ell": 5,
+   "eps": 1,
+   "idx": 114,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_decompositions": 3,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 5,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 4, 5))",
+   "c": 7,
+   "delta_m6": 2,
+   "ell": 5,
+   "eps": 1,
+   "idx": 115,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_decompositions": 3,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 4, 1))",
+   "c": 3,
+   "delta_m6": 6,
+   "ell": 5,
+   "eps": 1,
+   "idx": 116,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_decompositions": 3,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 11,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 4, 7))",
+   "c": 1,
+   "delta_m6": 4,
+   "ell": 5,
+   "eps": 1,
+   "idx": 117,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_decompositions": 3,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 3, 1), ('C', 3, 1))",
+   "c": 4,
+   "delta_m6": 0,
+   "ell": 4,
+   "eps": 1,
+   "idx": 118,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 3,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 4,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 3, 3), ('C', 3, 3))",
+   "c": 0,
+   "delta_m6": 4,
+   "ell": 4,
+   "eps": 1,
+   "idx": 119,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 3,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 3), ('C', 1, 3), ('C', 3, 3), ('C', 3, 3))",
+   "c": 4,
+   "delta_m6": 0,
+   "ell": 4,
+   "eps": 1,
+   "idx": 120,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 3,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 4,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 3), ('C', 1, 3), ('C', 3, 1), ('C', 3, 1))",
+   "c": 0,
+   "delta_m6": 4,
+   "ell": 4,
+   "eps": 1,
+   "idx": 121,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 3,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 3, 3), ('C', 3, 3))",
+   "c": 6,
+   "delta_m6": 2,
+   "ell": 4,
+   "eps": 1,
+   "idx": 122,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 3,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 3, 1), ('C', 3, 1))",
+   "c": 2,
+   "delta_m6": 6,
+   "ell": 4,
+   "eps": 1,
+   "idx": 123,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 3,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('C', 4, 7))",
+   "c": 1,
+   "delta_m6": 6,
+   "ell": 3,
+   "eps": 1,
+   "idx": 124,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_decompositions": 3,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('C', 4, 3))",
+   "c": 5,
+   "delta_m6": 2,
+   "ell": 3,
+   "eps": 0,
+   "idx": 125,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_decompositions": 3,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 5,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('C', 4, 1))",
+   "c": 3,
+   "delta_m6": 0,
+   "ell": 3,
+   "eps": 1,
+   "idx": 126,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_decompositions": 3,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 3,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 2, 1), ('C', 4, 5))",
+   "c": 7,
+   "delta_m6": 4,
+   "ell": 3,
+   "eps": 0,
+   "idx": 127,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_decompositions": 3,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 3), ('C', 2, 3), ('C', 4, 5))",
+   "c": 3,
+   "delta_m6": 8,
+   "ell": 3,
+   "eps": 0,
+   "idx": 128,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_decompositions": 3,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 11,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 3), ('C', 2, 3), ('C', 4, 1))",
+   "c": 7,
+   "delta_m6": 4,
+   "ell": 3,
+   "eps": 1,
+   "idx": 129,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_decompositions": 3,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 3), ('C', 2, 3), ('C', 4, 3))",
+   "c": 1,
+   "delta_m6": 6,
+   "ell": 3,
+   "eps": 0,
+   "idx": 130,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_decompositions": 3,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 3), ('C', 2, 3), ('C', 4, 7))",
+   "c": 5,
+   "delta_m6": 2,
+   "ell": 3,
+   "eps": 1,
+   "idx": 131,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_decompositions": 3,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 5,
+   "tau": 0
+  },
+  {
+   "blocks": "(('E', 1), ('E', 1), ('E', 1), ('F', 1))",
+   "c": 4,
+   "delta_m6": 4,
+   "ell": 8,
+   "eps": 0,
+   "idx": 132,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 12,
+   "tau": 1
+  },
+  {
+   "blocks": "(('E', 1), ('E', 1), ('E', 2))",
+   "c": 0,
+   "delta_m6": 2,
+   "ell": 6,
+   "eps": 1,
+   "idx": 133,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('E', 1), ('E', 1), ('F', 2))",
+   "c": 0,
+   "delta_m6": 2,
+   "ell": 6,
+   "eps": 0,
+   "idx": 134,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 1, 3), ('C', 4, 5))",
+   "c": 5,
+   "delta_m6": 0,
+   "ell": 5,
+   "eps": 1,
+   "idx": 135,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 5,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 1, 3), ('C', 4, 7))",
+   "c": 7,
+   "delta_m6": 2,
+   "ell": 5,
+   "eps": 1,
+   "idx": 136,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 1, 3), ('C', 4, 3))",
+   "c": 3,
+   "delta_m6": 6,
+   "ell": 5,
+   "eps": 1,
+   "idx": 137,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 11,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 1, 3), ('C', 4, 1))",
+   "c": 1,
+   "delta_m6": 4,
+   "ell": 5,
+   "eps": 1,
+   "idx": 138,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 4, 5), ('E', 1), ('E', 1))",
+   "c": 5,
+   "delta_m6": 8,
+   "ell": 5,
+   "eps": 0,
+   "idx": 139,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 13,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 4, 1), ('E', 1), ('E', 1))",
+   "c": 1,
+   "delta_m6": 4,
+   "ell": 5,
+   "eps": 1,
+   "idx": 140,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 4, 7), ('E', 1), ('E', 1))",
+   "c": 7,
+   "delta_m6": 2,
+   "ell": 5,
+   "eps": 1,
+   "idx": 141,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 4, 3), ('E', 1), ('E', 1))",
+   "c": 3,
+   "delta_m6": 6,
+   "ell": 5,
+   "eps": 0,
+   "idx": 142,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 11,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 5, 3), ('F', 1))",
+   "c": 4,
+   "delta_m6": 0,
+   "ell": 4,
+   "eps": 1,
+   "idx": 143,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 4,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 5, 7), ('F', 1))",
+   "c": 4,
+   "delta_m6": 0,
+   "ell": 4,
+   "eps": 1,
+   "idx": 144,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 4,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 5, 1), ('F', 1))",
+   "c": 6,
+   "delta_m6": 2,
+   "ell": 4,
+   "eps": 1,
+   "idx": 145,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 5, 5), ('F', 1))",
+   "c": 6,
+   "delta_m6": 2,
+   "ell": 4,
+   "eps": 1,
+   "idx": 146,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 5, 1))",
+   "c": 4,
+   "delta_m6": 0,
+   "ell": 4,
+   "eps": 1,
+   "idx": 147,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 4,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 5, 5))",
+   "c": 4,
+   "delta_m6": 0,
+   "ell": 4,
+   "eps": 1,
+   "idx": 148,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 4,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 5, 3))",
+   "c": 2,
+   "delta_m6": 6,
+   "ell": 4,
+   "eps": 1,
+   "idx": 149,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 5, 7))",
+   "c": 2,
+   "delta_m6": 6,
+   "ell": 4,
+   "eps": 1,
+   "idx": 150,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 1, 3), ('C', 5, 3))",
+   "c": 6,
+   "delta_m6": 2,
+   "ell": 4,
+   "eps": 1,
+   "idx": 151,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 1, 3), ('C', 5, 7))",
+   "c": 6,
+   "delta_m6": 2,
+   "ell": 4,
+   "eps": 1,
+   "idx": 152,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 1, 3), ('C', 5, 1))",
+   "c": 0,
+   "delta_m6": 4,
+   "ell": 4,
+   "eps": 1,
+   "idx": 153,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 1, 3), ('C', 5, 5))",
+   "c": 0,
+   "delta_m6": 4,
+   "ell": 4,
+   "eps": 1,
+   "idx": 154,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 5, 1))",
+   "c": 2,
+   "delta_m6": 6,
+   "ell": 4,
+   "eps": 1,
+   "idx": 155,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 5, 5))",
+   "c": 2,
+   "delta_m6": 6,
+   "ell": 4,
+   "eps": 1,
+   "idx": 156,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 5, 3))",
+   "c": 0,
+   "delta_m6": 4,
+   "ell": 4,
+   "eps": 1,
+   "idx": 157,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 5, 7))",
+   "c": 0,
+   "delta_m6": 4,
+   "ell": 4,
+   "eps": 1,
+   "idx": 158,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 3, 1), ('C', 3, 7), ('F', 1))",
+   "c": 4,
+   "delta_m6": 8,
+   "ell": 4,
+   "eps": 0,
+   "idx": 159,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 12,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 3, 1), ('C', 3, 3), ('F', 1))",
+   "c": 4,
+   "delta_m6": 0,
+   "ell": 4,
+   "eps": 1,
+   "idx": 160,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 4,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 3, 1), ('C', 3, 1), ('F', 1))",
+   "c": 6,
+   "delta_m6": 2,
+   "ell": 4,
+   "eps": 0,
+   "idx": 161,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 3, 3), ('C', 3, 3), ('F', 1))",
+   "c": 2,
+   "delta_m6": 6,
+   "ell": 4,
+   "eps": 0,
+   "idx": 162,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 3, 3), ('C', 3, 3), ('E', 1))",
+   "c": 6,
+   "delta_m6": 2,
+   "ell": 4,
+   "eps": 1,
+   "idx": 163,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 3, 1), ('C', 3, 1), ('E', 1))",
+   "c": 2,
+   "delta_m6": 6,
+   "ell": 4,
+   "eps": 1,
+   "idx": 164,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 3, 1), ('C', 3, 7), ('E', 1))",
+   "c": 0,
+   "delta_m6": 4,
+   "ell": 4,
+   "eps": 1,
+   "idx": 165,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 3, 1), ('C', 3, 3), ('E', 1))",
+   "c": 0,
+   "delta_m6": 4,
+   "ell": 4,
+   "eps": 0,
+   "idx": 166,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 2, 1), ('C', 5, 3))",
+   "c": 1,
+   "delta_m6": 6,
+   "ell": 3,
+   "eps": 1,
+   "idx": 167,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 2, 1), ('C', 5, 7))",
+   "c": 1,
+   "delta_m6": 6,
+   "ell": 3,
+   "eps": 1,
+   "idx": 168,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 2, 1), ('C', 5, 1))",
+   "c": 3,
+   "delta_m6": 0,
+   "ell": 3,
+   "eps": 1,
+   "idx": 169,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 3,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 2, 1), ('C', 5, 5))",
+   "c": 3,
+   "delta_m6": 0,
+   "ell": 3,
+   "eps": 1,
+   "idx": 170,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 3,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 2, 7), ('C', 5, 1))",
+   "c": 1,
+   "delta_m6": 6,
+   "ell": 3,
+   "eps": 1,
+   "idx": 171,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 2, 7), ('C', 5, 5))",
+   "c": 1,
+   "delta_m6": 6,
+   "ell": 3,
+   "eps": 1,
+   "idx": 172,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 2, 7), ('C', 5, 3))",
+   "c": 7,
+   "delta_m6": 4,
+   "ell": 3,
+   "eps": 1,
+   "idx": 173,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 2, 7), ('C', 5, 7))",
+   "c": 7,
+   "delta_m6": 4,
+   "ell": 3,
+   "eps": 1,
+   "idx": 174,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 2, 3), ('C', 5, 3))",
+   "c": 3,
+   "delta_m6": 0,
+   "ell": 3,
+   "eps": 1,
+   "idx": 175,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 3,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 2, 3), ('C', 5, 7))",
+   "c": 3,
+   "delta_m6": 0,
+   "ell": 3,
+   "eps": 1,
+   "idx": 176,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 3,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 2, 3), ('C', 5, 1))",
+   "c": 5,
+   "delta_m6": 2,
+   "ell": 3,
+   "eps": 1,
+   "idx": 177,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 5,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 2, 3), ('C', 5, 5))",
+   "c": 5,
+   "delta_m6": 2,
+   "ell": 3,
+   "eps": 1,
+   "idx": 178,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 5,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 2, 5), ('C', 5, 1))",
+   "c": 7,
+   "delta_m6": 4,
+   "ell": 3,
+   "eps": 1,
+   "idx": 179,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 2, 5), ('C', 5, 5))",
+   "c": 7,
+   "delta_m6": 4,
+   "ell": 3,
+   "eps": 1,
+   "idx": 180,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 2, 5), ('C', 5, 3))",
+   "c": 5,
+   "delta_m6": 2,
+   "ell": 3,
+   "eps": 1,
+   "idx": 181,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 5,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 2, 5), ('C', 5, 7))",
+   "c": 5,
+   "delta_m6": 2,
+   "ell": 3,
+   "eps": 1,
+   "idx": 182,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 5,
+   "tau": 0
+  },
+  {
+   "blocks": "(('E', 2), ('E', 2))",
+   "c": 0,
+   "delta_m6": 4,
+   "ell": 4,
+   "eps": 1,
+   "idx": 183,
+   "mods": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 1), ('F', 3))",
+   "c": 5,
+   "delta_m6": 2,
+   "ell": 3,
+   "eps": 0,
+   "idx": 184,
+   "mods": [
+    4,
+    8,
+    8
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 5,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 1), ('E', 3))",
+   "c": 1,
+   "delta_m6": 6,
+   "ell": 3,
+   "eps": 1,
+   "idx": 185,
+   "mods": [
+    4,
+    8,
+    8
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 3), ('F', 3))",
+   "c": 7,
+   "delta_m6": 4,
+   "ell": 3,
+   "eps": 1,
+   "idx": 186,
+   "mods": [
+    4,
+    8,
+    8
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 3), ('E', 3))",
+   "c": 3,
+   "delta_m6": 8,
+   "ell": 3,
+   "eps": 0,
+   "idx": 187,
+   "mods": [
+    4,
+    8,
+    8
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 11,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 3, 1), ('C', 5, 7))",
+   "c": 0,
+   "delta_m6": 6,
+   "ell": 2,
+   "eps": 1,
+   "idx": 188,
+   "mods": [
+    8,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 3, 1), ('C', 5, 3))",
+   "c": 0,
+   "delta_m6": 6,
+   "ell": 2,
+   "eps": 0,
+   "idx": 189,
+   "mods": [
+    8,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 3, 1), ('C', 5, 1))",
+   "c": 2,
+   "delta_m6": 0,
+   "ell": 2,
+   "eps": 1,
+   "idx": 190,
+   "mods": [
+    8,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 2,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 3, 1), ('C', 5, 5))",
+   "c": 2,
+   "delta_m6": 8,
+   "ell": 2,
+   "eps": 0,
+   "idx": 191,
+   "mods": [
+    8,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 3, 3), ('C', 5, 5))",
+   "c": 0,
+   "delta_m6": 6,
+   "ell": 2,
+   "eps": 1,
+   "idx": 192,
+   "mods": [
+    8,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 3, 3), ('C', 5, 1))",
+   "c": 0,
+   "delta_m6": 6,
+   "ell": 2,
+   "eps": 0,
+   "idx": 193,
+   "mods": [
+    8,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 3, 3), ('C', 5, 7))",
+   "c": 6,
+   "delta_m6": 4,
+   "ell": 2,
+   "eps": 0,
+   "idx": 194,
+   "mods": [
+    8,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 3, 3), ('C', 5, 3))",
+   "c": 6,
+   "delta_m6": 4,
+   "ell": 2,
+   "eps": 1,
+   "idx": 195,
+   "mods": [
+    8,
+    32
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 4, 1), ('C', 4, 7))",
+   "c": 0,
+   "delta_m6": 6,
+   "ell": 2,
+   "eps": 1,
+   "idx": 196,
+   "mods": [
+    16,
+    16
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 4, 1), ('C', 4, 3))",
+   "c": 4,
+   "delta_m6": 2,
+   "ell": 2,
+   "eps": 0,
+   "idx": 197,
+   "mods": [
+    16,
+    16
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 4,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 4, 1), ('C', 4, 1))",
+   "c": 2,
+   "delta_m6": 0,
+   "ell": 2,
+   "eps": 1,
+   "idx": 198,
+   "mods": [
+    16,
+    16
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 2,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 4, 3), ('C', 4, 3))",
+   "c": 6,
+   "delta_m6": 4,
+   "ell": 2,
+   "eps": 1,
+   "idx": 199,
+   "mods": [
+    16,
+    16
+   ],
+   "n_decompositions": 2,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('E', 1), ('F', 1), ('E', 2))",
+   "c": 4,
+   "delta_m6": 6,
+   "ell": 6,
+   "eps": 0,
+   "idx": 200,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 12,
+   "tau": 1
+  },
+  {
+   "blocks": "(('E', 1), ('F', 1), ('F', 2))",
+   "c": 4,
+   "delta_m6": 6,
+   "ell": 6,
+   "eps": 1,
+   "idx": 201,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 12,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 4, 1), ('E', 1), ('F', 1))",
+   "c": 5,
+   "delta_m6": 8,
+   "ell": 5,
+   "eps": 0,
+   "idx": 202,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 13,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 4, 5), ('E', 1), ('F', 1))",
+   "c": 1,
+   "delta_m6": 4,
+   "ell": 5,
+   "eps": 1,
+   "idx": 203,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 4, 3), ('E', 1), ('F', 1))",
+   "c": 7,
+   "delta_m6": 2,
+   "ell": 5,
+   "eps": 1,
+   "idx": 204,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 4, 7), ('E', 1), ('F', 1))",
+   "c": 3,
+   "delta_m6": 6,
+   "ell": 5,
+   "eps": 0,
+   "idx": 205,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 11,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('E', 3))",
+   "c": 2,
+   "delta_m6": 6,
+   "ell": 4,
+   "eps": 1,
+   "idx": 206,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('F', 3))",
+   "c": 6,
+   "delta_m6": 2,
+   "ell": 4,
+   "eps": 1,
+   "idx": 207,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 3), ('C', 1, 3), ('E', 3))",
+   "c": 6,
+   "delta_m6": 2,
+   "ell": 4,
+   "eps": 1,
+   "idx": 208,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 3), ('C', 1, 3), ('F', 3))",
+   "c": 2,
+   "delta_m6": 6,
+   "ell": 4,
+   "eps": 1,
+   "idx": 209,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 3, 1), ('C', 3, 5), ('F', 1))",
+   "c": 6,
+   "delta_m6": 2,
+   "ell": 4,
+   "eps": 1,
+   "idx": 210,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 3, 3), ('C', 3, 7), ('F', 1))",
+   "c": 2,
+   "delta_m6": 6,
+   "ell": 4,
+   "eps": 1,
+   "idx": 211,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('F', 1), ('E', 3))",
+   "c": 4,
+   "delta_m6": 8,
+   "ell": 4,
+   "eps": 0,
+   "idx": 212,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 12,
+   "tau": 1
+  },
+  {
+   "blocks": "(('F', 1), ('F', 3))",
+   "c": 0,
+   "delta_m6": 4,
+   "ell": 4,
+   "eps": 1,
+   "idx": 213,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('E', 3))",
+   "c": 0,
+   "delta_m6": 4,
+   "ell": 4,
+   "eps": 1,
+   "idx": 214,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('F', 3))",
+   "c": 4,
+   "delta_m6": 0,
+   "ell": 4,
+   "eps": 1,
+   "idx": 215,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 4,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 3, 3), ('C', 3, 7), ('E', 1))",
+   "c": 6,
+   "delta_m6": 2,
+   "ell": 4,
+   "eps": 0,
+   "idx": 216,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 3, 1), ('C', 3, 5), ('E', 1))",
+   "c": 2,
+   "delta_m6": 6,
+   "ell": 4,
+   "eps": 0,
+   "idx": 217,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('E', 1), ('F', 3))",
+   "c": 4,
+   "delta_m6": 8,
+   "ell": 4,
+   "eps": 0,
+   "idx": 218,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 12,
+   "tau": 1
+  },
+  {
+   "blocks": "(('E', 1), ('E', 3))",
+   "c": 0,
+   "delta_m6": 4,
+   "ell": 4,
+   "eps": 1,
+   "idx": 219,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 6, 1))",
+   "c": 3,
+   "delta_m6": 0,
+   "ell": 3,
+   "eps": 1,
+   "idx": 220,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 3,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 6, 5))",
+   "c": 7,
+   "delta_m6": 4,
+   "ell": 3,
+   "eps": 1,
+   "idx": 221,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 6, 7))",
+   "c": 1,
+   "delta_m6": 6,
+   "ell": 3,
+   "eps": 1,
+   "idx": 222,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 6, 3))",
+   "c": 5,
+   "delta_m6": 2,
+   "ell": 3,
+   "eps": 1,
+   "idx": 223,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 5,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 3), ('C', 1, 3), ('C', 6, 5))",
+   "c": 3,
+   "delta_m6": 0,
+   "ell": 3,
+   "eps": 1,
+   "idx": 224,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 3,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 3), ('C', 1, 3), ('C', 6, 1))",
+   "c": 7,
+   "delta_m6": 4,
+   "ell": 3,
+   "eps": 1,
+   "idx": 225,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 3), ('C', 1, 3), ('C', 6, 3))",
+   "c": 1,
+   "delta_m6": 6,
+   "ell": 3,
+   "eps": 1,
+   "idx": 226,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 3), ('C', 1, 3), ('C', 6, 7))",
+   "c": 5,
+   "delta_m6": 2,
+   "ell": 3,
+   "eps": 1,
+   "idx": 227,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 5,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 6, 1), ('F', 1))",
+   "c": 5,
+   "delta_m6": 2,
+   "ell": 3,
+   "eps": 0,
+   "idx": 228,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 5,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 6, 5), ('F', 1))",
+   "c": 1,
+   "delta_m6": 6,
+   "ell": 3,
+   "eps": 1,
+   "idx": 229,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 6, 3), ('F', 1))",
+   "c": 7,
+   "delta_m6": 4,
+   "ell": 3,
+   "eps": 1,
+   "idx": 230,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 6, 7), ('F', 1))",
+   "c": 3,
+   "delta_m6": 8,
+   "ell": 3,
+   "eps": 0,
+   "idx": 231,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 11,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 6, 3))",
+   "c": 3,
+   "delta_m6": 0,
+   "ell": 3,
+   "eps": 1,
+   "idx": 232,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 3,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 6, 7))",
+   "c": 7,
+   "delta_m6": 4,
+   "ell": 3,
+   "eps": 1,
+   "idx": 233,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 6, 1))",
+   "c": 1,
+   "delta_m6": 6,
+   "ell": 3,
+   "eps": 1,
+   "idx": 234,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 1, 3), ('C', 6, 5))",
+   "c": 5,
+   "delta_m6": 2,
+   "ell": 3,
+   "eps": 1,
+   "idx": 235,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 5,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 6, 5), ('E', 1))",
+   "c": 5,
+   "delta_m6": 2,
+   "ell": 3,
+   "eps": 0,
+   "idx": 236,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 5,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 6, 1), ('E', 1))",
+   "c": 1,
+   "delta_m6": 6,
+   "ell": 3,
+   "eps": 1,
+   "idx": 237,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 6, 7), ('E', 1))",
+   "c": 7,
+   "delta_m6": 4,
+   "ell": 3,
+   "eps": 1,
+   "idx": 238,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 6, 3), ('E', 1))",
+   "c": 3,
+   "delta_m6": 8,
+   "ell": 3,
+   "eps": 0,
+   "idx": 239,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 11,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 7, 3))",
+   "c": 0,
+   "delta_m6": 6,
+   "ell": 2,
+   "eps": 1,
+   "idx": 240,
+   "mods": [
+    2,
+    128
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 7, 7))",
+   "c": 0,
+   "delta_m6": 6,
+   "ell": 2,
+   "eps": 1,
+   "idx": 241,
+   "mods": [
+    2,
+    128
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 7, 1))",
+   "c": 2,
+   "delta_m6": 0,
+   "ell": 2,
+   "eps": 1,
+   "idx": 242,
+   "mods": [
+    2,
+    128
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 2,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 1), ('C', 7, 5))",
+   "c": 2,
+   "delta_m6": 0,
+   "ell": 2,
+   "eps": 1,
+   "idx": 243,
+   "mods": [
+    2,
+    128
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 2,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 3), ('C', 7, 1))",
+   "c": 0,
+   "delta_m6": 6,
+   "ell": 2,
+   "eps": 1,
+   "idx": 244,
+   "mods": [
+    2,
+    128
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 3), ('C', 7, 5))",
+   "c": 0,
+   "delta_m6": 6,
+   "ell": 2,
+   "eps": 1,
+   "idx": 245,
+   "mods": [
+    2,
+    128
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 3), ('C', 7, 3))",
+   "c": 6,
+   "delta_m6": 4,
+   "ell": 2,
+   "eps": 1,
+   "idx": 246,
+   "mods": [
+    2,
+    128
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 1, 3), ('C', 7, 7))",
+   "c": 6,
+   "delta_m6": 4,
+   "ell": 2,
+   "eps": 1,
+   "idx": 247,
+   "mods": [
+    2,
+    128
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('E', 2), ('F', 2))",
+   "c": 0,
+   "delta_m6": 4,
+   "ell": 4,
+   "eps": 0,
+   "idx": 248,
+   "mods": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 4, 7), ('E', 2))",
+   "c": 7,
+   "delta_m6": 4,
+   "ell": 3,
+   "eps": 1,
+   "idx": 249,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 4, 3), ('E', 2))",
+   "c": 3,
+   "delta_m6": 8,
+   "ell": 3,
+   "eps": 0,
+   "idx": 250,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 11,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 4, 5), ('E', 2))",
+   "c": 5,
+   "delta_m6": 2,
+   "ell": 3,
+   "eps": 0,
+   "idx": 251,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 5,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 4, 1), ('E', 2))",
+   "c": 1,
+   "delta_m6": 6,
+   "ell": 3,
+   "eps": 1,
+   "idx": 252,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 4, 1), ('F', 2))",
+   "c": 1,
+   "delta_m6": 6,
+   "ell": 3,
+   "eps": 0,
+   "idx": 253,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 9,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 4, 3), ('F', 2))",
+   "c": 3,
+   "delta_m6": 0,
+   "ell": 3,
+   "eps": 1,
+   "idx": 254,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 3,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 4, 7), ('F', 2))",
+   "c": 7,
+   "delta_m6": 4,
+   "ell": 3,
+   "eps": 0,
+   "idx": 255,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 4, 5), ('F', 2))",
+   "c": 5,
+   "delta_m6": 2,
+   "ell": 3,
+   "eps": 1,
+   "idx": 256,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 5,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 6, 7))",
+   "c": 0,
+   "delta_m6": 6,
+   "ell": 2,
+   "eps": 1,
+   "idx": 257,
+   "mods": [
+    4,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 6, 1))",
+   "c": 2,
+   "delta_m6": 0,
+   "ell": 2,
+   "eps": 1,
+   "idx": 258,
+   "mods": [
+    4,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 2,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 6, 5))",
+   "c": 6,
+   "delta_m6": 4,
+   "ell": 2,
+   "eps": 0,
+   "idx": 259,
+   "mods": [
+    4,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 1), ('C', 6, 3))",
+   "c": 4,
+   "delta_m6": 2,
+   "ell": 2,
+   "eps": 0,
+   "idx": 260,
+   "mods": [
+    4,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 4,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 3), ('C', 6, 5))",
+   "c": 0,
+   "delta_m6": 6,
+   "ell": 2,
+   "eps": 1,
+   "idx": 261,
+   "mods": [
+    4,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 3), ('C', 6, 1))",
+   "c": 4,
+   "delta_m6": 2,
+   "ell": 2,
+   "eps": 0,
+   "idx": 262,
+   "mods": [
+    4,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 4,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 3), ('C', 6, 7))",
+   "c": 2,
+   "delta_m6": 8,
+   "ell": 2,
+   "eps": 0,
+   "idx": 263,
+   "mods": [
+    4,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 3), ('C', 6, 3))",
+   "c": 6,
+   "delta_m6": 4,
+   "ell": 2,
+   "eps": 1,
+   "idx": 264,
+   "mods": [
+    4,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 5), ('C', 6, 3))",
+   "c": 0,
+   "delta_m6": 6,
+   "ell": 2,
+   "eps": 1,
+   "idx": 265,
+   "mods": [
+    4,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 5), ('C', 6, 5))",
+   "c": 2,
+   "delta_m6": 0,
+   "ell": 2,
+   "eps": 1,
+   "idx": 266,
+   "mods": [
+    4,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 2,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 5), ('C', 6, 1))",
+   "c": 6,
+   "delta_m6": 4,
+   "ell": 2,
+   "eps": 0,
+   "idx": 267,
+   "mods": [
+    4,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 5), ('C', 6, 7))",
+   "c": 4,
+   "delta_m6": 2,
+   "ell": 2,
+   "eps": 0,
+   "idx": 268,
+   "mods": [
+    4,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 4,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 7), ('C', 6, 1))",
+   "c": 0,
+   "delta_m6": 6,
+   "ell": 2,
+   "eps": 1,
+   "idx": 269,
+   "mods": [
+    4,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 7), ('C', 6, 5))",
+   "c": 4,
+   "delta_m6": 2,
+   "ell": 2,
+   "eps": 0,
+   "idx": 270,
+   "mods": [
+    4,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 4,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 2, 7), ('C', 6, 3))",
+   "c": 2,
+   "delta_m6": 8,
+   "ell": 2,
+   "eps": 0,
+   "idx": 271,
+   "mods": [
+    4,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('C', 2, 7), ('C', 6, 7))",
+   "c": 6,
+   "delta_m6": 4,
+   "ell": 2,
+   "eps": 1,
+   "idx": 272,
+   "mods": [
+    4,
+    64
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 4, 1), ('C', 4, 5))",
+   "c": 6,
+   "delta_m6": 4,
+   "ell": 2,
+   "eps": 0,
+   "idx": 273,
+   "mods": [
+    16,
+    16
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 6,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 4, 3), ('C', 4, 7))",
+   "c": 2,
+   "delta_m6": 8,
+   "ell": 2,
+   "eps": 0,
+   "idx": 274,
+   "mods": [
+    16,
+    16
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 10,
+   "tau": 1
+  },
+  {
+   "blocks": "(('E', 4),)",
+   "c": 0,
+   "delta_m6": 6,
+   "ell": 2,
+   "eps": 1,
+   "idx": 275,
+   "mods": [
+    16,
+    16
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('F', 4),)",
+   "c": 0,
+   "delta_m6": 6,
+   "ell": 2,
+   "eps": 0,
+   "idx": 276,
+   "mods": [
+    16,
+    16
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 1,
+   "s_min": 8,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 8, 1),)",
+   "c": 1,
+   "delta_m6": 0,
+   "ell": 1,
+   "eps": 1,
+   "idx": 277,
+   "mods": [
+    256
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 1,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 8, 3),)",
+   "c": 3,
+   "delta_m6": 2,
+   "ell": 1,
+   "eps": 0,
+   "idx": 278,
+   "mods": [
+    256
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 3,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 8, 5),)",
+   "c": 5,
+   "delta_m6": 4,
+   "ell": 1,
+   "eps": 0,
+   "idx": 279,
+   "mods": [
+    256
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 5,
+   "tau": 0
+  },
+  {
+   "blocks": "(('C', 8, 7),)",
+   "c": 7,
+   "delta_m6": 6,
+   "ell": 1,
+   "eps": 1,
+   "idx": 280,
+   "mods": [
+    256
+   ],
+   "n_decompositions": 1,
+   "n_elements": 256,
+   "q_s": 0,
+   "s_min": 7,
+   "tau": 0
+  }
+ ],
+ "collapse_info": [
+  {
+   "bucket_size": 32,
+   "mods": [
+    2,
+    2,
+    2,
+    4,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.27
+  },
+  {
+   "bucket_size": 32,
+   "mods": [
+    2,
+    2,
+    2,
+    4,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.27
+  },
+  {
+   "bucket_size": 32,
+   "mods": [
+    2,
+    2,
+    2,
+    4,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.27
+  },
+  {
+   "bucket_size": 32,
+   "mods": [
+    2,
+    2,
+    2,
+    4,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.26
+  },
+  {
+   "bucket_size": 28,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.27
+  },
+  {
+   "bucket_size": 28,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.27
+  },
+  {
+   "bucket_size": 27,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.24
+  },
+  {
+   "bucket_size": 27,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.25
+  },
+  {
+   "bucket_size": 26,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 1.49
+  },
+  {
+   "bucket_size": 26,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 1.47
+  },
+  {
+   "bucket_size": 26,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 1.48
+  },
+  {
+   "bucket_size": 26,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 1.48
+  },
+  {
+   "bucket_size": 21,
+   "mods": [
+    2,
+    2,
+    4,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.2
+  },
+  {
+   "bucket_size": 21,
+   "mods": [
+    2,
+    2,
+    4,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.2
+  },
+  {
+   "bucket_size": 21,
+   "mods": [
+    2,
+    2,
+    4,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.2
+  },
+  {
+   "bucket_size": 21,
+   "mods": [
+    2,
+    2,
+    4,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.2
+  },
+  {
+   "bucket_size": 20,
+   "mods": [
+    2,
+    4,
+    4,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.13
+  },
+  {
+   "bucket_size": 20,
+   "mods": [
+    2,
+    4,
+    4,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.14
+  },
+  {
+   "bucket_size": 20,
+   "mods": [
+    2,
+    4,
+    4,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.14
+  },
+  {
+   "bucket_size": 20,
+   "mods": [
+    2,
+    4,
+    4,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.13
+  },
+  {
+   "bucket_size": 13,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "n_classes": 1,
+   "seconds": 55.68
+  },
+  {
+   "bucket_size": 13,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "n_classes": 1,
+   "seconds": 67.47
+  },
+  {
+   "bucket_size": 12,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "n_classes": 1,
+   "seconds": 6.71
+  },
+  {
+   "bucket_size": 12,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "n_classes": 1,
+   "seconds": 48.46
+  },
+  {
+   "bucket_size": 10,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.3
+  },
+  {
+   "bucket_size": 10,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.3
+  },
+  {
+   "bucket_size": 10,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.3
+  },
+  {
+   "bucket_size": 10,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.3
+  },
+  {
+   "bucket_size": 10,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 1.17
+  },
+  {
+   "bucket_size": 10,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 1.16
+  },
+  {
+   "bucket_size": 10,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.92
+  },
+  {
+   "bucket_size": 10,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.93
+  },
+  {
+   "bucket_size": 8,
+   "mods": [
+    2,
+    2,
+    4,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.08
+  },
+  {
+   "bucket_size": 8,
+   "mods": [
+    2,
+    2,
+    4,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.08
+  },
+  {
+   "bucket_size": 8,
+   "mods": [
+    2,
+    2,
+    4,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.08
+  },
+  {
+   "bucket_size": 8,
+   "mods": [
+    2,
+    2,
+    4,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.08
+  },
+  {
+   "bucket_size": 8,
+   "mods": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.05
+  },
+  {
+   "bucket_size": 7,
+   "mods": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.05
+  },
+  {
+   "bucket_size": 7,
+   "mods": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.05
+  },
+  {
+   "bucket_size": 7,
+   "mods": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.05
+  },
+  {
+   "bucket_size": 7,
+   "mods": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.05
+  },
+  {
+   "bucket_size": 7,
+   "mods": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.05
+  },
+  {
+   "bucket_size": 6,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.28
+  },
+  {
+   "bucket_size": 6,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.4
+  },
+  {
+   "bucket_size": 6,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.39
+  },
+  {
+   "bucket_size": 6,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.05
+  },
+  {
+   "bucket_size": 6,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.05
+  },
+  {
+   "bucket_size": 6,
+   "mods": [
+    2,
+    2,
+    4,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.05
+  },
+  {
+   "bucket_size": 6,
+   "mods": [
+    2,
+    2,
+    4,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.05
+  },
+  {
+   "bucket_size": 6,
+   "mods": [
+    2,
+    2,
+    4,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.04
+  },
+  {
+   "bucket_size": 6,
+   "mods": [
+    2,
+    2,
+    4,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.04
+  },
+  {
+   "bucket_size": 6,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.03
+  },
+  {
+   "bucket_size": 6,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.03
+  },
+  {
+   "bucket_size": 6,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.03
+  },
+  {
+   "bucket_size": 6,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.03
+  },
+  {
+   "bucket_size": 6,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.03
+  },
+  {
+   "bucket_size": 6,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.03
+  },
+  {
+   "bucket_size": 6,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.03
+  },
+  {
+   "bucket_size": 6,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.03
+  },
+  {
+   "bucket_size": 6,
+   "mods": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.04
+  },
+  {
+   "bucket_size": 6,
+   "mods": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.04
+  },
+  {
+   "bucket_size": 5,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.04
+  },
+  {
+   "bucket_size": 5,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.04
+  },
+  {
+   "bucket_size": 5,
+   "mods": [
+    4,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 5,
+   "mods": [
+    4,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 5,
+   "mods": [
+    4,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 5,
+   "mods": [
+    4,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 5,
+   "mods": [
+    4,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 5,
+   "mods": [
+    4,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 5,
+   "mods": [
+    4,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 5,
+   "mods": [
+    4,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.04
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.04
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.04
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.04
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.12
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.03
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.03
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    2,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    4,
+    4,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.04
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    4,
+    4,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.04
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    4,
+    4,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.04
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    4,
+    4,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.04
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    8,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    8,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    8,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    8,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    8,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    8,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    8,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    2,
+    8,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 4,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 3,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "n_classes": 1,
+   "seconds": 0.04
+  },
+  {
+   "bucket_size": 3,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 3,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 3,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 3,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 3,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 3,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 3,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 3,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 3,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 3,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 3,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 3,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 3,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 3,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 3,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 3,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 3,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 3,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 3,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 3,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 3,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 3,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 3,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 3,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 3,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 3,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "n_classes": 1,
+   "seconds": 0.02
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    2,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    2,
+    4,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    4,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    4,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    4,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    4,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.01
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    8,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    8,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    8,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    8,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    8,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    8,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    8,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    8,
+    32
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    16,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    16,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    16,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 2,
+   "mods": [
+    16,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    2,
+    2,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    8,
+    8
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    2,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    128
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    128
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    128
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    128
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    128
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    128
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    128
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    2,
+    128
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    4,
+    4,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    4,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    4,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    4,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    4,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    4,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    4,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    4,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    4,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    4,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    4,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    4,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    4,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    4,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    4,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    4,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    4,
+    64
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    16,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    16,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    16,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    16,
+    16
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    256
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    256
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    256
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  },
+  {
+   "bucket_size": 1,
+   "mods": [
+    256
+   ],
+   "n_classes": 1,
+   "seconds": 0.0
+  }
+ ],
+ "ell8_eps": {
+  "0": 1,
+  "1": 5
+ },
+ "gauss_mismatches": 0,
+ "group_types": {
+  "16x16": 8,
+  "256": 4,
+  "2x128": 8,
+  "2x2x2x2x16": 24,
+  "2x2x2x2x2x2x2x2": 6,
+  "2x2x2x2x2x2x4": 8,
+  "2x2x2x2x2x8": 8,
+  "2x2x2x2x4x4": 18,
+  "2x2x2x32": 16,
+  "2x2x2x4x8": 4,
+  "2x2x4x16": 16,
+  "2x2x4x4x4": 12,
+  "2x2x64": 20,
+  "2x2x8x8": 31,
+  "2x4x32": 16,
+  "2x4x4x8": 8,
+  "2x8x16": 8,
+  "4x4x16": 20,
+  "4x4x4x4": 10,
+  "4x64": 16,
+  "4x8x8": 12,
+  "8x32": 8
+ },
+ "inconsistencies": 0,
+ "n_boundary_failures": 21,
+ "n_buckets": 281,
+ "n_classes": 281,
+ "n_group_types": 22,
+ "n_multisets": 1309,
+ "order": 256,
+ "searches": 1028,
+ "tau_distribution": {
+  "0": 178,
+  "1": 103
+ }
+}

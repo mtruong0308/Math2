@@ -1,0 +1,114 @@
+
+==============================================================================
+(A) Zeta regularisation, Casimir energy and thermal free energy (full circle)
+==============================================================================
+  zeta(-1), zeta(-3), zeta(-5) from exponential cutoff (no zeta library):
+    zeta(-1) = -0.08333333333333333333333333   exact -0.08333333333333333333333333   diff 9.04e-32
+    zeta(-3) = 0.008333333333333333333333333   exact 0.008333333333333333333333333   diff 1.64e-31
+    zeta(-5) = -0.003968253968253968253968254   exact -0.003968253968253968253968254   diff 4.58e-31
+
+  Casimir coefficient C_D = -Gamma(D/2) zeta(D)/pi^{D/2}  (E/V_p = C_D/L^{D-1})
+    D=2: C_D = -0.523598775598298873077107230547   (p=D-1=1)
+    D=4: C_D = -0.109662271123215095764827677776   (p=D-1=3)
+    D=6: C_D = -0.0656217495879361273555054287134   (p=D-1=5)
+    D=8: C_D = -0.0618470419263507538009144969452   (p=D-1=7)
+    closed forms: C_2=-pi/6 = -0.523598775598298873077107230547 ;  C_4=-pi^2/90 = -0.109662271123215095764827677776
+                  C_6 = -2 pi^3/945 = -0.0656217495879361273555054287134  (single circle)
+    1D direct: (2pi/L)*zeta(-1) = -0.523598775598298873077107230547  vs C_2 = -0.523598775598298873077107230547
+    thermal 1D (beta=1): (2pi)*zeta(-1) = -0.523598775598298873077107230547  vs C_2 = -0.523598775598298873077107230547
+
+==============================================================================
+(B) Prime-restricted spectral zeta and heat trace
+==============================================================================
+  spectral zeta Z_p(s) = sum_{|n| prime} (n^2/R^2)^{-s} = 2 R^{2s} P(2s)
+    s=1.0: 2P(2s) = 0.9044948400821309970130867   partial sum (p<=2e5) = 0.904494079744104
+    s=1.5: 2P(2s) = 0.3495252785988870728462266   partial sum (p<=2e5) = 0.349525278596919
+    s=2.0: 2P(2s) = 0.1539862795284936898852386   partial sum (p<=2e5) = 0.153986279528494
+
+  winding-restricted contrast: sum_{|w| prime} |w L|^{-D} = 2 P(D)/L^D, so the winding Casimir
+  energy is multiplied by P(D)/zeta(D):
+    D=2: P(D)=0.45224742004106549851  P(D)/zeta(D)=0.27493346338652558892
+    D=4: P(D)=0.076993139764246844943  P(D)/zeta(D)=0.071136918589697007185
+    D=6: P(D)=0.017070086850636512954  P(D)/zeta(D)=0.016779086120014688003
+
+  Mellin coefficients of (5.5): (-1)^k Gamma^{(k)}(1/2)/Gamma(1/2)
+    k=0: 1.0
+    k=1: 1.96351002602
+    k=2: 8.79017382283
+    k=3: 53.4674582702
+    k=4: 431.656821596
+    k=5: 4327.06526362
+    k=6: 51972.4001085
+
+  P(-1) would be needed for E = (1/2) R^{-1} P(-1) (1D): P has a natural boundary at Re s=0,
+  so P(-1) does not exist by analytic continuation.  Partial sums of sum_{p<=X} p:
+    X=    1000: sum_p p =           76127,  X^2/(2 log X) =         72382.4,  ratio = 1.0517
+    X=   10000: sum_p p =         5736396,  X^2/(2 log X) =       5428681.0,  ratio = 1.0567
+    X=  100000: sum_p p =       454396537,  X^2/(2 log X) =     434294481.9,  ratio = 1.0463
+    X= 1000000: sum_p p =     37550402023,  X^2/(2 log X) =   36191206825.3,  ratio = 1.0376
+
+  Prime heat trace Theta_p(t) = 2 sum_p e^{-t p^2}  vs  2 sqrt(pi)/(sqrt(t) L) [1 + c1/L + ...],
+  L = log(1/t), c1 = -psi(1/2) = gamma + 2 log 2 = 1.9635100260214234794
+    t=0.001: Theta_p=18.6862085035  lead=16.2281117093  ratio=1.151471523  L(ratio-1)=1.0463282  (pmax=292)
+    t=0.0001: Theta_p=45.7298064408  lead=38.4883463438  ratio=1.188146823  L(ratio-1)=1.7328963  (pmax=904)
+    t=1.0e-5: Theta_p=114.972187828  lead=97.3686702559  ratio=1.18079242  L(ratio-1)=2.0814497  (pmax=2838)
+    t=1.0e-6: Theta_p=299.28985459  lead=256.588975625  ratio=1.166417434  L(ratio-1)=2.2991418  (pmax=8954)
+    t=1.0e-7: Theta_p=798.50849957  lead=695.490501828  ratio=1.148122796  L(ratio-1)=2.3874574  (pmax=28294)
+    t=1.0e-8: Theta_p=2177.14182172  lead=1924.41731719  ratio=1.131325208  L(ratio-1)=2.4190997  (pmax=89452)
+    t=1.0e-9: Theta_p=6040.8420984  lead=5409.37056977  ratio=1.1167366  L(ratio-1)=2.4191636  (pmax=282852)
+    further L (t = e^{-L}) with the same sieve:
+    L= 16.0: Theta_p=758.888600951  lead=660.45130794  ratio=1.149045496  L(ratio-1)=2.3847279  (pmax=28280)
+    L= 18.0: Theta_p=1810.0116361  lead=1595.8158124  ratio=1.1342234  L(ratio-1)=2.4160212  (pmax=76873)
+    L= 20.0: Theta_p=4376.81544146  lead=3904.08941198  ratio=1.121084837  L(ratio-1)=2.4216967  (pmax=208962)
+    L= 22.0: Theta_p=10704.8451981  lead=9647.65027752  ratio=1.10958056  L(ratio-1)=2.4107723  (pmax=568016)
+    L= 24.0: Theta_p=26434.4728905  lead=24039.613067  ratio=1.099621396  L(ratio-1)=2.3909135  (pmax=1544028)
+
+==============================================================================
+(C) Modularity / T-duality
+==============================================================================
+  KK tower partition function Z_tower(beta) = prod_{k>=1} (1 - e^{-beta k/R})^{-2}
+  identity: Z_tower = e^{-beta/(12R)} / eta(i beta/(2 pi R))^2
+    beta/R=0.7: product=11.5527820244894892  eta-form=(11.5527820244894892 + 0.0j)  rel.diff=1.19e-100
+    beta/R=1.3: product=2.33222246332675493  eta-form=(2.33222246332675493 + 0.0j)  rel.diff=1.23e-101
+    beta/R=2.1: product=1.34401871278301378  eta-form=(1.34401871278301378 + 0.0j)  rel.diff=6.38e-101
+
+  modular identity eta(-1/tau) = sqrt(-i tau) eta(tau), tau = i beta/(2 pi R):
+    beta/R=0.7: |lhs-rhs| = 8.93e-103
+    beta/R=1.3: |lhs-rhs| = 0.0
+
+  exact transformed product: Z_tower = (beta/(2 pi R)) exp(pi^2 R/(3 beta) - beta/(12 R)) prod_k (1-e^{-4 pi^2 k R/beta})^{-2}
+    beta/R=0.3: direct=2695.60309593656  transformed=2695.60309593656  rel.diff=2.71e-100
+    beta/R=0.5: direct=54.984171546919  transformed=54.984171546919  rel.diff=6.65e-101
+    beta/R=0.8: direct=7.27648475836146  transformed=7.27648475836146  rel.diff=7.85e-102
+
+  high-T expansion (3.7): log Z - [pi^2 R/(3 beta) - beta/(12 R) + log(beta/(2 pi R))]
+    beta/R=0.1: remainder = 0.0  (expected O(e^{-4 pi^2 R/beta}))
+    beta/R=0.2: remainder = 3.7561e-86  (expected O(e^{-4 pi^2 R/beta}))
+    beta/R=0.3: remainder = 1.4131e-57  (expected O(e^{-4 pi^2 R/beta}))
+
+  T-duality of the 5D spectrum with momentum n and winding w:
+    m^2(n,w) = n^2/R^2 + w^2 R^2/alpha'^2   invariant under R -> alpha'/R, (n,w)->(w,n)
+    (n,w)=(1,0): m^2=0.346020761245675  T-dual=0.346020761245675  diff=3.57e-102
+    (n,w)=(0,1): m^2=4.515625  T-dual=4.515625  diff=0.0
+    (n,w)=(2,3): m^2=42.0247080449827  T-dual=42.0247080449827  diff=0.0
+    (n,w)=(5,-1): m^2=13.1661440311419  T-dual=13.1661440311419  diff=0.0
+
+  SL(2,Z) on the 2-torus: gamma -> M^T gamma M, n -> M^T n leaves n^T gamma^{-1} n invariant
+    M=[[1, 1], [0, 1]] det=1: metric modular err=2.86e-101, max spectrum err=1.37e-99
+    M=[[1, 0], [1, 1]] det=1: metric modular err=1.43e-101, max spectrum err=1.14e-100
+    M=[[2, 1], [1, 1]] det=1: metric modular err=5.71e-101, max spectrum err=2.74e-99
+    M=[[0, -1], [1, 0]] det=1: metric modular err=7.14e-102, max spectrum err=0.00e+00
+    metric direction (1,0): (1/4)Tr(g^-1 dg)^2 = 0.347222222222  vs (dt1^2+dt2^2)/(2 tau2^2) = 0.347222222222
+    metric direction (0,1): (1/4)Tr(g^-1 dg)^2 = 0.347222222222  vs (dt1^2+dt2^2)/(2 tau2^2) = 0.347222222222
+    metric direction (1,1): (1/4)Tr(g^-1 dg)^2 = 0.694444444444  vs (dt1^2+dt2^2)/(2 tau2^2) = 0.694444444444
+
+==============================================================================
+(D) Poisson/Epstein two-circle checks and thermal/spatial symmetry
+==============================================================================
+  Poisson identity (n=1,2): max relative error
+    L=['1.3']: ['0.0', '0.0', '0.0']
+    L=['1.3', '0.7']: ['0.0', '1.43e-101', '0.0']
+  Epstein at beta=L=1: box sum (N=200) = 6.02674809038151, 4 zeta(2) Catalan = 6.02681203969194012354626
+    theta integral: int_0^1 + int_1^inf = 6.02681203969194012354626   (exact 6.02681203969194012354626)
+
+  (values of kk-sum.md reproduced: E/A = -pi^2/(90 L^3) at L=1: -0.10966227112321509576 )

@@ -1,0 +1,337 @@
+{
+ "E1_C3": {
+  "C3_1": {
+   "N": 8,
+   "blocks": "(('C', 3, 1),)",
+   "c": 1,
+   "delta_m6": 0,
+   "ell": 1,
+   "eps": 1,
+   "exact_gauss_c": 1,
+   "q_s": 0,
+   "s_min": 1,
+   "s_min2": 1,
+   "tau": 0
+  },
+  "C3_5": {
+   "N": 8,
+   "blocks": "(('C', 3, 5),)",
+   "c": 1,
+   "delta_m6": 8,
+   "ell": 1,
+   "eps": 0,
+   "exact_gauss_c": 1,
+   "q_s": 1,
+   "s_min": 9,
+   "s_min2": 9,
+   "tau": 1
+  }
+ },
+ "E1_odd_family": [
+  {
+   "C_r_1": {
+    "N": 8,
+    "blocks": "(('C', 3, 1),)",
+    "c": 1,
+    "delta_m6": 0,
+    "ell": 1,
+    "eps": 1,
+    "exact_gauss_c": 1,
+    "q_s": 0,
+    "s_min": 1,
+    "s_min2": 1,
+    "tau": 0
+   },
+   "C_r_5": {
+    "N": 8,
+    "blocks": "(('C', 3, 5),)",
+    "c": 1,
+    "delta_m6": 8,
+    "ell": 1,
+    "eps": 0,
+    "exact_gauss_c": 1,
+    "q_s": 1,
+    "s_min": 9,
+    "s_min2": 9,
+    "tau": 1
+   },
+   "r": 3
+  },
+  {
+   "C_r_1": {
+    "N": 32,
+    "blocks": "(('C', 5, 1),)",
+    "c": 1,
+    "delta_m6": 0,
+    "ell": 1,
+    "eps": 1,
+    "exact_gauss_c": 1,
+    "q_s": 0,
+    "s_min": 1,
+    "s_min2": 1,
+    "tau": 0
+   },
+   "C_r_5": {
+    "N": 32,
+    "blocks": "(('C', 5, 5),)",
+    "c": 1,
+    "delta_m6": 8,
+    "ell": 1,
+    "eps": 0,
+    "exact_gauss_c": 1,
+    "q_s": 1,
+    "s_min": 9,
+    "s_min2": 9,
+    "tau": 1
+   },
+   "r": 5
+  },
+  {
+   "C_r_1": {
+    "N": 128,
+    "blocks": "(('C', 7, 1),)",
+    "c": 1,
+    "delta_m6": 0,
+    "ell": 1,
+    "eps": 1,
+    "exact_gauss_c": 1,
+    "q_s": 0,
+    "s_min": 1,
+    "s_min2": 1,
+    "tau": 0
+   },
+   "C_r_5": {
+    "N": 128,
+    "blocks": "(('C', 7, 5),)",
+    "c": 1,
+    "delta_m6": 8,
+    "ell": 1,
+    "eps": 0,
+    "exact_gauss_c": 1,
+    "q_s": 1,
+    "s_min": 9,
+    "s_min2": 9,
+    "tau": 1
+   },
+   "r": 7
+  }
+ ],
+ "E1b_witt_equiv": {
+  "lagrangian_C3_1_plus_C3_3": {
+   "lagrangian": true,
+   "ok_q": true,
+   "size": 8,
+   "sqrt_order": 8.0
+  },
+  "neg_C3_3_isometric_C3_5": true
+ },
+ "E2_metabolic_smin8": {
+  "E1": {
+   "N": 4,
+   "blocks": "(('E', 1),)",
+   "c": 0,
+   "delta_m6": 6,
+   "ell": 2,
+   "eps": 1,
+   "exact_gauss_c": 0,
+   "q_s": 1,
+   "s_min": 8,
+   "s_min2": 8,
+   "tau": 0
+  },
+  "O321": {
+   "N": 9,
+   "blocks": "(('U', 3, 2, 1),)",
+   "c": 0,
+   "delta_m6": 7,
+   "ell": 1,
+   "eps": 0,
+   "exact_gauss_c": 0,
+   "q_s": 1,
+   "s_min": 8,
+   "s_min2": 8,
+   "tau": 0
+  },
+  "lag_E1": {
+   "lagrangian": true,
+   "ok_q": true,
+   "size": 2,
+   "sqrt_order": 2.0
+  },
+  "lag_O321": {
+   "lagrangian": true,
+   "ok_q": true,
+   "size": 3,
+   "sqrt_order": 3.0
+  }
+ },
+ "E3_E1_five": {
+  "E": {
+   "N": 1024,
+   "blocks": "(('E', 1), ('E', 1), ('E', 1), ('E', 1), ('E', 1))",
+   "c": 0,
+   "delta_m6": 6,
+   "ell": 10,
+   "eps": 1,
+   "exact_gauss_c": 0,
+   "q_s": 2,
+   "s_min": 16,
+   "s_min2": 16,
+   "tau": 1
+  },
+  "lag": {
+   "lagrangian": true,
+   "ok_q": true,
+   "size": 32,
+   "sqrt_order": 32.0
+  }
+ },
+ "E4_C1_vs_C1_9": {
+  "C1": {
+   "N": 2,
+   "blocks": "(('C', 1, 1),)",
+   "c": 1,
+   "delta_m6": 0,
+   "ell": 1,
+   "eps": 1,
+   "exact_gauss_c": 1,
+   "q_s": 0,
+   "s_min": 1,
+   "s_min2": 1,
+   "tau": 0
+  },
+  "C1_9": {
+   "N": 512,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1))",
+   "c": 1,
+   "delta_m6": 0,
+   "ell": 9,
+   "eps": 1,
+   "exact_gauss_c": 1,
+   "q_s": 1,
+   "s_min": 9,
+   "s_min2": 9,
+   "tau": 1
+  }
+ },
+ "E5_boundary_ell8_c0": {
+  "eps0": {
+   "N": 1024,
+   "blocks": "(('E', 1), ('E', 1), ('E', 1), ('F', 2))",
+   "c": 0,
+   "delta_m6": 8,
+   "ell": 8,
+   "eps": 0,
+   "exact_gauss_c": 0,
+   "q_s": 2,
+   "s_min": 16,
+   "s_min2": 16,
+   "tau": 1
+  },
+  "eps1": {
+   "N": 256,
+   "blocks": "(('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1))",
+   "c": 0,
+   "delta_m6": 0,
+   "ell": 8,
+   "eps": 1,
+   "exact_gauss_c": 0,
+   "q_s": 1,
+   "s_min": 8,
+   "s_min2": 8,
+   "tau": 0
+  }
+ },
+ "E6_E1_vs_E2": {
+  "E1": {
+   "N": 4,
+   "blocks": "(('E', 1),)",
+   "c": 0,
+   "delta_m6": 6,
+   "ell": 2,
+   "eps": 1,
+   "exact_gauss_c": 0,
+   "q_s": 1,
+   "s_min": 8,
+   "s_min2": 8,
+   "tau": 0
+  },
+  "E2": {
+   "N": 16,
+   "blocks": "(('E', 2),)",
+   "c": 0,
+   "delta_m6": 6,
+   "ell": 2,
+   "eps": 1,
+   "exact_gauss_c": 0,
+   "q_s": 1,
+   "s_min": 8,
+   "s_min2": 8,
+   "tau": 0
+  }
+ },
+ "E7_p3_pair": {
+  "A": {
+   "N": 729,
+   "blocks": "(('U', 3, 1, 1), ('U', 3, 2, 1), ('U', 3, 3, 2))",
+   "c": 0,
+   "delta_m6": 5,
+   "ell": 3,
+   "eps": 1,
+   "exact_gauss_c": 0,
+   "q_s": 1,
+   "s_min": 8,
+   "s_min2": 8,
+   "tau": 0
+  },
+  "B": {
+   "N": 729,
+   "blocks": "(('U', 3, 1, 2), ('U', 3, 2, 1), ('U', 3, 3, 1))",
+   "c": 0,
+   "delta_m6": 5,
+   "ell": 3,
+   "eps": 1,
+   "exact_gauss_c": 0,
+   "q_s": 1,
+   "s_min": 8,
+   "s_min2": 8,
+   "tau": 0
+  },
+  "group_type": [
+   3,
+   9,
+   27
+  ],
+  "nonisometric": true,
+  "same_det": true
+ },
+ "E8_E1_vs_F1": {
+  "E1": {
+   "N": 4,
+   "blocks": "(('E', 1),)",
+   "c": 0,
+   "delta_m6": 6,
+   "ell": 2,
+   "eps": 1,
+   "exact_gauss_c": 0,
+   "q_s": 1,
+   "s_min": 8,
+   "s_min2": 8,
+   "tau": 0
+  },
+  "F1": {
+   "N": 4,
+   "blocks": "(('F', 1),)",
+   "c": 4,
+   "delta_m6": 2,
+   "ell": 2,
+   "eps": 0,
+   "exact_gauss_c": 4,
+   "q_s": 0,
+   "s_min": 4,
+   "s_min2": 4,
+   "tau": 0
+  },
+  "same_polar": true
+ }
+}

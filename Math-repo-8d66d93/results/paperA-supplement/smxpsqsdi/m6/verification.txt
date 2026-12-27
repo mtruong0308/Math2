@@ -1,0 +1,41 @@
+== Hermitian blocks over Z_2[i] ==
+<2^0>                    |A|=     4 c=2
+<3*2^0>                  |A|=     4 c=6
+2^0 H_hyp                |A|=    16 c=0
+2^0 H_odd0               |A|=    64 c=0
+2^0 H_odd1               |A|=    64 c=4
+<2^1>                    |A|=    16 c=2
+<3*2^1>                  |A|=    16 c=6
+2^1 H_hyp                |A|=   256 c=0
+2^1 H_odd0               |A|=  1024 c=0
+2^1 H_odd1               |A|=  1024 c=4
+<2^2>                    |A|=    64 c=2
+<3*2^2>                  |A|=    64 c=6
+2^2 H_hyp                |A|=  4096 c=0
+2^2 H_odd0               |A|= 16384 c=0
+2^2 H_odd1               |A|= 16384 c=4
+
+== Odd blocks are E/F pairs ==
+k=0: H_odd0 = E_2 + E_1 ; H_odd1 = F_2 + F_1 : OK
+k=1: H_odd0 = E_3 + E_2 ; H_odd1 = F_3 + F_2 : OK
+k=2: H_odd0 = E_4 + E_3 ; H_odd1 = F_4 + F_3 : OK
+
+== Requested small finite forms: Brown c ==
+C_1(1)                   |A|=     2 c=1
+C_1(3)                   |A|=     2 c=7
+C_2(3)                   |A|=     4 c=3
+E_1                      |A|=     4 c=0
+F_1                      |A|=     4 c=4
+C_1(1)^2                 |A|=     4 c=2
+C_1(3)^2                 |A|=     4 c=6
+E_1^2                    |A|=    16 c=0
+F_2+F_1                  |A|=    64 c=4
+aniso (Z/3)^2            |A|=     9 c=4
+order-12                 |A|=    12 c=0
+
+== Literal h-dual example H=[2] ==
+q values on R/2R: {(0, 0): Fraction(0, 1), (0, 1): Fraction(1, 2), (1, 0): Fraction(1, 2), (1, 1): Fraction(0, 1)}
+polar identically zero: True ; Gauss sum: 2.4492935982947064e-16
+
+== Z/4 enhanced rank one ==
+Q(x)=3x^2 mod 8, x in Z/4 -> q values [Fraction(0, 1), Fraction(3, 8), Fraction(1, 2), Fraction(3, 8)] c= 3

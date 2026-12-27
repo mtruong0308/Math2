@@ -1,0 +1,11 @@
+Direction D7 (fractional SUSY/spin-statistics): exact model and no-gos.
+
+On S^1: D_s=sgn(D)|D|^s, H_s=D_s^2=|D|^{2s}, R reflection. Q1=D_s, Q2=iRD_s obey N=2: {Qa,Qb}=2δabH_s, {Qa,R}=0; Q=(1−R)D_s/√2 is nilpotent. Spectrum {0}∪{n^{2s} mult2}; Tr(R e^{-βH_s})=1 all β,s; index 1; Z_s=1+2Σe^{-βn^{2s}}; zeta det (2π)^{2s}; Mellin high-T expansion.
+
+Odd f(−x)=−f(x): D_s+M_f keeps N=2, supertrace 1, index 1 for all s (homotopy/parity pairing). s=1 is pure gauge D+f=e^{iφ}D e^{-iφ}, zero mode e^{iφ}; s≠1 not isospectral: E_1=1+a^2(2^s−2)/(2(2^s−1))+O(a^4) for a sin x.
+
+Finite odd cycle N=2M+1: Q^2=L_N^s, index 1; even N obstructed at simple R-even k=N/2. D_s differential iff s odd positive integer; H_s iff s integer; local translation-invariant odd square root of (−Δ)^m iff m odd. Scalar (−Δ)^s preserves spin and S_N exchange ±1; anyonic phase needs a twisted flat U(1) bundle, not fractional s.
+
+Non-duplication: repo Part I has d^(s), Leibniz no-go, form-degree supertrace χ(S^1)=0 (our D_s is its Hodge scalar block; reflection grading gives 1); Part V has cycle spectrum/det'((L_N)^s)=N^{2s}. New: reflection-graded N=2 model, index rigidity, a^2 shift, odd-cycle graded square root/even obstruction, local-square-root classification, spin/statistics.
+
+Files: report.md, report.pdf, verify.py (143 checks pass), verification_output.txt.
