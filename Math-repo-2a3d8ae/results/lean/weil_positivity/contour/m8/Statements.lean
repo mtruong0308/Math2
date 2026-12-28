@@ -1,0 +1,9 @@
+import CritLineFix
+import RefuteCritLine
+open WeilCritLine
+#check @WeilCritLine.critLinePV
+#check @WeilCritLine.tendsto_two_mul_critLinePV
+#check @WeilCritLine.ContourShiftStripPV
+#check @WeilCritLine.explicitFormula31_of_hypotheses'
+#check @WeilCritLine.not_integrable_critLine_of_zero
+#check @WeilCritLine.digamma_re_bound

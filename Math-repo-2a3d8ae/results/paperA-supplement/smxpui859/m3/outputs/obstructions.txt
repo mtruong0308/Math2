@@ -1,0 +1,24 @@
+Q2 obstructions: exact verification
+============================================================
+[1] anti-isometry sign: sigma_k(-q)=-sigma_k(q), infinity fixed; checked on 102 classes |A|<=32 (20 real).
+[2] F_2: q=(x^2+xy+y^2)/4 on (Z/4)^2; sigma_0..4=[0, 4, 0, 0, 0]; anti-isometry=((1, 1), (2, 3)); anti-involution=((1, 2), (2, 3))
+    Minimality: among all 2-primary metric groups of order <16, no real class has finite sigma_k=4 (k>=1).
+    F_2 has Lagrangian K=2A (order 4), condensing to 0: sigma_1(F_2)=4 vs sigma_1(0)=0 (finite mismatch).
+    Minimality: among 2-primary groups of order <16, no Lagrangian condensation has a finite nonzero sigma_k.
+[3a] Condensation order 4: A=C_1(1)+C_1(3), K=< (1,1)> Lagrangian, Q=0.
+     sigma_0..3(A)=[0, None, 0, 0], sigma_0..3(0)=[0, 0, 0, 0]; at k=1: infinity vs 0.
+[3b] Condensation order 8: A=C_3(1) on Z/8, K=<4> isotropic, Q has 2 elements with q-values [Fraction(0, 1), Fraction(1, 4)] = C_1(1).
+     sigma_0..4(A)=[1, 1, 1, None, 0], sigma_0..4(Q)=[1, None, 0, 0, 0]; at k=2 both finite: 1 vs 0 mod 8.
+[3c] Condensation order 16: E_2, K=< (2,2)> isotropic; Q has 4 elements, q-values [Fraction(0, 1), Fraction(3, 4), Fraction(1, 4), Fraction(0, 1)], sigma_0..4(Q)=[0, None, 0, 0, 0].
+     sigma_0..4(E_2)=[0, 0, 0, 0, 0].
+[4a] Odd additivity: x=O(3,1,1), y=O(3,1,2); sigma_0..4(x)=[2, 6, 2, 6, 2], sigma_0..4(y)=[6, 2, 6, 2, 6].
+     x+x isometric y+y (explicit images ((1, 1), (1, 2))); at k=1: 6 vs 2 mod 8.
+[4b] 2-primary additivity: C_3(1), C_3(5) on (Z/8); sigma_0..4 = [1, 1, 1, None, 0] vs [1, 5, 1, None, 0].
+     2C_3(1) isometric 2C_3(5) (explicit images ((2, 3), (3, 6))); at k=1: 1 vs 5 mod 8.
+[5] Order-12 A=Z_2^2 x Z_3, q=(x^2+y^2)/4+2z^2/3: sigma_0..8=[0, None, 6, 2, 6, 2, 6, 2, 6]
+    trivial class sigma_0..8=[0, 0, 0, 0, 0, 0, 0, 0, 0]
+    |tau_{2^k}|^2: k=0:12, k=1:0, k=2:48, k=3:48, k=4:48
+[6] Lattice checks: A2 disc form c=2 (sigma_0..5=[2, 6, 2, 6, 2, 6]); E6 disc form c=6 (sigma_0..5=[6, 2, 6, 2, 6, 2]).
+    For order-12: k=2 quotient form has c=6 -> E6 (rank 6); k=3 quotient form has c=2 -> A2 (rank 2).
+[7] Global non-completeness: O(3,2,1) and O(3,2,2) on Z/9 are non-isometric (both metabolic),
+    group type Z/9, and both have sigma_k=0 for all k=0..8: [0, 0, 0, 0, 0, 0, 0, 0, 0].

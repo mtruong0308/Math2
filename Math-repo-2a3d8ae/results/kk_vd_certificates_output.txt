@@ -1,0 +1,137 @@
+==============================================================================
+C1. Validation of the vectorised evaluator P_vec  against  P(s)=sum_k mu(k)/k log zeta(ks)
+==============================================================================
+   sigma=1.1:  max |P_vec - P_mobius| over 6 sample points = 4.68e-11
+   sigma=1.5:  max |P_vec - P_mobius| over 6 sample points = 1.15e-13
+   sigma=2.0:  max |P_vec - P_mobius| over 6 sample points = 3.12e-15
+   (evaluator is exact to ~1e-11 for sigma=1.1 and ~1e-15 for sigma>=1.5)
+
+==============================================================================
+C2. The threshold sigma_* solving  P(sigma) = 2^{1-sigma}, and the annulus radii
+==============================================================================
+   sigma_* = 1.77954465354699411644589878696
+   P(sigma_*) = 0.58255063008030896871935670269   check 2^(1-sigma_*) = 0.58255063008030896871935670269
+   sigma        P(sigma)          2^(1-sigma)      r_sigma = max(0, 2^(1-sigma)-P(sigma))
+   1.1        2.10884369033209192  0.933032991537   0.0
+   1.2        1.51976831281827483  0.870550563296   0.0
+   1.3        1.20539703446942731  0.812252396356   0.0
+   1.4        0.999019887289349087 0.757858283255   0.0
+   1.5        0.849562683621566446 0.707106781187   0.0
+   1.6        0.734844117918303896 0.659753955386   0.0
+   1.7        0.643333097009895609 0.615572206672   0.0
+   1.77954465 0.582550632594381767 0.582550631513   0.0
+   1.8        0.568316178171008968 0.574349177499   0.00603299932751
+   2.0        0.452247420041065499 0.5              0.0477525799589
+   2.5        0.273680737993234    0.353553390593   0.0798726526
+   3.0        0.174762639299443536 0.25             0.0752373607006
+
+C2b. The constant term at s=1:  B := lim_{sigma->1+} [P(sigma) + log(sigma-1)]  and  -sum_{k>=2} P(k)/k
+   sigma-1 = 0.0001:   P(sigma)+log(sigma-1) = -0.3155852066001461
+   sigma-1 = 1.0e-6:   P(sigma)+log(sigma-1) = -0.3157171194728919
+   sigma-1 = 1.0e-8:   P(sigma)+log(sigma-1) = -0.3157184387280674
+   -sum_{k>=2} P(k)/k = -0.31571845205389007682
+   (both tend to  B = -0.315718452053...; B = B_1 - gamma with B_1 the Meissel-Mertens constant)
+
+==============================================================================
+C3. The closure of the range is the closed annulus {r_sigma <= |z| <= P(sigma)}
+    (max |P| = P(sigma) attained at t=0; min |P| >= r_sigma on any grid)
+==============================================================================
+   sigma=1.5  T=400.0   max|P|=0.84956268  P(sigma)=0.84956268  min|P|=0.01447170 (at t=38.10)  r_sigma=0.00000000   min>=r: True
+   sigma=1.8  T=400.0   max|P|=0.56831618  P(sigma)=0.56831618  min|P|=0.04919367 (at t=333.25)  r_sigma=0.00603300   min>=r: True
+   sigma=2.0  T=400.0   max|P|=0.45224742  P(sigma)=0.45224742  min|P|=0.07172578 (at t=333.20)  r_sigma=0.04775258   min>=r: True
+   sigma=2.0  T=1600.0  max|P|=0.45224742  P(sigma)=0.45224742  min|P|=0.06807438 (at t=1402.15)  r_sigma=0.04775258   min>=r: True
+   sigma=2.5  T=400.0   max|P|=0.27368074  P(sigma)=0.27368074  min|P|=0.08668893 (at t=333.20)  r_sigma=0.07987265   min>=r: True
+
+==============================================================================
+C4. Moments of the value distribution: empirical averages over t in [0,T] vs exact predictions
+    E|Z|^2 = P(2sigma),  E|Z|^4 = 2P(2sigma)^2 - P(4sigma),
+    E|Z|^6 = 6P(2sigma)^3 - 9P(2sigma)P(4sigma) + 4P(6sigma)
+==============================================================================
+   sigma=1.5:  predicted  0 , 0.1747626393 , 0.0440138733 , 0.0131945317
+     T=   100: |mean|=5.006e-03  |P|^2=0.1760404077 (err +1.28e-03)  |P|^4=0.0444495186 (err +4.36e-04)  |P|^6=0.0135455959 (err +3.51e-04)
+     T=   200: |mean|=1.461e-03  |P|^2=0.1743795975 (err -3.83e-04)  |P|^4=0.0443211687 (err +3.07e-04)  |P|^6=0.0135935283 (err +3.99e-04)
+     T=   400: |mean|=1.212e-03  |P|^2=0.1740984280 (err -6.64e-04)  |P|^4=0.0436986550 (err -3.15e-04)  |P|^6=0.0131224569 (err -7.21e-05)
+     T=   800: |mean|=9.454e-04  |P|^2=0.1743898542 (err -3.73e-04)  |P|^4=0.0438776746 (err -1.36e-04)  |P|^6=0.0131282704 (err -6.63e-05)
+   sigma=2.0:  predicted  0 , 0.0769931398 , 0.0077944818 , 0.0009082686
+     T=   100: |mean|=2.708e-03  |P|^2=0.0774322410 (err +4.39e-04)  |P|^4=0.0078452393 (err +5.08e-05)  |P|^6=0.0009115638 (err +3.30e-06)
+     T=   200: |mean|=8.857e-04  |P|^2=0.0767763954 (err -2.17e-04)  |P|^4=0.0077962223 (err +1.74e-06)  |P|^6=0.0009160841 (err +7.82e-06)
+     T=   400: |mean|=7.561e-04  |P|^2=0.0767103312 (err -2.83e-04)  |P|^4=0.0077410756 (err -5.34e-05)  |P|^6=0.0009005749 (err -7.69e-06)
+     T=   800: |mean|=6.406e-04  |P|^2=0.0768482275 (err -1.45e-04)  |P|^4=0.0077746277 (err -1.99e-05)  |P|^6=0.0009052537 (err -3.01e-06)
+
+==============================================================================
+C5. Exact finite-T mean square:  (1/T) int_0^T |P(sigma+it)|^2 dt
+       = P(2sigma) + 2 sum_{p<q} (pq)^{-sigma} sin(T log(q/p))/(T log(q/p))
+==============================================================================
+   sigma=1.5 T=  200:  empirical=0.1743259945   exact-sum(trunc)=0.1742902435   diff=+3.58e-05
+   sigma=1.5 T=  400:  empirical=0.1740795117   exact-sum(trunc)=0.1740668934   diff=+1.26e-05
+   sigma=2.0 T=  400:  empirical=0.0767055783   exact-sum(trunc)=0.0767024110   diff=+3.17e-06
+   (the residual is the tail p>20000 of the absolutely convergent off-diagonal sum)
+
+==============================================================================
+C6. Characteristic function  E exp(i Re(xi P(sigma+it))) = prod_p J_0(|xi| p^{-sigma})
+    and autocorrelation  lim_T (1/2T) int P(sigma+i(t+tau)) conj(P(sigma+it)) dt = P(2sigma+i tau)
+==============================================================================
+   xi=0.5: empirical=0.98913916  prod_p J0=0.98912023  diff=2.25e-04
+   xi=1.0: empirical=0.95706648  prod_p J0=0.95699136  diff=4.42e-04
+   xi=2.0: empirical=0.83617162  prod_p J0=0.83588184  diff=8.34e-04
+   xi=5.0: empirical=0.25999730  prod_p J0=0.25874159  diff=1.60e-03
+   tau=0.0: empirical=+0.17438985-0.00000000i   P(2sigma+i tau)=+0.17476264+0.00000000i   diff=3.73e-04
+   tau=1.0: empirical=+0.10986003-0.12372792i   P(2sigma+i tau)=+0.11013733-0.12432455i   diff=6.58e-04
+   tau=2.5: empirical=-0.05711054-0.12841229i   P(2sigma+i tau)=-0.05772050-0.12880146i   diff=7.24e-04
+
+==============================================================================
+C7. Value distribution vs the Steinhaus series  Z_sigma = sum_p p^{-sigma} e^{i theta_p}
+==============================================================================
+   sigma=1.5, N_t=32001 samples, M=40000 Monte-Carlo samples, primes<=10^4
+   sup_x |F_empirical(x) - F_Steinhaus(x)| = 0.0062
+   quantiles of |P(sigma+it)| (empirical vs Steinhaus):
+      q=0.1: empirical=0.1821   Steinhaus=0.1828
+      q=0.25: empirical=0.2759   Steinhaus=0.2731
+      q=0.5: empirical=0.4004   Steinhaus=0.4000
+      q=0.75: empirical=0.5093   Steinhaus=0.5084
+      q=0.9: empirical=0.5855   Steinhaus=0.5824
+   E|Z|^2 (MC) = 0.17443   P(2sigma) = 0.17476
+   E|Z|^4 (MC) = 0.04382   2P(2s)^2-P(4s) = 0.04401
+   E|Z|^6 (MC) = 0.01309   6P2^3-9P2P4+4P6 = 0.01319
+   rotation invariance (Corollary R4'): |mean e^(i arg P)| = 0.00227   |mean |P|^2 e^(i arg P)| = 0.00051   |mean e^(2i arg P)| = 0.00243   (all -> 0)
+   small-value frequencies:  P(|P(sigma+it)| <= r)  vs  r^2 scale
+      r=0.05: empirical freq = 0.0042
+      r=0.1: empirical freq = 0.0217
+      r=0.2: empirical freq = 0.1248
+      r=0.4: empirical freq = 0.4993
+
+==============================================================================
+C8. Zeros of P in  Re s > 1  (newton refinement + argument principle counts)
+==============================================================================
+   Newton refinement of the zeros of P in Re s > 1 (30-digit arithmetic):
+      rho = 1.06192417592207076085 + 23.71733039185105166928 i    |P(rho)| = 2.865e-31   |P'(rho)| = 0.268735   (2 Newton steps)
+      rho = 1.447210939947428732917 + 38.10821210756862971463 i    |P(rho)| = 5.04e-31   |P'(rho)| = 0.289328   (2 Newton steps)
+      rho = 1.161561436057840780828 + 52.71994968167458226352 i    |P(rho)| = 1.145e-30   |P'(rho)| = 0.469335   (2 Newton steps)
+      rho = 1.282124604214349452285 + 71.68062564936467727381 i    |P(rho)| = 1.878e-30   |P'(rho)| = 0.436442   (2 Newton steps)
+   (P is real on the real axis, so each rho gives also the zero conj(rho) with -Im;
+    P(1) is not defined, and Re s <= 1 is outside this certificate.)
+   Branch check  (P = log zeta - g, g = sum_{k>=2} P(k s)/k, no branches in g):
+      rho = 1.06192417592+23.7173303919i:  zeta(rho) = (0.99661421 - 0.15082637j),  |exp(g)-zeta| = 1.2e-8,  Im g(rho) = -0.150199  (in (-pi,pi): principal branch is the correct one)
+      rho = 1.44721093995+38.1082121076i:  zeta(rho) = (0.92381702 - 0.036478514j),  |exp(g)-zeta| = 5.67e-12,  Im g(rho) = -0.0394662  (in (-pi,pi): principal branch is the correct one)
+      rho = 1.16156143606+52.7199496817i:  zeta(rho) = (0.88245608 + 0.041660551j),  |exp(g)-zeta| = 1.5e-9,  Im g(rho) = 0.0471747  (in (-pi,pi): principal branch is the correct one)
+      rho = 1.28212460421+71.6806256494i:  zeta(rho) = (1.0360349 + 0.1067756j),  |exp(g)-zeta| = 1.23e-10,  Im g(rho) = 0.102699  (in (-pi,pi): principal branch is the correct one)
+   Argument-principle counts  (winding number of P around the rectangle):
+      rectangle Re s in [1.005,1.78], Im s in [0.0,80.0], step h=0.1:  winding = 4.0   min|P| on boundary = 0.016715   max per-step |d arg| = 1.369
+      rectangle Re s in [1.005,1.78], Im s in [0.0,80.0], step h=0.05:  winding = 4.0   min|P| on boundary = 0.016715   max per-step |d arg| = 0.8679
+      rectangle Re s in [1.005,1.78], Im s in [0.0,40.0], step h=0.1:  winding = 2.0   min|P| on boundary = 0.016715   max per-step |d arg| = 1.369
+      rectangle Re s in [1.005,1.78], Im s in [40.0,80.0], step h=0.1:  winding = 2.0   min|P| on boundary = 0.048528   max per-step |d arg| = 1.005
+      (h=0.1 and h=0.05 give the same integer 4 for the full rectangle: the count is
+       stable under refinement, and equals the number of zeros found by Newton iteration)
+
+==============================================================================
+C9. Spike (Chebyshev) bound:  freq{|P(sigma+it)| >= V} <= P(2sigma)/V^2
+==============================================================================
+   sigma=1.5 V=0.5: freq=0.27209   Chebyshev bound=0.69905   P(sigma)=0.84956
+   sigma=1.5 V=0.75: freq=0.00028   Chebyshev bound=0.31069   P(sigma)=0.84956
+   sigma=1.5 V=0.8: freq=0.00019   Chebyshev bound=0.27307   P(sigma)=0.84956
+   sigma=2.0 V=0.1: freq=0.98825   Chebyshev bound=7.69931   P(sigma)=0.45225
+   sigma=2.0 V=0.2: freq=0.73448   Chebyshev bound=1.92483   P(sigma)=0.45225
+   sigma=2.0 V=0.3: freq=0.40152   Chebyshev bound=0.85548   P(sigma)=0.45225
+   sigma=2.0 V=0.4: freq=0.02253   Chebyshev bound=0.48121   P(sigma)=0.45225
+
+total time 183.3 s

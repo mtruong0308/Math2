@@ -1,0 +1,1144 @@
+transactions of the
+american mathematical society
+Volume 336, Number 1, March 1993
+
+WITT'S EXTENSION THEOREM
+FOR MOD FOUR VALUEDQUADRATICFORMS
+JAY A. WOOD
+Abstract. The mod 4 valued quadratic forms defined by E. H. Brown, Jr.
+are studied. A classification theorem is proven which states that these forms
+are determined by two things: whether or not their associated bilinear form is
+alternating, and the rj-invariant of Brown (which generalizes the Arf invariant
+of an ordinary quadratic form). Particular attention is paid to a generalization
+of Witt's extension theorem for quadratic forms. Some applications to selforthogonal codes are sketched, and an exposition of some unpublished work of
+E. Prange on Witt's theorem is provided in an appendix.
+
+1. Introduction
+Quadratic forms over fields of characteristic two have a long and distinguished history. Dickson [5] classified nonsingular quadratic forms over the
+finite fields GF(2k) of characteristic two. Arf [2], generalizing work of Witt
+[21], showed that the maximal totally isotropic subspaces for a nonsingular
+quadratic form have a well-defined dimension. Arf also defined an invariant of
+quadratic forms which distinguishes inequivalent forms, at least if the field is
+perfect.
+More recently, Quillen used the above information about quadratic forms to
+help calculate the cohomology rings of extra-special two-groups [18]. In related
+work, the author has shown that the doubly-even self-orthogonal error-correcting
+codes can be interpreted as totally isotropic subspaces for the quadratic forms
+associated to certain extra-special two-groups [23].
+One fact of life in dealing with quadratic forms over fields of characteristic
+two is that the associated bilinear form is necessarily alternating. In certain
+topological applications involving the cup product on mod 2 cohomology, alternating bilinear forms are unnecessarily restrictive. To remedy this situation,
+Brown [3] generalized the definition of quadratic forms over Z/2 by allowing
+the quadratic form to take values in Z/4. Brown then defined a Z/8-invariant
+o of Z/4-valued quadratic forms which generalized the Arf invariant.
+The purpose of this paper is to prove theorems for Brown's Z/4-valued
+quadratic forms which are the analogs of the theorems of Dickson and Arf
+Received by the editors September 4, 1990 and, in revised form, December 28, 1990.
+
+1991 Mathematics Subject Classification. Primary 15A63;Secondary 57R67, 94B05.
+Key words and phrases. Quadratic form, Witt's extension theorem, Witt index, self-orthogonal
+code, isotropic subspace.
+
+Partially supported by NSA grant MDA904-89-H-2041to BowdoinCollege.
+©1993 American Mathematical Society
+
+0002-9947/93 $1.00+ $.25 per page
+
+445
+
+License or copyright restrictions may apply to redistribution; see http://www.ams.org/journal-terms-of-use
+
+446
+
+J. A. WOOD
+
+mentioned above. In more detail, the contents of this paper are as follows. In
+§2, we review the basic terminology of quadratic forms, both standard and Z/4valued, as well as Brown's invariant a . A classification theorem for Z/4-valued
+quadratic forms is proved in §3. Nonsingular quadratic forms are characterized
+by the type of their associated bilinear form (whether alternating or not) and
+their ff-invariant.
+In §4, an extension theorem for isometries is proved which generalizes theorems of Witt and Arf. There are obstructions to extending isometries, and the
+statement of the extension theorem follows Pless [14, 15] and unpublished work
+of Prange [17]. Since Prange's proof is of independent interest, we include it
+in an appendix. Finally, in §5, the dimensions of maximal isotropic subspaces
+are determined, and some coding theoretic applications are discussed.
+Remark. Although ordinary quadratic forms will be defined over any field K
+of characteristic two, there has been a conscious decision to state most known
+results only for the case K = Z/2 and to provide a reference for the general case.
+This is justified: the main topic of the paper is Brown's Z/4-valued quadratic
+forms, and these forms generalize only the K = Z/2 case. On the other hand,
+the exposition of the version of the extension theorem due to Prange, which
+appears in the Appendix, will be over an arbitrary K, since the general version
+of this work would be otherwise unavailable.
+
+2. Quadratic
+
+forms
+
+Throughout this paper, K will denote an arbitrary field of characteristic two.
+Let F be a finite-dimensional vector space over K, say n = dim V , and let B
+be a symmetric bilinear form on V with values in K. B is nonsingular if, for
+any nonzero u £ V, there exists v £ V with B(u, v) ^ 0.
+The following definition is standard. A function Q : V —►
+K is an ordinary
+quadratic form on V associated to B if
+
+Q(Xu+ pv) = X2Q(u)+ n2Q(v) + XpB(u, v),
+for all u, v £ V, X, p £ K. Q is said to be nonsingular if B is nonsingular.
+
+Note that Q(0) —0 and that taking u —v, X—p —1 implies that B(u, u) =
+0, for all u £ V . Consequently, a necessary condition for B to be the bilinear
+form associated to an ordinary quadratic form Q is that B be alternating.
+When Q is nonsingular, V has even dimension n = 2m, since B is then
+a nonsingular symplectic form on V . If the field K is a finite field GF(2k),
+Dickson [5, §199] proved that Q is characterized by a normal form. In the case
+where K —Z/2, a suitable choice of basis for V allows Q to have the form
+m
+
+ß(M)= 5Z"2'-iM2'
+i=l
+
+or the form
+m-\
+
+Q(") = 5Z U2i-\U2l + U2lm_x+ Ulm~\U2m + U2lm,
+¡=1
+
+where the u¡ are the coefficients of u with respect to the particular basis. These
+two normal forms can be distinguished by their Arf invariants in Z/2, denoted
+ArfQ, which are 0 and 1, respectively.
+
+License or copyright restrictions may apply to redistribution; see http://www.ams.org/journal-terms-of-use
+
+WITT'S EXTENSIONTHEOREM
+
+447
+
+Remark. For general K, the Arf invariant is an element of K modulo elements
+of the form X + X2. Nonsingular quadratic forms over a perfect field K are
+classified by their Arf invariants. There is the weaker notion of nondefective
+quadratic forms in the literature [7, §1.16], and the Arf invariant actually classifies nondefective quadratic forms. We shall not have occasion to use this more
+
+general notion, (see [2; 10, §1.12; 11; 22]).
+Brown [3] generalized the definition of a quadratic form over Z/2 in order to
+allow nonalternating bilinear forms to be associated to a quadratic form. The
+price paid is that the quadratic form now takes values in Z/4. To be more
+precise, we follow Brown [3].
+The vector space V and bilinear form B are now defined over Z/2. Let
+j: Z/2 —>Z/4 be the unique nontrivial group homomorphism (;'(1) = 2). A
+Z/4-valued quadratic form Q on V associated to B is a function Q: V —>Z/4
+
+such that
+
+Q(u + v) = Q(u) + Q(v)+jB(u,v),
+for all u, v £ V . Q is said to be nonsingular if B is nonsingular. Note that
+ß(0) = 0 and that setting u = v implies that 2Q(u) = jB(u, u), for all u £ V.
+If Q,■:Vj —►
+Z/4 are two such quadratic forms (i = 1, 2), Qx is isomorphic
+to ß2 if there is a linear isomorphism T:V\ -» V2 such that Q\ = ß27\
+
+(ßi + Qi): F, © F2 ^ Z/4 is defined by (ß, + Q2)(u, v) = ß,(w) + Q2(v).
+(-Q\)(u)
+
+= -Q\(u).
+
+ßiß2:
+
+V\ <g>
+V2—>Z/4 is the unique quadratic form such
+
+that QiQ2(u®v) = Ql(u)Q2(v).
+Because ß has values in Z/4, one expects that the sum J2uev /<2(w)
+>where
+i = \/-T, will be an invariant associated to Q. The following theorem, due to
+Brown [3, Theorem 1.20], summarizes the situation.
+Theorem (Brown). There is a unique function
+
+a from nonsingular quadratic
+
+forms to Z/8 satisfying:
+(1) If Qi is isomorphic to Q2,then o(Q\) = tr(ô2).
+(2)
+
+<T(ßl+ß2)
+
+= ff(ßl) + <x(Ö2).
+
+(3) <x(-ßi) = -<x(ßi).
+(4) a(y) = 1, where y: Z/2 -» Z/4 is y(0) = 0, y(l) = I.
+Furthermore, a satisfies:
+
+(5) a(Q,Q2) = a(Q,)a(Q2).
+(6) // Q:V -» Z/4, then o(Q) = dim V mod 2.
+(7) If Q — jQ',
+
+where Q' is an ordinary (Z/2-valued) quadratic form on
+
+V, then o(Q) = /(Arf Q'), where I: Z/2 —>Z/8 is the homomorphism
+sending I to A.
+(8) If U is a finitely generated free abelian group, 6: U ® U —>Z is a
+symmetric, unimodular form, y/(u) = 6(u, u), and Q: U/2U -» Z/4
+is defined by Q(u) = y/(u) mod 4, then Q is a quadratic form and
+
+a(Q) = (signature y/) mod 8.
+
+(9) Suppose B: V ®V —>Z/2 is the bilinear form associated to Q: V —>
+Z/4, V\ -^-> V —►F2 is an exact sequence of Z/2 vector spaces, and
+B' : Vi® V2—*Z/2 is a nonsingular bilinear form such that B'(u ,ôv) —
+
+B(vu, v). If Qv = 0, then o(Q) = 0.
+License or copyright restrictions may apply to redistribution; see http://www.ams.org/journal-terms-of-use
+
+J. A. WOOD
+
+448
+
+(10) If Q\, ß2: V —►
+Z/4 have the same bilinear form B, then ß2(u) =
+Qi(u) + jB(u, x) for some x and
+
+o(Qx)-a(Q2) = m(Qx(x)),
+where w:Z/4—> Z/8 sends I to 2.
+(11) a(Q) is related to Q by the formula
+
+Y/iQM = V2dimVe*J¥ä,
+u€V
+
+where i = v/^T.
+3. Classification
+Recall from §2 that Dickson's normal form implies that ordinary nonsingular
+quadratic forms over Z/2 are classified by their Arf invariants. The major
+theorem of this section generalizes this result to Brown's Z/4-valued quadratic
+forms.
+
+Theorem. A nonsingular Z/4-valued quadratic form Q is determined up to isomorphism by a(Q) and whether its associated bilinear form B is alternating or
+not.
+Proof. By hypothesis, the bilinear form B is nonsingular. Because ß satisfies
+
+2Q(u) = jB(u, u), for all u £ V, Q is of the form ß = jQ!, with Q an
+ordinary quadratic form, if and only if B is alternating. In this case, property
+(7) of a in Brown's theorem says that rj(ß) is just Arf Q', suitably interpreted.
+Since Arf Q' classifies nonsingular ordinary quadratic forms, a(Q) classifies
+nonsingular Z/4-valued quadratic forms with B alternating.
+The remaining case of interest is when B is nonalternating (and nonsingular,
+still). By a procedure going back to Veblen and Franklin [19, §17], V admits
+a 5-orthogonal basis e\, e2, ... , en , where n = dim V. (This theorem was
+generalized to all K by Albert [1, p. 392]; also see [10, p. 23].) Because B has
+values in Z/2, B(e¡, e¡) = 1, for all i. Making use of the relation
+
+Q(u + v) = Q(u) + Q(v) + jB(u, v),
+we see that ß is completely determined by its values on the orthogonal basis
+elements. Since 2Q(e¡) = jB(e¡, e¡) = 2, Q(e¡) = ±1 . We will say that ß
+has type (p, q) if Q(e¡) = 1 for p of the basis elements and Q(e¡) = -I
+for q of the them. Of course, p + q = dim V . It follows immediately from
+property (8) of Brown's theorem that if ß has type (p, q) = (p, dim V - p),
+
+then a(Q) = (2p - dim V) mod 8.
+It is important to realize that the type (p, dim V - p) of ß depends upon
+the choice of orthogonal basis for V . In fact, p is only well defined mod 4.
+To see this, suppose that dim V > 4, p > 4, and that ex, e2, ey, e* all have Qvalue +1. Define new vectors f - e2+ey-\-e^, /2 = e\+ey+e¡,, fy - e\+e2+e^,
+
+U = ex + e2 + ey, f5 = e5, ... , fn = e„ . Then /,, f2, ... , /„ is another Borthogonal basis for V , and each of f , /2, fy, ft, now has ß-value
+
+-1 . In
+
+terms of the /-basis, ß has type (p - 4, dim V - p + 4).
+The value of o(Q) mod 8 uniquely determines the value of p mod 4 by the
+formula a(Q) = (2p - dim V) mod 8 . Thus a(Q) also classifies nonsingular
+Z/4-valued quadratic forms with B nonalternating.
+D
+
+License or copyright restrictions may apply to redistribution; see http://www.ams.org/journal-terms-of-use
+
+WITT'S EXTENSIONTHEOREM
+
+449
+
+4. AN EXTENSION THEOREM
+
+In this section, we let K be an arbitrary field of characteristic two and V be
+a finite-dimensional vector space over K. Suppose IF is a linear subspace of
+V. If B is a bilinear form on V , an injective homomorphism /: IF -> V is
+
+called a B-isometry if B(f(x), f(y)) = B(x, y), for all x, y £ W.
+Similarly, suppose ß is a quadratic form on V with associated bilinear form
+B . (Here, ß can be an ordinary quadratic form with values in K, or a Z/4valued quadratic form if K = Z/2 .) An injective homomorphism f:W-*V
+is a Q-isometry if ß(/(x)) = ß(x), for all x e IF. It follows easily that any
+ß-isometry is also a ß-isometry.
+A natural question is: given an isometry (for B or ß ) /: IF —►
+F, can /
+be extended to a global isometry /: V -> F ? The first such theorem was proved
+by Witt [21] in 1937, and most extension theorems of this type are referred to
+as Witt's theorem.
+Historical survey. Witt [21] proved in 1937 that every ß-isometry /: IF —>V
+can be extended to an isometry /: V -> V, when B is a nonsingular symmetric
+bilinear form over a field of characteristic not two. Arf [2] proved the (ordinary)
+ß-isometry version of Witt's theorem in 1941, and Pall [13] generalized Witt's
+ß-isometry theorem to arbitrary division rings of characteristic not two in 1945.
+Dieudonné proved Witt's theorem for nonsingular alternating forms B over
+any field K in the first edition (1948) of his monograph [6, §2]. Kaplansky [9]
+extended Witt's theorem to the infinite-dimensional setting in 1950.
+It was recognized that the ß-extension problem could not always be solved
+in characteristic two. Dieudonné [6, §27] had identified obstructions, and a
+simple counterexample appears in Jacobson's text [8, p. 171]. The difficulties
+can only occur when ß is nonalternating, as Dieudonné showed. If F admits
+an ordinary quadratic form ß, the associated bilinear form ß is alternating:
+this is compatible with Arf s proof of the extension theorem for ordinary ß 's.
+
+The monographs of Chevalley [4, §1.4] and Dieudonné [7, §§1.11and 1.16]
+prove generalizations of Witt's theorem for hermitian forms ß of trace type
+in any characteristic,
+
+and give new proofs of Arf s theorem for ß-isometries.
+
+In characteristic two, a symmetric bilinear form of trace type is alternating, so
+this generalization does not remedy the obstruction difficulties in characteristic
+two.
+In the early 1960s, the extension problem for nonalternating ß in characteristic two was solved by work of Wall [20], Pless [14, 15], and Prange [17].
+The obstruction to solving the extension problem was identified as the subspace
+I(V)-1, where I(V) is the subspace of ß-null vectors. (More generally for hermitian forms, the obstruction is the space orthogonal to the subspace of vectors
+u whose value B(u, u) is a trace in K.) Dieudonné [6, §27] had already identified I(V) n /(F)1- as an obstruction. The subspace I(V)L is fixed pointwise
+by every ß-isometry. As long as /: W -* F is compatible with I(V)-1 being
+fixed pointwise, / can be extended.
+Obstructions to extending ß-isometries.
+In treating the case of Z/4-valued
+quadratic forms, we shall need to understand the obstructed extension problem
+for nonalternating ß 's.
+We assume that ß is a nonsingular symmetric bilinear form on V over K
+
+License or copyright restrictions may apply to redistribution; see http://www.ams.org/journal-terms-of-use
+
+450
+
+J. A. WOOD
+
+of characteristic two. Let
+
+/(F) = {«€ V | B(u,u) = 0};
+I(V) is a subspace of F (characteristic two is essential, here). If IF c V is a
+subspace of F, then, by definition, IFX = {u £ V \ B(u, w) = 0, for all w £
+W} . The following lemma, due to Wall [20, Corollary to Lemma 1.2.2], shows
+that /(F)-1 is an obstruction to extending ß-isometries.
+Lemma (Wall). A point u£V
+
+is fixed by every isometry f:V—>V
+
+if and only
+
+ifu£l(V)±.
+Those ß-isometries which are compatible with Wall's lemma can indeed be
+extended, as this next version of Witt's theorem describes.
+Theorem. Suppose that B is a nonsingular symmetric bilinear form on the vector
+space V. Let Wx and W2 be subspaces of V, and suppose that f:W¡—*Vis
+an isometry, with image W2= f(W{). Then f can be extended to an isometry
+
+f:V -» V if and only if Wxn I(V)L = W2n I(V)X and f restricted to
+Wxn /(F)-1 is the identity.
+Remark. This formulation of the extension theorem, due to Prange [17], is
+intermediate in generality between the two versions of Witt's theorem due to
+Pless in [14, 15]. Pless's statement in [14] is already enough for our purposes.
+An exposition of Prange's proof of this theorem is provided in the Appendix.
+Z/4-valued case. We turn now to the case where ß is a Z/4-valued quadratic
+form on a finite-dimensional vector space V over Z/2. Let ß denote the
+
+bilinear form associated to ß. Define
+
+I(V) = {u£ V I B(u,u) = 0}.
+Any notions of orthogonality (e.g., I(V)1- ) are with respect to B. The conditions present in the versions of Witt's theorem due to Pless and Prange are
+precisely those needed here.
+Theorem. Suppose that Q is a nonsingular Z/4-valued quadratic form on the
+Z/2-vector space V. Let W\ and W2 be subspaces of V, and suppose that
+f: W\ -> V is a Q-isometry with image W2 = f(Wx). Then f can be extended
+
+to a Q-isometry f: V -* V if and only if Wxn I(V)1- = W2n I(V)1- and f
+restricted to WiCil(V)1- is the identity.
+Proof. Because any ß-isometry is also a ß-isometry, the conditions stated are
+necessary (see Wall's lemma of the previous subsection). For the converse, we
+modify the proof for ordinary quadratic forms due to Chevalley [4, §1.4] (also
+see [7, §§1.11 and 1.16]). Before launching into the proof, let us remember the
+classification of Z/4-valued quadratic forms from §3. If the bilinear form ß is
+alternating (and nonsingular), then ß is just an ordinary quadratic form and
+Chevalley's proof applies. Notice that if ß is alternating, then I(V) = V, so
+that I(V)1 = Va- —0, and there is no obstruction.
+The theorem only needs to be proved, now, for the case when B is not alternating. V then admits an orthonormal basis e\,e%,...
+, e„ , where dimV =
+n . Denote by 1 the "all-one" vector e\+e2Jt-\-e„.
+Since F is a vector space
+over Z/2, B(u, u) = B(u, 1), for all u £ V. Consequently, I(V) = (I)-1, and
+I(V)1 is the one-dimensional subspace spanned by 1.
+
+License or copyright restrictions may apply to redistribution; see http://www.ams.org/journal-terms-of-use
+
+WITT'S EXTENSIONTHEOREM
+
+451
+
+If one wishes to extend /asa
+ß-isometry to the subspace W\ + (x) by
+setting f(x) - y, one needs x g" W\ , y & W2, Q(x) = Q(y), and ß(x, w) =
+B(y, f(w)), for all w £ W\. One can easily extend / (via the identity) to
+those elements of I(V)1- which are not in IF] . Let x e /(F)-1, x 0 W\ .
+By hypothesis, x g W2. Q(x) = Q(x), of course. ß(x, w) + B(x, f(w)) =
+B(x, w + f(w)) - 0, since w + f(w) £ I(V). So, without loss of generality,
+we may assume that /(F)x c IF] n IF2 and that / restricted to /(F)x is the
+identity.
+We can thus rephrase the statement of the theorem to: if /: Wx-> V is a ßisometry with image f(W{) = W2, suchthat I(V)L c WiCiW2and / restricted
+to /(F)-1 is the identity, then / extends to a ß-isometry /: V —>V. We
+proceed to prove this statement of the theorem by induction on the dimension
+of IF]. The initial case where I(V)-1 — W\ — W2 is obvious; just extend by /
+equal to the identity.
+For the induction step, let U be any codimension one subspace of IF] which
+contains I(V)-1. By induction, the restriction of / to U admits an isometric
+extension g: V —>V. Let h = g-1 o /: IF] —»V. Then h is a ß-isometry
+which fixes every element of the subspace U. If h extends h , then g o h
+extends /. So, without loss of generality, we may assume that / fixes every
+element of U.
+Next, we wish to extend / "maximally by the identity." Let sé be the set
+of subspaces A of V having the following property: / can be extended to
+a ß-isometry defined on W\+ A such that the elements of A are all fixed.
+Let A' be a maximal element of sé , and let /' be the ß-isometry defined
+on W[ = W\+ A' which extends / and which fixes every element of A'. Set
+W[ = f'(W() and U' = U + A'. Note that /' fixes every element of the
+subspace U' of W[. If U' - W{, then /' is the identity, and the result is
+obvious. If not, then U' has codimension one in W[, and there exists a £ W[,
+
+a £ U', so that W[ = U' + (a). Setting b = f'(a), we have W[ = U' + (b),
+Q(a) = Q(b), and b ^ a, by the maximality of A'.
+We still must show that /' : W( -»• V can be extended to all of V. To extend
+/' by setting f'(z) = z , we require that z g W{ , z & W{ , Q(z) = Q(z), and
+B(z, w) = B(z, f'(w)), for all w £ W(. This last condition is equivalent to
+two requirements: B(z, a) = B(z, b) and B(z, u) = B(z, u), for all u £ U',
+i.e., z + z is orthogonal to U'.
+By the maximality of A', z cannot equal z in a possible extension of
+/'. This means that if z = z satisfies the extension requirement B(z, a) =
+
+B(z, b), then z £ W[ u IF2'. This implies that the hyperplane H = (a + b)1
+(remember, a ^ b ) is contained in W[ u IF2'. The only way this can happen
+is for H to be contained in one of W[ or IF2'. In particular, the subspaces
+W{ and IF,' are either both equal to V (in which case the theorem is obvious) or both of codimension one (in which case, H equals one of IF,' or
+IF,' ). In fact, in the latter case, we claim that W[ = W{ = H. If H = W{,
+
+then B(a + b,a) = 0. But f'(a) = b, so Q(b) = Q(a). But then jB(b, b)
+= 2Q(b) = 2Q(a) = jB(a,a), and B(a,a) = B(b,b) = B(a,b), since
+B(a + b,a) = 0. Thus B(b, a + b) = 0, too, and b£H = (a + b)A-= W[. This
+forces IF2'= W[ . A similar argument works when H =W2 . Note at this point
+
+that Q(a + b) = Q(a) + Q(b) + JB(a, b) = 2Q(a) + jB(a, a) = ß(2a) = 0, so
+that a + b is ß-isotropic.
+License or copyright restrictions may apply to redistribution; see http://www.ams.org/journal-terms-of-use
+
+452
+
+J. A. WOOD
+
+Let us review where we are. There are subspaces U' C W[ c V. If we let n
+denote dim V, then dim W[ = n - 1 and dim U' = n - 2. The ß-isometry /'
+maps W{ to itself, fixing every element of the subspace U', and sending the
+
+element a e W[ , a <¿U', to b £ W[ , b & U', with a ¿ b, IF/ = (a + è)1-,
+B(a + b,b) = 0, and ß(a + b) = 0. Because IF/ = U' + (a) = U' + (b) and
+because we are working over Z/2, it follows that a + b £ U'.
+The orthogonal space U'± has dimension two. Since U' c W[, we have
+
+W{x = (a + b)c t/'x . Thus a + b£U'±,
+UI'L = {0,a + b,c,c
+
+too. Write
++ a + b},
+
+for some c ^ a + b . Remember that the all-one vector 1 £ I(V)1- c U'. Thus
+
+0 = B(c,l) = B(c, c), and Q(c) equals 0 or 2.
+We now seek to extend /' to F by finding z jt z satisfying: z, z 0 W[,
+z + z orthogonal to £/', B(z, a) = B(z,b),
+and ß(z) = ß(z).
+Fix any
+z € F, z 0 IF/. Because IF/ has codimension one in F over Z/2, we can
+write z = z + e, for some as yet undetermined e £ W[. We need to see
+if e £ W[ can be chosen in such a way as to guarantee that the extension
+conditions above will be satisfied. In particular, we need e / 0.
+In order that z + z = e be orthogonal to U', we need e £ U'± . We write
+
+e —Ç(a + b) + r\c.
+We next compute B(z, b) + B(z, a) = B(z + Ç(a + b) + r\c, b) + B(z, a) =
+
+B(z,a + b)+ ÇB(a + b, b) + nB(c, b). Remember that B(a + b, b) = 0,
+and observe that B(z, a + b) = 1, since z 0 W[ = (a + ¿>)x. Consequently,
+
+B(z ,b) = B(z,a) if and only if nB(c, b) = I.
+Note at this point that if B(c, b) = 0, then, together with B(a + b, b) =
+0, we would have that B(Ur±, b) - 0 and b £ U', a contradiction.
+
+Thus
+
+B(c, b) = 1 , and a similar argument shows that B(c, a) = 1 , also. Naturally,
+
+we take n = 1 , so that, so far, z = z + ¿¡(a + b) + c.
+Finally, we compute
+
+Q(z) - Q(z) = Q(z + Ç(a + b) + c) - Q(z)
+= tlQ(a + b) + Q(c) + JÍB(z,a + b)
++ jB(z,c)+j¿:B(a
+
++ b,c).
+
+Remember that a + b £ U' and c £ U,J~, so that B(a + b, c) = 0. Also
+recall that Q(a + b) = 0 and B(z, a + b) = 1. This simplifies the formula to
+Q(z) - Q(z) = Q(c) + j{B(z ,c) + i}. Since Q(c) is even, one can solve for £
+in order to make Q(z) - Q(z) = 0. The prescribed choice of z and z allows
+us to extend /'.
+D
+
+5. Applications and examples
+In this final section, we discuss some aspects of isotropic subspaces for Z/4valued quadratic forms and their relationships to coding theory. In particular,
+we determine the maximal dimension of a ß-isotropic subspace, where Brown's
+rj-invariant will play an important role. One corollary will be a generalization
+of the coding theory result that doubly-even self-dual binary codes occur only
+
+in dimensions divisible by 8.
+
+License or copyright restrictions may apply to redistribution; see http://www.ams.org/journal-terms-of-use
+
+WITT'S EXTENSIONTHEOREM
+
+453
+
+Throughout this section, ß will denote a nonsingular Z/4-valued quadratic
+form on the Z/2-vector space V of dimension dim V = n . Denote by ß the
+bilinear form associated to ß.
+Isotropic subspaces. A subspace IF c V is a B-isotropic (or B-totally isotropic)
+subspace if B(w\, w2) = 0, for all W\, W2 £ W. Another way of saying this
+is IF c W1-. A Q-isotropic subspace IF satisfies Q(w) = 0, for all w £ W.
+
+Proposition. If a subspace W c V is Q-isotropic, then W is also B-isotropic.
+Proof. Let W\, W2 £ W. Since IF is a subspace, w\ + w;2 e W. The result
+follows from the formula
+ß(«ii + w2) = ß(ttii) + Q(w2) + jB(wi,
+
+w2). O
+
+A ß-isotropic (resp., ß-isotropic) subspace W c V is said to be a maximal
+ß-isotropic (resp., ß-isotropic) subspace if IF is not a proper subspace of
+another ß-isotropic (resp., ß-isotropic) subspace, i.e., if W c Z , where Z is
+also ß-isotropic (resp., ß-isotropic), then IF = Z . An important corollary of
+Witt's theorem is that maximal isotropic subspaces have the same dimension.
+
+Theorem. Let W\, IF2 be two maximal Q-isotropic (resp., B-isotropic) sub-
+
+spaces of V. Then dim IF] = dim IF2.
+Proof. Without loss of generality, suppose that dim Wx < dim W2. Let /: IF]
+-* W2 be any injective linear transformation. Because the subspaces are isotropic, / is an isometry for ß (resp., for ß ). By Witt's theorem, / extends to an
+isometry /: F -» F. Then f~x(W2) is an isotropic subspace which contains
+W\. Because IF] is maximal, IF] = /_1(IF2), and dim IF] = dim IF2, as
+
+desired. G
+For a fixed vector space V, denote by i(Q) (resp., i(B) ) the dimension of
+a maximal ß-isotropic (resp., ß-isotropic) subspace of V. We shall refer to
+i(Q) (resp., i(B) ) as the Witt index of ß (resp., ß). Of course, the theorem
+above says that the Witt index is well defined. The Witt indices i(Q) and i(B)
+
+will be computed below.
+Coding theory. We review quickly some relevant material from coding theory.
+A useful reference is [12], especially Chapters 1 and 19. We still denote by V
+a Z/2-vector space of dimension dim V —n .
+Any linear subspace IF of F is called a binary linear code. Now suppose
+that ß is a nonsingular, nonalternating bilinear form, with e\, e2, ... , e„ a
+fixed orthonormal basis for V. In terms of this basis, ß is just the standard
+Z/2-valued dot product. A ß-isotropic subspace IF (i.e., IF c Wx ) is called a
+
+self-orthogonalcode. If, in fact, IF = IFX , then IF is called a self-dual code (in
+which case the dimension « of F is necessarily even, and dim V = 2 dim IF ).
+If an element u £ V is expressed in terms of the orthonormal basis as u —
+J2"=i ui^i, then the weight wt(w) equals the number of nonzero coefficients u¡.
+Note that wt(w) = B(u, u) mod 2, so that every element of a self-orthogonal
+code has even weight. A self-orthogonal code IF is called doubly-even if every
+element w £ W satisfies v/t(w ) = 0 mod 4. Self-orthogonal codes have been
+studied extensively, with [12, 16, 23] being useful references for our purposes.
+
+License or copyright restrictions may apply to redistribution; see http://www.ams.org/journal-terms-of-use
+
+J. A. WOOD
+
+454
+
+There are two ways to interpret doubly-even self-orthogonal codes as isotropic
+subspaces for quadratic forms: in terms of ordinary quadratic forms and in
+terms of Z/4-valued quadratic forms. For the first interpretation, let
+
+I{V) = {ue V | B(u,u) = 0}.
+Every self-orthogonal code is contained in I(V). Because I(V) consists of
+those elements of F having even weight, we define ß on I(V) by
+
+Q(u) = ±wt(w) mod 2,
+
+u£l(V).
+
+One can verify that ß is an ordinary quadratic form on I(V) with ß its
+associated bilinear form. Quillen [18] described the Arf invariants for these
+ß 's, and we shall provide an alternate calculation below.
+The second interpretation avoids the contrivance of having an ordinary Q
+being defined on I(V) by using Z/4-valued quadratic forms directly on V.
+
+Simply let
+Q(u) = wt(w) mod 4,
+
+u £ V.
+
+By property (8) of Brown's theorem, ß is a Z/4-valued quadratic form with
+rr(ß) = dim F mod 8. A ß-isotropic subspace, being ß-isotropic, is a selforthogonal code; that it is also doubly-even is clear.
+
+Calculation of the Witt index. We now wish to calculate the Witt indices i(Q)
+and i(B) over a fixed Z/2-vector space V of dimension dim V = n . Each
+proof consists of displaying a maximal isotropic subspace and determining its
+dimension.
+Theorem. Suppose B is a nonsingular symmetric bilinear form on theZ/2-vector
+space V of dimension dim V = n . Then the Witt index i(B) equals [n/2], the
+integer part of n/2.
+Proof.
+
+If ß is alternating,
+
+F is necessarily of even dimension
+
+n = 2k and ad-
+
+mits a "symplectic basis" e\, e2, ... , e2k such that B(e¡, ek+¡) = B(ek+i, e,) =
+1 (i = 1,2, ... , k), with all other pairings of basis elements vanishing [7,
+§1.8]. One then verifies easily that IF equaling the span of {e\, e2, ... , ek} is
+a maximal ß-isotropic subspace. Thus i(B) = k — [n/2].
+When ß is not alternating, we use the normal form for ß discussed in §3:
+V admits an orthonormal basis ex, e2, ... , en ■ Let k = [n/2]. Define IF to
+be the span of {e\ +e2, ey + e^, ... , e2k-\ +e2k}. IF is a ß-isotropic subspace
+which is easily verified to be maximal. Again, i(B) = k = [n/2]. D
+For Z/4-valued quadratic forms ß, both the dimension of V and the invariant a(Q) enter into the description of i(Q).
+Theorem. Suppose Q is a nonsingular Z/4-valued quadratic form on V, with
+
+dim V = n . Then
+
+.
+
+f["/2]
+
+/Mß) = 0,l,7mod8,
+
+l^]
+
+\[«/2]-l
+
+ifa(Q) = 2, 3,4, 5, 6 mod 8.
+
+Proof. Let ß denote the nonsingular bilinear form associated to ß. If ß is
+alternating, then dim V = n = 2k is necessarily even, ß is just an ordinary
+quadratic form, and a(Q) is just the Arf invariant, as in property (7) of Brown's
+theorem. We use Dickson's normal forms from §2.
+
+License or copyright restrictions may apply to redistribution; see http://www.ams.org/journal-terms-of-use
+
+WITT'S EXTENSION THEOREM
+
+455
+
+If Arf(ß) = 0, i.e., a(Q) - 0, then there exists a basis e\, e2, ... , e2k of
+
+V such that
+
+k
+
+ô(") = Yl M2/-l"2¿
+,
+i=\
+
+Ik
+
+U= Y, U'e>i=\
+
+It then follows that
+k
+
+B(u,v) = ^2(u2i-iV2i + V2i-\U2i),
+1=1
+
+2k
+
+2k
+
+u = ^2u¡ei,
+
+v = ^v,é>,.
+
+;=1
+
+i=l
+
+By setting IF equal to the span of {e2 ,&«,... , e2fc}> one can verify that IF
+is a maximal ß-isotropic subspace of dimension k = [n/2]. Indeed, the basis
+e2,e4,...
+, e2k of IF satisfies Q(e2i) = 0, ß(£2;, e2j) = 0, for all i,j =
+1,2,...
+, k. From the property Q(u+v) = Q(u) + Q(v)+B(u, v) for ordinary
+quadratic forms, it follows that IF is ß-isotropic, hence ß-isotropic. Since
+i(B) = k already, IF is maximal as a ß-isotropic subspace. Consequently, IF
+is also maximal as a ß-isotropic subspace.
+If Arf(ß) = 1, i.e., rj(ß) = 4, then there is a basis e\, e2, ... , e2k of V
+with
+k-\
+
+2k
+
+ß(") = J2 "2/-l"2, + U22k_x
++ U2k-\U2k+ ujk,
+1=1
+
+U= Y1 U'e>1=1
+
+Again,
+k
+
+B(u,v) = ^2(u2i-iV2i + v2i-iu2i),
+1=1
+
+2k
+
+2k
+
+u = Y^Uie¡, v = ^vtet.
+1=1
+
+1=1
+
+This time set IF equal to the span of {¿2, 6», ... , e2¿_2}. As above, it is easy
+to check that IF is a ß-isotropic subspace of dimension k - 1 = [n/2] - 1. To
+show that IF is maximal, suppose z = Y%t\ z¡ei e ^ is chosen so that W + (z)
+is ß-isotropic. Then for all w £W, 0 = Q(z + w) = Q(z) + Q(w) + B(z, w) =
+B(z, w), since Q(z) = 0. By setting w = en, i = 1, 2,... , k - 1, we see
+that 0 = B(z, e2i) = z2i-\ . Then 0 = Q(z) = z\k_{ + z2k-iz2k + z\k implies
+that z2k-\ = z2k = 0, so that z £ W. Thus IF is maximal ß-isotropic, and
+
+i(Q) = k-l
+
+= [n/2] - 1.
+
+Now suppose that ß is not alternating. We proceed as in §3. There exists an orthonormal basis e\, e2, ... , en for V, with Q(e¡) = +1 for / =
+
+1,2,...
+
+, p, and Q(e¡) - -1 for i = p + l, p+2, ... , n . Then a(Q) = 2p-n
+
+mod 8. By interchanging signs, we may assume that p < n-p. Begin by setting
+IF equal to the span of {e\ +ep+\, e2 + ep+2, ... , ep + e2p}. W is ß-isotropic
+of dimension p . We next wish to enlarge IF to a maximal ß-isotropic subspace IF' of the form W' = W © A. First notice that if w £ W and a £ A,
+
+then 0 = Q(w + a) = Q(w) + Q(a) + jB(w , a), so that B(w, a) = 0. Thus it
+is necessary that A c IFX .
+Let us examine when an element u = J2l=i uie' °f V *s m ^± • Since
+B(e¡ + ep+j, u) must vanish for all j = 1,2,...
+, p, we see that u £ WL if
+and only if u¡ + up+¡ = 0, for all j = 1,2,...
+, p . Simply put, this says that
+IFX = IF © IF], where Wx is the span of {e2/7+i, e2p+2, ■•■ , e„}.
+Our problem of finding a maximal ß-isotropic extension IF' of W of the
+form IF' = IF © A now reduces to finding a subspace A which is maximal
+
+License or copyright restrictions may apply to redistribution; see http://www.ams.org/journal-terms-of-use
+
+456
+
+J. A. WOOD
+
+among all subspaces with the following property: A is ß-isotropic and A c W\.
+If we denote by ßi the restriction of ß to Wx, then the maximal A we
+seek is just a maximal ßi -isotropic subspace of IF]. On IF], Qx has type
+(0, n - 2p), so that A is just an ordinary doubly-even self-orthogonal code in
+an ambient space of dimension n - 2p. By the known theory of such codes
+[23, Remark 3.23], such a maximal A has dimension
+
+_([(n-2p)/2]
+imA- | r/„_2p)/2]-i
+The result is now apparent.
+
+if n-2p = 0, 1, 7 mod 8,
+if «-2/7 = 2, 3,4, 5, 6 mod 8.
+
+D
+
+The following corollary generalizes the coding theory result that a doublyeven self-dual code can occur only in a space V whose dimension is a multiple
+
+of 8.
+Corollary. Suppose Q is a nonsingular Z/4-valued quadratic form on a Z/2vector space V, with associated bilinear form B. Then there exists a Q-isotropic
+
+subspace W of V which is self-dual (i.e., W = IFX) if and only if a(Q) = 0
+mod 8.
+Proof. Self-duality implies that dim V = n is even and equal to 2 dim IF.
+Among the admissible dimensions for maximal ß-isotropic subspaces from the
+theorem, we clearly need dim IF = n/2, in which case a(Q) = 0, 1, 7 mod
+8. From property (6) of Brown's theorem, we are reminded that a(Q) =
+dim V mod 2. Since dim V is even, o(Q) = 0 mod 8 is forced.
+Conversely, if er(ß) = 0 mod 8, then dim V is even and i(Q) = [n/2] =
+n/2. Thus any maximal ß-isotropic subspace is self-dual. D
+Some calculations of Arf invariants. We mentioned above, in connection with
+doubly-even self-orthogonal codes, that these codes can be interpreted both as
+ß-isotropic subspaces for the Z/4-valued quadratic form Q(u) = wt(w) mod 4
+on V, as well as ß-isotropic subspaces for the ordinary quadratic form Q(u) =
+5 wt(i/) mod 2 on I(V). Quillen described the Arf invariants of the ordinary
+quadratic forms in [18, §2], and here we provide an alternate calculation, using
+the cr-invariant.
+Property (11) of Brown's theorem says that a(Q) is related to ß by
+V/ö(")
+
+= v/2dimKe£i^2,
+
+where i = V^-T. If dim F = n and Q(u) = wt(«)mod4
+with respect to
+an orthonormal basis ex, e2, ... , e„ of V, then there are (k) elements of V
+having weight k . If we let S(Q) denote the sum J2ueV iQ{u), then
+
+s(Q)= Y,i^ = £(nXk = (i + i)"
+uev
+
+= V2n(^-J
+
+k=o ^ '
+
+= V2Heif
+
+and a(Q) —n mod 8. Of course, this also follows from property (8) of Brown's
+theorem.
+
+License or copyright restrictions may apply to redistribution; see http://www.ams.org/journal-terms-of-use
+
+WITTS EXTENSIONTHEOREM
+
+457
+
+Next we restrict ß to
+
+I(V) = {u £ V I B(u, u) = 0} = {u £ V | u has even weight}.
+If we denote this restricted quadratic form by ßi, then we can describe S(QX).
+
+Proposition. S(QX) = \f2 cos(nn/4) = x(n)2^"^2^, where
+
+(1,
+0,
+-1,
+
+« = 0,1,7 mod 8,
+« = 2,6 mod 8,
+« = 3,4,5 mod 8.
+
+Proof. 5(ßi) = ¿Zuei(V)iQ(u)■ But !(v) consists of those u £ V having even
+weight, i.e., those u e V with Q(u) even. This means that 5(ßi) is just the
+
+real part of S(Q) = V2"eiK"/4, and the result follows. D
+In order to calculate o(Qx), we must remember that Brown's theorem on
+a(Q) applies only to nonsingular ß's. If « = dim V is even, then dim/(F) =
+n - 1 is odd, and it is impossible for ß (necessarily alternating on /(F) ) to
+be nonsingular on I(V). We can be more precise: /(F) = (l)x , where 1 is the
+"all-one" vector 1 = ex + e2 H-\- e„ . B is nonsingular on I(V) if and only
+
+if 1 £ I(V), i.e., if and only if n is odd.
+If « is odd, then [n/2] = (n - l)/2, and 5(ßi) = x(n)V2~dimI{V).Thus
+cr(ßi) = 0mod8 if *(«) =1 (» = 1, 7 mod 8 ), and a(Qx) = 4 mod 8 if
+X(n) - -I (« = 3,5 mod 8). For ordinary quadratic forms, these cases correspond to Arf invariants 0 and 1, respectively, by property (7) of Brown's
+theorem.
+If « is even, 1 6/(F) and ß is singular on I(V). We must next distinguish
+two cases which depend on the value of ß(l). ß(l) = « mod 4, so ß(l) = 0 if
+
+n = 0 mod 4, and ß(l) = 2 if « = 2 mod 4. When ß(l) ^0 ( « = 2 mod 4 ),
+ß is said to be a defective quadratic form [7, §1.16]; this case lies outside the
+scope of our theory.
+When ß(l) = 0 ( n = 0 mod 4 ), then we can reduce to the nonsingular case
+by working with the induced quadratic form Q' on the quotient space N =
+I(V)/(\).
+Modulo (1), every element of I(V) of weight > «/2 is equivalent
+to one of weight < «/2 (just add 1 ). In addition, every element u of weight
+precisely «/2 such that B(u, e„) — 1 is equivalent to the element u + 1 of
+weight «/2 but with ß(n+l, e„) = 0. So, to calculate S(Q'), we sum only over
+elements of /(F) with weight < «/2 or with weight = «/2 and B(u, en) = 0.
+But this yields exactly half of 5(ßi) ! Thus 5(ß') = \S(QX) = \y>(n)2n¡2 =
+
+X(n)V2dimN,and a(Q') = 0 if « = 0mod8,
+
+a(Q') = 4 if n = 4 mod 8.
+
+These correspond to Arf invariants 0 and 1, respectively.
+We summarize these results in the following proposition.
+Proposition. Let V have dimension «, and let Q be the ordinary quadratic
+
+formón I(V) definedby
+Q(u) = 5 wt(«) mod 2.
+
+(1) If n is odd, then Q is nonsingular, and Arf(ß) = 0 if n = 1,1 mod 8,
+Arf(ß) =1 if n = 3, 5 mod 8.
+License or copyright restrictions may apply to redistribution; see http://www.ams.org/journal-terms-of-use
+
+458
+
+J. A. WOOD
+
+(2) //"« = 0mod4,
+
+ß is singular, but Q' on I(V)/(\)
+
+is nonsingular with
+
+Arf(ß') = 0 when « = 0 mod 8, and Arf(ß') = 1 when n = 4 mod 8.
+(3) If « = 2 mod 4, Q is defective.
+Final example. It was proved in the classification results of §3 that if ß was
+not alternating, then ß had a certain type (p, « - p), where p was uniquely
+determined mod 4. We wish to exploit the mod 4 ambiguity of p to give a
+final example.
+If V has dimension dim V = « and ß is not alternating, then F admits
+an orthonormal basis ex, e2, ... , en . If a Z/4-valued quadratic form ß has
+ß as its associated bilinear form and Q has type (p, n - p), then we can
+assume that ß(e,) = 1, for i = 1,2,...
+, p, and that ß(<?,) = -1, for i =
+
+p + 1, p + 2, ... ,«. It follows that a(Q) = 2p - « mod 8 .
+Suppose now that « = 0 mod 8, say « = 8/c, and that we consider the
+Z/4-valued quadratic form ß of type (4k, 4k). There is an obvious maximal
+ß-isotropic subspace IF given by the span of {ex+e4k+\, ^2+ ^+2 >• ■• . e*k+
+
+e$k}, such that dim W = 4k.
+Because the type of ß depends upon the choice of orthonormal basis, it is
+possible to find a new orthonormal basis of V which makes ß of type (8/c, 0).
+Expressed in terms of this new basis, IF becomes a doubly-even self-dual code.
+For example, if one makes the following change of basis:
+
+fiI= e,1,
+fïj+\
+
+i= 1,2, ... ,4k,
+
+= ?4j+2 + ^4j+3 + &U+4,
+
+f4j+2 = ?4j+l + ?4j+3 + e4j+4 >
+f4j+3 = ?4j+l + ?4j+2 + ?4j+4 >
+
+f4j+4 = e4j+x + e4j+2 + e4j+y,
+
+j = k, k + 1, ... , 2k - 1,
+
+then ß has type (8k, 0), and IF becomes a product of A: copies of the
+extended Hamming code E$ (see [16] or [23, 3.14]).
+We invite the reader to experiment with other changes of basis in order to
+produce other doubly-even self-dual codes.
+Appendix. Prange's
+
+proof of Witt's extension
+
+theorem
+
+In this appendix we include an exposition of a proof of Witt's extension theorem for ordinary quadratic forms in characteristic two due to E. Prange [17].
+There are many interesting ideas in Prange's proof; among them are: considering the graph of the isometry, showing that the graph is totally isotropic, and
+phrasing the extension conditions for the isometry in terms of orthogonality
+properties of the graph. These ideas deserve a larger audience. Since Prange
+never published his proof, the author hopes that the following exposition of
+Prange's work will fill a gap in the literature and be useful to other mathematicians.
+Notation is as in §4. Recall the statement of the theorem.
+Theorem. Suppose that B is a nonsingular symmetric bilinear form on the vector
+space V. Let Wx and W2 be subspaces of V, and suppose that f:Wx—>V is
+an isometry, with image W2 = f(Wx). Then f can be extended to an isometry
+
+f:V -» V if and only if Wxn /(F)x = W2n /(F)x
+Wxn I(V)1- is the identity.
+License or copyright restrictions may apply to redistribution; see http://www.ams.org/journal-terms-of-use
+
+and f restricted to
+
+WITTS EXTENSIONTHEOREM
+
+459
+
+Proof. Wall's lemma of §4 implies that the conditions listed are necessary. For
+the converse, assume that the conditions listed are satisfied. The key idea is
+that the graph of an isometry is a totally isotropic subspace of the product
+space V x V .
+_ We shall often use the product space V x V, equipped with the bilinear form
+
+B,
+B((ux ,vx),(u2,
+
+v2)) = B(ux, u2) + B(vx, v2).
+
+Note that B((u, v), (u, v)) = B(u, u) + B(v , v) = B(u + v, u + v). Thus
+(u, v) £ I(V x V) if and only if u + v £ I(V).
+Let G be the graph of the isometry /: IF] —>IF2, i.e.,
+G = {(u, /(«)) \u£Wx}cWxxW2cVxV.
+Because / is an isometry, it follows that G c Gx and hence that G c I(VxV).
+Another way to write this is u + f(u) £ I(V), for all u £ Wx.
+In order to extend / to a subspace Wx + (x) by setting f(x) = y, the
+following conditions must hold: x 0 Wx, y & W2, (x, y) £ I(V x V) (the
+fancy way of saying that ß(x, x) = B(y, y) ), and (x, y) £ Gx . The last two
+conditions say that the extended map is an isometry.
+The first step is to extend / (via the identity) to those points of I(V)1- which
+are not in IF] . Let x £ /(F)x , x g Wx. By hypothesis, x £ W2. Clearly,
+(x,x) € I(V x V). Finally, (x,x) £ Gx, because ß((x,x),
+(u,f(u)))
+=
+
+ß(x, M)+ ß(x, f(új) = ß(x, u + f(u)) = 0, and u + f(u) £l(V).
+f(x) — x extends / to all of I(V)X.
+
+/(F)xc
+
+Thus setting
+
+From here on, we may assume that
+
+wxnw2.
+
+Once /(F)x c IF] n IF2, the conditions for extending / by setting f(x) = y
+can be simplified. We claim that Gx c I(V x V). Let (ux, w2) £ Gx and v £
+I(V)1- (so (v,v)£G).
+Then 0 = B((ux, u2), (v , v)) = B(ux, v)+B(u2, v) =
+B(ux +u2,v),so
+that ux + u2 £ I(V). This implies that (ux, u2) £ I(V x V).
+The conditions needed to extend / by setting f(x) = y are now: x g Wx,
+y£W2, and (x, y) e Gx .
+Denote by N the subspace IFX x IF2X, which is contained in Gx . Because
+
+G c Gx , G + N c Gx . We claim that
+{(x, y) £ Gx | x € Wx or y £ W2}c G + N.
+Indeed, if (x, v) £ Gx and x € IF], then it suffices to show that (x, y) +
+
+(x,f(x)) = (0, y + f(x)) £ Gx is actually in N. Since 0 £ IFX , all that
+remains is to show that y + f(x) £ IF2X. To this end, let v £ W2 = f(Wx),
+so there exists u £ Wx with f(u) = v . Then B(y + f(x), v) = ß(0, u) +
+
+B(y + f(x) ,v) = B((0,y + f(x)) ,(u,v))
+
+= 0, since (0, y + f(x)) £ Gx and
+
+(u, v) £ G. A similar argument applies when one assumes that y £ W2.
+The final step of the proof begins by observing that IFX c Wx if and only
+if IF2Xc W2. To see this, note that the isometry f:Wx -» W2 induces an
+isometry between IFX n Wx and IF2Xn IF2. The result follows by counting
+dimensions.
+To finish the proof, we wish to show that if IF] is a proper subspace of
+V, then we can extend / by setting f(x) - y, for some x & Wx, y £ W2,
+(x, y) e Gx . We examine two cases, depending upon whether IFX c Wx or
+not.
+
+License or copyright restrictions may apply to redistribution; see http://www.ams.org/journal-terms-of-use
+
+460
+
+J. A. WOOD
+
+If IFX £ IF], then, as above, IF2X(£_W2. Now choose any x £ IFX \ IF] ,
+y £ W2L\ W2. Clearly, (x, y) £ Gx , and we can extend /.
+If IFX c Wx, then any point of Gx which is not in G + N will define
+an extension for /, because G + N contains the subset {(x, y) £ Gx | x £
+Wx or y £ W2}. It remains to show that such points exist whenever IF] is a
+proper subset of V. We do this by a dimension count. Let « = dim V and
+
+t —dim IF] = dim W2- dim G. Then dim N = 2(« - t), and
+dim(G n N) = dim(IF] n !FX) = dim IFX = n - t.
+
+(This uses IFX c Wx, and so IF2Xc W2.) Thus dim(G + N) = n. But
+dimGx = 2«-i is greater than « = dim(G+N) whenever t < n , i.e., whenever
+IF] is a proper subspace of V . Thus, extensions always exist whenever Wx is
+a proper subspace of V . D
+Acknowledgments
+The author thanks William Browder for suggesting Brown's paper and Edward F. Assmus, Jr. for teaching him about the work of Prange, for suggesting
+that an exposition of Prange's work be included here, and for other helpful
+advice and encouragement.
+This paper was written while the author was on sabbatical leave from Bowdoin College and visiting Lehigh University. The author thanks both institutions
+for their hospitality and financial support.
+
+References
+1. A. A. Albert, Symmetric and alternate matrices in an arbitrary field, Trans. Amer. Math.
+
+Soc. 43(1938), 386-436.
+2. C. Arf, Untersuchungen über quadratische Formen in Körpern der Charakteristik
+
+2 . I, J.
+
+Reine Angew. Math. 183 (1941), 148-167.
+3. E. H. Brown, Jr., Generalizations of the Kervaire invariant, Ann. of Math. (2) 95 (1972),
+
+368-383.
+4. C. Chevalley, The algebraic theory ofspinors, Columbia Univ. Press, New York, 1954.
+
+5. L. E. Dickson, Linear groups, Dover, New York, 1958; first published in 1901 by B. G.
+Teubner, Leipzig .
+6. J. Dieudonné, Sur les groupes classiques, 3rd ed., Actualités Sei. Indust., no. 1040, Hermann,
+
+Paris, 1973; first edition was published in 1948 .
+7. _,
+
+La géométrie des groupes classiques, Ergeb. Math. Grenzgeb., vol. 5, Springer-Verlag,
+
+Berlin, Göttingen, and Heidelberg, 1955.
+8. N. Jacobson, Lectures in abstract algebra, Vol. 2, Linear Algebra, Van Nostrand, Toronto,
+New York, and London, 1953.
+9. I. Kaplansky, Forms in infinite dimensional spaces, An. Acad. Brasil. Ciênc. 22 (1950),
+
+1-17.
+10. _,
+
+Linear algebra and geometry: A second course, Allyn and Bacon, Boston, Mass.,
+
+1969.
+11. W. Klingenberg and E. Witt, Über die Arfische Invariante quadratischer Formen mod 2 , J.
+
+Reine Angew. Math. 193 (1954), 121-122.
+12. F. J. MacWilliams and N. J. A. Sloane, The theory of error-correcting codes, North-
+
+Holland Math. Library, vol. 16, North-Holland, Amsterdam, New York, and Oxford, 1978.
+13. G. Pall, Hermitian quadratic forms in a quasi-field, Bull. Amer. Math. Soc. 51 (1945),
+
+889-893.
+
+License or copyright restrictions may apply to redistribution; see http://www.ams.org/journal-terms-of-use
+
+461
+
+WITT'S EXTENSIONTHEOREM
+
+14. V. Pless, On Witt's theorem for nonalternating symmetric bilinear forms over a field of
+
+characteristic 2, Proc. Amer. Math. Soc. 15 (1964), 979-983.
+15. _,
+
+On the invariants of a vector subspace of a vector space over afield of characteristic
+
+two, Proc. Amer. Math. Soc. 16 (1965), 1062-1067.
+16. _,
+
+A classification of self-orthogonal codes over GF(2), Discrete Math. 3 (1972), 209-
+
+246.
+17. E. Prange, Witt's theorem for characteristic two, unpublished manuscript dated July 5, 1963.
+18. D. Quillen, The mod 2 cohomology rings of extra-special 2-groups and the spinor groups,
+
+Math. Ann. 194 (1971), 197-212.
+19. O. Veblen and P. Franklin, On matrices whose elements are integers, Ann. of Math. (2) 23
+
+(1921), 1-15.
+20. G. E. Wall, On the conjugacy classes in the unitary, symplectic and orthogonal groups, J.
+
+Austral.Math. Soc. 3 (1963), 1-62.
+21. E. Witt, Theorie der quadratischen Formen in beliebigen Körpern, J. Reine Angew. Math.
+
+176(1937), 31-44.
+22. _,
+
+Über eine Invariante quadratischer Formen mod 2, J. Reine Angew. Math. 193
+
+(1954), 119-120.
+23. J. A. Wood, Spinor groups and algebraic coding theory, J. Combin. Theory Ser. A 51 (1989),
+277-313.
+Department of Mathematics, Computer
+Calumet, Hammond, Indiana 46323-2094
+E-mail address: woodja@pucal.bitnet
+
+Science, and Statistics,
+
+License or copyright restrictions may apply to redistribution; see http://www.ams.org/journal-terms-of-use
+
+Purdue
+
+University
+
+

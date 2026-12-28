@@ -1,0 +1,115 @@
+[OK 001] endpoint scalar equation M_5(tau_5)=tau_5 holds to >60 digits
+[OK 002] endpoint stationarity equation holds to >60 digits
+[OK 003] endpoint maximizer lies in L > log 4
+[OK 004] tau_5 is a genuine root in (0,1)
+[OK 005] rigorous bracket 1/10 < tau_5 < 5/8
+[OK 006] rigorous bracket 11/10 < alpha_5 < 13/8
+[OK 007] direct maximization reproduces M_5(tau_5) = tau_5
+[OK 008] maximizer is an interior critical point with negative curvature
+[OK 009] M_5(0.05) - tau < 0 (below threshold)
+[OK 010] M_5(0.1) - tau < 0 (below threshold)
+[OK 011] M_5(0.3) - tau < 0 (below threshold)
+[OK 012] M_5(0.55) - tau < 0 (below threshold)
+[OK 013] M_5(0.59) - tau < 0 (below threshold)
+[OK 014] M_5(0.6) - tau > 0 (above threshold)
+[OK 015] M_5(0.65) - tau > 0 (above threshold)
+[OK 016] M_5(0.8) - tau > 0 (above threshold)
+[OK 017] equality vector p_* satisfies Q_{alpha_5}(p_*) = alpha_5
+       tau_5   = 0.59702566243444235802125165157976240886970214942034
+       alpha_5 = 1.5970256624344423580212516515797624088697021494203
+       L_*     = 3.4401554438795054533550030791769917317737788254143
+       u_*     = 31.19180636687875347381054879495456744965531977064
+[OK 018] psi_{5/8}(7/2) > 5/8 numerically
+[OK 019] rational bound (68/361)*(339/100) > 5/8
+[OK 020] M_5(0.1) <= (64/e^2)*tau^2
+[OK 021] M_5(0.2) <= (64/e^2)*tau^2
+[OK 022] M_5(0.3) <= (64/e^2)*tau^2
+[OK 023] M_5(0.4) <= (64/e^2)*tau^2
+[OK 024] M_5(0.5) <= (64/e^2)*tau^2
+[OK 025] cosh(x)-1 <= x on a fine grid in [0, 3/2]
+[OK 026] symbolic hyperbolic normal form identity (4.8)
+[OK 027] symbolic comparison B_5 - B_(1,1)/(2,2) numerator factorization
+[OK 028] symbolic comparison B_5 - B_(1,2) numerator factorization
+[OK 029] symbolic comparison B_5 - B_(1,3) numerator factorization
+[OK 030] symbolic comparison B_5 - B_(2,3) numerator factorization
+[OK 031] B_(1,1)(2) <= B_5(2)
+[OK 032] B_(2,2)(2) <= B_5(2)
+[OK 033] B_(1,2)(2) <= B_5(2)
+[OK 034] B_(1,3)(2) <= B_5(2)
+[OK 035] B_(2,3)(2) <= B_5(2)
+[OK 036] B_(1,1)(2.2) <= B_5(2.2)
+[OK 037] B_(2,2)(2.2) <= B_5(2.2)
+[OK 038] B_(1,2)(2.2) <= B_5(2.2)
+[OK 039] B_(1,3)(2.2) <= B_5(2.2)
+[OK 040] B_(2,3)(2.2) <= B_5(2.2)
+[OK 041] B_(1,1)(2.5) <= B_5(2.5)
+[OK 042] B_(2,2)(2.5) <= B_5(2.5)
+[OK 043] B_(1,2)(2.5) <= B_5(2.5)
+[OK 044] B_(1,3)(2.5) <= B_5(2.5)
+[OK 045] B_(2,3)(2.5) <= B_5(2.5)
+[OK 046] B_(1,1)(3) <= B_5(3)
+[OK 047] B_(2,2)(3) <= B_5(3)
+[OK 048] B_(1,2)(3) <= B_5(3)
+[OK 049] B_(1,3)(3) <= B_5(3)
+[OK 050] B_(2,3)(3) <= B_5(3)
+[OK 051] B_(1,1)(4) <= B_5(4)
+[OK 052] B_(2,2)(4) <= B_5(4)
+[OK 053] B_(1,2)(4) <= B_5(4)
+[OK 054] B_(1,3)(4) <= B_5(4)
+[OK 055] B_(2,3)(4) <= B_5(4)
+[OK 056] B_(1,1)(6) <= B_5(6)
+[OK 057] B_(2,2)(6) <= B_5(6)
+[OK 058] B_(1,2)(6) <= B_5(6)
+[OK 059] B_(1,3)(6) <= B_5(6)
+[OK 060] B_(2,3)(6) <= B_5(6)
+[OK 061] branch (1,1) at L=0, tau=5/8 is <= tau
+[OK 062] branch (2,2) at L=0, tau=5/8 is <= tau
+[OK 063] branch (1,2) at L=0, tau=5/8 is <= tau
+[OK 064] branch (1,3) at L=0, tau=5/8 is <= tau
+[OK 065] branch (2,3) at L=0, tau=5/8 is <= tau
+[OK 066] branch (1,1) at L=0.5, tau=5/8 is <= tau
+[OK 067] branch (2,2) at L=0.5, tau=5/8 is <= tau
+[OK 068] branch (1,2) at L=0.5, tau=5/8 is <= tau
+[OK 069] branch (1,3) at L=0.5, tau=5/8 is <= tau
+[OK 070] branch (2,3) at L=0.5, tau=5/8 is <= tau
+[OK 071] branch (1,1) at L=1, tau=5/8 is <= tau
+[OK 072] branch (2,2) at L=1, tau=5/8 is <= tau
+[OK 073] branch (1,2) at L=1, tau=5/8 is <= tau
+[OK 074] branch (1,3) at L=1, tau=5/8 is <= tau
+[OK 075] branch (2,3) at L=1, tau=5/8 is <= tau
+[OK 076] branch (1,1) at L=1.5, tau=5/8 is <= tau
+[OK 077] branch (2,2) at L=1.5, tau=5/8 is <= tau
+[OK 078] branch (1,2) at L=1.5, tau=5/8 is <= tau
+[OK 079] branch (1,3) at L=1.5, tau=5/8 is <= tau
+[OK 080] branch (2,3) at L=1.5, tau=5/8 is <= tau
+[OK 081] branch (1,1) at L=2, tau=5/8 is <= tau
+[OK 082] branch (2,2) at L=2, tau=5/8 is <= tau
+[OK 083] branch (1,2) at L=2, tau=5/8 is <= tau
+[OK 084] branch (1,3) at L=2, tau=5/8 is <= tau
+[OK 085] branch (2,3) at L=2, tau=5/8 is <= tau
+[OK 086] symbolic Hessian formula (2.1) in dimension five
+[OK 087] explicit direction identity (2.5) at alpha=1.5
+[OK 088] explicit direction has sum zero at alpha=1.5
+[OK 089] explicit direction identity (2.5) at alpha=2.0
+[OK 090] explicit direction has sum zero at alpha=2.0
+[OK 091] explicit direction identity (2.5) at alpha=2.5
+[OK 092] explicit direction has sum zero at alpha=2.5
+[OK 093] explicit direction identity (2.5) at alpha=1.5
+[OK 094] explicit direction has sum zero at alpha=1.5
+[OK 095] explicit direction identity (2.5) at alpha=2.0
+[OK 096] explicit direction has sum zero at alpha=2.0
+[OK 097] explicit direction identity (2.5) at alpha=2.5
+[OK 098] explicit direction has sum zero at alpha=2.5
+[OK 099] exact rational value Q_2(21/25,1/25^4) = 89/25
+[OK 100] Q_2(p^(2)) = 89/25 > 2
+[OK 101] rational cube-root bound certifies Q_{5/3}(8/9,1/36^4) > 5/3
+       certified lower bound Q_(5/3) > 1.807761082954 > 1.666666666667
+[OK 102] high-precision Q_{5/3} exceeds 5/3
+       Q_(5/3)(p) = 1.80776108295377755904293
+[OK 103] boundary family p^(epsilon) gives Q_{5/2}(p) > 5/2
+[OK 104] diagnostic random concavity slacks positive for orders 1.2,1.5,1.59
+[OK 105] rational vector above threshold sums to one
+[OK 106] rational diagonal vector violates Q_alpha <= alpha at alpha=1.7
+
+All 106 verifications completed.
+ALL CHECKS PASSED

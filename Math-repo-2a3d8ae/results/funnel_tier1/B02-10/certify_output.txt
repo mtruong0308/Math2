@@ -1,0 +1,532 @@
+
+==============================================================================
+1. FINITE-LEVEL/PROFINITE SPECTRA, HEAT TRACE AND SPECTRAL ZETA
+==============================================================================
+D^alpha on Z_p: eigenvalues 0 (mult 1) and p^{alpha j} (mult phi(p^j)), j>=1.
+D_n^alpha (compression to C_n=Z/p^nZ): eigenvalues 0 and p^{alpha j}, 1<=j<=n.
+
+p=2, alpha=2: (j, eigenvalue, multiplicity)
+   j=1:        4, mult      1
+   j=2:       16, mult      2
+   j=3:       64, mult      4
+   j=4:      256, mult      8
+  Heat trace at t=1.7:
+    n=1 H_n=1.001113775148  |H-H_n|<=3.078e-12 (analytic bound 2.941e-01)
+    n=2 H_n=1.001113775151  |H-H_n|<=2.243e-47 (analytic bound 1.471e-01)
+    n=3 H_n=1.001113775151  |H-H_n|<=0.000e+00 (analytic bound 7.353e-02)
+    n=5 H_n=1.001113775151  |H-H_n|<=0.000e+00 (analytic bound 1.838e-02)
+  Spectral zeta at s=2,3 (finite levels and limit):
+    s=2.0 limit=0.071428571428571428571
+      n=1 zeta_n=0.0625  tail=0.0089286
+      n=2 zeta_n=0.0703125  tail=0.0011161
+      n=3 zeta_n=0.0712890625  tail=0.00013951
+    s=3.0 limit=0.016129032258064516129
+      n=1 zeta_n=0.015625  tail=0.00050403
+      n=2 zeta_n=0.01611328125  tail=1.5751e-5
+      n=3 zeta_n=0.0161285400390625  tail=4.9222e-7
+
+p=3, alpha=2: (j, eigenvalue, multiplicity)
+   j=1:        9, mult      2
+   j=2:       81, mult      6
+   j=3:      729, mult     18
+   j=4:     6561, mult     54
+  Heat trace at t=1.7:
+    n=1 H_n=1.000000453236  |H-H_n|<=9.458e-60 (analytic bound 1.743e-01)
+    n=2 H_n=1.000000453236  |H-H_n|<=0.000e+00 (analytic bound 5.810e-02)
+    n=3 H_n=1.000000453236  |H-H_n|<=0.000e+00 (analytic bound 1.937e-02)
+    n=5 H_n=1.000000453236  |H-H_n|<=0.000e+00 (analytic bound 2.152e-03)
+  Spectral zeta at s=2,3 (finite levels and limit):
+    s=2.0 limit=0.025641025641025641026
+      n=1 zeta_n=0.0246913580246914  tail=0.00094967
+      n=2 zeta_n=0.0256058527663466  tail=3.5173e-5
+      n=3 zeta_n=0.0256397229419635  tail=1.3027e-6
+    s=3.0 limit=0.0027548209366391184573
+      n=1 zeta_n=0.00274348422496571  tail=1.1337e-5
+      n=2 zeta_n=0.00275477428350466  tail=4.6653e-8
+      n=3 zeta_n=0.00275482074465091  tail=1.9199e-10
+
+p=5, alpha=2: (j, eigenvalue, multiplicity)
+   j=1:       25, mult      4
+   j=2:      625, mult     20
+   j=3:    15625, mult    100
+   j=4:   390625, mult    500
+  Heat trace at t=1.7:
+    n=1 H_n=1.000000000000  |H-H_n|<=0.000e+00 (analytic bound 7.529e-02)
+    n=2 H_n=1.000000000000  |H-H_n|<=0.000e+00 (analytic bound 1.506e-02)
+    n=3 H_n=1.000000000000  |H-H_n|<=0.000e+00 (analytic bound 3.012e-03)
+    n=5 H_n=1.000000000000  |H-H_n|<=0.000e+00 (analytic bound 1.205e-04)
+  Spectral zeta at s=2,3 (finite levels and limit):
+    s=2.0 limit=0.0064516129032258064516
+      n=1 zeta_n=0.0064  tail=5.1613e-5
+      n=2 zeta_n=0.0064512  tail=4.129e-7
+      n=3 zeta_n=0.0064516096  tail=3.3032e-9
+    s=3.0 limit=0.00025608194622279129321
+      n=1 zeta_n=0.000256  tail=8.1946e-8
+      n=2 zeta_n=0.00025608192  tail=2.6223e-11
+      n=3 zeta_n=0.0002560819462144  tail=8.3913e-15
+
+
+------------------------------------------------------------------------------
+1b. Functional equation and Mellin residue expansion
+------------------------------------------------------------------------------
+H(p^{-alpha} t) = p H(t) - (p-1)(1-e^{-t});
+H(t) = t^{-1/alpha} P(log_p t) + sum_{m>=1} (-1)^m/m! zeta_D(-m) t^m
+with P(x)=R sum_k Gamma(s_k) exp(-2 pi i k x/alpha), s_k=(1+2pi i k/log p)/alpha,
+R=(1-p^{-1})/(alpha log p).  The m=1 coefficient is -zeta_D(-1)=(p-1)p^alpha/(p^{1+alpha}-1).
+
+p=2 functional-equation residual: 0.0
+  p=2 t=1e-3: H=20.188361508441 t^{-1/2}P=20.187790337850 H-leading=5.711706e-04 c1*t=5.714286e-04 (H-leading-c1*t)=-2.580e-07 c2*t^2=-2.581e-07
+p=3 functional-equation residual: -7.24454e-71
+  p=3 t=1e-3: H=17.274664837032 t^{-1/2}P=17.273972863940 H-leading=6.919731e-04 c1*t=6.923077e-04 (H-leading-c1*t)=-3.346e-07 c2*t^2=-3.347e-07
+p=5 functional-equation residual: 0.0
+  p=5 t=1e-3: H=15.606484592264 t^{-1/2}P=15.605678540646 H-leading=8.060516e-04 c1*t=8.064516e-04 (H-leading-c1*t)=-4.000e-07 c2*t^2=-4.001e-07
+
+------------------------------------------------------------------------------
+1c. Exact identity (3.8) check at t=0.1,1.7,5.0
+------------------------------------------------------------------------------
+p=2 t=0.1: H=2.0807593111786207773 RHS=2.0807593111786207773 residual=-3.6223e-71
+p=2 t=1.7: H=1.0011137751509224592 RHS=1.0011137751509224592 residual=-1.8111e-71
+p=2 t=5.0: H=1.0000000020611536224 RHS=1.0000000020611536224 residual=-5.4427e-64
+p=3 t=0.1: H=1.8149605543096714237 RHS=1.8149605543096714237 residual=-5.4334e-71
+p=3 t=1.7: H=1.0000004532360255531 RHS=1.0000004532360255531 residual=-3.6223e-71
+p=3 t=5.0: H=1.0000000000000000001 RHS=1.0000000000000000001 residual=-7.2569e-64
+p=5 t=0.1: H=1.3283399944955951807 RHS=1.3283399944955951807 residual=-1.8111e-71
+p=5 t=1.7: H=1.0000000000000000014 RHS=1.0000000000000000014 residual=3.6223e-71
+p=5 t=5.0: H=1.0 RHS=1.0 residual=-8.7083e-64
+
+==============================================================================
+1d. EXPLICIT HEAT AND GREEN KERNELS ON Z_p
+==============================================================================
+D^alpha eigenbasis chi_xi; kernel K_t(x,y)=K_t(x-y)=sum_xi exp(-t|xi|_p^alpha) chi_xi(x-y).
+For x != 0, k=v_p(x): K_t(x) = 1 + sum_{m=1}^k phi(p^m)e^{-t p^{alpha m}} - p^k e^{-t p^{alpha(k+1)}}.
+K_t(0)=H(t)=1+sum_{m>=1} phi(p^m)e^{-t p^{alpha m}}.
+Green kernel (alpha>1, on mean-zero functions): G(0)=sum_{m>=1} phi(p^m)p^{-alpha m},
+G(x)=sum_{m=1}^k phi(p^m)p^{-alpha m} - p^{k(1-alpha)-alpha} for v_p(x)=k>=0.
+For alpha=2: G(0)=1/p, G(x)=p^{-1}-p^{-k-1}-p^{-k-2} (k=v_p(x)>=0), integral over Z_p =0.
+
+p=2 n=3 N=8, t=0.7: direct character sum vs shell formula
+   x=0: direct=1.060837411017  formula=1.060837411017  diff=1.81e-71
+   x=1: direct=0.939189937375  formula=0.939189937375  diff=0.00e+00
+   x=2: direct=1.060782714233  formula=1.060782714233  diff=0.00e+00
+   x=3: direct=0.939189937375  formula=0.939189937375  diff=0.00e+00
+   x=4: direct=1.060837411017  formula=1.060837411017  diff=3.62e-71
+   x=5: direct=0.939189937375  formula=0.939189937375  diff=0.00e+00
+   x=6: direct=1.060782714233  formula=1.060782714233  diff=0.00e+00
+   x=7: direct=0.939189937375  formula=0.939189937375  diff=0.00e+00
+   Green G(0)=0.5  (predicted 1/p=0.5)
+   G(x=1, k=0): direct=-0.250000000000 formula=-0.250000000000 diff=0.00e+00
+   G(x=2, k=1): direct=0.125000000000 formula=0.125000000000 diff=1.13e-72
+   G(x=3, k=0): direct=-0.250000000000 formula=-0.250000000000 diff=4.53e-72
+   G(x=4, k=2): direct=0.312500000000 formula=0.312500000000 diff=0.00e+00
+   G(x=5, k=0): direct=-0.250000000000 formula=-0.250000000000 diff=0.00e+00
+
+p=3 n=2 N=9, t=0.7: direct character sum vs shell formula
+   x=0: direct=1.003672609554  formula=1.003672609554  diff=3.62e-71
+   x=1: direct=0.998163695223  formula=0.998163695223  diff=0.00e+00
+   x=2: direct=0.998163695223  formula=0.998163695223  diff=0.00e+00
+   x=3: direct=1.003672609554  formula=1.003672609554  diff=1.81e-71
+   x=4: direct=0.998163695223  formula=0.998163695223  diff=0.00e+00
+   x=5: direct=0.998163695223  formula=0.998163695223  diff=0.00e+00
+   x=6: direct=1.003672609554  formula=1.003672609554  diff=1.81e-71
+   x=7: direct=0.998163695223  formula=0.998163695223  diff=0.00e+00
+   Green G(0)=0.333333333333  (predicted 1/p=0.333333333333)
+   G(x=1, k=0): direct=-0.111111111111 formula=-0.111111111111 diff=1.13e-72
+   G(x=2, k=0): direct=-0.111111111111 formula=-0.111111111111 diff=1.13e-72
+   G(x=3, k=1): direct=0.185185185185 formula=0.185185185185 diff=0.00e+00
+   G(x=4, k=0): direct=-0.111111111111 formula=-0.111111111111 diff=4.53e-72
+   G(x=5, k=0): direct=-0.111111111111 formula=-0.111111111111 diff=1.02e-71
+
+
+==============================================================================
+2. CERTIFIED EXTREMA OF THE LOG-PERIODIC HEAT PROFILE P(x)
+==============================================================================
+P(x) = R sum_{k in Z} Gamma((1+2pi i k/log p)/alpha) exp(-2pi i k x/alpha)
+t^{1/alpha} H(t) - P(log_p t) -> 0 as t -> 0; P is alpha-periodic, positive, nonconstant.
+Bounds use grid 20001 + analytic tail bound + analytic Lipschitz bound.
+
+p= 2 alpha=2:  min in [0.637815322, 0.637815782]  max in [0.640741776, 0.640742237]  mean=0.639277595  max/min=1.004589
+             tail_bound=6.484e-251  Lipschitz_bound=0.0046043
+p= 3 alpha=2:  min in [0.520614030, 0.520619504]  max in [0.554686224, 0.554691698]  mean=0.537785674  max/min=1.065457
+             tail_bound=1.491e-158  Lipschitz_bound=0.05474
+p= 5 alpha=2:  min in [0.379861403, 0.379881469]  max in [0.496336283, 0.496356349]  mean=0.440514999  max/min=1.306678
+             tail_bound=1.799e-108  Lipschitz_bound=0.20067
+p= 7 alpha=2:  min in [0.297800038, 0.297832430]  max in [0.474620035, 0.474652427]  mean=0.390369041  max/min=1.593863
+             tail_bound=7.384e-90  Lipschitz_bound=0.32394
+p=11 alpha=2:  min in [0.207837756, 0.207887865]  max in [0.456573857, 0.456623965]  mean=0.335986667  max/min=2.197021
+             tail_bound=4.387e-73  Lipschitz_bound=0.50111
+
+p= 2 alpha=1:  min in [0.721340390, 0.721340391]  max in [0.721354650, 0.721354651]  mean=0.721347520  max/min=1.000020
+             tail_bound=4.643e-501  Lipschitz_bound=1.488e-5
+p= 3 alpha=1:  min in [0.605913595, 0.605913715]  max in [0.607738793, 0.607738913]  mean=0.606826151  max/min=1.003013
+             tail_bound=2.857e-316  Lipschitz_bound=0.0023983
+p= 5 alpha=1:  min in [0.486373289, 0.486374997]  max in [0.507757382, 0.507759089]  mean=0.497067948  max/min=1.043970
+             tail_bound=4.735e-216  Lipschitz_bound=0.034148
+p= 7 alpha=1:  min in [0.415419059, 0.415423464]  max in [0.465178044, 0.465182449]  mean=0.440484293  max/min=1.119791
+             tail_bound=8.427e-179  Lipschitz_bound=0.088097
+p=11 alpha=1:  min in [0.327794818, 0.327804882]  max in [0.428193397, 0.428203462]  mean=0.379120356  max/min=1.306316
+             tail_bound=3.133e-145  Lipschitz_bound=0.20129
+
+
+==============================================================================
+3. WEYL LAW AND ITS LOG-PERIODIC OSCILLATION
+==============================================================================
+N(La)=#{xi in Q_p/Z_p : |xi|_p^alpha <= La} = p^{floor(log_p(La)/alpha)} for La>=1 (and 1 for La<1).
+Hence N(La)/La^{1/alpha} = p^{floor(x)-x}, x=log_p(La)/alpha, whose accumulation set is [1/p,1].
+
+p=2: sample ratios near x=k and x=k+1^-: min=0.500000347 max=1.000000000  predicted [1/p,1]=[0.500000,1]
+p=3: sample ratios near x=k and x=k+1^-: min=0.333333700 max=1.000000000  predicted [1/p,1]=[0.333333,1]
+p=5: sample ratios near x=k and x=k+1^-: min=0.200000322 max=1.000000000  predicted [1/p,1]=[0.200000,1]
+
+Exact finite-level counting: N_n(La)=p^{min(n,floor(log_p(La)/alpha))} (La>=1), 1 (La<1).
+No constant Weyl coefficient exists: limsup=1, liminf=1/p.
+
+==============================================================================
+4. BALL VLADIMIROV OPERATOR B^alpha (D^alpha = B^alpha + I - P_0)
+==============================================================================
+P_0 = projection onto constants. D^alpha = B^alpha + I - P_0, i.e. B^alpha = D^alpha - (I-P_0).
+B^alpha f(x)=p^alpha/Gamma_p(-alpha) int_{Z_p}(f(x)-f(y))|x-y|^{-1-alpha}dy,
+Gamma_p(-alpha)=(1-p^{-1})/(1-p^{-alpha}); eigenvalues p^{alpha n}-1 (mult phi(p^n)), 0 (mult 1).
+zeta_B(s)=sum_{n>=1} phi(p^n)(p^{alpha n}-1)^{-s}
+         =sum_{k>=0} binom(s+k-1,k) zeta_D(s+k)  (meromorphic continuation).
+
+p=2
+  s=2.5 direct=0.0665803175679032 continuation=0.0665803175679032 diff=1.13e-72
+  s=1.3 direct=0.326100271252978 continuation=0.326100271252978 diff=1.36e-71
+  pole s=0.5: eps*zetaB=(0.36067374512282 + 0.0j)  predicted residue=0.36067376022224
+  pole s=-0.5: eps*zetaB=(-0.1803369005397 + 0.0j)  predicted residue=-0.18033688011112
+  pole s=-1.5: eps*zetaB=(0.13525266243833 + 0.0j)  predicted residue=0.13525266008334
+  pole s=-2.5: eps*zetaB=(-0.11271055084724 + 0.0j)  predicted residue=-0.11271055006945
+  zeta_B(0)=-1.0 (exact -1);  zeta_B'(0) in [-0.843971899512333581, -0.843971899512333581]
+  det_zeta B = exp(-zeta_B'(0)) in [2.325585649347622, 2.325585649347622]
+
+p=3
+  s=2.5 direct=0.0111546335922879 continuation=0.0111546335922879 diff=7.07e-73
+  s=1.3 direct=0.158251094709499 continuation=0.158251094709499 diff=4.53e-72
+  pole s=0.5: eps*zetaB=(0.30341304671982 + 0.0j)  predicted residue=0.30341307554228
+  pole s=-0.5: eps*zetaB=(-0.1517065668608 + 0.0j)  predicted residue=-0.15170653777114
+  pole s=-1.5: eps*zetaB=(0.11377990602856 + 0.0j)  predicted residue=0.11377990332835
+  pole s=-2.5: eps*zetaB=(-0.094816585582212 + 0.0j)  predicted residue=-0.094816586106962
+  zeta_B(0)=-1.0 (exact -1);  zeta_B'(0) in [-0.75145645832262051, -0.75145645832262051]
+  det_zeta B = exp(-zeta_B'(0)) in [2.120085585361556, 2.120085585361556]
+
+p=5
+  s=2.5 direct=0.00141958828390129 continuation=0.00141958828390129 diff=5.31e-74
+  s=1.3 direct=0.0692676273722706 continuation=0.0692676273722706 diff=1.13e-72
+  pole s=0.5: eps*zetaB=(0.24853393554025 + 0.0j)  predicted residue=0.24853397382384
+  pole s=-0.5: eps*zetaB=(-0.12426702581675 + 0.0j)  predicted residue=-0.12426698691192
+  pole s=-1.5: eps*zetaB=(0.093200245413738 + 0.0j)  predicted residue=0.093200240183942
+  pole s=-2.5: eps*zetaB=(-0.077666866568456 + 0.0j)  predicted residue=-0.077666866819951
+  zeta_B(0)=-1.0 (exact -1);  zeta_B'(0) in [-0.60140514433619875, -0.60140514433619875]
+  det_zeta B = exp(-zeta_B'(0)) in [1.824680939969154, 1.824680939969154]
+
+
+==============================================================================
+5. FINITE-LEVEL ZETA ZEROS AND VALUES
+==============================================================================
+zeta_n(s)=(1-p^{-1}) X(1-X^n)/(1-X), X=p^{1-alpha s}.
+Zeros: X=e^{2pi i m/n}, m=1..n-1, i.e. s=(1-(2pi i/log p)(k+m/n))/alpha; all on Re s=1/alpha.
+At s=(1+2pi i k/log p)/alpha: zeta_n=(1-p^{-1}) n -> infinity.
+
+p=2 n=4 zero m=1: |zeta_n(s)|=5.794e-72
+p=2 n=4 zero m=2: |zeta_n(s)|=3.669e-72
+p=2 n=4 zero m=3: |zeta_n(s)|=2.270e-71
+  boundary sample s=0.5+0.37i, n=4: |zeta_n|=1.685625689
+  at s=1/2: zeta_n=2.0 (=(1-1/p)n=2.0)
+  zeta_D(-1)=-0.57142857142857142857
+  zeta_D(-2)=-0.51612903225806451613
+  zeta_D(-3)=-0.50393700787401574803
+  det_zeta D^alpha = p^{alpha/(p-1)} = 4.0;  Casimir zeta_D(-1/2) = -0.66666666666666666667
+
+p=3 n=4 zero m=1: |zeta_n(s)|=1.130e-71
+p=3 n=4 zero m=2: |zeta_n(s)|=6.442e-71
+p=3 n=4 zero m=3: |zeta_n(s)|=5.260e-71
+  boundary sample s=0.5+0.37i, n=4: |zeta_n|=1.683558403
+  at s=1/2: zeta_n=2.666666667 (=(1-1/p)n=2.666666666666666666666666666666666666666666666666666666666666666666667)
+  zeta_D(-1)=-0.69230769230769230769
+  zeta_D(-2)=-0.66942148760330578512
+  zeta_D(-3)=-0.66697163769441903019
+  det_zeta D^alpha = p^{alpha/(p-1)} = 3.0;  Casimir zeta_D(-1/2) = -0.75
+
+p=5 n=4 zero m=1: |zeta_n(s)|=9.139e-72
+p=5 n=4 zero m=2: |zeta_n(s)|=1.032e-71
+p=5 n=4 zero m=3: |zeta_n(s)|=6.465e-71
+  boundary sample s=0.5+0.37i, n=4: |zeta_n|=0.9821778053
+  at s=1/2: zeta_n=3.2 (=(1-1/p)n=3.2)
+  zeta_D(-1)=-0.80645161290322580645
+  zeta_D(-2)=-0.80025608194622279129
+  zeta_D(-3)=-0.80001024013107367774
+  det_zeta D^alpha = p^{alpha/(p-1)} = 2.2360679774997896964;  Casimir zeta_D(-1/2) = -0.83333333333333333333
+
+
+==============================================================================
+6. CYCLE LAPLACIAN, IHARA/EDGE ZETA, AND THEIR NEWTON POLYGONS
+==============================================================================
+Cycle C_N: Ihara zeta Z(u)=(1-u^N)^{-2}; Hashimoto edge matrix B has
+det(I-uB)=(1-u^N)^2, so the unweighted edge zeta equals the Ihara zeta.
+Spanning trees tau(C_N)=N, product of nonzero Laplacian eigenvalues = N^2.
+chi_N(T)=det(T-Delta_N)=(-1)^{N-1}(2-a^N-a^{-N}) with a+a^{-1}=2-T.
+Root valuations of chi_N(T)/T: 2/phi(p^m), multiplicity phi(p^m), m=1..n.
+
+p=2 n=1 N=2  match=True  Q(0)=-4  v_p(Q(0))=2  roots=[('2', 1)]
+p=2 n=2 N=4  match=True  Q(0)=-16  v_p(Q(0))=4  roots=[('2', 1), ('1', 2)]
+p=2 n=3 N=8  match=True  Q(0)=-64  v_p(Q(0))=6  roots=[('2', 1), ('1', 2), ('1/2', 4)]
+p=2 n=4 N=16  match=True  Q(0)=-256  v_p(Q(0))=8  roots=[('2', 1), ('1', 2), ('1/2', 4), ('1/4', 8)]
+p=2 n=5 N=32  match=True  Q(0)=-1024  v_p(Q(0))=10  roots=[('2', 1), ('1', 2), ('1/2', 4), ('1/4', 8), ('1/8', 16)]
+p=3 n=1 N=3  match=True  Q(0)=9  v_p(Q(0))=2  roots=[('1', 2)]
+p=3 n=2 N=9  match=True  Q(0)=81  v_p(Q(0))=4  roots=[('1', 2), ('1/3', 6)]
+p=3 n=3 N=27  match=True  Q(0)=729  v_p(Q(0))=6  roots=[('1', 2), ('1/3', 6), ('1/9', 18)]
+p=3 n=4 N=81  match=True  Q(0)=6561  v_p(Q(0))=8  roots=[('1', 2), ('1/3', 6), ('1/9', 18), ('1/27', 54)]
+p=5 n=1 N=5  match=True  Q(0)=25  v_p(Q(0))=2  roots=[('1/2', 4)]
+p=5 n=2 N=25  match=True  Q(0)=625  v_p(Q(0))=4  roots=[('1/2', 4), ('1/10', 20)]
+p=5 n=3 N=125  match=True  Q(0)=15625  v_p(Q(0))=6  roots=[('1/2', 4), ('1/10', 20), ('1/50', 100)]
+p=7 n=1 N=7  match=True  Q(0)=49  v_p(Q(0))=2  roots=[('1/3', 6)]
+p=7 n=2 N=49  match=True  Q(0)=2401  v_p(Q(0))=4  roots=[('1/3', 6), ('1/21', 42)]
+
+
+------------------------------------------------------------------------------
+Shifted Ihara numerator (1+v)^{M}-1  (edge zeta equals its square)
+------------------------------------------------------------------------------
+For M=p^A M_0 (p not | M_0): slopes -1/phi(p^a) mult phi(p^a), a=1..A,
+and slope 0 with multiplicity M-p^A (plus the root v=0 corresponding to zeta=1).
+For the squared polynomial (1-u^M)^2, all finite multiplicities double.
+p=2 n=1 M=2  match=True  slopes(-root vals)=[('1', 1)]
+p=2 n=2 M=4  match=True  slopes(-root vals)=[('1', 1), ('1/2', 2)]
+p=2 n=3 M=8  match=True  slopes(-root vals)=[('1', 1), ('1/2', 2), ('1/4', 4)]
+p=2 n=4 M=16  match=True  slopes(-root vals)=[('1', 1), ('1/2', 2), ('1/4', 4), ('1/8', 8)]
+p=3 n=1 M=3  match=True  slopes(-root vals)=[('1/2', 2)]
+p=3 n=2 M=9  match=True  slopes(-root vals)=[('1/2', 2), ('1/6', 6)]
+p=3 n=3 M=27  match=True  slopes(-root vals)=[('1/2', 2), ('1/6', 6), ('1/18', 18)]
+p=5 n=1 M=5  match=True  slopes(-root vals)=[('1/4', 4)]
+p=5 n=2 M=25  match=True  slopes(-root vals)=[('1/4', 4), ('1/20', 20)]
+p=7 n=1 M=7  match=True  slopes(-root vals)=[('1/6', 6)]
+p=7 n=2 M=49  match=True  slopes(-root vals)=[('1/6', 6), ('1/42', 42)]
+
+Ihara zeta coefficients: (1-u^N)^{-2}=sum_{k>=0}(k+1)u^{Nk}; first few nonzero at multiples of N.
+  N=5: coeffs at 0,5,10,15 = [1, 2, 3, 4]
+
+==============================================================================
+7. p-ADIC INTERPOLATION OF zeta_D AND NEWTON POLYGONS
+==============================================================================
+ell != p, m_ell=ell-1 (ell odd), m_2=2, s=r+m_ell t.
+F(t)=zeta_D(r+m_ell t)=C/(e^{ct}-B), C=(p-1)p^{-alpha r}, B=p^{1-alpha r}, c=alpha m_ell L_p,
+L_p=log_ell<p>.  Taylor coefficients:
+a_n = C (-c)^n A_n(B) / ((1-B)^{n+1} n!),  A_n Eulerian polynomial (A_0=1).
+If delta=v_ell(1-B)=0 (ell odd), the first Newton slope is sigma=v_ell(c)-1/(ell-1),
+and v_ell(a_{ell^k})-v_ell(a_0)=ell^k sigma + 1/(ell-1) exactly.
+
+ell=3 p=2 alpha=2 r=0 | delta=0 gamma=1 | sigma=1/2 | finite first slope=5/9 | stable=True
+   v(a_n), n=0..12: [0, 1, 3, 2, 4, 4, 5, 5, 7, 5, 7, 7, 8]
+   hull first segments: [(0, 0), (9, 5), (19, 11), (20, 13)]  slopes: [('5/9', 9), ('3/5', 10), ('2', 1)]
+   check n=ell^1=3: v(a_n)-v(a_0)=2  predicted=2  match=True
+   check n=ell^2=9: v(a_n)-v(a_0)=5  predicted=5  match=True
+
+ell=3 p=2 alpha=2 r=1 | delta=0 gamma=1 | sigma=1/2 | finite first slope=5/9 | stable=True
+   v(a_n), n=0..12: [0, 1, 3, 2, 4, 4, 5, 5, 7, 5, 7, 7, 8]
+   hull first segments: [(0, 0), (9, 5), (19, 11), (20, 13)]  slopes: [('5/9', 9), ('3/5', 10), ('2', 1)]
+   check n=ell^1=3: v(a_n)-v(a_0)=2  predicted=2  match=True
+   check n=ell^2=9: v(a_n)-v(a_0)=5  predicted=5  match=True
+
+ell=3 p=2 alpha=2 r=2 | delta=0 gamma=1 | sigma=1/2 | finite first slope=5/9 | stable=True
+   v(a_n), n=0..12: [0, 1, 4, 2, 5, 4, 6, 5, 8, 5, 8, 7, 9]
+   hull first segments: [(0, 0), (9, 5), (19, 11), (20, 14)]  slopes: [('5/9', 9), ('3/5', 10), ('3', 1)]
+   check n=ell^1=3: v(a_n)-v(a_0)=2  predicted=2  match=True
+   check n=ell^2=9: v(a_n)-v(a_0)=5  predicted=5  match=True
+
+ell=5 p=2 alpha=2 r=0 | delta=0 gamma=1 | sigma=3/4 | finite first slope=4/5 | stable=True
+   v(a_n), n=0..12: [0, 1, 2, 3, 6, 4, 5, 6, 8, 8, 8, 9, 11]
+   hull first segments: [(0, 0), (15, 12), (20, 17)]  slopes: [('4/5', 15), ('1', 5)]
+   check n=ell^1=5: v(a_n)-v(a_0)=4  predicted=4  match=True
+
+ell=5 p=2 alpha=2 r=1 | delta=0 gamma=1 | sigma=3/4 | finite first slope=4/5 | stable=True
+   v(a_n), n=0..12: [0, 1, 2, 3, 6, 4, 5, 6, 8, 8, 8, 9, 11]
+   hull first segments: [(0, 0), (15, 12), (20, 17)]  slopes: [('4/5', 15), ('1', 5)]
+   check n=ell^1=5: v(a_n)-v(a_0)=4  predicted=4  match=True
+
+ell=5 p=2 alpha=2 r=2 | delta=0 gamma=1 | sigma=3/4 | finite first slope=4/5 | stable=True
+   v(a_n), n=0..12: [0, 1, 2, 3, 5, 4, 5, 6, 9, 8, 8, 9, 11]
+   hull first segments: [(0, 0), (15, 12), (20, 17)]  slopes: [('4/5', 15), ('1', 5)]
+   check n=ell^1=5: v(a_n)-v(a_0)=4  predicted=4  match=True
+
+ell=5 p=2 alpha=2 r=3 | delta=0 gamma=1 | sigma=3/4 | finite first slope=4/5 | stable=True
+   v(a_n), n=0..12: [0, 1, 2, 3, 5, 4, 5, 6, 8, 8, 8, 9, 11]
+   hull first segments: [(0, 0), (15, 12), (19, 16), (20, 20)]  slopes: [('4/5', 15), ('1', 4), ('4', 1)]
+   check n=ell^1=5: v(a_n)-v(a_0)=4  predicted=4  match=True
+
+ell=5 p=3 alpha=2 r=0 | delta=0 gamma=1 | sigma=3/4 | finite first slope=4/5 | stable=True
+   v(a_n), n=0..12: [0, 1, 2, 3, 5, 4, 5, 6, 8, 8, 8, 9, 12]
+   hull first segments: [(0, 0), (15, 12), (20, 17)]  slopes: [('4/5', 15), ('1', 5)]
+   check n=ell^1=5: v(a_n)-v(a_0)=4  predicted=4  match=True
+
+ell=7 p=3 alpha=2 r=0 | delta=0 gamma=1 | sigma=5/6 | finite first slope=6/7 | stable=True
+   v(a_n), n=0..12: [0, 1, 2, 3, 4, 6, 7, 6, 7, 8, 9, 11, 12]
+   hull first segments: [(0, 0), (14, 12), (20, 18)]  slopes: [('6/7', 14), ('1', 6)]
+   check n=ell^1=7: v(a_n)-v(a_0)=6  predicted=6  match=True
+
+ell=7 p=2 alpha=2 r=0 | delta=0 gamma=1 | sigma=5/6 | finite first slope=6/7 | stable=True
+   v(a_n), n=0..12: [0, 1, 2, 3, 4, 5, 7, 6, 7, 8, 9, 10, 12]
+   hull first segments: [(0, 0), (14, 12), (20, 18)]  slopes: [('6/7', 14), ('1', 6)]
+   check n=ell^1=7: v(a_n)-v(a_0)=6  predicted=6  match=True
+
+ell=7 p=2 alpha=2 r=2 | delta=1 gamma=1 | sigma=5/6 | finite first slope=0 | stable=True
+   v(a_n), n=0..12: [-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+   hull first segments: [(0, -1), (20, -1)]  slopes: [('0', 20)]
+
+ell=5 p=11 alpha=2 r=0 | delta=1 gamma=1 | sigma=3/4 | finite first slope=0 | stable=True
+   v(a_n), n=0..12: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   hull first segments: [(0, 0), (20, 0)]  slopes: [('0', 20)]
+
+ell=5 p=11 alpha=2 r=3 | delta=2 gamma=1 | sigma=3/4 | finite first slope=-1 | stable=True
+   v(a_n), n=0..12: [-1, -2, -3, -4, -5, -6, -7, -8, -9, -10, -11, -12, -13]
+   hull first segments: [(0, -1), (20, -21)]  slopes: [('-1', 20)]
+
+ell=3 p=7 alpha=2 r=0 | delta=1 gamma=1 | sigma=1/2 | finite first slope=0 | stable=True
+   v(a_n), n=0..12: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+   hull first segments: [(0, 0), (20, 0)]  slopes: [('0', 20)]
+
+ell=3 p=7 alpha=2 r=2 | delta=2 gamma=1 | sigma=1/2 | finite first slope=-1 | stable=True
+   v(a_n), n=0..12: [-1, -2, -3, -4, -5, -6, -7, -8, -9, -10, -11, -12, -13]
+   hull first segments: [(0, -1), (20, -21)]  slopes: [('-1', 20)]
+
+ell=2 p=3 alpha=2 r=0 | delta=1 gamma=4 | sigma=3 | finite first slope=3 | stable=True
+   v(a_n), n=0..12: [0, 3, 7, 9, 14, 16, 19, 21, 26, 28, 32, 34, 40]
+   hull first segments: [(0, 0), (15, 45), (19, 58), (20, 63)]  slopes: [('3', 15), ('13/4', 4), ('5', 1)]
+
+ell=2 p=3 alpha=2 r=1 | delta=1 gamma=4 | sigma=3 | finite first slope=3 | stable=True
+   v(a_n), n=0..12: [0, 3, 7, 9, 14, 16, 19, 21, 26, 28, 32, 34, 40]
+   hull first segments: [(0, 0), (15, 45), (19, 58), (20, 63)]  slopes: [('3', 15), ('13/4', 4), ('5', 1)]
+
+ell=2 p=3 alpha=2 r=2 | delta=1 gamma=4 | sigma=3 | finite first slope=3 | stable=True
+   v(a_n), n=0..12: [0, 3, 7, 9, 14, 16, 19, 21, 26, 28, 32, 34, 40]
+   hull first segments: [(0, 0), (15, 45), (19, 58), (20, 63)]  slopes: [('3', 15), ('13/4', 4), ('5', 1)]
+
+ell=2 p=5 alpha=2 r=0 | delta=2 gamma=4 | sigma=3 | finite first slope=2 | stable=True
+   v(a_n), n=0..12: [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24]
+   hull first segments: [(0, 0), (20, 40)]  slopes: [('2', 20)]
+
+ell=2 p=5 alpha=2 r=1 | delta=2 gamma=4 | sigma=3 | finite first slope=2 | stable=True
+   v(a_n), n=0..12: [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24]
+   hull first segments: [(0, 0), (20, 40)]  slopes: [('2', 20)]
+
+ell=2 p=5 alpha=2 r=2 | delta=2 gamma=4 | sigma=3 | finite first slope=2 | stable=True
+   v(a_n), n=0..12: [0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24]
+   hull first segments: [(0, 0), (20, 40)]  slopes: [('2', 20)]
+
+ell=2 p=7 alpha=2 r=0 | delta=1 gamma=5 | sigma=4 | finite first slope=4 | stable=True
+   v(a_n), n=0..12: [0, 4, 10, 12, 19, 21, 26, 28, 35, 37, 43, 45, 52]
+   hull first segments: [(0, 0), (15, 60), (19, 77), (20, 84)]  slopes: [('4', 15), ('17/4', 4), ('7', 1)]
+
+ell=2 p=7 alpha=2 r=1 | delta=1 gamma=5 | sigma=4 | finite first slope=4 | stable=True
+   v(a_n), n=0..12: [0, 4, 10, 12, 19, 21, 26, 28, 35, 37, 43, 45, 52]
+   hull first segments: [(0, 0), (15, 60), (19, 77), (20, 84)]  slopes: [('4', 15), ('17/4', 4), ('7', 1)]
+
+ell=2 p=3 alpha=1 r=0 | delta=1 gamma=3 | sigma=2 | finite first slope=2 | stable=True
+   v(a_n), n=0..12: [0, 2, 5, 6, 10, 11, 13, 14, 18, 19, 22, 23, 28]
+   hull first segments: [(0, 0), (15, 30), (19, 39), (20, 43)]  slopes: [('2', 15), ('9/4', 4), ('4', 1)]
+
+ell=2 p=3 alpha=1 r=2 | delta=1 gamma=3 | sigma=2 | finite first slope=2 | stable=True
+   v(a_n), n=0..12: [0, 2, 5, 6, 10, 11, 13, 14, 18, 19, 22, 23, 28]
+   hull first segments: [(0, 0), (15, 30), (19, 39), (20, 43)]  slopes: [('2', 15), ('9/4', 4), ('4', 1)]
+
+ell=2 p=5 alpha=1 r=0 | delta=2 gamma=3 | sigma=2 | finite first slope=1 | stable=True
+   v(a_n), n=0..12: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+   hull first segments: [(0, 0), (20, 20)]  slopes: [('1', 20)]
+
+ell=2 p=7 alpha=1 r=0 | delta=1 gamma=4 | sigma=3 | finite first slope=3 | stable=True
+   v(a_n), n=0..12: [0, 3, 8, 9, 15, 16, 20, 21, 27, 28, 33, 34, 40]
+   hull first segments: [(0, 0), (15, 45), (19, 58), (20, 64)]  slopes: [('3', 15), ('13/4', 4), ('6', 1)]
+
+ell=3 p=2 alpha=1 r=0 | delta=0 gamma=1 | sigma=1/2 | finite first slope=5/9 | stable=True
+   v(a_n), n=0..12: [0, 1, 3, 2, 4, 4, 5, 5, 7, 5, 7, 7, 8]
+   hull first segments: [(0, 0), (9, 5), (19, 11), (20, 13)]  slopes: [('5/9', 9), ('3/5', 10), ('2', 1)]
+   check n=ell^1=3: v(a_n)-v(a_0)=2  predicted=2  match=True
+   check n=ell^2=9: v(a_n)-v(a_0)=5  predicted=5  match=True
+
+ell=5 p=2 alpha=1 r=0 | delta=0 gamma=1 | sigma=3/4 | finite first slope=4/5 | stable=True
+   v(a_n), n=0..12: [0, 1, 2, 3, 6, 4, 5, 6, 8, 8, 8, 9, 11]
+   hull first segments: [(0, 0), (15, 12), (20, 17)]  slopes: [('4/5', 15), ('1', 5)]
+   check n=ell^1=5: v(a_n)-v(a_0)=4  predicted=4  match=True
+
+ell=7 p=3 alpha=1 r=0 | delta=0 gamma=1 | sigma=5/6 | finite first slope=6/7 | stable=True
+   v(a_n), n=0..12: [0, 1, 2, 3, 4, 6, 7, 6, 7, 8, 9, 11, 12]
+   hull first segments: [(0, 0), (14, 12), (20, 18)]  slopes: [('6/7', 14), ('1', 6)]
+   check n=ell^1=7: v(a_n)-v(a_0)=6  predicted=6  match=True
+
+
+==============================================================================
+8. PROFINITE LIMIT OF THE IHARA ZETA OF C_{p^n}
+==============================================================================
+Z_n(u)=(1-u^{p^n})^{-2}.  As n->infinity:
+  |u|_p<1: u^{p^n}->0, so Z_n(u)->1.
+  p odd, u in Z_p^x: u^{p^n}->omega(u) (Teichmuller lift), so Z_n(u)->(1-omega(u))^{-2}
+     if omega(u)!=1, and |Z_n(u)|_p -> infinity if omega(u)=1.
+  p=2, u in Z_2^x: u^{2^n}->1, so |Z_n(u)|_2 -> infinity for every unit u.
+
+p=3 u=2: omega(u) mod p^M = 12157665459056928800 (omega^? check omega^{p-1}=1 mod p)
+   n=1: 1-u^{p^n} has v_p=0 (mod p^40); Z_n valuation = 0
+   n=2: 1-u^{p^n} has v_p=0 (mod p^40); Z_n valuation = 0
+   n=3: 1-u^{p^n} has v_p=0 (mod p^40); Z_n valuation = 0
+   n=5: 1-u^{p^n} has v_p=0 (mod p^40); Z_n valuation = 0
+   n=8: 1-u^{p^n} has v_p=0 (mod p^40); Z_n valuation = 0
+
+p=3 u=4: omega(u) mod p^M = 1 (omega^? check omega^{p-1}=1 mod p)
+   n=1: 1-u^{p^n} has v_p=2 (mod p^40); Z_n valuation = -4
+   n=2: 1-u^{p^n} has v_p=3 (mod p^40); Z_n valuation = -6
+   n=3: 1-u^{p^n} has v_p=4 (mod p^40); Z_n valuation = -8
+   n=5: 1-u^{p^n} has v_p=6 (mod p^40); Z_n valuation = -12
+   n=8: 1-u^{p^n} has v_p=9 (mod p^40); Z_n valuation = -18
+
+p=3 u=5: omega(u) mod p^M = 12157665459056928800 (omega^? check omega^{p-1}=1 mod p)
+   n=1: 1-u^{p^n} has v_p=0 (mod p^40); Z_n valuation = 0
+   n=2: 1-u^{p^n} has v_p=0 (mod p^40); Z_n valuation = 0
+   n=3: 1-u^{p^n} has v_p=0 (mod p^40); Z_n valuation = 0
+   n=5: 1-u^{p^n} has v_p=0 (mod p^40); Z_n valuation = 0
+   n=8: 1-u^{p^n} has v_p=0 (mod p^40); Z_n valuation = 0
+
+p=5 u=2: omega(u) mod p^M = 2224618918409236552857702057 (omega^? check omega^{p-1}=1 mod p)
+   n=1: 1-u^{p^n} has v_p=0 (mod p^40); Z_n valuation = 0
+   n=2: 1-u^{p^n} has v_p=0 (mod p^40); Z_n valuation = 0
+   n=3: 1-u^{p^n} has v_p=0 (mod p^40); Z_n valuation = 0
+   n=5: 1-u^{p^n} has v_p=0 (mod p^40); Z_n valuation = 0
+   n=8: 1-u^{p^n} has v_p=0 (mod p^40); Z_n valuation = 0
+
+p=5 u=6: omega(u) mod p^M = 1 (omega^? check omega^{p-1}=1 mod p)
+   n=1: 1-u^{p^n} has v_p=2 (mod p^40); Z_n valuation = -4
+   n=2: 1-u^{p^n} has v_p=3 (mod p^40); Z_n valuation = -6
+   n=3: 1-u^{p^n} has v_p=4 (mod p^40); Z_n valuation = -8
+   n=5: 1-u^{p^n} has v_p=6 (mod p^40); Z_n valuation = -12
+   n=8: 1-u^{p^n} has v_p=9 (mod p^40); Z_n valuation = -18
+
+p=5 u=7: omega(u) mod p^M = 2224618918409236552857702057 (omega^? check omega^{p-1}=1 mod p)
+   n=1: 1-u^{p^n} has v_p=0 (mod p^40); Z_n valuation = 0
+   n=2: 1-u^{p^n} has v_p=0 (mod p^40); Z_n valuation = 0
+   n=3: 1-u^{p^n} has v_p=0 (mod p^40); Z_n valuation = 0
+   n=5: 1-u^{p^n} has v_p=0 (mod p^40); Z_n valuation = 0
+   n=8: 1-u^{p^n} has v_p=0 (mod p^40); Z_n valuation = 0
+
+p=2 u=3: v_2(1-u^{2^n}) for n=1,2,3,5,8: [(1, 3), (2, 4), (3, 5), (5, 7), (8, 10)] -> grows, so Z_n diverges
+p=2 u=5: v_2(1-u^{2^n}) for n=1,2,3,5,8: [(1, 3), (2, 4), (3, 5), (5, 7), (8, 10)] -> grows, so Z_n diverges
+p=2 u=7: v_2(1-u^{2^n}) for n=1,2,3,5,8: [(1, 4), (2, 5), (3, 6), (5, 8), (8, 11)] -> grows, so Z_n diverges
+
+
+==============================================================================
+9. EULERIAN GENERATING FUNCTION CHECK
+==============================================================================
+n=0  n![x^n] generating = 1   A_n(t) = 1   match=True
+n=1  n![x^n] generating = 1   A_n(t) = 1   match=True
+n=2  n![x^n] generating = t + 1   A_n(t) = t + 1   match=True
+n=3  n![x^n] generating = t**2 + 4*t + 1   A_n(t) = t**2 + 4*t + 1   match=True
+n=4  n![x^n] generating = t**3 + 11*t**2 + 11*t + 1   A_n(t) = t**3 + 11*t**2 + 11*t + 1   match=True
+n=5  n![x^n] generating = t**4 + 26*t**3 + 66*t**2 + 26*t + 1   A_n(t) = t**4 + 26*t**3 + 66*t**2 + 26*t + 1   match=True
+n=6  n![x^n] generating = t**5 + 57*t**4 + 302*t**3 + 302*t**2 + 57*t + 1   A_n(t) = t**5 + 57*t**4 + 302*t**3 + 302*t**2 + 57*t + 1   match=True
+n=7  n![x^n] generating = t**6 + 120*t**5 + 1191*t**4 + 2416*t**3 + 1191*t**2 + 120*t + 1   A_n(t) = t**6 + 120*t**5 + 1191*t**4 + 2416*t**3 + 1191*t**2 + 120*t + 1   match=True
+Also A_{ell^k}(t) == (1-t)^{ell^k-1} mod ell checked for small (ell,k):
+  ell=2 k=1 n=2  match=True
+  ell=2 k=2 n=4  match=True
+  ell=3 k=1 n=3  match=True
+  ell=3 k=2 n=9  match=True
+  ell=5 k=1 n=5  match=True
+  ell=5 k=2 n=25  match=True
+
+==============================================================================
+END OF CERTIFIED OUTPUT
+==============================================================================

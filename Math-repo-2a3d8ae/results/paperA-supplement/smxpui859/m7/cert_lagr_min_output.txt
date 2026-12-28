@@ -1,0 +1,15 @@
+order 1: class () mods=() real skip=1 Aut=1 #Lagr=1 failures=0
+SUMMARY order 1: real classes with Lagrangian=1, failures=0
+order 4: class (('C', 1, 1), ('C', 1, 3)) mods=(2, 2) real skip=1 Aut=6 #Lagr=1 failures=0
+order 4: class (('E', 1),) mods=(2, 2) real skip=2 Aut=6 #Lagr=2 failures=0
+SUMMARY order 4: real classes with Lagrangian=2, failures=0
+order 9: class ('odd9',) mods=(3, 3) real skip=4 Aut=48 #Lagr=2 failures=0
+SUMMARY order 9: real classes with Lagrangian=1, failures=0
+order 16: class (('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 1, 3)) mods=(2, 2, 2, 2) real skip=8 Aut=20160 #Lagr=2 failures=2
+order 16: class (('C', 2, 1), ('C', 2, 7)) mods=(4, 4) real skip=4 Aut=96 #Lagr=2 failures=0
+order 16: class (('E', 1), ('E', 1)) mods=(2, 2, 2, 2) real skip=72 Aut=20160 #Lagr=6 failures=0
+order 16: class (('E', 2),) mods=(4, 4) real skip=4 Aut=96 #Lagr=3 failures=1
+order 16: class (('F', 2),) mods=(4, 4) real skip=12 Aut=96 #Lagr=1 failures=0
+SUMMARY order 16: real classes with Lagrangian=5, failures=3
+order 25: class ('Z25',) mods=(25,) real skip=2 Aut=20 #Lagr=1 failures=1
+SUMMARY order 25: real classes with Lagrangian=1, failures=1

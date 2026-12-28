@@ -1,0 +1,9 @@
+import Equivalence
+#print axioms WeilCritLineRe.contourShiftMult_of_explicitFormula31Mult
+#print axioms WeilCritLineRe.contourShiftReal_of_explicitFormula31
+#print axioms WeilCritLineRe.contourShiftMult_iff_explicitFormula31Mult
+#print axioms WeilCritLineRe.contourShiftReal_iff_explicitFormula31
+#print axioms WeilCritLineRe.tendsto_zeroSum_of_contourShiftMult
+#print axioms WeilCritLineRe.tendsto_zeroSum_of_contourShiftReal
+#check @WeilCritLineRe.contourShiftMult_iff_explicitFormula31Mult
+#check @WeilCritLineRe.contourShiftReal_iff_explicitFormula31

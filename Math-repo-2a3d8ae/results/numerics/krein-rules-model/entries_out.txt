@@ -1,0 +1,90 @@
+========================================================================================
+E1  dim 2: threshold YES, equality NO
+  claim: W_post = 1 > 0 and W_acc = 25/9, ratio 25/9 >= 2/3, but W_acc != W_post
+  dim 2  instructions 3  signature (1, 1)  <psi0,psi0>_eta = 1
+  eta Hermitian=True involution=True indefinite=True | gates eta-unitary=True denoms=[3]
+  families: complete=True projective=True eta-selfadjoint=True eta-orthogonal=True sum=1=True strong grading (block diagonal)=False
+  W_post = 1   W_acc = 25/9   ratio = 25/9
+  ratio_only=True  threshold=True  linear=True  equality=False  lambda=2=False  one_sided=True  zero=False
+  L_acc != L_post : True
+  GapP numerators: m=3 D=3 D^(2m)=729 F_acc=2025 F_post=729 integral=True
+========================================================================================
+E2  dim 2: equality YES, threshold NO (negative weights)
+  claim: W_post = W_acc = -16/9: equality holds while W_post < 0 makes the threshold rule reject
+  dim 2  instructions 3  signature (1, 1)  <psi0,psi0>_eta = 1
+  eta Hermitian=True involution=True indefinite=True | gates eta-unitary=True denoms=[3]
+  families: complete=True projective=True eta-selfadjoint=True eta-orthogonal=True sum=1=True strong grading (block diagonal)=False
+  W_post = -16/9   W_acc = -16/9   ratio = 1
+  ratio_only=True  threshold=False  linear=False  equality=True  lambda=2=False  one_sided=False  zero=False
+  L_acc != L_post : False
+  GapP numerators: m=3 D=3 D^(2m)=729 F_acc=-1296 F_post=-1296 integral=True
+========================================================================================
+E3  dim 2: ratio-only YES, linear test NO (sign-flip trap, rational data)
+  claim: W_acc/W_post = 1 >= 2/3 while 3 W_acc - 2 W_post = -16/9 < 0
+  dim 2  instructions 3  signature (1, 1)  <psi0,psi0>_eta = 1
+  eta Hermitian=True involution=True indefinite=True | gates eta-unitary=True denoms=[3]
+  families: complete=True projective=True eta-selfadjoint=True eta-orthogonal=True sum=1=True strong grading (block diagonal)=False
+  W_post = -16/9   W_acc = -16/9   ratio = 1
+  ratio_only=True  threshold=False  linear=False  equality=True  lambda=2=False  one_sided=False  zero=False
+  L_acc != L_post : False
+  GapP numerators: m=3 D=3 D^(2m)=729 F_acc=-1296 F_post=-1296 integral=True
+========================================================================================
+E4  dim 2: lambda=2 equality YES, equality NO, threshold YES
+  claim: W_post = 1, W_acc = 2: the lambda=2 rule fires, equality does not
+  dim 2  instructions 3  signature (1, 1)  <psi0,psi0>_eta = 1
+  eta Hermitian=True involution=True indefinite=True | gates eta-unitary=True denoms=[1]
+  families: complete=True projective=True eta-selfadjoint=True eta-orthogonal=True sum=1=True strong grading (block diagonal)=False
+  W_post = 1   W_acc = 2   ratio = 2
+  ratio_only=True  threshold=True  linear=True  equality=False  lambda=2=True  one_sided=True  zero=False
+  L_acc != L_post : True
+  GapP numerators: m=3 D=1 D^(2m)=1 F_acc=2 F_post=1 integral=True
+========================================================================================
+E5  dim 2: zero test YES, equality NO, threshold NO
+  claim: W_post = 1, W_acc = 0: zero test fires, equality fails, ratio 0 < 2/3
+  dim 2  instructions 2  signature (1, 1)  <psi0,psi0>_eta = 1
+  eta Hermitian=True involution=True indefinite=True | gates eta-unitary=True denoms=[]
+  families: complete=True projective=True eta-selfadjoint=True eta-orthogonal=True sum=1=True strong grading (block diagonal)=True
+  W_post = 1   W_acc = 0   ratio = 0
+  ratio_only=False  threshold=False  linear=False  equality=False  lambda=2=False  one_sided=False  zero=True
+  L_acc != L_post : True
+  GapP numerators: m=2 D=1 D^(2m)=1 F_acc=0 F_post=1 integral=True
+========================================================================================
+E6  dim 2: one-sided YES, equality NO, threshold NO
+  claim: W_post = -16/9 < W_acc = 0 so the one-sided rule fires while the threshold rule rejects
+  dim 2  instructions 3  signature (1, 1)  <psi0,psi0>_eta = 1
+  eta Hermitian=True involution=True indefinite=True | gates eta-unitary=True denoms=[3]
+  families: complete=True projective=True eta-selfadjoint=True eta-orthogonal=True sum=1=True strong grading (block diagonal)=False
+  W_post = -16/9   W_acc = 0   ratio = 0
+  ratio_only=False  threshold=False  linear=True  equality=False  lambda=2=False  one_sided=True  zero=True
+  L_acc != L_post : True
+  GapP numerators: m=3 D=3 D^(2m)=729 F_acc=0 F_post=-1296 integral=True
+========================================================================================
+E7  dim 4: nontrivial equality, positive weights, strongly graded
+  claim: W_post = W_acc = 1 with L_acc != L_post: the equality is not an operator identity
+  dim 4  instructions 3  signature (2, 2)  <psi0,psi0>_eta = 1
+  eta Hermitian=True involution=True indefinite=True | gates eta-unitary=True denoms=[5]
+  families: complete=True projective=True eta-selfadjoint=True eta-orthogonal=True sum=1=True strong grading (block diagonal)=True
+  W_post = 1   W_acc = 1   ratio = 1
+  ratio_only=True  threshold=True  linear=True  equality=True  lambda=2=False  one_sided=False  zero=False
+  L_acc != L_post : True
+  GapP numerators: m=3 D=5 D^(2m)=15625 F_acc=15625 F_post=15625 integral=True
+========================================================================================
+E9  dim 4: threshold YES, equality NO, strongly graded (metric inert)
+  claim: W_post = 1, W_acc = 144/169, ratio 144/169 >= 2/3: divergence with all weights >= 0
+  dim 4  instructions 3  signature (2, 2)  <psi0,psi0>_eta = 1
+  eta Hermitian=True involution=True indefinite=True | gates eta-unitary=True denoms=[13]
+  families: complete=True projective=True eta-selfadjoint=True eta-orthogonal=True sum=1=True strong grading (block diagonal)=True
+  W_post = 1   W_acc = 144/169   ratio = 144/169
+  ratio_only=True  threshold=True  linear=True  equality=False  lambda=2=False  one_sided=False  zero=False
+  L_acc != L_post : True
+  GapP numerators: m=3 D=13 D^(2m)=4826809 F_acc=4112784 F_post=4826809 integral=True
+========================================================================================
+E8  dim 4: threshold YES, equality NO, weight amplified above 1
+  claim: signature (2,2): W_post = 1, W_acc = (25/9)^2 = 625/81 > 1, ratio >= 2/3, W_acc != W_post
+  dim 4  instructions 3  signature (2, 2)  <psi0,psi0>_eta = 1
+  eta Hermitian=True involution=True indefinite=True | gates eta-unitary=True denoms=[9]
+  families: complete=True projective=True eta-selfadjoint=True eta-orthogonal=True sum=1=True strong grading (block diagonal)=False
+  W_post = 1   W_acc = 625/81   ratio = 625/81
+  ratio_only=True  threshold=True  linear=True  equality=False  lambda=2=False  one_sided=True  zero=False
+  L_acc != L_post : True
+  GapP numerators: m=3 D=9 D^(2m)=531441 F_acc=4100625 F_post=531441 integral=True

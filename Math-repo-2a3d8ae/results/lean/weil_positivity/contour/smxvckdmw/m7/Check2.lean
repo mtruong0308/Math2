@@ -1,0 +1,7 @@
+import XiFinalAssembly
+#print axioms WeilXiBound.goodHeightGrowthBound_of
+#print axioms WeilXiBound.local_xi_logDeriv_bound
+#print axioms WeilXiBound.logDeriv_zeta_eq
+#print axioms WeilXiBound.logDeriv_GammaR_eq
+#print axioms WeilXiBound.norm_logDeriv_le_of_ball
+#print axioms WeilXiBound.exists_differentiable_log_on_ball

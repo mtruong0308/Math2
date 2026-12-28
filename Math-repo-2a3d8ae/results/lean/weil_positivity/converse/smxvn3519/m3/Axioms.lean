@@ -1,0 +1,35 @@
+import WeilMoment
+
+#print axioms WeilMoment.Phi_iteratedDeriv
+#print axioms WeilMoment.Phi_iteratedDeriv_two_mul
+#print axioms WeilMoment.Qtrunc_iteratedDeriv_two_mul
+#print axioms WeilMoment.tendsto_bilinQ
+#print axioms WeilMoment.tendsto_momentSum
+#print axioms WeilMoment.Qtrunc_linComb
+#print axioms WeilMoment.weilQ_linComb
+#print axioms WeilMoment.hankel_posSemidef
+#print axioms WeilMoment.weilMoment_zero_eq
+#print axioms WeilMoment.weilMoment_zero_nonneg
+#print axioms WeilMoment.weilMoment_two_mul_nonneg
+#print axioms WeilMoment.weilMoment_two_mul_eq_WeilQ
+#print axioms WeilMoment.HankelPositivity
+#print axioms WeilMoment.hankelPositivity_iff_weilPositivity
+#print axioms WeilMoment.MomentSeparation
+#print axioms WeilMoment.PeakSeparation
+#print axioms WeilMoment.momentSeparation_of_peakSeparation
+#print axioms WeilMoment.weilConverse_of_momentSeparation
+#print axioms WeilMoment.weilConverse_of_peakSeparation
+#print axioms WeilMoment.weilConvergence_unconditional
+#print axioms WeilMoment.hankel_posSemidef_unconditional
+#print axioms WeilMoment.hankelPositivity_iff_weilPositivity_unconditional
+#print axioms WeilMoment.weilConverse_of_momentSeparation_unconditional
+#print axioms WeilMoment.weilConverse_of_peakSeparation_unconditional
+#print axioms WeilMoment.weilMoment_zero_nonneg_unconditional
+#print axioms WeilMoment.weilMoment_two_mul_nonneg_unconditional
+#print axioms WeilMoment.TruncationNegativity
+#print axioms WeilMoment.peakSeparation_of_truncationNegativity
+#print axioms WeilMoment.truncationNegativity_of_peakSeparation
+#print axioms WeilMoment.weilConverse_of_truncationNegativity_unconditional
+#print axioms WeilMoment.peakSeparation_of_momentSeparation
+#print axioms WeilMoment.momentSeparation_iff_peakSeparation
+#print axioms WeilMoment.truncationNegativity_iff_momentSeparation

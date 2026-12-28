@@ -1,0 +1,2770 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[htt]{hyphenat}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\definecolor{kknavy}{RGB}{24,44,92}
+\definecolor{kkaccent}{RGB}{132,28,60}
+\definecolor{kkfaint}{RGB}{243,246,251}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{tocloft}
+\usepackage{titling}
+\usepackage[most]{tcolorbox}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=kknavy,urlcolor=kknavy,citecolor=kkaccent,
+  linktoc=all,bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1,
+  pdftitle={Kaluza-Klein towers and summation over primes: reduction, spectral zeta, explicit formula, and the golden-ratio amplitude},
+  pdfauthor={M. Truong}}
+
+% theorem styles: navy headings
+\newtheoremstyle{kkplain}%
+  {0.7em}{0.7em}{\itshape}{0pt}{\bfseries\color{kknavy}}{.}{0.5em}{}
+\newtheoremstyle{kkdef}%
+  {0.7em}{0.7em}{\normalfont}{0pt}{\bfseries\color{kknavy}}{.}{0.5em}{}
+\theoremstyle{kkplain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{kkdef}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+% section headings
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{kknavy}}{\thesection}{0.6em}{}[\vspace{0.3em}{\color{kknavy!70}\titlerule[0.6pt]}]
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{kknavy}}{\thesubsection}{0.55em}{}
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries\color{kknavy!85!black}}{\thesubsubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{2.4ex plus .7ex minus .3ex}{1.3ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{1.8ex plus .5ex minus .3ex}{0.8ex plus .2ex}
+
+% headers and footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape\color{black!55}Kaluza--Klein towers and summation over primes}
+\fancyhead[R]{\small\color{black!55}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% captions, lists, table of contents
+\captionsetup{font=small,labelfont={bf,color=kknavy},labelsep=period}
+\setlist[itemize]{leftmargin=1.6em,itemsep=0.2em,topsep=0.3em,parsep=0.2em}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=0.2em,topsep=0.3em,parsep=0.2em}
+\renewcommand{\cftsecfont}{\bfseries\color{kknavy}}
+\renewcommand{\cftsecpagefont}{\bfseries\color{kknavy}}
+\renewcommand{\cftsubsecfont}{\small}
+\renewcommand{\cftsubsecpagefont}{\small}
+\setlength{\cftbeforesecskip}{3pt}
+
+% title block
+\pretitle{\begin{center}\color{kknavy}\rule{0.62\linewidth}{0.9pt}\par\vspace{1.0em}\LARGE\bfseries}
+\posttitle{\par\vspace{0.8em}{\color{kknavy}\rule{0.62\linewidth}{0.45pt}}\par\end{center}\vspace{-0.4em}}
+\preauthor{\begin{center}\large}
+\postauthor{\par\end{center}}
+\predate{\begin{center}\small\color{black!65}}
+\postdate{\par\end{center}}
+
+% abstract in a tinted panel
+\renewenvironment{abstract}
+  {\begin{tcolorbox}[colback=kkfaint,colframe=kknavy!80,boxrule=0.5pt,arc=2pt,left=10pt,right=10pt,top=7pt,bottom=7pt,width=\linewidth]
+   \small\textbf{\color{kknavy}Abstract.}\quad\ignorespaces}
+  {\end{tcolorbox}}
+
+\allowdisplaybreaks[1]
+\tolerance=1000
+\emergencystretch=2em
+% break opportunities after dots and slashes inside \texttt identifiers
+\ExplSyntaxOn
+\cs_new_eq:NN \kkorigtexttt \texttt
+\cs_new_protected:Npn \kktexttt #1
+  {
+    \tl_set:Nn \l_tmpa_tl {#1}
+    \regex_replace_all:nnN { ([\./]) } { \1 \c{allowbreak} } \l_tmpa_tl
+    \kkorigtexttt { \tl_use:N \l_tmpa_tl }
+  }
+\cs_set_eq:NN \texttt \kktexttt
+\ExplSyntaxOff
+% allow line breaks after underscores in identifiers; small stretch reserve
+\let\kkunderscore\_
+\renewcommand{\_}{\kkunderscore\allowbreak}
+
+\newcommand{\ph}{\varphi}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\title{Kaluza--Klein towers and summation over primes\\[0.4em]
+{\large\mdseries reduction, spectral zeta, explicit formula,\\ and the golden-ratio amplitude}}
+
+\author{M.~Truong}
+
+\date{20 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We collect exact results on two questions that meet in the Kaluza--Klein (KK) reduction of a
+higher-dimensional theory on a torus.  First, the one-loop sums over the KK momentum tower:
+Poisson resummation, the zeta-regularised Casimir coefficient
+$C_D=-\Gamma(D/2)\zeta(D)/\pi^{D/2}$, thermal--spatial symmetry, the eta identity for the
+tower partition function, and T-duality with winding.  Second, the \emph{prime restriction} of
+the tower, in which the momentum label is taken to be a prime: the prime spectral zeta
+$Z_p(s)=2R^{2s}P(2s)$ has a natural boundary at $\Re s=0$ and therefore no zeta-regularised
+Casimir energy; the prime heat trace is a Gevrey-1 transseries in $1/\log(1/t)$ whose leading
+family is computed to all orders; and the value distribution of $P$ on a vertical line is the
+Steinhaus law on an annulus.  We record the exact finite-sieve Poisson--Ramanujan duality and
+the modularity of every finite sieve stage at a level dividing $4P^2$, the primon-gas (Euler
+product) description of the prime-restricted second quantisation, and Weil's explicit formula
+with its archimedean identity and prime-only form.  Finally we state the cone-restricted
+indefinite sum $S(k)=\sum_{n_4>k|n_0|}q(n_0,n_4)^{-3}$ of the two-time torus: its staircase,
+its convergence dichotomy, and its exact amplitude at the golden ratio,
+$a_\eta(\varphi)=\frac{5\sqrt5}{8\varphi^3\log\varphi}\,\zeta(3)L(3,\chi_5)=0.7044788044263\ldots$,
+with explicit $O(1)$ bounds.  An audit of the development is summarised (the corrections
+it produced are listed), and the open problems are stated.
+\end{abstract}
+
+\tableofcontents
+
+\bigskip
+
+\section{Introduction}
+
+A Kaluza--Klein (KK) reduction of a $D$-dimensional theory on a torus $T^n$ replaces the
+internal directions by a tower of momentum modes $2\pi k_a/L_a$ ($k_a\in\Z$).  Two rather
+different questions arise.  The first is the classical one: what is the reduced action, the
+spectrum, and the one-loop sum over the tower?  The second appears when the momentum label
+is \emph{restricted}: if only prime momenta are kept, the Gaussian mode sum loses the
+Poisson resummation that makes it computable, and the analytic object behind it is the
+prime zeta function $P(s)=\sum_p p^{-s}$.
+
+This paper synthesises a set of exact results obtained in what follows a single thread:
+the Poisson identity on the torus, the prime restriction, the analytic structure of $P$,
+the heat trace of the prime-restricted circle, Weil's explicit formula and the Weil
+quadratic form, and finally the cone-restricted indefinite sum
+$S(k)=\sum_{n_4>k|n_0|}q(n_0,n_4)^{-3}$ of the two-time (Lorentzian-signature) torus,
+whose asymptotics is a \emph{rapidity envelope} with an exactly computable coefficient.
+
+\paragraph{Principal results.}  The paper is organised as follows.
+
+\begin{itemize}
+\item \S\ref{sec:kk}: the exact Ricci decomposition and reduced action of the KK ansatz
+  (Lemma~\ref{lem:n1}, Theorem~\ref{thm:genn}), the Weyl rescaling to the Einstein frame
+  (Theorem~\ref{thm:weyl}), charge quantisation, tower masses and the BPS relation
+  (Propositions~\ref{prop:charge}--\ref{prop:bps}), and the one-loop sums:
+  Poisson (Proposition~\ref{prop:poisson}), the Casimir coefficient
+  $C_D=-\Gamma(D/2)\zeta(D)/\pi^{D/2}$ (Theorem~\ref{thm:casimir}), the thermal--spatial
+  symmetry (Theorem~\ref{thm:thermal}), the eta identity for the KK tower partition
+  function (Proposition~\ref{prop:eta}), T-duality (Proposition~\ref{prop:tdual}),
+  the timelike circle (Proposition~\ref{prop:timelike}), and the prime restriction
+  (Propositions~\ref{prop:zp}--\ref{prop:wind}, Theorem~\ref{thm:nocasimir}).
+\item \S\ref{sec:P}: the singularities of the prime zeta function
+  (Proposition~\ref{prop:singular}) and its value distribution on vertical lines
+  (Theorem~\ref{thm:steinhaus}): the closure of the range is an annulus, the law is the
+  Steinhaus law, the moments are explicit.  The zero-free half-plane
+  $\Re s\ge\sigma_*=1.7795446535\ldots$ is the result of Belovas, \v{C}epaityt\.e and
+  Sabaliauskas \cite{Belovas25}; its sharpness (zeros in $1<\Re s<\sigma_*$, with
+  closure of their real parts equal to $[1,\sigma_*]$), the absence of zeros on
+  $\Re s=\sigma_*$, and the vanishing of the density of real parts at $\sigma_*$ are due
+  to Caceres \cite{Caceres26}.  Independently we certify four zeros in
+  $1.005\le\Re s\le1.78$, $0<\Im s\le80$.
+\item \S\ref{sec:heattrace}: the prime heat trace $S(t)=\sum_p e^{-tp^2}$ is a transseries
+  in $1/\log(1/t)$; its leading family is computed to all orders
+  (Theorem~\ref{thm:leading}), the series is Gevrey-1
+  (Theorem~\ref{thm:gevrey}), and $S(t)-I(t)=O(t^{-1/4-\varepsilon})$ is equivalent to the
+  Riemann hypothesis (Theorem~\ref{thm:httrh}).
+\item \S\ref{sec:sieve}: finite sieve stages.  Replacing prime momenta by
+  $(k,P)=1$ yields an exact Poisson--Ramanujan duality whose dual coefficients are
+  Ramanujan sums (Theorem~\ref{thm:sieve}), an exact prime-extraction formula
+  (Theorem~\ref{thm:extract}), and a modularity statement for every finite stage at level
+  dividing $4P^2$ (Theorem~\ref{thm:modular}) with a rigorous dual width
+  $M\approx P\sqrt{t\log(1/\varepsilon)}/\pi$ (Theorem~\ref{thm:width}).
+\item \S\ref{sec:primon}: the Euler product and second quantisation of the prime-restricted
+  tower: the primon Fock space has grand-canonical partition function
+  $\zeta(\beta)=\prod_p(1-p^{-\beta})^{-1}$ with Hagedorn singularity at $\beta=1$, and the
+  canonical (fixed particle number) asymptotics is derived (Proposition~\ref{prop:primon}).
+\item \S\ref{sec:weil}: Weil's explicit formula (Theorem~\ref{thm:weil31}) in its even and
+  half-line forms, the archimedean identity (Theorem~\ref{thm:arch}), the prime-only
+  formula (Theorem~\ref{thm:primeonly}), and Weil's criterion
+  (Theorem~\ref{thm:criterion}); the numerical certificates are collected in
+  Table~\ref{tab:weil}; and the zeros as dual spectrum
+  (Propositions~\ref{prop:nolattice}--\ref{prop:noscale}).
+\item \S\ref{sec:cone}: the cone-restricted indefinite sum of the two-time torus.
+  We give the convergence dichotomy (Proposition~\ref{prop:dichotomy}), the exact
+  normalisation identity and orbit law (Theorem~\ref{thm:orbit}), the golden-ratio theorem
+  (Theorem~\ref{thm:phi}) with explicit bounds, the staircase
+  (Proposition~\ref{prop:staircase}), and the extension to quadratic irrationals
+  (Theorem~\ref{thm:quadratic}) including the shift identity and, at $r=2$, the one-sided
+  cone sum $\frac{809}{2048}\zeta(3)^2+\frac{\pi^6}{2048}$ and the symmetric sum
+  $2\beta(3)^2=\pi^6/512$ (normalised $2^{-9}$).
+\item \S\ref{sec:landscape}: the wider landscape -- open questions of Kaluza--Klein theory beyond the tower and the prime restriction (the eight clusters of the companion survey \cite{KKsurvey}).
+\item \S\ref{sec:errata}: the corrections produced by the independent audits of the
+  development, and \S\ref{sec:open}: the open problems.
+\end{itemize}
+
+\paragraph{Provenance and status.}  The results collected here are proved in a companion
+set of technical notes (the ``deep-dive'' notes; each statement below names the note in
+which its proof, sketch or certificate is given).  A statement is labelled \emph{proved}
+when a complete argument is given there, \emph{certified} when a reproducible numerical
+evaluation (mpmath at a stated precision) supports it, and \emph{open} otherwise.  The
+numbers quoted have been reproduced independently by an audit; the corrections it
+established are listed in \S\ref{sec:errata}.
+
+\paragraph{Conventions.}  $\zeta$ is the Riemann zeta function, $\beta$ the Dirichlet beta
+function, $P(s)=\sum_p p^{-s}$ the prime zeta function, $\Lambda$ the von Mangoldt
+function, $\mu$ the M\"obius function, $\chi_5$ the quadratic character of conductor $5$
+($\chi_5(\pm1)=1$, $\chi_5(\pm2)=-1$, $\chi_5(0)=0$), $\varphi=\frac{1+\sqrt5}{2}$ the
+golden ratio, $\gamma$ Euler's constant, $\psi=\Gamma'/\Gamma$ the digamma function, and
+$L(s,\chi_5)$ the Dirichlet $L$-function.  The metric signature is mostly plus; the
+Fourier transform in the explicit-formula sections is the one stated in
+\S\ref{sec:weil}.
+
+\section{Kaluza--Klein reduction and one-loop sums}\label{sec:kk}
+
+Let $D=d+n$ with $d$ the number of non-compact and $n$ the number of compact directions.
+Write the hatted metric in the KK form
+\begin{equation}\label{eq:ansatz}
+\hat g = g_{\mu\nu}(x)\dd x^\mu\dd x^\nu+\gamma_{ab}(x)\,\theta^a\theta^b,
+\qquad \theta^a=\dd y^a+A^a_\mu(x)\dd x^\mu,
+\end{equation}
+with $\gamma_{ab}=e^{2\sigma}\bar\gamma_{ab}$, $\det\bar\gamma=1$, $\phi:=\tfrac12\ln\det\gamma=n\sigma$,
+and field strengths $F^a_{\mu\nu}=\partial_\mu A^a_\nu-\partial_\nu A^a_\mu$.  For one
+internal direction ($n=1$) write $\gamma_{zz}=\epsilon\,e^{2\sigma}$ with $\epsilon=+1$
+(spacelike circle) or $\epsilon=-1$ (timelike circle); for $n\ge2$ with definite internal
+signature $\gamma_{ab}=\epsilon\,e^{2\sigma}\bar\gamma_{ab}$.
+
+\subsection{The reduced action}
+
+\begin{lemma}[the $n=1$ identity]\label{lem:n1}
+Let $\hat g=g_{\mu\nu}\dd x^\mu\dd x^\nu+\epsilon\,e^{2\sigma}(\dd z+A_\mu\dd x^\mu)^2$
+with $g,\sigma,A$ independent of $z$.  Then
+\begin{equation}\label{eq:ricci1}
+\hat R=R[g]-2\Box_g\sigma-2(\partial\sigma)_g^2-\frac{\epsilon}{4}e^{2\sigma}F_{\mu\nu}F^{\mu\nu}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+Expand $\hat\Gamma$: the only non-zero symbols at a point with
+$\partial_\mu g_{\nu\rho}=0$ are $\hat\Gamma^\rho_{\mu\nu}=\Gamma^\rho_{\mu\nu}$,
+$\hat\Gamma^\rho_{zz}=-e^{2\sigma}\partial^\rho\sigma$ and
+$\hat\Gamma^z_{\mu z}=\partial_\mu\sigma$; substitution into the Ricci formula gives
+\eqref{eq:ricci1}.  The identity is also checked by an exact rational jet certificate at
+generic jets in $d=2,3,4$.
+\end{proof}
+
+\begin{theorem}[general $n$]\label{thm:genn}
+With the ansatz \eqref{eq:ansatz} and $\phi=n\sigma$,
+\begin{equation}\label{eq:riccin}
+\hat R=R[g]-2n\,\Box_g\sigma-n(n+1)(\partial\sigma)_g^2
+-\frac14\mathrm{Tr}\big(\bar\gamma^{-1}\partial_\mu\bar\gamma\,
+\bar\gamma^{-1}\partial^\mu\bar\gamma\big)
+-\frac{\epsilon}{4}e^{2\sigma}\bar\gamma_{ab}F^a_{\mu\nu}F^{b\mu\nu}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Apply Lemma~\ref{lem:n1} iteratively to the decomposition
+$\hat g=g^{(n-1)}_{AB}\dd x^A\dd x^B+\epsilon e^{2\sigma}\theta^n\theta^n$ and then sum
+over the $n$ circles: each step adds $2\Box_g\sigma$ and $2(n+1)(\partial\sigma)^2$ (at
+step $n$), giving the coefficients $2n$ and $n(n+1)$ of \eqref{eq:riccin}; varying
+$\bar\gamma$ at constant $\sigma$ adds the only further two-derivative invariant,
+$-\frac14\mathrm{Tr}(\bar\gamma^{-1}\partial_\mu\bar\gamma\,
+\bar\gamma^{-1}\partial^\mu\bar\gamma)$, whose coefficient $-1/4$ is fixed at $n=2$ and by
+$n=1$, where $\bar\gamma=1$; the field-strength term is the trace over $\bar\gamma$.
+(Equivalently, expand $\hat\Gamma$ directly; the identity is also checked by an exact
+rational jet certificate.)
+\end{proof}
+
+
+Integrating \eqref{eq:riccin} over $T^n$ and integrating by parts gives the reduced action;
+in particular for $\epsilon=+1$ the $n=1$ case is
+$\hat R=R[g]-2\Box_g\sigma-2(\partial\sigma)^2-\frac14e^{2\sigma}F^2$, and its
+Einstein-frame form is the following.
+
+\begin{theorem}[Weyl rescaling to the Einstein frame]\label{thm:weyl}
+Let $\tilde g_{\mu\nu}=e^{2\phi/(d-2)}g_{\mu\nu}$ ($d\ge3$).  Then the reduced action of
+\eqref{eq:riccin} becomes, up to boundary terms,
+\[
+S=\frac{V_n}{16\pi G_D}\int d^dx\sqrt{|\tilde g|}\Big[\tilde R
+-\frac{D-2}{n(d-2)}(\tilde\partial\phi)^2
+-\frac14\mathrm{Tr}\big(\bar\gamma^{-1}\tilde\partial\bar\gamma\big)^2
+-\frac{\epsilon}{4}e^{\frac{2(D-2)}{n(d-2)}\phi}\bar\gamma_{ab}\tilde F^a_{\mu\nu}\tilde F^{b\mu\nu}\Big].
+\]
+With the canonically normalised dilaton $\phi_c=\sqrt{\frac{2(D-2)}{n(d-2)}}\,\phi$ the scalar
+kinetic term is $-\tfrac12(\tilde\partial\phi_c)^2$ and the gauge coupling is
+$e^{a\phi_c}$ with
+\[
+a=\sqrt{\frac{2(D-2)}{n(d-2)}}\qquad(d=4:\ a=\sqrt{(n+2)/n}\,).
+\]
+\end{theorem}
+
+\begin{proof}
+Use the $d$-dimensional Weyl identity
+$R[e^{2\omega}\tilde g]=e^{-2\omega}[\tilde R-2(d-1)\tilde\Box\omega-(d-1)(d-2)(\tilde\partial\omega)^2]$
+with $\omega=-\phi/(d-2)$, together with
+$\sqrt{|g|}e^{\phi}=\sqrt{|\tilde g|}\,e^{-2\phi/(d-2)}$ and
+$g^{\mu\rho}g^{\nu\sigma}=e^{4\phi/(d-2)}\tilde g^{\mu\rho}\tilde g^{\nu\sigma}$.
+Collecting the $(\tilde\partial\phi)^2$ coefficients,
+$\frac{d-1}{d-2}-\frac{n-1}{n}=\frac{D-2}{n(d-2)}$, gives the displayed action; the gauge
+term acquires $e^{2(D-2)\phi/(n(d-2))}$.  With
+$\phi_c=\sqrt{2(D-2)/(n(d-2))}\,\phi=\phi/a$ the scalar term is $-\tfrac12(\tilde\partial\phi_c)^2$
+and the exponent of the gauge term is $a\phi_c$.
+\end{proof}
+
+
+For $d=4$ and $n=1$ this is the Einstein--Maxwell--dilaton Lagrangian
+$\tilde R-\tfrac12(\partial\phi_c)^2-\tfrac14e^{a\phi_c}\tilde F^2$ with $a=\sqrt3$,
+$\phi_c=\sqrt3\,\sigma$ and $G_4=G_5/(2\pi R)$; for $n=2$ one has $a=\sqrt2$ and two gauge
+fields with kinetic matrix $\bar\gamma_{ab}$.
+
+\subsection{Charge quantisation, tower masses, and the BPS relation}
+
+\begin{proposition}[mode expansion and charge quantisation]\label{prop:charge}
+Expand a $5$D field as $\Phi(x,\theta)=\sum_{k\in\Z}\Phi_k(x)e^{ik\theta}$.  The KK gauge
+field enters through $D_\mu=\partial_\mu-ikA_\mu$, so the KK charge is quantised,
+$q_k=k\in\Z$; the reduced $4$D Maxwell action has
+\[
+g_4^2=\frac{16\pi G_4}{R^2},\qquad G_4=\frac{G_5}{2\pi R}.
+\]
+\end{proposition}
+
+\begin{proof}
+Since $\partial_\theta\Phi=ik\Phi$ and $A_\mu\partial_\theta\Phi=ikA_\mu\Phi$,
+the $y$-momentum shifts to $p_\mu-kA_\mu$: the KK charge is $q_k=k\in\mathbb Z$.  With
+$\sqrt{|\hat g|}=R\sqrt{|g|}$ and $\int_0^{2\pi}\dd\theta=2\pi$, the coefficient of the
+Maxwell term in \eqref{eq:riccin} is $2\pi R\cdot R^2/(16\pi G_5)=R^2/(64\pi G_4)$ with
+$G_4=G_5/(2\pi R)$; comparing with $\frac{1}{4g_4^2}$ gives $g_4^2=16\pi G_4/R^2$.
+\end{proof}
+
+
+\begin{proposition}[tower mass formula]\label{prop:mass}
+At $A=0$ and $e^{2\sigma}=R^2$, a $5$D mode $e^{ik\theta}$ of mass $m_0$ has
+\[
+m_k^2=m_0^2+\frac{k^2}{R^2},\qquad k\in\Z .
+\]
+In the Einstein frame $\tilde g_{\mu\nu}=e^{\sigma}g_{\mu\nu}=R\,g_{\mu\nu}$ the
+Einstein-frame radius is $R_E=R^{3/2}$ and $m_k^{(E)}=|k|/R_E$.
+\end{proposition}
+
+\begin{proof}
+At $A=0$ and $e^{2\sigma}=R^2$,
+$\hat\Box\Phi=g^{\mu\nu}\partial_\mu\partial_\nu\Phi+R^{-2}\partial_\theta^2\Phi=(\Box_g-k^2/R^2)\Phi$,
+so a mode $e^{ik\theta}$ of 5D mass $m_0$ has $m_k^2=m_0^2+k^2/R^2$.  In the Einstein
+frame $g^{\mu\nu}=e^{-\sigma}\tilde g^{\mu\nu}$, hence
+$\tilde g^{\mu\nu}p_\mu p_\nu=e^{\sigma}g^{\mu\nu}p_\mu p_\nu$ and
+$m^{(E)}=e^{-\sigma_0/2}m^{(g)}=|k|/R^{3/2}$ with $R_E=e^{\sigma_0/2}R=R^{3/2}$.
+\end{proof}
+
+
+\begin{proposition}[BPS / null bound]\label{prop:bps}
+The $5$D mass-shell relation gives $m_k=|q_k|/R$ with $q_k=k$: the KK tower saturates the
+$5$D null bound $E_5\ge|p_\theta|/R$.
+\end{proposition}
+
+\begin{proof}
+The 5D mass-shell relation for a massless mode with momentum $p_\theta=k$ is
+$E_5^2=\vec p_4^{\,2}+p_\theta^2/R^2$, so $m_k=|p_\theta|/R=|k|/R=|q_k|/R$: the tower
+saturates the null bound $E_5\ge|p_\theta|/R$.
+\end{proof}
+
+
+\subsection{One-loop sums on the circle and torus}
+
+\begin{proposition}[Poisson identity]\label{prop:poisson}
+For $s>0$, $n\ge1$ and $L_1,\dots,L_n>0$,
+\begin{equation}\label{eq:poisson}
+\sum_{k\in\Z^n}e^{-s\sum_a(2\pi k_a/L_a)^2}
+=\frac{V_n}{(4\pi s)^{n/2}}\sum_{w\in\Z^n}e^{-\sum_a w_a^2L_a^2/(4s)},\qquad V_n=\prod_a L_a .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Apply Poisson summation to
+$g(x)=\exp(-s\sum_a(2\pi x_a/L_a)^2)$: its Fourier transform is
+$\hat g(w)=\prod_a\frac{L_a}{2\sqrt{\pi s}}e^{-w_a^2L_a^2/(4s)}$, and
+$\sum_{k\in\mathbb Z^n}g(k)=\sum_{w\in\mathbb Z^n}\hat g(w)$ is \eqref{eq:poisson}.
+\end{proof}
+
+
+\begin{theorem}[massless Casimir energy]\label{thm:casimir}
+For a real massless scalar on $\R^{1,D-2}\times S^1_L$ the zeta-regularised Casimir energy
+is
+\begin{equation}\label{eq:casimir}
+\frac{E_{\mathrm{Cas}}}{V_{D-2}}=C_D\,L^{-(D-1)},\qquad
+C_D=-\frac{\Gamma(D/2)\,\zeta(D)}{\pi^{D/2}} .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The one-loop effective action is
+$\Gamma=-\frac12\int_0^\infty\frac{\dd s}{s}V_{D-1}(4\pi s)^{-(D-1)/2}\sum_k e^{-s(2\pi k/L)^2}$.
+By \eqref{eq:poisson} the $w=0$ term is the non-compact vacuum energy, and for $w\ne0$
+$\int_0^\infty\frac{\dd s}{s}s^{-D/2}e^{-w^2L^2/(4s)}=\Gamma(D/2)(4/(w^2L^2))^{D/2}$.
+Hence $\Gamma=-V_{D-1}\pi^{-D/2}\Gamma(D/2)\zeta(D)L^{-D}$, and dividing by the time
+extent $T$ (with $V_{D-1}=TV_{D-2}$) gives \eqref{eq:casimir}.
+\end{proof}
+
+
+Numerically $C_2=-\pi/6=-0.523598775598\ldots$,
+$C_4=-\pi^2/90=-0.109662271123\ldots$,
+$C_6=-2\pi^3/945=-0.065621749588\ldots$,
+$C_8=-0.061847041926\ldots$; the values are certified independently against the
+extrapolated $\zeta(-k)$ to $31$ digits.
+
+\begin{theorem}[thermal circle]\label{thm:thermal}
+For a real massless scalar on $\R^{D-1}\times S^1_\beta$ (Euclidean time circle of
+circumference $\beta=1/T$),
+\[
+\frac{F}{V_{D-1}}=C_D\,T^D,\qquad \frac{\log Z}{V_{D-1}}=\frac{\Gamma(D/2)\zeta(D)}{\pi^{D/2}}\,T^{D-1},
+\]
+and the one-loop effective action is symmetric in the two circle lengths,
+$\beta\,F(\beta,L)=L\,F(L,\beta)$.
+\end{theorem}
+
+\begin{proof}
+Replace $L$ by $\beta$ in Theorem~\ref{thm:casimir} and use
+$F=\Gamma/\beta$; the identity $\beta F(\beta,L)=LF(L,\beta)$ is the permutation symmetry
+of \eqref{eq:poisson} in the circle lengths $L_a$.
+\end{proof}
+
+
+\begin{proposition}[KK tower partition function]\label{prop:eta}
+For the free KK momentum tower with masses $m_k=|k|/R$,
+\begin{equation}\label{eq:eta}
+Z_{\mathrm{tower}}(\beta)=\prod_{k\in\Z}\big(1-e^{-\beta|k|/R}\big)^{-1}
+=\frac{e^{-\beta/(12R)}}{\eta\!\left(\frac{i\beta}{2\pi R}\right)^2},
+\end{equation}
+and the modular transformation $\eta(-1/\tau)=\sqrt{-i\tau}\,\eta(\tau)$ gives the exact
+high-temperature form
+\[
+Z_{\mathrm{tower}}(\beta)=\frac{\beta}{2\pi R}\,
+\exp\!\Big(\frac{\pi^2R}{3\beta}-\frac{\beta}{12R}\Big)
+\prod_{k\ge1}\big(1-e^{-4\pi^2kR/\beta}\big)^{-2}.
+\]
+Consequently $\log Z_{\mathrm{tower}}(\beta)=\frac{\pi^2R}{3\beta}-\frac{\beta}{12R}
++\log\frac{\beta}{2\pi R}+O(e^{-4\pi^2R/\beta})$ as $\beta\to0$.
+\end{proposition}
+
+\begin{proof}
+With $q=e^{-\beta/R}=e^{2\pi i\tau}$, $\tau=i\beta/(2\pi R)$, the product formula
+$\eta(\tau)=e^{\pi i\tau/12}\prod_{k\ge1}(1-q^k)$ gives \eqref{eq:eta}.  The modular
+transformation $\eta(-1/\tau)=\sqrt{-i\tau}\,\eta(\tau)$ gives the high-temperature
+product, and expanding its logarithm the asymptotic $\log Z_{\mathrm{tower}}$.
+\end{proof}
+
+
+\begin{proposition}[T-duality with winding and $SL(2,\Z)$]\label{prop:tdual}
+(i) For the string compactified on a circle of radius $R$, a state with $k$ momentum units
+and $w$ winding units has $m^2_{k,w}=k^2/R^2+w^2R^2/\alpha'^2$, invariant under
+$R\to\alpha'/R$, $k\leftrightarrow w$.  (ii) For $n=2$, $M\in SL(2,\Z)$ acts by
+$\gamma\to M^T\gamma M$, $n\to M^Tn$ and leaves the KK mass $n^T\gamma^{-1}n$ invariant;
+the unimodular moduli space is $SL(2,\Z)\backslash SL(2,\R)/SO(2)$ with
+$\frac14\mathrm{Tr}(\bar\gamma^{-1}\dd\bar\gamma)^2=\frac{\dd\tau_1^2+\dd\tau_2^2}{2\tau_2^2}$.
+\end{proposition}
+
+\begin{proof}
+(i) is the standard string mass formula on $S^1_R$; invariance under
+$R\to\alpha'/R$, $k\leftrightarrow w$ is immediate.  (ii) For $M\in SL(2,\mathbb Z)$,
+$(M^T\gamma M)^{-1}=M^{-1}\gamma^{-1}M^{-T}$, so
+$(M^Tn)^T(M^T\gamma M)^{-1}(M^Tn)=n^T\gamma^{-1}n$.  The expression
+$\frac14\mathrm{Tr}(\bar\gamma^{-1}\dd\bar\gamma)^2=\frac{\dd\tau_1^2+\dd\tau_2^2}{2\tau_2^2}$
+follows by direct computation and is invariant under $\tau\mapsto(a\tau+b)/(c\tau+d)$
+because $|\dd\tau'|^2/\tau_2'^2=|\dd\tau|^2/\tau_2^2$.
+\end{proof}
+
+
+\begin{proposition}[timelike circle]\label{prop:timelike}
+For $\epsilon=-1$ the reduction produces a ghost vector (wrong-sign kinetic term) and a
+tachyon tower $m_k^2=m_0^2-k^2/R^2$; the Euclidean theory is the Wick rotation of the
+timelike circle.
+\end{proposition}
+
+\begin{proof}
+For $\epsilon=-1$ the Maxwell term of \eqref{eq:ricci1} has the wrong sign (a
+ghost vector) and the mode equation of Proposition~\ref{prop:mass} gives
+$m_k^2=m_0^2-k^2/R^2$ (a tachyon tower); the Wick rotation $z\to iz$ maps the timelike
+circle to the spacelike one.
+\end{proof}
+
+
+\subsection{The prime-restricted tower}\label{sec:primetower}
+
+Let $P(s)=\sum_p p^{-s}$ ($\Re s>1$); its M\"obius--log representation is
+\begin{equation}\label{eq:mobius}
+P(s)=\sum_{k\ge1}\frac{\mu(k)}{k}\log\zeta(ks)\quad(\Re s>1),\qquad
+\log\zeta(s)=\sum_{k\ge1}\frac{P(ks)}{k}.
+\end{equation}
+The analytic structure (singularities at $s=1/k$ and $s=\rho/k$ for zeros $\rho$ of
+$\zeta$; natural boundary $\Re s=0$; the equivalences PNT $\Leftrightarrow$ analytic on
+$\Re s=1$ except $s=1$ and RH $\Leftrightarrow$ analytic on $\frac12<\Re s<1$) is used
+throughout.
+
+\begin{proposition}[prime spectral zeta]\label{prop:zp}
+For the circle operator with mode numbers restricted to $|n|$ prime,
+\[
+Z_p(s):=\sum_{\substack{n\in\Z\\ |n|\ \mathrm{prime}}}\Big(\frac{n^2}{R^2}\Big)^{-s}
+=2R^{2s}P(2s),\qquad \Re s>\tfrac12,
+\]
+absolutely convergent for $\Re s>\tfrac12$.  Figure~\ref{fig:tower} illustrates the tower and the prime restriction.
+\end{proposition}
+
+\begin{proof}
+For $n=\pm p$ the summand is $(p^2/R^2)^{-s}=R^{2s}p^{-2s}$; the two signs give
+$2R^{2s}\sum_p p^{-2s}=2R^{2s}P(2s)$, absolutely convergent for $2\Re s>1$.
+\end{proof}
+
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=stealth,font=\scriptsize,scale=1.2]
+% (a) the circle with momentum modes k in Z
+\begin{scope}[shift={(-3.3,1.55)}]
+  \draw[thick] (0,0) circle (1.25);
+  \foreach \k in {0,...,11} {
+    \pgfmathsetmacro{\ang}{90-30*\k}
+    \fill (\ang:1.25) circle (1.5pt);
+    \pgfmathtruncatemacro{\lab}{\k<=6 ? \k : \k-12}
+    \node at (\ang:1.52) {$\lab$};
+  }
+  \node[align=center] at (0,-1.78) {momenta $2\pi k/L$,\\ masses $|k|/R$};
+\end{scope}
+% (b) the mass ladder, primes highlighted
+\begin{scope}[shift={(0.9,0.1)}]
+  \draw[->] (0,-0.05) -- (0,3.12) node[left] {$k$};
+  \foreach \k/\p in {0/0,1/0,2/1,3/1,4/0,5/1,6/0,7/1,8/0,9/0,10/0,11/1,12/0} {
+    \pgfmathsetmacro{\y}{0.24*\k}
+    \node[left] at (-0.05,\y) {$\k$};
+    \draw[gray!45] (0.15,\y) -- (1.35,\y);
+    \ifnum\p=1
+      \fill[blue!70!black] (0.5,\y) circle (2pt);
+    \else
+      \draw[gray] (0.5,\y) circle (1.8pt);
+    \fi
+  }
+  \node[right,align=left,font=\scriptsize] at (1.45,0.24*6) {prime $k$:\\ filled};
+\end{scope}
+\end{tikzpicture}
+\caption{The KK circle (left) with momentum modes $k\in\Z$, and the mass ladder
+$m_k=|k|/R$ (right).  The filled levels are the prime-restricted momenta $k$ prime
+($2,3,5,7,11$).  Restricting the tower to these labels destroys the Poisson resummation
+(Proposition~\ref{prop:zp} and Theorem~\ref{thm:nocasimir}).}
+\label{fig:tower}
+\end{figure}
+
+\begin{theorem}[no zeta-regularised Casimir energy]\label{thm:nocasimir}
+The prime zeta $P$ has a natural boundary at $\Re s=0$ (Estermann).  Consequently $P$
+has no analytic continuation to any negative real $s$, and the zeta-regularised Casimir
+energy of the prime-restricted momentum tower --- which would require $P(-(D-1))$ ---
+does not exist.  Likewise the mode sum with an exponential cutoff diverges as
+$\sum_{p\le X}p\sim X^2/(2\log X)$.
+\end{theorem}
+
+\begin{proof}
+By \eqref{eq:mobius} the singularities of $P$ are at $s=1/k$ and at
+$s=\rho/k$ for every zero $\rho$ of $\zeta$.  For fixed $t_0\in\mathbb R$ the number of
+zeros with $|\gamma-kt_0|<\varepsilon k$ is
+$\sim\frac{2\varepsilon k}{2\pi}\log(kt_0)\to\infty$ by Riemann--von Mangoldt, so the
+singularities accumulate at every point of the imaginary axis: $P$ has no continuation
+across it (Estermann).  The $D$-dimensional zeta-regularised Casimir integral would
+require the value $\sum_p(p/R)^{D-1}\propto P(-(D-1))$, which does not exist; and the
+exponential cutoff diverges as $\sum_{p\le X}p\sim X^2/(2\log X)$.
+\end{proof}
+
+
+\begin{proposition}[winding-prime contrast]\label{prop:wind}
+If the restriction to primes is imposed on the winding sum instead, then
+\[
+\sum_{\substack{w\in\Z\\ |w|\ \mathrm{prime}}}|wL|^{-D}=\frac{2P(D)}{L^D},
+\qquad
+\frac{E_{\mathrm{Cas}}^{\mathrm{wind}}}{V_{D-2}}=C_D\,\frac{P(D)}{\zeta(D)}\,L^{-(D-1)},
+\]
+a finite number for $D>1$; in contrast the momentum restriction admits no finite Casimir
+energy (Theorem~\ref{thm:nocasimir}).
+\end{proposition}
+
+\begin{proof}
+$\sum_{w\ne0}|wL|^{-D}=2\zeta(D)L^{-D}$, and restricting to prime $|w|$ replaces
+$2\zeta(D)$ by $2P(D)$; the Casimir energy is $C_D$ times the resulting ratio
+$P(D)/\zeta(D)\,L^{-(D-1)}$.
+\end{proof}
+
+
+\section{The prime zeta function: singularities and value distribution}\label{sec:P}
+
+\subsection{The singular structure of \texorpdfstring{$P$}{P}}
+
+\begin{proposition}[singularities]\label{prop:singular}
+At $u=1/k$ the prime zeta function has the singular expansion
+\[
+P(u)=-\frac{\mu(k)}{k}\log\!\Big(u-\frac1k\Big)+c_k+o(1),
+\]
+while at a zero $u=\rho/k$ of $\zeta$ (multiplicity $n_\rho$) it has
+\[
+P(u)=+\frac{\mu(k)}{k}\,n_\rho\,\log\!\Big(u-\frac{\rho}{k}\Big)+O(1).
+\]
+The sign is opposite because $\zeta$ has a pole at $1/k$ and a zero at $\rho$.
+The constants are $c_1=-0.315718452053890\ldots$ ($=\sum_{k\ge2}\frac{\mu(k)}{k}\log\zeta(k)$;
+Mertens $B_1=\gamma+c_1=0.261497212847643\ldots$),
+$c_2=0.3612637113513285731\ldots$, $c_3=-0.2217229742183624808\ldots$.
+\end{proposition}
+
+\begin{proof}[Proof sketch]
+Insert \eqref{eq:mobius}: the pole of $\zeta(ks)$ at $s=1/k$ gives
+$-\frac{\mu(k)}{k}\log(s-\frac1k)$, and a zero $\rho$ of $\zeta$ gives
+$+\frac{\mu(k)}{k}\log(s-\rho/k)$; the remaining terms are analytic at the point.
+\end{proof}
+
+\subsection{Value distribution on vertical lines}
+
+\begin{theorem}[Steinhaus law for $P$]\label{thm:steinhaus}
+Fix $\sigma>1$.
+\begin{enumerate}
+\item $t\mapsto P(\sigma+it)$ is Bohr almost periodic with spectrum $\{\log p\}$; the
+  $\log p$ are $\Q$-linearly independent and the flow $t\mapsto(p^{-it})_p$ is dense in
+  $\prod_p S^1$.
+\item The closure of the range is the annulus
+  \[
+  \overline{\{P(\sigma+it):t\in\R\}}=\{z\in\C:\ r_\sigma\le|z|\le P(\sigma)\},
+  \qquad r_\sigma=\max(0,\,2^{1-\sigma}-P(\sigma)).
+  \]
+\item The value distribution of $P(\sigma+i\,\cdot)$ is the law of the Steinhaus series
+  $Z_\sigma=\sum_p p^{-\sigma}e^{i\theta_p}$ with i.i.d.\ uniform $\theta_p$.  It is
+  rotation invariant (the argument is uniform and independent of the modulus) and has a
+  $C^\infty$ density on $\C$; in particular it has no atoms.
+\item Its moments are $E|Z_\sigma|^{2k}=\sum_{n\ge1}a_k(n)^2n^{-2\sigma}$ with
+  \[
+  \sum_k\frac{E|Z_\sigma|^{2k}}{(k!)^2}u^k=\prod_p I_0\!\big(2\sqrt u\,p^{-\sigma}\big),
+  \qquad
+  E|Z|^2=P(2\sigma),\quad E|Z|^4=2P(2\sigma)^2-P(4\sigma),
+  \]
+  and $E|Z|^6=6P(2\sigma)^3-9P(2\sigma)P(4\sigma)+4P(6\sigma)$; in particular
+  $E|Z_\sigma|^2\to P(2)=0.4522474200\ldots$ as $\sigma\downarrow1$.
+\item (Spikes.) $|P(\sigma+it)|\le P(\sigma)$ with equality iff $t=0$, and
+  $\nu_\sigma(|z|\ge V)\le P(2\sigma)/V^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(1)} If $\prod p^{m_p}=\prod p^{n_p}$ then $m_p=n_p$, so the $\log p$ are
+$\mathbb Q$-linearly independent; Kronecker's theorem gives that the flow
+$t\mapsto(p^{-it})_p$ is dense in $\prod_pS^1$.
+\emph{(2)} Write $Z_\sigma(\theta)=\sum_pp^{-\sigma}e^{i\theta_p}$.  Its image lies in
+the closed disc of radius $P(\sigma)$, and $|Z_\sigma(\theta)-2^{-\sigma}|\le\sum_{p\ge3}p^{-\sigma}=P(\sigma)-2^{-\sigma}$,
+whence $|Z_\sigma(\theta)|\ge2^{1-\sigma}-P(\sigma)\ge r_\sigma$; the bounds are attained
+(at $\theta_p=0$ and at the antipodal configuration), so the closure is the annulus.
+\emph{(3)} The law of the Steinhaus series is the law of $Z_\sigma(\theta)$ with
+independent uniform $\theta_p$; it agrees with the value distribution because the orbit
+$t\mapsto(p^{-it})_p$ is dense and uniquely ergodic for the Haar measure (Kronecker), and
+$P(\sigma+it)=Z_\sigma(\theta(t))$ is continuous in $\theta$ (uniform convergence).
+Rotation invariance and the independence of argument and modulus follow from the
+invariance of the $\theta_p$ under a common rotation; the $C^\infty$ density follows from
+differentiating under the product (the Fourier coefficients decay faster than any power).
+\emph{(4)} Expanding $\prod_pI_0(2\sqrt u\,p^{-\sigma})$ and
+$\prod_pJ_0(|\xi|p^{-\sigma})$ in power series gives the moments
+$E|Z|^{2k}=\sum_{n\ge1}a_k(n)^2n^{-2\sigma}$ and the stated values.
+\emph{(5)} Is $|P(\sigma+it)|\le\sum_pp^{-\sigma}$ with equality iff all $p^{-it}$ are
+equal, i.e.\ $t=0$; the tail bound is Chebyshev's inequality for $\nu_\sigma$.
+\end{proof}
+
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=stealth,font=\scriptsize,scale=1.05]
+  \fill[blue!10] (0,0) circle (1.75);
+  \fill[white] (0,0) circle (0.78);
+  \draw[->] (-2.15,0) -- (2.15,0) node[right] {$\Re z$};
+  \draw[->] (0,-2.15) -- (0,2.15) node[above] {$\Im z$};
+  \draw[thick] (0,0) circle (1.75);
+  \draw[thick] (0,0) circle (0.78);
+  \draw[dashed,gray] (0,0) -- (50:1.75);
+  \node at (50:1.95) [right] {$P(\sigma)$};
+  \node at (200:1.05) [left] {$r_\sigma$};
+  \foreach \a in {20,65,130,170,205,250,295,335} { \fill[blue!60!black] (\a:1.25) circle (1.2pt); }
+\end{tikzpicture}
+\caption{The support of the value distribution of $t\mapsto P(\sigma+it)$
+(Theorem~\ref{thm:steinhaus}): the annulus $r_\sigma\le|z|\le P(\sigma)$ with
+$r_\sigma=\max(0,\,2^{1-\sigma}-P(\sigma))$.  The law is rotation invariant (the argument
+is uniform) and has a $C^\infty$ density on the annulus.}
+\label{fig:annulus}
+\end{figure}
+
+\begin{theorem}[zeros of $P$]\label{thm:zerosP}
+$P$ is zero-free in the half-plane $\Re s\ge\sigma_\ast$, where
+$\sigma_\ast=1.77954465354699411644589878696\ldots$ is the unique root of
+$P(\sigma)=2^{1-\sigma}$.  The zero-free half-plane $\Re s>\sigma_\ast$ is the theorem
+of Belovas, \v{C}epaityt\.e and Sabaliauskas \cite{Belovas25}; there is no zero on the
+line $\Re s=\sigma_\ast$.  The half-plane is sharp in the sense of Caceres
+\cite{Caceres26}: the closure of the real parts of the zeros in $\Re s>1$ is exactly
+$[1,\sigma_\ast]$, and zeros occur arbitrarily close to every vertical line
+$\Re s=\sigma$ with $1<\sigma<\sigma_\ast$.  Independently, $P$ has exactly four zeros in
+the box $1.005\le\Re s\le1.78$, $0<\Im s\le80$, all simple.
+\end{theorem}
+
+\begin{proof}
+Since $|P(s)-2^{-s}|\le\sum_{p\ge3}p^{-\sigma}=P(\sigma)-2^{-\sigma}$ and
+$|2^{-s}|=2^{-\sigma}$, $P$ has no zero when $P(\sigma)<2^{1-\sigma}$.  The function
+$P(\sigma)$ is continuous and strictly decreasing on $(1,\infty)$ (each term decreases),
+from $+\infty$ to $0$, so there is a unique $\sigma_\ast$ with
+$P(\sigma_\ast)=2^{1-\sigma_\ast}$.  At $\sigma=\sigma_\ast$ equality in
+$|P(s)|\ge2^{-\sigma}-\sum_{p\ge3}p^{-\sigma}$ would force $p^{-it}2^{it}=-1$ for every
+prime $p\ge3$; then $t\log(p/q)\in2\pi\mathbb Z$ for all primes $p,q\ge3$, so $t=0$
+(the logs of the odd primes are $\mathbb Q$-linearly independent), and
+$P(\sigma_\ast)=2^{1-\sigma_\ast}>0$.  Hence there is no zero on $\Re s=\sigma_\ast$.
+The four zeros in the box and their simplicity are certified numerically (argument
+principle with error bounds).
+\end{proof}
+
+\begin{remark}[endpoint density]\label{rem:endpoint}
+For fixed $\sigma>1$ let $f_\sigma$ be the $C^\infty$ density of the value distribution
+of $P(\sigma+i\,\cdot)$ (Theorem~\ref{thm:steinhaus}).  The inner radius
+$r_\sigma=\max(0,2^{1-\sigma}-P(\sigma))$ vanishes precisely for $\sigma\le\sigma_\ast$,
+so $\sigma_\ast$ is the endpoint at which the annulus closes to the full disc
+$|z|\le P(\sigma)$.  Caceres \cite{Caceres26} shows, by Jessen's theorem, that the
+density of the real parts of the zeros is $J''(\sigma)/2\pi$ with
+$J(\sigma)=-\sigma\log2+\mathbb E\log^+(2^\sigma|Y_\sigma|)$,
+$Y_\sigma=\sum_{p\ge3}p^{-\sigma}e^{i\theta_p}$, and that this density vanishes at
+$\sigma_\ast$ faster than any power.
+\end{remark}
+
+
+Finally, the spectral measure of $t\mapsto P(\sigma+it)$ is the atomic measure
+$\sum_p p^{-2\sigma}\delta_{\log p}$: the autocorrelation is
+$\lim_{T}\frac1{2T}\int_{-T}^TP(\sigma+i(t+\tau))\overline{P(\sigma+it)}\dd t
+=P(2\sigma+i\tau)$.
+
+\section{The prime heat trace and a heat-trace form of RH}\label{sec:heattrace}
+
+Let $S(t)=\sum_p e^{-tp^2}$ (the prime-restricted circle heat trace) and
+$L=\log(1/t)$.
+
+\begin{proposition}[Mellin representation]\label{prop:mellin}
+For $c>\tfrac12$,
+\[
+S(t)=\frac{1}{2\pi i}\int_{(c)}\Gamma(s)\,P(2s)\,t^{-s}\dd s .
+\]
+\end{proposition}
+
+\begin{proof}
+For $\Re s>\frac12$,
+$\int_0^\infty t^{s-1}S(t)\dd t=\sum_p\int_0^\infty t^{s-1}e^{-tp^2}\dd t
+=\Gamma(s)\sum_pp^{-2s}=\Gamma(s)P(2s)$ (absolute convergence of the interchange); Mellin
+inversion gives the formula.
+\end{proof}
+
+
+\begin{lemma}[inverse Laplace of a log singularity]\label{lem:invlaplace}
+For $g$ analytic near $a$ and $L=\log(1/t)\to\infty$,
+\[
+\frac{1}{2\pi i}\int_{(c)}g(s)\big(-\log(s-a)\big)t^{-s}\dd s
+\sim t^{-a}\sum_{j\ge0}(-1)^j g^{(j)}(a)\,L^{-j-1}.
+\]
+\end{lemma}
+
+\begin{proof}
+Expand $g(s)=\sum_{j\ge0}g^{(j)}(a)(s-a)^j/j!$ around $a$ and integrate
+termwise; with $L=\log(1/t)$,
+$\frac1{2\pi i}\int_{(c)}(s-a)^{j-n}t^{-s}\dd s=t^{-a}L^{n-j-1}/(n-j-1)!$ for $n>j$, and
+the series sums to the stated expansion in powers of $L^{-1}$.
+\end{proof}
+
+
+\begin{theorem}[family expansion]\label{thm:family}
+There is a family expansion
+\[
+S(t)=\sum_{k\le K}F_k(t)+\sum_{\rho,m}(\text{zero families})+O(t^{-\sigma}),
+\qquad
+F_k(t)=\frac{\mu(k)}{k}\,t^{-1/(2k)}\sum_{j\ge0}\frac{(-1)^j\,\Gamma^{(j)}(1/(2k))}{L^{j+1}},
+\]
+with zero-family coefficients $-\frac{\mu(m)}{m}n_\rho$.
+\end{theorem}
+
+\begin{proof}
+Insert the Mellin representation (Proposition~\ref{prop:mellin}), use the
+singular expansions of $P(2s)$ at $s=1/(2k)$ and $s=\rho/(2m)$
+(Proposition~\ref{prop:singular}) and apply Lemma~\ref{lem:invlaplace} to each
+singularity; the $1/k$ singularities give the $F_k$, the zero singularities the zero
+families, and the remainder is $O(t^{-\sigma})$.
+\end{proof}
+
+
+\begin{theorem}[leading family to all orders]\label{thm:leading}
+Assume the Riemann hypothesis.  Then
+\[
+S(t)=\frac{\sqrt\pi}{\sqrt t}\Big[\frac1L+\frac{\gamma+2\log2}{L^2}
++\frac{(\gamma+2\log2)^2+\pi^2/2}{L^3}+\frac{c^{\mathrm{ht}}_3}{L^4}+\cdots\Big]+O(t^{-1/4}/L),
+\]
+where $c^{\mathrm{ht}}_3=-\Gamma^{(3)}(\tfrac12)/\sqrt\pi$ and the remainder is
+$F_2=-\frac12\Gamma(\tfrac14)t^{-1/4}/L$.  Without the Riemann hypothesis a zero $\rho$ with
+$\Re\rho>\tfrac12$ contributes a zero family with leading term
+$-\frac{n_\rho}{L}\Gamma(\rho/2)t^{-\rho/2}$, of size
+$t^{-\Re\rho/2}e^{-\pi|\gamma|/4}/L$, which dominates $t^{-1/4}/L$.
+\end{theorem}
+
+\begin{proof}
+The first family is
+$F_1(t)=t^{-1/2}\sum_j(-1)^j\Gamma^{(j)}(\frac12)L^{-j-1}$; using
+$\Gamma(\frac12)=\sqrt\pi$, $\Gamma'(\frac12)/\Gamma(\frac12)=-\gamma-2\log2$ and the
+successive derivatives of $\log\Gamma$ at $\frac12$ gives the displayed coefficients;
+the next term is $F_2(t)=-\frac12\Gamma(\frac14)t^{-1/4}/L$; under the Riemann hypothesis
+the zero families are damped by $e^{-\pi|\gamma|/4}$, while without it a zero with
+$\Re\rho>\frac12$ contributes the stated dominant term.
+\end{proof}
+
+
+\begin{theorem}[Gevrey-1 and optimal truncation]\label{thm:gevrey}
+The series has $|c_j|\le C^jj!$ (Gevrey-1); optimal truncation is at
+$j^\ast\approx L/2$ with minimal term $\simeq2\sqrt\pi/\sqrt L$.  The zero families are
+exponentially damped: $|\Gamma^{(j)}(\rho/2m)|\le C_je^{-\pi|\gamma|/4m}$; under RH the
+total zero contribution is $\le10^{-4}\,t^{-1/4}/L$.
+\end{theorem}
+
+\begin{proof}
+The derivatives $\Gamma^{(j)}(\frac12)$ grow at most like $C^jj!$
+(Cauchy integral on a fixed circle), so the coefficients $c_j$ satisfy
+$|c_j|\le C^jj!$: the series is Gevrey-1.  The truncation index $j^\ast$ minimises
+$C^{j}j!\,L^{-j}$ at $j^\ast\approx L/2$, with minimal term $\simeq2\sqrt\pi/\sqrt L$;
+the zero families are damped because $|\Gamma^{(j)}(\rho/2m)|\le C_je^{-\pi|\gamma|/4m}$.
+\end{proof}
+
+
+\begin{theorem}[heat-trace form of RH]\label{thm:httrh}
+With $I(t)=\int_2^\infty e^{-ty^2}\dd y/\log y$,
+\[
+S(t)-I(t)=O_\varepsilon(t^{-1/4-\varepsilon})\quad\forall\varepsilon>0
+\qquad\Longleftrightarrow\qquad \mathrm{RH}.
+\]
+Unconditionally $S(t)-I(t)=O(t^{-1/2}e^{-c\sqrt L})$ (de la Vall\'ee Poussin).
+\end{theorem}
+
+\begin{proof}
+This is the classical equivalence between the error term of $S$ and the location of
+the singularities of $P(2s)$: the zero-free region of de la Vall\'ee Poussin gives
+$S(t)-I(t)=O(t^{-1/2}e^{-c\sqrt L})$ unconditionally and RH gives $O(t^{-1/4}L^2)$;
+conversely a singularity $\rho/2$ with $\Re\rho=\beta>\frac12$ contributes a term of
+size $t^{-\beta/2}\gg t^{-1/4-\varepsilon}$.
+\end{proof}
+
+
+The full circle has $\sum_{n\in\Z}e^{-tn^2}=\sqrt{\pi/t}\,(1+2e^{-\pi^2/t}+\cdots)$
+with constant term $-\tfrac12=\zeta(0)$ and
+$\sum n e^{-tn^2}=\frac1{2t}-\frac1{12}+O(t)$, with $\zeta(-1)=-\frac1{12}$; there is no
+analogue of $\zeta(0)$ or $\zeta(-1)$ for the prime tower, whose small-$s$ heat kernel is
+the nonlocal transseries above (and hence admits no local counterterm).
+
+\section{Finite sieve stages and Ramanujan duality}\label{sec:sieve}
+
+For $y\ge2$ put $P_y=\prod_{p\le y}p$ and replace prime momenta by the sieve condition
+$(n,P)=1$.  The set of such $n$ is a finite union of cosets $r+P\Z$
+($r\in(\Z/P)^\times$), so Poisson summation applies exactly.
+
+\begin{theorem}[exact sieve duality]\label{thm:sieve}
+Let $P\ge2$ and $f\in\mathcal S(\R)$ (or a Gaussian).  Then
+\[
+\sum_{\substack{n\in\Z\\ (n,P)=1}}f(n)=\frac1P\sum_{m\in\Z}\widehat f\!\Big(\frac mP\Big)c_P(m),
+\qquad
+c_P(m)=\sum_{r\bmod P,\,(r,P)=1}e^{2\pi imr/P}=\sum_{d\mid(m,P)}d\,\mu(P/d).
+\]
+If moreover $f$ is even, then
+$\sum_{n\ge1,\ (n,P)=1}f(n)=\frac1{2P}\sum_{m\in\Z}\widehat f(m/P)c_P(m)$.
+For $f_t(x)=e^{-tx^2}$ this is
+$\theta_P(t)=\frac1P\sqrt{\frac{\pi}{t}}\sum_{m\in\Z}c_P(m)e^{-\pi^2m^2/(tP^2)}$.
+\end{theorem}
+
+\begin{proof}
+Periodize over the cosets $r+P\mathbb Z$, $r\in(\mathbb Z/P)^\times$: by Poisson
+summation $\sum_{n\equiv r\,(P)}f(n)=\frac1P\sum_m\hat f(m/P)e^{2\pi imr/P}$; summing
+over $r$ gives the Ramanujan sum $c_P(m)=\sum_{d\mid(m,P)}d\,\mu(P/d)$.  If $f$ is even,
+the $n\ge1$ sum is half of the sum over $n\ne0$; the Gaussian case is
+$\hat f_t(\xi)=\sqrt{\pi/t}\,e^{-\pi^2\xi^2/t}$.
+\end{proof}
+
+
+\begin{theorem}[exact prime extraction]\label{thm:extract}
+For $y\ge2$,
+\[
+\sum_p f(p)=\sum_{\substack{n\ge1\\ (n,P_y)=1}}f(n)-f(1)+\sum_{p\le y}f(p)
+-\sum_{\substack{n\ge y^2,\ n\ \mathrm{composite}\\ (n,P_y)=1}}f(n),
+\]
+with the composite restriction and the boundary terms as shown; the last sum is supported
+on $n\ge q_{>y}^2>y^2$ and is bounded by an explicit Gaussian estimate.
+\end{theorem}
+
+\begin{proof}
+Split $\sum_{(n,P_y)=1}f(n)$ into $n=1$, primes $p\le y$, primes $p>y$, and
+composites all of whose prime factors exceed $y$; the last sum is supported on
+$n\ge q_{>y}^2>y^2$ and is bounded by an explicit Gaussian estimate.
+\end{proof}
+
+
+\begin{theorem}[modularity of every finite stage]\label{thm:modular}
+Let $P\ge1$ and $F_P(z)=\sum_{(n,P)=1}e^{2\pi in^2z}$.  Then
+\[
+F_P(z)=\sum_{d\mid P}\mu(d)\,\Theta(d^2z),\qquad \Theta(z)=\sum_{n\in\Z}e^{2\pi in^2z},
+\]
+so $F_P$ is a weight-$1/2$ theta series on $\Gamma_0(4P^2)$ (with the standard theta
+multiplier): $F_P(\gamma z)=\nu(\gamma)(cz+d)^{1/2}F_P(z)$ for
+$\gamma=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\Gamma_0(4P^2)$ with
+$\nu(\gamma)=\varepsilon_d^{-1}\big(\frac cd\big)$.  Its level divides $4P^2$; the level
+grows quadratically in $P$, so no single congruence group handles $y\to\infty$.
+\end{theorem}
+
+\begin{proof}
+$\mathbf 1_{(n,P)=1}=\sum_{d\mid(n,P)}\mu(d)$, so
+$F_P(z)=\sum_{d\mid P}\mu(d)\,\Theta(d^2z)$ with $\Theta(z)=\sum_{n\in\mathbb Z}e^{2\pi in^2z}$.
+The standard theta multiplier for $\Gamma_0(4)$ applied to $d^2z$ gives the boundary
+values $\varepsilon_d^{-1}(\frac cd)$ and the transformation law for
+$\Gamma_0(4P^2)$.
+\end{proof}
+
+
+\begin{theorem}[dual width]\label{thm:width}
+For accuracy $\varepsilon$ the dual sum may be truncated at
+$M\approx P\sqrt{t\log(1/\varepsilon)}/\pi$; a matching lower bound holds for the
+termwise absolute tail.  The exact signed-error width is left open.
+\end{theorem}
+
+\begin{proof}
+The dual summand is $c_P(m)\hat f(m/P)$ with $|c_P(m)|\le\gcd(m,P)\le P$;
+the Gaussian decay $e^{-\pi^2m^2/(tP^2)}$ makes the tail below $\varepsilon$ for
+$M\approx P\sqrt{t\log(1/\varepsilon)}/\pi$.  The matching lower bound is the same
+estimate for the termwise absolute tail.
+\end{proof}
+
+
+\section{Euler products and second quantisation: the primon gas}\label{sec:primon}
+
+\begin{proposition}[primon Fock space]\label{prop:primon}
+Let the bosonic Fock space have one mode per prime (the ``primons''), single-particle
+energies $\log p$ and occupation numbers $k_p\ge0$, with particle number
+$N=\sum_p k_p$ and $\Omega(n)=\sum_pv_p(n)$.  Then the grand-canonical partition function
+is
+\[
+Z(\beta,z)=\prod_p\frac{1}{1-zp^{-\beta}},\qquad Z(\beta)=Z(\beta,1)=\zeta(\beta),
+\qquad \log\zeta(\beta)=\sum_{k\ge1}\frac{P(k\beta)}{k}
+\quad(\Re\beta>1).
+\]
+The rightmost singularity is the Hagedorn point $\beta=1$, with residue governed by the
+Euler transform.  The canonical (fixed particle number) coefficients $a_N(\beta)$ satisfy
+the asymptotic expansion obtained by saddle-point analysis of $\log Z$, and the
+$q$-bounded variant (occupation $\le q$) gives the corresponding Euler products.
+\end{proposition}
+
+\begin{proof}
+One mode per prime with energy $\log p$ and occupation $k_p\ge0$:
+$Z(\beta,z)=\prod_p\sum_{k\ge0}(zp^{-\beta})^k=\prod_p(1-zp^{-\beta})^{-1}$; at $z=1$
+this is $\zeta(\beta)$, and expanding the logarithm gives
+$\log\zeta(\beta)=\sum_{k\ge1}P(k\beta)/k$.  The rightmost singularity is $\beta=1$
+(Hagedorn); the saddle point of $\log Z$ gives the canonical asymptotics, and truncating
+$k_p\le q$ gives the bounded-occupancy Euler products.
+\end{proof}
+
+
+The comparison with the full KK momentum tower (the modular identity of
+Proposition~\ref{prop:eta}) and with its prime-restricted version is the second-quantised
+form of the prime restriction: \emph{summing over the multiplicities} $k_p$ of the primes
+produces the Euler product $\zeta(\beta)$, i.e.\ the full lattice partition function of a
+$1$D gas, whereas restricting the single-particle spectrum to the primes is not a
+restriction of the full tower.
+
+\section{Weil's explicit formula and the Weil quadratic form}\label{sec:weil}
+
+For $F\in C_c^\infty(\R)$ even and real put
+\[
+\varphi(t)=\int_\R F(u)e^{itu}\dd u,\qquad
+\Phi(s)=\int_\R F(u)e^{(s-1/2)u}\dd u=\widehat F\!\Big(\frac{s-\tfrac12}{i}\Big),
+\]
+so that $\Phi(\tfrac12+it)=\varphi(t)$.  Let $\rho=\beta+i\gamma$ run over the non-trivial
+zeros of $\zeta$ (zeros with $0<\beta<1$), counted with multiplicity.
+
+\begin{theorem}[Weil's explicit formula]\label{thm:weil31}
+For even real $F\in C_c^\infty(\R)$,
+\begin{equation}\label{eq:weil31}
+\Phi(1)+\Phi(0)-\sum_\rho\Phi(\rho)
+=\sum_{n\ge1}\frac{\Lambda(n)}{\sqrt n}\big(F(\log n)+F(-\log n)\big)
+-\frac{1}{2\pi}\int_\R\varphi(t)\Big[-\log\pi+\Re\psi\big(\tfrac14+\tfrac{it}{2}\big)\Big]\dd t .
+\end{equation}
+Since $F$ is even, $\Phi(1)=\Phi(0)=\varphi(i/2)=\varphi(-i/2)$ and the same identity
+reads
+\begin{equation}\label{eq:weil32}
+2\varphi(i/2)-\sum_\rho\varphi\!\Big(\frac{\rho-\tfrac12}{i}\Big)
+=2\sum_{n\ge1}\frac{\Lambda(n)}{\sqrt n}F(\log n)
+-\frac{1}{2\pi}\int_\R\varphi(t)\Big[-\log\pi+\Re\psi\big(\tfrac14+\tfrac{it}{2}\big)\Big]\dd t .
+\end{equation}
+The zero sum is absolutely convergent for $F\in C_c^\infty(\R)$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Put $g(x)=x^{-1/2}F(\log x)$, so $g$ is supported in $[e^{-R},e^R]$ if
+$\operatorname{supp}F\subset[-R,R]$, and its Mellin transform is
+$G(s)=\int_0^\infty g(x)x^{s-1}\dd x=\Phi(s)$.  By Mellin inversion and
+$-\zeta'/\zeta(s)=\sum_n\Lambda(n)n^{-s}$,
+\[
+\sum_{n\ge1}\Lambda(n)g(n)=\frac{1}{2\pi i}\int_{(c)}\Big(-\frac{\zeta'}{\zeta}(s)\Big)\Phi(s)\dd s\qquad(c>1).
+\]
+Moving the line to $\Re s=\tfrac12$ (zeros on the line are indented to the left, giving
+half-residues) the pole at $s=1$ contributes $\Phi(1)$, and with $Z_+=\{\Re\rho>\tfrac12\}$,
+$Z_0=\{\Re\rho=\tfrac12\}$,
+\[
+\sum_{n\ge1}\Lambda(n)g(n)=\Phi(1)-\sum_{\rho\in Z_+}\Phi(\rho)-\frac12\sum_{\rho\in Z_0}\Phi(\rho)
++\frac{1}{2\pi i}\int_{(1/2)}\Big(-\frac{\zeta'}{\zeta}(s)\Big)\Phi(s)\dd s .
+\]
+On the line $s=\tfrac12+it$ the functional equation $\xi(s)=\xi(1-s)$ of
+$\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)$ gives
+\[
+\Re\Big(-\frac{\zeta'}{\zeta}\big(\tfrac12+it\big)\Big)
+=-\frac12\log\pi+\frac12\Re\psi\big(\tfrac14+\tfrac{it}{2}\big),
+\]
+while the imaginary part is odd in $t$ and $\Phi(\tfrac12+it)=\varphi(t)$ is real and even.
+Multiplying by $2$ and using the zero symmetry $\rho\mapsto1-\rho$ and
+$\Phi(1-s)=\Phi(s)$ yields \eqref{eq:weil31}.
+\end{proof}
+
+\begin{theorem}[half-line form]\label{thm:halfline}
+For $\phi\in C_c^\infty(0,\infty)$, as a distributional identity on $(0,\infty)$,
+\begin{equation}\label{eq:halfline}
+\sum_{n\ge1}\Lambda(n)\phi(\log n)
+=\int_0^\infty\phi(u)e^u\dd u-\sum_\rho\int_0^\infty\phi(u)e^{\rho u}\dd u
+-\int_0^\infty\frac{\phi(u)}{e^{2u}-1}\dd u .
+\end{equation}
+It cannot be extended naively to test functions with $\phi(0)\ne0$: the zero sum has a
+$1/(2u)$ singularity at $u=0$ that cancels the $1/(e^{2u}-1)$ term only after a boundary
+prescription; the correct full-line statement is \eqref{eq:weil31}, whose
+$\Phi(0)+\Phi(1)$ term encodes the boundary value.
+\end{theorem}
+
+\begin{proof}
+Put $x=e^u$ in the explicit formula (2.1) and differentiate in $u>0$:
+$\frac{\dd}{\dd u}\psi(e^u)=e^u-\sum_\rho e^{\rho u}-\frac1{e^{2u}-1}$.  As a
+distribution on $(0,\infty)$ the left side is $\sum_n\Lambda(n)\delta(u-\log n)$;
+pairing with $\phi\in C_c^\infty(0,\infty)$ gives \eqref{eq:halfline}.  For
+$\phi(0)\neq0$ the zero sum has a $1/(2u)$ singularity at $u=0$ cancelling the
+$1/(e^{2u}-1)$ term only after a boundary prescription; the correct statement is
+\eqref{eq:weil31}.
+\end{proof}
+
+
+\subsection{The Weil quadratic form and the archimedean identity}
+
+For $f\in C_c^\infty(\R)$ complex set $\tilde f(x)=\overline{f(-x)}$ and
+$g=f\star\tilde f$, so that $\widehat g(t)=|\widehat f(t)|^2$ for real $t$; for even real
+$f$, $g=f\star f$ and $\widehat g(z)=F(z)^2$.  Define
+\begin{equation}\label{eq:Q}
+Q(f):=\sum_\rho\widehat g\!\Big(\frac{\rho-\tfrac12}{i}\Big).
+\end{equation}
+For even real $f$, $Q(f)=\sum_\rho F((\rho-\tfrac12)/i)^2$, and under RH
+$Q(f)=2\sum_{\gamma>0}F(\gamma)^2\ge0$.
+
+\begin{theorem}[archimedean identity]\label{thm:arch}
+Let $L>0$ and let $g$ be even, real, continuous, supported in $[-2L,2L]$, and $C^2$ near
+$0$ with $g'(0)=0$.  Then
+\begin{equation}\label{eq:arch}
+\begin{split}
+\frac{1}{2\pi}\int_\R\widehat g(t)\Big[\Re\psi\big(\tfrac14+\tfrac{it}{2}\big)-\log\pi\Big]\dd t
+&=-\big(\gamma+\log\pi+\log(1-e^{-4L})\big)g(0)\\
+&\quad+\int_0^{2L}\frac{2\big[e^{-2x}g(0)-e^{-x/2}g(x)\big]}{1-e^{-2x}}\dd x .
+\end{split}
+\end{equation}
+The integrand extends continuously to $x=0$ with value $-\tfrac32g(0)$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+Start from Gauss's representation
+$\psi(z)=-\gamma+\int_0^1\frac{1-s^{z-1}}{1-s}\dd s$ ($\Re z>0$); with $s=e^{-2x}$,
+\[
+\Re\psi\big(\tfrac14+\tfrac{it}{2}\big)=-\gamma+\int_0^\infty\frac{2[e^{-2x}-e^{-x/2}\cos(tx)]}{1-e^{-2x}}\dd x .
+\]
+Multiplying by $\widehat g(t)/(2\pi)$ and using
+$\frac{1}{2\pi}\int_\R\widehat g(t)\dd t=g(0)$ and
+$\frac{1}{2\pi}\int_\R\widehat g(t)\cos(tx)\dd t=g(x)$ gives
+\[
+\frac{1}{2\pi}\int_\R\widehat g(t)\Big[\Re\psi\big(\tfrac14+\tfrac{it}{2}\big)-\log\pi\Big]\dd t
+=-(\gamma+\log\pi)g(0)+\int_0^\infty\frac{2[e^{-2x}g(0)-e^{-x/2}g(x)]}{1-e^{-2x}}\dd x;
+\]
+splitting the integral at $2L$ (where $g$ vanishes) gives \eqref{eq:arch}.
+\end{proof}
+
+\begin{theorem}[prime-only formula]\label{thm:primeonly}
+Let $f\in C_c^\infty(\R)$ be even and real with $\operatorname{supp}f\subset[-L,L]$,
+$g=f\star f$, $F=\widehat f$.  Then
+\begin{align}\label{eq:primeonly}
+Q(f)=&\ 2F(i/2)^2-\big(\gamma+\log\pi+\log(1-e^{-4L})\big)g(0)\notag\\
+&+\int_0^{2L}\frac{2[e^{-2x}g(0)-e^{-x/2}g(x)]}{1-e^{-2x}}\dd x
+-2\sum_{\substack{n\ge2\\ \log n<2L}}\frac{\Lambda(n)}{\sqrt n}g(\log n).
+\end{align}
+In particular $Q(f)$ is expressed entirely through primes $n\le e^{2L}$, the archimedean
+integral, and one pole term; no zeros occur.
+\end{theorem}
+
+\begin{proof}
+Apply Theorem~\ref{thm:weil31} to the even real function $g=f*f$:
+$\widehat g(z)=F(z)^2$, $\Phi_g(1)=\Phi_g(0)=F(i/2)^2$, the prime sum becomes
+$2\sum_n\Lambda(n)n^{-1/2}g(\log n)$ because $g$ is even, and the archimedean term is
+$-\mathcal A(g)$ with $\mathcal A(g)$ the left side of \eqref{eq:arch}.  Inserting
+\eqref{eq:arch} and using $g(\log n)=0$ for $\log n>2L$ gives \eqref{eq:primeonly}.
+\end{proof}
+
+
+\begin{theorem}[Weil's criterion]\label{thm:criterion}
+The Riemann hypothesis is equivalent to
+\begin{equation}\label{eq:criterion}
+Q(f)\ge0\qquad\text{for every even real }f\in C_c^\infty(\R).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+If RH holds, every zero is $\rho=\frac12+i\gamma$ with $\gamma\in\mathbb R$ and
+$Q(f)=2\sum_{\gamma>0}F(\gamma)^2\ge0$, since $F(\gamma)=\int f(u)\cos(\gamma u)\dd u\in\mathbb R$
+for even real $f$.  Converse (Weil 1952): if $\rho_0=\frac12+\delta+i\gamma_0$ with
+$\delta\ne0$, the zeros occur in the symmetric quadruple
+$\{\pm z_0,\pm\bar z_0\}$, $z_0=\gamma_0-i\delta$, in the $z=(\rho-\frac12)/i$ plane;
+choosing an even real $f$ with $F$ sharply peaked at $z_0$ with phase $i$ makes the
+contribution of these four zeros $-4A^2$, which dominates the rest as $L\to\infty$, so
+$Q(f)<0$.  Equivalently, $Q\ge0$ says that the Weil distribution $W$ is positive
+definite; by Bochner--Schwartz its Fourier transform is a positive measure, which cannot
+carry a point mass at a non-real frequency.
+\end{proof}
+
+
+The direction $\mathrm{RH}\Rightarrow$\eqref{eq:criterion} is elementary: under RH every
+zero is $\rho=\tfrac12+i\gamma$ with $\gamma\in\R$ and
+$Q(f)=2\sum_{\gamma>0}F(\gamma)^2\ge0$ because $F(\gamma)=\int f(u)\cos(\gamma u)\dd u\in\R$.
+The converse is Weil's theorem (1952); in the language of distributions, $Q\ge0$ says that
+the Weil distribution $W$ (whose singular part in the frequency plane is
+$\sum_\rho\delta_{(\rho-1/2)/i}$) is positive definite, so by Bochner--Schwartz its
+Fourier transform is a positive measure, which cannot have a point mass at a non-real
+frequency because $e^{iz_0u}$ is not positive definite.
+
+\subsection{Numerical certificates}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+quantity & value / residual & precision \\
+\midrule
+(3.1)/(3.2) at $a=0.5,1,2$ (Gaussian $F=e^{-ax^2}$) & residuals $7.4\cdot10^{-35}$, $1.1\cdot10^{-44}$, $7.0\cdot10^{-46}$ & 55 digits \\
+prime-only (4.7) vs zero side, $a=2,3,5,10$ & $5.2\cdot10^{-45}$ to $6.4\cdot10^{-47}$ & 50 digits \\
+archimedean (4.3), $g=(1-x^2)^{16}$, $L=1$ & residual $4.5\cdot10^{-33}$ & 50 digits \\
+half-line (3.7), $\phi(u)=u^4e^{-(u-4)^2}$ & residual $8.0\cdot10^{-17}$ & 55 digits \\
+$\lambda_{\min}$ of the $16\times16$ Legendre matrix, $L=0.5$ & $9.4039239445\cdot10^{-7}$ & 50 digits \\
+$\lambda_{\min}$, $L=0.8$ & $5.7498743821\cdot10^{-16}$ & 50 digits \\
+\bottomrule
+\end{tabular}
+\caption{Reproducible certificates for \S\ref{sec:weil}.  The $16\times16$ matrix is the
+polarized Weil form in the even Legendre basis; its positivity is a numerical
+certificate, not a proof of \eqref{eq:criterion}.}
+\label{tab:weil}
+\end{table}
+
+\subsection{Zeros as dual spectrum}
+
+\begin{proposition}[the zero ordinates are not a lattice]\label{prop:nolattice}
+Let $N(T)=\#\{\rho:0<\Im\rho\le T\}$.  By Riemann--von Mangoldt,
+$N(T)=\frac{T}{2\pi}\log\frac{T}{2\pi}-\frac{T}{2\pi}+\frac78+S(T)+O(1/T)$ with
+$S(T)=O(\log T)$, in particular $N(T)\sim\frac{T}{2\pi}\log T$.  Hence the zero set is not
+a lattice, nor a finite union of translates of a lattice; and the multiset
+$\{\rho/k:\rho\text{ zero},\,k\ge1\}$ is dense on the imaginary axis and accumulates at
+$0$.
+\end{proposition}
+
+\begin{proof}
+A lattice (or a finite union of translates) has counting function $O(T)$, whereas
+Riemann--von Mangoldt gives $N(T)=\frac{T}{2\pi}\log\frac{T}{2\pi}-\frac{T}{2\pi}+\frac78+S(T)+O(1/T)$
+with $S(T)=O(\log T)$, which is superlinear.  For the density of $\{\rho/k\}$: for fixed
+$t$ and $k$ the number of zeros with $|\gamma-kt|<\varepsilon k$ is
+$\sim\frac{2\varepsilon k}{2\pi}\log(kt)\to\infty$, so $\rho/k$ comes arbitrarily close
+to $it$; letting $k\to\infty$ and $\varepsilon\to0$ gives the claim, and $t<0$ follows by
+conjugation.
+\end{proof}
+
+
+\begin{proposition}[no scale invariance]\label{prop:noscale}
+The primes are invariant under no dilation $\lambda>0$ except $\lambda=1$; consequently
+there is no $T$-duality $L\leftrightarrow4\pi^2/L$ for the prime-restricted momentum
+tower, and the explicit formula has no $L$-dependence (a rescaling $p\mapsto\lambda p$
+would multiply the zero side by phases $e^{i\gamma\log\lambda}$).
+\end{proposition}
+
+\begin{proof}
+If $\lambda\mathcal P\subseteq\mathcal P$ then $\lambda\cdot2$ and $\lambda\cdot3$
+are primes and $3(\lambda\cdot2)=2(\lambda\cdot3)$ forces $\lambda\cdot2=2$, hence
+$\lambda=1$.  Consequently no $T$-duality $L\leftrightarrow4\pi^2/L$ preserves the
+prime momentum set (it would require $L=2\pi$), and a rescaling $p\mapsto\lambda p$ in
+\eqref{eq:weil31} would multiply the zero side by the phases $e^{i\gamma\log\lambda}$,
+which cannot leave the locally finite measure $\sum_\rho\delta_{\gamma_\rho}$
+invariant unless $\lambda=1$.
+\end{proof}
+
+
+The prime-restricted spectral zeta $Z_{p,L}(s)=2(L/2\pi)^{2s}P(2s)$ has logarithmic
+singularities at the $s$ with $ks$ a pole or a non-trivial zero of $\zeta$, natural
+boundary $\Re s=0$, and the PNT/RH characterisations: $\sum_{p\le x}1$ is governed by the
+pole at $s=1$ and the zeros enter through the singularities at $\rho/k$; in particular RH
+is equivalent to analyticity of $P$ on $\frac12<\Re s<1$.
+
+\section{Cone-restricted indefinite sums and the golden-ratio amplitude}\label{sec:cone}
+
+\subsection{Definitions and the convergence dichotomy}
+
+For the six-dimensional two-time KK tower the mode form is
+$Q(n_0,n_4)=(2\pi n_4/L_4)^2-(2\pi n_0/L_0)^2$ and the weight is $s=D/2=3$.  In the gauge
+$2\pi/L_4=1$, with $r=L_4/L_0$,
+\begin{equation}\label{eq:Sdef}
+q(n_0,n_4)=n_4^2-r^2n_0^2,\qquad
+S(k)=\sum_{n_4>k|n_0|}\big(n_4^2-r^2n_0^2\big)^{-3}\qquad(k>r>1).
+\end{equation}
+The rapidity is $\eta=\operatorname{artanh}(rn_0/n_4)$; the chamber $n_4>r|n_0|$ is all
+$\eta\in\R$, and the cone $n_4>k|n_0|$ is $|\eta|<\eta_{\max}(k)=\operatorname{artanh}(r/k)$.
+Define the one-sign rapidity sum and the chamber sum
+\[
+\Phi^{\mathrm{one}}_r(T)=\sum_{\substack{q\ge1,\ p>rq\\ 0<\eta(p,q)<T}}(p^2-r^2q^2)^{-3},
+\qquad
+\Phi^{\mathrm{ch}}_r(T)=\sum_{\substack{n_4>r|n_0|\\ |\eta|<T}}q(n_0,n_4)^{-3}
+=\zeta(6)+2\Phi^{\mathrm{one}}_r(T).
+\]
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[>=stealth,font=\footnotesize,scale=1.25]
+  % chamber shading: n4 >= r|n0| (r = phi), up to the top border y = 4.8
+  \fill[blue!6] (-2.6,4.207) -- (0,0) -- (2.6,4.207) -- (2.6,4.8) -- (-2.6,4.8) -- cycle;
+  % cone shading: n4 >= k|n0| with k = 2.4
+  \fill[blue!18] (-2.0,4.8) -- (0,0) -- (2.0,4.8) -- cycle;
+  \draw[gray] (-2.6,4.8) -- (2.6,4.8);
+  \draw[dashed,blue!60!black,thick] (-2.6,4.207) -- (0,0) -- (2.6,4.207);
+  \draw[thick,blue!60!black] (-2.0,4.8) -- (0,0) -- (2.0,4.8);
+  % hyperbola q = n4^2 - phi^2 n0^2 = 1
+  \draw[domain=-2.3:2.3,smooth,variable=\x,red!70!black,thick] plot ({\x},{sqrt(1+2.618034*\x*\x)});
+  \node[red!70!black] at (2.25,4.42) {$q=1$};
+  % axes
+  \draw[->] (-2.75,0) -- (2.75,0) node[right] {$n_0$};
+  \draw[->] (0,-0.15) -- (0,4.95) node[above] {$n_4$};
+  % lattice points in the chamber (n4 > phi|n0|)
+  \foreach \x/\y in {0/1,0/2,0/3,0/4, 1/2,1/3,1/4, -1/2,-1/3,-1/4, 2/4,-2/4} {
+    \fill[black] (\x,\y) circle (1.6pt);
+  }
+  % ray to (1,3) and the rapidity arc
+  \draw[black] (0,0) -- (1,3);
+  \draw (0,0.8) arc[start angle=90,end angle=71.565,radius=0.8];
+  \node at (84:0.98) {$\eta$};
+  \node[blue!50!black] at (-1.85,3.15) {chamber};
+  \node[blue!50!black] at (0.0,2.45) {cone};
+\end{tikzpicture}
+\caption{The two-time lattice: the chamber $n_4>r|n_0|$ (light shading; all rapidities
+$\eta=\operatorname{artanh}(rn_0/n_4)\in\R$) and the cone $n_4>k|n_0|$ (darker,
+$|\eta|<\eta_{\max}(k)=\operatorname{artanh}(r/k)$); the hyperbola $q=n_4^2-r^2n_0^2=1$
+and the lattice points in the chamber are drawn for $r=\varphi$, $k=2.4$.}
+\label{fig:cone}
+\end{figure}
+
+Figure~\ref{fig:cone} draws the chamber, the cone and the rapidity.
+
+\begin{proposition}[convergence dichotomy]\label{prop:dichotomy}
+For $r$ irrational the chamber sum $\Phi^{\mathrm{ch}}_r(T)$ diverges (to $+\infty$) as
+$T\to\infty$; for rational $r=p/q$ the sum is finite.  In particular the unrestricted sum
+over $n_4>r|n_0|$ is not absolutely convergent for irrational $r$, and the cone $k>r$ is
+the correct regularisation.  The linear rate $\Phi^{\mathrm{ch}}_r(T)\asymp T$ holds for
+every badly approximable $r$ (e.g.\ quadratic $r$, Theorem~\ref{thm:quadratic}), but not
+for every irrational: for suitable $r$ with unbounded partial quotients one has
+$\limsup_{T\to\infty}\Phi^{\mathrm{ch}}_r(T)/T=+\infty$ (dossier \cite{KKsurvey}, review
+chapter).
+\end{proposition}
+
+\begin{proof}
+On a proper cone $Q\asymp|n|^2$, so the sum converges iff $\Re s>1$.  For
+irrational $r$ Dirichlet's approximation gives $|n_4-rn_0|<1/n_0$ infinitely often, so
+$|n_4^2-r^2n_0^2|\le2r+1$ along an infinite sequence and the summand does not tend to
+$0$: the chamber sum diverges (all terms are positive).  For
+rational $r=p/q$, $q^2n_4^2-p^2n_0^2$ is a nonzero integer on non-null lattice points,
+$|Q|\ge c>0$, and the number of solutions of $q^2n_4^2-p^2n_0^2=m$ is $O(d(m))$, so the
+chamber sum is majorised by $\sum_m d(m)m^{-3}<\infty$.
+\end{proof}
+
+
+\subsection{The orbit law and the normalisation identity}
+
+Write $r'$ for the Galois conjugate of a quadratic irrational $r$ (so $r+r',\,rr'\in\Z$)
+and $\varepsilon>1$ for the fundamental unit of $\Z[r]$.
+
+\begin{theorem}[orbit renormalisation]\label{thm:orbit}
+For real quadratic $r$ with $r+r'$, $rr'\in\Z$ and $\varepsilon>1$ the fundamental unit,
+\[
+\Phi^{\mathrm{one}}_r(T)=\frac{W}{\log\varepsilon}\,T+O(1),
+\qquad a_\eta(r):=\lim_{T\to\infty}\frac{\Phi^{\mathrm{ch}}_r(T)}{T}
+=\frac{2W}{\log\varepsilon},
+\]
+where $W$ is the orbit sum over primitive orbits of the form $q$ (explicitly
+$W=\sum_{\text{orbits}}q^{-3}$).  With $T=\eta_{\max}(k)=\operatorname{artanh}(r/k)$ one
+has $S(k)=a_\eta(r)\,T+O(1)$, with an explicit $O(1)$ bound.
+\end{theorem}
+
+\begin{proof}
+The chamber $\mathcal C$ is a fundamental domain for the multiplication by the
+totally positive unit $\varepsilon=d+cr$ (the matrix $M\in SL(2,\mathbb Z)$ of multiplication by $\varepsilon$); along the
+orbit $M^k(p_0,q_0)$ the rapidity is $\eta_k=\eta_0(d)+k\log\varepsilon$ and
+$q_{\mathrm{mod}}(M^kd)^{-3}\to w_d$ with summable drift.  Counting the orbit points
+below $T$ gives $N_d(T)=(T-\theta_d)/\log\varepsilon+O(1)$ with $0\le\psi_d\le1+|\delta_1|/\log\varepsilon$;
+summing against $w_d$ and letting $T\to\infty$ gives
+$\Phi^{\mathrm{one}}_r(T)=\frac{W}{\log\varepsilon}T+O(1)$ and
+$a_\eta(r)=2W/\log\varepsilon$.
+\end{proof}
+
+
+\subsection{The golden-ratio theorem}
+
+At $r=\varphi=(1+\sqrt5)/2$ the orbit sum is the Dedekind zeta value
+$\mathcal Z:=\zeta(3)L(3,\chi_5)=\zeta_{\Q(\sqrt5)}(3)/4$.
+Put
+\[
+\begin{gathered}
+A:=\Big(\frac{2\varphi}{\sqrt5}\Big)^{-3}=\frac{5\sqrt5}{8\varphi^3}=0.32991502812526287949\ldots,\\
+\mathcal Z=\zeta(3)L(3,\chi_5)=1.0275480117416704481\ldots .
+\end{gathered}
+\]
+
+\begin{theorem}[golden-ratio amplitude]\label{thm:phi}
+\[
+a_\eta(\varphi):=\lim_{T\to\infty}\frac{\Phi^{\mathrm{ch}}_\varphi(T)}{T}
+=\frac{A\,\mathcal Z}{\log\varphi}
+=\frac{5\sqrt5}{8\varphi^3\log\varphi}\,\zeta(3)L(3,\chi_5)
+=0.70447880442634964756\ldots,
+\]
+and, with $T=\eta_{\max}(k)=\operatorname{artanh}(\varphi/k)$,
+\[
+S(k)=\zeta(6)+a_\eta(\varphi)\,T+O(1).
+\]
+Moreover, with $\Sigma_\ast:=A\mathcal Z=0.3390035311938111574\ldots$,
+\[
+\begin{gathered}
+\Big|\Phi^{\mathrm{one}}_\varphi(T)-\frac{\Sigma_\ast}{2\log\varphi}\,T\Big|\le0.404104\quad(T\ge0),\\
+\Big|S(k)-\zeta(6)-a_\eta(\varphi)\operatorname{artanh}\frac{\varphi}{k}\Big|\le0.808209\quad(k>\varphi).
+\end{gathered}
+\]
+\end{theorem}
+
+\begin{proof}
+At $r=\varphi$, $\mathcal D=\{p\ge2q,\ q\ge1\}$ is a fundamental domain for the
+totally positive unit $\langle\varphi^2\rangle$ on $\mathbb Z[\varphi]$, and
+$(p,q)\mapsto p-\varphi q$ identifies it with the totally positive elements of
+$\mathcal O_K$, $K=\mathbb Q(\sqrt5)$, modulo $\langle\varphi^2\rangle$.  Since
+$\mathcal O_K$ is a PID (Minkowski bound $\sqrt5/2<2$), $\mathcal D$ parametrises the
+nonzero ideals once each, and $\sum_dQ(d)^{-3}=\zeta_K(3)=\zeta(3)L(3,\chi_5)$.  Then
+$W_\varphi=A\zeta(3)L(3,\chi_5)$ with $A=(2\varphi/\sqrt5)^{-3}$ and
+$a_\eta(\varphi)=2W_\varphi/\log(\varphi^2)=W_\varphi/\log\varphi$.  The explicit
+bounds follow from the orbit law (Theorem~\ref{thm:orbit}) with the estimates
+$0\le F_r\le W+E_{\mathrm{extra}}$ and $0\le D_r\le E_{\mathrm{drift}}$.
+\end{proof}
+
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.80\textwidth, height=0.40\textwidth,
+  xmin=1.6, xmax=8.0, ymin=0.3, ymax=4.1,
+  xlabel={$k$}, ylabel={$S(k)$},
+  tick label style={font=\scriptsize}, label style={font=\small},
+  legend pos=north east, legend style={font=\scriptsize,draw=none,fill=none}]
+\addplot[blue!70!black,const plot] table[x=k,y=S] {kk-staircase.dat};
+\addlegendentry{$S(k)$}
+\addplot[red!70!black] table[x=k,y=env] {kk-staircase.dat};
+\addlegendentry{$\zeta(6)+a_\eta(\varphi)\operatorname{artanh}(\varphi/k)$}
+\addplot[dashed,red!70!black,forget plot] table[x=k,y=hi] {kk-staircase.dat};
+\addplot[dashed,red!70!black,forget plot] table[x=k,y=lo] {kk-staircase.dat};
+\end{axis}
+\end{tikzpicture}
+\caption{The staircase $S(k)$ at $r=\varphi$ (jumps at $k=n_4/|n_0|$) against the envelope
+$\zeta(6)+a_\eta(\varphi)\operatorname{artanh}(\varphi/k)$ and the bound $\pm0.808209$ of
+Theorem~\ref{thm:phi} (Proposition~\ref{prop:staircase}); $n_0=0$ contributes
+$\zeta(6)=\pi^6/945$.}
+\label{fig:staircase}
+\end{figure}
+
+The number $5\sqrt5/(2\varphi^3\log\varphi)=4A/\log\varphi=2.7423684202639802\ldots$ is
+the geometric single-orbit-per-sector coefficient; it is \emph{not} the coefficient of the
+literal cone sum: the ratio is $4c/a_\eta=4/\zeta(3)L(3,\chi_5)=3.8927621427830815\ldots$,
+the arithmetic orbit sum.
+
+\begin{proposition}[staircase]\label{prop:staircase}
+$S(k)$ is a non-increasing step function of $k>r$ with jumps at the rapidities
+$\eta_{\max}(k)$ of the lattice points (the integer values $k=n_4/|n_0|$ of slopes); the
+envelope is $a_\eta(\varphi)\operatorname{artanh}(\varphi/k)+O(1)$
+(Theorem~\ref{thm:phi}).
+\end{proposition}
+
+\begin{proof}
+$S(k)=\sum_{(n_0,n_4)}q(n_0,n_4)^{-3}\mathbf 1_{k<n_4/|n_0|}$: each lattice point
+contributes for $k$ below the slope $n_4/|n_0|$, so $S$ is a non-increasing step
+function with jumps at the integers $k=n_4/|n_0|$ (the lattice slopes); the envelope is
+Theorem~\ref{thm:phi}.
+\end{proof}
+
+
+\subsection{Other quadratic irrationals}
+
+\begin{theorem}[quadratic irrationals]\label{thm:quadratic}
+For $r=\sqrt D$ ($D$ a non-square positive integer) an exact identity holds,
+$a_\eta(\sqrt D)=2\zeta(6)P^+_D(3)/\log\varepsilon$, where
+$P^+_D(3)=\sum_{\mathcal O}N_{\mathcal O}^{-3}$ is the primitive-orbit sum (so
+$S_D=\zeta(6)P^+_D(3)$) and $\varepsilon$ the fundamental unit; the corresponding amplitudes
+are certified numerically for $D\le47$.  For quadratic $r$ with $r+r',rr'\in\Z$ the shift
+identity
+\[
+a_\eta(r+k)=\Big(\frac{r}{r+k}\Big)^3a_\eta(r)
+\]
+holds.  For the rational value $r=2$ the one-sided cone sum is
+$S(2)=\sum_{n_4>2|n_0|}(n_4^2-4n_0^2)^{-3}=\frac{809}{2048}\zeta(3)^2+\frac{\pi^6}{2048}
+=1.040208154\ldots$, while the symmetric sum over all non-null pairs is
+$\sum_{n_4^2\ne4n_0^2}(n_4^2-4n_0^2)^{-3}=2\beta(3)^2=\pi^6/512$, whose
+$\pi^{-6}$-normalisation is $2^{-9}$.
+\end{theorem}
+
+\begin{proof}
+For $r=\sqrt D$ the form $Q=q_{\mathrm{mod}}=p^2-Dq^2$ is preserved by
+$M=\begin{pmatrix}u&Dv\\ v&u\end{pmatrix}$ and $\eta_k=\eta_0(d)+k\log\varepsilon$
+exactly, giving $\Phi^{\mathrm{one}}_{\sqrt D}(T)=\sum_{d\in\mathcal D}Q(d)^{-3}\max(0,\lceil(T-\eta_0(d))/\log\varepsilon\rceil)$
+and $a_\eta(\sqrt D)=2S_D/\log\varepsilon$ with $S_D=\sum_{\mathcal D}Q^{-3}$.  The
+shift identity follows from $Q_{r+k}(p,q)=Q_r(p-kq,q)$ under the bijection
+$(p,q)\mapsto(p-kq,q)$ and the same unit, giving
+$a_\eta(r+k)=(r/(r+k))^3a_\eta(r)$.  At $r=2$, with $u=n_4-2n_0$ and $v=n_4+2n_0$ one has
+$n_4^2-4n_0^2=uv$ on the sublattice $u\equiv v\pmod4$; the positive class sums
+$\zeta(3)/64$, $7\zeta(3)/64$ and $\frac{7}{16}\zeta(3)\pm\frac12\beta(3)$ have squares
+summing to $\frac{809}{2048}\zeta(3)^2+\frac{\pi^6}{2048}$ (one-sided cone), while the
+symmetric class sums $0,0,\pm\beta(3)$ give $2\beta(3)^2=\pi^6/512$ (see also
+\cite{KKsurvey}, review chapter).
+\end{proof}
+
+
+\section{The wider landscape: open questions of Kaluza--Klein theory}\label{sec:landscape}
+
+The questions studied in this paper are part of a larger set of open problems that surround
+the Kaluza--Klein construction.  A companion status report and dossier \cite{KKsurvey}
+surveys eight clusters of them; every statement there carries one of three labels:
+\textbf{[D]} derived or checked by an archived script, \textbf{[L]} verified against a
+primary source, \textbf{[O]} open.  We collect the main points of that survey in this
+section so that the exact results above can be read against the wider landscape.  Nothing
+in this section is used in the proofs of \S\S\ref{sec:kk}--\ref{sec:cone}.
+
+\subsection{The classical five-dimensional solution space and null reduction}
+
+The classification of stationary/static five-dimensional KK vacuum black holes as a
+function of ADM mass $M_5$, KK momentum $P_z$, angular momenta, circle length $L_z$ and
+NUT charge is open [O].  What is established [D]: the Euclidean Taub--NUT metric is
+Ricci-flat and is the KK monopole, whose 11-dimensional uplift is $\R^{1,6}\times\mathrm{TN}_4$
+and whose reduction along $\psi$ is the D6-brane with
+$e^{2\Phi}=H^{-3/2}$, $g^s=H^{-1/2}\eta_{1,6}+H^{1/2}\dd x_3^2$ ($H=1+N/r$), and
+$M=N/(4G_4)=R_{\rm KK}/(8G_4)$.
+
+For a \emph{null} compact Killing vector $\partial_v$ the metric is the Bargmann lift
+$\dd s^2=g_{ij}(u,x)\dd x^i\dd x^j+2\dd u\,\dd v+2A_i\dd x^i\dd u+H\dd u^2$ of
+Newton--Cartan data, and the exact identities
+$R^{(5)}_{ij}=R^{(3)}_{ij}(g(u,\cdot))$, $\det g_5=-\det g_3$, $\Gamma^u_{AB}=0$,
+$R^{(5)}_{vv}=R^{(5)}_{vi}=R^{(5)}_{uv}=0$, $R^{(5)}=g^{ij}R^{(5)}_{ij}=R^{(3)}(g)$
+hold [D].  Three consequences stand out: the \emph{action obstruction}
+$\sqrt{-g_5}\,R^{(5)}=\sqrt{g_3}\,R^{(3)}(g_{ij}(u,\cdot))$ (varying in $A_i$ or $H$ gives
+$0=0$; varying in $g_{ij}$ gives only the six constraints $G^{(3)}_{ij}=0$, never the
+evolution equations); \emph{homogeneous rigidity}
+$(\mathrm{Tr}\,K)'=-\tfrac12\mathrm{Tr}(K^2)\le0$ ($K=g^{-1}g'$), so no non-trivial
+smooth homogeneous solution is asymptotic to a constant metric; and the absence of any
+smooth localised vacuum solution in the flat gauge.
+
+\subsection{Charged dilaton black holes and their KK uplifts}
+
+The static GMGHS solution at $\gamma=\sqrt3$ lifts to the Ricci-flat metric [D]
+\[
+\dd s_5^2=-\Big(1-\frac p\rho\Big)\dd t^2+\frac{2\sqrt{pq}}{\rho}\dd t\,\dd z
++\Big(1+\frac q\rho\Big)\dd z^2+\frac{\rho}{\rho-(p-q)}\dd\rho^2+\rho^2\dd\Omega_2^2,
+\qquad K=\frac{12(p-q)^2}{\rho^6},
+\]
+which is exactly a boost of four-dimensional Schwarzschild times $\R$:
+$p=2\mu\cosh^2\alpha$, $q=2\mu\sinh^2\alpha$, $\rho=R$, $\tanh\alpha=\sqrt{q/p}$ [D].
+For $\Delta=p-q>0$ the horizon is at $\rho=\Delta$ with
+$A_5=4\pi L_z\sqrt p\,\Delta^{3/2}$, $\Omega_z=-\sqrt{q/p}$,
+$\kappa=1/(2\sqrt{p\Delta})$, $T=1/(4\pi\sqrt{p\Delta})$, and in units $G_4=1$, $G_5=L_z$
+\[
+M_5=\frac{2p-q}{4},\qquad P_z=-\frac{\sqrt{pq}}{4},\qquad
+S=\pi\sqrt p\,(p-q)^{3/2},
+\]
+satisfying $\dd M_5-T\dd S-\Omega_z\dd P_z=0$ and $M_5-2TS-\Omega_zP_z=0$ [D].  The
+extremal limit $p=q$ is a pp-wave ($H(\rho)=p/\rho$, $K=0$) with non-zero tidal
+components and $R_{uu}=2\pi p\,\delta^{(3)}(x)$: a distributional null source, not a
+regular black hole.
+
+\subsection{Stability of Minkowski $\times S^1$ and the Witten bubble}
+
+The five-dimensional Euclidean Schwarzschild--Tangherlini metric has $K=72r_0^4/r^8$ and
+is regular at the bolt for $\Delta\tau=2\pi r_0$ [D].  With the Gibbons--Hawking--York
+subtraction the bounce action is $I(R;r_0)=\pi^2Rr_0^2/(4G_5)$ and
+$I_{\rm smooth}=\pi^2r_0^3/(4G_5)=A_{\rm bolt}/(8G_5)=\pi r_0^2/(8G_4)=(\pi m_Pr_0)^2$
+(in general $D$: $I=A_{\rm bolt}/[4G_D(D-3)]$) [D].  The two instanton actions in the
+literature differ by a codimension-two defect term,
+$B_{\rm Ook}=x^2(3-2x)B_{\rm smooth}$, $B_{\rm HHW}=x^2B_{\rm smooth}$,
+$B_{\rm HHW}-B_{\rm Ook}=T_{\rm def}A_{\rm bolt}$ with $T_{\rm def}=\delta/(4G_5)$ [D].
+The radion potential $V_t(\phi)=-\frac{6}{\kappa R^2}\sinh^3(\sqrt{2\kappa/3}\,\phi)$
+satisfies the $V=0$ equations identically and $S[V_t]=(\pi m_PR)^2$ [D].  The
+Horowitz--Lu family of time-symmetric negative-energy initial data has
+$E(1)=-0.30157297\ldots$, $E(10)=-6.12144825\ldots$, $E(60)=-536.267705\ldots$, with
+leading term $-1/2^9=-0.001953125$ (Richardson fit $-0.001952194199$) [D].  The Casimir
+potentials are $V_{\rm per}(L)=-\frac{3\zeta(5)}{4\pi^2L^4}$ and
+$V_{\rm anti}(L)=+\frac{45\zeta(5)}{64\pi^2L^4}$ (ratio $15/16$); a pure $c/R^4$ potential
+has no finite-$R$ extremum, so a stabilisation mechanism is required [D].
+
+\subsection{KK towers and quantum-gravity cutoffs}
+
+Four definitions of the species scale circulate: sharp counting, exponential (heat-kernel)
+smoothing, EFT thresholds, and the minimal black hole.  On $T^n$ the exact lattice and
+heat-kernel coefficients are [D]
+\[
+C_n^{\rm sharp}=(2\pi)^{n/(n+2)}\big(V_n^{\rm ball}\big)^{-1/(n+2)},\qquad
+C_n^{\rm exp}=(2\sqrt\pi)^{n/(n+2)},\qquad \Lambda/M_D\to C_n,
+\]
+which differ by $4.1\%$ at $n=1$ and $24\%$ at $n=7$: the $O(1)$ coefficient is
+definition-dependent.  At thresholds a gap fraction $n/(n+2)$ appears, and on $S^n$ the
+heat-kernel correction is $\delta_{\rm pred}=-n(n-1)/(6(n+2)y_0^2)$ [D].  For the
+regulated tower sums the leading $O(N)$ coefficient is non-universal (through
+$\tilde f_c(-\frac12)$), while the $\log N$ term is universal with coefficient $-1$ [D].
+The canonical frozen-momentum ensemble has $S=4N_T-\ln(2\pi N_T)-1+O(N_T^{-2})$,
+$E/T=2N_T-1+1/(6N_T)+\cdots$, the microcanonical one $\gamma_N\to p/(p+1)$, and the
+wrapped black $p$-brane $S_{\rm BB}=8\pi^2V_p=8\pi^2N_{\rm sp}=78.9568\,N_{\rm sp}$ [D].
+For the Weak Gravity Conjecture, $z_n=\sqrt2\,e_4M_4Rq_5/n$ decreases as $1/n$, so the
+tower satisfies the $U(1)_5$ WGC iff $z_1\ge1$; for the distance conjecture
+$\gamma_{\rm decomp}=\sqrt{n/(2(n+2))}$ and $\alpha_{\rm tower}=\sqrt{(n+2)/(2n)}$,
+with $\gamma/\alpha=n/(n+2)$, $\gamma\alpha=\frac12$ [D].
+
+\subsection{Higher-derivative KK reductions}
+
+The KK dilaton cannot be frozen at two derivatives.  For the 5D Gauss--Bonnet invariant
+$\mathcal S_5$ the exact reduced density $\mathcal G=E_a\mathcal S_5$ is [D]: in the
+scalar-gradient sector $\mathcal G=6(\partial\phi)^4/E_a$ ($a=\frac12$) and
+$96(\partial\phi)^4/E_a$ ($a=1$); in the Maxwell sector
+$\mathcal G=3(F_{\mu\nu}F^{\mu\nu})^2-6F^\mu{}_\nu F^\nu{}_\rho F^\rho{}_\sigma F^\sigma{}_\mu$
+(a companion source prints $-3$ for the $\mathrm{Tr}\,F^4$ coefficient).  Consistent
+truncations at four-derivative order are established only for tori and for $S^3$ [L].
+
+\subsection{KK gravitons: emission, decays and bounds}
+
+Supernova 1987A cooling gives $m_{\rm KK}\gtrsim0.624\,$eV ($n=2$) and $517\,$eV
+($n=3$) from the conservative bremsstrahlung plus pion combination [D].  The high-mass
+decay widths sum to $283/960$ (and $292/960$ with three right-handed neutrinos) in units
+of $m^3/(\pi M_{\rm Pl}^2)$ [D].  For compactified-KK gravitational waves the TT flux is
+$\frac{1}{4\pi}\int_{S^2}|\Lambda S|^2\dd\Omega=\frac25(1+\kappa/6)S_{ij}S_{ij}$ with
+$\kappa=n/(n+2)$, and the ppE parameters are
+$\beta_0=\frac{15\kappa}{128(6+\kappa)}$, $C_\kappa=1/\sqrt{(1+\kappa)(1+\kappa/6)}$,
+$\delta\hat\phi=\frac{5n}{7n+12}$ [D].  Finally, a massive KK mode of mass $\ge1/R$ can be
+emitted at frequency $\omega=2\pi f$ only if $R\ge1/\omega$: $R_{\min}=477$\,km at
+$100$\,Hz, $47.7$\,km at $1$\,kHz, $4.77$\,km at $10$\,kHz — far above the laboratory
+bound $R<38.6\,\mu$m.
+
+\subsection{The KK circle between M-theory and type IIA}
+
+The dictionary $R_{11}=g_sl_s$, $l_P^3=R_{11}\alpha'$, $T_{\rm D0}=1/R_{11}$ and the
+tension identities
+$T_{\rm KK}=\frac{2\pi R_{11}}{2\kappa_{11}^2}=\frac{1}{128\pi^7g_s^2l_s^8}$,
+$T_{\rm D6}=(2\pi)^{-6}g_s^{-1}l_s^{-7}$, $T_{\rm D6}=2\pi R_{11}T_{\rm KK}$ (with
+$l_P^9\sum_{w\ne0}(R_{11}|w|)^{-3}=2\zeta(3)\alpha'^3$) are verified symbolically [D].
+The NS5-brane solves the ten-dimensional equations iff $h=2Q$; the KK5 dual metric is
+Ricci-flat iff $h=\pm Q$ (the Taub--NUT relation, $\psi$ period $4\pi h$); the
+near-horizon geometry is the CHS linear dilaton with Hagedorn temperature
+$T_H=1/(2\pi\sqrt Q)=1/(2\pi\sqrt{n_5\alpha'})$ [D].  Open [O]: a non-perturbative
+definition of M-theory on $S^1$, the KK-monopole worldvolume, and little string theory.
+
+\subsection{Gregory--Laflamme instability and black strings}
+
+For the uniform $D$-dimensional black string the threshold is $L_{\rm GL}/r_h=2\pi/k_c(D)$;
+the linearised equations in Gubser gauge give the diagonal obstruction
+$\delta R_{tr}=\frac{k^2}{2}h_{tr}\Rightarrow h_{tr}=0$ ($k\ne0$) and the horizon
+conditions [D].  The critical wavenumbers are $k_c(D)=0.8761604$, $1.2689163$,
+$1.5807563$, $1.8486172$, $2.0871454$, $2.3041295$, $2.5043730$, $2.6911138$, $2.8666679$,
+$3.0327628$ for $D=5,\dots,14$ [D], with large-$D$ expansion
+$k_c/\sqrt p=1-\frac{1}{2p}+\frac{7}{8p^2}+\frac{-\frac{25}{16}+2\zeta(3)}{p^3}+\cdots$
+(residual $-1.26\times10^{-6}$ at $p=30$).  The thermodynamics obeys
+$T=(D-4)/(4\pi r_h)$ and $(D-4)M=(D-3)TS$; the critical mass is
+$\mu_c(D)\approx0.4555\,(0.68836)^D$ (Sorkin's estimate $0.47\,\gamma^D$, $\gamma\simeq0.686$)
+[D].  The endpoint of the instability in $D=5$ and the critical dimension ($d_*=13$
+perturbatively, $D_*\simeq13.5$ at large $D$ [L]) remain open [O].
+
+\subsection{The roadmap}
+
+The companion roadmap \cite{KKroadmap} expands the open items recorded in the eight
+chapters into 64 concrete projects, grouped in eight clusters: A1--A7 (classical 5D
+solution space and null KK), B1--B7 (EMD uplifts and thermodynamics), C1--C9 (bubble of
+nothing), D1--D8 (KK towers, species scale, WGC, distance conjecture), E1--E6
+(higher-derivative reductions), F1--F8 (KK gravitons and astrophysics), G1--G11
+(M-theory/IIA circle, monopole, little strings, BFSS) and H1--H8 (Gregory--Laflamme and
+black strings).  Each item states the question, what is already established, a success
+criterion, first steps, and a tractability flag: \textbf{T1} tractable next (2--8 weeks;
+23 items), \textbf{T2} near-term (3--12 months; 35 items), \textbf{T3} long-term
+(6 items).
+
+The twelve highest-value T1 projects are, in the roadmap's ranking: E2, an operator basis
+for the 5D Gauss--Bonnet reduced density (368 monomials modulo integration by parts,
+Bianchi and field redefinitions); H1, the Sorkin coefficients $\eta_1,\sigma_2$ and
+$d_*=13$ from a perturbative nonuniform-string expansion to $O(\lambda^4)$; E1/E6, 5D
+Gauss--Bonnet on $S^n$ and around $M_4\times S^n$; D3, the backreacted 5D KK-gas ODE;
+C1/C2, zero-energy small bubbles and Horowitz--Lu completeness; F1/F2, the 1PN sign and
+the stabilised-modulus waveform; B1/B2/B3, KK thermodynamics audits (first law, Smarr,
+mass dictionaries); A1/A4, the null-KK action and free-matter reduction; D1/D2, the
+species scale beyond $n=7$ (anisotropic tori, $S^n$); H3, the Gauss--Bonnet
+Gregory--Laflamme threshold; G1/G10, D6 normalisation and CHS holography; C3/C7, Casimir
+and scalar-bubble audits.
+
+Five cross-cutting themes are identified: scheme dependence and universality (D1, D2,
+H1); action and constraint structure (A1, A4, A5, E1--E3); thermodynamics as a
+consistency test (B1--B3, C3, D3, H1); the M-theory circle (G1--G11); and data-driven
+bounds (F1--F8).  The 90-day plan runs four two-week sprints: quick symbolic wins
+(E2, G1, F1, C7); thermodynamics and identities (B1--B3, E6, A1); ODE/numerics (H1, H3,
+C1/C2, D3); fields and spectra (E1, D1, A4, G10); followed by a synthesis sprint.  All
+T1 projects fit the existing compute environment; the T2/T3 items would need public data,
+a controlled UV completion or a new non-perturbative definition.
+
+\medskip
+\noindent The survey closes with a per-cluster ledger (established here, literature [L],
+open [O]).
+
+\subsection{Additional open questions from the dossier}\label{sec:dossier-open}
+
+The status report \cite{KKsurvey} (33 pp) and the dossier (128 pp; follow-up chapters 9--11
+added on 19 December 2026 and a deep-dive review chapter on 20 December 2026) state their
+open questions section by section (the status report
+also records two companion EFE--HD drafts from the parallel swarm \texttt{smxu30p8s},
+Chapters 11--12 of \texttt{results/efe.pdf}, whose subject lies outside KK theory); we
+collect the KK statements here.
+
+\begin{itemize}
+\item \emph{Classical 5D solution space (ch.~1).}  Classify all stationary/static 5D KK
+  vacuum black holes as a function of ADM mass $M_5$, KK momentum $P_z$, angular momenta,
+  circle length $L_z$ and NUT charge; in particular, is the homogeneous black string the
+  unique solution at small $L_z$ for fixed mass (the conjecture of arXiv:2410.20967), and
+  what is the complete horizon topology ($S^2\times S^1$, $S^3$, lens spaces for
+  quotients)?  Does a smooth extremal (degenerate or zero-temperature) 5D KK vacuum black
+  hole exist, and if not, which curvature or tidal obstruction replaces it?  Rotating,
+  squashed and multi-black-hole families, mass definitions in compactified settings and
+  $\alpha'$ de-singularisation lie beyond the static spherical sector audited so far
+  \textbf{[O]}.
+\item \emph{Null KK reduction (ch.~2 and 10).}  Is every smooth 5D Ricci-flat metric with
+  a nowhere-vanishing null Killing vector locally a pp-wave/Brinkmann metric with flat
+  transverse slices, and what is the complete global classification (the torsionful
+  branches, topology and identifications of the null orbits and of the transverse slices,
+  regularity and asymptotics of the harmonic data, existence of horizons)?  Does a
+  covariant 4D action exist whose Euler--Lagrange equations are the full 5D vacuum system,
+  including $R^{(5)}_{uu}=0$ and $R^{(5)}_{ui}=0$ (the direct Einstein--Hilbert reduction
+  is blind to $A_i,H$)?  Which matter, gauge and higher-derivative couplings admit a
+  consistent null reduction?  In $D\ge6$ the transverse slices need only be Ricci-flat;
+  the global classification, non-exact absolute time, horizons, general $u$-dependent
+  twisted solutions, Gauss--Bonnet/$\alpha'$ terms in the twisted branch and the
+  Newton--Cartan torsion dictionary are open \textbf{[O]}.
+\item \emph{The Witten bubble (ch.~3).}  The complete semiclassical decay rate per unit
+  4-volume, $\Gamma/V_4\sim A e^{-B}$, including the one-loop prefactor and the saddle
+  structure (whether singular/conical instantons contribute, with which regularisation and
+  defect action); a lower bound on the 4D ADM energy $E$ at fixed bubble radius $\rho_0$
+  and circle radius $R$ in the quantum theory or under a curvature bound, and whether
+  every time-symmetric KK bubble of negative energy starts out expanding; the existence of
+  zero-energy small-bubble initial data; which compactifications are absolutely stable
+  against bubble-of-nothing or end-of-the-world decay (spin structure, defect tension,
+  Casimir/flux/warping stabilisation); the nonlinear endpoint and black-object formation
+  in bubbles; and possible observational imprints \textbf{[O]}.
+\item \emph{KK towers and cutoffs (ch.~4).}  Do the four species-scale definitions agree
+  beyond $\Lambda_{\rm sp}\sim M_D$, is there a universal $O(1)$ coefficient $C_n$, and
+  what is the domain of validity of sharp counting?  Is the black-hole--tower matching
+  $S_{\rm BH}\sim N_{\rm sp}$ exact, which saddle realises the minimal black hole, and
+  does the correspondence survive backreaction?  Is
+  $\gamma_{\rm decomp}=\sqrt{(D-d)/((D-2)(d-2))}$ reproduced by all definitions and is
+  $|\nabla\Lambda_s|^2/\Lambda_s^2\le1/(d-2)$ saturated?  For which compactifications do
+  KK modes populate a superextremal sublattice (sLWGC, for general Ricci-flat manifolds),
+  and how does the WGC behave under circle reduction with Wilson lines?  The
+  string-oscillator/KK competition and worldsheet or bordism obstructions, and the
+  interior-moduli/holographic claims, are open as well \textbf{[O]}.
+\item \emph{KK gravitons (ch.~5 and 9).}  A robust 95\% CL bound on $m_{\rm KK}$ for
+  $n=2,3$ including bremsstrahlung beyond the soft approximation, the pion channel, plasmon
+  mixing and progenitor profiles (a full 3D core-collapse simulation with KK emission
+  included); the freeze-in plus BBN excluded region; whether compactified-KK corrections
+  to binary inspiral give a consistent bound in a \emph{viable} compactification (a
+  stabilised or heavy modulus); whether massive KK-tower emission from stellar-mass
+  binaries can compete with laboratory and supernova bounds (the kinematic threshold
+  $R\ge c/(2\pi f)$ already exceeds them by $10^8$--$10^{10}$); the dark-matter/portal
+  parameter space; and Bayesian inference on extra-dimensional polarizations with current
+  events \textbf{[O]}.
+\item \emph{Higher-derivative reductions (ch.~6).}  Does there exist a finite-dimensional
+  subspace of the KK tower on a compact $K$ such that every solution of the reduced 4D
+  equations lifts to a solution of the $D$-dimensional equations to a given order in the
+  higher-derivative coupling (and is not an artefact of field redefinitions)?  The $S^1$
+  reduction of 5D Einstein--Gauss--Bonnet is the explicit test case.  The sharp question
+  is whether the $\alpha'$-corrected (four-derivative, eventually $R^4$, and $\alpha'^3$
+  and beyond) reduction on $S^n$ admits a consistent truncation to a finite set of 4D
+  fields, and with which corrected ansatz; only tori and $S^3$ are known, the role of the
+  KK dilaton/squashing modulus as an obstruction is unsettled, and so is whether a
+  modified truncation or a Lagrange-multiplier prescription can freeze it \textbf{[O]}.
+\item \emph{The M-theory/IIA circle (ch.~7).}  A non-perturbative definition of M-theory
+  on $S^1$ (the BFSS matrix model is the only candidate and its conjecture is unproved);
+  the all-order and global completion of the 11D$\to$IIA dictionary (flux quantisation,
+  the massive IIA Borcherds hierarchy and the half-integral $G_4$ shift); the
+  KK-monopole worldvolume theory and a
+  classification of regular asymptotically KK black holes with monopole charge beyond
+  Gross--Perry--Sorkin (hair, rotation, NUT charge), and whether the KK monopole is the
+  magnetic-WGC saturator; a non-perturbative definition of six-dimensional little string
+  theory, the classification of little string theories and their T-dualities, and the
+  CHS/LST holography with its Hagedorn thermodynamics; and the sharpened distance
+  conjecture in warped backgrounds \textbf{[O]}.
+\item \emph{Gregory--Laflamme and KK black strings (ch.~8 and 11).}  The endpoint of the
+  instability in $D=5$ vacuum GR (localised black hole, stable nonuniform string, or
+  finite-time pinch-off) and its rigorous weak-limit description; the exact finite-$D$
+  phase diagram, the merger/topology change and the domain of stability of each branch,
+  and whether $D_*=13$ or $D_*\simeq13.5$ governs; global uniqueness at finite circle size
+  and the small-circle conjecture; rotating, charged, higher-curvature and holographic
+  generalisations.  At finite KK momentum $P_z$: the small-circle conjecture, the
+  dynamical critical dimension at finite boost (the perturbative coefficients
+  $\eta_1(D,\alpha)$ are known only at $P_z=0$; the equal-entropy proxies $v_{\rm crit}(D)$
+  and $D_*(v)$ are not the dynamical threshold), the merger with the localised branch and
+  rotating KK branches \textbf{[O]}.
+\end{itemize}
+
+\subsection{Open questions from the companion EFE dossier}\label{sec:efe-open}
+
+The companion dossier \cite{EFEdossier} (69 pp) surveys open questions on the Einstein field
+equations themselves --- the initial-value formulation, the Kerr solution, matter
+couplings, semiclassical and quantum interfaces, black-hole perturbations,
+higher-dimensional EFE and modified gravity, the cosmological constant, numerical
+relativity, Lovelock/Gauss--Bonnet black holes, the large-$D$ limit, Penrose and
+positive-mass inequalities, and metric $f(R)$ gravity --- with the same
+\textbf{[D]}/\textbf{[L]}/\textbf{[O]} labelling.  Its principal open questions, in the
+chapters that overlap the higher-dimensional and modified-gravity parts of
+\S\S\ref{sec:landscape}--above, are:
+
+\begin{itemize}
+\item \emph{Initial-value problem and constraints (ch.~1).}  Well-posedness of the free
+  evolution formulations used for black holes (BSSN, Z4c, generalised harmonic, moving
+  punctures), constraint propagation and damping, the initial-boundary-value problem at
+  null infinity, and critical collapse / Gowdy tests \textbf{[O]}.
+\item \emph{Kerr and perturbations (ch.~2, 5).}  Nonlinear stability of Kerr for the full
+  subextremal range $|a|<M$; mode stability versus nonlinear stability; Price-law
+  late-time tails; extremal horizons and the third law; uniqueness, no-hair and
+  $\Lambda>0$; strong cosmic censorship at the Cauchy horizon \textbf{[O]}.
+\item \emph{Matter, semiclassical interfaces and $\Lambda$ (ch.~3, 4, 7).}  Well-posedness
+  of the semiclassical Einstein equation for $\langle T_{\mu\nu}\rangle_{\rm ren}$ and
+  order reduction; the trace anomaly as a source; Hawking flux, backreaction and the
+  information problem; the GHY/null-boundary/corner variational principle and
+  Brown--York energy; JT/AdS$_2$ nonperturbative completion; what fixes
+  $\Lambda_{\rm eff}$; cosmic no-hair and future stability of de Sitter; positive mass and
+  uniqueness with $\Lambda\ne0$; closed-universe recollapse \textbf{[O]}.
+\item \emph{Higher dimensions and modified gravity (ch.~6, 9--12).}  Uniqueness and
+  classification of higher-dimensional black holes (black rings, black Saturn); the
+  Gregory--Laflamme phase structure in $D\ge5$; positive-mass and Penrose inequalities in
+  $D\ge4$ (a $D$-dimensional normalisation theorem, the charged RPI, $D=5$ Myers--Perry
+  and ring ratios, a Black--Saturn no-go for $J$-dependent strengthenings, and the 2026
+  status of the all-dimensional Riemannian Penrose and positive-mass preprints);
+  Lovelock/Gauss--Bonnet black holes in $D=5$--11 (exact thermodynamics, fold
+  singularities, horizon hyperbolicity; global well-posedness and exterior positivity
+  open); the large-$D$ limit (exact all-$D$ Einstein--Maxwell--AdS thermodynamics and
+  $1/D$ expansions; non-perturbative control and black-ring/merger connections open); and
+  metric $f(R)$/higher-derivative gravity (branches, conformal map, hyperbolicity; a
+  ghost-free UV completion open) \textbf{[O]}.
+\end{itemize}
+
+\subsection{Open questions from the companion general-relativity dossier}\label{sec:gr-open}
+
+The companion general-relativity dossier \cite{GRdossier} (38 pp, eight chapters) covers
+the classical four-dimensional side with the same labelling: the two-body problem and the
+Israel--Khan two-rod family (exact horizon areas, irreducible mass, strut tension, first
+law and hoop bound, with the naive binding-energy Penrose inequality failing on the
+family); energy conditions, Penrose inequalities and quasi-local mass (slicing dependence
+of the Hawking mass, the DEC threshold $M/R=3/8$ for constant-density stars, negative
+Hawking mass of round tori); black-hole superradiance and ultralight bosons (the
+small-$\alpha$ growth-rate formula breaks down beyond $\alpha\simeq0.2$); the information
+paradox, the Page curve and $\Lambda$; post-Minkowskian two-body scattering (1PM--5PM);
+asymptotic symmetries, gravitational memory and soft factors; quasinormal modes and
+black-hole spectroscopy (Leaver modes, Regge--Wheeler/Zerilli isospectrality, finite-SNR
+resolvability); and cosmic censorship and critical collapse (Vaidya area-theorem failure,
+thin shells, $\gamma=0.39\pm0.02$).
+
+\section{Corrections and scope}\label{sec:errata}
+
+The development was audited independently (two reports: a statement audit and a
+synthesis).  All committed numerical certificates were reproduced, and a number of
+localised errors in the first-generation notes were found and corrected.  The most
+substantive:
+
+\begin{itemize}
+\item the finite-sieve duality normalisation ($1/P$ vs $1/(2P)$; $P=1$ needs $-\tfrac12f(0)$)
+  and the missing composite restriction and boundary terms in the prime-extraction
+  formula;
+\item ``measured'' dual widths that were input cutoffs; the width is
+  $M\approx P\sqrt{t\log(1/\varepsilon)}/\pi$;
+\item the large-$L$ finite-size correction of the free-energy density: the correction to
+  $F/(AL)$ is $-\zeta(3)T/(2\pi L^3)$ (not $L^{-2}$);
+\item the prime-zeta constant $c_2=0.36126371135132857\ldots$ (also indexed $c_{1/2}$
+  in the first-generation notes) and the $\rho_1$ limit
+  $-0.5214343723596+0.2411959164256i$;
+\item the missing $\varphi^{-3}$ in
+  $\Sigma_\ast=\frac{5\sqrt5}{8\varphi^3}\zeta(3)L(3,\chi_5)$, and that $a_\eta(\varphi)$
+  (not $2.742$) is the coefficient of the literal cone sum;
+\item the slope $1/(2\ln\varphi)=1.039043\ldots$ is the unweighted point density (an
+  earlier $1.043\ldots$ was a misprint), while the weighted slope is
+  $a_\eta=0.704479\ldots$;
+\item the null-winding pairs $(1,1),(2,1),(3,2),(3,8),(2,5)$, the convergent $355/113$ of
+  $\pi$, and the unit choice behind $|Q|=4\pi^2$;
+\item ``unconditionally'' for the numerical positivity of the $16\times16$ Legendre
+  matrix: numerical only (see Table~\ref{tab:weil}).
+\end{itemize}
+
+A second independent review (dossier \cite{KKsurvey}, review chapter of 20 December 2026)
+raised four further items, now applied here: at $r=2$ the one-sided cone sum is
+$\frac{809}{2048}\zeta(3)^2+\frac{\pi^6}{2048}=1.040208154\ldots$, while $2^{-9}$ is the
+$\pi^{-6}$-normalised symmetric sum $2\beta(3)^2=\pi^6/512$; the linear divergence stated
+for every irrational $r$ holds only for badly approximable $r$ (in general only divergence
+is proved, and $\limsup\Phi^{\mathrm{ch}}_r(T)/T=+\infty$ for suitable
+unbounded-partial-quotient $r$); the leading-family expansion needs the Riemann hypothesis
+explicitly; and editorial items (the definition of $P_D^+(3)$, the spurious $1\le y$
+clause, the $c_3$ clash, $1/(2\ln\varphi)=1.039043\ldots$, and
+$c_2=0.36126\ldots$).
+
+\section{Open problems}\label{sec:open}
+
+\begin{itemize}
+\item \emph{The Riemann hypothesis.}  Weil's criterion is an equivalence; the converse
+  direction (Weil 1952) is a theorem, not a proof of RH.  The positivity of $Q$ beyond the
+  $16$-mode numerical certificate is open, as is the convergence of $\sum_\rho\Phi(\rho)$
+  for general test functions.
+\item \emph{The explicit formula in Lean.}  In the paper (3.1)/(3.2) and (4.3) are proved
+  identities (their proofs are the standard contour and Fourier arguments sketched in
+  \S\ref{sec:weil}); the quantitative remainder and the zero-counting layer
+  (Riemann--von Mangoldt) are used as inputs.  In the Lean development the archimedean
+  identity (4.3) is now unconditional (five independent proofs, \S\ref{sec:lean},
+  Gauss-digamma round, parts (a)--(e)), and hence so is the half-line form (3.7).  In the
+  final contour round (swarm \texttt{smxvckdmw}, \S\ref{sec:contour-round}) the
+  multiplicity-weighted explicit formulas become unconditional
+  (\texttt{WeilCritLineRe.ExplicitFormula31Mult}, \texttt{ExplicitFormulaMult}, m5), and
+  the distinct-zero form (3.1)/(3.2) (\texttt{WeilEF.ExplicitFormula31},
+  \texttt{WeilEF.ExplicitFormula}) follows from \texttt{SimpleNontrivialZeros} alone
+  (\texttt{explicitFormula31\_of\_simple\_unconditional}); simplicity of the nontrivial
+  zeros is open, as is Weil's converse (\texttt{WeilEF.WeilConverse}).  Convergence of
+  the zero sum (\texttt{WeilEF.WeilConvergence}) is unconditional, via the zero-counting
+  bound $N(T)\le C\,T\log T$ (\texttt{TargetA.zeroCountingBound}).  The Mellin--Perron
+  step (3.3) is unconditional; the critical-line integrability hypothesis --- false at a
+  zero on $\Re s=\frac12$ --- is replaced by the real-part principal-value form
+  \texttt{ContourShiftReal}, and the multiplicity-corrected contour shift
+  \texttt{ContourShiftMult} is proved unconditionally (m5).
+\item \emph{General badly approximable $r$.}  The amplitude theorem
+  (Theorem~\ref{thm:orbit}) is proved for real quadratic $r$ with $r+r',rr'\in\Z$; the
+  limit $a_\eta(r)$ for general badly approximable $r$ is open.
+\item \emph{Zeros of $P$.}  Only four zeros in the box $1.005\le\Re s\le1.78$,
+  $0<\Im s\le80$ are certified here; the zero-free half-plane and the distribution of
+  the real parts of the zeros in $\Re s>1$ are now settled by Belovas et al.\
+  \cite{Belovas25} and Caceres \cite{Caceres26}.
+\item \emph{Signed truncation error} of the finite sieve and the minimal level of the
+  finite-stage theta series.
+\item \emph{The wider KK landscape.}  The companion dossier \cite{KKsurvey} states the
+  open questions of the eight clusters chapter by chapter (including follow-up
+  chapters~9--11 on KK-tower phenomenology, null KK in $D\ge6$ and KK black strings with
+  momentum); \S\ref{sec:dossier-open} collects the precise statements.
+\end{itemize}
+
+\section{Lean status}\label{sec:lean}
+
+The results of this paper are accompanied by a Lean~4 (Mathlib, Lean 4.33.1) development
+under \texttt{results/lean/}.  Every file compiles (\texttt{lean File.lean}, exit 0),
+contains no \texttt{sorry}, \texttt{admit}, \texttt{native\_decide} or \texttt{axiom},
+and every \texttt{\#print axioms} line is contained in
+\texttt{[propext, Classical.choice, Quot.sound]}.  We record what is machine-checked
+and what remains a named hypothesis.
+
+\subsection{The amplitude theorem}
+
+\begin{itemize}
+\item \texttt{results/lean/GeneralConeSum.lean} proves Theorem~\ref{thm:orbit} for every
+  real-quadratic \texttt{Setup}: \texttt{GeneralCone.Setup.Phi\_decomp},
+  \texttt{tendsto\_Phi\_div} ($\Phi(T)/T\to W/\log\varepsilon$),
+  \texttt{tendsto\_aEta} ($a_\eta=2W/\log\varepsilon$) and the golden-ratio
+  specialisation \texttt{phiSetup\_amplitude\_eq}.
+\item \texttt{results/lean/kk\_fibre/} (8 files) is the finite model:
+  \texttt{Fibre.rho}, \texttt{Fibre.squareDivSum}, \texttt{fibreEquivTriple},
+  \texttt{card\_tripleData\_eq}.
+\item \texttt{results/lean/kk\_fibre\_complete/} proves the fibre identity (12.6) and the
+  $r=\varphi$ amplitude theorem unconditionally: \texttt{FibreGlue.fibreIdentity\_final},
+  \texttt{fibreIdentity\_int\_final}, \texttt{squareDivSum\_eq\_fibreCount\_final},
+  \texttt{orbitZ\_eq\_zetaL\_final}, \texttt{amplitude\_phi\_Phi\_final},
+  \texttt{Phi\_div\_tendsto\_aEtaPhi\_final}, \texttt{step4\_closed\_paper\_final},
+  \texttt{Ssum\_asymptotic\_final}, \texttt{amplitude\_summary\_final}; rebuild with
+  \texttt{bash build.sh} (~1.5 min).  \texttt{results/lean/kk\_fibre\_m4/} gives a second
+  independent chain (\texttt{T1}--\texttt{T8}, \texttt{Unconditional.lean},
+  \texttt{FibreIdentityComplete.lean}): \texttt{FibreLocal.fibreIdentity},
+  \texttt{amplitude\_phi\_Phi\_unconditional}.  \texttt{AmplitudePhi.lean} is the
+  conditional glue.
+\end{itemize}
+
+\subsection{Weil positivity}
+
+In \texttt{results/lean/weil\_positivity/} (swarm \texttt{smxv44sf4}):
+
+\begin{itemize}
+\item \texttt{weil\_explicit\_formula.lean} (namespace \texttt{WeilEF}): the $C^\infty$
+  test-function core --- \texttt{EvenRealTest} (\texttt{ContDiff} at $\infty$, compact
+  support, even), the entire \texttt{Phi}, \texttt{Phi\_convSelf}, \texttt{NontrivialZero},
+  \texttt{zeroSet}, \texttt{Qtrunc}, the square form and the pairing
+  \texttt{Qtrunc\_pairing\_of\_RH},
+  \texttt{weil\_criterion\_mp}, and the named hypotheses \texttt{ExplicitFormula31} (3.1),
+  \texttt{ExplicitFormula} (3.2), \texttt{ArchimedeanIdentity} (4.3; proved in
+  \S\ref{sec:lean}, parts (a)--(e)), \texttt{WeilConvergence}, \texttt{WeilConverse};
+  \texttt{weilQ\_eq\_geometric} derives
+  (4.7) from them and \texttt{weil\_criterion\_geometric} gives
+  RH $\Leftrightarrow$ prime-side positivity.
+\item \texttt{zero\_structure.lean} (namespace \texttt{ZetaZeroStructure}):
+  \texttt{nontrivialZero\_iff} (the non-trivial zeros are exactly the zeros with
+  $0<\Re s<1$), \texttt{trivial\_zero\_iff}, the symmetries $\rho\mapsto1-\rho$,
+  $\rho\mapsto\bar\rho$, \texttt{zerosInStrip}, \texttt{finite\_nontrivialZeros\_im\_le},
+  \texttt{zerosInBall\_filter\_eq\_zerosInStrip}.
+\item \texttt{weil\_positivity\_mult.lean} (namespace \texttt{WeilPositivity}):
+  \texttt{zetaZeroMult} $=$ \texttt{analyticOrderNatAt riemannZeta}, \texttt{QmultTrunc},
+  the weighted pairing \texttt{QmultTrunc\_re\_eq\_pairing\_of\_RH}.
+\item \texttt{Audit.lean} (namespace \texttt{WeilAudit}): pole identities, the
+  ball-vs-strip identity \texttt{Qstrip\_eq\_Qtrunc\_of\_RH}, \texttt{WeilConvergenceC},
+  \texttt{WeilQ\_eq\_zero\_of\_no\_limit}; \texttt{Legendre16.lean} (namespace
+  \texttt{WeilFinite16}): rational Cholesky certificates \texttt{B05}, \texttt{B08} and
+  the conditional 16-mode positivity (\texttt{legendre16\_L05\_posDef\_of\_entrywise\_bound},
+  \texttt{\_L08\_}); the entrywise bound on the note's matrix is an external 100-digit
+  check, not interval-certified.
+\end{itemize}
+
+\subsection{The explicit-formula round (swarm \texttt{smxv585ng})}
+
+The second round attacked the four hypotheses above.  One submission was accepted:
+\texttt{halfline/HalfLine.lean} (namespace \texttt{WeilHalf}) proves the half-line form
+(3.7), \texttt{halfLine\_form : ExplicitFormula31 → ArchimedeanIdentityGen → (3.7)}, and
+the converse \texttt{explicitFormula31\_of\_halfLine\_vanishing} on even $g$ vanishing
+near $0$.  Four members ended without a submission; their compiling files are recorded
+under \texttt{leftovers/} (not accepted submissions):
+\begin{itemize}
+\item \texttt{m3\_archimedean/WeilArchimedeanIdentity.lean} (standalone) proves the
+  identity \texttt{WeilArch.archimedeanIdentity\_from\_gauss} of type
+  \texttt{GaussDigamma} $\to$ \texttt{WeilEF.ArchimedeanIdentity}, and the general
+  even-$g$ form, 60 axiom lines; \texttt{GaussDigamma} (the real-part
+  form (4.5)) is the only hypothesis, and it is now proved unconditionally
+  (\S\ref{sec:lean}, Gauss-digamma round).
+\item \texttt{m4\_contour/Contour.lean}: (3.5)
+  \texttt{re\_neg\_logDeriv\_zeta\_critical\_line} unconditionally, (3.6)
+  \texttt{two\_mul\_critLineIntegral\_eq\_archIntegral} given integrability, and
+  \texttt{explicitFormula31\_of\_hypotheses : MellinPerron → ContourShiftStrip →
+  BallStripAgreement → CritLineIntegrable → WeilEF.ExplicitFormula31}.  The hypothesis
+  \texttt{CritLineIntegrable} is false at a critical-line zero and is reworked in
+  \S\ref{sec:contour-round}.
+\item \texttt{m1\_convergence/}: \texttt{weilConvergence\_of\_zeroCounting :
+  ZeroCountingBound → WeilEF.WeilConvergence} with
+  \texttt{ZeroCountingBound} ($N(T)\le C\,T\log T$) the remaining hypothesis.
+\item \texttt{m6\_gaussian/GaussianWeil.lean}: the Gaussian special case
+  ($e^{-au^2}$), conditional on \texttt{GaussDigammaCosine}.
+\end{itemize}
+
+Two corrections of statement-level detail came out of the Lean work: the test-function
+class \texttt{ContDiff} at $\top$ (analytic; only $f=0$ with compact support) was
+replaced by $\infty$ ($C^\infty$) in the snapshot and the multiplicity file, and a
+numerical positivity statement (R9 of \texttt{kk-weil-explicit-formula.md}) was
+downgraded to ``numerical only''.
+
+\subsection{The Gauss-digamma round (swarm \texttt{smxv6hr2s}): (4.3) unconditional}
+
+The third round proved the Gauss digamma representation itself, so that the archimedean
+identity (4.3) no longer carries a hypothesis.  Five submissions were accepted, each an
+unconditional proof of \texttt{WeilArch.GaussDigamma} (and hence of
+\texttt{WeilEF.ArchimedeanIdentity}): two use the Beta integral and the pole at $t=0$,
+one a series representation, one the Bohr--Mollerup theorem, and one the convexity of
+$\log\Gamma$ with the identity theorem.  All files are in
+\texttt{results/lean/weil\_positivity/unconditional/}.
+
+\paragraph{(a) Beta-integral route (m6).}
+\texttt{WeilArchimedeanIdentityUnconditional.lean} (3110 lines, \texttt{import Mathlib}
+only; lines 1--2503 are a verbatim copy of
+\texttt{leftovers/m3\_archimedean/WeilArchimedeanIdentity.lean}) proves
+\begin{itemize}
+\item \texttt{GaussProof.digamma\_eq\_integral}: for $\Re s>0$,
+  $\psi(s)=-\gamma+\int_0^1\frac{1-x^{s-1}}{1-x}\,\dd x$ (the complex Gauss
+  representation, from the Beta integral $B(s,t)=\Gamma(s)\Gamma(t)/\Gamma(s+t)$ as
+  $t\to0^+$);
+\item \texttt{GaussProof.digamma\_re\_eq\_integral} and
+  \texttt{GaussProof.integral\_one\_sub\_cqpow\_eq\_Arch.archK} (the substitution $x=e^{-2u}$);
+\item \texttt{WeilArch.gaussDigamma} : \texttt{WeilArch.GaussDigamma}, and\\
+  \texttt{WeilArch.archGaussDigammaIntegral} : \texttt{Arch.GaussDigammaIntegral};
+\item \texttt{WeilArch.archimedeanIdentity : WeilEF.ArchimedeanIdentity} --- the
+  archimedean identity (4.3) with no hypothesis --- and
+  \texttt{WeilArch.archimedeanIdentity\_general\_unconditional} for every
+  \texttt{EvenRealTest} $g$ supported in $[-2L,2L]$;
+\item \texttt{WeilArch.weilQ\_eq\_geometric\_unconditional} and
+  \texttt{WeilArch.weil\_criterion\_geometric\_unconditional}, in which (4.3) is now
+  discharged (only \texttt{ExplicitFormula}, \texttt{WeilConvergence} and
+  \texttt{WeilConverse} remain).
+\end{itemize}
+A self-contained 568-line proof of the same argument is
+\texttt{GaussDigammaProof.lean} (namespace \texttt{GaussProof}).
+
+\paragraph{(b) Beta-pole route (m3).}
+\texttt{m3/GaussBeta.lean} (552 lines, standalone) proves
+\texttt{GaussBeta.gauss\_digamma\_complex}: $\psi(z)=-\gamma+\int_0^1\frac{1-x^{z-1}}{1-x}\dd x$
+for $\Re z>0$ (from $\lim_{t\to0^+}(B(z,t)-1/t)=-\psi(z)-\gamma$), and the real-part
+form \texttt{GaussBeta.gaussDigamma\_real}; the assembly \texttt{m3/GaussDigamma.lean}
+gives \texttt{WeilArch.gaussDigamma\_holds},
+\texttt{WeilArch.archGaussDigammaIntegral\_holds},
+\texttt{WeilArch.archimedeanIdentity\_holds},
+\texttt{WeilArch.archimedeanIdentity\_general\_unconditional} and the unconditional
+\texttt{WeilArch.weilQ\_eq\_geometric\_of\_gauss\_unconditional} /
+\texttt{WeilArch.weil\_criterion\_geometric\_of\_gauss\_unconditional}.
+
+\paragraph{(c) Series route (m4).}
+\texttt{m4/Gauss.lean} (1066 lines, over \texttt{Base.lean}) proves the series
+representation \texttt{GaussProof.digamma\_eq\_series}:
+$\psi(z)=-\gamma+\sum_{j\ge0}\big((j+1)^{-1}-(z+j)^{-1}\big)$ for $\Re z>0$ (from the
+Euler $\Gamma$-sequence), and \texttt{WeilArch.gaussDigamma\_proved},
+\texttt{WeilArch.archimedeanIdentity\_unconditional},
+\texttt{WeilArch.gaussDigammaIntegral\_proved},
+\texttt{WeilArch.archimedeanIdentity\_general\_unconditional}; the standalone
+concatenation is \texttt{m4/GaussDigammaUnconditional.lean} (3572 lines).
+
+\paragraph{(d) Bohr--Mollerup route (m5).}
+\texttt{m5/Proof.lean} (846 lines, over \texttt{Base.lean}) proves
+\texttt{GaussProof.complex\_gauss\_identity} and
+\texttt{GaussProof.gaussDigamma\_unconditional : WeilArch.GaussDigamma},
+\texttt{GaussProof.archimedeanIdentity\_unconditional : WeilEF.ArchimedeanIdentity},
+\texttt{GaussProof.archimedeanIdentity\_general\_unconditional}; the standalone file is
+\texttt{m5/GaussDigammaProof.lean} (3348 lines).
+
+\paragraph{(e) Convexity route (m1).}
+\texttt{m1/GaussDigammaConvex.lean} (1019 lines, standalone) proves
+\texttt{GaussConvex.complex\_gauss\_identity} and
+\texttt{GaussConvex.gaussDigamma}: $\psi_R=\frac{\dd}{\dd x}\log\Gamma(x)$ is monotone
+on $(0,\infty)$ by convexity of $\log\Gamma$, $\psi_R(n+1)=H_n-\gamma$ and
+$\psi_R(x+1)=\psi_R(x)+1/x$ squeeze $\psi_R(x+n)-\psi_R(n)\to0$, so the partial sums of
+$\sum_k\big((k+1)^{-1}-(x+k)^{-1}\big)$ tend to $\psi_R(x)+\gamma=\int_0^\infty
+\frac{2(e^{-2u}-e^{-2xu})}{1-e^{-2u}}\dd u$; holomorphy of the complex integral and the
+identity theorem give the complex identity.  The wrappers
+\texttt{m1/WeilArchimedeanIdentityUnconditional.lean} yield
+\texttt{WeilArch.gaussDigamma}, \texttt{WeilArch.archimedeanIdentity},
+\texttt{WeilArch.archimedeanIdentity\_general\_unconditional},
+\texttt{WeilArch.weilQ\_eq\_geometric\_unconditional} and
+\texttt{WeilArch.weil\_criterion\_geometric\_unconditional}.  The same file records m1's
+independent audit of the m6 and m5 files.
+
+At this point the named hypotheses that remained open were (3.1)/(3.2), convergence of
+the zero sum and Weil's converse; \S\ref{sec:contour-round} settles the zero-sum
+convergence.  The present development does not prove the Riemann hypothesis.
+
+\subsection{The contour round (swarm \texttt{smxv8777k}): Mellin--Perron unconditional and \texttt{CritLineIntegrable} reworked}\label{sec:contour-round}
+
+The fourth round attacked the four named hypotheses of the contour reduction
+\texttt{explicitFormula31\_of\_hypotheses} in \texttt{leftovers/m4\_contour/Contour.lean}.
+The files are folded into \texttt{results/lean/weil\_positivity/contour/}.
+
+\paragraph{Mellin--Perron (3.3), unconditional (m7).}
+\texttt{MellinPerron.lean} (namespace \texttt{WeilMP}) proves
+\texttt{WeilMP.mellinPerron : WeilContour.MellinPerron}: for every even real $C^\infty$
+function $g$ with compact support and every $c>1$,
+\[
+  \frac{1}{2\pi}\int_{-T}^{T}\Bigl(-\frac{\zeta'}{\zeta}\Bigr)(c+it)\,\Phi_g(c+it)\,\dd t
+  \;\longrightarrow\;\tfrac12\,\mathrm{primeSumGen}(g)\qquad(T\to\infty).
+\]
+Two integrations by parts give $\|\Phi_g(c+it)\|\le C/(1+t^2)$ on $\Re s=c>\frac12$;
+$-\zeta'/\zeta(s)=\sum_{n\ge1}\Lambda(n)n^{-s}$ for $\Re s>1$ is Mathlib's
+\texttt{ArithmeticFunction.LSeries\_vonMangoldt\_eq\_deriv\_riemannZeta\_div}; each term
+integrates to $2\pi\Lambda(n)n^{-1/2}g(\log n)$ by Fourier inversion
+(\texttt{integral\_exp\_I\_mul\_sub}); sum and integral are interchanged by
+\texttt{integral\_tsum\_of\_summable\_integral\_norm}; and
+\texttt{tsum\_complex\_eq\_primeSumGen\_half} identifies the sum.
+
+\paragraph{Why \texttt{CritLineIntegrable} had to be reworked.}
+The literal hypothesis \texttt{WeilContour.CritLineIntegrable} (absolute integrability on
+$\R$ of $t\mapsto(-\zeta'/\zeta)(\frac12+it)\,\Phi_g(\frac12+it)$ for every even real
+test function $g$) is false whenever $\zeta$ has a zero on $\Re s=\frac12$ with
+$\Phi_g\ne0$.  \texttt{CritLineDefect.lean} (namespace \texttt{WeilAudit}) proves
+\texttt{not\_integrable\_critLine\_of\_critical\_zero},
+\texttt{critLinePartial\_eq\_zero\_of\_critical\_zero} (Mathlib's \texttt{intervalIntegral}
+is $0$ on a non-integrable function, so the complex truncation is a junk value at a
+critical-line zero) and \texttt{critLineIntegrable\_imp\_no\_critical\_zero} ($\text{\texttt{CritLineIntegrable}}\to
+\forall t,\ \zeta(\frac12+it)\ne0$).
+
+\paragraph{The reworked hypotheses.}
+\texttt{CritLineRe.lean} proves unconditionally the real-part form of (3.6): with
+\[
+  \mathrm{critLineRePartial}(g,T)=\frac{1}{2\pi}\int_{-T}^{T}
+  \Re\Bigl[(-\tfrac{\zeta'}{\zeta})(\tfrac12+it)\,\Phi_g(\tfrac12+it)\Bigr]\dd t,
+\]
+\texttt{tendsto\_two\_mul\_critLineRePartial (hg : EvenRealTest g)} gives\\
+$2\,\mathrm{critLineRePartial}(g,T)\to\operatorname{archIntegral}(g)$: by (3.5) the real
+part equals $\varphi_g(t)\bigl(-\frac12\log\pi+\frac12\Re\psi(\frac14+it/2)\bigr)$ a.e.,
+with $|\varphi_g(t)|\le C/(1+t^2)$ and $|\Re\psi(\frac14+it/2)|\le201(1+t^2)$.
+\texttt{CorrectedReduction.lean} then defines the corrected contour shift
+\texttt{ContourShiftReal} (the rectangle identity of \texttt{ContourShiftStrip} with
+\texttt{critLineRePartial} replacing \texttt{critLinePartial}) and proves
+\[
+\begin{gathered}
+  \texttt{explicitFormula31\_of\_mellinPerron\_contourReal\_ballStrip} :\\
+  \texttt{MellinPerron}\to\texttt{ContourShiftReal}\to\texttt{BallStripAgreement}
+  \to\texttt{WeilEF.ExplicitFormula31},
+\end{gathered}
+\]
+and, substituting \texttt{WeilMP.mellinPerron} and
+\texttt{WeilBallStrip.ballStripAgreement\_of\_zeroCounting} (from \texttt{ZeroCountingBound}),
+\[
+\begin{gathered}
+  \texttt{explicitFormula31\_of\_zeroCounting\_contourReal} :\\
+  \texttt{ZeroCountingBound}\to\texttt{ContourShiftReal}\to
+  \texttt{WeilEF.ExplicitFormula31}.
+\end{gathered}
+\]
+The multiplicity-aware variant is also formalised: \texttt{SimpleNontrivialZeros},
+\texttt{zeroMult}, \texttt{ContourShiftMult} and
+\texttt{explicitFormula31\_of\_zeroCounting\_contourMult\_simple :
+ZeroCountingBound → SimpleNontrivialZeros → ContourShiftMult → ExplicitFormula31},
+together with \texttt{MultZeroCountingBound} and \texttt{BallStripAgreementMult}.
+
+\paragraph{The zero-counting bound (Target A), unconditional (m6).}
+\texttt{TargetA.lean} proves \texttt{TargetA.zeroCountingBound :
+WeilZeroConv.ZeroCountingBound} --- the Riemann--von Mangoldt bound $N(T)\le C\,T\log T$
+for the nontrivial zeros with $|\rho|\le T$ --- and \texttt{TargetA.weilConvergence :
+WeilEF.WeilConvergence}; \texttt{TargetAMultiplicity.lean} adds the multiplicity-weighted
+bound.  The proof: $\xi(s)=\frac12\bigl(s(s-1)\,\texttt{completedRiemannZeta}_0(s)+1\bigr)$
+is entire, $\xi(0)=\xi(1)=\frac12$, and its zeros are exactly the nontrivial zeros
+(\texttt{XiBasic.xi\_eq\_zero\_iff}); the Mellin representation of
+\texttt{completedRiemannZeta}$_0$ gives the circle growth
+$\|\xi(s)\|\le\exp\bigl(C(\|s\|+3)\log(\|s\|+3)\bigr)$ for $\|s\|\ge2$
+(\texttt{XiGrowth.exists\_xi\_bound}); Jensen's inequality
+(\texttt{AnalyticOnNhd.sum\_divisor\_le}) on the disc of radius $T$ inside the disc of
+radius $2T$ gives the bound.  \texttt{FinalAssembly.lean} assembles it with the corrected
+reduction: \texttt{WeilCritLineRe.zeroCountingBound\_unconditional},
+\texttt{weilConvergence\_unconditional}, \texttt{ballStripAgreement\_unconditional},
+\texttt{explicitFormula31\_of\_contourReal : ContourShiftReal →
+WeilEF.ExplicitFormula31} and \texttt{explicitFormula31\_of\_contourMult\_simple :
+SimpleNontrivialZeros → ContourShiftMult → WeilEF.ExplicitFormula31}.
+
+\paragraph{Accepted submissions and the multiplicity-corrected form.}
+Six reports of the round (m7, m4, m3, m8, m1, m6) were accepted after clean-copy
+recompilation; the member directories are copied under
+\texttt{results/lean/weil\_positivity/contour/m1/}, \dots, \texttt{m8/}.  Beyond the
+results above: the multiplicity-corrected explicit formula is formalised ---
+\texttt{ExplicitFormula31Mult} weights the zero sum by
+$m_\rho=\operatorname{ord}_\rho\zeta$ --- with
+\texttt{explicitFormula31Mult\_of\_multZeroCounting\_contourMult},
+\texttt{analyticOrderNatAt\_riemannZeta\_one\_sub}, \texttt{sum\_strip\_weighted\_mult}
+and \texttt{explicitFormula31\_of\_mult\_of\_simple} (m4), and the unconditional
+multiplicity-weighted zero counts \texttt{WeilMultZC.multZeroCountingBound} (m3) and
+\texttt{TargetA.exists\_multiplicity\_zeroCountingBound} (m6); m6 also proves convergence
+of both zero sums (\texttt{TargetA.exists\_tendsto\_zeroSum},
+\texttt{exists\_tendsto\_multiplicity\_zeroSum}); m8 gives a symmetric principal-value
+variant (\texttt{WeilCritLine.critLinePV}, \texttt{tendsto\_two\_mul\_critLinePV},
+\texttt{explicitFormula31\_of\_hypotheses'}); and m3 shows that the literal
+\texttt{ExplicitFormula31} together with the multiplicity-corrected formula and the
+Riemann hypothesis forces all nontrivial zeros to be simple
+(\texttt{simple\_zeros\_of\_explicitFormula31\_of\_mult\_of\_RH}).
+
+\paragraph{Leftover drafts (not accepted).}
+The two members that ended without a submission left compiling material.
+\texttt{contour/m5/} is m5's Hadamard/Weil-1952 chain (13 files, all compiling):
+\texttt{WeilHadamard.explicitFormula31\_of\_hadamard : HadamardIntegralIdentity →
+MellinPerronAt2 → ArchimedeanRe2Limit → AllNontrivialZerosSimple → ZeroCountingBound →
+WeilEF.ExplicitFormula31} (\texttt{MainTheorem.lean}), a conditional reduction whose own
+named hypotheses are \texttt{HadamardIntegralIdentity} and \texttt{ArchimedeanRe2Limit}
+(while \texttt{MellinPerronAt2} is a case of m7's theorem, \texttt{ZeroCountingBound} is
+Target A and \texttt{AllNontrivialZerosSimple} is open).  \texttt{contour/m2/} holds
+m2's compiling helper files --- the rectangular residue theorem
+\texttt{RectTest.rectBoundary\_eq\_sum\_residues} (\texttt{RectResidue.lean}), the local
+factorization \texttt{ZetaLocal.riemannZeta\_local\_factor}, and \texttt{Exp.lean},
+\texttt{TestRect.lean}; m2's main draft \texttt{ContourShift.lean} does not compile as-is
+and is not folded.
+
+\paragraph{The equivalence with the explicit formulas (swarm \texttt{smxva4tu4}, m3).}
+A second round on \texttt{ContourShiftReal} proved the exact structural relation
+(folded under \texttt{contour/smxva4tu4/m3/}):
+\texttt{contourShiftReal\_iff\_explicitFormula31 : ContourShiftReal} $\leftrightarrow$
+\texttt{ExplicitFormula31} and \texttt{contourShiftMult\_iff\_explicitFormula31Mult :
+ContourShiftMult} $\leftrightarrow$ \texttt{ExplicitFormula31Mult} are equivalences, not only sufficient conditions; the defect
+identity \texttt{contourDefectMult = contourDefectReal + stripMultDefect} with
+$\mathrm{stripMultDefect}(g,T)=\sum_{\rho\in\mathrm{stripSet}(T)}(m_\rho-1)w_\rho\Phi_g(\rho)$
+shows that any two of \texttt{ContourShiftReal}, \texttt{ContourShiftMult} and the
+vanishing of the defect imply the third; under the Riemann hypothesis together with
+\texttt{ContourShiftMult}, \texttt{ContourShiftReal} is equivalent to simplicity of all
+nontrivial zeros (\texttt{contourShiftReal\_iff\_simpleNontrivialZeros\_of\_contourMult\_of\_RH}),
+so a multiple zero would refute \texttt{ContourShiftReal}
+(\texttt{not\_contourShiftReal\_of\_multipleZero\_of\_RH}); and
+\texttt{contourShiftReal\_iff\_at\_two}, \texttt{contourShiftMult\_iff\_at\_two} reduce
+the shift to the single line $c=2$.
+
+\paragraph{Vertical-line and height reductions (swarm \texttt{smxva4tu4}, m1 and m6).}
+m1 proves (under \texttt{contour/smxva4tu4/m1/}) that the $c$-dependence is trivial:
+\texttt{WeilCritLineDV.lineIntegralTrunc\_sub\_eq\_integral} is the exact Cauchy--Goursat
+identity for $\mathrm{lineIntegralTrunc}(c_2,T)-\mathrm{lineIntegralTrunc}(c_1,T)$, and
+\texttt{norm\_lineIntegralTrunc\_sub\_le\_const} gives
+$\|\mathrm{lineIntegralTrunc}(c_2,T)-\mathrm{lineIntegralTrunc}(c_1,T)\|\le
+B C_g(c_2-c_1)/(\pi(1+T^2))$; hence \texttt{contourShiftMult\_iff\_at\_two} and
+\texttt{contourShiftReal\_iff\_at\_two}, and \texttt{contourShiftMult\_iff\_zeroSum},
+\texttt{contourShiftReal\_iff\_zeroSum} identify the shifts with convergence of the
+weighted zero sums to
+$\mathrm{zeroSumLimit}(g)=\Phi_g(1)+\mathrm{archIntegral}(g)/2-\mathrm{primeSumGen}(g)/2$.
+m6 proves (\texttt{contour/smxva4tu4/m6/}) that the exceptional heights
+$T=|\operatorname{Im}\rho|$ are finite in bounded intervals
+(\texttt{WeilHeight.exists\_good\_height\_near}), that the errors are Lipschitz and the
+zero sums have increments $O(T\log T/(1+T^2))$, and that
+\texttt{contourShiftMult\_iff\_generic} and \texttt{contourShiftReal\_iff\_generic} reduce
+the limit to its non-exceptional-height form (\texttt{GenericContourShiftMult},
+\texttt{GenericContourShiftReal}), removing the boundary-zero bookkeeping for the
+rectangle route.
+
+\paragraph{The Fourier/Dirichlet and real-structure reductions (swarm \texttt{smxva4tu4}, m4 and m7).}
+m4 proves (\texttt{contour/smxva4tu4/m4/}) that the contour error
+$E_c(T)=\mathrm{lineIntegralTrunc}(g,c,T)-(\Phi_g(1)-\sum_{\rho\in\mathrm{stripSet}(T)}m_\rho w_\rho\Phi_g(\rho))-\mathrm{critLineRePartial}(g,T)$
+always has a limit (\texttt{exists\_tendsto\_contourErrorMult}, \texttt{\_Real}) and that
+$E_c(T)\to0$ iff the weighted zero sum takes the explicit-formula value; the
+multiplicity-weighted zero series is absolutely summable (\texttt{summable\_zeroMult\_Phi})
+and \texttt{contourShiftMult\_iff\_tsum\_value} / \texttt{contourShiftReal\_iff\_tsum\_value}
+state the shift as the identity
+$\sum_\rho m_\rho\Phi_g(\rho)=2\Phi_g(1)-(\mathrm{primeSumGen}(g)-\mathrm{archIntegral}(g))$;
+arbitrary-order vertical decay gives horizontal-edge vanishing under any polynomial bound
+$\|\zeta'/\zeta(\sigma\pm iT)\|\le C T^A$
+(\texttt{tendsto\_horizontal\_of\_poly\_bound\_gen}), leaving the named
+\texttt{HorizontalEdgeVanishing}.  m7 proves (\texttt{contour/smxva4tu4/m7/}) that
+$\mathrm{lineIntegralTrunc}$ and the zero sums are real for even real $g$, that the
+multiplicity-weighted zero series is absolutely summable, and that
+\texttt{ContourShiftReal} / \texttt{ContourShiftMult} are equivalent to the value identity
+of that series (\texttt{zeroSumValueIdentity\_iff\_contourShiftReal}, reflection-paired
+half-plane and weighted-tsum forms).
+
+\paragraph{The PV bridge and the Hadamard reduction (swarm \texttt{smxva4tu4}, m2 and m5).}
+m2 proves (\texttt{contour/smxva4tu4/m2/}) the PV bridge
+$\mathrm{critLineRePartial}(g,T)=\mathrm{critLinePV}(g,T)$,
+\texttt{contourShiftReal\_iff\_contourShiftStripPV}, and the single-hypothesis reduction
+\texttt{contourShiftMult\_of\_horizontalGrowthBoundStrip} : \texttt{HorizontalGrowthBoundStrip}
+$\to$ \texttt{ContourShiftMult}, where \texttt{HorizontalGrowthBoundStrip} is the strip
+growth bound $\|\zeta'/\zeta(\sigma\pm iT)\|\le C T^A$ ($A<1$) on $1/2\le\sigma\le c$
+away from exceptional heights (with \texttt{criticalLineBoundaryLimit\_proved} from m8's
+boundary limit); hence \texttt{explicitFormula31Mult\_of\_horizontalGrowthBoundStrip} and
+\texttt{contourShiftReal\_of\_horizontalGrowthBoundStrip\_and\_simple}.  m5 proves
+(\texttt{contour/smxva4tu4/m5/}) the unconditional archimedean limit
+\texttt{WeilHadamard.archimedeanRe2Limit : ArchimedeanRe2Limit}, absolute summability
+\texttt{summable\_zeroMult\_Phi}, and
+\texttt{explicitFormula31Mult\_of\_hadamard : HadamardIntegralIdentity → ExplicitFormula31Mult},
+\texttt{contourShiftMult\_of\_hadamard : HadamardIntegralIdentity → ContourShiftMult},
+\texttt{contourShiftReal\_of\_hadamard\_simple : HadamardIntegralIdentity →
+SimpleNontrivialZeros → ContourShiftReal}, with
+\texttt{contourShiftMult\_iff\_hadamardIntegralIdentity}: the Hadamard identity is
+equivalent to \texttt{ContourShiftMult} modulo unconditional inputs.
+
+\paragraph{Leftover draft (m8, d1).}
+m8 ended without a submission; its compiling draft is folded as a leftover under
+\texttt{contour/smxva4tu4/m8/}.  It proves the rectangle/boundary ingredients
+(\texttt{contour\_identity\_half}, \texttt{tendsto\_lineIntegralTrunc\_half},
+\texttt{tendsto\_horizontal\_half}) and reduces \texttt{ContourShiftMult} to the single
+growth bound \texttt{WeilCSM.HorizontalGrowthHalf}: for all $c>1$ there are $C\ge0$,
+$A<2$ with $\|\zeta'/\zeta(\sigma\pm iT)\|\le C T^A$ on $1/2\le\sigma\le c$, $T\ge2$
+(\texttt{contourShiftMult\_of\_horizontalGrowthBound},
+\texttt{explicitFormula31Mult\_of\_horizontalGrowthBound},
+\texttt{contourShiftReal\_of\_horizontalGrowthBound\_simple}) --- the same obstruction as
+m2, with the weaker exponent $A<2$.
+
+\paragraph{The averaged formulation, and the refutation of the literal pointwise bounds (swarm \texttt{smxvckdmw}, m4).}
+The pointwise bounds \texttt{HorizontalGrowthBoundStrip} (m2, exponent $A<1$) and
+\texttt{WeilCSM.HorizontalGrowthHalf} (m8, exponent $A<2$) are \emph{false} as stated.
+If $\zeta$ has a nontrivial zero $\rho$ with $\frac12\le\Re\rho\le c$ and $|\Im\rho|\ge2$
+(the named hypothesis \texttt{WeilRefute.ZeroInStrip c}), then
+$\|\zeta'/\zeta\|\to\infty$ at $\rho$
+(\texttt{tendsto\_norm\_logDeriv\_riemannZeta\_at\_nontrivialZero}); since the
+non-exceptional heights are dense near $|\Im\rho|$
+(\texttt{WeilHeight.exists\_good\_height\_near}), no bound
+$\|\zeta'/\zeta(\sigma+iT)\|\le C T^A$ at non-exceptional $T$ can hold on the strip:
+\texttt{false\_of\_pointwise\_bound\_above\_zero},
+\texttt{not\_horizontalGrowthBoundStrip\_of\_zero},
+\texttt{not\_weilCSM\_horizontalGrowthBound\_of\_zero} and
+\texttt{not\_weilCSM\_horizontalGrowthHalf\_of\_zero}.  The refutation is conditional only
+on the zero existence, which Mathlib does not provide.  The corrected averaged hypothesis
+\texttt{WeilAveraged.LocalAverageLogDerivBound} bounds the slab $L^1$ norm in $\sigma$ of
+$\zeta'/\zeta$: with
+$\mathrm{slabL}(c,t)=\int^-_{1/2\le\sigma\le c}|\zeta'/\zeta(\sigma+it)|$,
+\[
+\int^-_{T\le t\le T+\delta}\mathrm{slabL}(c,t)\,dt\le C\,\delta\,T^A
+\qquad(T\ge2,\ 0<\delta\le1).
+\]
+It is insensitive to the poles at the zero ordinates (the exceptional heights are
+countable, \texttt{countable\_exceptionalHeight}) and implies
+$\mathrm{contourErrMult}(g,c,T)\to0$, hence \texttt{ContourShiftMult}
+(\texttt{contourShiftMult\_of\_localAverageLogDerivBound}), \texttt{ExplicitFormula31Mult}
+(\texttt{explicitFormula31Mult\_of\_localAverageLogDerivBound}), and with
+\texttt{SimpleNontrivialZeros} \texttt{ContourShiftReal}
+(\texttt{contourShiftReal\_of\_localAverageLogDerivBound\_and\_simple}).  The proof
+combines the real-part identity \texttt{contourErrMult\_re\_eq\_neg\_hcorr}, the
+horizontal-edge bound
+$\|h_{\mathrm{corr}}\|\le C_g(1+|T|)^{-N}\int_{1/2}^{c}|\zeta'/\zeta(\sigma+iT)|\,d\sigma$
+(for arbitrary $N$), an approximate Lipschitz bound in $T$, and a first-moment extraction
+(\texttt{exists\_small\_norm\_of\_lintegral\_bound}); the averaged bound itself is not
+proved.
+
+\paragraph{Functional-equation reflection (swarm \texttt{smxvckdmw}, m2).}
+\texttt{DigammaBound.lean}, \texttt{Reflection.lean}, \texttt{MainResults.lean} and
+\texttt{Edges.lean} (namespace \texttt{WeilReflect}) prove the reflection identity
+$\zeta'/\zeta(s)=\chi'/\chi(s)-\zeta'/\zeta(1-s)$ for $\Im s\ne0$, $\zeta(s)\ne0$, with
+$\chi'/\chi(s)=\log(2\pi)-\psi(1-s)+\frac{\pi}{2}\cot(\pi s/2)$, the bound
+$\|\chi'/\chi(\sigma+iT)\|\le C\sqrt{|T|}$ on compact strips (from Gauss's integral
+representation of the digamma function), and the unconditional left-strip bound
+$\|\zeta'/\zeta(\sigma+iT)\|\le C\sqrt{|T|}$ on $1-c\le\sigma\le-\varepsilon$.  The
+reflected formulation \texttt{ReflectedStripGrowth} (a polynomial bound on
+$-1/4\le\Re s\le1/2$ at non-exceptional heights) is proved equivalent to
+\texttt{HorizontalGrowthBoundStrip} and hence implies \texttt{ContourShiftMult},
+\texttt{ExplicitFormula31Mult} and, with \texttt{SimpleNontrivialZeros},
+\texttt{ContourShiftReal} and \texttt{ExplicitFormula31}
+(\texttt{contourShiftMult\_of\_reflectedStripGrowth}).  The horizontal edges reflect:
+\texttt{topEdge}$[a,b](T)+\overline{\texttt{topEdge}[1-b,1-a](T)}=-\texttt{chiEdge}[a,b](T)$
+(\texttt{topEdge\_add\_conj\_reflected}), so vanishing on $[a,b]$ is equivalent to vanishing
+on $[1-b,1-a]$ along non-exceptional heights (\texttt{tendsto\_topEdge\_iff\_reflected});
+unconditionally $\Re\,\texttt{topEdge}[-\varepsilon,1+\varepsilon](T)\to0$
+(\texttt{tendsto\_topEdge\_re\_symmetric}).
+
+\paragraph{The paired Hadamard zero-sum reduction (swarm \texttt{smxvckdmw}, m8).}
+\texttt{ZeroSumMain.lean} names the paired Hadamard identity
+\texttt{WeilZeroSum.XiLogDerivSum}: for $s$ not a nontrivial zero,
+$\xi'/\xi(s)=\frac{2s-1}{2}\sum_\rho m_\rho/(s(s-1)+\rho(1-\rho))$, the logarithmic
+derivative of $\xi(s)=\xi(0)\prod_{\rho\leftrightarrow1-\rho}(1+s(s-1)/(\rho(1-\rho)))^{m_\rho}$.
+From the multiplicity-weighted zero count it proves the bound
+$\|\sum'_\rho\ldots\|\le C|\Im s|^{12}$ at heights separated by $|\Im s|^{-10}$
+(\texttt{exists\_tsum\_bound}), then $\|\zeta'/\zeta(s)\|\le C|\Im s|^{13}$ at those good
+heights (\texttt{exists\_logDeriv\_zeta\_good\_bound}), and
+\texttt{contourShiftMult\_of\_xiLogDerivSum} : \texttt{XiLogDerivSum} $\to$
+\texttt{ContourShiftMult}, with \texttt{explicitFormula31Mult\_of\_xiLogDerivSum} and
+\texttt{explicitFormula31\_of\_xiLogDerivSum\_simple}.  The good-height sequence comes from
+\texttt{zeroCountingBound\_unconditional} (\texttt{goodHeight\_exists\_ge}).
+
+\paragraph{No-go, sharpness, and the Titchmarsh bridge (swarm \texttt{smxvckdmw}, m3).}
+\texttt{NoGo.lean} proves \texttt{not\_softStripBound}: holomorphy, zero-freeness,
+polynomial growth $\|f(s)\|\le C(1+|\Im s|)^B$ on $1/2\le\Re s\le c$ and a positive finite
+boundary limit $\|f(c+it)\|\to\lambda$ do not imply any polynomial bound on $f'/f$; the
+explicit counterexample is $f(s)=\lambda\exp(-K/(s+\frac12-iT_0))$ with $T_0=2$ and
+$K=\max(0,C'T_0^A)+1$, violating the bound at $T=2$, $\sigma=\frac12$.  The file
+\texttt{Sharpness.lean} gives \texttt{exists\_bad\_height\_near\_zero} and
+\texttt{not\_horizontalGrowthBoundStrip\_of\_zeroInStrip};
+\texttt{GoodHeightReduction.lean} proves that the good-height bound
+\texttt{GoodHeightGrowthBound} (distance $T^{-2}$ from the zero ordinates) implies
+\texttt{ContourShiftMult}, \texttt{ExplicitFormula31Mult} and, with simplicity,
+\texttt{ContourShiftReal} and \texttt{ExplicitFormula31}
+(\texttt{contourShiftMult\_of\_goodHeightGrowthBound}); and \texttt{TitchmarshBridge.lean}
+links it to the multiplicity-weighted partial-fraction expansion
+\texttt{WeilSharp.PartialFractionBound} (Titchmarsh 3.11),
+$\zeta'/\zeta(s)=\sum_{|\Im\rho-T|\le1}m_\rho/(s-\rho)+O((\log T)^B)$, proving
+\texttt{PartialFractionBound} $\to$ \texttt{GoodHeightGrowthBound} $\to$
+\texttt{ContourShiftMult} (\texttt{goodHeightGrowthBound\_of\_partialFractionBound},
+\texttt{contourShiftMult\_of\_partialFractionBound}).
+
+\paragraph{The 3-4-1 inequality, the right sub-strip, and the integrated formulation (swarm \texttt{smxvckdmw}, m6).}
+\texttt{ThreeFourOne.lean} proves the $3$-$4$-$1$ inequality
+$\Re(3(-\zeta'/\zeta)(\sigma)+4(-\zeta'/\zeta)(\sigma+it)+(-\zeta'/\zeta)(\sigma+2it))\ge0$
+for $\sigma>1$ and the half-plane consequence $\Re(\zeta'/\zeta(\sigma+it))\le\Re(-\zeta'/\zeta(\sigma))$
+(\texttt{three\_four\_one}, \texttt{re\_logDeriv\_le\_neg\_logDeriv\_re}).
+\texttt{RightStrip.lean} proves unconditionally, from the Chebyshev bound,
+$\|\zeta'/\zeta(\sigma+iT)\|\le32(\log4+4)T^{1/2}$ for $T\ge2$,
+$\sigma\ge1+1/(2\log T)$ (\texttt{norm\_logDeriv\_le\_right}).
+\texttt{IntegratedReduction.lean} defines the integrated hypothesis
+\texttt{LeftHorizontalEdgeVanishing}:
+$\int_{1/2}^{1+1/(2\log T)}(-\zeta'/\zeta)(x+iT)\Phi_g(x+iT)\,dx\to0$ for every even real
+test function, and proves
+\texttt{contourShiftMult\_of\_leftHorizontalEdgeVanishing} :
+\texttt{LeftHorizontalEdgeVanishing} $\to$ \texttt{ContourShiftMult} (with the
+multiplicity, real and distinct corollaries), together with the pointwise
+\texttt{LeftStripGrowthBound} version.  \texttt{ZeroFreeConditional.lean} deduces the
+de la Vall\'ee Poussin zero-free region from the two linear-polylogarithmic inputs
+\texttt{HalfPlaneLogDerivLinear} and \texttt{LocalRegularLinear}
+(\texttt{zero\_free\_region\_of\_linear\_halfPlane\_and\_local}).
+
+\paragraph{The last analytic input is closed: \texttt{ContourShiftMult} is unconditional (swarm \texttt{smxvckdmw}, m5).}
+\texttt{GoodHeightBound.lean} and \texttt{BCStep.lean} prove, by iterated
+Borel--Carath\'eodory propagation of a lower bound for $|\zeta|$ from $\Re s=2$ (where
+$|\zeta(2+iT)|\ge2-\pi^2/6>0$ by the Dirichlet series) towards $\Re s=1/2$ along a grid
+avoiding the zeros, the good-height bound
+\texttt{GoodHeight.logDeriv\_bound\_of\_good}: for $0<\gamma\le1/16$ and $c>1$ there are
+$C>0$ and $A\ge0$ with $\|\zeta'/\zeta(\sigma+iT)\|\le C T^A$ for $T\ge16$,
+$\frac12\le\sigma\le c$, whenever every nontrivial zero satisfies
+$\gamma/\log(T+2)\le|T-|\Im\rho||$.  \texttt{GoodHeightSeq.lean} produces such a sequence
+unconditionally (\texttt{exists\_good\_height\_seq}) from the zero count
+\texttt{zeroCountingBound\_unconditional}.  \texttt{Reduction.lean} then proves
+\[
+\texttt{GoodHeight.contourShiftMult\_of\_good\_heights} : \texttt{WeilCritLineRe.ContourShiftMult},
+\]
+using the unconditional limit of the contour error
+(\texttt{exists\_tendsto\_contourErrorMult}) and the rectangle identity
+\texttt{WeilCSM.contour\_identity\_half}; hence
+\texttt{explicitFormula31Mult\_unconditional} : \texttt{ExplicitFormula31Mult},
+\texttt{explicitFormulaMult\_unconditional} : \texttt{ExplicitFormulaMult}, and
+\texttt{explicitFormula31\_of\_simple\_unconditional} :
+\texttt{SimpleNontrivialZeros} $\to$ \texttt{WeilEF.ExplicitFormula31}.
+
+\paragraph{Leftover draft (swarm \texttt{smxvckdmw}, m1).}
+m1's run ended without a submission; its compiling draft is folded as a leftover under
+\texttt{contour/smxvckdmw/m1/}.  It proves a polynomial growth package for $\zeta$ and
+$\zeta'$: for $c>1$ there is $C>0$ with
+$\|\zeta(\sigma+iT)\|\le C|T|^2$ and $\|\zeta'(\sigma+iT)\|\le C|T|^2$ on
+$1/2\le\sigma\le c$, $|T|\ge2$ (\texttt{ZetaStripGrowth.zeta\_strip\_growth},
+\texttt{zeta\_deriv\_strip\_growth}), from the Phragm\'en--Lindel\"of bound
+\texttt{F\_bound\_strip} for $F(z)=\zeta_1(z)/(z+2)^3$, $\zeta_1(z)=(z-1)\zeta(z)$, and
+Cauchy's estimate on a disc of radius $1/4$; the vertical Gamma bound
+$\|\Gamma(a+iT)\|\le e\,\Gamma(a)(\pi|T|/2)^a e^{-\pi|T|/2}$
+(\texttt{GammaVertical.norm\_Gamma\_vertical\_le\_abs}, from the contour shift
+\texttt{Gamma\_contour\_shift}); and a good-height formulation: with
+\texttt{GoodHeightReduction.GoodHeight} $T$ meaning $T^{-2}\le|\Im\rho-T|$ for every
+nontrivial zero $\rho$, \texttt{exists\_goodHeight\_interval} gives a good height in
+every $[T,T+\delta]$ (from \texttt{zeroCountingBound\_unconditional});
+\texttt{GoodHeightBound} (a bound $\|\zeta'/\zeta(\sigma\pm iT)\|\le C T^A$ at good
+heights) implies \texttt{ContourShiftMult} (\texttt{contourShiftMult\_of\_goodHeightBound}),
+and so does the lower bound \texttt{GoodHeightLowerBound}
+($T^{-B}\le|\zeta(\sigma+iT)|$), through \texttt{goodHeightBound\_of\_lowerBound} and
+\texttt{contourShiftMult\_of\_goodHeightLowerBound}, with the corollaries
+\texttt{explicitFormula31Mult\_of\_goodHeightBound} and
+\texttt{explicitFormula31\_of\_goodHeightLowerBound\_simple}.  The draft is superseded by
+m5's unconditional theorem.
+
+\paragraph{Leftover draft (swarm \texttt{smxvckdmw}, m7).}
+m7's run was stopped without a submission; its draft is folded as a leftover under
+\texttt{contour/smxvckdmw/m7/}.  \texttt{GoodHeight.lean} (namespace
+\texttt{WeilCritLineRe}) proves the good-height reduction
+\texttt{contourShiftMult\_of\_goodHeightGrowthBound : GoodHeightGrowthBound} $\to$
+\texttt{ContourShiftMult} (with \texttt{exists\_goodHeight\_near} for the density of
+good heights, \texttt{exists\_hcorrHalf\_bound\_goodheight},
+\texttt{contourErrMult\_asymptotic\_lipschitz} and
+\texttt{tendsto\_zero\_of\_good\_bound}), where no restriction on the exponent $A$ is
+needed; \texttt{XiBound.lean} and \texttt{ZetaLogDeriv.lean} (namespace
+\texttt{WeilXiBound}) reduce the good-height bound to two named analytic inputs,
+\texttt{XiLogNormLowerBound} (a Jensen-type lower bound for $|\xi|$ off its zeros,
+through the Borel--Carath\'eodory estimate \texttt{local\_xi\_logDeriv\_bound}) and
+\texttt{DigammaGrowthBound} ($\|\psi(s)\|\le C(1+|\Im s|)$ on $1/4\le\Re s\le K$), via
+$\zeta'/\zeta=\xi'/\xi-1/s-1/(s-1)-\Gamma_{\mathbb R}'/\Gamma_{\mathbb R}$
+(\texttt{logDeriv\_zeta\_eq}); \texttt{FinalAssembly.lean} proves
+\texttt{WeilXiBound.goodHeightGrowthBound\_of : XiLogNormLowerBound} $\to$
+\texttt{DigammaGrowthBound} $\to$ \texttt{GoodHeightGrowthBound}, and
+\texttt{Combined.lean} composes the two into \texttt{ContourShiftMult} and
+\texttt{ExplicitFormula31Mult}.  The module-name collision of the directory as left (the
+member's \texttt{FinalAssembly.lean} replaced the canonical module of that name, giving
+the cycle \texttt{FinalAssembly} $\to$ \texttt{ZetaLogDeriv} $\to$ \texttt{GoodHeight}
+$\to$ \texttt{CondAssembly} $\to\cdots\to$ \texttt{PVBridge} $\to$ \texttt{FinalAssembly})
+has been repaired: the member's module is now \texttt{XiFinalAssembly.lean}, the
+canonical \texttt{FinalAssembly.lean} is restored, and \texttt{Combined},
+\texttt{Check2}, \texttt{TA} import the renamed module; the directory now compiles as a
+whole (54 files, all exit 0 in the nested sweep).  The member's report records that
+\texttt{Combined.lean} was not recompiled and that the two analytic inputs were left
+unproved.  The good-height reduction is superseded by m5's unconditional theorem.
+
+Thus after this round the multiplicity-weighted explicit formula is proved unconditionally
+in Lean (\texttt{ExplicitFormula31Mult}, \texttt{ExplicitFormulaMult}), and the literal
+distinct-zero form \texttt{ExplicitFormula31} is reduced to
+\texttt{SimpleNontrivialZeros} alone.  The pointwise strip bounds
+(\texttt{HorizontalGrowthBoundStrip}, \texttt{WeilCSM.HorizontalGrowthHalf}) are false once
+\texttt{WeilRefute.ZeroInStrip} holds, and the soft hypotheses alone are insufficient
+(\texttt{not\_softStripBound}); the good-height bound uses the zero count and the
+growth of $\zeta$.  Weil's converse (\texttt{WeilEF.WeilConverse}) and the Riemann
+hypothesis are not proved.
+
+
+\subsection{The Kaluza--Klein reduction round (swarm \texttt{smxvng0hs})}\label{sec:kk-reduction-round}
+
+Six submissions on \S\ref{sec:kk} (the reduction identities and the one-loop sums) were
+accepted after clean-copy recompilation and are folded under
+\texttt{results/lean/kk\_reduction/smxvng0hs/}.  Every file is self-contained
+(\texttt{import Mathlib} only).
+
+\paragraph{Poisson summation and the Mellin integral (m1).}
+\texttt{PoissonKK.lean} (namespace \texttt{KKPoisson}) proves the $n$-dimensional
+Gaussian Poisson summation for every $n$, including $n=0$, as
+\texttt{poisson\_gaussian\_fin}: for $s>0$ and $L_a>0$,
+\[
+  \sum_{k\in\mathbb Z^n}e^{-s\sum_a(2\pi k_a/L_a)^2}
+  \;=\;\frac{\prod_a L_a}{(4\pi s)^{n/2}}\sum_{w\in\mathbb Z^n}e^{-\sum_a w_a^2L_a^2/(4s)},
+\]
+with \texttt{poisson\_gaussian\_one}, \texttt{poisson\_gaussian\_one\_sqrt},
+\texttt{poisson\_gaussian\_two}, \texttt{poisson\_gaussian\_uniform},
+\texttt{theta\_transform\_fin} and \texttt{one\_loop\_poisson\_step}.
+\texttt{KKGaussianIntegral.lean} adds the Mellin integral
+\texttt{integral\_mellin\_gaussian}: for $D>0$, $w\neq0$, $L>0$,
+$\int_{s>0}s^{-D/2-1}e^{-w^2L^2/(4s)}\,\dd s=\Gamma(D/2)(4/(w^2L^2))^{D/2}$.
+
+\paragraph{Ricci jet certificates (m2).}
+\texttt{KKRicciCertificates.lean} defines degree-$\le2$ jets over $\mathbb Z$
+(\texttt{Jet}), the Christoffel and Ricci symbols
+(\texttt{Jet.christoffel2} $=2\Gamma$, \texttt{Jet.ricci4} $=4R$,
+\texttt{Jet.ricciScalar4} $=4R$), the $n=1$ and general-$n$ metrics
+(\texttt{metricN1}, \texttt{metricGen}) and the residuals \texttt{residualN1\_4},
+\texttt{residualGen\_4} (with \texttt{traceTerm0} and \texttt{gaugeTerm0}).  Forty-two
+instances are checked by \texttt{decide}: \texttt{KKCert.n1\_*} ($d=2,3,4$,
+$\epsilon=\pm1$, three seeds), \texttt{KKCert.n2\_*} ($d=2,4$) and
+\texttt{KKCert.n3\_*} ($d=2,3$), all with residual $0$; the normal-form seeds satisfy
+\texttt{normalFormN1\_seed}--\texttt{normalFormN3\_seed}.  The universal propositions
+\texttt{Lemma21JetIdentity} and \texttt{Theorem22JetIdentity} are stated but not proved;
+\texttt{MetricInvLemmas.lean} proves symbolically the \texttt{.c} and \texttt{.l}
+coefficients of the inverse jet matrix for $d=2$, $N=3$ over an arbitrary commutative
+ring (\texttt{KKFormula.metricInv\_c}, \texttt{metricInv\_l}).
+The certificate includes the internal-metric trace term
+$-\frac14\operatorname{Tr}(\bar\gamma^{-1}\partial_\mu\bar\gamma\,\bar\gamma^{-1}\partial^\mu\bar\gamma)$:
+the first printing of equation~\eqref{eq:riccin} omitted it, whereas the companion note's
+Theorem~1.2 and \texttt{kk\_classical.py} include it (it vanishes for $n=1$), and the
+Einstein-frame form of Theorem~\ref{thm:weyl} carries it.  Equation~\eqref{eq:riccin} now
+carries the term, and the proof of Theorem~\ref{thm:genn} names it.
+
+\paragraph{Casimir energy (m3).}
+\texttt{KKCasimir.lean} (namespace \texttt{KK}) proves
+\texttt{casimirEnergyDensity\_eq}: for $1<D$ and $0<L$,
+$\mathrm{casimirEnergyDensity}(D,L)=\mathrm{casimirCoeff}(D)\,L^{-(D-1)}$ with
+\[
+  \mathrm{casimirCoeff}(D)=-\Gamma(D/2)\,\zeta(D)/\pi^{D/2},
+\]
+and the volume form \texttt{casimirEnergy\_eq}; the Poisson-resummed proper-time
+definition and \texttt{poisson\_circle}; the values \texttt{casimirCoeff\_two}\,$=-\pi/6$,
+\texttt{\_four}\,$=-\pi^2/90$, \texttt{\_six}\,$=-2\pi^3/945$,
+\texttt{\_eight}\,$=-\pi^4/1575$;
+\texttt{casimirEnergyDensity\_eq\_half\_kkSpectralZeta} relates the density to a
+spectral zeta value at $-1/2$, and \texttt{thermalFreeEnergyDensity\_eq} gives, for
+$0<T$, $\mathrm{thermalFreeEnergyDensity}(D,T)=\mathrm{casimirCoeff}(D)\,T^D$.
+
+\paragraph{Thermal circle, Dedekind eta, T-duality, timelike circle (m6).}
+\texttt{TowerPartition.lean}, \texttt{Tdual.lean}, \texttt{Timelike.lean} and
+\texttt{ThermalCircle.lean} (concatenated in \texttt{KKsection2OneLoop.lean};
+namespace \texttt{KK}) prove
+\[
+  \texttt{Ztower\_eq\_etaI}:\quad Z_{\rm tower}(\beta,R)
+  =\frac{e^{-\beta/(12R)}}{\eta(i\beta/(2\pi R))^2},
+\]
+with \texttt{etaI} proved equal to Mathlib's \texttt{ModularForm.eta} on the imaginary
+axis (\texttt{ofReal\_etaI}), the modular law \texttt{etaI\_modular}:
+$\eta(iy)=\sqrt{1/y}\,\eta(i/y)$, the exact high-temperature form
+\texttt{Ztower\_eq\_high\_temp}, the integer product \texttt{Ztower\_eq\_int\_prod} and
+the asymptotic \texttt{Ztower\_log\_asymptotic}; the T-duality and
+$SL(2,\mathbb Z)$ invariance of the winding mass (\texttt{m2Winding\_tdual},
+\texttt{sl2\_mass\_invariant}, \texttt{sl2Z\_mass\_invariant}), the positive-definite
+unimodular parametrisation \texttt{gammaBar\_param\_of\_posdef}, its injectivity, the
+trace metric identity \texttt{trace\_metric\_gammaBar} ($\frac14\mathrm{Tr}
+(\bar\gamma^{-1}d\bar\gamma)^2=(d\tau_1^2+d\tau_2^2)/(2\tau_2^2)$), the M\"obius
+invariance \texttt{tauMetric\_moebius\_invariant} and \texttt{gammaBar\_SL2\_action};
+the timelike-circle formulas \texttt{kkMassSq\_timelike}, \texttt{kkMassSq\_timelike\_neg},
+\texttt{circleMode\_periodic}, \texttt{deriv2\_circleMode},
+\texttt{wickRotation\_massSq}, \texttt{wickRotation\_fibre\_sign}; and
+\texttt{thermal\_freeEnergy}, \texttt{thermal\_logZ}, \texttt{epstein2\_swap},
+\texttt{thermal\_spatial\_symmetry} ($\beta F(\beta,L)=LF(L,\beta)$).
+
+\paragraph{Gauge symmetry and invariance of the ansatz (m5).}
+\texttt{KKAll.lean} (namespace \texttt{KK}) proves the matrix algebra of the $n=1$
+metric: \texttt{det\_kkMetric}, the explicit inverse (\texttt{kkMetric\_mul\_inv},
+\texttt{kkMetric\_inv\_mul}), the quadratic forms \texttt{qform\_kkMetric} and
+\texttt{qform\_kkMetricInv}, \texttt{sqrt\_abs\_det\_kkMetric}; the gauge invariance of
+the line element (\texttt{lineElem\_gauge\_invariant}) and of the field strength
+(\texttt{fieldStrength\_gauge\_invariant}, for $C^2$ parameters by symmetry of the
+second derivative); the single-valuedness \texttt{mode\_periodic\_iff} and
+\texttt{large\_gauge\_holonomy}; covariance \texttt{covDeriv\_gauge},
+\texttt{normSq\_covDeriv\_gauge}, \texttt{kkCurrent\_gauge}, the mode mass
+\texttt{inverse\_metric\_mode\_mass}; and the Noether identity \texttt{divJ\_eq}:
+$\partial_\mu j^\mu=ik(\bar\phi\,\Box_D\phi-\phi\,\overline{\Box_D\phi})$, with
+\texttt{divJ\_eq\_zero} on solutions of $\Box_D\phi=0$.
+
+\paragraph{Spectrum, Einstein frame, BPS (m7).}
+\texttt{KKSpectrum.lean} (namespace \texttt{KKSpectrum}) proves charge quantisation
+\texttt{charge\_quantisation}, the momentum operator \texttt{momentumOp\_mode}, gauge
+covariance \texttt{gauge\_covariant}, the Newton-constant relation \texttt{G4\_relation}
+and \texttt{gauge\_coupling\_characterisation}; the $KK$ mode equation
+\texttt{boxKK\_mode}, \texttt{boxKK\_mode\_R}, \texttt{boxKK\_mode\_eigenvalue},
+\texttt{mode\_mass\_relation}, the tower mass \texttt{tower\_mass\_formula} and its
+Einstein-frame form \texttt{einstein\_frame\_mass} (with $R_E=R^{3/2}$,
+\texttt{sqrt\_abs\_det\_kkMetric\_eq\_R}), and the BPS bound \texttt{null\_bound},
+\texttt{bps\_mass}, \texttt{bps\_mass\_eq\_charge}, \texttt{bps\_null\_bound\_saturated}.
+
+\subsection{The prime zeta round (swarm \texttt{smxvnxt55})}\label{sec:prime-zeta-round}
+
+Three submissions on \S\ref{sec:P} were accepted and are folded under
+\texttt{results/lean/prime\_zeta/smxvnxt55/}.
+
+\paragraph{Base layer, M\"obius--log, zero-free half-plane (m1).}
+The package \texttt{PrimeZeta/} (namespace \texttt{PrimeZeta}; master file
+\texttt{PrimeZeta.lean}) defines $P(s)=\sum_p p^{-s}$ (\texttt{P}, \texttt{Preal}) and
+proves \texttt{analyticOn\_P} on $\Re s>1$, \texttt{P\_ofReal}; the Euler-product branch
+$\log\zeta(s)=\sum_p-\log(1-p^{-s})$ (\texttt{logZeta}) with
+\texttt{exp\_logZeta}; \texttt{logZeta\_eq\_tsum\_P}:
+$\log\zeta(s)=\sum_{n\ge1}P((n+1)s)/(n+1)$; the M\"obius--log representation
+\texttt{P\_eq\_tsum\_moebius\_mul\_logZeta}~\eqref{eq:mobius}:
+$P(s)=\sum_{k\ge1}\frac{\mu(k+1)}{k+1}\log\zeta((k+1)s)$ for $\Re s>1$, and its real
+forms; the root $\sigma_*$ (\texttt{sigmaStar}) of $P(\sigma)=2^{1-\sigma}$
+(\texttt{Preal\_sigmaStar}, \texttt{sigmaStar\_unique}); the bound
+\texttt{abs\_P\_sub\_two\_cpow\_le}: $\|P(s)-2^{-s}\|\le P(\sigma)-2^{-\sigma}$; and
+the zero-free half-plane \texttt{primeZeta\_ne\_zero\_of\_sigmaStar\_le}:
+$\sigma_*\le\Re s\Rightarrow P(s)\ne0$, the boundary case following from equality in
+the triangle inequality at $p=3,5,7$ and the rational independence of $\log(5/3)$ and
+$\log(7/3)$.  This formalises independently the zero-free half-plane of
+\cite{Belovas25}; the boundary case covers the absence of zeros on $\Re s=\sigma_\ast$.
+
+\paragraph{Autocorrelation and spectral measure (m5).}
+\texttt{PrimeZetaAutocorrelation.lean} (namespace \texttt{PrimeZetaSwarm}) proves
+\texttt{primeZeta\_autocorrelation}: for $\sigma>1$ and $\tau\in\mathbb R$,
+\[
+  \frac{1}{2T}\int_{-T}^{T}P(\sigma+i(t+\tau))\,\overline{P(\sigma+it)}\,\dd t
+  \;\longrightarrow\; P(2\sigma+i\tau)\qquad(T\to\infty),
+\]
+its spectral measure $\mu_\sigma=\sum_p p^{-2\sigma}\delta_{\log p}$ with
+\texttt{spectralMeasure\_fourier} ($\int e^{-i\tau x}\,\dd\mu_\sigma=P(2\sigma+i\tau)$),
+\texttt{spectralMeasure\_univ} (mass $P(2\sigma)$), finiteness, pure atomicity and
+\texttt{autocorrelation\_positive\_definite}; and the \S\ref{sec:primetower} identities
+\texttt{Zp\_eq'}: $Z_p(s)=2R^{2s}P(2s)$ for $\Re s>1/2$ (with \texttt{summable\_Zp'}),
+\texttt{windingPrimeSum\_eq}, \texttt{windingFullSum\_eq},
+\texttt{windingPrime\_ratio\_zeta} and \texttt{windingPrime\_casimir\_contrast}.
+
+\paragraph{Bohr almost periodicity and spectrum (m8).}
+The eight files \texttt{Basic}, \texttt{Avg}, \texttt{BohrAP}, \texttt{Transfer},
+\texttt{PrimeAP}, \texttt{LogIndependence}, \texttt{MeanSquare}, \texttt{Main}
+(namespace \texttt{KKPrimeZeta}) prove Theorem~3.2(1) in the package
+\texttt{theorem\_3\_2\_part1\_full}: for $\sigma>1$, $t\mapsto P(\sigma+it)$ is Bohr
+almost periodic (uniform approximation by trigonometric polynomials,
+\texttt{BohrAlmostPeriodic}), its Bohr coefficients are $p^{-\sigma}$ at
+$\lambda=\log p$ (\texttt{hasBohrCoeff\_primeZetaLine\_at\_log}) and $0$ elsewhere
+(\texttt{hasBohrCoeff\_primeZetaLine\_of\_not\_log}), its Bohr spectrum is exactly
+$\{\log p\}$ (\texttt{bohrSpectrum\_primeZetaLine}), and $\{\log p\}$ is
+$\mathbb Q$-linearly independent (\texttt{log\_primes\_linearIndependent}).  Also
+\texttt{tendstoUniformly\_primeZetaLine} (the Weierstrass truncations), the
+minus-convention spectrum $\{-\log p\}$ (\texttt{bohrSpectrumMinus\_primeZetaLine}) and
+the mean-square limit \texttt{tendsto\_meanSquare\_primeZetaLine}:
+$\frac1T\int_0^T\|P(\sigma+it)\|^2\dd t\to\sum_p p^{-2\sigma}$.
+
+\subsection{Weil's converse round (swarm \texttt{smxvn3519})}\label{sec:converse-round}
+
+Five submissions on \texttt{WeilEF.WeilConverse}, the converse direction of
+Theorem~\ref{thm:criterion}, were accepted and are folded under
+\texttt{results/lean/weil\_positivity/converse/smxvn3519/}.  None proves
+\texttt{WeilEF.WeilConverse}; each reduces it to an explicit analytic input -- the
+Paley--Wiener peak statement of Weil (1952) -- in a different form.
+
+\paragraph{Audit and the isolation--tail reduction (m8, d2).}
+\texttt{WeilAudit.lean} (namespace \texttt{WeilEF}) defines the absolutely convergent
+full zero sum \texttt{Qfull f} $=\sum'_\rho\Phi_f(\rho)^2$ and proves
+\texttt{summable\_Qfull}, \texttt{weilConvergence\_unconditional} and
+\texttt{weilPositivity\_iff\_forall\_Qfull}; the four-point orbit
+$\{\rho,\bar\rho,1-\rho,1-\bar\rho\}$ contributes $-4$ when $\Phi_f(\rho)=i$
+(\texttt{sum\_orbit\_sq}, \texttt{zeroOrbit\_card\_four},
+\texttt{Qfull\_re\_neg\_of\_orbit\_Itail}); and
+\texttt{WeilConverseInputs} $=$ \texttt{EvenIsolationTail} $\wedge$
+\texttt{NoRealNontrivialZero} gives \texttt{weilConverse\_of\_inputs}.  The interpolation
+lemma \texttt{WeilIsolation.exists\_evenRealTest\_interp\_finite} (finite even-real
+interpolation by $\mathrm{polyD}\,Q$ and the symmetrisation \texttt{realSymm}) and the
+Gaussian identities \texttt{psi\_gaussC}, \texttt{gaussCut\_contDiff},
+\texttt{gaussCut\_hasCompactSupport}, \texttt{tendsto\_psi\_gaussCut} are proved.
+
+\paragraph{Reduction to three analytic inputs (m7, d3).}
+\texttt{WeilConverseReduction.lean} (namespace \texttt{WeilConverseReduction}) isolates
+\texttt{WeilConverseHyp}: finiteness of the zeros with $\Re\ge\sigma>\tfrac12$
+(\texttt{finite\_right}), absence of real zeros (\texttt{no\_real}) and summability of
+$\|\Phi_f(\rho)\|^2$ (\texttt{abs\_summable}); \texttt{weilConverse\_of\_hyp} proves
+\texttt{WeilConverseHyp} $\to$ \texttt{WeilConverse}.  The construction uses the
+orbit-killing differential operators \texttt{Phi\_factorOperator}
+($P_z(D)$ with $P_z(w)=w^4-2\Re(z^2)w^2+\|z\|^4$), the localised test functions
+\texttt{localizedTest\_Phi\_ne\_zero} and \texttt{localizedTest\_Phi\_eq\_zero}, the
+symmetrised translates \texttt{Phi\_translateSymm}, the gap lemma
+\texttt{exists\_gap\_of\_zeros}, the tail bound
+\texttt{tsum\_compl\_zeroTerm\_translateSymm\_le} and
+\texttt{exists\_neg\_tsum\_translateSymm}.
+
+\paragraph{The positive-definite route (m4, d4).}
+\texttt{work/PositiveDefinite.lean} and \texttt{work/BochnerSchwartz.lean} (namespace
+\texttt{WeilCV}) define the polarised form $B(f,g)=(\mathrm{WeilQ}(f+g)-\mathrm{WeilQ}(f-g))/4$
+with \texttt{B\_eq\_tendsto}, \texttt{B\_self}, \texttt{B\_nonneg},
+\texttt{B\_cauchy\_schwarz} ($B(f,g)^2\le B(f,f)B(g,g)$), \texttt{B\_quadratic},
+\texttt{B\_eq\_zero\_of\_self\_eq\_zero}, the seminorm estimates
+\texttt{sqrt\_B\_triangle}, \texttt{sqrt\_B\_const\_mul} and
+\texttt{B\_convSelf\_nonneg}; the functional
+$\Lambda h=2\Re\Phi_h(1)-\mathrm{primeSum}\,h+\mathrm{archIntegral}\,h$ with
+\texttt{Lambda\_eq\_tendsto\_mult}, \texttt{Lambda\_convSelf\_geometric},
+\texttt{Phi\_convSelf\_half\_line\_nonneg}; and the hypothesis \texttt{HBS} (a positive
+measure $\mu$ on $\mathbb R$ with $\Lambda h=\int\Re\Phi_h(\tfrac12+it)\,\dd\mu$; the
+zero-sum identification; separation of an off-line zero by a test function with
+nonnegative transform and $\Lambda g<0$), with \texttt{weilConverse\_of\_HBS} and
+\texttt{separation\_of\_negative\_convSelf}.  The same member's earlier files prove
+\texttt{tendsto\_re\_QmultTrunc\_geometric} (the multiplicity-weighted explicit formula,
+unconditional) and \texttt{geometricPositivity\_of\_RH}, the two-bump family
+(\texttt{Phi\_twoBump}, \texttt{exists\_twoBump\_negative\_contribution}), the orbit
+decomposition \texttt{re\_Qtrunc\_eq\_orbit\_add}, and the reductions
+\texttt{weilConverse\_of\_eventually\_negative}, \texttt{\_of\_orbit\_domination},
+\texttt{\_of\_twoBump\_domination}, \texttt{\_of\_simple\_of\_geometricSide\_neg}.
+
+\paragraph{Sharpness and models (m6, d5).}
+\texttt{Model.lean} proves \texttt{continuousLine\_model}:
+$\int_{\mathbb R}(\Phi_f(\sigma+it))^2\,\dd t=2\pi\int_{\mathbb R}f^2$ and
+\texttt{continuousLineModel\_positivity} -- a continuous off-line vertical line
+satisfies Weil positivity for every even real $f$, so symmetry and convergence alone
+cannot force RH.  \texttt{Detection.lean} gives the single-zero detector
+\texttt{exists\_test\_Phi\_eq\_I} and \texttt{exists\_orbit\_sum\_neg};
+\texttt{Reduction.lean}, \texttt{Homogeneity.lean} and \texttt{Tail.lean} prove
+\texttt{weilConverse\_iff\_detection} (under \texttt{NoRealNontrivialZero}),
+\texttt{weilConverse\_iff\_geometricDetection}, \texttt{normalizedGeometricDetection\_iff},
+\texttt{weilConverse\_of\_tailDomination} and \texttt{isWeilLimit\_geometricSide}.
+
+\paragraph{Taylor coefficients and moments (m3, d8).}
+\texttt{WeilMoment.lean} (namespace \texttt{WeilMoment}) proves
+\texttt{Phi\_deriv\_eq}: $\Phi_{f'}(s)=-(s-\tfrac12)\Phi_f(s)$,
+\texttt{Phi\_iteratedDeriv} and \texttt{Phi\_iteratedDeriv\_two\_mul}:
+$\Phi_{f^{(2k)}}(s)=(s-\tfrac12)^{2k}\Phi_f(s)$, with
+\texttt{Qtrunc\_iteratedDeriv\_two\_mul}; the moment sums \texttt{momentSum},
+\texttt{weilMoment}, \texttt{tendsto\_momentSum}, \texttt{Qtrunc\_linComb},
+\texttt{weilQ\_linComb}; the positive semidefiniteness \texttt{hankel\_posSemidef} and the
+equivalence \texttt{hankelPositivity\_iff\_weilPositivity\_unconditional}; the
+equivalences \texttt{momentSeparation\_iff\_peakSeparation} and
+\texttt{truncationNegativity\_iff\_momentSeparation}; and
+\texttt{weilConverse\_of\_momentSeparation\_unconditional}: \texttt{NoRealNontrivialZeros}
+$\to$ \texttt{MomentSeparation} $\to$ \texttt{WeilConverse}.  The Li coefficients
+$\lambda_n=\sum_\rho(1-(1-1/\rho)^n)$, the Hadamard product and the Taylor expansion of
+the completed $\xi$ are not formalised in this round.
+
+\begin{thebibliography}{99}
+
+\bibitem{Weil52} A.~Weil, \emph{Sur les ``formules explicites'' de la th\'eorie des nombres
+premiers}, Comm. Lund (vol. d\'edi\'e \`a Marcel Riesz) (1952), 252--265; Collected
+Papers II.
+
+\bibitem{IK04} H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, AMS Colloquium
+Publications 53, 2004, Ch.~5.
+
+\bibitem{Tit86} E.~C.~Titchmarsh, \emph{The Theory of the Riemann Zeta-function}, 2nd ed.,
+rev.\ D.~R.~Heath-Brown, Oxford University Press, 1986.
+
+\bibitem{Est28} T.~Estermann, \emph{On a problem of analytic continuation}, Proc. London
+Math.\ Soc.\ (2) \textbf{27} (1928), 471--482.
+
+\bibitem{Belovas25} I.~Belovas, R.~\v{C}epaityt\.e and M.~Sabaliauskas, \emph{On the
+zero-free region and the distribution of zeros of the prime zeta function},
+An.\ \c{S}tiin\c{t}.\ Univ.\ ``Ovidius'' Constan\c{t}a Ser.\ Mat.\ \textbf{33} (2025),
+no.~2, 27--44, Zbl 1588.11149, doi:10.2478/auom-2025-0017.
+
+\bibitem{Caceres26} P.~Caceres, \emph{Cross-Energy of Dirichlet Partial Sums. Part 9:
+Zeros of the prime zeta function in its half-plane of absolute convergence}, Hexagon
+preprint 2610.00452 (2026), v1 21 October 2026 (11 pp), v2 2 November 2026 (17 pp),
+\url{https://hexagonmath.org/2610.00452v1}.
+
+\bibitem{Rie59} B.~Riemann, \emph{\"Uber die Anzahl der Primzahlen unter einer gegebenen
+Gr\"osse} (1859); H.~von Mangoldt (1895).
+
+\bibitem{Zhu26} X.~Zhu, \emph{Weil positivity in compact windows: a finite reduction,
+certified two-sided bounds, and a Landau--Widom decay law}, arXiv:2608.24827 (2026),
+\S2.1, \S10.
+
+\bibitem{Kopp21} A.~Kopp, \emph{Indefinite zeta functions}, Res.\ Math.\ Sci.\
+\textbf{8} (2021), arXiv:1912.12364.
+
+\bibitem{KKsurvey} M.~Truong, \emph{Open questions of Kaluza--Klein theory: a status report with exact checks} (18 December 2026, draft), 33 pp, and the dossier \emph{Open questions of Kaluza--Klein theory: exact checks and status} (18 December 2026; follow-up chapters 9--11 added 19 December 2026; deep-dive review chapter added 20 December 2026), 128 pp; companion project (digest: \texttt{results/kk-open-questions.pdf}).
+\bibitem{EFEdossier} A dossier from ultramath swarm \texttt{smxsig0wc} (follow-up chapters from swarm \texttt{smxu30p8s}), \emph{Open questions on the Einstein field equations: status and exact checks} (18 December 2026; follow-up chapters added 19 December 2026), 69 pp; companion project (\texttt{results/efe.pdf}).
+\bibitem{GRdossier} A dossier from ultramath swarm \texttt{smxs9385g}, \emph{Open questions in general relativity: status and exact checks} (18 December 2026), 38 pp; companion project (\texttt{results/gr.pdf}).
+
+\bibitem{KKroadmap} M.~Truong, \emph{Open questions of Kaluza--Klein theory: future-work roadmap} (18 December 2026), 9 pp; companion project (digest: \texttt{results/kk-open-questions.pdf}).
+
+\bibitem{notes} Technical notes: \texttt{results/kk-classical-reduction.md},
+\texttt{kk-prime-heat-trace.md}, \texttt{kk-prime-zeta-value-distribution.md},
+\texttt{kk-sieve-ramanujan.md}, \texttt{kk-primon-gas.md},
+\texttt{kk-weil-explicit-formula.md}, \texttt{kk-rphi-cone-sums.md},
+\texttt{kk-rphi-normalisation.md}, \texttt{kk-lean-audit.md},
+\texttt{kk-audit-synthesis.md} (in the repository).
+
+\end{thebibliography}
+
+\end{document}

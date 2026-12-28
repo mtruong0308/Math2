@@ -1,0 +1,786 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black,
+  pdftitle={Weil positivity and the Riemann hypothesis: the proofs},
+  pdfauthor={M. Truong}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\LN}[1]{\texttt{#1}}
+
+\setlength{\emergencystretch}{3em}
+\tolerance=2000
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Weil positivity and the Riemann hypothesis: the proofs}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\title{\bfseries Weil positivity and the Riemann hypothesis:\\[0.3em]
+the proofs\\[0.5em]
+{\large\mdseries a proof companion to the Lean~4 status report}}
+
+\author{M.~Truong}
+\date{28 December 2026 --- draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This is the proof companion to the status report \emph{Weil positivity and the Riemann
+hypothesis: a Lean~4 formalization}.  We give, in ordinary mathematical prose, the proofs of
+the results that are stated in the status report: the elementary identities of the transform
+$\Phi_f$; the zero structure of $\zeta$ and the Riemann--von Mangoldt bound
+$N(T)\le C\,T\log T$; convergence of the symmetric zero sums; the truncated Mellin--Perron
+identity; Gauss's digamma representation and the archimedean identity; the real-part
+critical-line limit; the good-height Borel--Carath\'eodory bound; the multiplicity-weighted
+Weil explicit formula (unconditional; the distinct-zero form follows from simplicity of the
+zeros, \LN{SimpleNontrivialZeros}); and the easy half of Weil's criterion,
+$\mathrm{RH}\Rightarrow$ Weil positivity.  Weil's converse (positivity of the Weil quadratic
+form implies the Riemann hypothesis) is not proved in the formal development: it is cited
+from Weil's 1952 theorem and kept as the explicit hypothesis \LN{WeilConverse}; simplicity
+of the nontrivial zeros (\LN{SimpleNontrivialZeros}) is likewise a hypothesis, needed only
+for the distinct-zero form.  \textbf{No proof of the Riemann hypothesis is claimed.}
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+The status report \cite{report} describes a Lean~4 formalization of Weil's criterion for the
+Riemann hypothesis and states, with Lean names and status labels, what is proved and what
+is not.  This companion writes out the corresponding proofs in the usual mathematical
+language.  The statements are those of the status report; the Lean names are quoted in
+typewriter where useful.  Nothing here is a new proof of the Riemann hypothesis: the
+direction ``Weil positivity implies RH'' is the classical theorem of Weil \cite{Weil52} and
+is not proved in the formal development, where it is isolated as the hypothesis
+\LN{WeilConverse}.
+
+\paragraph{Conventions.}
+$\Lambda$ is the von Mangoldt function and $\psi=\Gamma'/\Gamma$ the digamma function,
+$\gamma_E$ Euler's constant.  For $f:\R\to\R$ we write
+\[
+  \widehat f(z)=\int_\R f(u)\,e^{izu}\,\dd u,\qquad
+  \Phi_f(s)=\int_\R f(u)\,e^{(s-\frac12)u}\,\dd u .
+\]
+A \emph{test function} is an even real $f\in C_c^\infty(\R)$ (\LN{EvenRealTest}).  The
+nontrivial zeros of $\zeta$ are the zeros of $\zeta$ other than $1$ and the trivial zeros
+$-2(n+1)$ ($n\in\N$) (\LN{WeilEF.NontrivialZero}); equivalently, they are exactly the zeros
+with $0<\operatorname{Re}\rho<1$ (\LN{ZetaZeroStructure.nontrivialZero\_iff}).  At the few
+places where $\zeta$ enters through its analytic continuation, the standard notation
+$\zeta'/\zeta$ is used; for the standard analytic theory of $\zeta$ we refer to
+\cite{Titchmarsh86,IK04}.  We write
+\[
+  Q_T(f)=\sum_{\substack{\rho\ \text{a nontrivial zero}\\ |\rho|\le T}}\Phi_f(\rho)^2 .
+\]
+
+\paragraph{What is proved in this companion.}
+Section~\ref{sec:elem} proves the elementary identities of $\Phi_f$;
+Section~\ref{sec:zeros} treats the zeros of $\zeta$ and the zero-counting bound;
+Section~\ref{sec:mp} proves the truncated Mellin--Perron identity;
+Section~\ref{sec:arch} proves Gauss's digamma representation and the archimedean identity;
+Section~\ref{sec:crit} proves the real-part critical-line limit;
+Section~\ref{sec:explicit} proves the good-height bound and the Weil explicit formula;
+Section~\ref{sec:weil} the easy half of Weil's criterion, the prime-only formula, and the
+criterion conditional on \LN{WeilConverse}.  Section~\ref{sec:open} recalls what is not
+proved.
+
+Throughout, a reference such as \LN{WeilEF.Phi\_convSelf} names the Lean declaration that
+carries the certified version of the statement (in \LN{results/lean/weil\_positivity/});
+the proof written here is the mathematical argument behind that declaration.  Namespaces
+are omitted when they are clear from the context, and the typewriter font is also used for
+file paths and for a declaration applied to arguments.
+
+\section{Elementary identities of the transform \texorpdfstring{$\Phi_f$}{Phi}}\label{sec:elem}
+
+\begin{definition}\label{def:test}
+A function $f:\R\to\R$ is a \emph{test function} if it is $C^\infty$, compactly supported and
+even.  For such $f$ and $s\in\C$,
+\[
+  \widehat f(z)=\int_\R f(u)e^{izu}\dd u,\qquad
+  \Phi_f(s)=\int_\R f(u)e^{(s-\frac12)u}\dd u .
+\]
+\end{definition}
+
+\begin{proposition}\label{prop:elem}
+Let $f$ be a test function.  Then:
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item $\Phi_f(s)=\widehat f\bigl((s-\tfrac12)/i\bigr)$ for all $s\in\C$
+      (\LN{Phi\_eq\_fhat});
+\item $\overline{\Phi_f(s)}=\Phi_f(\bar s)$ (\LN{Phi\_conj});
+\item $\Phi_f(1-s)=\Phi_f(s)$ and in particular $\Phi_f(1)=\Phi_f(0)$
+      (\LN{Phi\_one\_sub}, \LN{Phi\_one\_eq\_Phi\_zero});
+\item $\Phi_f(\tfrac12+i\gamma)=\int_\R f(u)\cos(\gamma u)\dd u\in\R$ for $\gamma\in\R$
+      (\LN{Phi\_critical\_line});
+\item $s\mapsto\Phi_f(s)$ is entire (\LN{Phi\_differentiable});
+\item $\Phi_{f*f}(s)=\Phi_f(s)^2$, where $(f*f)(u)=\int_\R f(x)f(u-x)\dd x$
+      (\LN{Phi\_convSelf}).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) With $z=(s-\tfrac12)/i$ we have $izu=(s-\tfrac12)u$.
+(2) Since $f$ is real, conjugating the integrand replaces $e^{(s-\frac12)u}$ by
+$e^{(\bar s-\frac12)u}$.
+(3) Substituting $u\mapsto -u$ and using $f(-u)=f(u)$,
+\[
+  \Phi_f(1-s)=\int_\R f(-u)e^{(1-s-\frac12)(-u)}\dd u
+  =\int_\R f(u)e^{(s-\frac12)u}\dd u=\Phi_f(s),
+\]
+because $-(1-s-\tfrac12)=s-\tfrac12$; putting $s=0$ gives $\Phi_f(1)=\Phi_f(0)$.
+(4) $\Phi_f(\tfrac12+i\gamma)=\int_\R f(u)e^{i\gamma u}\dd u
+=\int_\R f(u)\cos(\gamma u)\dd u+i\int_\R f(u)\sin(\gamma u)\dd u$; the sine part is zero
+because $f$ is even and $\sin$ is odd.
+(5) On a compact set of $s$ the integrand is bounded by $|f(u)|e^{C|u|}$, which is
+integrable with compact support; differentiation under the integral gives
+$\Phi_f'(s)=\int_\R u f(u)e^{(s-\frac12)u}\dd u$, and induction gives all derivatives.
+(6) By Fubini,
+\[
+  \Phi_{f*f}(s)=\iint f(x)f(y)e^{(s-\frac12)(x+y)}\dd x\dd y
+  =\Bigl(\int_\R f(x)e^{(s-\frac12)x}\dd x\Bigr)^2=\Phi_f(s)^2. \qedhere
+\]
+\end{proof}
+
+\section{The zeros of \texorpdfstring{$\zeta$}{zeta} and the zero-counting bound}\label{sec:zeros}
+
+\begin{definition}[Nontrivial zero; \LN{WeilEF.NontrivialZero}]
+$\rho\in\C$ is a \emph{nontrivial zero} if $\zeta(\rho)=0$, $\rho\ne1$ and $\rho$ is not of
+the form $-2(n+1)$ with $n\in\N$.  For $T\ge0$, \LN{zeroSet T} is the finite set of
+nontrivial zeros with $|\rho|\le T$.
+\end{definition}
+
+\begin{lemma}[Zero structure]\label{lem:zerostruct}
+\leavevmode
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item If $\zeta(s)=0$, then either $s=-2(n+1)$ for some $n\in\N$, or
+      $0<\operatorname{Re}s<1$ (\LN{zeta\_eq\_zero\_imp\_trivial\_or\_strip}).
+\item $\zeta(s)=0$ with $\operatorname{Re}s\le0$ iff $s=-2(n+1)$ for some $n\in\N$
+      (\LN{trivial\_zero\_iff}).
+\item $\rho$ is a nontrivial zero iff $\zeta(\rho)=0$ and $0<\operatorname{Re}\rho<1$
+      (\LN{nontrivialZero\_iff}).
+\item If $\rho$ is a nontrivial zero, so are $\bar\rho$, $1-\rho$ and $1-\bar\rho$
+      (\LN{NontrivialZero.conj}, \LN{NontrivialZero.one\_sub}).
+\item For every $T$ the set $\{\rho:\ \rho\text{ nontrivial zero},\
+      |\operatorname{Im}\rho|\le T\}$ is finite
+      (\LN{finite\_nontrivialZeros\_im\_le}).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+The classical facts: $\zeta(s)\ne0$ for $\operatorname{Re}s\ge1$ (Euler product for
+$\operatorname{Re}s>1$ and the non-vanishing on the line $\operatorname{Re}s=1$); the
+functional equation
+$\zeta(s)=2^s\pi^{s-1}\sin(\pi s/2)\Gamma(1-s)\zeta(1-s)$ shows that for
+$\operatorname{Re}s<0$ the zeros are exactly the zeros of $\sin(\pi s/2)$, i.e.\
+$s=-2(n+1)$, and for $\operatorname{Re}s=0$ there is no zero ($\zeta(0)=-\tfrac12$);
+together with $\zeta(s)\ne0$ in $\operatorname{Re}s\ge1$ this gives (1)--(2).
+Part (3) follows from parts (1)--(2) and the definition (a trivial zero has real part $\le0$, and $\rho=1$ is excluded).  The functional equation $\xi(s)=\xi(1-s)$ for the completed
+zeta function $\xi$ (defined in the proof of Theorem~\ref{thm:rvm} below) and $\zeta(\bar s)=\overline{\zeta(s)}$ give (4).  Finally, the zero set of
+the meromorphic function $\zeta$ has no accumulation point in $\C$ (a non-zero meromorphic
+function is locally a quotient of analytic functions), so its intersection with the compact
+closed rectangle $\{|\operatorname{Im}\rho|\le T,\ 0\le\operatorname{Re}\rho\le1\}$ is finite,
+which is (5).  The formal proofs are the declarations in \texttt{zero\_structure.lean} (namespace \texttt{ZetaZeroStructure}).
+\end{proof}
+
+\begin{definition}[Zero-counting bound; \LN{WeilZeroConv.ZeroCountingBound}]
+\leavevmode
+\[
+  \exists C>0,\ \forall T\ge2:\qquad \#\{\rho\in\texttt{zeroSet}\,T\}\ \le\ C\,T\log T .
+\]
+\end{definition}
+
+\begin{theorem}[Riemann--von Mangoldt upper bound; \LN{TargetA.zeroCountingBound}]\label{thm:rvm}
+The zero-counting bound holds: there is $C>0$ with $N(T):=\#\texttt{zeroSet}\,T\le C\,T\log T$
+for all $T\ge2$.
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+  \xi(s)=\tfrac12\,s(s-1)\,\pi^{-s/2}\Gamma\bigl(\tfrac s2\bigr)\zeta(s)
+  =\tfrac12\bigl(s(s-1)\,Z(s)+1\bigr),
+\]
+where $Z=\mathtt{completedRiemannZeta}_0$ (the Lean identifier has a
+subscript zero) is Mathlib's pole-free completed zeta function, characterized by
+$Z(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)+\tfrac1s+\tfrac1{1-s}$; the product $s(s-1)Z(s)$ is entire
+and has value $0$ at $s=0,1$.  Here $\xi$ is \LN{XiBasic.xi}, and $\xi$ is entire,
+$\xi(0)=\xi(1)=\tfrac12$, and its zeros are exactly the nontrivial zeros of $\zeta$
+(\LN{XiBasic.xi\_eq\_zero\_iff}).  The growth bound is
+\[
+  |\xi(s)|\ \le\ \exp\bigl(C(\|s\|+3)\log(\|s\|+3)\bigr)\qquad (\|s\|\ge2)
+  \tag{3.1}
+\]
+(\LN{XiBasic.exists\_xi\_bound}); it follows from the analytic continuation and growth of
+the completed zeta function and of Euler's Gamma function (Stirling's formula).
+
+Jensen's formula for an entire function $\xi$ with $\xi(0)\ne0$, applied to the circle
+$|s|=2T$ (zeros counted with multiplicity), reads
+\[
+  \log|\xi(0)|+\sum_{|\rho|\le 2T}\log\frac{2T}{|\rho|}
+  =\frac{1}{2\pi}\int_0^{2\pi}\log|\xi(2Te^{i\theta})|\dd\theta
+  \le \max_{|s|=2T}\log|\xi(s)|\ \le C'\,T\log T
+\]
+by (3.1).  Every zero with $|\rho|\le T$ contributes at least $\log 2$ to the sum, so
+$N(T)\log2\le C'\,T\log T+\log 2$, i.e.\ $N(T)\le C\,T\log T$.  The formal proof uses
+Mathlib's Jensen formula for the divisor sum, \LN{AnalyticOnNhd.sum\_divisor\_le}, on
+$\operatorname{closedBall}(0,T)\subset\operatorname{closedBall}(0,2T)$
+(\LN{contour/TargetA.lean}).
+\end{proof}
+
+\begin{lemma}[Rapid decay of $\Phi_f$]\label{lem:decay}
+Let $f$ be a test function and $a\le b$.  For every $n\in\N$ there is $C_n\ge0$ such that
+\[
+  |\Phi_f(s)|\ \le\ \frac{C_n}{(1+|\operatorname{Im}s|)^n}\qquad
+  \text{for all }s\text{ with }a\le\operatorname{Re}s\le b .
+\]
+(\LN{WeilFourier.exists\_Phi\_decay\_strip\_pow}.)
+\end{lemma}
+
+\begin{proof}
+$\Phi_f(\sigma+it)=\int_\R f(u)e^{(\sigma-\frac12)u}e^{itu}\dd u$.  For $|t|\le1$ the
+crude bound $|\Phi_f(s)|\le C_0$ (from compact support) suffices.  For $|t|>1$, integrating
+by parts $n$ times in $u$ and using that $f$ is $C^\infty$ with compact support, the boundary
+terms vanish and one gains a factor $(it)^{-n}$; the remaining integral is bounded uniformly
+for $\sigma\in[a,b]$ since $f$ has compact support, so $|\Phi_f(s)|\le C_n|t|^{-n}\le
+2^nC_n(1+|t|)^{-n}$; combining the constants gives the claim.
+\end{proof}
+
+\begin{theorem}[Convergence of the zero sums; \LN{TargetA.weilConvergence}]\label{thm:conv}
+For every test function $f$ the real parts $\operatorname{Re}Q_T(f)$ converge as $T\to\infty$
+(\LN{WeilEF.WeilConvergence}).  In fact the argument below proves the absolute convergence of
+$\sum_\rho\Phi_f(\rho)^2$, hence convergence of $Q_T(f)$ in $\C$ (compare
+\LN{WeilZeroConv.tendsto\_Qtrunc}).
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:decay} with $n=4$ and $\sigma=\operatorname{Re}\rho\in(0,1)$ (so
+$1+|\operatorname{Im}\rho|\ge(1+|\rho|)/2$), $|\Phi_f(\rho)|^2\le C(1+|\rho|)^{-4}$.  By the zero-counting bound and partial summation
+(or direct comparison with $\int_1^\infty (1+t)^{-4}\dd N(t)$, $N(t)\le Ct\log t$),
+\[
+  \sum_{|\rho|\le T}|\Phi_f(\rho)|^2\ \le\ C\sum_{|\rho|\le T}(1+|\rho|)^{-4}\ \le\ C'
+  + C''\int_1^\infty \frac{N(t)}{(1+t)^{5}}\dd t<\infty .
+\]
+Hence $\sum_\rho\Phi_f(\rho)^2$ converges absolutely, and its real part converges to a
+limit $L$; that is \LN{IsWeilLimit f L}.
+\end{proof}
+
+\section{The truncated Mellin--Perron identity}\label{sec:mp}
+
+\begin{theorem}[Truncated Mellin--Perron; \LN{WeilMP.mellinPerron}]\label{thm:mellinperron}
+Let $g$ be a test function and $c>1$.  Then, as $T\to\infty$,
+\[
+  \frac{1}{2\pi}\int_{-T}^{T}\Bigl(-\frac{\zeta'}{\zeta}\Bigr)(c+it)\,\Phi_g(c+it)\dd t
+  \ \longrightarrow\ \sum_{n\ge1}\frac{\Lambda(n)}{\sqrt n}\,g(\log n).
+  \tag{4.1}
+\]
+(Equivalently the limit is $\frac12\mathrm{primeSumGen}(g)$, where
+$\mathrm{primeSumGen}(g)=\sum_{n\ge1}\Lambda(n)n^{-1/2}\bigl(g(\log n)+g(-\log n)\bigr)$;
+$\mathrm{primeSum}(g)=2\sum_{n\ge1}\Lambda(n)n^{-1/2}g(\log n)$, and
+$\mathrm{primeSumGen}(g)=\mathrm{primeSum}(g)$ for even $g$.)
+\end{theorem}
+
+\begin{proof}
+For $\operatorname{Re}s=c>1$ the Dirichlet series $-\zeta'/\zeta(s)=\sum_{n\ge1}\Lambda(n)n^{-s}$
+converges absolutely and locally uniformly.  Inserting it into the left-hand side of (4.1)
+and using $\Phi_g(c+it)=\int_\R g(u)e^{(c-\frac12)u}e^{itu}\dd u$:
+\[
+\begin{aligned}
+  \frac{1}{2\pi}\int_{-T}^{T}\Bigl(-\frac{\zeta'}{\zeta}\Bigr)(c+it)\Phi_g(c+it)\dd t
+  &=\sum_{n\ge1}\Lambda(n)n^{-c}\,\frac{1}{2\pi}\int_{-T}^{T}\Phi_g(c+it)e^{-it\log n}\dd t\\
+  &=\sum_{n\ge1}\Lambda(n)n^{-c}\int_{\R}g(u)e^{(c-\frac12)u}
+     \Bigl(\frac{1}{2\pi}\int_{-T}^{T}e^{it(u-\log n)}\dd t\Bigr)\dd u .
+\end{aligned}
+\]
+The inner integral is the Dirichlet kernel $D_T(u-\log n)=\sin(T(u-\log n))/(\pi(u-\log n))$,
+so the $u$-integral is $\int_\R g(u)e^{(c-\frac12)u}D_T(u-\log n)\dd u$, an approximate
+identity: it tends to $g(\log n)\,e^{(c-\frac12)\log n}=g(\log n)\,n^{c-\frac12}$ as
+$T\to\infty$ by continuity of $g$ at $\log n$.  Therefore each term tends to
+$\Lambda(n)n^{-c}g(\log n)n^{c-\frac12}=\Lambda(n)n^{-\frac12}g(\log n)$.
+
+To pass to the series, note that on the line $\operatorname{Re}s=c$ the function
+$\Phi_g(c+it)$ decays as $|t|\to\infty$: repeated integration by parts (as $g$ is smooth
+with compact support) gives $|\Phi_g(c+it)|\le C'(1+t^2)^{-1}$ with $C'$ independent of
+$T$.  Hence the $n$-th summand is, uniformly in $T$,
+\[
+  \Bigl|\Lambda(n)n^{-c}\,\frac{1}{2\pi}\int_{-T}^{T}\Phi_g(c+it)e^{-it\log n}\dd t\Bigr|
+  \ \le\ \Lambda(n)n^{-c}\,\frac{1}{2\pi}\int_\R|\Phi_g(c+it)|\dd t
+  \ =\ C''\,\Lambda(n)n^{-c},
+\]
+and $\sum_n\Lambda(n)n^{-c}<\infty$ for $c>1$; dominated convergence for series gives (4.1).
+The formal statement is \LN{WeilMP.mellinPerron}.
+\end{proof}
+
+\section{Gauss's digamma representation and the archimedean identity}\label{sec:arch}
+
+\begin{theorem}[Gauss's representation; \LN{GaussProof.digamma\_eq\_integral}]\label{thm:gauss}
+For $\operatorname{Re}s>0$,
+\[
+  \psi(s)=-\gamma_E+\int_0^1\frac{1-x^{s-1}}{1-x}\,\dd x .
+  \tag{5.1}
+\]
+\end{theorem}
+
+\begin{proof}
+For $\operatorname{Re}s>0$ and $\operatorname{Re}t>0$, the Beta integral gives
+\[
+  B(s,t)=\int_0^1x^{s-1}(1-x)^{t-1}\dd x=\frac{\Gamma(s)\Gamma(t)}{\Gamma(s+t)} .
+\]
+As $t\to0^+$, $\Gamma(t)=t^{-1}-\gamma_E+O(t)$ and
+$\Gamma(s+t)=\Gamma(s)\bigl(1+t\psi(s)+O(t^2)\bigr)$; hence
+\[
+  B(s,t)=\bigl(t^{-1}-\gamma_E+O(t)\bigr)\bigl(1-t\psi(s)+O(t^2)\bigr)
+  =t^{-1}-\gamma_E-\psi(s)+O(t).
+\]
+On the other hand, since $\int_0^1(1-x)^{t-1}\dd x=t^{-1}$,
+\[
+  B(s,t)-t^{-1}=\int_0^1\bigl(x^{s-1}(1-x)^{t-1}-(1-x)^{t-1}\bigr)\dd x
+  =\int_0^1(x^{s-1}-1)(1-x)^{t-1}\dd x .
+\]
+As $t\to0^+$ the integrand tends to $(x^{s-1}-1)/(1-x)$, which is integrable on $(0,1)$
+for $\operatorname{Re}s>0$: for $0<t<1$ one has $(1-x)^{t-1}\le(1-x)^{-1}$; near $x=1$,
+$x^{s-1}-1=(s-1)\log x+O((x-1)^2)$ is $O(1-x)$, so the integrand is bounded there; near
+$x=0$ it is dominated by $x^{\sigma-1}+1$ with $\sigma=\operatorname{Re}s>0$, which is
+integrable.  Dominated convergence yields
+\[
+  -\gamma_E-\psi(s)=\int_0^1\frac{x^{s-1}-1}{1-x}\dd x
+  =-\int_0^1\frac{1-x^{s-1}}{1-x}\dd x,
+\]
+which is (5.1).
+\end{proof}
+
+Setting $s=\tfrac14+\tfrac{it}{2}$ and substituting $x=e^{-2u}$ gives the real form
+\[
+  \operatorname{Re}\psi\Bigl(\tfrac14+\tfrac{it}{2}\Bigr)
+  =-\gamma_E+\int_0^\infty\frac{2\bigl[e^{-2u}-e^{-u/2}\cos(tu)\bigr]}{1-e^{-2u}}\dd u
+  \tag{5.2}
+\]
+(\LN{WeilArch.gaussDigamma}), where the integral converges absolutely (near $u=0$ the
+integrand is bounded; at $\infty$ it is $O(e^{-u/2})$).
+
+\begin{definition}[Archimedean integral and $x$-side]
+For $g\in C_c^\infty(\R)$ (in Lean \LN{WeilEF.archIntegral} is defined, by the same
+formula, for every $g:\R\to\R$) put
+\[
+  \mathrm{archIntegral}(g)=\frac{1}{2\pi}\int_\R\Bigl(\int_\R g(u)\cos(tu)\dd u\Bigr)
+  \Bigl(-\log\pi+\operatorname{Re}\psi\bigl(\tfrac14+\tfrac{it}{2}\bigr)\Bigr)\dd t,
+\]
+and, for $L>0$,
+\[
+  \mathrm{archX}(g,L)=-\bigl(\gamma_E+\log\pi+\log(1-e^{-4L})\bigr)g(0)
+  +\int_0^{2L}\frac{2\,[e^{-2x}g(0)-e^{-x/2}g(x)]}{1-e^{-2x}}\dd x .
+\]
+\end{definition}
+
+\begin{theorem}[Archimedean identity; \LN{WeilArch.archimedeanIdentity}]\label{thm:arch}
+Let $f$ be a test function and $L>0$ with $\operatorname{supp}f\subset[-L,L]$.  Then
+\[
+  \mathrm{archIntegral}(f*f)=\mathrm{archX}(f*f,L).
+  \tag{5.3}
+\]
+\end{theorem}
+
+\begin{proof}
+Let $g\in C_c^\infty(\R)$ be even and real with support in $[-2L,2L]$ (in the application
+$g=f*f$ with $f$ a test function).  Insert (5.2) and multiply by
+$\widehat g(t)/(2\pi)$.  Fourier inversion for the even function $g$ gives
+\[
+  \frac{1}{2\pi}\int_\R\widehat g(t)\dd t=g(0),\qquad
+  \frac{1}{2\pi}\int_\R\widehat g(t)\cos(tx)\dd t=g(x) .
+\]
+Integrating (5.2) against $\widehat g(t)$ and using these identities,
+\[
+\begin{aligned}
+  \frac{1}{2\pi}\int_\R\widehat g(t)\Bigl[\operatorname{Re}\psi\bigl(\tfrac14+\tfrac{it}{2}\bigr)-\log\pi\Bigr]\dd t
+  &=-(\gamma_E+\log\pi)g(0)\\
+  &\quad+\int_0^\infty\frac{2\,[e^{-2x}g(0)-e^{-x/2}g(x)]}{1-e^{-2x}}\dd x .
+\end{aligned}
+\]
+(The interchange of the $t$- and $x$-integrals is justified by absolute convergence: since
+$g\in C_c^\infty$, integration by parts gives $|\widehat g(t)|\le C_N(1+|t|)^{-N}$ for
+every $N$; with the kernel $\operatorname{archK}(t,x)=2(e^{-2x}-e^{-x/2}\cos(tx))/(1-e^{-2x})$
+of (5.2) and the bound $|\operatorname{archK}(t,x)|\le100(1+t^2)e^{-x/2}$ of the Lean
+proof (\LN{Arch.archK\_abs\_le}, $x>0$), taking $N=4$ gives
+$\iint|\widehat g(t)\operatorname{archK}(t,x)|\dd x\dd t<\infty$.)
+Since $g(x)=0$ for $x>2L$, splitting the $x$-integral at $2L$ leaves the tail
+\[
+  \int_{2L}^\infty\frac{2e^{-2x}g(0)}{1-e^{-2x}}\dd x
+  =g(0)\bigl[\log(1-e^{-2x})\bigr]_{2L}^{\infty}=-g(0)\log(1-e^{-4L}).
+\]
+Inserting this gives (5.3) for $g$.  Applying it to $g=f*f$ — which is even, smooth,
+supported in $[-2L,2L]$ — gives the archimedean identity in the form used in the
+explicit formula.  The formal statements are \LN{WeilArch.archimedeanIdentity} and
+\LN{WeilArch.archimedeanIdentity\_general\_unconditional}.
+\end{proof}
+
+\section{The real-part critical-line limit}\label{sec:crit}
+
+\begin{definition}
+For a test function $g$ and $T>0$ let
+\[
+  \mathrm{critLineRePartial}(g,T)
+  =\frac{1}{2\pi}\int_{-T}^{T}\operatorname{Re}\Bigl[\Bigl(-\frac{\zeta'}{\zeta}\Bigr)\bigl(\tfrac12+it\bigr)\,
+  \Phi_g\bigl(\tfrac12+it\bigr)\Bigr]\dd t .
+\]
+\end{definition}
+
+\begin{theorem}[\LN{WeilCritLineRe.tendsto\_two\_mul\_critLineRePartial}]\label{thm:crit}
+For every test function $g$,
+\[
+  2\,\mathrm{critLineRePartial}(g,T)\ \longrightarrow\ \mathrm{archIntegral}(g)
+  \qquad(T\to\infty).
+\]
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+The functional equation of the completed zeta function $\xi(s)=\xi(1-s)$ gives, after
+logarithmic differentiation at $s=\tfrac12+it$ (away from the zeros, and then at the zeros
+by continuity: the real part of $-\zeta'/\zeta$ is continuous across a critical-line zero,
+the pole term being purely imaginary),
+\[
+  \operatorname{Re}\Bigl(-\frac{\zeta'}{\zeta}\Bigl(\tfrac12+it\Bigr)\Bigr)
+  =-\frac12\log\pi+\frac12\operatorname{Re}\psi\Bigl(\tfrac14+\frac{it}{2}\Bigr),
+\]
+and $\Phi_g(\tfrac12+it)=\int_\R g(u)\cos(tu)\dd u$ is real (Proposition~\ref{prop:elem}(4)),
+so the integrand of $\mathrm{critLineRePartial}$ is $\operatorname{Re}(-\zeta'/\zeta)(\tfrac12+it)
+\cdot\Phi_g(\tfrac12+it)$; hence
+\[
+  2\,\mathrm{critLineRePartial}(g,T)
+  =\frac{1}{2\pi}\int_{-T}^{T}\Phi_g\bigl(\tfrac12+it\bigr)
+  \Bigl(-\log\pi+\operatorname{Re}\psi\bigl(\tfrac14+\tfrac{it}{2}\bigr)\Bigr)\dd t .
+\]
+As $T\to\infty$ this tends to $\mathrm{archIntegral}(g)$ by dominated convergence: the
+digamma term is $O(\log|t|)$ and $\Phi_g(\tfrac12+it)$ decays faster than any power of
+$|t|$ (Lemma~\ref{lem:decay}).  This is the unconditional real-part form of the
+critical-line integral; the literal complex absolute-integrability statement fails at a
+critical-line zero $\rho$ with $\Phi_g(\rho)\ne0$ and is not used.
+\end{proof}
+
+\section{Good heights and the explicit formula}\label{sec:explicit}
+
+\begin{definition}[Good height]\label{def:goodheight}
+$\mathrm{GoodHeight}(\eta,T)$ means that every nontrivial zero $\rho$ satisfies
+$\eta\le\bigl|T-|\operatorname{Im}\rho|\bigr|$, i.e.\ $T$ lies at distance at least $\eta$
+from all ordinates of zeros.
+\end{definition}
+
+\begin{lemma}[One Borel--Carath\'eodory step; \LN{GoodHeight.bc\_step}]\label{lem:bc}
+Let $0<R$, $M,N\ge0$, $z_0\in\C$.  Suppose that on the ball $B(z_0,R)$ the function $\zeta$
+is zero-free and $1\notin B(z_0,R)$ (so $\zeta$ is holomorphic there), that
+$|\zeta(z)|\le e^{M}$ on $B(z_0,R)$, and that $|\zeta(z_0)|\ge e^{-N}$.  Then
+\[
+  |\zeta(z)|\ \ge\ e^{-(3N+2M+2)}\quad (|z-z_0|\le R/2),\qquad
+  \Bigl|\frac{\zeta'}{\zeta}(z_0)\Bigr|\ \le\ \frac{4(M+N+1)}{R}.
+\]
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+On the simply connected zero-free ball $B(z_0,R)$ there is a holomorphic logarithm
+$L$ of $\zeta$ with $\exp L=\zeta$ and $L'=\zeta'/\zeta$
+(\LN{exists\_local\_log}).  Put $h(w)=L(z_0+w)-L(z_0)$ on $|w|<R$; then $\operatorname{Re}h\le M+N$
+and $h(0)=0$.  The Borel--Carath\'eodory inequality for a holomorphic function with
+$h(0)=0$ and $\operatorname{Re}h\le A$ on a disk of radius $R$,
+\[
+  |h(w)|\le \frac{2A|w|}{R-|w|}\qquad (|w|<R),
+\]
+applied on $|w|\le R/2$ gives $|h(w)|\le 2(M+N)$; hence
+$\log|\zeta(z)|=\operatorname{Re}L(z)\ge -N-2(M+N)$, and
+$|\zeta'/\zeta(z_0)|=|h'(0)|\le 2(M+N)/R$.  The stated (slightly weaker) constants are those
+of the formalized version.
+\end{proof}
+
+\begin{lemma}[Good-height logarithmic-derivative bound; \LN{GoodHeight.logDeriv\_bound\_of\_good}]\label{lem:gh}
+Fix $0<\gamma\le\frac1{16}$ and $c>1$.  There are $C>0$ and $A\ge0$ such that for all
+$T\ge16$ with $\mathrm{GoodHeight}(\gamma/\log(T+2),T)$,
+\[
+  \Bigl|\frac{\zeta'}{\zeta}(\sigma+iT)\Bigr|\ \le\ C\,T^{A}
+  \qquad\text{for all }\sigma\in\bigl[\tfrac12,c\bigr].
+  \tag{7.1}
+\]
+(For $\sigma\le2$ this is \LN{GoodHeight.logDeriv\_bound\_strip}; the extension to
+$\sigma\le c$ is \LN{logDeriv\_bound\_of\_good}.)
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+At height $T$, on the vertical line, all zeros are at distance at least
+$\eta=\gamma/\log(T+2)$ from $iT$.  One starts at $\sigma=2$: $|\zeta(2+iT)|\ge c_0>0$
+(since $|\zeta(2+iT)-1|\le\sum_{n\ge2}n^{-2}<1$).  On the band
+$|\operatorname{Im}z-T|<\eta$, $0\le\operatorname{Re}z\le3$ one has the uniform a priori
+bound $|\zeta(z)|\le e^{M}$ with $M=C_z(T+7)\log(T+7)$ (\LN{zeta\_upper\_band}).
+Then one propagates the lower bound along the grid $z_j=2-j\eta/2+iT$ in
+$\operatorname{Re}s$ at height $T$: at each grid point $z_j$ the ball $B(z_j,\eta)$ is
+zero-free and avoids $1$ by the good-height condition, so Lemma~\ref{lem:bc} with
+$R=\eta$ turns the lower bound $|\zeta(z_j)|\ge e^{-N_j}$ into
+$|\zeta(z)|\ge e^{-N_{j+1}}$ on the half-ball containing $z_{j+1}$, with the recurrence
+$N_{j+1}=3N_j+2M+2$ (\LN{chain\_lower}, \LN{Nsol\_succ}).  Since
+the number of steps is $O(1/\eta)=O(\log T)$, the resulting constants are powers of $T$.
+The bound on $\operatorname{Re}s\ge2$ for the far part is separate
+(\LN{exists\_logDeriv\_bound\_ge\_two}).
+\end{proof}
+
+\begin{lemma}[Existence of good heights]\label{lem:goodseq}
+There exist $0<\gamma\le\frac1{16}$ and a sequence $T:\N\to\R$ with $T_n\to\infty$,
+$T_n\ge16$ and $\mathrm{GoodHeight}(\gamma/\log(T_n+2),T_n)$ for all $n$
+(\LN{GoodHeight.exists\_good\_height\_seq}).
+\end{lemma}
+
+\begin{proof}[Proof sketch]
+Let $X$ be large and consider $T\in(X,2X)$.  The set of $T$ which are within
+$\eta=\gamma/\log(X+2)$ of some zero ordinate (all these zeros lie in \texttt{zeroSet}
+$(4X)$) has measure at most $2\eta\,N(4X)=O(\eta X\log X)$ by the zero-counting bound.  Choosing $\gamma>0$ small enough, this is $<X/2$, so there is
+$T\in(X,2X)$ with $\mathrm{GoodHeight}(\eta,T)$.  Applying this with $X=2^{n+4}$ gives the
+sequence $T_n$ (\LN{exists\_good\_height\_between}).
+\end{proof}
+
+\begin{lemma}[Vanishing of the upper edge]\label{lem:horiz}
+Let $g$ be a test function, $c>1$, and let $T_n\to\infty$ be a sequence with $T_n\ge16$ and
+$\bigl|\frac{\zeta'}{\zeta}(\sigma+iT_n)\bigr|\le C\,T_n^{A}$ for all $\sigma\in[\frac12,c]$
+(the good-height sequence of Lemma~\ref{lem:goodseq} satisfies this by Lemma~\ref{lem:gh},
+with its $\gamma\le\frac1{16}$).
+Then
+\[
+  \int_{1/2}^{c}\Bigl(-\frac{\zeta'}{\zeta}\Bigr)(\sigma+iT_n)\,
+  \Phi_g(\sigma+iT_n)\dd\sigma\ \longrightarrow\ 0
+  \qquad(n\to\infty).
+\]
+(\LN{GoodHeight.tendsto\_horizontal\_plus\_seq}.)
+\end{lemma}
+
+\begin{proof}
+By (7.1) the integrand is bounded in absolute value by $C T_n^A\max_{\sigma\in[1/2,c]}|\Phi_g(\sigma+iT_n)|$,
+and by Lemma~\ref{lem:decay} the latter is $O(T_n^{-N})$ for every $N$; choosing $N>A+1$
+gives the result.
+\end{proof}
+
+\begin{theorem}[Contour shift and the explicit formula]\label{thm:explicit}
+\leavevmode
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item The contour-shift error
+  \[
+  \begin{aligned}
+    E(T)&=\frac{1}{2\pi i}\int_{c-iT}^{c+iT}\Bigl(-\frac{\zeta'}{\zeta}\Bigr)(s)\Phi_g(s)\dd s
+          -\mathrm{critLineRePartial}(g,T)\\
+        &\quad-\Bigl(\Phi_g(1)-\sum_{\substack{|\operatorname{Im}\rho|\le T}}m_\rho\,\omega_\rho\,\Phi_g(\rho)\Bigr).
+  \end{aligned}
+  \]
+  (in the normalization of \LN{lineIntegralTrunc}; $\omega_\rho=1$ for
+  $\operatorname{Re}\rho>\frac12$, $\frac12$ for $\operatorname{Re}\rho=\frac12$,
+  $0$ otherwise; $m_\rho$ is the multiplicity of the zero $\rho$, the analytic order,
+  \LN{WeilCritLineRe.zeroMult}) has a limit as $T\to\infty$ for every test function $g$ and every $c>1$
+  (this is \LN{WeilCritLineRe.exists\_tendsto\_contourErrorMult}); it follows from
+  convergence of the multiplicity-weighted zero sum
+  (\LN{TargetA.exists\_tendsto\_multiplicity\_zeroSum}), Mellin--Perron, the critical-line
+  limit (Theorem~\ref{thm:crit}) and the ball/strip agreement
+  (\LN{ballStripAgreementMult\_of\_multZeroCounting}).
+\item Along the good-height sequence $T_n$, $E(T_n)\to0$: the vertical edges converge by
+  Mellin--Perron and the critical-line limit, the residues at $s=1$ and at the zeros
+  in the strip are the displayed terms, and the upper horizontal edge tends to $0$ by
+  Lemma~\ref{lem:horiz}; the lower edge is the complex conjugate of the upper edge
+  (\LN{WeilFourier.horizontal\_minus\_eq\_conj\_plus}, using $\Phi_g(\bar s)=\overline{\Phi_g(s)}$
+  and $\zeta(\bar s)=\overline{\zeta(s)}$), hence also tends to $0$; the rectangle identity is
+  \LN{WeilCSM.contour\_identity\_half}.
+\item Consequently $E(T)\to0$ as $T\to\infty$ (the limit exists and its value is $0$
+  along a sequence); this is \LN{GoodHeight.contourShiftMult\_of\_good\_heights},
+  i.e.\ \LN{WeilCritLineRe.ContourShiftMult}.
+\item The contour shift is equivalent to the multiplicity-weighted explicit formula
+  (\LN{WeilCritLineRe.contourShiftMult\_iff\_explicitFormula31Mult}); hence
+  \[
+    \Phi_g(1)+\Phi_g(0)-\sum_{|\rho|\le T}m_\rho\Phi_g(\rho)
+    \ \longrightarrow\ \mathrm{primeSumGen}(g)-\mathrm{archIntegral}(g),
+  \]
+  and, since $\Phi_g(1)=\Phi_g(0)$ and $\mathrm{primeSumGen}(g)=\mathrm{primeSum}(g)$ for even
+  $g$, equivalently $2\Phi_g(1)-\sum_{|\rho|\le T}m_\rho\Phi_g(\rho)\to
+  \mathrm{primeSum}(g)-\mathrm{archIntegral}(g)$, for every test function $g$
+  (\LN{GoodHeight.explicitFormula31Mult\_unconditional},
+  \LN{explicitFormulaMult\_unconditional}).  (The ball truncation $|\rho|\le T$ used here
+  and the strip truncation $|\operatorname{Im}\rho|\le T$ of (1) agree in the limit, by
+  \LN{ballStripAgreementMult\_of\_multZeroCounting}.)
+\item If all nontrivial zeros are simple (\LN{SimpleNontrivialZeros}), then $m_\rho=1$,
+  and the distinct-zero form \LN{WeilEF.ExplicitFormula31} follows
+  (\LN{GoodHeight.explicitFormula31\_of\_simple\_unconditional}); equivalently, by
+  \LN{WeilEF.explicitFormula31\_iff}, the symmetrised distinct-zero form
+  \LN{WeilEF.ExplicitFormula} follows.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof]
+(1) is the content of the ``automatic limit'' lemma.  (2) is the rectangle identity for
+$-\zeta'/\zeta\cdot\Phi_g$ on $\{1/2\le\operatorname{Re}s\le c,\ |\operatorname{Im}s|\le T_n\}$:
+the vertical line $\operatorname{Re}s=c$ gives the line integral; the residue at $s=1$
+gives $\Phi_g(1)$; the zeros in the strip give the weighted zero terms; the left vertical
+line (at $\frac12$) gives the real-part principal value; the top edge tends to zero by
+Lemma~\ref{lem:horiz}.  (3) combines (1) and (2).  (4) is the equivalence of the contour
+shift with the explicit formula, proved by adding and subtracting the critical-line
+partial integral and using the critical-line limit (Theorem~\ref{thm:crit}; the proof of
+\LN{explicitFormula31Mult\_of\_mellinPerron\_contourMult\_ballStripMult} and of
+\LN{contourShiftMult\_iff\_explicitFormula31Mult}).  (5) is immediate since $m_\rho=1$
+under simplicity.
+\end{proof}
+
+\section{Weil's criterion}\label{sec:weil}
+
+\begin{definition}[Weil quadratic form]
+For a test function $f$ put $Q_T(f)=\sum_{|\rho|\le T}\Phi_f(\rho)^2$, and $Q(f)=\lim_{T\to\infty}Q_T(f)$
+when the limit exists.  In Lean, \LN{WeilSum f L} is this complex convergence statement
+$Q_T(f)\to L\in\C$, \LN{IsWeilLimit f L} is the real-part statement
+$\operatorname{Re}Q_T(f)\to L\in\R$, and the total real-valued \LN{WeilEF.WeilQ} is the
+limiting value of $\operatorname{Re}Q_T(f)$ if it exists, and $0$ otherwise.  \emph{Weil positivity} (\LN{WeilPositivity}) is the statement that
+every real limiting value of $\operatorname{Re}Q_T(f)$ (for every test function $f$) is
+nonnegative.  \emph{Weil's converse} (\LN{WeilEF.WeilConverse}) is the implication
+\[
+  \text{Weil positivity}\ \Longrightarrow\ \text{Riemann hypothesis}.
+\]
+\end{definition}
+
+\begin{theorem}[The easy half: RH implies positivity]\label{thm:easy}
+Assume the Riemann hypothesis.  Then for every test function $f$ and every $\rho$
+nontrivial zero, $(\Phi_f(\rho))^2=\bigl(\int_\R f(u)\cos(\operatorname{Im}(\rho)u)\dd u\bigr)^2\in[0,\infty)$;
+moreover
+\[
+  Q_T(f)=2\sum_{\substack{\rho\in\texttt{zeroSet}\,T\\ \operatorname{Im}\rho>0}}\Phi_f(\rho)^2
+  +\begin{cases}\Phi_f(\frac12)^2,& \frac12\in\texttt{zeroSet}\,T,\\
+  0,&\text{otherwise},\end{cases}
+\]
+both sides being real and nonnegative; and if $Q_T(f)\to L\in\C$, then
+$\operatorname{Im}L=0$ and $0\le\operatorname{Re}L$.
+\end{theorem}
+
+\begin{proof}
+Under RH every nontrivial zero is $\rho=\frac12+i\gamma$ with $\gamma=\operatorname{Im}\rho\in\R$.
+Then $\Phi_f(\rho)=\Phi_f(\frac12+i\gamma)=\int_\R f(u)\cos(\gamma u)\dd u\in\R$ by
+Proposition~\ref{prop:elem}(4), so $\Phi_f(\rho)^2\ge0$.  The zeros come in conjugate pairs
+$\rho=\frac12+i\gamma$, $\bar\rho=\frac12-i\gamma$ with equal values $(\Phi_f(\rho))^2$;
+the only self-conjugate zero is $\rho=\frac12$ ($\gamma=0$), which contributes
+$\Phi_f(\frac12)^2=(\int_\R f)^2$ once.  Summing gives the displayed identity.  The last
+assertion follows by taking limits $T\to\infty$.  (Lean: \LN{Phi\_sq\_eq\_of\_RH},
+\LN{Qtrunc\_pairing\_of\_RH}, \LN{RH\_implies\_WeilSum\_nonneg},
+\LN{weilPositivity\_of\_RH}.)
+\end{proof}
+
+\begin{theorem}[Prime-only formula; \LN{weilQ\_eq\_geometric}]\label{thm:primeonly}
+Let $f$ be a test function with $\operatorname{supp}f\subset[-L,L]$, $L>0$, and let
+$g=f*f$.  Then, under the distinct-zero explicit formula (Theorem~\ref{thm:explicit}(5),
+i.e.\ assuming \LN{SimpleNontrivialZeros}), convergence of the zero sums
+(Theorem~\ref{thm:conv}; \LN{WeilEF.WeilConvergence}) and the archimedean identity
+(Theorem~\ref{thm:arch}),
+\[
+  Q(f)=2\bigl(\operatorname{Re}\Phi_f(1)\bigr)^2+\mathrm{archX}(g,L)-\mathrm{primeSum}(g),
+  \tag{8.1}
+\]
+where $\mathrm{primeSum}(g)=2\sum_{n\ge1}\Lambda(n)n^{-1/2}g(\log n)$.  The right-hand
+side involves only the prime-power sum (terms with $n\ge2$ and $\Lambda(n)\ne0$, i.e.\
+$n=p^k$ with $k\ge1$), the archimedean integral, and one pole term; no zeros occur.
+\end{theorem}
+
+\begin{proof}
+Apply the distinct-zero explicit formula (Theorem~\ref{thm:explicit}(5)) to the test function
+$g=f*f$.  By Proposition~\ref{prop:elem}(6), $\Phi_g(s)=\Phi_f(s)^2$, so
+$\Phi_g(1)=\Phi_f(1)^2$ and $\Phi_g(\rho)=\Phi_f(\rho)^2$.  Since $g$ is even,
+$\mathrm{primeSumGen}(g)=\mathrm{primeSum}(g)=2\sum_{n\ge1}\Lambda(n)n^{-1/2}g(\log n)$
+(as proved in \LN{WeilEF.explicitFormula31\_iff}).  Thus the left side
+$\Phi_g(1)+\Phi_g(0)-\sum_\rho\Phi_g(\rho)=2\Phi_g(1)-Q(f)$, and the explicit formula
+rearranges to
+\[
+  Q(f)=2\Phi_f(1)^2-\mathrm{primeSum}(g)+\mathrm{archIntegral}(g).
+\]
+Since $\Phi_f(1)\in\mathbb R$ (\LN{Phi\_one\_im}), $\Phi_f(1)^2=(\operatorname{Re}\Phi_f(1))^2$;
+and by Theorem~\ref{thm:conv} the limit $Q(f)=\lim_T Q_T(f)$ exists in $\C$ with
+$\operatorname{Re}Q(f)=\mathrm{WeilQ}\,f$ (\LN{WeilEF.WeilQ}).  By the archimedean identity
+$\mathrm{archIntegral}(g)=\mathrm{archX}(g,L)$, which gives
+(8.1).  Finally $g(\log n)=0$ for $\log n>2L$, so only $n\le e^{2L}$ contribute, and for
+$n\ge2$, $\Lambda(n)\ne0$ iff $n=p^k$ ($k\ge1$).  (Lean: \LN{WeilEF.weilQ\_eq\_geometric};
+the archimedean identity can be discharged, \LN{WeilArch.weilQ\_eq\_geometric\_unconditional}.)
+\end{proof}
+
+\begin{theorem}[Weil's criterion, conditional on the converse]\label{thm:criterion}
+Assume the distinct-zero explicit formula \LN{WeilEF.ExplicitFormula} (equivalently
+\LN{WeilEF.ExplicitFormula31}; available from \LN{SimpleNontrivialZeros} by
+Theorem~\ref{thm:explicit}(5)), convergence of the zero sums (Theorem~\ref{thm:conv}), the
+archimedean identity, and Weil's converse \LN{WeilConverse}.  Then
+\[
+\begin{aligned}
+  &\text{Riemann hypothesis}\iff \text{Weil positivity}\\
+  &\iff \forall f\text{ test function}\ \forall L>0:\quad
+  \bigl(\forall u,\ L<|u|\to f\,u=0\bigr)\ \Rightarrow\ 0\le G(f,L),
+\end{aligned}
+\]
+where $G(f,L)$ is the right-hand side of (8.1).  (Lean: \LN{weil\_criterion\_of\_converse};
+\LN{weil\_criterion\_geometric}, which takes the archimedean identity as a hypothesis; and
+\LN{WeilArch.weil\_criterion\_geometric\_unconditional}, with the archimedean identity
+discharged by Theorem~\ref{thm:arch}.)
+\end{theorem}
+
+\begin{proof}
+$\mathrm{RH}\Rightarrow$ Weil positivity is Theorem~\ref{thm:easy}; the converse is the
+hypothesis \LN{WeilConverse}; so $\mathrm{RH}\Leftrightarrow$ Weil positivity needs only
+\LN{WeilConverse} (\LN{weil\_criterion\_of\_converse}).  The equivalence of Weil positivity
+with positivity of $G(f,L)$ is Theorem~\ref{thm:primeonly} (formula (8.1)), applied to all
+$f$ supported in $[-L,L]$; note that every test function is supported in some $[-L,L]$.
+\end{proof}
+
+\paragraph{The converse is not proved here.}
+``Weil positivity $\Rightarrow$ Riemann hypothesis'' is Weil's theorem of 1952
+\cite{Weil52}: if $\rho_0=\frac12+\delta+i\gamma_0$ is a non-real zero with $\delta\ne0$, the
+zeros form the symmetric quadruple $\{\rho_0,\bar\rho_0,1-\rho_0,1-\bar\rho_0\}$; choosing
+a test function $f$ whose Fourier transform is sharply peaked at
+$(\rho_0-\frac12)/i$ with phase $i$ gives a negative contribution $-4$ from this quadruple,
+which dominates the remaining terms (Paley--Wiener).  In the Lean formalization this
+implication is \emph{not} proved; it is kept as the hypothesis \LN{WeilEF.WeilConverse}, and
+the formalization records five reductions of it to explicit hypotheses: the regularity
+triple \LN{WeilConverseHyp}, the isolation/tail hypothesis \LN{EvenIsolationTail}
+$\wedge$ \LN{NoRealNontrivialZero}, the Bochner--Schwartz hypothesis \LN{HBS}, the
+detection hypothesis \LN{DetectionHypothesis}, and the moment/peak separation hypotheses
+\LN{MomentSeparation}/\LN{PeakSeparation} (status report, \S6).  None of these hypotheses
+is proved.
+
+\section{What is not proved}\label{sec:open}
+
+Nothing in this companion is a proof of the Riemann hypothesis.  The unproved statements
+used here are:
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \LN{WeilEF.WeilConverse}: Weil positivity $\Rightarrow$ RH; this is the classical
+  theorem of Weil \cite{Weil52}, cited here, not proved;
+\item \LN{SimpleNontrivialZeros}: all nontrivial zeros are simple (needed only for the
+  distinct-zero form of the explicit formula; the multiplicity-weighted form is
+  unconditional);
+\item the five analytic hypotheses to which Weil's converse is reduced in the status
+  report's \S6.
+\end{itemize}
+The status report's ledger also lists \LN{WeilMultConverse}, \LN{AllNontrivialZerosSimple},
+\LN{ContourShiftReal} and \LN{CritLineIntegrable} among the named hypotheses never proved.
+
+\begin{thebibliography}{99}
+\bibitem{report} M.~Truong, \emph{Weil positivity and the Riemann hypothesis: a Lean~4
+formalization}, draft, 28 December 2026 (\LN{results/weil-positivity.pdf}).
+\bibitem{Weil52} A.~Weil, \emph{Sur les formules explicites de la th\'eorie des nombres
+premiers}, Comm. S\'em. Math. Univ. Lund, Tome suppl\'ementaire (1952), 252--265.
+\bibitem{Titchmarsh86} E.~C.~Titchmarsh, \emph{The Theory of the Riemann Zeta-Function},
+2nd ed., revised by D.~R.~Heath-Brown, Oxford University Press, 1986.
+\bibitem{IK04} H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, American
+Mathematical Society Colloquium Publications 53, 2004.
+\end{thebibliography}
+
+\end{document}

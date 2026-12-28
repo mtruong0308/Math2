@@ -1,0 +1,588 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,
+  pdftitle={Appendix to the set: an audit of the claimed contributions, and the corrections made}}
+\newcommand{\ph}{\varphi}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\status}[1]{\textsf{#1}}
+\title{Appendix to the set\\[0.4em]
+{\large an audit of the claimed contributions, and the corrections made}}
+\author{M.~Truong, D.~Smittle, A.~Truong, and Open Math}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Each of the four papers names a small set of results it claims as its own, and none
+claims priority. This appendix records an audit of those sentences: for every claimed item,
+where it is made, where the result is stated, whether the proof closes, and whether a
+machine-checked version exists. Every statement found to be false has been corrected in the
+paper it appears in, and every claim whose stronger half was unproved has been narrowed to what
+the proof gives; \S\ref{sec:errata} lists the corrections against the places they were made.
+What remains open is listed with each paper, so that the boundary between proved, checked and
+asserted is visible in one place.
+\end{abstract}
+
+\tableofcontents
+
+\section{What this audits, and what it does not}\label{sec:scope}
+
+\emph{The three tiers.} A result in these papers is in one of three states, and the audit keeps
+them apart because conflating them is the commonest way a paper overstates itself.
+
+\begin{enumerate}\itemsep2pt
+\item \textbf{Claimed.} The paper's own contribution sentence names it. This is the weakest
+possible form of ownership: the standing formula in all four papers is ``we have not found it
+stated'', with an explicit note that the searches were not exhaustive. No priority is claimed
+anywhere in the set, and this document does not upgrade that to one.
+\item \textbf{Proved here, not claimed.} The proof is in the paper, usually to keep it
+self-contained, and the paper says where the result came from. These are not failures; they are
+the boundary, and an audit that did not record them would leave a reader unable to tell which
+theorems the authors stand behind.
+\item \textbf{Quoted.} The paper says so and cites it.
+\end{enumerate}
+
+\emph{What is checked.} For each claimed item: that the sentence making the claim and the
+statement of the result agree in quantifiers and hypotheses; that the proof in the paper closes
+the statement as written; that any quoted ingredient is identified and cited; and, where a Lean
+file is said to cover the item, that the file proves the statement the appendix attributes to
+it.
+
+\emph{What is not checked.} Whether the result is new. That would need a literature search
+beyond what these papers record, and the honest position --- stated in each paper and repeated
+here --- is that the novelty claim is only ever ``not found in the searches behind this
+project''. Nor is the audit a referee's report on correctness of the mathematics beyond the
+proofs as written: it checks that the argument closes, not that the theorem is interesting.
+
+\section{The criterion}\label{sec:criterion}
+
+Each item is recorded with five fields: the label and printed number; the claim in one line;
+where it is claimed and where it is stated; a proof status; and any issue a referee would
+raise. The proof status is one of:
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lp{11.4cm}@{}}
+\toprule
+status & meaning \\
+\midrule
+\status{complete} & the proof is in the paper and closes the statement as written \\
+\status{depends} & the proof is in the paper but invokes a quoted result, which is named \\
+\status{rests\_on\_paper} & the proof cites an earlier theorem of the same paper, which is itself audited \\
+\status{gap} & something is missing, or the proof establishes less than the claim \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+The audit's value is mostly in the last row and in the record that everything else was read. A
+silent omission would be a false negative, so each member's report states whether it covered
+every claimed item or only a sample.
+
+\section{How the audit was run}\label{sec:method}
+
+Five readers worked in parallel, one per paper and one for the Lean appendices, each reading the
+paper's own claim sentence first and then the proof it points at, with line numbers taken from
+\texttt{grep -n} rather than from memory, and printed theorem numbers taken from the
+\texttt{.aux} files rather than counted by hand. The per-paper reports were then checked
+against one another and against the files; where a report and the source disagreed, the source
+won and the entry was rewritten.
+
+Two further passes followed, eight readers each, on disjoint slices of the four papers, with the
+corrected text treated as the suspect rather than as the baseline. The second pass is the one
+that found what the first had missed: several corrections recorded here had been checked and
+classified but never applied to the papers, and the twelve Lean file headers still carried the
+$\mathbb C$ claim after the appendices had retracted it. The errata rows below are therefore
+records of \emph{applications}, not of findings, and a finding without a row is a finding that
+did not reach the paper.
+
+\section{Rapidity envelope}\label{sec:rapidity}
+
+The paper's own list is the five-item enumerate in \S6, ``what is left, and it is narrower than the
+paper's framing suggested''.
+
+\begin{center}
+\small
+\begin{tabular}{@{}c>{\raggedright}p{5.5cm}>{\raggedright\arraybackslash}p{7.3cm}c@{}}
+\toprule
+\# & result & audit & evid. \\
+\midrule
+1 & weight $s=3$ under a magnitude cutoff; coefficient inverse in the regulator & complete; the comparison with the $s=1$ continuation is carried out & cited \\
+2 & chamber coefficient $=a_\eta$, wedge $=a_\eta^-$, equal iff the unit has norm $-1$ & \status{gap}: the ``if'' is proved (7.5), the ``only if'' rests on three examples ($D=3,7,23$) & cited \\
+3 & $a_\eta=\zeta_K(3)/R$ at $r=\sqrt D$ & \status{gap}: false when the unit has norm $+1$; at $D=3$, $\zeta_K(3)/R=0.903661721$ against the certified $a_\eta(\sqrt3)=1.554078464$; the true form is the pair sum $2\zeta_K(3)/R=1.807323442$ & checked \\
+4 & remainder an exact sawtooth of width $2\zeta(6)$, attained & \status{gap}: the proof's last line gives an interval, $1\le\operatorname{osc}\Psi\le1.1323888$ at $\sqrt2$; the equality comes from a scan ($m\le10$) and is asserted inside the theorem & cited \\
+5 & $r^3a_\eta$ is the invariant; digit-dependence refuted & complete (13.4, 14.6) & cited \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Two further items are not on the list but carry the paper.
+
+\emph{Equation (19), ``the identification this paper is built on''.} As printed,
+$\sum_{\text{one chamber}}|q|^{-3}=2\zeta(6)P^+_D(3)\log\Lambda/\log\varepsilon=a_\eta\log\Lambda+O(1)$.
+At $\varphi$ the first form gives $2.135334084$ while Theorem 13.1 gives $a_\eta(\varphi)=0.704478804$;
+the ratio is $3.031083506=(2\varphi/\sqrt5)^3$, and the missing factor is
+$\bigl((r-r')/2r\bigr)^3=5\sqrt5/(8\varphi^3)=0.329915028$, which the paper states in
+Remark 13.7 and uses in Theorem 13.5. At $r=\sqrt D$ the factor is $1$, so (19) is correct
+there and only there. The defect is one of scope: (19) is displayed without restricting $r$.
+
+\emph{Theorem 13.1's display.} The displayed definition sums $0<\eta<T$, one sign, whereas
+Lemma A.1 defines $a_\eta$ with $|\eta|<T$ over both signs; the value is right for the two-sign
+object and the display is short by a factor $2$. The two error constants in the same theorem
+($0.42$ and $1.6$) are asserted, the proof producing $O(1)$ without a constant.
+
+\smallskip\noindent
+\emph{Corrected.} Item 3 now carries the pair relation $a_\eta+a_\eta^-=2\zeta_K(3)/\log\varepsilon$,
+with the single-coefficient form restricted to the norm $-1$ discriminants. The displayed
+comparison states both cases and which discriminants give which. Equations (19) and (20) carry
+the geometric factor $\bigl((r-r')/2r\bigr)^3$, $1$ at $r=\sqrt D$. Theorem 13.1 carries the
+factor $2$ and says what it counts; its two constants are attributed to the exact evaluation in
+Appendix~A rather than to the proof. Items 2 and 4 are narrowed to the directions that are
+proved.
+
+\section{The tower}\label{sec:tower}
+
+The introduction names the contribution as ``the assembly, the classification, and the exact
+transformation law of the coefficient''; \S15 lists twenty-five numbered items as proved here.
+The structural fact is that the file contains five proof environments for those twenty-five
+items, so the rest rest on the prose around them.
+
+\begin{center}
+\small
+\begin{tabular}{@{}cp{7.6cm}c@{}}
+\toprule
+where & finding & evid. \\
+\midrule
+\S10 (1) & the premise is backwards: the paper says $a_\eta=+\infty$ on the rationals and finite on the irrationals; the companion has $a_\eta(r)=0$ at rational $r$ and $+\infty$ off a null set. Both halves of the premise are wrong, and the conclusion (no local counterterm) needs the argument it does not give & checked \\
+5.2 & ``ceases to exist, neither as a function nor as a distribution'': at $t=\sigma/c'$ the coefficients are $\tfrac12(1+q^{2|n|})$ and the symmetric partial sums converge to $\pi\delta(\theta)+\tfrac12K_{q^2}(\theta)$ in $\mathcal D'$, so it does exist as a distribution. The theorem has no proof environment & cited \\
+6.3 & ``the energy metric, unique up to scale'': the general Hermitian solution of $\eta H=H^*\eta$ is $\eta=r\,\mathrm{diag}(a,1)+\bigl(\begin{smallmatrix}0&i\beta\\-i\beta&0\end{smallmatrix}\bigr)$, determinant $ar^2-\beta^2$, so it is not unique and is indefinite on a healthy block for $\beta^2>ar^2$ & checked \\
+2.1 & $P$ is not a Laplace--Beltrami operator for $m\ne0$: $\Box_g1=0$ for every metric while $P\cdot1=m^2$. The claim is about the principal symbol and the flat metric realising it & checked \\
+9.1 & the proof cites ``step (a) of the companion paper's Theorem 13.2''; the companion's 13.2 is a Remark, and the theorem with step (a) is 13.5. The theorem is also a restatement of the companion, so it is not the ``new result'' the introduction calls it & checked \\
+7.6 & the ``Hence'' drops the proposition's own hypothesis: the first clause is conditional on a grading commuting with the local algebra, and the claim that every positive, spectral, local sector with $a_\eta\ne0$ arises that way is the contested step, not proved & cited \\
+8.1 & cardinality: for Borel symbols the set is $2^{\aleph_0}$, not $2^{2^{\aleph_0}}$; and the proof of (c) assumes zeroth order without argument & cited \\
+3.3 & ``absolutely \dots{} for every Sobolev datum'': a datum with $a_n=1/(|n|\log|n|)$ has no absolutely convergent mode sum; what holds is convergence in $H^s$ & cited \\
+12.2 & ``only finitely many modes are tachyonic'' with a definite internal form and $m^2>0$: there are none; the count $|n|<|m|L_0/2\pi$ is the $m^2<0$ case. The rest of the proposition attributes properties to six references without quotation, so it belongs in ``quoted'' & cited \\
+11.1 & the passage from per-block signature to the direct integral is not given; $H$ has continuous spectrum in $\mathbf k$, so a count over $\mathbf k$ is a measure statement & cited \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Counting inconsistency in the same section: the locality obstructions are ``four'' at 589 and 858,
+``five'' at 49, ``four further'' on top of two at 111, and the enumerate has five items.
+
+\smallskip\noindent
+\emph{Corrected.} \S10's first obstruction now uses the companion's behaviour ($a_\eta=0$ on the
+rationals, $+\infty$ almost everywhere). Theorem 6.3 states the two-parameter family and the
+correct dichotomy. Proposition 2.1 is about the principal symbol, which is what the cone depends
+on. Theorem 9.1 cites Theorem 13.5. Theorem 5.2 says the boundary value exists as a distribution.
+Proposition 7.6 restores its own hypothesis. Theorem 8.1 has cardinality $2^{\aleph_0}$.
+Proposition 3.3 says convergence in $H^s$ and notes that absolute summability fails for
+$s\le\tfrac12$. Proposition 12.2 separates $m^2>0$ from $m^2<0$. The obstruction count is five
+everywhere.
+
+\section{Channels}\label{sec:channels}
+
+\begin{center}
+\small
+\begin{tabular}{@{}c>{\raggedright}p{4.6cm}>{\raggedright\arraybackslash}p{8.2cm}c@{}}
+\toprule
+\# & result & audit & evid. \\
+\midrule
+1 & data-processing theorem (4.4) & complete modulo the ordinary data-processing inequality, which is quoted; the hypotheses of the statement are the class the proof uses & cited \\
+2 & the entropy candidates fail (4.7, 4.11) & 4.7 complete, but its definite content is the no-go, the counterexample being the ordinary non-unital phenomenon the paper concedes elsewhere. 4.11 has \emph{no proof environment}; its first clause is an exact computation, the other two are numbers whose pair of states the proposition does not name & checked \\
+3 & the index controls the components of the positive cone (1.4) & every assertion true, none proved; the load-bearing sentence is a heuristic. As a remark it is fine; as one of three claimed contributions it is thin & cited \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+\emph{The finding that matters most in the whole audit.} The paper asserts four times, including
+in the abstract, that $S$ is \emph{concave} on $\mathcal S_\eta$. It is not. With
+$\eta=\mathrm{diag}(1,-1)$, $D_1=\bigl(\begin{smallmatrix}2&1\\1&1\end{smallmatrix}\bigr)$ and
+$D_2=\bigl(\begin{smallmatrix}3&2\\2&2\end{smallmatrix}\bigr)$, both PSD with
+$\operatorname{Tr}(\eta D)=1$, one has $S(D_1)=0.381264$, $S(D_2)=0.297159$ and
+\[
+  S\bigl(\tfrac12(D_1+D_2)\bigr)=0.335322 \;<\; 0.339212=\tfrac12\bigl(S(D_1)+S(D_2)\bigr).
+\]
+The correct statement is that $S=S_{\mathrm{vN}}\circ(D\mapsto D/\operatorname{Tr}D)$ is concave on
+each slice of constant $\operatorname{Tr}D$, and $\mathcal S_\eta$ is not a slice. No proof of
+concavity is offered anywhere in the paper.
+
+\smallskip\noindent
+\emph{Corrected.} All four occurrences now read ``concave on each slice of constant
+$\operatorname{Tr}D$'', and a new Remark~4.4 states this counterexample. The claim sentence no
+longer attributes the failure of the entropy candidates to Lemma~4.1, which the proof of
+Theorem~4.7 does not use; the cause it now gives is the one the paper argues elsewhere, that the
+$D$-picture of a physical channel need not be unital. Proposition~4.11 had no proof environment
+and now has one, with the pair of states its numerical clauses compare named.
+
+\section{Entanglement}\label{sec:entanglement}
+
+\begin{center}
+\small
+\begin{tabular}{@{}c>{\raggedright}p{4.6cm}>{\raggedright\arraybackslash}p{8.2cm}c@{}}
+\toprule
+\# & result & audit & evid. \\
+\midrule
+1 & strictness over ordinary separability, with the margin (2.3) & complete; Lemma 2.1 plus Theorem 3.2 & checked \\
+2 & the partial-transpose criterion fails in $2\otimes2$ (3.2) & complete; (iv) rests on (2.3) & checked \\
+3 & the $D$-marginal entropy fails (\emph{6.6}, not 5.3) & \status{false}, not a gap: the printed ``if and only if'' is wrong in one direction. $E=0$ iff $D_A$ is \emph{rank one}; $\bigl(\begin{smallmatrix}2&\sqrt2\\\sqrt2&1\end{smallmatrix}\bigr)$ is a rank-one Krein state with a negative component and $E=0$. Recorded by the first audit as a gap, and \emph{never applied to the paper} --- the second-pass sweep found the false sentence still printed & checked \\
+4 & the mod-2 law (8.5) and the additive-measure corollary (8.9) & 8.5 \status{gap} for $n\ge4$: ``iterates'' cannot be used, since $\rho^{\otimes2}$ is separable and out of the ghost cone; one-line repair. 8.9 complete but the ghost cone's non-emptiness is not exhibited where it is used & checked \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+A correction to the inventory that circulated earlier: item 3 is Proposition 6.6. Theorem 5.3 is
+the exact witness, and \S12 itself disclaims it as not new.
+
+\smallskip\noindent
+\emph{Corrected.} Theorem~5.3 and the abstract carry the spectrum of the matrix they name, and
+the conclusion is drawn from the determinant, which does not depend on the numbers.
+Remark~4.9 now says the moment inequalities are strictly stronger than the margin and records
+that the witness violates them. Proposition~8.10 separates $K$, which vanishes on the separable
+set, from $N$, which does not vanish anywhere. The abstract distinguishes the criterion's
+$\varepsilon>0$ from the decomposition's $\varepsilon\le\tfrac12(\sqrt5-1)$. Corollary~4.2 has
+the correct two identities, and $\lambda_3+\lambda_4=-\sum p\,b$ survives, so its proof and
+everything downstream stand. Theorem~3.1 states the congruence that holds. Theorem~8.5 writes the
+$n$-index argument out instead of appealing to iteration.
+
+\section{Overclaims outside the claim sentences}\label{sec:overclaims}
+
+These are not contributions, but they were wrong on the page. Every one of them has been
+corrected; the table is kept as the record of what was found, and the column on the right says
+which kind of evidence established it.
+
+\begin{center}
+\small
+\begin{tabular}{@{}>{\raggedright}p{0.9cm}>{\raggedright}p{1.9cm}>{\raggedright\arraybackslash}p{9.2cm}c@{}}
+\toprule
+paper & where & what & evid. \\
+\midrule
+ent. & 5.3, abstract & spectrum printed as $\{(1\pm\sqrt5)/2\}$; $\eta_A\rho_A=\bigl(\begin{smallmatrix}0&-1\\-1&-1\end{smallmatrix}\bigr)$ has spectrum $\{-(1+\sqrt5)/2,(\sqrt5-1)/2\}$ & checked \\
+ent. & Rem.\ 4.9 & ``independent'' criteria: $\lambda_1=\sum p(1+b)(1+b')\ge1$ is already a consequence of 4.2, so the moments imply the margin; and the witness has $\lambda_2+\lambda_4=\tfrac12>0$ & checked \\
+ent. & 8.10 & ``both vanish exactly on the $\eta$-separable set'': $N\ge1$ everywhere; only $K$ vanishes & checked \\
+ent. & abstract & ``separable for every $\varepsilon>0$, with an explicit two-atom decomposition'': the decomposition needs $\varepsilon\le\tfrac12(\sqrt5-1)$ & checked \\
+ent. & Cor.\ 4.2 & $\lambda_2=-\sum pb'$, $\lambda_3=-\sum pb$ should be $-\sum p(1+b)b'$, $-\sum pb(1+b')$; downstream survives & checked \\
+ent. & 3.1 & $(\eta\rho)^{T_B}=\rho^{T_B}\eta$ fails; the correct identity is $\eta\rho^{T_B}=(1\otimes\eta_B)D^{T_B}(1\otimes\eta_B)$; the theorem survives & checked \\
+rap. & (19) & missing $\bigl((r-r')/2r\bigr)^3$ off $r=\sqrt D$ & checked \\
+rap. & 13.1 & displayed $a_\eta$ short by a factor $2$ (one sign against two) & cited \\
+tow. & 10 (1) & $a_\eta$ ``$+\infty$ on the rationals'' contradicts the companion's $a_\eta=0$ there & checked \\
+tow. & 6.3 & uniqueness up to scale false & checked \\
+tow. & 2.1 & ``Laplace--Beltrami'' false for $m\ne0$ & checked \\
+tow. & 9.1 & cites a Theorem 13.2 that is a Remark & checked \\
+tow. & 5.2 & ``nor as a distribution'' false; no proof environment & cited \\
+cha. & abstract, 4.4 & ``concave'' false on $\mathcal S_\eta$ & checked \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Lean appendix conformance}\label{sec:leanconf}
+
+Every theorem named in the four appendices exists in the named file: 29 names in the tower
+appendix, 53 in the channels appendix, 100 in the entanglement appendix and 126 in the rapidity
+appendix, none missing. (The rapidity count was 118, 119 and 123 in earlier versions of this
+document; each re-derivation after the appendices were rewritten found the names the new
+paragraphs added.) (A few further \texttt{} tokens are not declarations ---
+\texttt{PartialOrder} and \texttt{StarOrderedRing} are typeclasses named in the correction of the
+$\mathbb C$ sentence, \texttt{tsum}, \texttt{Fibonacci}, \texttt{GoldenRatio} and \texttt{lean}
+name an operator, two modules and a program, and \texttt{propext} and \texttt{sorry} occur in
+prose.) The check is
+mechanical --- extract every \texttt{} name from the
+appendix tables and grep the declarations in \texttt{results/lean/} --- and it was re-run after
+the appendices were rewritten, not before. One row paraphrases more than the file states:
+\texttt{qmat\_signature\_one\_one} is described as ``the tower form $Q$ itself has signature
+$(1,1)$'' while the theorem delivers the eigen-data ($Q e_1=e_1$, $Qe_2=-De_2$, $D>0$), which
+is the substance of the signature but not the word.
+
+One scope sentence did \emph{not} hold, and it is corrected rather than excused. All three Krein
+appendices said that this Mathlib gives $\mathbb C$ no \texttt{PartialOrder} instance and that
+\texttt{Matrix.PosSemidef} therefore cannot be stated over $\mathbb C$ even as a hypothesis. That
+is false. \texttt{Complex.partialOrder} exists
+(\texttt{Mathlib/Analysis/Complex/Order.lean}), under \texttt{open scoped ComplexOrder} the
+complex numbers are a \texttt{StarOrderedRing}, and \texttt{Matrix.PosSemidef} states over
+$\mathbb C$; \texttt{krein\_margin\_entry\_complex}, in the entanglement appendix's
+\texttt{krein\_entanglement\_diag.lean}, proves the papers' margin lemma over $\mathbb C$ as a
+witness to the point. The real-symmetric sector is a choice of witness, not a limit of the
+library, and the three appendices now say so. The audit's own contribution here is small; the
+point of recording it is that the appendices are one of the places this paper set \emph{was}
+overclaimed, in a sentence a reader could check in a minute.
+
+\section{What this means}\label{sec:meaning}
+
+The pattern is consistent across the four: the qualitative results survive, and the defects sit in
+(i) displayed numbers computed for the wrong matrix, (ii) a standard property asserted of a set
+that does not have it, (iii) one direction of an ``exactly when'' supported by examples, and
+(iv) a scope omitted from a display that is correct on a subcase. Three of these --- the concavity,
+the $a_\eta=\zeta_K(3)/R$ identification, and the backward premise in the tower's \S10 --- are in
+sentences the papers use to argue for their own importance, so they are not cosmetic.
+
+None of it touches the results this project has machine-checked. The Lean files cover the margin,
+the $2\otimes2$ failure, the lattice criterion, the ghost content and the two-ghost arithmetic, and
+every one of those statements is true as formalised; the defects are all in parts of the papers
+that were never formalised, which is a fair summary of what formalisation buys and what it does not.
+
+
+\section{The corrections, against the places they were made}\label{sec:errata}
+
+Each row is one commit. The papers are otherwise unchanged: no result was withdrawn, and no
+proof was replaced by a weaker one.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{3.1cm}p{9.4cm}@{}}
+\toprule
+paper & commit & what changed \\
+\midrule
+channels & \texttt{b9e0c01} & ``concave'' $\to$ ``concave on each slice of constant $\operatorname{Tr}D$''
+in four places, with Remark~4.4 carrying the counterexample; the false attribution to Lemma~4.1
+removed; Proposition~4.11 given the proof it lacked and the pair its numbers compare \\
+rapidity & \texttt{c315199} & claim item 3 replaced by the pair relation; the displayed comparison
+split into its two conventions; (19) and (20) given the geometric factor; Theorem~13.1's display
+given the factor $2$; items 2 and 4 narrowed; the two constants attributed \\
+tower & \texttt{19f8479} & \S10 premise reversed to the companion's behaviour; Theorem~6.3's
+two-parameter family; Proposition~2.1 to the principal symbol; Theorem~9.1's citation;
+Theorem~5.2's distributional boundary value; Proposition~7.6's conditional; Theorem~8.1's
+cardinality; Proposition~3.3's topology; Proposition~12.2's sign of $m^2$; the obstruction count \\
+tower (II) & \texttt{22ee8d3} & Theorem~11.1 reproved by the spectral route: Langer's
+definitizable-operator theorem replaces the non-existent eigenbasis, and the theorem now carries
+$\rho(H)\ne\emptyset$ as a hypothesis; new Proposition~11.1 gives the exact solution family on a
+block; new Corollary~11.3 corrects ``positive-definite iff $I_-=0$'' \\
+rapidity (II) & \texttt{385bc4f} & the sector converse extended from $D\equiv2,3\pmod4$ to every
+squarefree $D$, via the zeta of the non-maximal order and the ideal counting of Lemma; the two
+sentences that had become false (``the converse in that case is open'', and $|Q|$ ``is not the ideal
+norm'' for a non-maximal order) removed \\
+tower (II) & \texttt{53158be} & proofs for the ten statements whose argument was carried inside the
+statement --- proof environments 8 $\to$ 18 --- which exposed a wrong sign in the contractible
+closed timelike curve, an unnecessary hypothesis in Theorem~6.2, and two references to equations of
+a different paper \\
+entanglement & \texttt{d32f0f0} & Theorem~5.3's spectrum and the abstract's; Remark~4.9's
+non-independence; Proposition~8.10's $K$ versus $N$; the abstract's $\varepsilon$ range;
+Corollary~4.2's two identities; Theorem~3.1's congruence; Theorem~8.5's $n$-index argument \\
+appendices & \texttt{c5a479d} & six formalisation files landed and named in the appendices;
+the $\mathbb C$ scope sentence retracted in all three Krein appendices, with the complex margin
+lemma proved as the witness; the exact classical criterion of the entanglement paper moved from
+``not formalised'' to machine-checked in both directions; stale line and theorem counts
+corrected; the 109-result count recorded where the appendices used to assume 29 \\
+appendices (II) & \texttt{71f52ea} & two more files: the partial trace, the two charges and their
+sign convention, and the local maps with the channels paper's Proposition~2.7. Two findings of
+record from that batch: $\operatorname{Tr}(\eta B)=1$ does not imply $\operatorname{Tr}B=1$, and
+$M_A(\operatorname{diag}(1,1,0,1))=\operatorname{diag}(0,-1)$ is negative semidefinite rather
+than indefinite \\
+appendices (III) & \texttt{36f5e27} & a second, independent proof of the entanglement criterion
+(Theorem~4.3) for \emph{arbitrary} single-factor Krein states rather than diagonal ones, with
+Lemma~4.1 as an equivalence and the criterion in the paper's $\lambda$ coordinates \\
+rapidity (III) & \texttt{bc03339} & Proposition~3.1's order-zeta bound. The proof said ``the ideals
+of $\mathcal O_D$ of norm $n$ \ldots\ and there are $\sigma(n)$ of those'', which reads as a count
+of ideals. It is a count of \emph{sublattices}: there are exactly $\sigma(n)$ sublattices of
+index~$n$, by Hermite normal form (machine-checked, for every $n>0$), and the ideals of norm $n$
+are among them. The inequality
+$\zeta_{\mathcal O_D}(3)\le\sum_n\sigma(n)/n^{3}$ is unaffected and is all the proof uses, so
+this is a wording correction and not a mathematical one. The first version of this row also
+asserted that the ideals of norm $p$ number $1+\chi_D(p)$; that was withdrawn, since it fails at
+$p=2$ and at primes dividing the conductor of the non-maximal order $\mathbb Z[\sqrt D]$, and
+nothing in the proof needs it (\texttt{589a5da} carries the wording fix, the withdrawal is
+recorded here) \\
+sweep pass 1 & \texttt{70731c1} & the second pass's applications in the entanglement and channels
+papers and the tower's first items. Entanglement: Proposition~6.6's false ``if and only if''
+corrected to the rank-one criterion; Remark~1.2's spectrum criterion replaced by the two-sided
+one and $\sup S\le\log d$ with equality at $p=q$; Proposition~5.7's $41/18$ dropped; Lemma~6.2 to
+Hermitian/symmetric; Theorem~8.5 and Corollaries~8.6, 8.8, 8.9 now name the bipartition
+$A_1\cdots A_n|B_1\cdots B_n$; Proposition~9.1's reason replaced and its two asserted clauses
+supplied; \S9's ``all $240812$'' qualified; \S10's $\mu$ restricted to products of definite
+factors, with the $\mu=3$ counterexample; two mis-attributions and a title fixed. Channels:
+Proposition~4.12's $-41$ and $-3.08$ replaced by $-0.405$ and the exact bound
+$D_\eta\ge-3/e$; Theorem~4.5 given complete positivity in its statement; Remark~4.15's strict
+inequality at $p=q$; Proposition~4.14's mechanism replaced and its state named; Remark~1.2's
+slices; Remark~6.4's scale $2\pi/L_4=1$; \S5's marginal spectrum sign; 4.13's unbalanced display
+closed. Tower: Proposition~2.1's mass sign and signature convention; Corollary~2.2's $y$-term;
+Proposition~3.1's tachyon clause; Proposition~3.2's determinant; Proposition~12.1's energy
+functional; \S9's $(-1)^{Q_0}$ at $\sqrt2$ corrected from $-31/32$ to $-3/4$ \\
+sweep pass 2 & \texttt{ea96623}, \texttt{5fa7cca} & rapidity, and the tower's \S\S6--7.
+Rapidity: the weight-one coefficient $1.389559457$ corrected to $1.2464505=2\operatorname{artanh}(r/k)/r$;
+``four non-compact directions'' to five; the oscillation band to its recomputed values; the
+Scherk--Schwarz discriminant to $4a^2b^2$; the $D=15$ ratio $11/12$ to $3/4$; Appendix~C's
+exception list to what \S3 prints; the abstract's orbit sentence restricted to $r'=-r$;
+$q_{2m}=E_m'(0)$ deleted; 14.5(ii)'s exponent inverted; 14.2's limit to $a_\eta/2$; 14.10's
+factor; $0.766$ to $0.842$; six to nine closed forms; the three occurrences of $5.2431$ replaced
+by a fitted $5.2$--$5.3$; $2.2\%$ to $2.8\%$. Tower \S\S6--7: Theorem~6.1's ``every admissible
+$\eta$ is $f(P)$'' deleted, with the argument that actually works, since $p$ is not injective;
+6.2 restricted to $a<0$; 6.3's ``unique up to scale''; 6.4's diagonal claim; $\kappa_*$ no longer
+called the fundamental symmetry of the energy form, and its $0/1$ symbol to $\{\pm1\}$; 7.3's
+$D$ to a positive integer; 7.4's summability hypothesis; 7.6's audit-era parenthetical \\
+appendices (IV) & \texttt{eb1de88} & twelve Lean file headers still asserted the retracted
+$\mathbb C$ claim --- including \texttt{krein\_entanglement\_diag.lean}, whose own line 705
+refutes it. All twelve now state that \texttt{Complex.partialOrder} exists and that the real
+sector is a choice of witness. Found by the second pass in the sources rather than in the papers.
+The same pass re-derived every line and theorem count printed in the four appendices against the
+files: eleven counts had drifted by one line from that header edit, \texttt{Step4\_complete.lean}
+by eleven and \texttt{Step4Assembly.lean} by seventy-seven after its rebuild, and the last was
+also named with a stale spelling (\texttt{Step4\_assembly}). The theorem counts were correct; the
+one that looked wrong (\texttt{amplitude\_phi.lean}, $57$) counts column-zero \texttt{theorem}s,
+which is the convention the other appendices follow \\
+tower, rapidity & \texttt{6490116} & the verification round's applications. Tower: Corollary~11.5's
+$\det\eta\ge\delta$ corrected to $\delta^2$ (it is false as printed: $\operatorname{diag}(\frac14,
+\frac14)$ is $\ge\frac14\mathbb 1$ with determinant $\frac1{16}$), which also supplies the
+corollary's unproved ``only if'' as $\delta^2/M^2\le a\le2M/\delta$; its zero-mode clause no
+longer cites Theorem~6.2, an $a<0$ statement, but the $a=0$ determinant $\det\eta=-\beta^2\le0$;
+Remark~11.6's ``no non-real essential spectrum'' now has the finite-rank/Weyl proof it needed,
+with $\rho(H)\ne\emptyset$ named; Theorem~13.2's equivalence is restricted to $E\ne0$ with
+$e^{\beta E}\ne1$ (and to real $E$ for the step to $\operatorname{Re}\beta=0$), the paper's own
+$E=i/L_0$ example being a counterexample to the printed form; and $I_-$ is defined at the head of
+\S11. Rapidity: the rational-ratio bound $(2\pi/L_4L_0)^2$ replaced by $(2\pi/(L_4q))^2$, which is
+of size $L^{-2}$ (\emph{false} as printed by the factor $25$ at $L_4=0.3$, $L_0=0.2$); the
+$r=\sqrt2$ minimum and the Fibonacci limit given in both gauges ($2\pi^2$ and $1$; $8\pi^2/(\ph
+\sqrt5)$ and $2\ph/\sqrt5$); the timelike-vector step given the density argument it needs; the
+$\sqrt3$ shortfall identified as the bounded staircase rather than a pre-asymptotic deficit; the
+$k$-table given its summation box; the theta--Mellin display the outer sum where the divergence
+sits. Lean: \texttt{prop31\_unconditional.lean} landed \\
+appendices (V) & \texttt{57c4c80} & the corpus-wide check the appendices had asserted but nobody had
+run: all $42$ files compile in one batch (exit $0$), and an exhaustive pass with a
+\texttt{\#print axioms} line on every top-level declaration covers $2241/2241$ (the files' own
+lines covered $1246$). Two files, \texttt{phi\_rapidity.lean} and
+\texttt{sparsity\_reduction.lean}, carried no print at all although the rapidity appendix said they
+did; the prints are now appended and the appendix's ``five named theorems'' corrected to the eight
+its table lists. Four theorem counts were wrong, all from a column-zero \texttt{grep}
+(\texttt{TowerVanish} $23\to24$, \texttt{block\_solution\_family} $27\to31$,
+\texttt{amplitude\_phi} $57\to62$, \texttt{thm\_13\_4\_orbit} $77\to76$, the last having counted a
+line of doc-comment) \\
+tower (IV) & \texttt{4351b24} & \textbf{Theorem~9.1 was false as printed}, and the counterexample is
+the paper's own table: the reflection $\sigma(n_4,n_0)=(n_4,-n_0)$ is a bijection of the chamber
+preserving $Q_r$ and $|\vartheta|$ and flipping $\operatorname{sgn}n_0$, so
+$\Phi_{\mathcal C}(T;\operatorname{sgn}n_0)\equiv0$ and $\rho(\operatorname{sgn}n_0)=0$, while every
+one-sided ray mean is $+1$ and the printed formula returns $1$ (at $r=\sqrt D$ the two-sided reading
+hides it by coincidence). The theorem now carries the symmetrisation that gives the printed formula
+for $\sigma$-even characters and $0$ for $\sigma$-odd ones, and the section defines $N$,
+$\varepsilon_r$, $M$, $\mathcal C$, $Q_r$, $\Phi$, $\rho$, the ladders, $m_{\mathcal O}$,
+$w_{\mathcal O}$, $\mu_{\mathcal O}$, none of which was defined in this paper; the ladders run over
+all $d\in\mathbb Z^2$ (the primitive ones give $-1/3,-1,-7/9$ against the printed
+$-5/16,-31/32,-3/4$); $\eta$ is reserved for the Krein metric and the rapidity is $\vartheta$.
+Theorem~6.3's proof had two entries of $\eta H=H^*\eta$ attached to the wrong matrix entries and
+called the off-diagonal pair automatic when it is the equation $p=as$; Proposition~11.1's prose had
+the same shifted labels. The \S9 cell $+0.7706456$, recorded as wrong by the first pass, is
+\emph{correct}: under the convention fixed by the three proved $\varphi$ entries,
+$\rho=\frac{63}{32}x-\frac{31}{32}$ with $x(({-1})^{n_4})=\frac19$ and
+$x(({-1})^{n_0})=0.883502545504\ldots$, so the cell now carries twelve digits and the derivation
+sits in the text \\
+channels & \texttt{8e49c8b} & Proposition~4.13's ``only if'' was false without the physicality
+hypothesis: with $\eta=\operatorname{diag}(1,-1)$ and $0<\lambda<1$,
+$\Psi_\lambda(D)=(1+\lambda)P_+DP_++(1-\lambda)P_-DP_-$ is completely positive with
+$\Psi^*(I)=\mathbb 1+\lambda\eta\ne\mathbb 1$ and $\Psi^*(\eta)\ne\eta$, yet the inequality holds for
+every pair (written on $\bigl(\begin{smallmatrix}1+c&b\\b&c\end{smallmatrix}\bigr)$ it is
+$R+\lambda g(c,c')$ with $g\le0$, $g(c,c)=0$). The statement now says ``for a physical channel''
+and the proof carries the necessity it lacked: an interior state, the local probe
+$D_0+\varepsilon\Delta$ with $\operatorname{Tr}(\eta\Delta)=0$, differentiation of both sides,
+$\operatorname{Tr}(\Psi^*(I)\Delta)=\operatorname{Tr}\Delta$ on that hyperplane, hence
+$\Psi^*(I)=\mathbb 1+\lambda\eta$, and positivity of $\Psi^*(P_\pm)$ forcing $\lambda=0$. The
+paragraph after it had the asymptotics wrong: the pinching family preserves the trace ratio and
+multiplies the traces by $1+c$, so the left side grows like $c\,\tau\log(\tau/\upsilon)$ --- the
+printed number is the slope --- and it violates the inequality for large $c$ exactly when
+$\tau>\upsilon$, not whenever the traces differ. The abstract carries the same qualification \\
+tower (V) & \texttt{12b9c88} & Theorem~8.1(c)'s proof assumed the zeroth-order step it had to prove
+(``write $\kappa=M_f$''), and its $T^2$ argument covers only translation-invariant gradings. The
+proof now shows that diagonal support is locality and that a bounded local operator is multiplication
+by an $L^\infty$ function --- equivalently that a kernel on the diagonal is a differential operator of
+order $N$, which is unbounded for $N\ge1$ --- and then that $[M_f,P]=0$ gives
+$g^{ij}\xi_i\partial_jf=0$ for every $\xi$, hence $\nabla f=0$ because $g^{-1}$ is invertible; the
+printed ``$\Delta f=0$ and $\nabla f=0$'' had the implication the wrong way round. Three hypotheses
+used silently are now stated with a remark: the scalar $L^2(M)$, the connectedness of $M$ ($2^c$
+gradings on $c$ components, $1\oplus(-1)$ among them), and the domain reading of
+$\kappa P=P\kappa$ \\
+rapidity (IV) & \texttt{673d5de} & the $k$-table's box named correctly: the rows are
+$\lvert n_0\rvert\le N$ with the $n_4$-sum taken to convergence, and
+$\max(\lvert n_0\rvert,\lvert n_4\rvert)\le N$ is the \emph{square} box, not the Euclidean one (the
+Euclidean box gives $1.2867126111$, which matches nothing printed); the drift is spelled out as
+$7.2\times10^{-10}$ from $200$ to $400$ and $4.6\times10^{-11}$ from $400$ to $800$, the factor
+$15.7$ that truncation at $\lvert n_0\rvert\le N$ predicts. The $s=\tfrac34$ parenthetical, which said
+the ratio had been ``checked at $s=\tfrac14,\tfrac12,\tfrac34$'', is replaced: the ratio is
+$0.91606$ and $0.93580$ at $\Lambda=1000,2000$, the deficit $I_{3/4}\Lambda^{1/2}-S$ is
+$9.97\log\Lambda+30.4$ to $1.2\%$ over $250\le\Lambda\le8000$ --- the $O(\log\Lambda)$ count of
+near-null orbit points against a leading $\Lambda^{1/2}$ --- so the $o(1)$ is
+$O(\log\Lambda/\Lambda^{1/2})$ and at this weight the numbers confirm the rate, not the constant \\
+rapidity (V) & \texttt{06ce5db} & Step~1 of Theorem~13.1 formalised: \texttt{ray\_zeta\_step1.lean}
+($1311$ lines, no \texttt{sorry}, $71$ axiom prints) proves
+$\Phi(T)=\zeta(6)\sum_{\text{primitive rays}}Q^{-3}$ unconditionally and
+$\Phi_{\mathrm{two}}=2\Phi$ for the chamber with both signs of $n_0$, with the axis separate. It also
+exposed a counted-twice axis: \texttt{eq:Phi-S} printed $S(k)=\zeta(6)+\Phi_r(\operatorname{artanh}(r/k))$ with
+the note that the axis $\eta=0$ is ``outside every $\Phi_r(T)$'', but $\Phi_r(T)$ sums
+$\lvert\eta\rvert<T$ and so contains the axis for every $T>0$. The display now reads
+$S(k)=\Phi_r(\operatorname{artanh}(r/k))$, with the equivalent one-cone form
+$S(k)=\zeta(6)+2\Phi$ given alongside \\
+rapidity (VI) & \texttt{054c7ee} & the $D=5$ passage: ``$\zeta(6)P^+_D=\zeta_K$ for $D\equiv1,2
+\pmod4$'' is false at $D=5$, where $\mathbb Z[\sqrt D]$ is non-maximal. The primitive-orbit sum is
+$\tfrac{33}{32}\zeta_K$ (confirmed both by the orbit enumeration and by the direct chamber sum,
+$a_\eta(\sqrt5)=0.734021091$) and the order zeta is $\tfrac{37}{32}\zeta_K$ --- the paper's own local
+factor, checked here by counting the ideals of $\mathbb Z[\sqrt5]$ as stable sublattices
+($1.1880975$ against $1.1881024$). The two differ because the primitive pairs count only the ideals
+with a primitive generator. The displayed alternatives are now hypotheses, verified where used, and
+no longer a classification by $D\bmod4$; the appendix's orbit-summed values stand. The twisted
+amplitude itself is a separate note, \texttt{results/twisted.pdf} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Two of these change a number a reader would check first: the spectrum in Theorem~5.3 of the
+entanglement paper and the factor in equation~(19) of the rapidity paper. Both were verified by
+recomputation from the paper's own definitions before and after the change, and both are recorded
+above with the arithmetic that decides them.
+
+\section{What remains unproved}\label{sec:remains}
+
+The audit separates ``false'' from ``not proved'', and only the first was corrected. The
+following are true as far as anyone has checked and are not proved in the papers:
+
+\begin{enumerate}\itemsep2pt
+\item Rapidity: the attainment of the sawtooth bound $2\zeta(6)$, checked at $\sqrt m$ for
+$m\le10$; the two error constants $0.42$ and $1.6$; and the amplitude at every non-quadratic ratio,
+which is open. (The converse of ``the coefficients agree exactly when a unit has norm $-1$'' is no
+longer on this list: it is now a proposition for every squarefree $D$, with an explicit gap.)
+\item Rapidity, new, and found by the formalisation rather than by inspection:
+equation~(37) of the rapidity paper, the instance at $3-\ph$, is right but its printed derivation
+is not. The paper argues that two evaluations of equation~(30), one for each field element,
+``produce the same algebraic factor''. They do not. The prefactor
+$\bigl((r-r')/(2r)\bigr)^3$ is $5\sqrt5/(8\ph^3)=0.3299150\ldots$ at $r=\ph$ and
+$-\ph^3/8=-0.5295084\ldots$ at $r=3-\ph$, whose conjugate is $\ph+2$ and not $-r$, so the two
+differ by $-(20+9\sqrt5)/25$: the magnitude of the claimed ratio, with the opposite sign. Nor does
+equation~(30) as stated carry a hypothesis $r>r'$, without which it would give a \emph{negative}
+coefficient at $3-\ph$. The identity itself is confirmed numerically; what is missing is the sign
+bookkeeping in the passage from (30), and a restriction on that theorem's range. The computation
+is \texttt{phi\_refuted.lean}'s \texttt{prefactor\_ratio}, machine-checked.
+\item Tower: the absence of a solution beyond the horizon on any strip. (Two further items have
+left this list: the direct-integral passage of the index theorem is proved, and the ten statements
+whose argument was carried inside the statement now have proofs --- the file had five proof
+environments for twenty-five items and now has eighteen.)
+\item Entanglement: the multipartite criterion, and whether a state can be $\eta$-separable
+across every cut and not fully.
+\item Channels: whether the twisted relative entropy has a variational formula, and whether the
+construction survives the tower's infinite index.
+\end{enumerate}
+
+\appendix
+\section{Standing disclaimers}\label{app:disclaimers}
+
+\begin{enumerate}\itemsep2pt
+\item No priority is claimed for any result in any of the four papers. The phrase used is ``we
+have not found it stated'', and each paper records that its searches were not exhaustive.
+\item Several ingredients are explicitly prior art and are cited as such in the papers: the
+subcone restriction of an indefinite lattice sum (Zagier 1975; Kopp 2021), the chamber split and
+the orbit-summed definition (Siegel 1938), Hecke log-periodicity, the $(-1)^n$ parity of
+Krein-space tensor powers (Jatkar--Kolekar--Narayan 2019), the failure of the partial trace to
+preserve positivity (Narayan; Jatkar--Narayan), the twisted partial-transpose criterion
+(Bag--Rohilla--Trivedi), and the finite-dimensional channel theory (Felipe-Sosa--Felipe; Heo).
+\item Machine-checked is not the same as claimed. The Lean files verify a proper subset of the
+claimed results, and each appendix says which parts of its paper are outside the formalisation.
+\end{enumerate}
+
+\end{document}

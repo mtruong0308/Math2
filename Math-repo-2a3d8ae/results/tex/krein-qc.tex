@@ -1,0 +1,1154 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[htt]{hyphenat}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,
+  pdftitle={Krein spaces and quantum computation: the class is PostBQP}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ph}{\varphi}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathrm{PP}}
+\newcommand{\PostBQP}{\mathrm{PostBQP}}
+\newcommand{\KBQP}{\mathrm{KreinBQP}}
+\newcommand{\GapP}{\mathrm{GapP}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1|#2\rangle}
+\newcommand{\eip}[2]{\langle #1|#2\rangle_{\eta}}
+
+\title{Krein spaces and quantum computation\\[0.4em]
+{\large the class of languages is $\PostBQP$, and where indefiniteness costs something}}
+\author{M.~Truong and D.~Smittle}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A Krein space is a Hilbert space with an indefinite inner product, the structure that quantum
+field theory uses for ghosts and that $\mathcal{PT}$-symmetric models use instead of
+Hermiticity. We ask what a computer built on one can decide, and answer: exactly the languages
+in $\PP$, equivalently $\PostBQP$. The answer needs a definition stated carefully --- six
+clauses of the obvious formulation are wrong or incomplete --- and once stated it is proved
+independently in both directions, three times over for the lower bound and twice for the upper.
+The content of the
+paper is therefore not the identification, which is robust, but three things that fall out of it.
+First, the sector condition is where every real distinction lives: read strongly, a Krein
+machine is an ordinary quantum computer and the indefinite metric is inert; read weakly, it is
+the full class; the two readings coincide at post-selection bound $2^{-\mathrm{poly}}$ and
+provably differ at $1/\mathrm{poly}$, because a controlled boost amplifies the post-selection
+amplitude by a factor $9^k/4$ while leaving the conditional answer untouched. Second, the
+polynomial-time grading is redundant for the class of languages and essential for the class of
+machines: there is a machine whose correct sector decomposition is available in constant time
+and which no grading can make admissible, one of its outcome weights being $-16/9$. Third,
+negative weights cannot be legislated away --- for every complete measurement family the weights
+sum to $\eip{\psi}{\psi}$ --- and two natural shortcuts fail, both of which we exhibit: the
+indefinite metric cannot be gauged away by a change of basis, and the signed weights do not have
+unit $1$-norm, so a sampling simulation that reproduces the machine's whole outcome law pays an
+exponential price --- and we show precisely where that price falls, which is on the discarded
+branches and on the sampler, not on any lower bound for classical algorithms. The boundary is
+sharp in one further sense: replacing the threshold by an equality turns the class into $C_=P$,
+which sits inside $\PP$ and equals it only if $\PP=C_=P$. A finite core of the argument is
+machine-checked in Lean~4.
+\end{abstract}
+
+\section{Introduction}
+
+Quantum field theory in an indefinite metric is not exotic: it is how the covariant
+quantisation of gauge theories is organised, with the ghost fields living in a space whose inner
+product has the wrong sign, and it is how $\mathcal{PT}$-symmetric Hamiltonians are read when
+they are not Hermitian. The metric $\eta$ is a Hermitian involution,
+$\eta^2=\mathbb{1}$, with negative eigenvalues, and the physical statements are recovered by a
+positivity condition on a sector, not on the whole space.
+
+The question this paper answers is the naive one a computer scientist asks on meeting that
+structure. \emph{Does the indefinite metric enlarge what can be computed?} The literature offers
+three half-answers: that an indefinite inner product is a sign problem, that it is a phase
+problem in disguise, and that it changes nothing because one can conjugate by $|\eta|^{1/2}$. The
+first is false as a general statement, the second is a special case, and the third is false
+outright --- §\ref{sec:shortcuts} gives the counterexample, which is a single $2\times2$ matrix
+with eigenvalues $2$ and $\tfrac12$.
+
+\subsection*{The answer}
+
+Fix a definition (Definition~\ref{def:class}), whose care is in the six clauses collected in
+Remark~\ref{rem:defects}. Four of them matter most here: uniformity, an exact arithmetic encoding
+of the data, the post-selection bound quantified over every input rather than over the accepting
+branch, and the acceptance rule stated as an exact threshold rather than an approximate one. Then
+\begin{equation}\label{eq:main}
+  \KBQP \;=\; \PostBQP \;=\; \PP .
+\end{equation}
+Three independent proofs exist in what follows and we give all three: the containment
+$\KBQP\subseteq\PP$ by a GapP normal form for the branch sums (Theorem~\ref{thm:gapp}) and again
+by a direct reduction to a post-selected circuit (\S\ref{sec:direct}); the containment
+$\PostBQP\subseteq\KBQP$ by tensoring on a single unused Krein mode (Theorem~\ref{thm:onemode})
+and again by an even-parity encoding whose sector decomposition is constant
+(Theorem~\ref{thm:parity}). None of the four arguments uses another.
+
+\subsection*{What is actually new}
+
+The identification \eqref{eq:main} is not surprising once the definition is right, and we do not
+claim it as a discovery. What the paper contributes is the following.
+
+\begin{enumerate}\itemsep2pt
+\item \emph{The sector dichotomy} (§\ref{sec:sector}). Read strongly --- every branch of the
+machine, including those a post-selection discards, lying in a positive-definite sector --- a
+Krein machine \emph{is} an ordinary quantum computer and the indefinite metric does nothing.
+Read weakly --- only the surviving branches --- one gets the whole class. The two readings agree
+at post-selection bound $2^{-\mathrm{poly}}$ and provably differ at $1/\mathrm{poly}$: a
+controlled boost multiplies the post-selection weight by $c_k^2\ge 9^k/4$ while leaving the
+conditional answer exactly unchanged, so the weak class equals $\PP$ under the
+inverse-polynomial bound unconditionally, while for the strong class the same statement is
+equivalent to an open question about ordinary post-selected circuits.
+\item \emph{The grading is redundant for languages and essential for machines}
+(§\ref{sec:grading}). Deleting the polynomial-time grading, the sector condition and the
+post-selection lower bound leaves the class of languages unchanged, because the upper bound
+never inspects a grading. But a grading is not decoration: there is a machine, all of whose
+numbers are exactly computable in polynomial time, whose correct sector decomposition is
+constant, and which is inadmissible for every grading, because an outcome weight is $-16/9$.
+Admissibility is an arithmetic fact, not a computational one.
+\item \emph{Two shortcuts fail} (§\ref{sec:shortcuts}). The indefinite metric is not a gauge
+artefact: the boost $\tfrac14\begin{pmatrix}5&3\\3&5\end{pmatrix}$ is $\eta$-unitary for
+$\eta=\mathrm{diag}(1,-1)$ and is not similar to any ordinary unitary, which is machine-checked.
+And the signed weights of a machine do not have unit $1$-norm: applying the boost $m$ times
+gives $1$-norm $\tfrac12(4^m+4^{-m})$. That is not the cost of the sampling route, however, and
+we say where the cost actually falls: the quantity that governs a sampling estimator is the
+conditional negativity of the accepting set, which on the class is at most $1$, and the boost
+multiplies it by nothing at all (§\ref{sec:onenorm}).
+\item \emph{The finite core is machine-checked.} The algebraic heart --- weights, the sign split,
+the total-mass identity, the non-similarity of the boost --- is formalised in Lean~4
+(\S\ref{sec:lean}).
+\end{enumerate}
+
+\subsection*{What this paper does not do}
+
+It does not claim priority for any ingredient. The equality $\PostBQP=\PP$ is Aaronson's
+\cite{aaronson}; the quasiprobability sampling estimator is \cite{pwb}, with the positivity
+condition for an efficient sampler in \cite{mari} and the resource measures in \cite{veitch}; the
+closure
+properties of $\PP$ under truth-table reductions and intersection are \cite{fr,brs}. The
+contribution is the assembly, the definitional care, and the three structural statements above.
+It also does not answer the open questions listed in §\ref{sec:open}, the sharpest of which is
+whether ordinary post-selected circuits with an inverse-polynomial post-selection bound decide
+all of $\PP$.
+
+\subsection*{Organisation}
+
+§\ref{sec:machine} fixes the machine and the class. §\ref{sec:upper} proves the upper bound,
+§\ref{sec:lower} the lower, §\ref{sec:equal} assembles the equality, and §\ref{sec:equality}
+answers the same question for an equality acceptance rule. §\ref{sec:sector} and
+§\ref{sec:grading} are the two dichotomies. §\ref{sec:closure} treats composition and oracles,
+§\ref{sec:shortcuts} the two failed shortcuts, §\ref{sec:lean} the formalisation.
+§\ref{sec:lit} places the result and §\ref{sec:conclusion} concludes. Appendix~\ref{app:ledger}
+is the clause-by-clause ledger a referee will want; Remark~\ref{rem:defects} is the list of
+definitional defects with their repairs.
+
+\section{The machine, and the class}\label{sec:machine}
+
+\subsection{Krein spaces and states}
+
+\begin{definition}[Krein space]\label{def:krein}
+A \emph{Krein space} is a finite-dimensional complex vector space $V=\C^N$ with a Hermitian
+involution $\eta$: $\eta^*=\eta$, $\eta^2=\mathbb{1}$, having at least one positive and at least
+one negative eigenvalue. Write
+\begin{equation}
+  \eip{u}{v}:=u^*\eta v,\qquad \|u\|_\eta^2:=\eip{u}{u}\in\R,
+  \qquad P_\pm:=\tfrac12(\mathbb{1}\pm\eta),
+\end{equation}
+so that $V=V_+\oplus V_-$ with $\eta=\mathbb{1}$ on $V_+$ and $\eta=-\mathbb{1}$ on $V_-$. A
+\emph{state} is a vector $\psi$ with $\|\psi\|_\eta^2=+1$. A gate is \emph{$\eta$-unitary} if
+$U^*\eta U=\eta$; the group of such $U$ is the indefinite unitary group $U(p,q)$, which is
+non-compact since $p,q\ge1$.
+\end{definition}
+
+Two elementary facts will be used constantly. For $\eta$-unitary $U$, $\eip{Ux}{Uy}=\eip{x}{y}$,
+so gates preserve the state space. And for \emph{any} matrix $M$, the operator
+$E:=M^*\eta M$ is Hermitian in the ordinary sense, $(M^*\eta M)^*=M^*\eta M$; hence
+$\psi^*E\psi\in\R$ for every $\psi$. This is the only reason outcome weights are real, and it is
+worth stating because the wrong reason --- that $E$ commutes with $\eta$ --- is tempting and
+false: for $M=\begin{pmatrix}1&1\\0&0\end{pmatrix}$ and $\eta=\mathrm{diag}(1,-1)$ one has
+$E=\begin{pmatrix}1&1\\1&1\end{pmatrix}$, which does not commute with $\eta$, and
+$\psi=(1,i)$ gives $\psi^*E\psi=2\in\R$.
+
+\subsection{Measurements}
+
+\begin{definition}[Krein measurement]\label{def:measurement}
+A \emph{measurement} on $(V,\eta)$ is a finite family $(M_a)_{a\in A}$ of matrices with
+\begin{equation}\label{eq:povm}
+  \sum_{a\in A}M_a^*\eta M_a=\eta .
+\end{equation}
+The \emph{weight} of outcome $a$ in the state $\psi$ is
+$w_a(\psi):=\eip{M_a\psi}{M_a\psi}=\psi^*M_a^*\eta M_a\psi$.
+\end{definition}
+
+By the observation above each $w_a$ is real, and by \eqref{eq:povm} the weights form a
+\emph{signed} measure of total mass $1$:
+\begin{equation}\label{eq:sumrule}
+  \sum_{a\in A}w_a(\psi)=\eip{\psi}{\psi}=1 .
+\end{equation}
+Individual weights may be negative and may exceed $1$; both happen in the examples below.
+
+\subsection{Projective normal form}
+
+The measurement axiom \eqref{eq:povm} is more general than it needs to be, because every such
+family dilates to a projective one with a \emph{positive-definite} environment. The proof is a
+finite-dimensional Witt extension, included because the statement is used to justify restricting
+the definition to projective measurements.
+
+\begin{lemma}[inertia and extension]\label{lem:witt}
+Let $(V,[\cdot,\cdot])$ be a finite-dimensional complex space with a non-degenerate Hermitian
+form. Then $V$ has a basis $e_1,\dots,e_m$ with $[e_i,e_j]=\delta_{ij}\varepsilon_i$,
+$\varepsilon_i\in\{\pm1\}$; two such spaces of equal dimension and signature are isometric; if
+$W\subseteq V$ is non-degenerate then $V=W\oplus W^\perp$ with both summands non-degenerate and
+$\mathrm{sig}(V)=\mathrm{sig}(W)+\mathrm{sig}(W^\perp)$; and an isometry out of a non-degenerate
+$W$ extends to an isometry of $V$.
+\end{lemma}
+
+\begin{proof}
+If $[v,v]=0$ for all $v$ then polarisation gives $[x,y]=0$ for all $x,y$, against
+non-degeneracy; choose $v$ with $[v,v]\ne0$, rescale to $\pm1$, and iterate on
+$(\C v)^\perp$. For the decomposition, $v\mapsto[x\mapsto[v,x]]$ maps $V$ onto $W^*$ when $W$ is
+non-degenerate, so $V=W+W^\perp$, and $W\cap W^\perp$ is the radical of $W$, which is zero; the
+orthocomplement is then non-degenerate and signatures add. For the extension, $W'=\varphi(W)$ is
+isometric to $W$, so $\mathrm{sig}(W'^\perp)=\mathrm{sig}(V)-\mathrm{sig}(W')=\mathrm{sig}(W^\perp)$
+and the two orthocomplements are isometric; define $U=\varphi$ on $W$ and any isometry on
+$W^\perp$.
+\end{proof}
+
+\begin{theorem}[projective normal form]\label{thm:dilation}
+Let $(M_a)_{a\in A}$ be a measurement on $(H,\eta)$ and let $E$ be a space with orthonormal basis
+$\{u_0\}\cup\{u_a\}_{a\in A}$ carrying the positive-definite form. Put $K=H\otimes E$ and
+$\eta_K=\eta\otimes\mathbb{1}$. Then there is $U$ with $U^*\eta_KU=\eta_K$ and
+\begin{equation}
+  U(\psi\otimes u_0)=\sum_{a\in A}(M_a\psi)\otimes u_a\qquad\text{for all }\psi\in H,
+\end{equation}
+and the projective family $\tilde A_a:=\mathbb{1}\otimes\ket{u_a}\bra{u_a}$ satisfies
+$\sum_a\tilde A_a^*\eta_K\tilde A_a=\eta_K$ and reproduces every weight:
+$\eip{U(\psi\otimes u_0)}{\tilde A_aU(\psi\otimes u_0)}=w_a(\psi)$.
+\end{theorem}
+
+\begin{proof}
+The map $\varphi(\psi\otimes u_0):=\sum_a(M_a\psi)\otimes u_a$ is an isometry because
+\[
+  \eip{\varphi(\psi\otimes u_0)}{\varphi(\psi'\otimes u_0)}
+  =\sum_a\eip{M_a\psi}{M_a\psi'}=\psi^*\Big(\sum_aM_a^*\eta M_a\Big)\psi'=\eip{\psi}{\psi'},
+\]
+using \eqref{eq:povm}; its domain is non-degenerate because $\eta$ is invertible, so
+Lemma~\ref{lem:witt} extends it. The family $\tilde A_a$ is a coordinate projection on $E$, so
+$\tilde A_a^*\eta_K\tilde A_a=\eta\otimes\ket{u_a}\bra{u_a}$ and the sum over $\{0\}\cup A$ is
+$\eta_K$; and $\tilde A_aU(\psi\otimes u_0)=M_a\psi\otimes u_a$ gives the weight identity.
+\end{proof}
+
+Consequently the class may be defined with projective measurements only, and we do so. The
+dilation does \emph{not} turn a Krein machine into an ordinary one: the system's form stays
+indefinite and a gate still mixes the sectors. What it removes is the instrument as a source of
+indefinite structure. In particular, projectivity and a positive environment do not prevent
+negative weights; only a positive-definite \emph{system} form would.
+
+\subsection{Runs}
+
+A machine is a uniform family of circuits: on input $x$ of length $n$ it produces $N=2^{q(n)}$
+with $q$ a polynomial, the involution $\eta$, a list of $k(n)\le\mathrm{poly}(n)$ gates from a
+finite set $G$ fixed once and for all, a distinguished \emph{post-selected} outcome $a_0$ of one
+of its measurements --- possibly an earlier one --- and an accepting set $\mathrm{Acc}$ of
+outcomes of the final measurement. The two must be allowed to lie in different measurements (or
+in different coordinates of the same final outcome string, as in
+Definition~1 of \cite{aaronson}): if the accepting and the post-selected outcomes were forced to
+coincide, the two weights below would be equal or one of them zero, and the threshold rule would
+decide nothing. Every entry of every gate and
+of every measurement operator is a Gaussian rational $(a+bi)/D$ with $a,b\in\Z$,
+$1\le D\le2^{\mathrm{poly}(n)}$; the exact encoding is part of the data
+(Remark~\ref{rem:defects}, D2). The initial vector is $\ket{0\cdots0}$.
+
+Because a measurement may occur mid-circuit and its outcome may control later gates, a run is a
+tree. Both facts we need are that the tree is \emph{linear} and that its leaves carry signed
+weights; this is the reason negative intermediate weights cause no difficulty.
+
+\begin{theorem}[answer law]\label{thm:answerlaw}
+Let every measurement family of the run be projective and $\eta$-orthogonal, that is
+$M_aM_b=\delta_{ab}M_a$ and $M_a^*\eta M_b=0$ for $a\ne b$ --- which
+Theorem~\ref{thm:dilation} lets us assume without loss. For a branch $b$ of the run let $L_b$ be
+the product of its matrices in order, with every unrecorded measurement replaced by
+$\sum_aM_a$, and $P$ and $A$ the sets of branches whose post-selected, respectively accepted,
+outcome is the prescribed one. Then
+\begin{equation}
+  W_{\mathrm{post}}=\sum_{b\in P}\eip{L_b\psi_0}{L_b\psi_0},
+  \qquad
+  W_{\mathrm{acc}}=\sum_{b\in A}\eip{L_b\psi_0}{L_b\psi_0}.
+\end{equation}
+If no outcome is used to control a later gate the branches collapse to a single product and the
+two sums to the forms with $L_{\mathrm{post}}$, $L_{\mathrm{acc}}$ of the earlier display. The
+machine's answer depends on the run only through the pair $(W_{\mathrm{acc}},W_{\mathrm{post}})$,
+and it accepts iff $W_{\mathrm{post}}>0$ and $W_{\mathrm{acc}}/W_{\mathrm{post}}\ge\tfrac23$.
+\end{theorem}
+
+\begin{proof}
+Sum the leaf weights over the leaves in the post-selected (resp.\ accepted) event and use
+\eqref{eq:povm} at each unresolved measurement; the sum telescopes because the weights are
+additive over outcomes, which is \eqref{eq:povm} again. The hypothesis is what makes the
+telescoping agree with the operator expression: for a family that is not $\eta$-orthogonal the
+cross terms $M_a^*\eta M_b$, $a\ne b$, survive in $\bigl(\sum_{a\in S}M_a\bigr)^*\eta
+\bigl(\sum_{a\in S}M_a\bigr)$ and are absent from the leaf sum. They differ by more than a
+constant: with $\eta=\mathrm{diag}(1,-1)$ and $M_1=\mathrm{diag}(\tfrac35,-\tfrac45)$,
+$M_2=\mathrm{diag}(\tfrac45,\tfrac35)$ the axiom \eqref{eq:povm} holds, the leaf weights at
+$\psi=(1,0)$ are $\tfrac9{25}$ and $\tfrac{16}{25}$ summing to $1$, while the operator gives
+$\bigl(\tfrac75\bigr)^2=\tfrac{49}{25}$.
+\end{proof}
+
+No normalisation is ever performed, so no division by a possibly negative number occurs inside
+the run; the single division is the final ratio, and the definition below makes its denominator
+positive for every input.
+
+\subsection{The class}
+
+\begin{definition}[$\KBQP$]\label{def:class}
+Let $\delta:\N\to(0,1]$ be a post-selection bound. A language $L$ belongs to
+$\KBQP_\delta$ if there is a machine as above such that for every $x$:
+\begin{enumerate}\itemsep1pt
+\item[(K1)] the post-selected weight is positive and $W_{\mathrm{post}}(x)\ge\delta(|x|)$;
+\item[(K2)] the machine carries a \emph{grading}: a polynomial-time computable sector
+decomposition $V=\bigoplus_sV_s$ into $\eta$-definite subspaces, together with the sector
+containing $\psi_0$, with respect to which every gate and every measurement operator is
+block-diagonal (the \emph{strong} reading; the \emph{weak} reading drops the invariance and asks
+only that the surviving branches lie in positive sectors --- see §\ref{sec:sector});
+\item[(K3)] $x\in L\Rightarrow W_{\mathrm{acc}}/W_{\mathrm{post}}\ge\tfrac23$ and
+$x\notin L\Rightarrow W_{\mathrm{acc}}/W_{\mathrm{post}}\le\tfrac13$.
+\end{enumerate}
+We write $\KBQP:=\KBQP_{2^{-\mathrm{poly}}}$.
+\end{definition}
+
+\begin{remark}[six places where the obvious formulation fails]\label{rem:defects}
+(D1) \emph{Uniformity}: ``polynomial size, with a polynomial-time grading'' does not imply that
+the circuit is generated in polynomial time; without that clause the class is non-uniform and the
+containment would assert $\PP/\mathrm{poly}=\PP$, which is open. (D2) \emph{Exactness}: without an
+exact encoding of the gates and measurements the threshold is not a Turing-computable predicate.
+(D3) \emph{Quantifier}: ``accepted only when its probability is at least inverse polynomial''
+reads as a condition on the accepting branch, and that makes the class a promise class rather than
+a class of languages. (D4) \emph{Threshold}: the ratio test and the linear test
+$3W_{\mathrm{acc}}-2W_{\mathrm{post}}\ge0$ are inequivalent when $W_{\mathrm{post}}<0$
+(§\ref{sec:signflip}), so the ratio must be stated and (K1) proved before the product is used.
+(D5) \emph{The sector condition}: the phrase names at least three inequivalent conditions, one of
+which makes the machine an ordinary quantum computer (§\ref{sec:sector}). (D6) \emph{The
+measurement axiom}: it is not hereditary under composing with gates in the naive sense, and
+Theorem~\ref{thm:dilation} is what makes it so. The definition above is the repaired version; each
+repair is used somewhere in what follows, and the appendix's ledger says where each is used.
+\end{remark}
+
+\subsection{Negative weights are forced}
+
+Before any computation, one structural fact: indefiniteness cannot be hidden inside the
+instrument.
+
+\begin{proposition}\label{prop:forced}
+For every measurement $(M_a)$ and every $\psi$, $\sum_aw_a(\psi)=\eip{\psi}{\psi}$. Hence on a
+state of $\eta$-norm $+1$ the weights sum to $1$, and on one of $\eta$-norm $-1$ they sum to
+$-1$, so some weight is negative. Moreover no measurement family has $M_a^*\eta M_a$ positive
+semidefinite for all $a$ unless $\eta$ is.
+\end{proposition}
+
+\begin{proof}
+The first sentence is \eqref{eq:sumrule}; the second follows since a sum of non-negative terms
+cannot be negative; the third because $\eta=\sum_aM_a^*\eta M_a$ would then be positive
+semidefinite.
+\end{proof}
+
+So a negative outcome weight is not an artefact of a badly chosen family; it is what the
+indefinite form does. This is why §\ref{sec:sector} has to distinguish readings of the sector
+condition at all.
+
+% ---------------------------------------------------------------- upper bound
+\section{The upper bound: $\KBQP\subseteq\PP$}\label{sec:upper}
+
+\subsection{The GapP normal form}
+
+Recall that $\GapP$ is the class of differences of two $\#\P$ functions, equivalently of
+integer-valued functions $f$ for which a polynomial-time relation with polynomially long
+witnesses has $f(x)=\#A(x)-\#B(x)$; and that
+\begin{equation}\label{eq:pp}
+  \PP=\{L:\ \exists f\in\GapP\ \forall x\ (x\in L\iff f(x)\ge0)\}.
+\end{equation}
+The second characterisation is elementary: a $\PP$ machine with $m$ coin flips has
+$f=2\#\mathrm{acc}-2^m\in\GapP$ and $f\ge0$ iff acceptance probability is at least $\tfrac12$;
+conversely a $\GapP$ function $f$ is decided by the machine that flips a coin and guesses a
+witness for $A$ or for $B$, whose acceptance probability is
+$\tfrac12+f/2^{m+1}$.
+
+\begin{lemma}[sums over exponentially many terms]\label{lem:gapsum}
+Let $S_x$ be a set of strings of polynomial length, decidable in polynomial time from $x$, and
+let $g(x,s)\in\Z$ be computable in polynomial time with $|g(x,s)|\le2^{\mathrm{poly}(|x|)}$.
+Then $x\mapsto\sum_{s\in S_x}g(x,s)$ lies in $\GapP$.
+\end{lemma}
+
+\begin{proof}
+For $g\ge0$ the machine guesses $s$ and a counter $u$ of polynomial length and accepts iff
+$u<g(x,s)$; the number of accepting witnesses is exactly $\sum_sg(x,s)$. Do the same for $g<0$
+and subtract.
+\end{proof}
+
+\begin{theorem}[GapP normal form]\label{thm:gapp}
+Let $M$ be a machine and $x$ an input. Write $L$ for the product of the $m\le\mathrm{poly}(n)$
+matrices of the run counted with multiplicity, each entry of each of the form $(a+bi)/D_t$ with
+$D_t\le2^{\mathrm{poly}(n)}$, and put $D=\prod_tD_t$. Then
+\begin{equation}
+  W(L,\psi_0,\eta)\,D^{2m}\ \in\ \Z
+  \qquad\text{and}\qquad
+  x\mapsto W(L,\psi_0,\eta)\,D^{2m}\in\GapP,
+\end{equation}
+where $W(L,\psi_0,\eta)=\eip{L\psi_0}{L\psi_0}$; and the same holds for any fixed integer
+combination of such functions.
+\end{theorem}
+
+\begin{proof}
+Each entry of $L\psi_0$ is $D^{-m}\sum_{p\in P_i}W_p$ over the paths $p$ through non-zero
+entries, with $W_p$ a product of Gaussian integers. Then
+\[
+  W\,D^{2m}=\sum_{i,j}\ \sum_{p\in P_i}\ \sum_{q\in P_j}\overline{W_p}\,\eta_{ij}\,W_q ,
+\]
+an integer. The index set is a set of tuples of basis indices and paths, of polynomial
+description length and polynomial-time decidable; each summand is a polynomial-time computable
+integer bounded by $2^{\mathrm{poly}(n)}$; Lemma~\ref{lem:gapsum} applies.
+\end{proof}
+
+\begin{corollary}\label{cor:upper}
+$\KBQP\subseteq\PP$.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:gapp} to $W_{\mathrm{post}}$ and to $W_{\mathrm{acc}}$; both come from
+the same run, so they share $m$ and $D$ already and no padding is needed (padding with identities
+would leave $D$ alone while raising $m$, and so would change the normalised integer). Then
+$F:=3\,W_{\mathrm{acc}}D^{2m}-2\,W_{\mathrm{post}}D^{2m}\in\GapP$, and since $D^{2m}>0$ and
+$W_{\mathrm{post}}>0$ by (K1),
+\[
+  \frac{W_{\mathrm{acc}}}{W_{\mathrm{post}}}\ge\tfrac23
+  \iff 3W_{\mathrm{acc}}-2W_{\mathrm{post}}\ge0
+  \iff F(x)\ge0 .
+\]
+By \eqref{eq:pp}, $L\in\PP$.
+\end{proof}
+
+Nothing in this proof uses the grading, the sector condition, or the sign of any intermediate
+weight; §\ref{sec:grading} exploits that.
+
+\subsection{The sign-flip trap}\label{sec:signflip}
+
+The step that a careless proof skips is the multiplication by $W_{\mathrm{post}}$, and it is
+genuinely wrong when $W_{\mathrm{post}}<0$. Take $\eta=\mathrm{diag}(1,-1)$, the state
+$\psi=(\sqrt2,1)^{\mathsf T}$ (of $\eta$-norm $2-1=1$), and the measurement
+$\{P,\mathbb{1}-P\}$ with $P=\ket1\bra1$. The axiom \eqref{eq:povm} holds:
+$P^*\eta P+(\mathbb{1}-P)^*\eta(\mathbb{1}-P)=\mathrm{diag}(1,-1)=\eta$. The weights are
+\[
+  w(P)=-1,\qquad w(\mathbb{1}-P)=2,\qquad w(P)+w(\mathbb{1}-P)=1 .
+\]
+The machine that prepares $\psi$, post-selects on $P$ and accepts on $P$ has
+$W_{\mathrm{post}}=W_{\mathrm{acc}}=-1$, so the ratio is $1\ge\tfrac23$ and the machine
+\emph{accepts}, while $3W_{\mathrm{acc}}-2W_{\mathrm{post}}=-1<0$ and the linear test says
+\emph{reject}. Positivity of the post-selected weight is therefore load-bearing, and (K1) is
+where the class gets it.
+
+Two things must be separated here, because it is easy to conflate them. What (K1) buys is the
+equivalence of the two \emph{formulations} of the rule: without it the ratio test and the linear
+test disagree on the machine above, so a paper that states one and proves the other is simply
+wrong. What (K1) is \emph{not} needed for is the containment in $\PP$. Dropping it leaves a
+Boolean combination of two sign tests, and $\PP$ is closed under complement, union and
+intersection \cite{brs}, so the class is unchanged. Nor does an equality rule escape: for an
+integer $h$ one has $-h^2\ge0$ if and only if $h=0$, and $-h^2\in\GapP$ whenever $h$ is, so
+every zero test is a sign test. We draw the consequence in §\ref{sec:open}.
+
+\subsection{A second proof, straight to post-selected circuits}\label{sec:direct}
+
+The containment can also be routed through a post-selected ordinary circuit rather than through
+the counting characterisation, and it is worth recording because it exhibits the reduction
+without quoting \eqref{eq:main}'s right-hand equality.
+
+\begin{theorem}\label{thm:direct}
+$\KBQP\subseteq\PostBQP$.
+\end{theorem}
+
+\begin{proof}[Sketch]
+By Theorem~\ref{thm:gapp} the two weights are, after clearing denominators, differences of two
+counting functions $A$ and $B$ over polynomially long witnesses, and the decision is
+$A\gtrless B$ with a promise $A\ne B$ supplied by (K1) and (K3). A comparison of two such counts
+is decided by an ordinary post-selected circuit: build the predicate
+$F(0,y)=f(y)$, $F(1,z)=1-g(z)$, whose count is $s=A+2^k-B$, and run Aaronson's construction
+\cite{aaronson} for ``is $s\ge2^{k}$''. Its two post-selections succeed with probability at
+least $1/4$ and $2^{-O(k)}$ respectively, and $O(\log k)$ repetitions per value of the tuning
+parameter reduce the error to $2^{-\Omega(k)}$. The total post-selection probability is
+$2^{-O(k^2\log k)}$.
+\end{proof}
+
+We do not pretend that this simulates the machine's gates one by one; \S\ref{sec:shortcuts}
+shows that no such gate-by-gate isometric simulation exists. The reduction is through the counts,
+which encode the branch sums exactly.
+
+% ---------------------------------------------------------------- lower bound
+\section{The lower bound: $\PostBQP\subseteq\KBQP$}\label{sec:lower}
+
+Both constructions below reproduce the post-selection weight \emph{exactly}, not up to a factor,
+so they transfer every convention on $\delta$ verbatim.
+
+\begin{theorem}[one unused Krein mode]\label{thm:onemode}
+Let $C$ be an ordinary post-selected circuit family on $n'$ qubits with post-selection
+probability $p(x)\ge\delta$. Then there is a Krein machine with the same $p(x)$, the same
+conditional acceptance, a fixed finite gate set and a constant grading.
+\end{theorem}
+
+\begin{proof}
+Take $V=(\C^2)^{\otimes n'}\otimes\C^2$ with $\eta=\mathbb{1}\otimes\mathrm{diag}(1,-1)$,
+initial vector $\psi_0=\ket{0^{n'}}\ket{0}$, and gates $g\otimes\mathbb{1}$ for $g$ in the
+ordinary gate set; each is $\eta$-unitary because $(g\otimes\mathbb{1})^*\eta(g\otimes\mathbb{1})
+=\mathrm{diag}(g^*g,-\mathbb{1})=\eta$. Measure in the computational basis; the weights on
+states of the form $\phi\otimes\ket0$ are the ordinary Born weights
+$|\phi_z|^2\ge0$. Hence $W_{\mathrm{post}}=p(x)$, $W_{\mathrm{acc}}=p(x)\cdot\Pr[\text{accept}]$,
+and the sector decomposition $V_+\oplus V_-$ with every branch assigned to $V_+$ is correct and
+constant. Take $G$ to be any finite universal set.
+\end{proof}
+
+The price is one dimension and one negative eigenvalue; no amplitude changes.
+
+\begin{theorem}[even-parity encoding, constant grading]\label{thm:parity}
+The same conclusion holds with the logical subspace inside the positive sector: encode logical
+qubit $j$ in registers $(2j-1,2j)$ as $\ket0_L=\ket{00}$, $\ket1_L=\ket{11}$, so that the
+logical space lies in the even-parity subspace $V_+$, and lift each ordinary $k$-qubit gate to
+the operator acting as that gate on the logical subspace and as the identity on its
+orthocomplement.
+\end{theorem}
+
+\begin{proof}
+A lift is block diagonal with respect to even and odd parity, with ordinary unitaries in both
+blocks, hence $\eta$-unitary. The measurement family
+$\{P_0^{(j)},P_1^{(j)},J^{(j)},P_-\}$, where the first two are the logical coordinate
+projections, $J^{(j)}$ is the junk projection onto the rest of $V_+$ and $P_-$ is the projection
+onto $V_-$, satisfies \eqref{eq:povm} because $P_0+P_1+J-P_-=P_+-P_-=\eta$. On states in $V_+$
+the junk and ghost weights are $0$ and the logical ones are the ordinary probabilities, so all
+weights agree with the ordinary circuit; the sector decomposition $V_+\oplus V_-$ is constant.
+\end{proof}
+
+This is the form we recommend for the paper's definition: a unitary circuit, one final
+projective measurement, post-selection, and a sector decomposition written down once.
+
+% ---------------------------------------------------------------- equality
+\section{The equality}\label{sec:equal}
+
+\begin{theorem}\label{thm:equal}
+$\KBQP=\PostBQP=\PP$, the first under the definition of
+Definition~\ref{def:class} with $\delta=2^{-\mathrm{poly}}$, the second by
+\cite[Theorem~4]{aaronson}.
+\end{theorem}
+
+\begin{proof}
+Corollary~\ref{cor:upper}, Theorem~\ref{thm:onemode} (or Theorem~\ref{thm:parity}), and
+Aaronson's equality $\PostBQP=\PP$.
+\end{proof}
+
+\begin{remark}[three proofs, one statement]
+The containments have two proofs each: Corollary~\ref{cor:upper} and Theorem~\ref{thm:direct} for
+the upper, Theorems~\ref{thm:onemode} and \ref{thm:parity} for the lower. They are logically
+independent --- the first upper proof never constructs a circuit, the second never uses
+\eqref{eq:pp}; the first lower proof adds a dimension, the second hides the logical qubits in the
+positive sector. We regard the redundancy as the main reason to believe
+Theorem~\ref{thm:equal}, and we know of no place where the four arguments share a step that could
+fail.
+\end{remark}
+
+\begin{remark}[what the equality does and does not say]
+It says that an indefinite metric adds nothing to the \emph{class of decidable languages} beyond
+post-selection. It does not say that a Krein machine is simulable by an ordinary quantum circuit
+of comparable size --- \S\ref{sec:shortcuts} shows the opposite --- and it does not say that a
+Krein machine is a physical device. What it says is that the signs are absorbed by counting.
+\end{remark}
+
+% ---------------------------------------------------------------- sector dichotomy
+\section{The acceptance rule: what an equality gives}\label{sec:equality}
+
+The main theorem rests on one step: when $W_{\mathrm{post}}>0$, the threshold
+$W_{\mathrm{acc}}/W_{\mathrm{post}}\ge\tfrac23$ is equivalent to a single $\GapP$ sign test,
+$3W_{\mathrm{acc}}-2W_{\mathrm{post}}\ge0$, and $\PP$ is the class of non-negative $\GapP$
+functions. It is worth asking what happens if the rule is not a threshold at all, and the answer
+is complete: an \emph{equality} rule decides exactly $C_=P$, which is inside $\PP$.
+
+\begin{definition}\label{def:equalityclass}
+Let the machines be those of Definition~\ref{def:class} with clause (K3) replaced by
+\begin{equation}
+  x\in L\iff W_{\mathrm{acc}}(x)=W_{\mathrm{post}}(x),
+\end{equation}
+and with no positivity requirement (K1) and no promise. Denote the class of languages so decided
+by $E$, and put
+\begin{equation}
+  C_=P:=\{L:\ \exists h\in\GapP\ \forall x\ (x\in L\iff h(x)=0)\}.
+\end{equation}
+\end{definition}
+
+\begin{theorem}\label{thm:equalityupper}
+$E\subseteq C_=P$.
+\end{theorem}
+
+\begin{proof}
+Fix a machine and an input. By Theorem~\ref{thm:gapp} applied to the two branch products of the
+same run --- which share $m$ and $D$ --- there are $F_{\mathrm{acc}},F_{\mathrm{post}}\in\GapP$
+with $W_{\mathrm{acc}}=F_{\mathrm{acc}}/D^{2m}$ and $W_{\mathrm{post}}=F_{\mathrm{post}}/D^{2m}$.
+Since $D^{2m}>0$, equality of the weights is equality of the integers, so
+$L=\{x:(F_{\mathrm{acc}}-F_{\mathrm{post}})(x)=0\}\in C_=P$. The proof uses uniformity,
+polynomial size and the exact encoding, and neither (K1), nor (K2), nor (K3), nor any
+assumption on signs.
+\end{proof}
+
+The converse is a construction. It is the one place in the paper where a GapP function is
+\emph{produced} by a machine rather than extracted from one.
+
+\begin{theorem}\label{thm:equalitylower}
+$C_=P\subseteq E$. More precisely, for every $F\in\GapP$ there is a machine of the definition with
+a constant correct grading, a fixed finite gate set, and
+\begin{equation}\label{eq:equalityweights}
+  W_{\mathrm{post}}=\tfrac9{25},
+  \qquad
+  W_{\mathrm{acc}}=\tfrac9{25}\bigl(1-2^{-4p}F(x)^2\bigr)
+\end{equation}
+on every input $x$, where $p=p(|x|)$ is the length of the witness of $F$.
+\end{theorem}
+
+\begin{proof}
+Write $F(x)=\#A(x)-\#B(x)$ with $A,B$ decided by a polynomial-time predicate on
+$y\in\{0,1\}^{2p}$, padded so both witness sets have the same length. On the $2p$ witness qubits
+use
+\begin{equation}
+  H=\tfrac12\begin{pmatrix}1&1&1&1\\1&-1&1&-1\\1&1&-1&-1\\1&-1&-1&1\end{pmatrix},
+\end{equation}
+which is symmetric and orthogonal and equals $H_2\otimes H_2$ with
+$H_2=2^{-1/2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$. Hence every entry of $H^{\otimes p}$ is
+$\pm2^{-p}$ and $(H^{\otimes p})_{0y}=(H^{\otimes p})_{y0}=\varepsilon_y2^{-p}$ with
+$\varepsilon_y=\pm1$ and $\varepsilon_y^2=1$. Let $D_\varphi$ be diagonal with
+$\varphi(y)=+1$ on $A$, $-1$ on $B$ and $+1$ elsewhere, let an ancilla record whether
+$y\in A\cup B$, and put
+\begin{equation}
+  \chi=H^{\otimes p}D_\varphi H^{\otimes p}\ket{0\cdots0}.
+\end{equation}
+The double sum over $y$ then collapses, because the two $\varepsilon_y$ cancel:
+\begin{equation}\label{eq:equalityamplitude}
+  \bra{0\cdots0,1}\chi\rangle
+  =\sum_{y\in A\cup B}\varepsilon_y\varphi(y)\varepsilon_y2^{-2p}
+  =2^{-2p}\bigl(\#A-\#B\bigr)=2^{-2p}F(x).
+\end{equation}
+The machine now starts in $\ket0$, applies $S=\tfrac15\begin{pmatrix}3&-4\\4&3\end{pmatrix}$ to a
+\emph{flag} qubit, giving $(3/5,4/5)$; applies the circuit of $\chi$ to the witness and ancilla
+registers \emph{controlled} on the flag reading $0$; post-selects on the flag being $0$ and on the
+inert Krein mode being $0$; and accepts every outcome of the witness and ancilla registers except
+the single coordinate $(0\cdots0,1)$. Then $W_{\mathrm{post}}=\tfrac9{25}\|\chi\|^2=\tfrac9{25}$,
+and by \eqref{eq:equalityamplitude}
+$W_{\mathrm{acc}}=\tfrac9{25}\bigl(1-2^{-4p}F(x)^2\bigr)$, which is \eqref{eq:equalityweights}.
+Every weight is a sum of squares of rational amplitudes, so all weights are non-negative and the
+constant sector decomposition (mode $0$, mode $1$) is a correct grading in the strong reading; the
+gate set is finite and fixed and the circuit is uniform of polynomial size.
+\end{proof}
+
+\begin{corollary}\label{cor:equalityclass}
+$E=C_=P$. Moreover $C_=P\subseteq\PP$: for $h\in\GapP$ one has $\{h=0\}=\{-h^2\ge0\}$ and
+$-h^2\in\GapP$. Hence $E\subseteq\PP$, and $E=\PP$ if and only if $\PP=C_=P$.
+\end{corollary}
+
+So the equality rule is never stronger than the threshold, and it is strictly weaker exactly when
+$\PP\subsetneq C_=P$ --- a question about exact counting, open, and failing relative to some
+oracle. Nothing about Krein spaces decides it.
+
+\begin{remark}[the two rules are different predicates on one machine]\label{rem:rulesdiffer}
+The identification above is a statement about \emph{machines}: no rewriting of the acceptance rule
+on a fixed machine identifies the two classes. Take $\eta=\mathrm{diag}(1,1,-1)$, the state
+$\ket{e_1}$, post-selection on $\ket{e_1}\bra{e_1}$ and acceptance on $\ket{v}\bra{v}$ with
+$v=(12/13,5/13,0)$, both families completed by the projection onto the negative direction. The
+weights are $W_{\mathrm{post}}=1$ and $W_{\mathrm{acc}}=144/169$, all in $[0,1]$, with (K1) at
+$\delta=1$ and the strong grading; the threshold rule accepts both inputs of a two-input family and
+the equality rule accepts neither. The same is true at dimension 2 without the grading.
+\end{remark}
+
+\begin{remark}[a gap promise does not change the class]\label{rem:equalitypromise}
+Under the weak reading of the sector condition, requiring $|W_{\mathrm{acc}}-W_{\mathrm{post}}|\ge
+1/\mathrm{poly}$ whenever the two differ does not shrink $E$: the controlled boosts of
+Theorem~\ref{thm:boost} multiply both weights by $c_k^2\ge 9^k/4$, hence multiply the difference by
+the same factor while leaving the comparison unchanged, so $O(p)$ boosts restore the promise. Under
+the strong reading the promise does restrict the machines, and the exact promised class is open.
+\end{remark}
+
+\begin{remark}[three constructions]\label{rem:threeconstructions}
+The inclusion $C_=P\subseteq E$ has been proved three times independently, in three different
+gadgets: the even-parity encoding of Theorem~\ref{thm:parity} adapted to a marking ancilla, a
+$2^{2k}$-dimensional witness register with a rational Hadamard, and the construction above. They
+share no step, and each was checked in exact arithmetic on finite instances. We regard that
+redundancy as the reason to believe the identification, in the same way as for
+Theorem~\ref{thm:equal}.
+\end{remark}
+
+\section{The sector dichotomy}\label{sec:sector}
+
+Definition~\ref{def:class}(K2) offers two readings of ``sector condition''. Read \emph{strongly},
+every branch of the machine --- including those a post-selection discards --- must lie in a
+positive-definite sector, and every gate and measurement operator must preserve the
+decomposition. Read \emph{weakly}, only the surviving branches must, and nothing is required of
+the decomposition beyond being a decomposition. The two readings are not bookkeeping: they give
+different classes, and the difference is exactly the post-selection convention.
+
+\subsection{The strong reading makes the metric inert}
+
+\begin{proposition}\label{prop:strong}
+A strongly graded machine never leaves the positive sector $V_{s_0}$ containing $\psi_0$.
+Consequently every weight is non-negative, every weight equals an ordinary Born probability on
+$V_{s_0}$, and the machine is an ordinary post-selected quantum computer on that subspace.
+\end{proposition}
+
+\begin{proof}
+By (K2) every gate and every measurement operator is block diagonal with respect to the
+decomposition, and $\psi_0\in V_{s_0}$ with $V_{s_0}$ positive definite. Induction on the
+instructions keeps every branch vector in $V_{s_0}$, where $\eta$ is positive definite, so
+$w_a=\|M_a\psi\|_\eta^2=\|M_a\psi\|^2\ge0$ and the normalised branch states are ordinary
+states. The post-selected conditional law is therefore the law of an ordinary circuit.
+\end{proof}
+
+So under the strong reading the indefinite metric contributes nothing at all: the machine is a
+quantum computer, and the class is $\PostBQP$ by §\ref{sec:lower} and
+Corollary~\ref{cor:upper}.
+
+\subsection{The weak reading admits an amplification}
+
+The weak reading is the interesting one, because the part of the metric that the strong reading
+forbids is exactly what can be used.
+
+\begin{theorem}[boosts buy back the post-selection]\label{thm:boost}
+Let $B=\tfrac13\begin{pmatrix}5&4\\4&5\end{pmatrix}$, which is $\eta$-unitary for
+$\eta=\mathrm{diag}(1,-1)$ and has eigenvalues $3$ and $\tfrac13$. Let a post-selected ordinary
+circuit on $n'$ qubits have post-selection probability $p\ge2^{-q(n)}$ and conditional
+acceptance $\alpha$. Then the Krein machine obtained by tensoring on one Krein mode and applying
+$k=\lceil(q(n)+2)/3\rceil$ \emph{controlled} boosts, controlled on the post-selection qubit, has
+\begin{equation}
+  W_{\mathrm{post}}\ \ge\ c_k^2\,p\ \ge\ 1,
+  \qquad
+  \frac{W_{\mathrm{acc}}}{W_{\mathrm{post}}}\ =\ \alpha,
+\end{equation}
+where $c_k=\tfrac12(3^k+3^{-k})$, and it is admissible in the weak reading.
+\end{theorem}
+
+\begin{proof}
+Write $B^k=\begin{pmatrix}c_k&s_k\\s_k&c_k\end{pmatrix}$ with $c_k\pm s_k=3^{\pm k}$, so
+$c_k\ge3^k/2$ and $c_k^2\ge9^k/4$. On the branch where the post-selection qubit reads $1$ the
+Krein mode is in $c_k\ket0+s_k\ket1$; on the branch where it reads $0$ it is in $\ket0$. The
+post-selected weight is therefore $c_k^2p$, and the joint accepted weight is
+$c_k^2p\,\alpha$, so the ratio is $\alpha$ unchanged. With $k=\lceil(q+2)/3\rceil$,
+\[
+  c_k^2\,2^{-q}\ \ge\ 9^k\,2^{-q-2}\ \ge\ 2^{\frac23(q+2)\log_23-q-2}\ \ge\ 1,
+\]
+the exponent being $\approx0.057(q+2)\ge0$. The surviving branches are those with the
+post-selection qubit $1$ and Krein mode $0$, whose weight is $c_k^2p|\phi_z|^2\ge0$; the branch
+with Krein mode $1$ has weight $-s_k^2p|\phi_z|^2<0$ and is discarded. So the weak condition holds
+and the strong one fails.
+\end{proof}
+
+\begin{corollary}\label{cor:weakpoly}
+For every polynomial $p$, $\KBQP^{\mathrm{weak}}_{1/p}\supseteq\PP$ unconditionally. With
+Corollary~\ref{cor:upper}, which uses no sector condition at all,
+$\KBQP^{\mathrm{weak}}_{1/p}=\PP$.
+\end{corollary}
+
+\begin{corollary}\label{cor:strongpoly}
+$\KBQP^{\mathrm{strong}}_{1/p}=\PP$ if and only if every language in $\PP$ has post-selected
+ordinary circuits with post-selection probability at least $1/\mathrm{poly}$. The latter is open.
+\end{corollary}
+
+\begin{proof}
+Strongly graded machines are ordinary (Proposition~\ref{prop:strong}) and have $W_{\mathrm{post}}$
+equal to the ordinary post-selection probability, so $\KBQP^{\mathrm{strong}}_{1/p}\supseteq\PP$
+is exactly the displayed statement. The reverse inclusion is Corollary~\ref{cor:upper}.
+\end{proof}
+
+So the sector convention, which looks like a matter of taste, decides whether
+Theorem~\ref{thm:equal} is unconditional or conditional once the post-selection bound is
+inverse-polynomial. This is the paper's main structural finding and we recommend that any
+statement of the class fix the reading explicitly.
+
+\begin{remark}[why the classical convention hides this]
+For a \emph{fixed finite exactly encoded} gate set, a non-zero weight is automatically at least
+$2^{-\mathrm{poly}}$: entries are Gaussian rationals with denominators $D$, so a non-zero
+amplitude has squared modulus at least $D^{-2k}$. Hence Aaronson's ``non-zero'' and
+``$2^{-\mathrm{poly}}$'' are the same requirement \cite{aaronson}, and the difference between the
+conventions is invisible at the classical statement of $\PostBQP$. It reappears the moment one
+composes machines, which is why Corollary~\ref{cor:strongpoly} is the honest form of the open
+question.
+\end{remark}
+
+% ---------------------------------------------------------------- grading
+\section{The grading: redundant for languages, essential for machines}\label{sec:grading}
+
+\begin{theorem}\label{thm:gradingredundant}
+Deleting (K2) from Definition~\ref{def:class} does not change the class of languages.
+\end{theorem}
+
+\begin{proof}
+Corollary~\ref{cor:upper} never inspects a grading, a sector decomposition or a sector
+condition; and the machines of Theorems~\ref{thm:onemode} and~\ref{thm:parity} carry a constant
+grading. Hence the class is the same with and without the clause.
+\end{proof}
+
+So the grading costs nothing on either side. It is nevertheless not decoration.
+
+\begin{proposition}[a machine no grading can rescue]\label{prop:badmachine}
+Let $\eta=\mathrm{diag}(1,-1)$, let $B=\tfrac13\begin{pmatrix}5&4\\4&5\end{pmatrix}$ and let the
+machine apply $B$ to $\ket0$ and then measure in the computational basis. It satisfies every
+structural clause of the definition, all its numbers are exactly computable in polynomial time,
+its correct sector decomposition is available in constant time, and no sector decomposition
+satisfies the sector condition for it.
+\end{proposition}
+
+\begin{proof}
+$B\ket0=(5/3,4/3)$, of $\eta$-norm $25/9-16/9=1$. The two weights are $w_0=25/9$ and
+$w_1=-16/9$, summing to $1$ as Proposition~\ref{prop:forced} requires. Since both outcomes belong
+to the performed measurement, no reading of the sector condition can discard the second. A branch
+vector of negative $\eta$-norm lies in a negative-definite sector, so its sign index is $-1$ and
+the sector condition fails for every decomposition.
+\end{proof}
+
+The failure is arithmetic, not computational: replacing ``polynomial time'' by any class of
+functions does not help, because the obstruction is the sign of a number. This is the precise
+sense in which the grading is a clause about the \emph{physical reading} of a run and not about
+its computational power.
+
+\begin{remark}\label{rem:nocontinue}
+A vector of negative $\eta$-norm has no scalar multiple of $\eta$-norm $+1$, so a branch of
+negative weight has no continuation inside the state space. This is often offered as a derivation
+of the sector condition. It is weaker than it looks: it forbids \emph{continuing} such a branch,
+not \emph{producing} it, and Theorem~\ref{thm:boost} produces one deliberately and discards it.
+The distinction is exactly the strong/weak fork of §\ref{sec:sector}.
+\end{remark}
+
+% ---------------------------------------------------------------- closure
+\section{Composition and oracles}\label{sec:closure}
+
+The class is stable under the operations one expects, with one exception and one loss: the gap is
+a promise, so a Boolean combination can destroy it, and the post-selection weight is a resource,
+so a sequential composition spends some. Table~\ref{tab:closure} collects the statements; the
+three that need comment follow it.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{2.95cm}p{8.15cm}p{2.95cm}@{}}
+\toprule
+operation & effect on the data of the class & post-selection \\
+\midrule
+parallel, AND & gap $[a_1a_2,\,b_1b_2]$; grading $\gamma_1\otimes\gamma_2$ & $\delta_1\delta_2$ \\
+parallel, OR & gap $[1-(1-a_1)(1-a_2),\,1-(1-b_1)(1-b_2)]$ & $\delta_1\delta_2$ \\
+parallel, XOR & no gap: acceptance exactly $\tfrac49$ on both branches & --- \\
+post-processing & accepting set replaced, all else unchanged & unchanged \\
+sequential & gap $[a_2/(1+L),\,b_2]$, $L=\varepsilon_1/((1-\varepsilon_1)\delta_2)$ &
+$\delta_1\delta_2(1-\varepsilon_1)$ \\
+fixed oracle & $\KBQP^{C}=\PP^{C}$ & free \\
+truth-table oracle & $\KBQP^{C}_{tt}=\PP$ for $C\in\PP$ & free \\
+adaptive oracle & closed if and only if $\PP^{\PP}=\PP$ & open \\
+\bottomrule
+\end{tabular}
+\caption{Composition and oracle closure of $\KBQP$. The last column is the effect on the
+post-selection bound; the sequential row's $\delta^{O(\log n)}$ is the value after the amplification
+described in the text. The gradings transfer as the tensor product (parallel) and as the branchwise product
+(sequential).}\label{tab:closure}
+\end{table}
+
+\emph{XOR does not preserve a gap.} For $\oplus$ the acceptance probability is
+$\alpha_1(1-\alpha_2)+(1-\alpha_1)\alpha_2$, which equals $\tfrac49$ both at
+$\alpha_1=\alpha_2=\tfrac23$ and at $\alpha_1=\alpha_2=\tfrac13$. A Boolean combination of
+machines is therefore not automatically a machine: the factors must be amplified first, at the
+price of a polynomial number of copies. Nothing depends on the Krein structure here; it is a
+property of gap-defined classes.
+
+\emph{Sequential composition costs post-selection.} With $\varepsilon_1$ the error of the message
+and $\delta_2$ the second machine's bound, the dilution of the post-selected ensemble by the
+erroneous branches gives the factor $1/(1+L)$, and the upper bound $b_2$ is lossless --- the two
+sides are not symmetric. Repairing the message with $k_1=\lceil18\ln(3m/\delta_2)\rceil$ copies
+and the composite with $k_2=403$ copies restores $(2/3,1/3)$ at post-selection probability
+$[\tfrac12\delta_2\delta_1^{k_1}]^{403}=\delta^{O(\log n)}$. This is the loss that makes the
+sector conventions of §\ref{sec:sector} distinguishable: if the bound is only required to be
+inverse polynomial, a composite may fail to satisfy it.
+
+\emph{Oracles.} The controlled permutation $\ket{q,b,z}\mapsto\ket{q,b\oplus C(q),z}$ is
+$\eta$-unitary whenever it preserves the sign pattern, and the proofs of
+§\ref{sec:upper}--\ref{sec:lower} relativise: the index set of Lemma~\ref{lem:gapsum} becomes
+decidable with the oracle and the path sums become $\GapP^C$.
+
+\begin{proposition}[oracles]\label{prop:oracle}
+For every language oracle $C$, $\KBQP^{C}=\PP^{C}$. A fixed or truth-table oracle from the class
+is therefore free, while \emph{adaptive} oracle closure holds if and only if $\PP^{\PP}=\PP$.
+\end{proposition}
+
+The non-adaptive case is the closure of $\PP$ under truth-table reductions \cite{fr}; the
+adaptive case would need $\PP^{\PP}=\PP$, and by Toda's theorem $\mathrm{PH}\subseteq\PP^{\PP}$
+\cite{toda} that would put the whole polynomial hierarchy inside $\PP$.
+
+% ---------------------------------------------------------------- shortcuts
+\section{Two shortcuts that fail}\label{sec:shortcuts}
+
+Both failures are the reason the paper's proofs look the way they do, and both are cheap to
+state.
+
+\subsection{The metric cannot be gauged away}
+
+A tempting proof of the upper bound runs: choose a positive-definite form invariant under the
+gates, or conjugate by $|\eta|^{1/2}$, or change basis so that $\eta=\mathbb{1}$; then the
+machine is an ordinary circuit. This is false.
+
+\begin{theorem}\label{thm:nosimilar}
+Let $\eta=\mathrm{diag}(1,-1)$ and $B=\tfrac14\begin{pmatrix}5&3\\3&5\end{pmatrix}$. Then
+$B^*\eta B=\eta$, $B^*B\ne\mathbb{1}$, and there is no invertible $S$ and no unitary $V$ with
+$SBS^{-1}=V$. In particular no positive-definite $W$ satisfies $B^*WB=W$.
+\end{theorem}
+
+\begin{proof}
+The first two are direct computations. For the third, $B$ has eigenvalues $2$ and $\tfrac12$, and
+similarity preserves eigenvalues while a unitary has all eigenvalues of modulus $1$. For the last
+part, if $W>0$ and $B^*WB=W$ then $W^{1/2}BW^{-1/2}$ is unitary and similar to $B$.
+\end{proof}
+
+The error in the derivation usually offered is that $(D^{1/2})^*=D^{-1/2}\ne D^{1/2}$ for
+indefinite $D$, so the two factors cancel to $W^*W$ rather than to $W^*DW$. The statement is
+machine-checked \cite{lean}. So there is no isometric embedding of a Krein machine into an
+ordinary one, and the upper bound must be proved at the level of amplitudes, as in
+§\ref{sec:upper}.
+
+\subsection{The signed weights, and what the sampling model costs}\label{sec:onenorm}
+
+The second tempting proof runs through quasiprobability sampling: write each weight as a sign
+times a probability, estimate by sampling, and pay the $1$-norm of the signed vector
+\cite{pwb,mari,veitch}. For a sign that is diagonal in the sampling basis and multiplies a
+probability the $1$-norm is $1$, which is why the phrase ``the Krein sign is free'' is sometimes
+heard. It is false for a machine.
+
+\begin{theorem}\label{thm:onenorm}
+Let $B$ be the boost of Theorem~\ref{thm:nosimilar} and let
+$B^m=\begin{pmatrix}c_m&s_m\\s_m&c_m\end{pmatrix}$. Then $B^m\ket0=(c_m,s_m)$, the signed weights
+are $(c_m^2,-s_m^2)$ with $c_m^2-s_m^2=1$, and their $1$-norm is
+$c_m^2+s_m^2=\tfrac12(4^m+4^{-m})\sim4^m$. It is $1$ exactly for machines whose gates are
+ordinary unitaries.
+\end{theorem}
+
+\begin{proof}
+$c_m\pm s_m=2^{\pm m}$ gives the formulas; the $1$-norm of $(w_a)=(s_a|(B^m\psi)_a|^2)$ is
+$\sum_a|(B^m\psi)_a|^2=\|B^m\psi\|^2$.
+\end{proof}
+
+That number is not the cost of the sampling route, and the difference is not cosmetic. What a
+sampling simulation must estimate is the post-selected \emph{ratio}, and the quantity that governs
+its cost is the \emph{conditional} negativity of the accepting set,
+\begin{equation}\label{eq:kappa}
+  \kappa(M):=\frac{1}{W_{\mathrm{post}}}\sum_{a\in\mathrm{Acc}}|w_a| .
+\end{equation}
+The plug-in estimator of \cite{pwb} draws $s$ samples from a sampler $p$ on the latent space and
+averages $\varphi W/p$; for \emph{every} $p$, Cauchy--Schwarz gives a variance at least
+$(\mathcal M^2-\tau^2)/s$ with $\mathcal M=\sum_\lambda|\varphi W|$, whence
+\begin{equation}
+  s\ \ge\ \frac{2-\delta}{\delta}\cdot\frac{\kappa(M)^2-1}{\varepsilon_{\mathrm{rel}}^2},
+\end{equation}
+attained at $p\propto|\varphi_{\mathrm{Acc}}W|$. Two consequences, both of which change what may
+be claimed.
+
+\emph{On the class the bound is vacuous.} If $(K2)$ holds in either reading, every surviving
+weight is non-negative, and the accepted event lies inside the post-selected one, so
+$\kappa=W_{\mathrm{acc}}/W_{\mathrm{post}}\le1$ and the bound says nothing. The exponential
+$1$-norm of Theorem~\ref{thm:onenorm} is carried by the \emph{discarded} branch, which no estimator
+of the post-selected weight ever samples; it is also what an absolute-error convention pays when it
+estimates the total mass $1$, a quantity no simulation needs.
+
+\emph{The boost is free.} For the machine of Theorem~\ref{thm:onenorm}, post-selecting on the
+positive outcome, the conditional negativity of \eqref{eq:kappa} taken over the whole vector is
+\begin{equation}
+  \kappa=\frac{c_m^2+s_m^2}{c_m^2}=1+\tanh^2(m\log2)<2
+  \qquad\text{for every }m,
+\end{equation}
+so $36$ samples determine the post-selected weight to relative accuracy $\tfrac16$, uniformly in
+$m$, while the $1$-norm is $\tfrac12(4^m+4^{-m})$. The controlled boost of
+Theorem~\ref{thm:boost}, for its part, multiplies every surviving weight by $c_k^2$ and so leaves
+$\kappa$ --- and the sampling cost --- exactly unchanged. (The two boosts are different matrices:
+Theorem~\ref{thm:boost} has eigenvalues $3$ and $\tfrac13$, Theorem~\ref{thm:onenorm} has $2$ and
+$\tfrac12$, and the rates $9^k$ and $4^m$ must not be quoted as one.) The exponential reappears
+only under an \emph{additive} error criterion, where it is the fourth power of the amplification
+factor --- a measure of how much the boost inflated a quantity that the acceptance rule then
+divides out.
+
+What survives is a statement about the \emph{sampler}, not about the $1$-norm: a polynomial-time
+sampling simulation needs, for each machine, a sampler $p$ computable in polynomial time with
+$\sum_\lambda\varphi(\lambda)^2W(\lambda)^2/p(\lambda)=O(\tau^2)$. For the tensorised per-gate
+sampler this is the forward negativity $\mathcal M_\to$ of \cite{pwb}, which is where the
+exponentially many uses of a non-compact gate are paid. Whether such a sampler exists for a
+$\PP$-hard family is open, and cannot be settled by a lower bound: a polynomial one would give
+$\PP=\mathrm{BPP}$, and a deterministic one $\PP=\P$, so no unconditional lower bound covering all
+polynomial-time classical algorithms exists in the present state of complexity theory. For the
+boost machine itself a polynomial algorithm is trivial, since $c_m$ and $s_m$ are closed form.
+
+The honest summary, then, is narrower than the one this section would like to give.
+Indefiniteness is free for the class of languages; it costs a sampler its forward negativity, and
+it costs the discarded branches their $1$-norm, but neither is a lower bound on classical
+simulation; and the route that needs no sampler at all is the counting route of
+\S\ref{sec:upper}, which is why that is the route the paper takes. One comparison does survive
+intact: a Krein weight vector has $\sum_aw_a=1$ and $\sum_a|w_a|>1$, which no probability
+distribution on a unit-trace state of a positive-definite space can do, so none of the three cited
+works contains a bridging lemma.
+
+% ---------------------------------------------------------------- Lean
+\section{The machine-checked core}\label{sec:lean}
+
+The algebraic heart of the argument is finite-dimensional and is formalised in Lean~4 with
+Mathlib as \texttt{results/lean/krein\_qc\_core.lean}, 344 lines. It compiles with no
+\texttt{sorry} and no \texttt{admit}, and every principal theorem reports the axiom set
+\texttt{[propext, Classical.choice, Quot.sound]}. What is checked:
+the $\eta$-form identities, in particular that $w_a=\|M_a\psi\|_\eta^2$ is real;
+the total-mass identity $\sum_aw_a(\psi)=\eip{\psi}{\psi}$;
+the sign split $w_a=\|P_+M_a\psi\|^2-\|P_-M_a\psi\|^2$;
+the dimension-$2$ and dimension-$4$ instances of the boost and of a generic $\eta$-unitary;
+and, in the form an exact-arithmetic proof can take, the non-similarity of the boost to a unitary
+(Theorem~\ref{thm:nosimilar}).
+
+What is \emph{not} formalised: the counting argument of §\ref{sec:upper}, which is ordinary
+mathematics about $\GapP$ and is not finite-dimensional; and the constructions of
+§\ref{sec:lower}, which are schematic in the circuit family. The formalisation is a check on the
+finite algebra, not a verification of the theorem.
+
+% ---------------------------------------------------------------- literature
+\section{Relation to the literature}\label{sec:lit}
+
+\emph{Post-selection.} The equality $\PostBQP=\PP$ is Aaronson's \cite{aaronson}; we use his
+Theorem~4 construction and we sharpen it in three places that matter for a finite gate set: the
+reduction from $\PP$ to the counting problem is made explicit with its padding; the extremal
+constant in his Figure~1 argument is proved exactly, as $(1+\sqrt2)/\sqrt6$, with the
+two-sided monotonicity his ``worst case'' sentence leaves implicit; and the precision required of
+the tunable ratio $\beta/\alpha$ is shown to be constant, not $2^{-\mathrm{poly}}$, which is what
+licences a finite gate set at all. His own proof uses real parameters that no finite set
+supplies exactly.
+
+\emph{Quasiprobability simulation.} \cite{pwb} gives an upper bound on the sample count of a
+named importance-sampling estimator, linear in the squared forward $1$-norm; its only optimality
+theorem is over the sampling distribution for that fixed estimator. \cite{mari} gives a
+sufficient condition: positivity of every Wigner function permits an efficient sampler.
+\cite{veitch} supplies a resource measure --- the sum of the negative entries, and the mana ---
+with monotonicity and distillation theorems, not a statement about simulation cost, and its
+frame is defined only in odd prime dimension, so it does not apply to the qubit machines here.
+None of the three proves a lower bound on a classical algorithm. What
+Theorem~\ref{thm:onenorm} establishes, once the cost is written in terms of the conditional
+negativity $\kappa$ of \S\ref{sec:onenorm}, is narrower: the per-gate sampler of \cite{pwb} pays
+a negativity factor at every use of a non-compact gate, so a machine that uses the boost
+polynomially often costs that sampler exponentially, and that is why this route cannot prove the
+upper bound and why the counting route is the one we take.
+
+\emph{Counting classes.} Lemma~\ref{lem:gapsum} and the characterisation \eqref{eq:pp} are
+standard properties of $\GapP$ \cite{ffk}. The closure of $\PP$ under truth-table reductions is
+\cite{fr} and under intersection \cite{brs}; Toda's theorem gives
+$\mathrm{PH}\subseteq\PP^{\PP}$ \cite{toda}. We quote these and did not re-derive them.
+
+\emph{What is not in the literature, as far as we found.} The sector dichotomy of
+§\ref{sec:sector}, the itemised redundancy of the grading, and the two failed shortcuts as
+statements about this class. We do not claim priority for the identification \eqref{eq:main}.
+
+% ---------------------------------------------------------------- open
+\section{What is open}\label{sec:open}
+
+\begin{enumerate}\itemsep3pt
+\item Does every language in $\PP$ have post-selected ordinary circuits with post-selection
+probability at least $1/\mathrm{poly}$? By Corollary~\ref{cor:strongpoly} this is exactly the
+question whether $\KBQP^{\mathrm{strong}}_{1/p}=\PP$, and by Theorem~\ref{thm:boost} it does not
+arise for the weak reading. Aaronson's construction gives $2^{-O(n^3)}$ and no argument in this
+paper improves it.
+\item Is $\PP^{\PP}=\PP$? Equivalently, is the class closed under adaptive oracle calls
+(Proposition~\ref{prop:oracle}); by Toda it would put $\mathrm{PH}$ inside $\PP$.
+\item An \emph{equality} acceptance rule is settled in \S\ref{sec:equality}: it decides
+exactly $C_=P$, which is contained in $\PP$, so equality can never be stronger than the
+threshold and is strictly weaker if and only if $\PP\subsetneq C_=P$. That question is open, and
+it is a question about exact counting rather than about Krein spaces: the natural route from $\PP$
+to $C_=P$ --- replacing a sign test by the zero test $\prod_{i=1}^{N}(f(x)+i)$ --- fails inside
+the arithmetic, since at $f=0$ the product is $N!$ and with $N=2^{p(n)}$ it leaves the
+$2^{\mathrm{poly}}$ range that every $\GapP$ function observes. The gap between $C_=P$ and $\PP$
+is therefore exactly the exponential range of $\GapP$, and a $\PP$ witness of polynomial range is
+a zero test.
+\item What happens without a fixed algebraic encoding of the gate set? The counting argument
+needs the entries in one number field of bounded degree; transcendental entries are not covered.
+\item Is there a polynomial-time checkable characterisation of the machines all of whose branch
+vectors lie in definite-positive sectors? Proposition~\ref{prop:badmachine} shows that no
+condition on the measurement operators alone can do it.
+\end{enumerate}
+
+\section{Conclusion}\label{sec:conclusion}
+
+A quantum computer built on a Krein space decides exactly the languages in $\PP$, the same class
+as an ordinary computer with post-selection, and the proof has three independent routes. The
+indefinite metric therefore adds no computational power, but it is not inert: it decides which
+definitions of the class are equivalent, and it can pay for a failing post-selection at the price
+of admitting branches that are then discarded. What it does not do is make classical simulation
+provably expensive --- the exponential cost of the sampling route falls on the discarded branches
+and on the per-gate sampler, not on the estimator, and a lower bound covering all classical
+algorithms would put $\PP$ in $\mathrm{BPP}$. The useful statement is not that Krein spaces are as strong as
+post-selection, but that the class is robust while the definitions are not --- and that the
+places where they fail are finite, exact, and checkable.
+
+% ---------------------------------------------------------------- appendix
+\appendix
+\section{Clause-by-clause ledger}\label{app:ledger}
+
+Which clause of Definition~\ref{def:class} each proof uses, and which it does not.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+clause & used in & how \\
+\midrule
+$\eta^*=\eta$, $\eta^2=\mathbb{1}$, $q\ge1$ & all & makes weights real and $\eta$-norms signed \\
+finite exact gate set & \S\ref{sec:upper} & polynomial height of the path sums \\
+uniformity & \S\ref{sec:upper}, Lemma~\ref{lem:gapsum} & index set decidable from $x$ \\
+$\eta$-unitary gates & Theorem~\ref{thm:answerlaw} & weights invariant across gates \\
+$\sum_aM_a^*\eta M_a=\eta$ & Theorem~\ref{thm:answerlaw} & signed additivity of the tree \\
+polynomial size & Lemma~\ref{lem:gapsum} & $2^{\mathrm{poly}}$ terms \\
+(K1) positivity quantifier & Corollary~\ref{cor:upper} & multiplication by $W_{\mathrm{post}}$ \\
+(K1) lower bound & §\ref{sec:sector} & makes conventions distinguishable \\
+(K2) grading & \emph{nowhere} in the upper bound; §\ref{sec:sector} & interpretive, not computational \\
+(K3) gap & Corollary~\ref{cor:upper} & supplies slack for the exact comparison \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}\small
+
+\bibitem{aaronson} S.~Aaronson, \emph{Quantum computing, postselection, and probabilistic
+polynomial-time}, arXiv:quant-ph/0412187 (2004); Proc.\ R.\ Soc.\ A \textbf{461} (2005).
+
+\bibitem{pwb} H.~Pashayan, J.~J.~Wallman, S.~D.~Bartlett, \emph{Estimating outcome probabilities
+of quantum circuits using quasiprobabilities}, arXiv:1503.07525.
+
+\bibitem{mari} A.~Mari, J.~Eisert, \emph{Positive Wigner functions render classical simulation of
+quantum computation efficient}, arXiv:1208.3660.
+
+\bibitem{veitch} V.~Veitch, S.~A.~Hamed Mousavian, D.~Gottesman, J.~Emerson, \emph{The resource
+theory of stabilizer computation}, arXiv:1307.7171.
+
+\bibitem{fr} L.~Fortnow, N.~Reingold, \emph{PP is closed under truth-table reductions},
+Inform.\ and Comput.\ \textbf{124} (1996) 1--6.
+
+\bibitem{brs} R.~Beigel, N.~Reingold, D.~Spielman, \emph{PP is closed under intersection},
+J.\ Comput.\ System Sci.\ \textbf{50} (1995) 191--202.
+
+\bibitem{toda} S.~Toda, \emph{PP is as hard as the polynomial-time hierarchy}, SIAM J.\ Comput.\
+\textbf{20} (1991) 865--877.
+
+\bibitem{ffk} S.~Fenner, L.~Fortnow, S.~Kurtz, \emph{Gap-definable counting classes},
+J.\ Comput.\ System Sci.\ \textbf{48} (1994) 116--148.
+
+\bibitem{lean} The formalisation accompanying this paper:
+\texttt{results/lean/krein\_qc\_core.lean}, Lean~4 with Mathlib.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,4 @@
+'KKGaussianIntegral.integral_inv_power_exp_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KKGaussianIntegral.integral_rpow_neg_exp_neg_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KKGaussianIntegral.integral_mellin_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KKGaussianIntegral.integral_mellin_gaussian'' depends on axioms: [propext, Classical.choice, Quot.sound]

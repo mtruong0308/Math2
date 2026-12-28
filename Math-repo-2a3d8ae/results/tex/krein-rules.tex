@@ -1,0 +1,777 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[htt]{hyphenat}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,
+  pdftitle={Decision rules on Krein machines}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\PP}{\mathrm{PP}}
+\newcommand{\BPP}{\mathrm{BPP}}
+\newcommand{\GapP}{\mathrm{GapP}}
+\newcommand{\KBQP}{\mathrm{KreinBQP}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\eip}[2]{\langle #1|#2\rangle_{\eta}}
+
+\title{Decision rules on Krein machines\\[0.4em]
+{\large a taxonomy, the geometry of the weights, and the cost of sampling}}
+\author{M.~Truong and T.~Nguyen}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The companion paper fixes one acceptance rule --- a threshold on the ratio of two weights --- and
+shows that the resulting class is $\PP$. This paper treats the rule itself as the object of study.
+Three questions are answered. First, a \emph{taxonomy}: every rule that can be written as a
+predicate on the two weights is, after clearing denominators, either a sign test of one $\GapP$
+integer or an equality test of two, and the classes are therefore exactly $\PP$ and $C_=P$, with
+$C_=P\subseteq\PP$; the threshold, the linear form, the one-sided inequality and the promised
+threshold give $\PP$, while equality, the $\lambda$-ratio and the zero test give $C_=P$, and one
+rule is degenerate on machines satisfying the sector condition. Second, a \emph{geometry}: which
+pairs of weights a machine can produce at all. In signature $(1,1)$ an outcome weight of a
+normalised state is never in the open interval $(0,1)$ --- it lies in
+$\{0,1\}\cup\{1/(1-s)\}$ with $s$ a sum of two rational squares --- so at dimension two the rules
+cannot be separated once the sector condition holds, and dimension three is needed. With a
+two-dimensional positive sector the attainable ratios are exactly those $s$ for which both $s$ and
+$1-s$ are sums of two rational squares, so $3/4$ is unattainable and the smallest witness uses the
+$5$--$12$--$13$ triangle. Third, a \emph{cost}: in the sampling model the price of a rule is not
+the $1$-norm of the weight vector but its \emph{normalised} version, and for the machines of the
+companion paper that normalised quantity is below $2$ and does not grow, so a machine whose
+$1$-norm is exponential is decided by thirty-six samples. We also compute which operations on
+machines preserve which rules --- complementation is not one of them --- and we ship an exact
+arithmetic reference implementation with a catalogue of nine certified machines.
+\end{abstract}
+
+\section{Introduction}
+
+A quantum computational class is usually specified by a model --- states, gates, measurements ---
+and the acceptance rule is left implicit, because in the unitary case there is only one sensible
+rule: measure and take a threshold. In an indefinite metric that is no longer true. The outcome
+weights of a Krein machine are signed and unbounded, the acceptance rule has to say what to do
+with that, and different papers say different things. The companion paper \cite{kqc} fixes one
+rule, shows that the resulting class is $\PP$, and notes in passing that other rules give other
+classes. This paper does that comparison properly.
+
+Three questions, and the answer to each in one sentence.
+
+\emph{Which rules give which classes?} Write the rule as a predicate $R$ on the pair
+$(W_{\mathrm{acc}},W_{\mathrm{post}})$ and clear denominators. Then every rule of the natural list
+is either a sign test of a single $\GapP$ integer --- which gives $\PP$ --- or an equality test of
+two, which gives $C_=P$; and $C_=P\subseteq\PP$, so the equality-flavoured rules can never be
+stronger. Exactly one rule of the list is degenerate: on a machine satisfying the sector condition
+the accepting weight cannot exceed the post-selected one, so a one-sided inequality decides every
+language.
+
+\emph{Which weight pairs are producible?} Fewer than one expects. In signature $(1,1)$ an outcome
+weight of a normalised state is never in the open interval $(0,1)$: it is $0$, or $1$, or
+$1/(1-s)$ with $s$ a sum of two rational squares. Two consequences follow. At dimension two, with
+the sector condition imposed, the two rules cannot be separated at all. At dimension three they
+can, and if the positive sector is two-dimensional the attainable ratios are exactly the rationals
+$s\in[0,1]$ for which $s$ and $1-s$ are both sums of two rational squares: $3/4$ is impossible,
+$144/169$ is not, and the witness has to be Pythagorean.
+
+\emph{What does a rule cost?} In the sampling model of \cite{pwb}, the price of estimating a
+weight is governed not by the $1$-norm $\|w\|_1$ of the signed weight vector but by the normalised
+quantity $\|w\|_1/|W|$ relative to the quantity being estimated, and the variance of the sample
+mean is exactly $(S^2-W^2)/N$ in the obvious notation. For the machines of \cite{kqc} that
+normalised quantity is bounded by $2$ and does not grow with the number of boosts, so a machine
+with an exponential $1$-norm is decided by thirty-six samples; the exponential, when it survives,
+survives under an additive error criterion and measures a quantity the rule divides out.
+
+\subsection*{What is and is not new}
+
+The identification $C_=P\subseteq\PP$ is the two-line observation that $-h^2\ge0$ if and only if
+$h=0$, and $C_=P$ is a standard exact-counting class \cite{zoo,ffk}. The sampling model is
+\cite{pwb} and its variance floor is their appendix, stated here with the hypothesis their proof
+needs. What is new is the assembly: the observation that a rule on two weights can only be a sign
+test or a zero test, the geometry of \S\ref{sec:geometry} including the arithmetic restriction on
+attainable ratios, the closure algebra of \S\ref{sec:closure} with its two negative results, and
+the identification of the normalised $1$-norm as the cost. No result here is claimed as a
+priority; none of it bears on $\P$ versus $\PP$.
+
+\subsection*{Organisation}
+
+\S\ref{sec:machine} fixes the machine and makes the rule an object. \S\ref{sec:taxonomy} is the
+taxonomy. \S\ref{sec:geometry} is the geometry of the weights. \S\ref{sec:closure} is the
+composition algebra. \S\ref{sec:cost} is the sampling cost. \S\ref{sec:model} describes the
+reference implementation and the catalogue. \S\ref{sec:open} is what is not settled and
+\S\ref{sec:conclusion} concludes. Appendix~\ref{app:table} spells the rule table out row by row
+with the proof of each, and Appendix~\ref{app:catalogue} lists the catalogue.
+
+% ------------------------------------------------------------------ section 2
+\section{The machine, and rules as objects}\label{sec:machine}
+
+The machine is the one of \cite[\S2]{kqc}, recalled only as far as the rules need it.
+
+\begin{definition}[Krein machine]\label{def:machine}
+A finite-dimensional complex space $V=\C^N$ with a Hermitian involution $\eta$ ($\eta^*=\eta$,
+$\eta^2=\mathbb1$, at least one negative eigenvalue); states $\psi$ with $\eip{\psi}{\psi}=1$;
+gates $U$ with $U^*\eta U=\eta$ drawn from a fixed finite set of exactly encoded Gaussian-rational
+matrices; measurements $(M_a)$ with $\sum_aM_a^*\eta M_a=\eta$, projective and $\eta$-orthogonal
+after \cite[Theorem~2.2]{kqc}; a uniform polynomial-size circuit of gates and measurements whose
+recorded outcomes may control later gates; a distinguished post-selected outcome $a_0$ and an
+accepting set $\mathrm{Acc}$ of outcomes of the final measurement. The two weights are
+\begin{equation}\label{eq:weights}
+  W_{\mathrm{post}}(x)=\sum_{b\in P}\eip{L_b\psi_0}{L_b\psi_0},
+  \qquad
+  W_{\mathrm{acc}}(x)=\sum_{b\in A}\eip{L_b\psi_0}{L_b\psi_0},
+\end{equation}
+the sums running over the branches of the run tree in the post-selected and the accepted event,
+$L_b$ being the branch product. Both are real, and $\sum_a w_a=\eip{\psi}{\psi}$ over any complete
+family.
+\end{definition}
+
+\begin{definition}[rule, and the class it defines]\label{def:rule}
+A \emph{rule} is a subset $R\subseteq\R^2$, read as a predicate on the pair
+$(W_{\mathrm{acc}},W_{\mathrm{post}})$. A language $L$ is \emph{decided by $R$} if there is a
+machine such that for every $x$
+\begin{equation}
+  x\in L\iff (W_{\mathrm{acc}}(x),W_{\mathrm{post}}(x))\in R .
+\end{equation}
+A rule with a \emph{promise} $\Pi$ is the same definition with the quantifier over machines
+restricted to those satisfying $\Pi$ for every $x$. Write $\mathcal L(R)$ for the class.
+\end{definition}
+
+Three rules are the ones actually used in the literature and in \cite{kqc}:
+\begin{align}
+  R_{\mathrm{thr}}&=\{(a,p):p>0,\ a\ge\tfrac23p\}, &
+  R_{\mathrm{lin}}&=\{(a,p):3a-2p\ge0\}, &
+  R_{=}&=\{(a,p):a=p\}.
+\end{align}
+The first is the companion paper's. The second is what one gets by clearing denominators without
+remembering the sign of $p$, and \cite[\S3.2]{kqc} shows the two differ on a machine with $p<0$:
+the ratio rule accepts and the linear rule rejects. The third is the subject of
+\cite[\S6]{kqc}, where it is shown to give exactly $C_=P$.
+
+\subsection{Clearing denominators}
+
+\begin{lemma}\label{lem:integers}
+For a machine and an input there are integers $m,D$ with $m\le\mathrm{poly}(n)$,
+$1\le D\le2^{\mathrm{poly}(n)}$, computable in polynomial time, and $\GapP$ functions
+$F_{\mathrm{acc}},F_{\mathrm{post}}$ with
+\begin{equation}
+  W_{\mathrm{acc}}=\frac{F_{\mathrm{acc}}}{D^{2m}},
+  \qquad
+  W_{\mathrm{post}}=\frac{F_{\mathrm{post}}}{D^{2m}} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+This is \cite[Theorem~3.2]{kqc}, applied to the two branch products of one run, which share $m$
+and $D$ because they differ only in the accepting slot.
+\end{proof}
+
+Consequently \emph{every} rule of the form ``$(W_{\mathrm{acc}},W_{\mathrm{post}})\in R$'' is,
+after multiplication by the positive number $D^{2m}$, a predicate on a pair of $\GapP$ integers.
+That is the whole reason the taxonomy below has only two entries: a predicate on integers is
+either a sign condition or an equality condition, and there is nothing else for it to be at the
+level of $\GapP$.
+
+% ------------------------------------------------------------------ section 3
+\section{The taxonomy}\label{sec:taxonomy}
+
+\begin{definition}\label{def:types}
+A rule $R$ is a \emph{sign test} if there is a polynomial-time computable integer-valued function
+$G$ of the machine and the input such that $(W_{\mathrm{acc}},W_{\mathrm{post}})\in R$ if and only
+if $G(x)\ge0$; it is a \emph{zero test} if the condition is $G(x)=0$. By Lemma~\ref{lem:integers}
+every rule that is a semialgebraic condition on $(W_{\mathrm{acc}},W_{\mathrm{post}})$ whose
+defining polynomial has integer coefficients becomes, after clearing denominators, a condition on
+the pair $(F_{\mathrm{acc}},F_{\mathrm{post}})\in\GapP^2$.
+\end{definition}
+
+The point of the taxonomy is that the passage from the pair to a predicate has almost no room in
+it. A predicate on integers that is decidable in $\PP$ is a sign test; one that is decidable in
+$C_=P$ is a zero test; and these are the two classes available, with $C_=P\subseteq\PP$
+(the companion paper's Corollary 6.4: $-h^2\ge0$ iff $h=0$).
+
+\begin{theorem}[upper bounds]\label{thm:upper}
+Let $R$ be a rule such that $(W_{\mathrm{acc}},W_{\mathrm{post}})\in R$ is a Boolean combination of
+finitely many conditions of the form $G_j\ge0$ with $G_j$ a fixed integer combination of
+$F_{\mathrm{acc}}$ and $F_{\mathrm{post}}$. Then $\mathcal L(R)\subseteq\PP$. If the conditions are
+instead of the form $G_j=0$, then $\mathcal L(R)\subseteq C_=P\subseteq\PP$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:integers} both weights are $F/D^{2m}$ with $D^{2m}>0$, so each condition is a
+sign, respectively a zero, condition on the $\GapP$ integer $G_j$. $\PP$ contains every set of the
+form $\{G\ge0\}$ with $G\in\GapP$ and is closed under finite Boolean combinations
+\cite{brs}; $C_=P$ contains every $\{G=0\}$ and is closed under finite unions and intersections
+($G_1G_2=0$ and $G_1^2+G_2^2=0$), though not known to be closed under complement.
+\end{proof}
+
+The lower bounds are where the work is, and they are rule-specific. Table~\ref{tab:taxonomy}
+collects the result; Appendix~\ref{app:table} gives each row's proof.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+rule & class & proved in \\
+\midrule
+$p>0$ and $a\ge\frac23p$ (the threshold) & $\PP$ & \cite{kqc}, \S3 \\
+$3a-2p\ge0$ (linear, no positivity) & $\PP$ & App.~\ref{app:table}, row 2 \\
+$a>p$ (strict one-sided) & $\PP$ & App.~\ref{app:table}, row 3 \\
+$a=p$ (equality) & $C_=P$ & \cite{kqc}, \S6 \\
+$a=\lambda p$, $\lambda\in\mathbb Q_{>0}$ & $C_=P$ & App.~\ref{app:table}, row 5 \\
+$a=0$ (zero test) & $C_=P$ & App.~\ref{app:table}, row 6 \\
+$p>0$ and $a\le p$ & all languages & \S\ref{sec:closure} \\
+\bottomrule
+\end{tabular}
+\caption{The rule table. $a=W_{\mathrm{acc}}$, $p=W_{\mathrm{post}}$. Only two nontrivial classes
+occur, and $C_=P\subseteq\PP$.}\label{tab:taxonomy}
+\end{table}
+
+\begin{remark}[why there are only two classes]\label{rem:twoclasses}
+The reason is visible in Theorem~\ref{thm:upper}: after clearing denominators a rule is a predicate
+on two integers, and the predicates available to a polynomial-time machine are sign tests and
+zero tests. There is no third possibility at this level of description, and the classes
+correspondingly are $\PP$ and $C_=P$. A rule that mixes the two --- a disjunction of a sign test
+and a zero test, say --- lands in $\PP$ by the closure of $\PP$ under Boolean combinations, so the
+dichotomy is not an artefact of the list we happened to choose.
+\end{remark}
+
+\begin{proposition}[the degenerate row]\label{prop:degenerate}
+Let the machine satisfy the sector condition in the strong reading, and let the accepting
+measurement be a coarse-graining of the post-selected one. Then $0\le W_{\mathrm{acc}}\le
+W_{\mathrm{post}}$, so the rule $p>0\wedge a\le p$ holds on every admissible machine and on every
+input, and the class it defines is the class of all languages.
+\end{proposition}
+
+\begin{proof}
+In the strong reading every branch vector lies in a positive-definite sector, so every weight is a
+sum of squares and is non-negative; the accepted event is contained in the post-selected one, so
+the accepted weight is a sub-sum. Both claims are in \cite[\S7]{kqc}.
+\end{proof}
+
+The proposition is the sharpest illustration of why the rule must be stated: the same inequality
+that is trivial on admissible machines is $\PP$-hard without the sector condition, because then
+$W_{\mathrm{acc}}$ may exceed $W_{\mathrm{post}}$ (weights of the discarded branches are negative
+and the mass they contribute is not in the post-selected sum).
+
+% ------------------------------------------------------------------ section 4
+\section{The geometry of the weights}\label{sec:geometry}
+
+Which pairs $(W_{\mathrm{post}},W_{\mathrm{acc}})$ can a machine produce? The question is not
+academic: \S\ref{sec:taxonomy} shows that the rules differ only in how they read the pair, so if
+the pair cannot take a value, the rules cannot differ there.
+
+\subsection{Signature $(1,1)$: no weights in $(0,1)$}
+
+\begin{theorem}\label{thm:dim2}
+Let $\eta=\mathrm{diag}(1,-1)$ on $\C^2$, let $\psi$ be a state with Gaussian-rational entries and
+$P$ a Gaussian-rational $\eta$-self-adjoint projection. Then
+\begin{equation}
+  W=\eip{\psi}{P\psi}\ \in\ \{0,\,1\}\ \cup\ \Bigl\{\frac{1}{1-s}:\ s\ne1 \text{ a sum of two
+  rational squares}\Bigr\},
+\end{equation}
+and in particular $W\notin(0,1)$.
+\end{theorem}
+
+\begin{proof}
+\emph{(i) Reduction.} For Gaussian rationals $a,b$ with $|a|^2-|b|^2=1$ the matrix
+$M(a,b)=\begin{pmatrix}a&\bar b\\b&\bar a\end{pmatrix}$ is $\eta$-unitary and $M(a,b)e_1=(a,b)^t$,
+so every state is the image of $e_1$ under an $\eta$-unitary change of basis, which preserves $W$.
+
+\emph{(ii) The projections.} An $\eta$-self-adjoint projection satisfies $P^2=P$ and $P^*\eta=\eta
+P$; its range and kernel are $\eta$-orthogonal and both non-degenerate, so in dimension two the
+range is $0$, the whole space, or a line spanned by $w$ with $w^*\eta w\ne0$. Solving gives
+exactly $0$, $\mathbb1$ and the family $P(w)=ww^*\eta/(w^*\eta w)$.
+
+\emph{(iii) The values.} With $\psi=e_1$, $P=0$ gives $W=0$, $P=\mathbb1$ gives $W=1$, and
+$P=P(w)$ gives $W=(P(w))_{11}=|w_1|^2/(w^*\eta w)=1/(1-|t|^2)$ with $t=w_2/w_1\in\mathbb Q(i)$. So
+$s=|t|^2\ge0$ is a sum of two rational squares, and $1/(1-s)$ lies in $[1,\infty)$ for
+$s\in[0,1)$ and in $(-\infty,0)$ for $s>1$; the interval $(0,1)$ is never reached.
+\end{proof}
+
+\begin{corollary}[the rules agree at dimension two]\label{cor:dim2collapse}
+Let a two-dimensional machine satisfy the strong sector condition with projective
+$\eta$-orthogonal families, and let $\psi_0$ lie in the positive sector. Then $W_{\mathrm{post}}\in
+\{0,1\}$ and $W_{\mathrm{acc}}\in\{0,W_{\mathrm{post}}\}$ for every input, so each of
+$W_{\mathrm{acc}}/W_{\mathrm{post}}\ge\frac23$, $W_{\mathrm{acc}}=W_{\mathrm{post}}$ and
+$W_{\mathrm{acc}}=0$ gives the same verdict on every input.
+\end{corollary}
+
+\begin{proof}
+A two-dimensional $\eta$-definite subspace would force $\eta=\pm\mathbb1$, which the definition
+excludes, so the sectors are the coordinate lines and every gate and measurement operator is
+diagonal there. An $\eta$-unitary diagonal matrix has entries of modulus $1$ and an
+$\eta$-self-adjoint diagonal projection has entries in $\{0,1\}$, so the state stays on an axis and
+every weight is $0$ or $1$. Apply Theorem~\ref{thm:dim2}.
+\end{proof}
+
+\subsection{Dimension three separates the rules}
+
+\begin{theorem}\label{thm:dim3}
+$W\in(0,1)$ is attainable in signature $(2,1)$.
+\end{theorem}
+
+\begin{proof}
+Let $v=(3/5,4/5,0)$, of $\eta$-norm $1$ in $\eta=\mathrm{diag}(1,1,-1)$, and
+$P=\mathbb1-vv^*\eta/(v^*\eta v)$. Then $P$ is an $\eta$-self-adjoint projection onto a
+non-degenerate hyperplane of signature $(1,1)$ and $W=\eip{e_1}{Pe_1}=1-v_1^2=16/25\in(0,1)$.
+\end{proof}
+
+So dimension two is exactly the case in which the rules cannot be separated, and the exclusion of
+Theorem~\ref{thm:dim2} is a dimension-two phenomenon rather than a general fact.
+
+\begin{theorem}[the machine-level separation]\label{thm:separation}
+There is a machine satisfying the companion paper's (K1) with post-selection bound $\delta=1$, the
+strong sector condition, and the acceptance gap, on which the threshold rule accepts every input
+and the equality rule accepts none. All its weights lie in $[0,1]$.
+\end{theorem}
+
+\begin{proof}
+Take $\eta=\mathrm{diag}(1,1,-1)$, $\psi_0=e_1$, post-selection on $|e_1\rangle\langle e_1|$ and
+acceptance on $|v\rangle\langle v|$ with $v=(12/13,5/13,0)$, both families completed by the
+projection onto the negative direction. The weights are $W_{\mathrm{post}}=1$ and
+$W_{\mathrm{acc}}=(12/13)^2=144/169$, so the ratio exceeds $\frac23$ and differs from $1$. The
+second family is $\eta$-complete because $(12/13,5/13)$ and $(-5/13,12/13)$ are orthonormal on the
+positive plane, so the two projections sum to $P_+$, and adding $P_-$ gives $\eta$; it is
+projective and $\eta$-orthogonal; the grading is the constant one.
+\end{proof}
+
+\subsection{Which ratios are attainable}
+
+\begin{theorem}\label{thm:ratioset}
+Let a machine satisfy the strong sector condition with projective $\eta$-orthogonal families, have
+exactly one post-selection measurement followed by exactly one acceptance measurement, and let the
+positive sector containing $\psi_0$ be two-dimensional. Then for every input with
+$W_{\mathrm{post}}>0$,
+\begin{equation}
+  \frac{W_{\mathrm{acc}}}{W_{\mathrm{post}}}\ \in\ \Sigma:=\bigl\{s\in[0,1]\cap\mathbb Q:\
+  \text{$s$ and $1-s$ are both sums of two rational squares}\bigr\},
+\end{equation}
+and every $s\in\Sigma$ occurs.
+\end{theorem}
+
+\begin{proof}
+In the strong grading the state never leaves $V_+$ and $\eta$ is positive definite there, so
+$W_{\mathrm{post}}=\|\phi\|^2$ and $W_{\mathrm{acc}}=\|Q\phi\|^2$ with $\phi=P\psi_0\in V_+$ and
+$Q$ the accepted projection restricted to $V_+$. With $\dim V_+=2$, $Q$ is $0$, $\mathbb1$, or the
+rank-one projection onto a rational unit vector, and in a rational orthonormal basis of $V_+$
+adapted to $\phi$ the ratio is $|v_1|^2$, whose complement is $|v_2|^2$. Conversely a rational
+unit vector with components $(c,d)$ gives the ratio $|c|^2$.
+\end{proof}
+
+\begin{corollary}[the arithmetic restriction]\label{cor:arithmetic}
+A rational $s\in(0,1)$ is attainable if and only if every prime $p\equiv3\pmod4$ divides the
+numerators of both $s$ and $1-s$ to even order. In particular $3/4$ is not attainable, while
+$144/169=(12/13)^2$ is.
+\end{corollary}
+
+\begin{proof}
+A positive rational is a sum of two rational squares if and only if every prime $\equiv3\pmod4$
+occurs in it with even valuation; and $3\equiv3\pmod4$ has valuation $1$ in $3/4$. For $144/169$,
+both it and $25/169$ are squares.
+\end{proof}
+
+So the smallest witness of the separation at positive-sector dimension two is Pythagorean: the
+$5$--$12$--$13$ triangle, or nothing. A larger positive sector removes the restriction, and
+Theorem~\ref{thm:dim2} shows where the restriction comes from in the first place.
+
+% ------------------------------------------------------------------ section 5
+\section{Composition and closure}\label{sec:closure}
+
+The rules differ on a fixed machine, but the classes might coincide, and the classes might or might
+not be closed under the operations one performs on machines. Both questions have clean answers.
+
+\subsection{Additivity, and what flipping the accepting set does}
+
+\begin{theorem}\label{thm:additivity}
+Let the final measurement be projective and $\eta$-orthogonal and let it be a different instruction
+from the post-selected measurement. Then, for $\mathrm{Rej}=A\setminus\mathrm{Acc}$,
+\begin{equation}
+  W_{\mathrm{acc}}+W_{\mathrm{rej}}=W_{\mathrm{post}} .
+\end{equation}
+The proof uses neither the grading, nor the sector condition, nor the sign of any weight.
+\end{theorem}
+
+\begin{proof}
+Projectivity and $\eta$-orthogonality give
+$P_{\mathrm{Acc}}^*\eta P_{\mathrm{Acc}}+P_{\mathrm{Rej}}^*\eta P_{\mathrm{Rej}}
+=\sum_aM_a^*\eta M_a=\eta$, whence $P_{\mathrm{Acc}}+P_{\mathrm{Rej}}=\mathbb1$; apply to the
+state just before the final measurement.
+\end{proof}
+
+\begin{corollary}\label{cor:flip}
+If $W_{\mathrm{post}}>0$ then $W_{\mathrm{acc}}=W_{\mathrm{post}}$ if and only if
+$W_{\mathrm{rej}}=0$. So, with positivity, the equality rule \emph{is} a zero test. Replacing the
+accepting set by its complement therefore does not complement the test: it converts the equality
+test of $M$ into the zero test of the accepting weight of $M$.
+\end{corollary}
+
+\begin{corollary}\label{cor:nonmonotone}
+The equality rule is not a monotone function of the accepting set: there is an exactly encoded
+machine of dimension four with $W_{\mathrm{post}}=9/25$, weights $(1,-16/25,0,0)$, on which
+$\mathrm{Acc}=\{q_0m_0\}$ is rejected while $\mathrm{Acc}=\{q_0m_0,q_0m_1\}$ is accepted, whereas
+the threshold rule accepts both.
+\end{corollary}
+
+Consequently no threshold rule on the same machine reproduces the equality rule for all accepting
+sets: the two rules are not two ways of writing one predicate.
+
+\subsection{The counting side}
+
+$C_=P$ is closed under finite unions and intersections, by $h_1h_2$ and $h_1^2+h_2^2$; whether it is
+closed under complement is open and is the question $NQP=coNQP$ \cite{zoo}. The machine side does
+not mirror this, and the gap between the two is instructive.
+
+\begin{theorem}[the tensor composite]\label{thm:tensor}
+Let $M_1,M_2$ be machines, padded so that the two post-selected measurements occur at the same
+instruction, and let $M_1\otimes M_2$ be the machine on $V_1\otimes V_2$ with
+$\eta=\eta_1\otimes\eta_2$, gates $U\otimes\mathbb1$ and $\mathbb1\otimes V$, post-selected outcome
+$a_0\otimes b_0$ and accepting set $\mathrm{Acc}_1\times\mathrm{Acc}_2$. Then $M_1\otimes M_2$ is a
+machine of the definition and
+\begin{equation}
+  (W_{\mathrm{acc}}-W_{\mathrm{post}})(M_1\otimes M_2)=a_1h_2+h_1p_2,
+  \qquad h_i=a_i-p_i .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Weights factorise over a product state and a tensor product of forms, and
+$a_1a_2-p_1p_2=a_1(a_2-p_2)+(a_1-p_1)p_2$.
+\end{proof}
+
+So the composite's test is neither the conjunction nor the disjunction of the factors': its zero
+set also contains the compensating inputs where both factors fail with opposite signs. There is an
+exact witness at dimension sixteen in Appendix~\ref{app:catalogue}: $h_1=-144/625$,
+$h_2=16/25$, composite difference $0$, neither factor accepting. On the other hand, if $h_1\equiv0$
+with $a_1=p_1>0$ then the composite's difference is $a_1h_2$, so tensoring with an
+identically-accepting machine preserves the language and costs only a factor in the post-selection
+weight.
+
+\begin{remark}\label{rem:unionneedsproduct}
+Varying only the accepting set over the four pairs built from the two factors' accepting and
+rejecting outcomes gives differences $d_{XY}$ for $X,Y\in\{A,R\}$, and
+\begin{equation}
+  h_1h_2=d_{RR}+p_1p_2 .
+\end{equation}
+So a machine-level union gadget exists as soon as some machine realises the \emph{product} of the
+two post-selection weights --- a mass operation, not a difference operation. This is the precise
+sense in which the counting-side union does not descend to the machines.
+\end{remark}
+
+\subsection{No gadget complements an equality test}
+
+\begin{proposition}\label{prop:nogadget}
+Let $h$ be a machine's weight difference. The operations available inside the model act on $h$ by
+shifting it by the weight of an outcome, multiplying it by a function, or tensoring as in
+Theorem~\ref{thm:tensor}. A shift by a constant $\alpha h+\beta$ complements the test only if the
+range of $h$ is two-valued; a product $h\cdot c$ never complements it; and a shift by a function
+complements it only if that function detects the zero set of $h$, which is exactly the open problem
+$coC_=P\subseteq C_=P$.
+\end{proposition}
+
+\begin{proof}
+If $\{\alpha h+\beta=0\}=\{h\ne0\}$ then $\beta\ne0$ and $\alpha h(x)=-\beta$ for every $x$ with
+$h(x)\ne0$, so two distinct non-zero values of $h$ force $\alpha=0$. A product vanishes wherever
+$h$ does, so its zero set contains $\{h=0\}$. The third claim is the definition of a zero detector.
+\end{proof}
+
+% ------------------------------------------------------------------ section 6
+\section{The cost of a rule}\label{sec:cost}
+
+A rule has to be evaluated, and the only classical route to the weights that has been proposed is
+sampling: represent the weights as a signed measure on a latent space, sample from a distribution
+on that space, and average. This section computes what that costs, exactly, in the model where the
+question has an answer.
+
+\subsection{The model}
+
+\begin{definition}\label{def:sm}
+A \emph{sampling simulation} consists of (i) a latent set $\Lambda$, polynomially described, and a
+signed function $W:\Lambda\to\R$ computable in polynomial time, representing the machine's answer
+law, so that $W_{\mathrm{acc}}=\sum_{\lambda}\varphi(\lambda)W(\lambda)$ and
+$\sum_\lambda W(\lambda)=W_{\mathrm{post}}$ for a polynomial-time $\varphi:\Lambda\to\{0,1\}$;
+(ii) a distribution $p$ on $\Lambda$ and an algorithm sampling from it; (iii) the estimator
+\begin{equation}
+  \hat X=\frac1N\sum_{i=1}^NW(\lambda_i)\frac{\varphi(\lambda_i)}{p(\lambda_i)},
+  \qquad \lambda_i\sim p\ \text{i.i.d.}
+\end{equation}
+The cost is $N$ plus the cost of the sampler. Nothing in the model restricts the sampler; the lower
+bound below quantifies over every $p$, and the upper bound is the one \cite{pwb} prove.
+\end{definition}
+
+Clause (iii) is the content of the model. Dropping it makes the model vacuous: a simulator that
+outputs the right answer has variance zero and no lower bound survives. The three cited papers all
+work inside the plug-in form, and \cite{pwb} optimises over $p$ within it.
+
+\subsection{The variance, exactly}
+
+\begin{theorem}\label{thm:variance}
+Let $\tau=\sum_\lambda\varphi W$ and $S=\sum_\lambda|\varphi W|$. For the estimator of
+Definition~\ref{def:sm} and any $p$,
+\begin{equation}
+  \mathbb E\hat X=\tau,
+  \qquad
+  \operatorname{Var}\hat X=\frac1N\Bigl(\sum_\lambda\frac{\varphi^2W^2}{p}-\tau^2\Bigr)
+  \ \ge\ \frac{S^2-\tau^2}{N},
+\end{equation}
+with equality if and only if $p\propto|\varphi W|$. Hence $N=\Theta\bigl((S/|\tau|)^2/\varepsilon^2\bigr)$
+samples are necessary and sufficient for multiplicative error $\varepsilon$, and the invariant is
+the \emph{normalised} $1$-norm $S/|\tau|$, not $S$.
+\end{theorem}
+
+\begin{proof}
+Unbiasedness is immediate; the variance is the second moment minus the square of the mean; the
+inequality is Cauchy--Schwarz applied to $|\varphi W|/\sqrt p$ and $\sqrt p$, which is
+\cite[eq.~(15)]{pwb}; the lower bound on $N$ follows from Cantelli's inequality, which is the
+correct one-sided tool here.
+\end{proof}
+
+Two remarks fix the interpretation. First, the bound is unconditional in the model and tight, but
+it is a statement about $p$ and not about algorithms: \S\ref{sec:model} shows that a polynomial
+sampling simulation of the whole class would give $\PP=\BPP$. Second, when $\varphi W$ is
+one-signed the bound is vacuous and the true variance is zero, because the sampled object already
+is the answer.
+
+\subsection{The representation is not the issue; the normalisation is}
+
+\begin{proposition}\label{prop:frames}
+Let $w$ be a weight vector and $(q,P)$ a signed representation with $P\ge0$, $\sum_aP(a|\lambda)=1$
+and $w_a=\sum_\lambda q_\lambda P(a|\lambda)$. Then $\|q\|_1\ge\|w\|_1$, with equality at the
+trivial representation. Over \emph{signed} frames the minimum collapses to $1$. The functional
+$\Sigma(q,f)=\sum_\lambda|q_\lambda|\sum_a|f(a|\lambda)|$ that controls the variance is minimised,
+over all frames signed or not, again at $\|w\|_1$.
+\end{proposition}
+
+\begin{proof}
+$\sum_a|w_a|\le\sum_a\sum_\lambda|q_\lambda|P(a|\lambda)=\|q\|_1$; the one-point signed frame
+attains $\|\pm1\|_1=1$; and the dual certificate $y=\operatorname{sign}(w)$ gives the last claim.
+\end{proof}
+
+So the $1$-norm of a weight vector is not an artefact of the frame --- but only as long as the
+frame is nonnegative, which is exactly the hypothesis a quasiprobability representation satisfies.
+
+\subsection{What this does to the machines of the companion paper}
+
+\begin{theorem}\label{thm:boostcost}
+For the $m$-fold boost of \cite[\S9]{kqc}, post-selecting on the positive outcome, the normalised
+$1$-norm is
+\begin{equation}
+  \kappa=1+\tanh^2(m\log2)<2\qquad\text{for every }m,
+\end{equation}
+so thirty-six samples determine the post-selected weight to relative accuracy $\tfrac16$,
+uniformly in $m$, while the $1$-norm is $\tfrac12(4^m+4^{-m})$.
+\end{theorem}
+
+\begin{proof}
+The weights are $(c_m^2,-s_m^2)$ with $c_m^2-s_m^2=1$, so $\kappa=(c_m^2+s_m^2)/c_m^2=1+\tanh^2$;
+$\tanh<1$; and $N=(2-\delta)(\kappa^2-1)/(\delta\varepsilon^2)$ from Theorem~\ref{thm:variance}.
+\end{proof}
+
+\begin{proposition}[the adversary machines]\label{prop:adversary}
+There is a machine with exponential $1$-norm and constant sampling cost (Theorem~\ref{thm:boostcost}
+itself), and a machine with constant $1$-norm whose exact simulation is $\PP$-hard.
+\end{proposition}
+
+So the $1$-norm measures the wrong thing in both directions, and the quantity that matters is the
+normalised one, which is bounded by $2$ for the machines at hand and by $1$ for any machine
+satisfying the sector condition.
+
+\begin{theorem}[the wall]\label{thm:wall}
+If every machine of \cite[\S2]{kqc} admitted a sampling simulation of polynomial cost, then
+$\PP=\BPP$; if in addition the simulation were deterministic, $\PP=\P$.
+\end{theorem}
+
+\begin{proof}
+The sampling class --- polynomial time, i.i.d. samples from a polynomial-time sampleable
+distribution, arbitrary use of the samples --- is $\BPP$. A simulation of the whole class would
+decide, in that model, every $\PP$ language, since \cite{kqc} gives a machine with the standard gap
+for each. Adleman's theorem then gives $\PP\subseteq\P/\mathrm{poly}$. Determinism gives
+$\PP\subseteq\P$.
+\end{proof}
+
+\begin{remark}[the resource measures do not resolve it]\label{rem:measures}
+For a weight vector summing to $1$ the sum of the negative entries is $(\|w\|_1-1)/2$, so the
+usual negativity measures --- negative mass, robustness of negativity, the quasi-density-operator
+negativity --- are affinely equivalent and cannot disagree. The scale-invariant version
+$\nu=N/\|w\|_1$ is bounded by $\tfrac12$ and therefore cannot bound an exponential cost, so it is
+not the cost either. The cost is the normalised $1$-norm relative to the quantity estimated.
+\end{remark}
+
+% ------------------------------------------------------------------ section 7
+\section{Exact certificates}\label{sec:model}
+
+Every number in this paper has been computed twice: once in the argument, and once by an exact
+arithmetic reference implementation of the machine of Definition~\ref{def:machine}. The
+implementation represents entries as Gaussian rationals over \texttt{fractions.Fraction}, so no
+floating point enters any assertion, and its audit checks, for every machine it builds,
+$\eta^*=\eta$, $\eta^2=\mathbb1$, a negative eigenvalue, $\eip{\psi_0}{\psi_0}=1$,
+$U^*\eta U=\eta$ for each gate, and, for each family, $\sum_aM_a^*\eta M_a=\eta$ together with
+projectivity, $\eta$-self-adjointness, $\eta$-orthogonality and $\sum_aM_a=\mathbb1$.
+
+Two things it certifies beyond the individual examples.
+
+\emph{The additivity identity.} For every machine in the catalogue the implementation verifies
+$W_{\mathrm{acc}}-W_{\mathrm{post}}=-\sum_{a\notin\mathrm{Acc}}w_a$, which is
+Theorem~\ref{thm:additivity} in the form the catalogue uses. Nine machines, all exact.
+
+\emph{Completeness is not enough.} The replacement of an unrecorded measurement by $\sum_aM_a$,
+which the answer law of \cite{kqc} performs, requires $\eta$-orthogonality and not merely
+completeness. The implementation exhibits a complete family on $\C^2$ with
+$M_1=\begin{pmatrix}1&1\\0&0\end{pmatrix}$, $M_2=\begin{pmatrix}1&1/2\\1&3/2\end{pmatrix}$ for which
+$\langle(M_1+M_2)v|\eta|(M_1+M_2)v\rangle=9/2$ while the leaf weights sum to $3/4$. This is the
+defect that \cite[\S2]{kqc} now carries as an explicit hypothesis, and it was found independently by
+three separate arguments; the catalogue is the fourth.
+
+The catalogue itself is a list of small machines, each with its weight pair and the verdict of each
+rule, so that any row of Table~\ref{tab:taxonomy} can be checked by inspection rather than taken on
+trust. Appendix~\ref{app:catalogue} reproduces the entries. The implementation is five Python
+modules --- \texttt{krein.py} for the model, \texttt{entries.py} and \texttt{catalogue.py} for the
+catalogue, \texttt{probe.py} and \texttt{verify.py} for the checks, of which the last imports the
+other four --- in \texttt{results/numerics/krein-rules-model/} beside a short README and the
+recorded output; \texttt{python3 verify.py}, run there, prints every entry and every check in under
+a second.
+
+% ------------------------------------------------------------------ section 8
+\section{What is not settled}\label{sec:open}
+
+\begin{enumerate}\itemsep3pt
+\item \emph{Is $\PP=C_=P$?} By \cite[\S6]{kqc} this is exactly the question whether the equality
+rule gives the same class as the threshold. It is open, it fails relative to some oracle, and the
+natural route --- replacing a sign test by the zero test $\prod_{i=1}^N(f+i)$ --- is impossible
+inside $\GapP$ because at $f=0$ the product is $N!$ and leaves the $2^{\mathrm{poly}}$ range.
+\item \emph{What is the equality class under a gap promise, with the strong sector condition?}
+Without the promise it is $C_=P$; with one, the weak reading still gives $C_=P$ because boosts
+multiply the difference, but under the strong reading the amplification is unavailable and the
+exact class is open.
+\item \emph{Is $C_=P$ closed under complement?} Equivalently $NQP=coNQP$ \cite{zoo};
+Proposition~\ref{prop:nogadget} shows that no operation of the model settles it.
+\item \emph{Is the equality class closed under sequential composition?} The counting side is
+closed; the machine side is not known, because the composite's weights are products.
+\item \emph{Is there a polynomial-time sampleable $p$ with $\sum_\lambda\varphi^2W^2/p=O(\tau^2)$ for
+a $\PP$-hard family?} A positive answer gives $\PP=\BPP$ by Theorem~\ref{thm:wall}, so no
+unconditional lower bound of this shape exists. The exponential, where it is real, is the per-gate
+forward negativity of \cite{pwb}, and its value for the boost in a named frame is not computed here.
+\end{enumerate}
+
+\section{Conclusion}\label{sec:conclusion}
+
+The acceptance rule of an indefinite-metric machine is not a notational choice. It decides which of
+two counting classes the machine's languages land in, it decides whether the machine can be
+separated from an ordinary quantum computer at all at dimension two, and it decides what a classical
+simulation has to estimate. The rules themselves fall into exactly two kinds --- sign tests and zero
+tests --- and the classes into exactly two, nested, with the equality of the two an open question
+about exact counting rather than about Krein spaces. The geometry is unexpectedly rigid: below
+dimension three the weights cannot take the values that would let the rules differ, and at positive
+sector dimension two the ratios that occur are the ones whose numerator and denominator are both
+sums of two squares. And the cost of a rule is its \emph{normalised} negativity, not the $1$-norm
+that the quasiprobability literature quotes: for the machines of the companion paper that quantity
+is below two and does not grow, so a machine with an exponential $1$-norm is decided by
+thirty-six samples.
+
+% ------------------------------------------------------------------ appendices
+\appendix
+\section{The rule table, row by row}\label{app:table}
+
+\begin{enumerate}\itemsep4pt
+\item[\textbf{R1}] \emph{$p>0$ and $a\ge\frac23p$ gives $\PP$.} Both inclusions are in
+\cite{kqc}: the upper bound is its Corollary 3.2, the lower bound its Theorem 4.1 composed with
+Aaronson's equality $\mathrm{PostBQP}=\PP$ \cite{aaronson}.
+\item[\textbf{R2}] \emph{$3a-2p\ge0$ gives $\PP$.} Containment is Theorem~\ref{thm:upper}. For the
+reverse, the machines witnessing $\PP\subseteq\mathcal L(R_1)$ have $p>0$ on every input, and there
+the two predicates agree, so the same machines witness $\PP\subseteq\mathcal L(R_2)$.
+\item[\textbf{R3}] \emph{$a>p$ gives $\PP$.} Containment as above. For the reverse, take the machine
+of \cite[\S4]{kqc} for $L\in\PP$: its conditional acceptance probability is $\alpha=\frac12+
+f/2^{m+1}$ for some $f\in\GapP$, so $a>\frac12p$ if and only if $f>0$; applying the same
+construction to $2f+1$ gives $a>p$ on $L$ and not outside.
+\item[\textbf{R4}] \emph{$a=p$ gives $C_=P$.} \cite[Theorem 6.2--6.3]{kqc}.
+\item[\textbf{R5}] \emph{$a=\lambda p$ for rational $\lambda>0$ gives $C_=P$.} Containment:
+$qF_{\mathrm{acc}}-pF_{\mathrm{post}}=0$ is a zero test. Reverse: in the construction of
+\cite[Theorem 6.3]{kqc} let the post-selected event include the answer coordinate and a finite set
+of constant coordinates with rational amplitudes $c_i$, and let the accepted set be a subset $J$;
+then $W_{\mathrm{post}}=C+\gamma F^2$ and $W_{\mathrm{acc}}=C_J$ with $C=\sum_Ic_i^2$,
+$C_J=\sum_Jc_i^2$, $\gamma>0$. Choosing $C_J=\lambda C$ --- possible because every positive
+rational is a sum of at most four rational squares --- gives $W_{\mathrm{acc}}=\lambda
+W_{\mathrm{post}}$ if and only if $F=0$.
+\item[\textbf{R6}] \emph{$a=0$ gives $C_=P$.} Containment: $F_{\mathrm{acc}}=0$. Reverse: accept the
+single answer coordinate of \cite[Theorem 6.3]{kqc}, whose weight is $\gamma F^2$.
+\item[\textbf{R7}] \emph{$p>0$ and $a\le p$ is degenerate.} Proposition~\ref{prop:degenerate}.
+\end{enumerate}
+
+\section{The catalogue}\label{app:catalogue}
+
+Each entry is a machine of Definition~\ref{def:machine} together with its weight pair and the
+verdict of each rule; all entries are verified axiom by axiom in exact arithmetic. The letter
+$G$ marks a machine with the strong sector condition.
+
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+machine & $(W_{\mathrm{post}},W_{\mathrm{acc}})$ & threshold & equality \\
+\midrule
+$A$, dim 2 & $(1,4/3)$ & accept & reject \\
+$B$, dim 2 & $(-9/16,-9/16)$ & reject & accept \\
+$C$, dim 4, $G$ & $(1,144/169)$ & accept & reject \\
+$D$, dim 4, $G$ & $(0,0)$ & reject & accept \\
+$E$, dim 2, non-projective & leaf sum $1$, operator $289/169$ & --- & --- \\
+$G_3$, dim 3, $G$ & $(1,144/169)$ & accept & reject \\
+$H$, dim 2 & $(-1,0)$ & reject & reject \\
+$P_1$--$P_2$, dim 16 & compensating pair, difference $0$ & --- & neither factor \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Machine $A$ separates the threshold rule from the equality rule in the direction
+``threshold accepts, equality rejects''; $B$ in the other; $C$ and $G_3$ do so while satisfying the
+sector condition and the post-selection bound; $D$ is the degenerate case $W_{\mathrm{post}}=0$; $E$
+is the family for which completeness alone does not license the answer law; $H$ separates the
+one-sided and zero-test rules from both; and $P_1\otimes P_2$ is the tensor composite whose
+difference vanishes although neither factor's does.
+
+\begin{thebibliography}{99}\small
+
+\bibitem{kqc} M.~Truong, T.~Nguyen, \emph{Krein spaces and quantum computation: the class is
+$\mathrm{PostBQP}$}, \texttt{results/tex/krein-qc.tex}, the companion paper.
+
+\bibitem{aaronson} S.~Aaronson, \emph{Quantum computing, postselection, and probabilistic
+polynomial-time}, arXiv:quant-ph/0412187; Proc.\ R.\ Soc.\ A \textbf{461} (2005).
+
+\bibitem{pwb} H.~Pashayan, J.~J.~Wallman, S.~D.~Bartlett, \emph{Estimating outcome probabilities of
+quantum circuits using quasiprobabilities}, arXiv:1503.07525.
+
+\bibitem{mari} A.~Mari, J.~Eisert, \emph{Positive Wigner functions render classical simulation of
+quantum computation efficient}, arXiv:1208.3660.
+
+\bibitem{veitch} V.~Veitch, S.~A.~Hamed Mousavian, D.~Gottesman, J.~Emerson, \emph{The resource
+theory of stabilizer computation}, arXiv:1307.7171.
+
+\bibitem{fr} L.~Fortnow, N.~Reingold, \emph{PP is closed under truth-table reductions}, Inform.\ and
+Comput.\ \textbf{124} (1996) 1--6.
+
+\bibitem{brs} R.~Beigel, N.~Reingold, D.~Spielman, \emph{PP is closed under intersection},
+J.\ Comput.\ System Sci.\ \textbf{50} (1995) 191--202.
+
+\bibitem{toda} S.~Toda, \emph{PP is as hard as the polynomial-time hierarchy}, SIAM J.\ Comput.\
+\textbf{20} (1991) 865--877.
+
+\bibitem{ffk} S.~Fenner, L.~Fortnow, S.~Kurtz, \emph{Gap-definable counting classes}, J.\ Comput.\
+System Sci.\ \textbf{48} (1994) 116--148.
+
+\bibitem{zoo} Complexity Zoo, entries $C_{=}P$, $\mathrm{NQP}$ and $\PP$,
+\texttt{https://complexityzoo.net/Complexity\_Zoo:C}, \texttt{:N}, \texttt{:P}.
+
+\end{thebibliography}
+
+\end{document}

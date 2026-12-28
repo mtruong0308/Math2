@@ -1,0 +1,23 @@
+import Final
+
+open WeilCSM
+
+#print axioms WeilCSM.contourShiftMult_of_horizontalGrowthBound
+#print axioms WeilCSM.tendsto_lineIntegralTrunc_half
+#print axioms WeilCSM.contour_identity_half
+#print axioms WeilCSM.explicitFormula31Mult_of_horizontalGrowthBound
+#print axioms WeilCSM.contourShiftReal_of_horizontalGrowthBound_simple
+#print axioms WeilCSM.explicitFormula31_of_horizontalGrowthBound_simple
+#print axioms WeilCSM.explicitFormula_of_horizontalGrowthBound_simple
+#print axioms WeilCSM.tendsto_horizontal_half
+#print axioms WeilCSM.zeroSum_diff_bound
+#print axioms WeilCSM.integral_Glim_eq
+#print axioms WeilCSM.tendsto_integral_Glit
+#print axioms WeilCSM.exists_bound_Glit
+#print axioms WeilCritLineRe.contourShiftReal_of_mult
+#print axioms WeilCritLineRe.explicitFormula31Mult_of_multZeroCounting_contourMult
+#check @WeilCSM.contourShiftMult_of_horizontalGrowthBound
+#check @WeilCSM.explicitFormula31Mult_of_horizontalGrowthBound
+#check @WeilCSM.explicitFormula31_of_horizontalGrowthBound_simple
+#check @WeilCSM.HorizontalGrowthHalf
+#check @WeilCSM.HorizontalGrowthBound

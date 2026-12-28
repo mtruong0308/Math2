@@ -1,0 +1,44 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{pdfpages}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The rapidity-envelope coefficient at the golden ratio, with the cone-sum companion},
+            pdfsubject={Cone-restricted indefinite lattice sum, D=6, s=3}}
+\pagestyle{empty}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Two notes on the rapidity envelope\\[0.3em]
+of the cone-restricted indefinite lattice sum}\\[1.4em]
+{\large Part I: the coefficient at the golden ratio (8 pages)\\[0.2em]
+Part II: doing both sums at once (5 pages)}
+\end{center}
+\vspace{1.2em}
+\noindent\rule{\textwidth}{0.4pt}
+\vspace{0.6em}
+
+\begin{description}
+\item[Part I.] \emph{The rapidity-envelope coefficient at the golden ratio: a machine-checked proof.}
+The gap identity $\varphi^k(F_{k+1}-\varphi F_k)=(-1)^k$, Binet's error, the exact mass-squared
+bound $|q_{2m}-2\varphi/\sqrt5|\le\varphi^{-4m}$, the rapidity spacing $\eta_{m+1}-\eta_m\to2\log\varphi$,
+the exact amplitude $\frac{5\sqrt5}{8\varphi^3\log\varphi}\zeta(3)L(3,\chi_5)=0.7044788044263496\ldots$,
+and a status table separating what is Mathlib's, what is proved on paper, and what is machine-checked
+in \texttt{results/lean/phi\_rapidity.lean}. (8 pages)
+
+\item[Part II.] \emph{Doing both sums at once.} The two-dimensional cone sum over momenta and windings,
+its absolute convergence, the staircase in the opening angle with its exact jumps at rational ratios,
+and the exact constants at $L_4/L_0\in\mathbb{Q}$. (5 pages)
+\end{description}
+
+\vspace{1em}
+\noindent The two notes were typeset independently and are reproduced here unchanged; each keeps its
+own pagination, numbering and references.
+\clearpage
+
+\includepdf[pages=-,link,addtotoc={1,section,1,{Part I: the coefficient at the golden ratio},part1}]{phi_rapidity.pdf}
+\includepdf[pages=-,link,addtotoc={1,section,1,{Part II: doing both sums at once},part2}]{../kk-simul.pdf}
+
+\end{document}

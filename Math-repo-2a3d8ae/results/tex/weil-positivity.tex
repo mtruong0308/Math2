@@ -1,0 +1,964 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black,
+  pdftitle={Weil positivity and the Riemann hypothesis: a Lean 4 formalization},
+  pdfauthor={M. Truong}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\LEAN}[1]{\texttt{#1}}
+\newcommand{\STATUS}[1]{\textsf{\footnotesize #1}}
+
+\setlength{\emergencystretch}{3em}
+\tolerance=2000
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Weil positivity and the Riemann hypothesis}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\title{\bfseries Weil positivity and the Riemann hypothesis:\\[0.3em]
+a Lean~4 formalization\\[0.5em]
+{\large\mdseries analytic inputs unconditional (the explicit formula in multiplicity-weighted form), Weil's converse an explicit hypothesis}}
+
+\author{M.~Truong}
+\date{28 December 2026 --- draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We report the present state of a Lean~4 (Mathlib) formalization of Weil's criterion for the
+Riemann hypothesis.  The formal development isolates the deep direction of the criterion as an
+explicit proposition, \LEAN{WeilEF.\allowbreak{}WeilConverse} : \LEAN{WeilPositivity} $\to$
+\LEAN{RiemannHypothesis}.  Every analytic input is unconditional, with one exception (simplicity of the zeros, needed only for the distinct-zero form): the zero structure
+of $\zeta$, the Riemann--von Mangoldt bound $N(T)\le CT\log T$, convergence of the symmetric
+Weil zero sums, the truncated Mellin--Perron identity, the archimedean identity (through Gauss's
+digamma representation), and the Weil explicit formula --- in its multiplicity-weighted form
+proved unconditionally (\LEAN{GoodHeight.\allowbreak{}explicitFormula31Mult\_\allowbreak{}unconditional}), and in its
+distinct-zero form conditional only on simplicity of the nontrivial zeros.  The easy half of
+Weil's criterion, $\mathrm{RH} \Rightarrow$ Weil positivity, is proved.  The converse
+implication, and hence the Riemann hypothesis, is \emph{not} proved: it is kept as a named
+hypothesis and its reductions to a Paley--Wiener peak statement are recorded.  Theorem and definition
+environments carry their Lean names, and every formal item has an explicit status.  \textbf{No proof of the Riemann
+hypothesis is claimed.}
+\end{abstract}
+
+\noindent
+\textbf{Status at a glance.}
+\begin{center}
+\fbox{\parbox{0.95\textwidth}{\small\raggedright
+\textbf{Proved unconditionally in Lean:} zero structure; $N(T)\le C\,T\log T$; Weil convergence;
+Mellin--Perron; the archimedean identity; the multiplicity-weighted explicit formula
+(\LEAN{ExplicitFormula31Mult}).\par\smallskip
+\textbf{Proved under the named hypothesis \LEAN{SimpleNontrivialZeros}:} the distinct-zero
+explicit formula (\LEAN{ExplicitFormula31}, \LEAN{ExplicitFormula}).\par\smallskip
+\textbf{Proved under the named hypothesis \LEAN{WeilEF.\allowbreak{}WeilConverse}:} Weil's criterion
+$\mathrm{RH}\Leftrightarrow$ \LEAN{WeilPositivity}; the geometric form also uses \LEAN{ExplicitFormula}
+(from \LEAN{SimpleNontrivialZeros}) and \LEAN{WeilConvergence}.\par\smallskip
+\textbf{Not proved, and not claimed:} the Riemann hypothesis; \LEAN{WeilEF.\allowbreak{}WeilConverse};
+\LEAN{SimpleNontrivialZeros}.}}
+\end{center}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+The Riemann hypothesis (RH) states that every nontrivial zero of the Riemann zeta function
+$\zeta$ has real part $\tfrac12$.  Among its many equivalent formulations (Li's criterion \cite{Li97} is one) Weil's criterion
+\cite{Weil52} is distinguished by being a positivity statement.  For an even real test function
+$f\in C_c^\infty(\R)$ put
+\[
+  \Phi_f(s) \;=\; \int_\R f(u)\,e^{(s-\frac12)u}\,\dd u,\qquad s\in\C ,
+\]
+so that on the critical line $\Phi_f(\tfrac12+i\gamma)=\int_\R f(u)\cos(\gamma u)\,\dd u$ is
+real.  The Weil quadratic form, in its truncated zero-sum form, is
+\[
+  Q_T(f)\;=\;\sum_{\substack{\rho\ \text{a nontrivial zero}\\ |\rho|\le T}}\Phi_f(\rho)^2 ,
+\]
+and, if the limit exists, $Q(f)=\lim_{T\to\infty} Q_T(f)$.  Under RH every zero is
+$\rho=\tfrac12+i\gamma$, so $Q(f)=\sum_\gamma F(\gamma)^2$ with $F(\gamma)=\Phi_f(\tfrac12+i\gamma)\in\R$ and
+hence $Q(f)\ge0$.  Weil's theorem \cite{Weil52} is the converse: if $Q(f)\ge0$ for every even
+real $f\in C_c^\infty(\R)$, then RH holds.  The proof of the converse uses a Paley--Wiener
+function sharply peaked at an off-line zero, whose contribution to $Q$ is negative.
+
+This paper is a status report for a Lean~4 formalization of this criterion.  Its purpose is to
+state precisely, with machine-checked names, what is proved and what is not.  The short answer:
+all analytic inputs are proved unconditionally, the explicit formula in multiplicity-weighted
+form (and in distinct-zero form from simplicity of the zeros); the one direction that is not
+proved is Weil's converse itself, which is kept as an explicit hypothesis.
+
+\paragraph{What is proved.}
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item The formal definitions (test functions, $\Phi_f$, nontrivial zeros, the truncated sum
+$Q_T$, the limits, the explicit formula, the archimedean and geometric sides) and their basic
+identities: conjugation, $\Phi_f(1-s)=\Phi_f(s)$, $\Phi_f(1)=\Phi_f(0)$, the critical-line
+formula, $\Phi_{f*f}=\Phi_f^2$, and the symmetry $\rho\mapsto1-\rho$, $\rho\mapsto\bar\rho$ of
+the zeros (\S\ref{sec:set}).
+\item Unconditionally: the zero structure of $\zeta$; the Riemann--von Mangoldt bound
+$N(T)\le C\,T\log T$; convergence of the symmetric zero sums; the truncated Mellin--Perron
+identity; the archimedean identity, through a complete proof of Gauss's digamma representation;
+the real-part critical-line limit; the good-height Borel--Carath\'eodory bound; and the
+multiplicity-weighted explicit formula (\S\ref{sec:uncond}, \S\ref{sec:ef}).
+\item The easy half of Weil's criterion: RH implies Weil positivity, in the limit form and in
+the squared pairing form (\S\ref{sec:easy}).
+\item Weil's criterion, $\mathrm{RH}\Leftrightarrow$ Weil positivity, and its geometric
+(prime-only) form, as theorems conditional on \LEAN{WeilEF.\allowbreak{}WeilConverse} (for the
+geometric form also on \LEAN{ExplicitFormula} and \LEAN{WeilConvergence}; \LEAN{ExplicitFormula}
+follows from \LEAN{SimpleNontrivialZeros}) (\S\ref{sec:criterion}).
+\end{enumerate}
+
+\paragraph{What is not proved.}
+The Riemann hypothesis itself is not proved, and no part of this development is a proof of it.
+The converse implication \LEAN{WeilEF.\allowbreak{}WeilConverse} : \LEAN{WeilPositivity} $\to$
+\LEAN{RiemannHypothesis} is a definition, never proved unconditionally; and \LEAN{SimpleNontrivialZeros}
+(simplicity of all nontrivial zeros) is likewise a hypothesis, needed only to pass from the
+multiplicity-weighted explicit formula to the distinct-zero form.  Section~\ref{sec:converse}
+lists the reductions of \LEAN{WeilConverse} that the formalization records: they isolate a
+classical input (for most of them a Paley--Wiener peak or separation statement) that is not
+formalized here.  A proof of any of these would give \LEAN{WeilConverse} (and, together with a
+proof of Weil positivity, the Riemann hypothesis).
+
+\paragraph{Relation to the analytic note.}
+The development formalizes the analytic zero-side core of the note
+\LEAN{results/\allowbreak{}kk-weil-explicit-formula.\allowbreak{}md} in this repository (the explicit formula in \S3, the Weil
+quadratic form and its prime-only formula in \S4 of that note), whose statements and convention
+we follow \cite{kknote}.  Standard background is in \cite{Titchmarsh86,Edwards74,IK04}.  A summary of the successive formalization rounds, with file names, is in
+\LEAN{results/\allowbreak{}lean/\allowbreak{}weil\_\allowbreak{}positivity/\allowbreak{}README.\allowbreak{}md} and its subdirectory \LEAN{README.\allowbreak{}md} files.
+
+\paragraph{Roadmap.}
+Section~\ref{sec:set} fixes the formal definitions.  Section~\ref{sec:uncond} lists the
+unconditional analytic components.  Section~\ref{sec:ef} states the explicit formula.
+Section~\ref{sec:easy} gives the easy half of Weil's criterion, Section~\ref{sec:criterion} the
+criterion conditional on the converse, and Section~\ref{sec:converse} the unproved converse and
+its reductions.
+Section~\ref{sec:formal} records the formalization environment, corrections and checks, and the
+appendix is a ledger of declarations.
+
+\section{Setting and formal definitions}\label{sec:set}
+
+\subsection{Test functions and the transform \texorpdfstring{$\Phi$}{Phi}}
+
+\begin{definition}[Test function; \LEAN{WeilEF.\allowbreak{}EvenRealTest}]
+A function $f:\R\to\R$ is an \emph{even real test function} if it is $C^\infty$ (in the
+current Mathlib notation \LEAN{ContDiff $\R$ $\infty$}), has compact support and is even.
+\end{definition}
+
+\begin{definition}[The transform $\Phi$; \LEAN{WeilEF.\allowbreak{}Phi}, \LEAN{WeilEF.\allowbreak{}fhat}]
+For $f:\R\to\R$ and $s\in\C$,
+\[
+  \widehat f(z)=\int_\R f(u)\,e^{izu}\,\dd u,\qquad
+  \Phi_f(s)=\int_\R f(u)\,e^{(s-\frac12)u}\,\dd u .
+\]
+\end{definition}
+
+The basic identities proved in \LEAN{results/\allowbreak{}lean/\allowbreak{}weil\_\allowbreak{}positivity/\allowbreak{}weil\_\allowbreak{}explicit\_\allowbreak{}formula.\allowbreak{}lean}
+(namespace \LEAN{WeilEF}) are:
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \LEAN{Phi\_\allowbreak{}eq\_\allowbreak{}fhat} : $\Phi_f(s)=\widehat f\bigl((s-\tfrac12)/i\bigr)$;
+\item \LEAN{Phi\_\allowbreak{}conj} : $\overline{\Phi_f(s)}=\Phi_f(\bar s)$;
+\item \LEAN{Phi\_\allowbreak{}one\_\allowbreak{}sub} : $\Phi_f(1-s)=\Phi_f(s)$ for even $f$; hence
+      \LEAN{Phi\_\allowbreak{}one\_\allowbreak{}eq\_\allowbreak{}Phi\_\allowbreak{}zero} : $\Phi_f(1)=\Phi_f(0)$;
+\item \LEAN{Phi\_\allowbreak{}critical\_\allowbreak{}line} : $\Phi_f(\tfrac12+i\gamma)=\int_\R f(u)\cos(\gamma u)\,\dd u\in\R$
+      for an even real test function;
+\item \LEAN{Phi\_\allowbreak{}differentiable} : $s\mapsto\Phi_f(s)$ is entire;
+\item \LEAN{Phi\_\allowbreak{}convSelf} : $\Phi_{f*f}(s)=(\Phi_f(s))^2$ for $f$ an even real test function.
+\end{itemize}
+All are unconditional theorems: \LEAN{Phi\_\allowbreak{}eq\_\allowbreak{}fhat} and \LEAN{Phi\_\allowbreak{}conj} take no
+hypotheses, \LEAN{Phi\_\allowbreak{}one\_\allowbreak{}sub} and \LEAN{Phi\_\allowbreak{}one\_\allowbreak{}eq\_\allowbreak{}Phi\_\allowbreak{}zero} only \LEAN{Function.Even} $f$, and
+\LEAN{Phi\_\allowbreak{}critical\_\allowbreak{}line}, \LEAN{Phi\_\allowbreak{}differentiable}, \LEAN{Phi\_\allowbreak{}convSelf} an \LEAN{EvenRealTest} $f$.
+
+\subsection{Zeros and the truncated Weil sum}
+
+\begin{definition}[Nontrivial zero; \LEAN{WeilEF.\allowbreak{}NontrivialZero}]
+$\rho\in\C$ is a \emph{nontrivial zero} if $\rho$ is a zero of $\zeta$, $\rho\ne1$, and $\rho$
+is not of the form $-2(n+1)$ with $n\in\N$.  \LEAN{WeilEF.\allowbreak{}zeroSet T} is the \LEAN{Finset} of
+nontrivial zeros with $|\rho|\le T$ (the ball convention; the vertical-strip ordering
+$|\operatorname{Im}\rho|\le T$ of the note agrees with it for the truncated zero sums, the
+agreement lemma \LEAN{ballStripAgreement\_\allowbreak{}of\_\allowbreak{}zeroCounting} in \LEAN{contour/}); it is
+finite because the zero set of $\zeta$ is discrete and the closed ball is compact.  The symmetries \LEAN{NontrivialZero.\allowbreak{}conj} and
+\LEAN{NontrivialZero.\allowbreak{}one\_\allowbreak{}sub} prove $\rho\mapsto\bar\rho$ and $\rho\mapsto1-\rho$ preserve
+nontrivial zeros.
+\end{definition}
+
+\begin{definition}[Truncated sum, limits, positivity]
+Using \LEAN{WeilEF.\allowbreak{}Qtrunc f T} $=\sum_{\rho\in\texttt{zeroSet}\,T}(\Phi_f(\rho))^2$, we set
+(inside namespace \LEAN{WeilEF}):
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \LEAN{WeilSum f L} : $Q_T(f)\to L\in\C$ as $T\to\infty$;
+\item \LEAN{IsWeilLimit f L} : $\operatorname{Re} Q_T(f)\to L\in\R$ as $T\to\infty$;
+\item \LEAN{WeilQ f} : the limiting value of $\operatorname{Re}Q_T(f)$ if it exists, and $0$
+otherwise;
+\item \LEAN{WeilConvergence} : $\forall f$ even real $\exists L$, \LEAN{IsWeilLimit f L};
+\item \LEAN{WeilPositivity} : $\forall f\,L$, \LEAN{EvenRealTest f} $\to$ \LEAN{IsWeilLimit f L}
+$\to 0\le L$;
+\item \LEAN{WeilPositivityQ} : $\forall f$, \LEAN{EvenRealTest f} $\to 0\le$ \LEAN{WeilQ f};
+\item \LEAN{WeilConverse} : \LEAN{WeilPositivity} $\to$ \LEAN{RiemannHypothesis}.
+\end{itemize}
+\end{definition}
+
+\subsection{The explicit formula and the geometric side}
+
+Let $\Lambda$ be the von Mangoldt function \cite{Davenport} and $\psi=\Gamma'/\Gamma$ the digamma function; $\gamma$ is Euler's constant.  For
+an even real test function $g$ put
+\[
+  \text{primeSum}(g)=2\sum_{n\ge1}\frac{\Lambda(n)}{\sqrt n}\,g(\log n),\qquad
+  \text{primeSumGen}(g)=\sum_{n\ge1}\frac{\Lambda(n)}{\sqrt n}\bigl(g(\log n)+g(-\log n)\bigr),
+\]
+\[
+  \text{archIntegral}(g)=\frac{1}{2\pi}\int_{\R}\Bigl(\int_{\R}g(u)\cos(tu)\,\dd u\Bigr)
+     \Bigl(-\log\pi+\operatorname{Re}\psi\Bigl(\frac14+\frac{it}{2}\Bigr)\Bigr)\dd t .
+\]
+The unsymmetrised and symmetrised zero sides are, at truncation $T$,
+\[
+  \text{zeroSide31}(g,T)=\Phi_g(1)+\Phi_g(0)-\sum_{\rho\in\texttt{zeroSet}\,T}\Phi_g(\rho),
+\]
+\[
+  \text{zeroSide}(g,T)=2\Phi_g(1)-\sum_{\rho\in\texttt{zeroSet}\,T}\Phi_g(\rho).
+\]
+The two forms of the explicit formula (\LEAN{WeilEF.\allowbreak{}ExplicitFormula31}, \LEAN{WeilEF.\allowbreak{}ExplicitFormula})
+are the two \LEAN{Tendsto} statements
+\[
+\begin{aligned}
+  \Phi_g(1)+\Phi_g(0)-\sum_{|\rho|\le T}\Phi_g(\rho)&\longrightarrow
+     \text{primeSumGen}(g)-\text{archIntegral}(g),\\
+  2\Phi_g(1)-\sum_{|\rho|\le T}\Phi_g(\rho)&\longrightarrow
+     \text{primeSum}(g)-\text{archIntegral}(g),
+\end{aligned}
+\tag{EF}
+\]
+for every even real test function $g$, as $T\to\infty$; their equivalence is
+\LEAN{explicitFormula31\_\allowbreak{}iff} (unconditional).  The \emph{archimedean identity}
+(\LEAN{WeilEF.\allowbreak{}ArchimedeanIdentity}) is the identity, for even real $f$ supported in $[-L,L]$
+with $g=f*f$ and $L>0$,
+\[
+  \text{archIntegral}(g)=\text{archX}(g,L):=
+  -\bigl(\gamma+\log\pi+\log(1-e^{-4L})\bigr)g(0)
+\]
+\[
+  +\int_0^{2L}\frac{2[e^{-2x}g(0)-e^{-x/2}g(x)]}{1-e^{-2x}}\dd x .
+\tag{A}
+\]
+With $g=f*f$ one has $\text{primeSum}(g)=2\sum_{n}\Lambda(n)n^{-1/2}g(\log n)$ and
+$\Phi_g(s)=\Phi_f(s)^2$; the prime-only side, \LEAN{WeilEF.\allowbreak{}geometricSide f L}, is
+\[
+  G(f,L)=2\,(\operatorname{Re}\Phi_f(1))^2+\text{archX}(f*f,L)-\text{primeSum}(f*f),
+\]
+\[
+  \LEAN{GeometricPositivity}:\quad \forall f\,L,\quad \LEAN{EvenRealTest} f\ \to\ 0<L\ \to\
+  (\forall u,\ L<|u|\to f\,u=0)
+\]
+\[
+  \Longrightarrow\quad 0\le G(f,L).
+\]
+
+\subsection{Multiplicity-weighted variants}
+
+For a nontrivial zero $\rho$ let
+$m_\rho=\LEAN{WeilPositivity.\allowbreak{}zetaZeroMult}\ \rho$
+(defined as $\mathtt{analyticOrderNatAt}\ \texttt{riemannZeta}\ \rho$, a natural number; in the
+contour namespace \LEAN{WeilCritLineRe.\allowbreak{}zeroMult}\ $\rho$ is the same multiplicity
+as a complex number).  For $h_\rho:\LEAN{NontrivialZero}\ \rho$,
+\LEAN{zetaZeroMult\_\allowbreak{}spec} gives the local factorization
+$\zeta(z)=(z-\rho)^{m_\rho}g(z)$ with $g(\rho)\ne0$.  The multiplicity-weighted explicit formula replaces
+$\sum_\rho\Phi_g(\rho)$ by $\sum_\rho m_\rho\Phi_g(\rho)$
+(\LEAN{WeilCritLineRe.\allowbreak{}ExplicitFormula31Mult},
+\LEAN{ExplicitFormulaMult}).  The hypothesis \LEAN{SimpleNontrivialZeros} says every
+nontrivial zero has multiplicity $1$; \LEAN{AllNontrivialZerosSimple} is the same statement phrased with \LEAN{zetaZeroMult} in the
+multiplicity file.  Under simplicity the multiplicity-weighted and ordinary truncated sums
+agree (\LEAN{QmultTrunc\_eq\_Qtrunc\_of\_all\_simple}; the ball-local version is
+\LEAN{QmultTrunc\_\allowbreak{}eq\_\allowbreak{}Qtrunc\_\allowbreak{}of\_\allowbreak{}simple}).
+
+\subsection{The contour shift}
+
+The contour form of the explicit formula is phrased with three objects in namespace
+\LEAN{WeilCritLineRe} (files \LEAN{results/\allowbreak{}lean/\allowbreak{}weil\_\allowbreak{}positivity/\allowbreak{}contour/\allowbreak{}}):
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \LEAN{critLineRePartial g T} : the real-part principal-value critical-line integral
+      $\frac{1}{2\pi}\int_{-T}^{T}\operatorname{Re}\bigl[(-\zeta'/\zeta)(\tfrac12+it)\Phi_g(\tfrac12+it)\bigr]\,\dd t$;
+\item \LEAN{ContourShiftReal} and \LEAN{ContourShiftMult} : the identity comparing the line
+$\operatorname{Re}s=c$ ($c>1$) with the pole term $\Phi_g(1)$, the zero terms and the
+critical-line term, up to $o(1)$; the zero sum runs over the strip
+$\operatorname{Im}\rho\in[-T,T]$ (\LEAN{stripSet T}) and each term carries the weight
+\LEAN{zeroWeight} $\rho$ ($1$ off the critical line, $\frac12$ on it, $0$ otherwise), with
+\LEAN{zeroMult} $\rho$ as an extra factor in \LEAN{ContourShiftMult};
+\item the equivalences \LEAN{contourShiftMult\_\allowbreak{}iff\_\allowbreak{}explicitFormula31Mult} and
+      \LEAN{contourShiftReal\_\allowbreak{}iff\_\allowbreak{}explicitFormula31}.
+\end{itemize}
+\section{Unconditional analytic components}\label{sec:uncond}
+
+Unless stated otherwise, the theorems quoted in this section have no named hypothesis beyond
+the definitions.  Their \LEAN{\#print axioms} lines are contained in
+\LEAN{[propext, Classical.\allowbreak{}choice, Quot.\allowbreak{}sound]} (some files with \texttt{open Classical}
+print \texttt{choice} for \texttt{Classical.choice}).  Where a result carries a hypothesis, this is
+stated at the point of quotation.
+
+\subsection{Zero structure}
+
+\begin{theorem}[Zero structure; \LEAN{ZetaZeroStructure}, file \LEAN{zero\_\allowbreak{}structure.\allowbreak{}lean}]
+\leavevmode
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item \LEAN{zeta\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}imp\_\allowbreak{}trivial\_\allowbreak{}or\_\allowbreak{}strip} : if $\zeta(s)=0$, then either
+      $s=-2(n+1)$ for some $n\in\N$, or $0<\operatorname{Re}s<1$.
+\item \LEAN{trivial\_\allowbreak{}zero\_\allowbreak{}iff} : $\zeta(s)=0$ and $\operatorname{Re}s\le0$ iff
+      $s=-2(n+1)$ for some $n\in\N$.
+\item \LEAN{nontrivialZero\_\allowbreak{}iff} : \LEAN{NontrivialZero} $\rho$ iff $\zeta(\rho)=0$ and
+      $0<\operatorname{Re}\rho<1$.
+\item \LEAN{NontrivialZero.\allowbreak{}conj}, \LEAN{NontrivialZero.\allowbreak{}one\_\allowbreak{}sub} : $\bar\rho$ and $1-\rho$
+      are nontrivial zeros whenever $\rho$ is.
+\item \LEAN{finite\_\allowbreak{}nontrivialZeros\_\allowbreak{}im\_\allowbreak{}le} : for every $T$, the set
+      $\{\rho : \text{nontrivial zero},\ |\operatorname{Im}\rho|\le T\}$ is finite.
+\end{enumerate}
+\end{theorem}
+
+(The last statement supplies the finite partial sums of the symmetric ordering
+$\lim_{T\to\infty}\sum_{|\gamma|\le T}$ used in the note.)  Under the hypothesis
+\LEAN{RiemannHypothesis}, the file also proves the expected consequences
+(\LEAN{RiemannHypothesis.\allowbreak{}re\_\allowbreak{}eq\_\allowbreak{}half\_\allowbreak{}of\_\allowbreak{}nontrivialZero},
+\LEAN{RiemannHypothesis.\allowbreak{}zerosInBall\_\allowbreak{}filter\_\allowbreak{}eq\_\allowbreak{}zerosInStrip}).
+
+\subsection{The zero-counting bound and convergence}
+
+\begin{definition}[\LEAN{WeilZeroConv.\allowbreak{}ZeroCountingBound}; file \LEAN{contour/\allowbreak{}ZeroCounting.\allowbreak{}lean}]
+\leavevmode
+\[
+  \exists C>0,\ \forall T\ge2:\quad N(T):=\#\{\rho\in\texttt{zeroSet}\,T\}\ \le\ C\,T\log T .
+\]
+\end{definition}
+
+\begin{theorem}[Target A; namespace \LEAN{TargetA}, files \LEAN{contour/\allowbreak{}TargetA.\allowbreak{}lean} and \LEAN{contour/\allowbreak{}TargetAMultiplicity.\allowbreak{}lean}]
+\leavevmode
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item \LEAN{TargetA.\allowbreak{}zeroCountingBound} : \LEAN{WeilZeroConv.\allowbreak{}ZeroCountingBound}.
+\item \LEAN{TargetA.\allowbreak{}weilConvergence} : \LEAN{WeilEF.\allowbreak{}WeilConvergence}.
+\item \LEAN{TargetA.\allowbreak{}exists\_\allowbreak{}multiplicity\_\allowbreak{}zeroCountingBound} : there is $C>0$ such that
+      $\sum_{\rho\in\texttt{zeroSet}\,T}\text{multiplicity}(\rho)\le C\,T\log T$ for all $T\ge2$.
+\end{enumerate}
+\end{theorem}
+
+The proof follows the classical Jensen route: the function
+$\xi(s)=\tfrac12\bigl(s(s-1)\,Z(s)+1\bigr)$ (\LEAN{XiBasic.\allowbreak{}xi}), where
+$Z=\mathtt{completedRiemannZeta\_0}$ is Mathlib's pole-free completed zeta function, is entire;
+its zeros are exactly the nontrivial zeros
+(\LEAN{XiBasic.\allowbreak{}xi\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}iff}); it satisfies the growth bound
+\LEAN{XiBasic.\allowbreak{}exists\_\allowbreak{}xi\_\allowbreak{}bound} $\|\xi(s)\|\le\exp\bigl(C(\|s\|+3)\log(\|s\|+3)\bigr)$ for
+$\|s\|\ge2$; and Jensen's formula (\LEAN{AnalyticOnNhd.\allowbreak{}sum\_\allowbreak{}divisor\_\allowbreak{}le}) on
+$\operatorname{closedBall}(0,T)\subset\operatorname{closedBall}(0,2T)$ gives the bound.
+Convergence of the real parts of the ball-truncated zero sums (\LEAN{WeilEF.\allowbreak{}WeilConvergence})
+is then deduced from the zero-counting bound
+(\LEAN{WeilZeroConv.\allowbreak{}weilConvergence\_\allowbreak{}of\_\allowbreak{}zeroCounting}, a reduction from \LEAN{ZeroCountingBound}).
+
+\subsection{Mellin--Perron}
+
+\begin{theorem}[\LEAN{WeilMP.\allowbreak{}mellinPerron}; file \LEAN{contour/\allowbreak{}MellinPerron.\allowbreak{}lean}]
+\leavevmode
+\[
+  \LEAN{WeilContour.\allowbreak{}MellinPerron}:\quad
+  \forall g\ \text{even real},\ \forall c>1:
+\]
+\[
+  \frac{1}{2\pi}\int_{-T}^{T}\Bigl(-\frac{\zeta'}{\zeta}\Bigr)(c+it)\,\Phi_g(c+it)\,\dd t
+  \ \longrightarrow\ \frac12\,\mathrm{primeSumGen}(g)\qquad(T\to\infty).
+\]
+\end{theorem}
+
+\noindent This is the truncated form of Mellin--Perron for $-\zeta'/\zeta$, proved
+unconditionally in Lean (\LEAN{WeilMP.\allowbreak{}mellinPerron}).  The proof expands
+$-\zeta'/\zeta=\sum_n\Lambda(n)n^{-s}$ on $\operatorname{Re}s=c>1$ and uses the decay of
+$\Phi_g$ on the vertical line.
+
+\subsection{The archimedean identity and Gauss's digamma representation}
+
+\begin{theorem}[Gauss digamma; namespace \LEAN{GaussProof}, file
+\LEAN{unconditional/\allowbreak{}GaussDigammaProof.\allowbreak{}lean}]
+\leavevmode
+\[
+  \LEAN{GaussProof.\allowbreak{}digamma\_\allowbreak{}eq\_\allowbreak{}integral}:\quad 0<\operatorname{Re}s\ \Rightarrow\
+  \psi(s)=-\gamma+\int_0^1\frac{1-x^{s-1}}{1-x}\,\dd x .
+\]
+The real form used in the explicit formula is \LEAN{WeilArch.\allowbreak{}gaussDigamma} (in the
+file \LEAN{unconditional/\allowbreak{}WeilArchimedeanIdentityUnconditional.\allowbreak{}lean}):
+\[
+  \forall t\in\R:\quad
+  \operatorname{Re}\psi\Bigl(\frac14+\frac{it}{2}\Bigr)
+  =-\gamma+\int_{x\in(0,\infty)}\mathrm{Arch.archK}\ t\ x\,\dd x .
+\]
+\end{theorem}
+
+\begin{theorem}[Archimedean identity (items 1--3 unconditional; items 4--5 from the stated hypotheses); namespace \LEAN{WeilArch}, file
+\LEAN{unconditional/\allowbreak{}WeilArchimedeanIdentityUnconditional.\allowbreak{}lean}]
+\leavevmode
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item \LEAN{WeilArch.\allowbreak{}archGaussDigammaIntegral} : the integral form of Gauss's representation
+      including integrability.
+\item \LEAN{WeilArch.\allowbreak{}archimedeanIdentity} : \LEAN{WeilEF.\allowbreak{}ArchimedeanIdentity}, i.e.\ (A).
+\item \LEAN{WeilArch.\allowbreak{}archimedeanIdentity\_\allowbreak{}general\_\allowbreak{}unconditional} : for every even real test
+      function $g$, every $L>0$ and every $g$ with $g(u)=0$ for $2L<|u|$,
+      $\text{archIntegral}(g)=\text{archX}(g,L)$.
+\item \LEAN{WeilArch.\allowbreak{}weilQ\_\allowbreak{}eq\_\allowbreak{}geometric\_\allowbreak{}unconditional} : from \LEAN{ExplicitFormula} and
+      \LEAN{WeilConvergence} alone, \LEAN{WeilQ f} $=G(f,L)$ for every even real test function
+      $f$ and every $L>0$ with $f(u)=0$ for $|u|>L$.
+\item \LEAN{WeilArch.\allowbreak{}weil\_\allowbreak{}criterion\_\allowbreak{}geometric\_\allowbreak{}unconditional} : from
+      \LEAN{ExplicitFormula}, \LEAN{WeilConvergence} and \LEAN{WeilConverse},
+      $\mathrm{RH}\Leftrightarrow$ \LEAN{GeometricPositivity}.
+\end{enumerate}
+\end{theorem}
+
+The proof of Gauss's representation above starts from the Beta integral
+$B(s,t)=\Gamma(s)\Gamma(t)/\Gamma(s+t)$ as $t\to0^+$.  The same statement
+\LEAN{WeilArch.\allowbreak{}GaussDigamma} has five independent proofs in the tree (the
+Beta-integral one above, and Beta-pole, series, Bohr--Mollerup and convexity routes), in the files
+\LEAN{unconditional/\allowbreak{}WeilArchimedeanIdentityUnconditional.\allowbreak{}lean} (with \LEAN{GaussDigammaProof.\allowbreak{}lean}),
+\LEAN{unconditional/\allowbreak{}m1/\allowbreak{}}, \LEAN{unconditional/\allowbreak{}m3/\allowbreak{}}, \LEAN{unconditional/\allowbreak{}m4/\allowbreak{}},
+\LEAN{unconditional/\allowbreak{}m5/\allowbreak{}}.  The archimedean integral of the explicit formula --- the only
+analytic input of the explicit formula that is not a residue computation --- is therefore
+unconditional.
+
+\subsection{The critical-line limit and the contour shift}
+
+\begin{theorem}[Real-part critical-line limit; \LEAN{WeilCritLineRe}, file
+\LEAN{contour/\allowbreak{}CritLineRe.\allowbreak{}lean}]
+\leavevmode
+\[
+  \LEAN{tendsto\_\allowbreak{}two\_\allowbreak{}mul\_\allowbreak{}critLineRePartial}:\quad
+  \forall g\ \text{even real},
+\]
+\[
+  2\,\LEAN{critLineRePartial\ g\ T}\ \longrightarrow\ \text{archIntegral}(g)\qquad(T\to\infty),
+\]
+where $\LEAN{critLineRePartial\ g\ T}
+=\frac{1}{2\pi}\int_{-T}^{T}\operatorname{Re}\bigl[(-\zeta'/\zeta)(\tfrac12+it)\Phi_g(\tfrac12+it)\bigr]\,\dd t$.
+\end{theorem}
+
+\noindent This is the unconditional real-part principal-value form of the critical-line
+integral.  Its literal complex absolute-integrability version,
+\LEAN{WeilContour.\allowbreak{}CritLineIntegrable}, is false whenever $\zeta$ has a zero on the critical
+line: \LEAN{WeilAudit.\allowbreak{}not\_\allowbreak{}integrable\_\allowbreak{}critLine\_\allowbreak{}of\_\allowbreak{}critical\_\allowbreak{}zero} and
+\LEAN{WeilAudit.\allowbreak{}critLineIntegrable\_\allowbreak{}imp\_\allowbreak{}no\_\allowbreak{}critical\_\allowbreak{}zero} prove this, and
+\LEAN{WeilAudit.\allowbreak{}critLinePartial\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}critical\_\allowbreak{}zero} records that Mathlib's
+interval integral vanishes on the non-integrable integrand.  The development therefore works
+with \LEAN{critLineRePartial} and with the multiplicity-aware shift
+(\S\ref{sec:ef}).
+
+\subsection{The explicit formula}\label{sec:ef}
+
+The contour shift is reduced to a bound for $\zeta'/\zeta$ at heights avoiding the zero
+ordinates.
+
+\begin{definition}[\LEAN{GoodHeight}; namespace \LEAN{GoodHeight}, file
+\LEAN{contour/\allowbreak{}smxvckdmw/\allowbreak{}m5/\allowbreak{}GoodHeightBound.\allowbreak{}lean}]
+$\LEAN{GoodHeight}\ \eta\ T$ says that every nontrivial zero $\rho$ satisfies
+$\eta\le|T-|\operatorname{Im}\rho||$, i.e.\ $T$ is at distance at least $\eta$ from all zero
+ordinates.
+\end{definition}
+
+\begin{theorem}[Good-height bounds and the contour shift; namespace \LEAN{GoodHeight}, directory
+\LEAN{contour/\allowbreak{}smxvckdmw/\allowbreak{}m5/\allowbreak{}}]
+\leavevmode
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item \LEAN{logDeriv\_\allowbreak{}bound\_\allowbreak{}strip} : for fixed $0<\gamma\le\tfrac1{16}$ there are
+      $C>0$, $A\ge0$ such that, for all $T\ge16$ with \LEAN{GoodHeight} $(\gamma/\log(T+2))$
+      $T$, $\bigl\|\zeta'/\zeta(\sigma+iT)\bigr\|\le C\,T^{A}$ on the strip
+      $\tfrac12\le\sigma\le2$.  \LEAN{logDeriv\_\allowbreak{}bound\_\allowbreak{}of\_\allowbreak{}good} : for every
+      $c>1$ the same bound holds on $\tfrac12\le\sigma\le c$.
+\item \LEAN{exists\_\allowbreak{}good\_\allowbreak{}height\_\allowbreak{}seq} : there are $0<\gamma\le\tfrac1{16}$ and a sequence
+      $T:\N\to\R$ with $T_n\to\infty$, $T_n\ge16$, and \LEAN{GoodHeight} $(\gamma/\log(T_n+2))$
+      $T_n$ for every $n$.
+\item \LEAN{tendsto\_\allowbreak{}horizontal\_\allowbreak{}plus\_\allowbreak{}seq} : for a sequence $T_n\to\infty$ with
+      $T_n\ge16$ and $\|\zeta'/\zeta(\sigma+iT_n)\|\le C\,T_n^{A}$ on $\tfrac12\le\sigma\le c$,
+      the upper horizontal integral $\int_{1/2}^{c}(-\zeta'/\zeta)(\sigma+iT_n)\Phi_g(\sigma+iT_n)\,\dd\sigma$
+      tends to $0$.
+\item \LEAN{contourShiftMult\_\allowbreak{}of\_\allowbreak{}good\_\allowbreak{}heights} : \LEAN{WeilCritLineRe.\allowbreak{}ContourShiftMult}.
+\item \LEAN{explicitFormula31Mult\_\allowbreak{}unconditional} : \LEAN{WeilCritLineRe.\allowbreak{}ExplicitFormula31Mult}.
+\item \LEAN{explicitFormulaMult\_\allowbreak{}unconditional} : \LEAN{WeilCritLineRe.\allowbreak{}ExplicitFormulaMult}.
+\end{enumerate}
+\end{theorem}
+
+The bound \LEAN{logDeriv\_\allowbreak{}bound\_\allowbreak{}strip} is a Borel--Carath\'eodory iteration along the grid
+$2-j\eta/2+iT$ (\LEAN{GoodHeight.\allowbreak{}bc\_\allowbreak{}step}, \LEAN{GoodHeight.\allowbreak{}chain\_\allowbreak{}lower});
+\LEAN{logDeriv\_\allowbreak{}bound\_\allowbreak{}of\_\allowbreak{}good} extends it to $\sigma\le c$ using the separate bound on
+$\operatorname{Re}s\ge2$ (\LEAN{exists\_\allowbreak{}logDeriv\_\allowbreak{}bound\_\allowbreak{}ge\_\allowbreak{}two}).  The existence of good heights is a
+covering (measure) argument over the ordinates of the zeros of $\zeta$ in \texttt{zeroSet}
+$(4X)$, using the zero-counting bound (\LEAN{GoodHeight.\allowbreak{}exists\_\allowbreak{}good\_\allowbreak{}height\_\allowbreak{}between}).
+
+\begin{theorem}[The explicit formula: proved forms]
+\leavevmode
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item (Unconditional, multiplicity-weighted.) \LEAN{GoodHeight.\allowbreak{}explicitFormula31Mult\_\allowbreak{}unconditional}
+      and its symmetric form \LEAN{GoodHeight.\allowbreak{}explicitFormulaMult\_\allowbreak{}unconditional}: for every
+      even real test function $g$,
+      \[
+      \Phi_g(1)+\Phi_g(0)-\sum_{|\rho|\le T}m_\rho\Phi_g(\rho)\ \longrightarrow\
+      \mathrm{primeSumGen}(g)-\mathrm{archIntegral}(g),
+      \]
+      and equivalently with $2\Phi_g(1)$ and $\mathrm{primeSum}(g)$, as $T\to\infty$.
+\item (Conditional only on simplicity of zeros.) \LEAN{GoodHeight.\allowbreak{}explicitFormula31\_\allowbreak{}of\_\allowbreak{}simple\_\allowbreak{}unconditional} :
+      \LEAN{WeilCritLineRe.\allowbreak{}SimpleNontrivialZeros} $\to$ \LEAN{WeilEF.\allowbreak{}ExplicitFormula31}.
+      Formally, from \LEAN{SimpleNontrivialZeros} one gets the distinct-zero explicit formula
+      \LEAN{ExplicitFormula31} and \LEAN{ExplicitFormula}.
+\end{enumerate}
+\end{theorem}
+
+The passage from the contour shift to the explicit formula uses the equivalence
+\LEAN{WeilCritLineRe.\allowbreak{}contourShiftMult\_\allowbreak{}iff\_\allowbreak{}explicitFormula31Mult} (proved in
+\LEAN{contour/\allowbreak{}smxva4tu4/\allowbreak{}m4/\allowbreak{}Equivalence.\allowbreak{}lean}) and, in the distinct-zero case,
+\LEAN{contourShiftReal\_\allowbreak{}iff\_\allowbreak{}explicitFormula31}.  The older form
+\LEAN{WeilCritLineRe.\allowbreak{}explicitFormula31\_\allowbreak{}of\_\allowbreak{}contourReal} states
+\LEAN{ContourShiftReal} $\to$ \LEAN{WeilEF.\allowbreak{}ExplicitFormula31}, and
+\LEAN{explicitFormula31\_\allowbreak{}of\_\allowbreak{}contourMult\_\allowbreak{}simple} states
+\LEAN{SimpleNontrivialZeros} $\to$ \LEAN{ContourShiftMult} $\to$ \LEAN{ExplicitFormula31}.
+The half-line form (3.7) of the note is \LEAN{WeilHalf.\allowbreak{}halfLine\_\allowbreak{}form}
+(\LEAN{halfline/\allowbreak{}HalfLine.\allowbreak{}lean}): for $\varphi\in C_c^\infty(0,\infty)$ it is a consequence of
+\LEAN{ExplicitFormula31} and \LEAN{WeilHalf.\allowbreak{}ArchimedeanIdentityGen} (the general even form
+of the archimedean identity, discharged unconditionally by
+\LEAN{WeilArch.\allowbreak{}archimedeanIdentity\_\allowbreak{}general\_\allowbreak{}unconditional}).
+
+\paragraph{What is \emph{not} needed any more.}
+No growth hypothesis remains: the literal pointwise strip bounds on $\zeta'/\zeta$ are false
+near a zero, conditional on the existence of a zero in the strip (\LEAN{ZeroInStrip} $c$, not
+available in Mathlib: \LEAN{WeilRefute.\allowbreak{}not\_\allowbreak{}horizontalGrowthBoundStrip\_\allowbreak{}of\_\allowbreak{}zero} and
+\LEAN{WeilRefute.\allowbreak{}not\_\allowbreak{}weilCSM\_\allowbreak{}horizontalGrowthHalf\_\allowbreak{}of\_\allowbreak{}zero} take it as a hypothesis), and the averaged
+restrictions are not used.  The good-height argument closes \LEAN{ContourShiftMult} with no hypothesis.
+What remains on the analytic side is only the simplicity of the zeros, and only for the
+distinct-zero form of the formula.
+
+\section{The easy half: the Riemann hypothesis implies Weil positivity}\label{sec:easy}
+
+Everything in this section is proved in Lean under the single hypothesis
+\LEAN{(hRH : RiemannHypothesis)}, for every even real test function $f$ (\LEAN{hf : EvenRealTest f}).
+
+\begin{theorem}[Square form; \LEAN{WeilEF}, file \LEAN{weil\_\allowbreak{}explicit\_\allowbreak{}formula.\allowbreak{}lean}]
+\leavevmode
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item \LEAN{Phi\_\allowbreak{}sq\_\allowbreak{}eq\_\allowbreak{}of\_\allowbreak{}RH} : if \LEAN{NontrivialZero} $\rho$, then
+      \[
+        (\Phi_f(\rho))^2
+        =\Bigl(\int_\R f(u)\cos(\operatorname{Im}(\rho)\,u)\,\dd u\Bigr)^2\in[0,\infty).
+      \]
+\item \LEAN{Qtrunc\_\allowbreak{}pairing\_\allowbreak{}of\_\allowbreak{}RH} : for every $T$,
+      \[
+        Q_T(f)=2\!\!\sum_{\substack{\rho\in\texttt{zeroSet}\,T\\ \operatorname{Im}\rho>0}}\!\!\Phi_f(\rho)^2
+        +\begin{cases}\Phi_f(\tfrac12)^2,&\tfrac12\in\texttt{zeroSet}\,T,\\ 0,&\text{otherwise},\end{cases}
+      \]
+      and \LEAN{re\_\allowbreak{}Qtrunc\_\allowbreak{}eq\_\allowbreak{}of\_\allowbreak{}RH} writes its real part as twice a sum of squares plus
+      the single term $(\int f)^2$ if $\tfrac12\in\texttt{zeroSet}\,T$ (and $0$ otherwise).
+\item \LEAN{re\_\allowbreak{}Qtrunc\_\allowbreak{}nonneg\_\allowbreak{}of\_\allowbreak{}RH}, \LEAN{im\_\allowbreak{}Qtrunc\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}RH} : the real part of
+      $Q_T(f)$ is nonnegative and its imaginary part vanishes.
+\item \LEAN{RH\_\allowbreak{}implies\_\allowbreak{}WeilSum\_\allowbreak{}nonneg} : if $Q_T(f)\to L$, then
+      $\operatorname{Im}L=0$ and $0\le\operatorname{Re}L$.
+\item \LEAN{weilPositivity\_\allowbreak{}of\_\allowbreak{}RH} : \LEAN{RiemannHypothesis} $\to$ \LEAN{WeilPositivity}.
+\item \LEAN{weil\_\allowbreak{}criterion\_\allowbreak{}mp} : \LEAN{RiemannHypothesis} $\to$ \LEAN{WeilPositivityQ}.
+\end{enumerate}
+\end{theorem}
+
+The proof of \LEAN{Phi\_\allowbreak{}sq\_\allowbreak{}eq\_\allowbreak{}of\_\allowbreak{}RH} is the observation
+$\rho=\tfrac12+i\gamma$ under RH, whence
+$\Phi_f(\rho)=\int f(u)e^{i\gamma u}\dd u=\int f(u)\cos(\gamma u)\,\dd u$ for even real $f$
+(\LEAN{Phi\_\allowbreak{}critical\_\allowbreak{}line}); the pairing is the symmetry $\rho\mapsto\bar\rho$.  The
+multiplicity-weighted analogue is \LEAN{WeilPositivity.\allowbreak{}weilMultPositivity\_\allowbreak{}of\_\allowbreak{}RH} and
+\LEAN{WeilPositivity.\allowbreak{}re\_\allowbreak{}QmultTrunc\_\allowbreak{}nonneg\_\allowbreak{}of\_\allowbreak{}RH}.
+
+\section{Weil's criterion, conditional on the converse}\label{sec:criterion}
+
+\begin{hypothesis}[Weil's converse; \LEAN{WeilEF.\allowbreak{}WeilConverse}, file
+\LEAN{weil\_\allowbreak{}explicit\_\allowbreak{}formula.\allowbreak{}lean}]
+\[
+  \LEAN{WeilEF.\allowbreak{}WeilConverse}\ :\quad \LEAN{WeilPositivity}\ \longrightarrow\ \LEAN{RiemannHypothesis}.
+\]
+\end{hypothesis}
+
+This is a definition of a proposition, not a theorem.  It is the formal statement of the
+classical converse direction of Weil's criterion: if every real limiting value $L$ of
+$\operatorname{Re}Q_T(f)$ (\LEAN{IsWeilLimit f L}) is nonnegative for every even real test
+function $f$, then the Riemann hypothesis holds.  It is never proved unconditionally in the formal development (the reductions of \S\ref{sec:converse} prove it only from named hypotheses).
+
+\begin{theorem}[Weil's criterion; \LEAN{WeilEF}]
+\leavevmode
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item \LEAN{weil\_\allowbreak{}criterion\_\allowbreak{}of\_\allowbreak{}converse} : \LEAN{WeilConverse} $\to$
+      $(\LEAN{RiemannHypothesis}\Leftrightarrow\LEAN{WeilPositivity})$.
+\item \LEAN{weil\_\allowbreak{}criterion\_\allowbreak{}Q\_\allowbreak{}of\_\allowbreak{}converse} : \LEAN{WeilConverse} $\to$
+      \LEAN{WeilConvergence} $\to$ $(\LEAN{RiemannHypothesis}\Leftrightarrow\LEAN{WeilPositivityQ})$.
+\item \LEAN{weilPositivityQ\_\allowbreak{}iff\_\allowbreak{}weilPositivity} : \LEAN{WeilConvergence} $\to$
+      $(\LEAN{WeilPositivityQ}\Leftrightarrow\LEAN{WeilPositivity})$.
+\end{enumerate}
+\end{theorem}
+
+The proofs combine the easy direction \LEAN{weilPositivity\_\allowbreak{}of\_\allowbreak{}RH} (\S\ref{sec:easy}) with the
+hypothesis \LEAN{WeilConverse}.  Item 1 has \LEAN{WeilConverse} as its only hypothesis; item 2
+also takes \LEAN{WeilConvergence}, and item 3 is an equivalence under \LEAN{WeilConvergence}
+alone.
+
+\begin{theorem}[Prime-only (geometric) form; \LEAN{WeilEF} and \LEAN{WeilArch}]
+\leavevmode
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item \LEAN{weilQ\_\allowbreak{}eq\_\allowbreak{}geometric} :
+      \LEAN{ExplicitFormula} $\to$ \LEAN{WeilConvergence} $\to$ \LEAN{ArchimedeanIdentity} $\to$
+      \LEAN{WeilQ f} $=G(f,L)$ for even real $f$ supported in $[-L,L]$, $L>0$.
+\item \LEAN{weilPositivityQ\_\allowbreak{}iff\_\allowbreak{}geometric} : under the same three hypotheses,
+      $\LEAN{WeilPositivityQ}\Leftrightarrow\LEAN{GeometricPositivity}$.
+\item \LEAN{geometricSide\_\allowbreak{}nonneg\_\allowbreak{}of\_\allowbreak{}RH} : under the same hypotheses and
+      \LEAN{RiemannHypothesis}, $0\le G(f,L)$.
+\item \LEAN{weil\_\allowbreak{}criterion\_\allowbreak{}geometric} : under the same three hypotheses and
+      \LEAN{WeilConverse}, $\LEAN{RiemannHypothesis}\Leftrightarrow\LEAN{GeometricPositivity}$.
+\item \LEAN{WeilArch.\allowbreak{}weil\_\allowbreak{}criterion\_\allowbreak{}geometric\_\allowbreak{}unconditional} : the archimedean identity is
+      discharged, so \LEAN{ExplicitFormula} $\to$ \LEAN{WeilConvergence} $\to$
+      \LEAN{WeilConverse} $\to$ $(\LEAN{RiemannHypothesis}\Leftrightarrow\LEAN{GeometricPositivity})$.
+\end{enumerate}
+\end{theorem}
+
+The prime-only side $G(f,L)$ is the right-hand side of formula (4.7) of the note: it involves
+only the von Mangoldt (prime-power) sum, with its factor $2$, over $n\le e^{2L}$ (only terms
+$n=p^k$ are nonzero), the archimedean integral and one pole term; no zeros occur.
+The equivalences of \S\ref{sec:ef} give the following combined picture.  The hypothesis
+\LEAN{ExplicitFormula} in items 4--5 is available from \LEAN{ExplicitFormula31}, hence from
+\LEAN{SimpleNontrivialZeros}, and \LEAN{WeilConvergence} is unconditional
+(\LEAN{TargetA.\allowbreak{}weilConvergence}).  Hence, after the results of \S\ref{sec:uncond} and \S\ref{sec:ef},
+\LEAN{SimpleNontrivialZeros}, \LEAN{WeilConvergence} and \LEAN{WeilConverse} give
+$\LEAN{RiemannHypothesis}\Leftrightarrow\LEAN{GeometricPositivity}$.
+The remaining unproved implication is \LEAN{WeilConverse}; the distinct-zero form also assumes
+\LEAN{SimpleNontrivialZeros}.
+
+\begin{remark}[Multiplicity-weighted criterion]
+The same criterion is stated with multiplicities: \LEAN{WeilPositivity.\allowbreak{}WeilMultConverse} is
+\LEAN{WeilMultPositivity} $\to$ \LEAN{RiemannHypothesis}, and
+\LEAN{weil\_\allowbreak{}mult\_\allowbreak{}criterion\_\allowbreak{}of\_\allowbreak{}converse} gives
+$\LEAN{RiemannHypothesis}\Leftrightarrow\LEAN{WeilMultPositivity}$ from it; the easy direction
+$\LEAN{RiemannHypothesis}\to\LEAN{WeilMultPositivity}$ is \LEAN{weilMultPositivity\_\allowbreak{}of\_\allowbreak{}RH}, and
+\LEAN{weil\_\allowbreak{}mult\_\allowbreak{}criterion\_\allowbreak{}mp} gives the $\LEAN{WeilMultPositivityQ}$ form.  Under
+\LEAN{AllNontrivialZerosSimple} the multiplicity-weighted and ordinary truncated sums agree
+(\LEAN{QmultTrunc\_\allowbreak{}eq\_\allowbreak{}Qtrunc\_\allowbreak{}of\_\allowbreak{}all\_\allowbreak{}simple}).
+\end{remark}
+
+\section{The unproved converse and its reductions}\label{sec:converse}
+
+\paragraph{The status of \LEAN{WeilConverse}.}
+In the whole tree \LEAN{results/\allowbreak{}lean/\allowbreak{}weil\_\allowbreak{}positivity/\allowbreak{}}, \LEAN{WeilEF.\allowbreak{}WeilConverse} is a
+\LEAN{def : Prop} and is never proved unconditionally: no declaration has type \LEAN{WeilConverse}
+without hypotheses (twenty conditional reduction theorems conclude it).  No declaration in the
+tree proves \LEAN{RiemannHypothesis}: it occurs only as one side of equivalences proved from
+\LEAN{WeilConverse}, from one of the hypotheses below, or from the separate multiplicity-weighted
+\LEAN{WeilMultConverse} (and in the unconditional restatements \texttt{riemannHypothesis\_iff} and
+\texttt{riemannHypothesis\_iff\_nontrivialZero}, with RH on the left).  The reduction round
+(swarm \LEAN{smxvn3519}, directory \LEAN{converse/\allowbreak{}smxvn3519/\allowbreak{}}, summarised in
+\LEAN{converse/\allowbreak{}README.\allowbreak{}md}) recorded five reductions of \LEAN{WeilConverse} to explicit analytic
+hypotheses.  We state them; none is proved.
+
+\begin{theorem}[Reductions of Weil's converse; all conditional]\label{thm:reductions}
+\leavevmode
+\begin{enumerate}[itemsep=2pt,topsep=2pt]
+\item \textbf{Zero-side localization.}  In \LEAN{converse/\allowbreak{}smxvn3519/\allowbreak{}m7/\allowbreak{}WeilConverseReduction.\allowbreak{}lean},
+      \LEAN{weilConverse\_\allowbreak{}of\_\allowbreak{}hyp} : \LEAN{WeilConverseHyp} $\to$ \LEAN{WeilConverse}, where
+      \LEAN{WeilConverseHyp} consists of
+      \begin{itemize}[itemsep=0pt,topsep=0pt]
+      \item \LEAN{finite\_\allowbreak{}right} : for every $\sigma>\tfrac12$,
+            $\{\rho:\ \rho\ \text{nontrivial zero},\ \sigma\le\operatorname{Re}\rho\}$ is finite;
+      \item \LEAN{no\_\allowbreak{}real} : no nontrivial zero is real ($\operatorname{Im}\rho\ne0$);
+      \item \LEAN{abs\_\allowbreak{}summable} : for every even real test function $f$,
+            $(\rho\mapsto \mathbf{1}_{\rho\ \text{nontrivial}}|\Phi_f(\rho)|^2)$ is summable.
+      \end{itemize}
+      The proof uses orbit-killing differential operators, translated test functions and a gap
+      lemma; it is a complete reduction with no other gap.
+\item \textbf{Isolation/tail hypothesis.}  In \LEAN{converse/\allowbreak{}smxvn3519/\allowbreak{}m8/\allowbreak{}WeilAudit.\allowbreak{}lean},
+      \LEAN{WeilEF.\allowbreak{}weilConverse\_\allowbreak{}of\_\allowbreak{}inputs} :
+      \LEAN{WeilConverseInputs} $\to$ \LEAN{WeilConverse}, where
+      \LEAN{WeilConverseInputs} $=$ \LEAN{EvenIsolationTail} $\wedge$ \LEAN{NoRealNontrivialZero}.
+      \LEAN{EvenIsolationTail} says: for every non-real zero $\rho$ off the critical line and
+      every $\eta>0$, there is an even real test function $f$ with
+      $\Phi_f(\rho)=i$ and with the full zero sum over all zeros outside the four-point orbit
+      of $\rho$ having real part $<\eta$.  (An explicit finite interpolation statement
+      \LEAN{WeilIsolation.\allowbreak{}exists\_\allowbreak{}evenRealTest\_\allowbreak{}interp\_\allowbreak{}finite} is proved; the limit/tail is
+      the hypothesis.)
+\item \textbf{Bochner--Schwartz route.}  In \LEAN{converse/\allowbreak{}smxvn3519/\allowbreak{}m4/\allowbreak{}work/\allowbreak{}BochnerSchwartz.\allowbreak{}lean},
+      \LEAN{WeilCV.\allowbreak{}weilConverse\_\allowbreak{}of\_\allowbreak{}HBS} : \LEAN{WeilCV.\allowbreak{}HBS} $\to$ \LEAN{WeilConverse}.
+      \LEAN{HBS} consists of (i) a locally finite positive measure $\mu$ on the real frequency
+      line $\R$ with $\Lambda_W h=\int_\R\operatorname{Re}\Phi_h(\tfrac12+it)\,\dd\mu(t)$ for
+      every even real test function $h$ (here $\Lambda_W$ is the Weil functional, not the von
+      Mangoldt function), (ii) the multiplicity-weighted zero-sum identification (already a
+      theorem, \LEAN{Lambda\_\allowbreak{}eq\_\allowbreak{}tendsto\_\allowbreak{}mult}), and (iii) separation of every zero with
+      $\operatorname{Re}\rho\ne\tfrac12$ by an even real test $g$ with
+      $0\le\operatorname{Re}\Phi_g(\tfrac12+it)$ for all $t$ and $\Lambda_W g<0$.
+\item \textbf{Detection hypothesis.}  In \LEAN{converse/\allowbreak{}smxvn3519/\allowbreak{}m6/\allowbreak{}Reduction.\allowbreak{}lean},
+      \LEAN{WeilEF.\allowbreak{}weilConverse\_\allowbreak{}iff\_\allowbreak{}detection} states, for
+      $h_{\mathrm{real}}:\LEAN{NoRealNontrivialZero}$,
+      \[
+        \LEAN{WeilConverse}\ \leftrightarrow\ \LEAN{DetectionHypothesis},
+      \]
+      where \LEAN{DetectionHypothesis} says every nontrivial zero $\rho$ with
+      $\operatorname{Re}\rho\ne\tfrac12$ and $\operatorname{Im}\rho\ne0$ is detected by an even
+      real test function $f$ whose limiting zero sum has negative real part:
+      $\exists f\,L$, \LEAN{EvenRealTest f} $\wedge$ \LEAN{IsWeilLimit f L} $\wedge\ L<0$.
+      (Also \LEAN{WeilEF.\allowbreak{}weilConverse\_\allowbreak{}iff\_\allowbreak{}geometricDetection}, which takes \LEAN{ExplicitFormula},
+      \LEAN{ArchimedeanIdentity} and \LEAN{NoRealNontrivialZero}: \LEAN{WeilConverse} $\leftrightarrow$
+      \LEAN{GeometricDetection}.)
+\item \textbf{Moment / peak separation.}  In \LEAN{converse/\allowbreak{}smxvn3519/\allowbreak{}m3/\allowbreak{}WeilMoment.\allowbreak{}lean},
+      \LEAN{WeilMoment.\allowbreak{}weilConverse\_\allowbreak{}of\_\allowbreak{}momentSeparation\_\allowbreak{}unconditional} :
+      \LEAN{NoRealNontrivialZeros} $\to$ \LEAN{MomentSeparation} $\to$ \LEAN{WeilConverse},
+      and \LEAN{WeilMoment.\allowbreak{}weilConverse\_\allowbreak{}of\_\allowbreak{}peakSeparation\_\allowbreak{}unconditional} :
+      \LEAN{NoRealNontrivialZeros} $\to$ \LEAN{PeakSeparation} $\to$ \LEAN{WeilConverse} for the single-test
+      \LEAN{PeakSeparation}; \LEAN{MomentSeparation} is the statement that for every non-real
+      zero off the critical line some Hankel moment quadratic form of a test function is
+      negative.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{What the reductions have in common.}
+Classically the missing input is the Paley--Wiener peak argument: a non-real off-line zero
+$\rho_0$ lies in a symmetric quadruple
+$\{\rho_0,\bar\rho_0,1-\rho_0,1-\bar\rho_0\}$; one chooses an even real $f$ whose Fourier
+transform is peaked at $(\rho_0-\tfrac12)/i$ with phase $i$; the four zeros contribute $-4$ to
+the real part of the sum, and the remaining zeros plus the archimedean and pole terms are
+absorbed by taking the peak sharply concentrated and by passing to a finite linear combination.
+Constructing that peak is the Paley--Wiener part of Weil's 1952 proof.  The five hypotheses
+package this input differently: \LEAN{EvenIsolationTail}, \LEAN{DetectionHypothesis} and
+\LEAN{MomentSeparation}/\LEAN{PeakSeparation} state peak/separation existence directly, while
+m7's \LEAN{WeilConverseHyp} is a triple of regularity assertions (finiteness, no real zero,
+absolute summability) and \LEAN{HBS} adds a Bochner--Schwartz representation.  In the
+formalization the bookkeeping after the peak is proved (the orbit contribution
+\LEAN{sum\_\allowbreak{}orbit\_\allowbreak{}sq}, \LEAN{zeroOrbit\_\allowbreak{}card\_\allowbreak{}four}, the finite interpolation, the orbit
+decomposition, the equivalence with the Hankel/moment form); what remains as a hypothesis is
+the peak input, in whichever of these forms.
+
+\paragraph{What is not claimed.}
+Nothing in this paper is a proof of the Riemann hypothesis, of \LEAN{WeilConverse}, of any of
+the hypotheses of Theorem~\ref{thm:reductions}, or of \LEAN{SimpleNontrivialZeros}.  In
+particular, the phrase ``Weil's criterion'' in this paper always means the conditional theorem with
+\LEAN{WeilConverse} as a hypothesis (and, for the multiplicity-weighted variant, with
+\LEAN{WeilMultConverse}).
+
+\section{Formalization notes}\label{sec:formal}
+
+\paragraph{Environment.}
+The development is written for Lean~4 \cite{Lean4} (version 4.33.1) with Mathlib \cite{Mathlib}.
+There is no Lake project: every file imports Mathlib, and a file that depends on a sibling
+imports a copy of it placed alongside (compiled with the same \LEAN{LEAN\_\allowbreak{}PATH}); the
+top-level base files start from \LEAN{import Mathlib} only.  No file contains the tactic \LEAN{sorry}, \LEAN{admit}, \LEAN{native\_\allowbreak{}decide}, a new
+\LEAN{axiom} declaration, \LEAN{opaque} or \LEAN{unsafe} (the word ``sorry'' occurs only in
+comments recording its absence).  Every \LEAN{\#print axioms} line in the accepted files is
+contained in
+\[
+  [\mathrm{propext},\ \mathrm{choice},\ \mathrm{Quot.sound}],
+\]
+where \texttt{choice} is \texttt{Classical.choice} (files with \texttt{open Classical} print
+it as \texttt{choice}; \texttt{zero\_structure.lean} prints
+\texttt{[propext, Classical.choice, Quot.sound]}).
+The \LEAN{\#print axioms} commands are collected in per-round \LEAN{Axioms.\allowbreak{}lean} / \LEAN{Check.\allowbreak{}lean}
+files (for instance \LEAN{contour/\allowbreak{}smxvckdmw/\allowbreak{}m5/\allowbreak{}Axioms.\allowbreak{}lean} for the eight good-height theorems).
+
+\paragraph{Corrections recorded during the work.}
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \emph{The smoothness class.}  An early snapshot wrote \LEAN{ContDiff} $\mathbb{R}$ $\top$ $f$.  In the
+current Mathlib $\top$ in \LEAN{ContDiff} $\mathbb{R}$ $\cdot$ is $\omega$ (real analytic), and a compactly
+supported real-analytic function is $0$; the class is therefore trivial.  The files
+\LEAN{Snapshot.\allowbreak{}lean} and \LEAN{weil\_\allowbreak{}positivity\_\allowbreak{}mult.\allowbreak{}lean} were changed to \LEAN{ContDiff} $\mathbb{R}$ $\infty$ $f$
+($C^\infty$) without changing the axiom counts.  The base file \LEAN{weil\_\allowbreak{}explicit\_\allowbreak{}formula.\allowbreak{}lean}
+used \LEAN{ContDiff} $\mathbb{R}$ $\infty$ from the start.
+\item \emph{\LEAN{CritLineIntegrable} is false.}  The literal absolute integrability of
+$(-\zeta'/\zeta)(\tfrac12+it)\Phi_g(\tfrac12+it)$ on $\mathbb{R}$ fails at every critical-line
+zero (for any test function with $\Phi_g(\tfrac12+it_0)\ne0$ at a zero $\tfrac12+it_0$:
+\LEAN{WeilAudit.\allowbreak{}not\_\allowbreak{}integrable\_\allowbreak{}critLine\_\allowbreak{}of\_\allowbreak{}critical\_\allowbreak{}zero};
+globally, \LEAN{WeilAudit.\allowbreak{}critLineIntegrable\_\allowbreak{}imp\_\allowbreak{}no\_\allowbreak{}critical\_\allowbreak{}zero}); Mathlib's interval integral is zero
+on the non-integrable integrand (\LEAN{WeilAudit.\allowbreak{}critLinePartial\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}critical\_\allowbreak{}zero}),
+so a naive use would be vacuous.  The development replaces it by the real-part
+principal-value form \LEAN{critLineRePartial} with \LEAN{ContourShiftReal}, and by the
+multiplicity-aware form with \LEAN{ContourShiftMult}.
+\item \emph{The pointwise strip bound is false.}  The literal bound
+$\|\zeta'/\zeta(\sigma+iT)\|\le C T^A$ at all non-exceptional heights fails near a zero
+(conditionally on \LEAN{ZeroInStrip} $c$, not available in Mathlib:
+\LEAN{WeilRefute.\allowbreak{}not\_\allowbreak{}horizontalGrowthBoundStrip\_\allowbreak{}of\_\allowbreak{}zero}); the formalization uses a
+\emph{good-height sequence} instead (\S\ref{sec:ef}).
+\item \emph{Trivial zeros.}  Mathlib's \LEAN{riemannZetaZeros} includes the trivial zeros;
+\LEAN{WeilEF.\allowbreak{}NontrivialZero} excludes $1$ and the negative even integers explicitly, and
+\LEAN{ZetaZeroStructure.\allowbreak{}nontrivialZero\_\allowbreak{}iff} proves this is exactly $\zeta(\rho)=0$ with
+$0<\operatorname{Re}\rho<1$.
+\end{itemize}
+
+\paragraph{Layout.}
+All files are under \LEAN{results/\allowbreak{}lean/\allowbreak{}weil\_\allowbreak{}positivity/\allowbreak{}}.  The main layers are:
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \LEAN{weil\_\allowbreak{}explicit\_\allowbreak{}formula.\allowbreak{}lean}, \LEAN{zero\_\allowbreak{}structure.\allowbreak{}lean},
+      \LEAN{weil\_\allowbreak{}positivity\_\allowbreak{}mult.\allowbreak{}lean}, \LEAN{Audit.\allowbreak{}lean}, \LEAN{Legendre16.\allowbreak{}lean}: the base
+      layer (first round, swarm \LEAN{smxv44sf4});
+\item \LEAN{unconditional/\allowbreak{}}: the unconditional archimedean identity (five independent proofs);
+\item \LEAN{halfline/\allowbreak{}}: the half-line form;
+\item \LEAN{contour/\allowbreak{}}: zero counting and convergence (\LEAN{TargetA.\allowbreak{}lean},
+      \LEAN{TargetAMultiplicity.\allowbreak{}lean}), Mellin--Perron, the critical-line real part, the
+      corrected reduction, and the member directories of the successive contour rounds
+      (\LEAN{smxva4tu4/\allowbreak{}}, \LEAN{smxvckdmw/\allowbreak{}}, among them \LEAN{smxvckdmw/\allowbreak{}m5/\allowbreak{}} with the
+      good-height closure);
+\item \LEAN{converse/\allowbreak{}smxvn3519/\allowbreak{}}: the reductions of \LEAN{WeilConverse};
+\item \LEAN{leftovers/\allowbreak{}}: labelled, non-accepted drafts (not part of any claim here).
+\end{itemize}
+Member directories of the rounds keep verbatim copies of their dependencies so that each can
+be compiled on its own; statements quoted in this paper are those of the canonical (top-level
+or README-named) files.
+
+\paragraph{Verification status.}
+The acceptance of each round was recorded after a clean-copy rebuild of the member directory
+(\LEAN{lean File.\allowbreak{}lean} exit 0), a scan for forbidden tokens and a check of all
+\LEAN{\#print axioms} lines; this is documented in the \LEAN{README.\allowbreak{}md} and \LEAN{REPORT.\allowbreak{}md} files of
+\LEAN{weil\_\allowbreak{}positivity/\allowbreak{}} and its subdirectories, with the exact theorem names.  In the present
+draft the statements and names above were read from the Lean sources; the large tree was not
+recompiled for this paper.
+
+\appendix
+
+\section{Ledger of declarations}\label{app:ledger}
+
+Status key: \STATUS{def} = definition (no assertion); \STATUS{proved} = Lean theorem with no
+named hypothesis (only its displayed parameters); \STATUS{proved} from RH = theorem taking
+\texttt{hRH : RiemannHypothesis}; \STATUS{proved} from hyp.{} / from hyps.{} = theorem taking the
+named hypothesis(es) displayed in its content; \STATUS{hyp} = named hypothesis, never proved
+unconditionally; \STATUS{red.} = proved reduction ending in a named hypothesis.
+
+{\footnotesize
+\begin{longtable}{@{}p{4.4cm}p{8.0cm}l@{}}
+\toprule
+Lean name & Content & Status \\
+\midrule
+\endfirsthead
+\toprule
+Lean name & Content & Status \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{3}{@{}l}{\textbf{Base file \LEAN{weil\_\allowbreak{}explicit\_\allowbreak{}formula.\allowbreak{}lean}, namespace \LEAN{WeilEF}}}\\
+\LEAN{EvenRealTest} & even real $C^\infty$ compactly supported test function & \STATUS{def}\\
+\LEAN{fhat}, \LEAN{Phi} & Fourier transform, $\Phi_f(s)=\int_\R f(u)e^{(s-1/2)u}\dd u$ & \STATUS{def}\\
+\LEAN{Phi\_\allowbreak{}eq\_\allowbreak{}fhat} & $\Phi_f(s)=\hat f((s-\frac12)/i)$ & \STATUS{proved}\\
+\LEAN{Phi\_\allowbreak{}conj} & $\overline{\Phi_f(s)}=\Phi_f(\bar s)$ & \STATUS{proved}\\
+\LEAN{Phi\_\allowbreak{}one\_\allowbreak{}sub}, \LEAN{Phi\_\allowbreak{}one\_\allowbreak{}eq\_\allowbreak{}Phi\_\allowbreak{}zero} & $\Phi_f(1-s)=\Phi_f(s)$, $\Phi_f(1)=\Phi_f(0)$ for even $f$ & \STATUS{proved}\\
+\LEAN{Phi\_\allowbreak{}critical\_\allowbreak{}line} & $\Phi_f(\tfrac12+i\gamma)=\int_\R f(u)\cos(\gamma u)\dd u\in\R$ & \STATUS{proved}\\
+\LEAN{Phi\_\allowbreak{}differentiable} & $s\mapsto\Phi_f(s)$ is entire & \STATUS{proved}\\
+\LEAN{Phi\_\allowbreak{}convSelf} & $\Phi_{f*f}(s)=\Phi_f(s)^2$ & \STATUS{proved}\\
+\LEAN{NontrivialZero}, \LEAN{zeroSet}, \LEAN{Qtrunc} & nontrivial zero; zero set in $|\rho|\le T$; $Q_T(f)$ & \STATUS{def}\\
+\LEAN{NontrivialZero.\allowbreak{}conj}, \LEAN{NontrivialZero.\allowbreak{}one\_\allowbreak{}sub} & zero symmetries $\rho\mapsto\bar\rho$, $\rho\mapsto1-\rho$ & \STATUS{proved}\\
+\LEAN{Qtrunc\_\allowbreak{}pairing\_\allowbreak{}of\_\allowbreak{}RH} & $Q_T(f)=2\sum_{\gamma>0}\Phi_f(\rho)^2+\mathbf 1_{1/2\in\mathrm{zeroSet}\,T}\Phi_f(\frac12)^2$ & \STATUS{proved} from RH\\
+\LEAN{Phi\_\allowbreak{}sq\_\allowbreak{}eq\_\allowbreak{}of\_\allowbreak{}RH}, \LEAN{re\_\allowbreak{}Qtrunc\_\allowbreak{}eq\_\allowbreak{}of\_\allowbreak{}RH} & RH: $(\Phi_f(\rho))^2=(\int f(u)\cos(\gamma u)\dd u)^2$ & \STATUS{proved} from RH\\
+\LEAN{re\_\allowbreak{}Qtrunc\_\allowbreak{}nonneg\_\allowbreak{}of\_\allowbreak{}RH}, \LEAN{im\_\allowbreak{}Qtrunc\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}of\_\allowbreak{}RH} & RH: $\operatorname{Re}Q_T(f)\ge0$, $\operatorname{Im}Q_T(f)=0$ & \STATUS{proved} from RH\\
+\LEAN{WeilSum}, \LEAN{IsWeilLimit}, \LEAN{WeilQ}, \LEAN{WeilPositivity}, \LEAN{WeilPositivityQ}, \LEAN{WeilConvergence} & the limit and positivity definitions & \STATUS{def}\\
+\LEAN{WeilConverse} & \LEAN{WeilPositivity} $\to$ \LEAN{RiemannHypothesis} & \STATUS{hyp}\\
+\LEAN{weilPositivity\_\allowbreak{}of\_\allowbreak{}RH}, \LEAN{weil\_\allowbreak{}criterion\_\allowbreak{}mp} & RH $\to$ \LEAN{WeilPositivity} $\to$ \LEAN{WeilPositivityQ} & \STATUS{proved} from RH\\
+\LEAN{weil\_\allowbreak{}criterion\_\allowbreak{}of\_\allowbreak{}converse} & \LEAN{WeilConverse} $\to$ (RH $\leftrightarrow$ \LEAN{WeilPositivity}) & \STATUS{proved} from hyp.\\
+\LEAN{weil\_\allowbreak{}criterion\_\allowbreak{}Q\_\allowbreak{}of\_\allowbreak{}converse} & \LEAN{WeilConverse} $\to$ \LEAN{WeilConvergence} $\to$ (RH $\leftrightarrow$ \LEAN{WeilPositivityQ}) & \STATUS{proved} from hyp.\\
+\LEAN{weilPositivityQ\_\allowbreak{}iff\_\allowbreak{}weilPositivity} & \LEAN{WeilConvergence} $\to$ \LEAN{WeilPositivityQ} $\leftrightarrow$ \LEAN{WeilPositivity} & \STATUS{proved} from hyp.\\
+\LEAN{ExplicitFormula31}, \LEAN{ExplicitFormula} & the explicit formula (EF) & \STATUS{def}\\
+\LEAN{explicitFormula31\_\allowbreak{}iff} & \LEAN{ExplicitFormula31} $\leftrightarrow$ \LEAN{ExplicitFormula} & \STATUS{proved}\\
+\LEAN{ArchimedeanIdentity}, \LEAN{geometricSide}, \LEAN{GeometricPositivity} & identity (A), $G(f,L)$, its positivity & \STATUS{def}\\
+\LEAN{weilQ\_\allowbreak{}eq\_\allowbreak{}geometric} & \LEAN{ExplicitFormula} $\to$ \LEAN{WeilConvergence} $\to$ \LEAN{ArchimedeanIdentity} $\to$ $\LEAN{WeilQ}\,f=G(f,L)$ & \STATUS{proved} from hyps.\\
+\LEAN{weilPositivityQ\_\allowbreak{}iff\_\allowbreak{}geometric} & under the same three: \LEAN{WeilPositivityQ} $\leftrightarrow$ \LEAN{GeometricPositivity} & \STATUS{proved} from hyps.\\
+\LEAN{geometricSide\_\allowbreak{}nonneg\_\allowbreak{}of\_\allowbreak{}RH} & under the same three and RH: $G(f,L)\ge0$ & \STATUS{proved} from hyps.\\
+\LEAN{weil\_\allowbreak{}criterion\_\allowbreak{}geometric} & under the same three and \LEAN{WeilConverse}: RH $\leftrightarrow$ \LEAN{GeometricPositivity} & \STATUS{proved} from hyp.\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Zero structure, \LEAN{zero\_\allowbreak{}structure.\allowbreak{}lean}; multiplicities, \LEAN{weil\_\allowbreak{}positivity\_\allowbreak{}mult.\allowbreak{}lean}}}\\
+\LEAN{zeta\_\allowbreak{}eq\_\allowbreak{}zero\_\allowbreak{}imp\_\allowbreak{}trivial\_\allowbreak{}or\_\allowbreak{}strip} & zero $\Rightarrow$ $s=-2(n+1)$ or $0<\operatorname{Re}s<1$ & \STATUS{proved}\\
+\LEAN{trivial\_\allowbreak{}zero\_\allowbreak{}iff}, \LEAN{nontrivialZero\_\allowbreak{}iff} & characterisations of zeros and nontrivial zeros & \STATUS{proved}\\
+\LEAN{finite\_\allowbreak{}nontrivialZeros\_\allowbreak{}im\_\allowbreak{}le} & $\{\rho:\ |\operatorname{Im}\rho|\le T\}$ is finite & \STATUS{proved}\\
+\LEAN{zetaZeroMult}, \LEAN{zetaZeroMult\_\allowbreak{}spec} & multiplicity $\mathtt{analyticOrderNatAt}\ \zeta\ \rho$ (as $\N$); spec: local factorization $\zeta(z)=(z-\rho)^{m}g(z)$ & \STATUS{def}/\STATUS{proved}\\
+\LEAN{re\_\allowbreak{}QmultTrunc\_\allowbreak{}nonneg\_\allowbreak{}of\_\allowbreak{}RH}, \LEAN{QmultTrunc\_\allowbreak{}re\_\allowbreak{}eq\_\allowbreak{}pairing\_\allowbreak{}of\_\allowbreak{}RH} & multiplicity-weighted square form under RH & \STATUS{proved} from RH\\
+\LEAN{WeilMultPositivity}, \LEAN{WeilMultConverse} & multiplicity-weighted positivity and converse & \STATUS{def}/\STATUS{hyp}\\
+\LEAN{weil\_\allowbreak{}mult\_\allowbreak{}criterion\_\allowbreak{}of\_\allowbreak{}converse} & \LEAN{WeilMultConverse} $\to$ (RH $\leftrightarrow$ \LEAN{WeilMultPositivity}) & \STATUS{proved} from hyp.\\
+\LEAN{AllNontrivialZerosSimple}, \LEAN{QmultTrunc\_\allowbreak{}eq\_\allowbreak{}Qtrunc\_\allowbreak{}of\_\allowbreak{}all\_\allowbreak{}simple} & simplicity; then weighted $=$ ordinary & \STATUS{def}/\STATUS{proved}\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Zero counting, convergence, Mellin--Perron (\LEAN{contour/\allowbreak{}})}}\\
+\LEAN{TargetA.\allowbreak{}zeroCountingBound} & $N(T)\le C\,T\log T$ & \STATUS{proved}\\
+\LEAN{TargetA.\allowbreak{}weilConvergence} & \LEAN{WeilEF.\allowbreak{}WeilConvergence} & \STATUS{proved}\\
+\LEAN{TargetA.\allowbreak{}exists\_\allowbreak{}multiplicity\_\allowbreak{}zeroCountingBound} & multiplicity-weighted $N(T)$ bound & \STATUS{proved}\\
+\LEAN{WeilMP.\allowbreak{}mellinPerron} & truncated Mellin--Perron for $-\zeta'/\zeta$ & \STATUS{proved}\\
+\LEAN{WeilCritLineRe.\allowbreak{}tendsto\_\allowbreak{}two\_\allowbreak{}mul\_\allowbreak{}critLineRePartial} & $2\,\mathrm{critLineRePartial}\to\mathrm{archIntegral}$ & \STATUS{proved}\\
+\LEAN{WeilAudit.\allowbreak{}not\_\allowbreak{}integrable\_\allowbreak{}critLine\_\allowbreak{}of\_\allowbreak{}critical\_\allowbreak{}zero} & literal \LEAN{CritLineIntegrable} fails at a critical-line zero & \STATUS{proved}\\
+\LEAN{WeilAudit.\allowbreak{}critLineIntegrable\_\allowbreak{}imp\_\allowbreak{}no\_\allowbreak{}critical\_\allowbreak{}zero} & \LEAN{CritLineIntegrable} $\to$ no critical-line zeros & \STATUS{proved} from hyp.\\
+\LEAN{WeilCritLineRe.\allowbreak{}SimpleNontrivialZeros}, \LEAN{ContourShiftReal}, \LEAN{ContourShiftMult} & simplicity of zeros; contour-shift forms & \STATUS{def}\\
+\LEAN{WeilCritLineRe.\allowbreak{}explicitFormula31\_\allowbreak{}of\_\allowbreak{}contourReal} & \LEAN{ContourShiftReal} $\to$ \LEAN{ExplicitFormula31} & \STATUS{proved} from hyp.\\
+\LEAN{WeilCritLineRe.\allowbreak{}explicitFormula31\_\allowbreak{}of\_\allowbreak{}contourMult\_\allowbreak{}simple} & \LEAN{SimpleNontrivialZeros} $\to$ \LEAN{ContourShiftMult} $\to$ \LEAN{ExplicitFormula31} & \STATUS{proved} from hyps.\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Archimedean identity (\LEAN{unconditional/\allowbreak{}})}}\\
+\LEAN{GaussProof.\allowbreak{}digamma\_\allowbreak{}eq\_\allowbreak{}integral} & Gauss's digamma formula & \STATUS{proved}\\
+\LEAN{WeilArch.\allowbreak{}gaussDigamma} & $\operatorname{Re}\psi(\tfrac14+\tfrac{it}{2})=-\gamma+\int_{\mathrm{Arch.archK}}$ & \STATUS{proved}\\
+\LEAN{WeilArch.\allowbreak{}archimedeanIdentity} & \LEAN{WeilEF.\allowbreak{}ArchimedeanIdentity}, i.e.\ (A) & \STATUS{proved}\\
+\LEAN{WeilArch.\allowbreak{}archimedeanIdentity\_\allowbreak{}general\_\allowbreak{}unconditional} & (A) for every even real $g$, $L>0$, $g(u)=0$ for $2L<|u|$ & \STATUS{proved}\\
+\LEAN{WeilArch.\allowbreak{}weilQ\_\allowbreak{}eq\_\allowbreak{}geometric\_\allowbreak{}unconditional} & \LEAN{ExplicitFormula} $\to$ \LEAN{WeilConvergence} $\to$ $\LEAN{WeilQ}\,f=G(f,L)$ & \STATUS{proved} from hyps.\\
+\LEAN{WeilArch.\allowbreak{}weil\_\allowbreak{}criterion\_\allowbreak{}geometric\_\allowbreak{}unconditional} & \LEAN{ExplicitFormula} $\to$ \LEAN{WeilConvergence} $\to$ \LEAN{WeilConverse} $\to$ (RH $\leftrightarrow$ \LEAN{GeometricPositivity}) & \STATUS{proved} from hyps.\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Good heights and the explicit formula (\LEAN{contour/\allowbreak{}smxvckdmw/\allowbreak{}m5/\allowbreak{}})}}\\
+\LEAN{GoodHeight} & for every nontrivial zero $\rho$: $\eta\le|T-|\operatorname{Im}\rho||$ & \STATUS{def}\\
+\LEAN{GoodHeight.\allowbreak{}logDeriv\_\allowbreak{}bound\_\allowbreak{}of\_\allowbreak{}good} & $\|\zeta'/\zeta(\sigma+iT)\|\le C T^A$ on $\tfrac12\le\sigma\le c$ at good heights & \STATUS{proved}\\
+\LEAN{GoodHeight.\allowbreak{}exists\_\allowbreak{}good\_\allowbreak{}height\_\allowbreak{}seq} & an unbounded good-height sequence exists & \STATUS{proved}\\
+\LEAN{GoodHeight.\allowbreak{}tendsto\_\allowbreak{}horizontal\_\allowbreak{}plus\_\allowbreak{}seq} & upper horizontal edge vanishes along it & \STATUS{proved}\\
+\LEAN{GoodHeight.\allowbreak{}contourShiftMult\_\allowbreak{}of\_\allowbreak{}good\_\allowbreak{}heights} & \LEAN{WeilCritLineRe.\allowbreak{}ContourShiftMult} & \STATUS{proved}\\
+\LEAN{GoodHeight.\allowbreak{}explicitFormula31Mult\_\allowbreak{}unconditional} & \LEAN{ExplicitFormula31Mult} (multiplicity-weighted) & \STATUS{proved}\\
+\LEAN{GoodHeight.\allowbreak{}explicitFormulaMult\_\allowbreak{}unconditional} & \LEAN{ExplicitFormulaMult} & \STATUS{proved}\\
+\LEAN{GoodHeight.\allowbreak{}explicitFormula31\_\allowbreak{}of\_\allowbreak{}simple\_\allowbreak{}unconditional} & \LEAN{SimpleNontrivialZeros} $\to$ \LEAN{WeilEF.\allowbreak{}ExplicitFormula31} & \STATUS{proved} from hyp.\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Half-line form (\LEAN{halfline/\allowbreak{}})}}\\
+\LEAN{WeilHalf.\allowbreak{}halfLine\_\allowbreak{}form} & the half-line explicit formula, from \LEAN{ExplicitFormula31} and \LEAN{ArchimedeanIdentityGen} & \STATUS{proved} from hyps.\\
+\midrule
+\multicolumn{3}{@{}l}{\textbf{Reductions of the converse (\LEAN{converse/\allowbreak{}smxvn3519/\allowbreak{}})}}\\
+\LEAN{WeilConverseReduction.\allowbreak{}weilConverse\_\allowbreak{}of\_\allowbreak{}hyp} & \LEAN{WeilConverseHyp} $\to$ \LEAN{WeilConverse} & \STATUS{red.}\\
+\LEAN{WeilEF.\allowbreak{}weilConverse\_\allowbreak{}of\_\allowbreak{}inputs} & \LEAN{EvenIsolationTail} $\wedge$ \LEAN{NoRealNontrivialZero} $\to$ \LEAN{WeilConverse} & \STATUS{red.}\\
+\LEAN{WeilCV.\allowbreak{}weilConverse\_\allowbreak{}of\_\allowbreak{}HBS} & \LEAN{HBS} $\to$ \LEAN{WeilConverse} & \STATUS{red.}\\
+\LEAN{WeilEF.\allowbreak{}weilConverse\_\allowbreak{}iff\_\allowbreak{}detection} & \LEAN{NoRealNontrivialZero} $\to$ (\LEAN{WeilConverse} $\leftrightarrow$ \LEAN{DetectionHypothesis}) & \STATUS{red.}\\
+\LEAN{WeilMoment.\allowbreak{}weilConverse\_\allowbreak{}of\_\allowbreak{}momentSeparation\_\allowbreak{}unconditional} & \LEAN{NoRealNontrivialZeros} $\to$ \LEAN{MomentSeparation} $\to$ \LEAN{WeilConverse} & \STATUS{red.}\\
+\LEAN{WeilMoment.\allowbreak{}weilConverse\_\allowbreak{}of\_\allowbreak{}peakSeparation\_\allowbreak{}unconditional} & same with \LEAN{PeakSeparation} & \STATUS{red.}\\
+\end{longtable}
+}
+
+\paragraph{Summary of the ledger.}
+Unconditional theorems: exactly the rows marked \STATUS{proved} (no named hypothesis).
+Conditional theorems: all rows marked \STATUS{proved} from RH, from hyp.{} or from hyps.{}.
+Named hypotheses never proved include \LEAN{WeilEF.\allowbreak{}WeilConverse},
+\LEAN{WeilMultConverse}, \LEAN{SimpleNontrivialZeros}, \LEAN{CritLineIntegrable},
+\LEAN{ContourShiftReal} and \LEAN{AllNontrivialZerosSimple}, together with the hypotheses of the
+five reductions of Theorem~\ref{thm:reductions} (two of these use the distinct constants
+\texttt{NoRealNontrivialZero} and \texttt{NoRealNontrivialZeros}).
+
+\begin{thebibliography}{99}
+\bibitem{Weil52} A.~Weil, \emph{Sur les formules explicites de la th\'eorie des nombres
+premiers}, Comm. S\'em. Math. Univ. Lund, Tome suppl\'ementaire (1952), 252--265.
+\bibitem{Titchmarsh86} E.~C.~Titchmarsh, \emph{The Theory of the Riemann Zeta-Function},
+2nd ed., revised by D.~R.~Heath-Brown, Oxford University Press, 1986.
+\bibitem{Edwards74} H.~M.~Edwards, \emph{Riemann's Zeta Function}, Academic Press, 1974.
+\bibitem{IK04} H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, American
+Mathematical Society Colloquium Publications 53, 2004.
+\bibitem{Li97} X.-J.~Li, \emph{The positivity of a sequence of numbers and the Riemann
+hypothesis}, J. Number Theory 65 (1997), 325--333.
+\bibitem{Davenport} H.~Davenport, \emph{Multiplicative Number Theory}, 3rd ed.,
+Graduate Texts in Mathematics 74, Springer, 2000.
+\bibitem{Lean4} L.~de~Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming
+language}, CADE-28, Lecture Notes in Computer Science 12699 (2021), 625--635.
+\bibitem{Mathlib} The Mathlib Community, \emph{The Lean mathematical library},
+CPP '20 (2020), 367--381.
+\bibitem{kknote} M.~Truong, \emph{Kaluza--Klein towers and summation over primes: reduction,
+spectral zeta, explicit formula, and the golden-ratio amplitude}, note, 2026
+(\LEAN{results/\allowbreak{}kk-deep-dive-paper.\allowbreak{}pdf}, \S7 and \S12.5; \LEAN{results/\allowbreak{}kk-weil-explicit-formula.\allowbreak{}md}).
+\end{thebibliography}
+
+\end{document}

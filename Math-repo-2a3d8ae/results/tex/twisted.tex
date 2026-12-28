@@ -1,0 +1,754 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[htt]{hyphenat}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,
+  pdftitle={The twisted amplitude of the cone-restricted indefinite sum}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\ph}{\varphi}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+
+\title{The twisted amplitude of the cone-restricted\\ indefinite lattice sum\\[0.4em]
+{\large ladder means, the four-atom weight, and $L$-values}}
+\author{M.~Truong}
+\date{14 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The companion paper studies the cone-restricted indefinite sum $\sum' q^{-3}$,
+$q=n_4^2-r^2n_0^2$, and extracts from it an amplitude $a_\eta$, the coefficient of the
+logarithmic divergence. Here a sign pattern $\varepsilon$ is placed on the modes. The
+$\varepsilon$-weighted sum has its own staircase, its own period --- which is
+$h_\varepsilon\log\varepsilon_r$ with $h_\varepsilon$ depending on the character, not only on the
+ratio --- and its own coefficient $a_\eta(\varepsilon)=\rho(\varepsilon)a_\eta$, with $\rho$ the
+symmetrised ladder mean of the companion tower, which equals $a_\eta(\varepsilon)/a_\eta$ at
+$r=\sqrt D$ and can differ from it at $r=\varphi$. The coefficient exists whenever the one-sided ladder
+means of $\varepsilon$ exist, and it fails for some bounded $\{\pm1\}$-valued twists, whose limit
+points fill an interval. On the four characters $\rho$ is a probability measure on
+$(\Z/2)^2$ with four explicit atoms, and the class $(0,0)\bmod q$ carries exactly $q^{-6}$ of the
+ladder weight at every ratio. The full box needs a second functional, on the wedge, which for a
+norm $-1$ discriminant is $\rho^-(\chi)=\rho(\chi\circ T_0)$. At $r=\sqrt2$ and $r=\sqrt5$ the
+twisted amplitudes are Dirichlet $L$-values at $s=3$.
+\end{abstract}
+
+\section{Introduction}
+
+The companion paper \cite{rapidity} studies the mode sum
+\begin{equation}\label{eq:object}
+  S=\sum_{(n_0,n_4)\ne(0,0)}\bigl(n_4^2-r^2n_0^2\bigr)^{-3},
+  \qquad r=\frac{L_4}{L_0}>0,
+\end{equation}
+which a six-dimensional Kaluza--Klein tower with one compact time direction produces, and which
+diverges: its terms do not tend to zero, and no absolutely summable weighting returns a canonical
+number. The paper's device is a \emph{cone} $n_4>k|n_0|$ with $k>r$, which keeps the lattice a
+fixed angle away from the null cone and makes the sum absolutely convergent, and the amplitude
+$a_\eta(r)$ is read off as the coefficient of the divergence as $k\downarrow r$, equivalently as
+the coefficient of $T$ in the chamber sum cut at rapidity $|\vartheta|<T$.
+
+The tower paper \cite{krein} asks what happens if the modes are weighted by a sign: it defines
+\[
+  \Phi_{\mathcal C}(T;\varepsilon)=\sum_{\substack{n_4>r|n_0|\\ |\vartheta(n)|<T}}
+  \varepsilon(n)\,Q_r(n)^{-3},
+  \qquad
+  a_\eta(\varepsilon)=\lim_{T\to\infty}\frac{\Phi_{\mathcal C}(T;\varepsilon)}{T},
+  \qquad
+  \rho(\varepsilon)=\frac{a_\eta(\varepsilon)}{a_\eta},
+\]
+and states (Theorem~9.1 there) that $\rho$ is the weighted mean of the Birkhoff means of
+$\varepsilon$ along the unit ladders, symmetrised over the reflection $\sigma(n_4,n_0)=(n_4,-n_0)$.
+That statement is a formula for $\rho(\varepsilon)$ \emph{given} that the means exist. At
+$r=\sqrt D$ that formula equals $a_\eta(\varepsilon)/a_\eta$ (Theorem~\ref{thm:existence}); at
+$r=\varphi$ it need not, and it is the symmetrised ladder functional that
+Proposition~\ref{prop:sym} computes there. This note
+answers the three questions it leaves open: when the coefficient exists; what its staircase is;
+and what it is arithmetically at the ratios where the untwisted coefficient is known.
+
+The results are these.
+\begin{enumerate}
+\item The strict subcone $k>r$ is \emph{degenerate}: for every bounded $\varepsilon$ the cone sum
+  converges absolutely and the coefficient of $\log\Lambda$ vanishes identically
+  (Proposition~\ref{prop:subcone}). The amplitude lives at $k=r$, i.e.\ in the rapidity window.
+\item The ladder decomposition is exact at $r=\sqrt D$ for every bounded twist
+  (Theorem~\ref{thm:staircase}), and the twisted staircase is not monotone: its jumps are the
+  untwisted ones multiplied by the ray average of $\varepsilon$ --- that is, by
+  $\frac1{64}+\frac{63}{64}\varepsilon$ on a ladder-constant character --- so they can be negative.
+\item The staircase's period is $h_\varepsilon\log\varepsilon_r$, where $h_\varepsilon$ is the
+  order of $M^{\mathsf T}$ on the character's class --- a property of the character, not of the
+  ratio (Corollary~\ref{cor:period}). At $r=\sqrt8$ the two characters $(-1)^{n_4}$ and
+  $(-1)^{n_0}$ have different periods.
+\item The coefficient exists whenever the symmetrised one-sided ladder means exist, and the oscillation
+  of $\rho(T;\varepsilon)$ is then bounded by the weighted oscillation of those means
+  (Theorem~\ref{thm:existence}); that bound does not force convergence, and boundedness alone does
+  not suffice: there are
+  $\{\pm1\}$-valued twists for which $\Phi/\log\Lambda$ has the limit-point set an interval
+  (Theorem~\ref{thm:false}).
+\item $a_\eta$ annihilates $c_0(\Z^2)$, so it has no $\ell^1$ kernel; it is a purely finitely
+  additive state (Theorem~\ref{thm:annihilation}). On the four characters, by contrast, it is a
+  four-atom probability measure with an explicit law (Theorem~\ref{thm:fouratom}), and the class
+  $(0,0)\bmod q$ carries exactly $q^{-6}$ of the ladder weight (Theorem~\ref{thm:q6}).
+\item The box sum needs a second functional, on the wedge; at a norm $-1$ discriminant it is
+  $\rho^-(\chi)=\rho(\chi\circ T_0)$, $T_0$ multiplication by the norm $-1$ unit
+  (Theorem~\ref{thm:box}). This is why the twist does not cancel at $\sqrt2$ although the
+  untwisted box sum does.
+\item At $r=\sqrt2$ and $r=\sqrt5$ the twisted amplitudes are Dirichlet $L$-values at $s=3$
+  (Theorem~\ref{thm:Lvalues}), and the one constant the tower's table left as ``computed'' is
+  closed.
+\end{enumerate}
+
+\section{Setting, and the subcone that is degenerate}\label{sec:setting}
+
+Throughout $D>1$ is a non-square integer, $r=\sqrt D$, $r'=-r$, $Q_r(n)=n_4^2-r^2n_0^2\in\Z$, and
+$\vartheta(n)=\operatorname{artanh}(rn_0/n_4)$ on the chamber $Q_r>0$. The lattice carries the
+indefinite form of signature $(1,1)$; the unit group of $\Z[\sqrt D]$ acts on it by
+$M(r,1)=\varepsilon_r(r,1)$, with $\varepsilon_r=u+v\sqrt D>1$ the fundamental totally positive
+unit, $M=\bigl(\begin{smallmatrix}u&Dv\\ v&u\end{smallmatrix}\bigr)\in SL_2(\Z)$, and
+$\Delta=\log\varepsilon_r$. A \emph{ladder} is an orbit $\mathcal O=\{M^kd\}$ meeting the chamber,
+with invariant $m_{\mathcal O}=Q_r|_{\mathcal O}$, weight
+$w_{\mathcal O}=\bigl(\frac{r-r'}{2rm_{\mathcal O}}\bigr)^3$, and one-sided mean
+$\mu_{\mathcal O}(f)=\lim_K\frac1K\sum_{k<K}f(M^{k}d)$.
+
+\begin{proposition}[the strict subcone is bounded]\label{prop:subcone}
+Let $k>r\ge1$ and $|\varepsilon|\le1$. Then
+\[
+  \sum_{n_4>k|n_0|}\varepsilon(n)Q_r(n)^{-3}
+\]
+converges absolutely, with modulus at most $\zeta(6)+\zeta(5)/((k-r)^3(k+r)^2)$. Consequently the
+coefficient of $\log\Lambda$ in the cone-restricted magnitude-cutoff sum is $0$ for every bounded
+$\varepsilon$, and $a_\eta(\varepsilon)$ is the rate in $\operatorname{artanh}(r/k)$ as
+$k\downarrow r$, not a function of $k>r$.
+\end{proposition}
+\begin{proof}
+By $\sigma$ we may take $n_0\ge1$ and double. Fix $n_0\ge1$ and write $n_4=kn_0+m-\alpha$ with
+$m\ge1$ and $\alpha=\{kn_0\}\in[0,1)$, so $x:=m-\alpha\ge m-1\ge0$ and
+$Q_r=(n_4-rn_0)(n_4+rn_0)=((k-r)n_0+x)((k+r)n_0+x)\ge A+B(m-1)$ with $A=(k^2-r^2)n_0^2$ and
+$B=2kn_0$. Since $t\mapsto(A+Bt)^{-3}$ decreases,
+\[
+  \sum_{n_4>kn_0}Q_r^{-3}\le\sum_{j\ge0}(A+Bj)^{-3}\le A^{-3}+\int_0^\infty(A+Bt)^{-3}\,dt
+  =A^{-3}+\frac{A^{-2}}{2B}.
+\]
+Summing over $n_0\ge1$ and doubling,
+$E(r,k):=\sum_{n_4>k|n_0|}Q_r^{-3}-\zeta(6)\le 2\zeta(6)(k^2-r^2)^{-3}
++\zeta(5)(k^2-r^2)^{-2}/(2k)=\beta(r,k)\,\zeta(5)(k-r)^{-3}(k+r)^{-2}$ with
+$\beta(r,k)=2\zeta(6)/(\zeta(5)(k+r))+(k-r)/(2k)$. For $r\ge1$ this is at most $0.98121<1$ (its
+maximum over $k>1$), and the axis contributes $\sum_{n_4\ge1}n_4^{-6}=\zeta(6)$.
+\end{proof}
+
+Numerically at $r=\sqrt2$, $k=2$: the cone sum is $1.024859958513$ and its increments over a
+doubling of the cutoff are $O(N^{-4})$, with no logarithmic term. This is the companion paper's own
+statement (\S3 there: the cone keeps the lattice away from the null cone, so the sum converges
+for every ratio); the amplitude is the rate of that divergence as $k\downarrow r$.
+
+\section{The exact staircase}\label{sec:staircase}
+
+\begin{theorem}[ladder decomposition, any bounded twist]\label{thm:staircase}
+Let $D>1$ be a non-square integer, $r=\sqrt D$, $N=Q_r$, $\varepsilon_r=u+v\sqrt D$,
+$\Delta=\log\varepsilon_r$, $M$ as above. Let $\mathcal P$ be the set of primitive reduced chamber
+directions: $\gcd(d_4,d_0)=1$, $d_0\ge1$, $d_4\ge(u/v)d_0$. Then every chamber point with $n_0\ge1$ is uniquely
+$mM^kd$ with $m\ge1$, $k\ge0$, $d\in\mathcal P$, and for every bounded
+$\varepsilon:\Z^2\to[-1,1]$ and every $T>0$ off the jump set,
+\[
+  \Phi_{\mathcal C}(T;\varepsilon)=A_\varepsilon
+  +\sum_{\mathcal O\in\mathcal P}\frac{1}{N_{\mathcal O}^3}\sum_{m\ge1}\frac{1}{m^6}
+  \sum_{k<K_{\mathcal O}(T)}\Bigl[\varepsilon\bigl(mM^kd_{\mathcal O}\bigr)
+  +\varepsilon\bigl(m\sigma M^kd_{\mathcal O}\bigr)\Bigr],
+\]
+with $N_{\mathcal O}=N(d_{\mathcal O})$, $A_\varepsilon=\sum_{n_4\ge1}\varepsilon(n_4,0)n_4^{-6}$
+the axis, and $K_{\mathcal O}(T)=\max\bigl(0,\lceil(T-\vartheta_{\mathcal O})/\Delta\rceil\bigr)$.
+Both sides converge absolutely.
+\end{theorem}
+\begin{proof}
+$M$ preserves $N$ and shifts $\vartheta$ by $\Delta$; every chamber point with $n_0\ge1$ is
+uniquely $mM^kd$ by descent, the mirror $\sigma$ supplies the second bracket, and
+$Q_r(mM^kd)=m^2N_{\mathcal O}$ gives the weight $m^{-6}N_{\mathcal O}^{-3}$. Tonelli applies
+because $\sum_{\mathcal O}N_{\mathcal O}^{-3}<\infty$ and $|\varepsilon|\le1$.
+\end{proof}
+
+\begin{corollary}[jumps, and the period]\label{cor:period}
+The jump set is $\{\vartheta_{\mathcal O}+k\Delta\}$ and does not depend on $\varepsilon$; the jump
+there is
+$J^{(k)}_{\mathcal O}(\varepsilon)=N_{\mathcal O}^{-3}\sum_{m\ge1}m^{-6}
+[\varepsilon(mM^kd_{\mathcal O})+\varepsilon(m\sigma M^kd_{\mathcal O})]$, which is negative
+whenever $\varepsilon$ is negative on that rung group --- so the twisted staircase is not monotone.
+If $\varepsilon$ is constant along ladders then
+\[
+  \Phi_{\mathcal C}(T;\varepsilon)=a_\eta(\varepsilon)T+c_\varepsilon-\Psi_\varepsilon(T/\Delta),
+  \qquad
+  \Psi_\varepsilon(\tau)=\sum_{\mathcal O}J_{\mathcal O}(\varepsilon)\{\tau-\vartheta_{\mathcal O}/\Delta\},
+\]
+with $a_\eta(\varepsilon)=\Delta^{-1}\sum_{\mathcal O}J_{\mathcal O}(\varepsilon)$, and the
+period-difference estimator $(\Phi(T+n\Delta)-\Phi(T))/(n\Delta)$ equals
+$a_\eta(\varepsilon)$ exactly for every $n\ge1$ and every $T\ge\Delta$ off the jumps. In general the
+staircase has period $h_\varepsilon\Delta$, where $h_\varepsilon$ is the least $h\ge1$ with
+$\varepsilon(M^hn)=\varepsilon(n)$ on the chamber; for a character $\varepsilon(n)=(-1)^{e\cdot n}$
+this is the order of $M^{\mathsf T}$ on the cyclic group generated by $e$ in $(\Z/2)^2$.
+\end{corollary}
+
+\begin{remark}[the period is a property of the character]\label{rem:s8}
+At $r=\sqrt8$ the unit matrix is $M=\bigl(\begin{smallmatrix}3&8\\1&3\end{smallmatrix}\bigr)
+\equiv\bigl(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\bigr)\pmod2$, which is not the identity,
+and yet $(-1)^{n_4}$ has $h=1$: $M^{\mathsf T}$ fixes $e=(1,0)$. The other character has $h=2$.
+Measured over the window $\Delta$ at $T=2.5,3,3.5$: the increment is constant for $(-1)^{n_4}$
+($-1.96784$, $-1.96782$, $-1.96784$) and not for $(-1)^{n_0}$ ($+2.02975$, $+2.03059$, $+2.03065$),
+whose $2\Delta$-window is constant ($+0.05546$, $+0.05547$, $+0.05551$). So the rule ``the period is
+unchanged iff $M\equiv I\pmod2$'' is false in general: at $D=3$ and $D=7$ the reduction
+$M\bmod2$ is the transposition, which fixes $(1,1)$, so $(-1)^{n_4+n_0}$ has $h=1$ although
+$M\not\equiv I$; the rule does hold at $D=2,5$ (where $M\equiv I\bmod2$) and at $\varphi$. For the
+two characters $(-1)^{n_4}$ and $(-1)^{n_0}$ it holds at $D=2,3,5,7$ because $M\bmod2$ is symmetric
+there. At $r=\sqrt2$ every character has $h=1$; at $\sqrt3$, $h=2$ for $(-1)^{n_4}$ and
+$(-1)^{n_0}$ and $h=1$ for $(-1)^{n_4+n_0}$; at $\varphi$, $h=3$; and using $\Delta$ when $h>1$ is not a bias but a failure --- at
+$\varphi$ the $\Delta$-estimator for $(-1)^{n_0}$ swings between $-0.681$ and $+0.692$ in the
+companion's normalisation ($-2.065$ and $+2.097$ in the norm-form one), while the
+true value is $\rho=-5/16$ (Table~\ref{tab:values}); the unnormalised slope is
+$-\frac{5}{16}a_\eta(\varphi)$, which is $-0.220150\ldots$ with the companion's
+$a_\eta(\varphi)=0.7044788\ldots$ and $-0.667292\ldots$ with the norm-form $2.1353341\ldots$ used here.
+\end{remark}
+
+\begin{remark}[the jump rule at $\sqrt2$]\label{rem:jumps}
+At $r=\sqrt2$, $N_{\mathcal O}\in\Z$ and a character is constant on ladders because
+$3+2\sqrt2\equiv1\pmod2$. Summing the ray multiplicity,
+\[
+  J_{\mathcal O}(\varepsilon)=
+  \begin{cases}
+    +2\zeta(6)N_{\mathcal O}^{-3}, & \varepsilon(d_{\mathcal O})=+1,\\[2pt]
+    -\tfrac{31}{32}\,2\zeta(6)N_{\mathcal O}^{-3}, & \varepsilon(d_{\mathcal O})=-1,
+  \end{cases}
+\]
+the factor $31/32$ being $1-2\cdot2^{-6}$: the odd rays of a ladder carry the character's sign with
+weight $63\zeta(6)/64$ and the even rays are always $+1$ with weight $\zeta(6)/64$. The Pell ladder
+carries $88\%$ of the $\ell^1$ jump mass, which is why $(-1)^{n_0}$, which keeps most jumps, has
+$\rho=+0.77$, while $(-1)^{n_4}$, which reverses the Pell ladder, has $\rho=-3/4$.
+\end{remark}
+
+\section{When the coefficient exists}\label{sec:exist}
+
+\begin{theorem}[one-sided ladder bound]\label{thm:existence}
+Write $\rho(T;\varepsilon)=\Phi_{\mathcal C}(T;\varepsilon)/(a_\eta T)$, so that
+$a_\eta(\varepsilon)=a_\eta\lim_T\rho(T;\varepsilon)$ whenever the limit exists. For a ladder
+$\mathcal O$ and bounded $f$ let
+\[
+  \nu_{\mathcal O}(f)=\lim_K\frac1K\sum_{k<K}\frac{1}{\zeta(6)}\sum_{m\ge1}m^{-6}
+  f\bigl(mM^kd_{\mathcal O}\bigr)
+\]
+be the one-sided mean of the \emph{ray} average, with $\nu^\pm_{\mathcal O}(f)$ its $\liminf$ and
+$\limsup$. Then for every bounded $\varepsilon$
+\[
+  \frac{\sum_{\mathcal O}w_{\mathcal O}\bigl(\nu^-_{\mathcal O}(\varepsilon)
+  +\nu^-_{\mathcal O}(\varepsilon\circ\sigma)\bigr)}{2\sum_{\mathcal O}w_{\mathcal O}}
+  \le\liminf_T\rho(T;\varepsilon)
+  \le\limsup_T\rho(T;\varepsilon)\le
+  \frac{\sum_{\mathcal O}w_{\mathcal O}\bigl(\nu^+_{\mathcal O}(\varepsilon)
+  +\nu^+_{\mathcal O}(\varepsilon\circ\sigma)\bigr)}{2\sum_{\mathcal O}w_{\mathcal O}} .
+\]
+Hence $a_\eta(\varepsilon)$ exists whenever every symmetrised ray mean converges, and then
+$a_\eta(\varepsilon)=\rho(\varepsilon)a_\eta$ with $\rho(\varepsilon)$ the common value.
+
+The converse fails, and it fails because the staircase sees only a weighted sum of the ladder
+profiles. Put
+\[
+  \begin{aligned}
+    g_{\mathcal O}(k)&=\sum_{m\ge1}m^{-6}\bigl[\varepsilon(mM^kd_{\mathcal O})
+      +\varepsilon(m\sigma M^kd_{\mathcal O})\bigr],\\
+    c_{\mathcal O}(K)&=\frac1K\sum_{k<K}g_{\mathcal O}(k)
+      =\zeta(6)\bigl(\nu_{\mathcal O}(\varepsilon)+\nu_{\mathcal O}(\varepsilon\circ\sigma)\bigr)+o(1).
+  \end{aligned}
+\]
+Every reduced direction satisfies $0<\vartheta(d)\le\Delta$: the reduced condition
+$d_4\ge(u/v)d_0$ gives $rd_0/d_4\le rv/u$ and
+$\operatorname{artanh}(rv/u)=\tfrac12\log\bigl((u+rv)/(u-rv)\bigr)=\log\varepsilon_r$, since
+$(u+rv)(u-rv)=u^2-Dv^2=1$. Hence $|K_{\mathcal O}(T)-\lfloor T/\Delta\rfloor|\le2$ uniformly in
+$\mathcal O$, and the ladder decomposition reads
+$\Phi_{\mathcal C}(T;\varepsilon)=A_\varepsilon+\sum_{\mathcal O}w_{\mathcal O}K_{\mathcal O}(T)
+c_{\mathcal O}(K_{\mathcal O}(T))$: the amplitude depends on $\varepsilon$ only through the
+weighted sum $\sum_{\mathcal O}w_{\mathcal O}c_{\mathcal O}$. Ladders can therefore cancel. At
+$r=\sqrt2$ the reduced directions $(3,1)$ and $(5,3)$ have the same invariant $7$ and hence the
+same weight; a twist taking antiphase profiles on the two of them has that weighted sum constant
+although neither ray mean converges. What the weighted oscillation controls is the size of the
+oscillation, not its vanishing:
+\[
+  \limsup_T\rho(T;\varepsilon)-\liminf_T\rho(T;\varepsilon)
+  \;\le\;\frac{\sum_{\mathcal O}w_{\mathcal O}\bigl[(\nu^+_{\mathcal O}-\nu^-_{\mathcal O})(\varepsilon)
+  +(\nu^+_{\mathcal O}-\nu^-_{\mathcal O})(\varepsilon\circ\sigma)\bigr]}{2\sum_{\mathcal O}w_{\mathcal O}}
+\]
+survives --- it is the difference of the two outer inequalities above --- while the implication from
+its vanishing to existence does not.
+
+Boundedness alone does not suffice.
+\end{theorem}
+
+The proof is the one-sided form of the ladder-mean theorem of \cite{krein}, applied to the ray
+average and normalised by $a_\eta=2\zeta(6)\sum_{\mathcal O}w_{\mathcal O}/\Delta$: Fatou for the
+$\liminf$, the uniform tail bound $\sum_{\mathcal O\notin F}w_{\mathcal O}\to0$ for the $\limsup$,
+and boundedness only through $|\nu_{\mathcal O}|\le\|f\|_\infty$ and the $O(w_{\mathcal O})$
+remainders. (Fatou must be applied through a finite $F$ and the uniform tail, not to the
+sign-indefinite series directly.) The normalisation matters: stated for $\Phi_{\mathcal C}/T$ the
+inequality would assert $a_\eta\le1$ at $\varepsilon\equiv1$, which is false, and stated for
+$\Phi_{\mathcal C}/(a_\eta T)=\rho$ it is exact.
+
+\begin{corollary}[three equivalent forms, and continuity]\label{cor:threeforms}
+Under the hypothesis of Theorem~\ref{thm:existence} the coefficient can be read in three ways:
+\begin{enumerate}
+\item[(i)] $\displaystyle\sum_{\substack{n_4>r|n_0|\\ |\vartheta(n)|<T}}\varepsilon(n)Q_r(n)^{-3}
+  =a_\eta(\varepsilon)\,T+o(T)$;
+\item[(ii)] for every $k>r$,
+  $\displaystyle\sum_{n_4>k|n_0|}\varepsilon(n)Q_r(n)^{-3}
+  =a_\eta(\varepsilon)\operatorname{artanh}\frac rk+O(1)$ as $k\downarrow r$ --- the finite cone
+  sum of Proposition~\ref{prop:subcone} has no logarithm of its own, but it diverges as the cone
+  opens;
+\item[(iii)] $\displaystyle\sum_{\substack{n_4>r|n_0|\\ |n|_\infty<\Lambda}}\varepsilon(n)Q_r(n)^{-3}
+  =a_\eta(\varepsilon)\log\Lambda+o(\log\Lambda)$.
+\end{enumerate}
+The coefficient does not depend on $k$, which enters only through the opening
+$\operatorname{artanh}(r/k)$. Moreover $|\rho(\varepsilon)|\le\|\varepsilon\|_\infty$ and
+$|\rho(\varepsilon)-\rho(\varepsilon')|\le\|\varepsilon-\varepsilon'\|_\infty$. If $\varepsilon$
+has period lattice $L\Z^2$, the ladder means $\mu_{\mathcal O}$ exist and lie in $(1/h_L)\Z$ with
+$h_L\mid\operatorname{ord}_{GL_2(\Z/L)}(M)$, the three remainders are $O(1)$ rather than $o(\cdot)$,
+and for a character the period $h_\varepsilon$ divides $\operatorname{ord}(M\bmod2)\in\{1,2,3\}$, so
+the means $\mu_{\mathcal O}$ lie in $\{-1,-\tfrac13,0,\tfrac13,1\}$.
+\end{corollary}
+
+\begin{theorem}[a bounded twist with no amplitude]\label{thm:false}
+Let $r=\sqrt2$, $n_k=(P_k,Q_k)$ with $P_k+Q_k\sqrt2=(3+2\sqrt2)^{k+1}$, and let
+$b_k=(-1)^{\lfloor\log_2(k+1)\rfloor}$. Put $\varepsilon(n)=b_k$ for $n=(\pm P_k,\pm Q_k)$ and
+$\varepsilon(n)=1$ otherwise. Then $\varepsilon:\Z^2\to\{\pm1\}$ is bounded and invariant under
+$n\mapsto-n$ and under $\sigma$, and
+\[
+  \begin{aligned}
+    \liminf_\Lambda\frac{\Phi_{\mathcal C}(\log\Lambda;\varepsilon)}{\log\Lambda}
+      &=a_\eta(\sqrt2)-\frac{8}{3\log(3+2\sqrt2)}=-0.20571\ldots,\\
+    \limsup_\Lambda\frac{\Phi_{\mathcal C}(\log\Lambda;\varepsilon)}{\log\Lambda}
+      &=a_\eta(\sqrt2)-\frac{4}{3\log(3+2\sqrt2)}=+0.55069\ldots,
+  \end{aligned}
+\]
+so $a_\eta(\varepsilon)$ does not exist. The limit-point set is the whole interval between them.
+\end{theorem}
+\begin{proof}
+The two twists differ exactly on the Pell points, where $Q_r=1$; each contributes $\pm1$ with both
+signs of $n_0$, and $(P_k,Q_k)$ lies in the region cut at $\log\Lambda$ iff $(k+1)\Delta<\log\Lambda$,
+i.e.\ $P_k+\sqrt2Q_k<\Lambda$. So $\Phi_\varepsilon-\Phi_1=2\sum_{k:\,P_k+\sqrt2Q_k<\Lambda}(b_k-1)$.
+The block means of $b$ have $\liminf-1/3$ and $\limsup+1/3$.
+\end{proof}
+
+Numerically the identity $\Phi_\varepsilon-\Phi_1=2\sum(b_k-1)$ reproduces $-4$ and $-8$ at the
+cutoffs where the block boundary is crossed, and the ratio $\Phi_\varepsilon/\log\Lambda$ has the
+predicted interval as its limit-point set without settling. It is not confined to the interval: the
+sawtooth of the untwisted staircase and the fractional part of $T/\Delta$ move it by $O(1/T)$, and
+just above $T=7\Delta$ it exceeds the top edge by $0.19$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{../figs/twisted-staircase.pdf}
+\caption{The normalised staircase $\Phi_{\mathcal C}(T;\varepsilon)/T$ at $r=\sqrt2$. Untwisted it
+converges to $a_\eta=1.30708\ldots$ (the sawtooth is the period-$\Delta$ remainder). With the twist of
+Theorem~\ref{thm:false} the band $[a_\eta-8/(3\Delta),\,a_\eta-4/(3\Delta)]$ is the limit-point set,
+not a bound: the curve leaves it above by $0.19$ just above $T=7\Delta$ and by more at small $T$,
+and settles nowhere. Both curves are computed from the ladder decomposition, with
+$\sum_{\mathcal O}w_{\mathcal O}=1.1323888\ldots$ over the reduced directions.}
+\label{fig:staircase}
+\end{figure}
+
+\begin{remark}[the example is far from extremal]\label{rem:extremal}
+A twist that is a function of the ladder coordinate alone,
+$\varepsilon(mM^kd_{\mathcal O})=\varepsilon(m\sigma M^kd_{\mathcal O})=p(k)$ for all $m\ge1$,
+$k\ge0$, $\mathcal O\in\mathcal P$, has $g_{\mathcal O}(k)=2\zeta(6)p(k)$ on every ladder, so by the
+identity of \S\ref{sec:exist} its quotient $\Phi_{\mathcal C}(T;\varepsilon)/T$ is
+$a_\eta\cdot\frac1K\sum_{k<K}p(k)$ up to $o(1)$. Since for every closed $[\alpha,\beta]\subseteq[-1,1]$
+there is a $\{\pm1\}$-valued $p$ whose running means have exactly $[\alpha,\beta]$ as limit-point
+set --- choose the blocks of constant sign so that the running mean returns to a prescribed
+point of $[\alpha,\beta]$ at the end of each block --- the limit-point set of $\Phi_{\mathcal C}(T;\varepsilon)/T$ can be any closed subinterval
+of $[-a_\eta,a_\eta]$, so the maximal defect is $2a_\eta$. The twist of
+Theorem~\ref{thm:false} attains $28.9$ per cent of it, for two reasons visible in its construction:
+its profile uses doubling blocks, whose running means span only $[-\frac13,\frac13]$, and it lives
+on the single Pell ladder.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{../figs/twisted-running-means.pdf}
+\caption{Running means of two $\{\pm1\}$-valued profiles. The note's
+$b_k=(-1)^{\lfloor\log_2(k+1)\rfloor}$ (red) has running means with $\liminf-1/3$ and
+$\limsup+1/3$ (they are not inside $[-\frac13,\frac13]$: the mean is $1$ at $K=1$ and $3/7$ at
+$K=7$, because the blocks double); blocks growing like $j!$ (blue) carry them towards $\pm1$, which is what
+Remark~\ref{rem:extremal} uses to reach the whole interval $[-a_\eta,a_\eta]$.}
+\label{fig:means}
+\end{figure}
+
+\begin{theorem}[local weights are annihilated]\label{thm:annihilation}
+Assume $\Phi_{\mathcal C}(T;1)=a_\eta T+O(1)$. For $\varepsilon\in\ell^\infty(\Z^2)$:
+(i) if $\varepsilon\in c_0(\Z^2)$ then $\Phi_{\mathcal C}(T;\varepsilon)/T\to0$;
+(ii) if $\sum_{n\in\mathcal C}|\varepsilon(n)|Q_r(n)^{-3}<\infty$ then
+$\Phi_{\mathcal C}(T;\varepsilon)$ converges.
+In both cases $a_\eta(\varepsilon)=0$.
+\end{theorem}
+\begin{proof}
+(ii) is absolute convergence. (i): given $\delta>0$ choose a finite $F$ with
+$\sup_{n\notin F}|\varepsilon(n)|\le\delta$; then
+$|\Phi_{\mathcal C}(T;\varepsilon)-\sum_F\varepsilon Q_r^{-3}\mathbf 1\{|\vartheta|<T\}|
+\le\delta(a_\eta T+C)$, since $Q_r>0$ on the cone. Divide by $T$, let $\delta\to0$.
+\end{proof}
+
+\begin{corollary}[no summable kernel]
+Since $\delta_n\in c_0$, $a_\eta(\delta_n)=0$ for every $n$; hence no $c\in\ell^1(\Z^2)$ satisfies
+$a_\eta(\varepsilon)=\sum_nc(n)\varepsilon(n)$ on the domain of $a_\eta$. Moreover
+$|a_\eta(\varepsilon)|\le a_\eta\|\varepsilon\|_\infty$ there, so $a_\eta/a_\eta$ is a positive
+norm-one functional vanishing on $c_0$ on the proper closed subspace
+$\mathcal S=\{\varepsilon\in\ell^\infty(\Z^2):\ a_\eta(\varepsilon)\ \text{exists}\}$
+(Theorem~\ref{thm:false}); by Hahn--Banach it extends to a finitely additive state on
+$\ell^\infty(\Z^2)$ of total mass $a_\eta$, carried by no point. No such extension is constructed
+here, and nothing below uses one.
+\end{corollary}
+
+\section{Characters: four atoms, and a $q^{-6}$ law}\label{sec:characters}
+
+\begin{theorem}[the four-atom weight]\label{thm:fouratom}
+For $r=\sqrt D$ with $M\equiv I\pmod2$ (equivalently, in $\varepsilon_r=d+c\sqrt D$, $c$ even ---
+true at $D=2,5,6,10,13,\dots$, false at $D=3,7,11,\dots$ (and at the non-square $D=8$ of Remark~\ref{rem:s8})), every character is constant on
+ladders. Let $p(g)$ be the $Q_r^{-3}$-weighted density of the primitive ladders in the class
+$g\in(\Z/2)^2$ and $q(g)=\frac1L\sum_{j<L}p(M^{-j}g)$, $L=\operatorname{ord}(M\bmod2)$. Then
+\[
+  a_\eta(\varepsilon)=a_\eta\sum_{g\in(\Z/2)^2}c(g)\,\varepsilon(g),
+  \qquad
+  c(g)=\frac{\delta_{g0}}{64}+\frac{63}{64}\,q(g)\ \ge0,\qquad \sum_gc(g)=1 .
+\]
+Thus $\rho$ restricted to the characters is a probability measure on $(\Z/2)^2$, of full support,
+and
+\[
+  \rho(1)+\rho(\chi_{10})+\rho(\chi_{01})+\rho(\chi_{11})=\frac1{16}
+\]
+for every ratio.
+\end{theorem}
+
+The $1/64$ is the even-ray mass $\sum_{m\ \mathrm{even}}m^{-6}=2^{-6}\zeta(6)$; on an even ray the
+character is $+1$, whatever it is on the ladder. The identity $\sum\rho=1/16$ is the sharpest
+check on it, and it holds at $\sqrt2$ ($1-\tfrac34+0.7706456-0.9581456$) and at $\varphi$
+($1-3\cdot\tfrac5{16}$).
+
+\begin{theorem}[the class $(0,0)$ carries $q^{-6}$]\label{thm:q6}
+For every $r$ and every $q\ge2$, summed over all ladders $\mathcal O=\{M^kn\}$ with $n$ of
+positive norm --- not only the primitive ones ---
+\[
+  \frac{1}{\sum_{\mathcal O}w_{\mathcal O}}
+  \sum_{\mathcal O:\ n\equiv(0,0)\ (\mathrm{mod}\ q)}w_{\mathcal O}=q^{-6}.
+\]
+\end{theorem}
+\begin{proof}
+Every lattice point of positive norm is uniquely $n=md$ with $d$ primitive, $N(md)=m^2N(d)$, and
+the ladder of $md$ has weight $m^{-6}$ times that of $d$. A primitive $d$ is not $(0,0)\bmod q$, so
+$md\equiv(0,0)$ iff $q\mid m$, and $\sum_{q\mid m}m^{-6}=q^{-6}\zeta(6)$.
+\end{proof}
+
+\begin{corollary}[the golden-ratio column]\label{cor:phi}
+At $r=\varphi$ the matrix $M$ has order $3$ on the three non-zero classes, so $q(g)=\frac13$ there
+and $c=(\frac1{64},\frac{21}{64},\frac{21}{64},\frac{21}{64})$. Hence $\rho(\chi)=-\frac5{16}$ for
+each of the three non-trivial characters, and
+with $Q_0:=N_R(n)$ one has $(-1)^{Q_0}=\frac12(\chi_{11}+\chi_{01}+\chi_{10}-1)$, which gives
+$\rho((-1)^{Q_0})=-\frac{31}{32}$ --- the two entries of the tower's table, derived rather than
+measured.
+\end{corollary}
+
+The measured character values are collected in Table~\ref{tab:values}. The fourth character,
+$(-1)^{n_4+n_0}$, is new; the $\sqrt3$ pairing $\rho((-1)^{n_4})=\rho((-1)^{n_0})$ is forced by the
+order-$2$ action of $M$ there, and its small value $0.010881$ is the reason the phenomenon looks
+rational at $D=2,5,\varphi$ and does not at $D=3$.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$r$ & $\rho(1)$ & $\rho((-1)^{n_4})$ & $\rho((-1)^{n_0})$ & $\rho((-1)^{n_4+n_0})$ \\
+\midrule
+$\sqrt2$ & $1$ & $-3/4$ & $0.7706456365$ & $-0.9581456365$ \\
+$\sqrt3$ & $1$ & $0.0108806152$ & $0.0108806152$ & $-0.9592612303$ \\
+$\sqrt5$ & $1$ & $-0.9651583806$ & $0.9367492897$ & $-10/11$ \\
+$\varphi$ & $1$ & $-5/16$ & $-5/16$ & $-5/16$ \\
+$(-1)^{Q_0}$ at $\varphi$ & \multicolumn{4}{c}{$-31/32$} \\
+\bottomrule
+\end{tabular}
+\caption{The four characters. At $\sqrt2$ and $\sqrt5$ the values are $L$-values
+(Theorem~\ref{thm:Lvalues}); at $\varphi$ they are rational.}
+\label{tab:values}
+\end{table}
+
+\section{The box sum needs a second functional}\label{sec:box}
+
+The rapidity paper's box sum runs over both chambers and the wedge, and the tower's $\rho$ knows
+only the chamber. For an even twist, $\varepsilon\circ\iota=\varepsilon$ with $\iota(n)=-n$, the
+four sectors pair off and the box is a difference of two functionals.
+
+\begin{theorem}[box $=$ four sectors]\label{thm:box}
+Let $r'=-r$ be the conjugate, $q=n_4^2-r^2n_0^2$, and let $\varepsilon$ be bounded and even, with all
+ladder and wedge means existing. Then
+\[
+  \sum_{0<|n|_\infty\le\Lambda}\varepsilon(n)q(n)^{-3}
+  =2\bigl(a_\eta(\varepsilon)-a_\eta^-(\varepsilon)\bigr)\log\Lambda+O(1),
+\]
+where $a_\eta(\varepsilon)=\rho(\varepsilon)a_\eta$ is the chamber functional and
+$a_\eta^-(\varepsilon)=\rho^-(\varepsilon)a_\eta^-$ the wedge one, both sums over all ladders, with
+\[
+  \rho^-(\chi)=\frac{63}{32}x^-(\chi)-\frac{31}{32},
+  \qquad
+  x^-(\chi)=\frac{\sum_{\mathcal O\ \mathrm{prim},\ m_{\mathcal O}<0,\ \mu_{\mathcal O}(\chi)=1}
+  |m_{\mathcal O}|^{-3}}{\sum_{\mathcal O\ \mathrm{prim},\ m_{\mathcal O}<0}|m_{\mathcal O}|^{-3}} .
+\]
+For odd twists the box sum vanishes identically.
+\end{theorem}
+
+\begin{proposition}[the two functionals at a norm $-1$ discriminant]\label{prop:wedge}
+Let $r=\sqrt D$ and let $\varepsilon_0=a+b\sqrt D$ have norm $-1$, $T_0$ its multiplication matrix.
+Then $q\circ T_0=-q$ and $MT_0=T_0M$, so $T_0$ is a weight-preserving bijection from the ladders
+with $m_{\mathcal O}>0$ onto those with $m_{\mathcal O}<0$; consequently $a_\eta=a_\eta^-$ and, for
+every character,
+\[
+  \rho^-(\chi)=\rho(\chi\circ T_0).
+\]
+At $D=2$, $T_0=\bigl(\begin{smallmatrix}1&2\\1&1\end{smallmatrix}\bigr)$ acts on exponents by
+$(a,b)\mapsto(a+b,b)$, so $\rho^-((-1)^{n_0})=\rho((-1)^{n_4+n_0})=-0.9581456\ldots$; at $D=5$,
+$T_0=\bigl(\begin{smallmatrix}2&5\\1&2\end{smallmatrix}\bigr)$ acts on exponents by
+$(a,b)\mapsto(2a+b,5a+2b)\equiv(b,a)\pmod2$, hence swaps the two characters.
+\end{proposition}
+
+At $r=\sqrt2$, where $a_\eta=a_\eta^-$, the untwisted box slope vanishes ($P^+=P^-$) but the twisted
+one is $2a_\eta(\rho-\rho^-)$: for $\varepsilon=(-1)^{n_0}$,
+\[
+  2a_\eta\rho=2.0145945874,\qquad -2a_\eta\rho^-=+2.5047504610,\qquad \text{sum }4.5193450484 .
+\]
+The first is twice the chamber coefficient $1.0072972937$; the second is the wedge, whose $q<0$
+turns the negative $\rho^-a_\eta^-=-1.2523752$ into a positive contribution. The cancellation of the
+untwisted sum is the norm $-1$ unit, which is an isometry of $q$ but not a symmetry of an arbitrary
+character: at a norm $-1$ discriminant the box slope vanishes for exactly the characters fixed by
+$T_0$ on exponents, which at $\sqrt2$ are $1$ and $(-1)^{n_4}$ only.
+
+\section{Closed forms at $r=\sqrt2$ and $r=\sqrt5$}\label{sec:Lvalues}
+
+At a square ratio with $c$ even the characters are constant on ladders, and the orbit sums are
+Euler products. The odd part of the character $(-1)^{n_0}$ is the genus character of the
+biquadratic field $K(i)$, so its primitive orbit sum is the other half of $\zeta_{K(i)}(3)$.
+
+\begin{theorem}[$L$-values]\label{thm:Lvalues}
+Let $\chi_m$ be the Kronecker character and $\beta(3)=L(3,\chi_{-4})$. Then
+\begin{align*}
+  \rho((-1)^{n_0};\sqrt2)&=\frac{\beta(3)L(3,\chi_{-8})}{\zeta(3)L(3,\chi_8)}-\frac{3}{32}
+    =0.7706456364608\ldots,\\
+  \rho((-1)^{n_4};\sqrt2)&=-\frac34,\qquad
+  \rho((-1)^{n_4+n_0};\sqrt2)=-\frac{\beta(3)L(3,\chi_{-8})}{\zeta(3)L(3,\chi_8)}-\frac{3}{32}
+    =-0.9581456364608\ldots,\\
+  a_\eta((-1)^{n_0};\sqrt2)&=\frac{2}{\log(3+2\sqrt2)}
+    \Bigl[\beta(3)L(3,\chi_{-8})-\frac{3}{32}\zeta(3)L(3,\chi_8)\Bigr]
+    =1.00729729370634\ldots,
+\end{align*}
+and at $r=\sqrt5$ ($\varepsilon_5=9+4\sqrt5$)
+\begin{align*}
+  \rho((-1)^{n_0};\sqrt5)&=\frac{32\,\beta(3)L(3,\chi_{-20})}{33\,\zeta(3)L(3,\chi_5)}
+    -\frac{5}{352}=0.9367492897\ldots,\\
+  \rho((-1)^{n_4};\sqrt5)&=-\frac{32\,\beta(3)L(3,\chi_{-20})}{33\,\zeta(3)L(3,\chi_5)}
+    -\frac{5}{352}=-0.9651583806\ldots,\qquad
+  \rho((-1)^{n_4+n_0};\sqrt5)=-\frac{10}{11}.
+\end{align*}
+In particular the constant of the tower's table is closed:
+\[
+  x((-1)^{n_0};\sqrt2)=\frac49\Bigl(1+\frac{8\,\beta(3)L(3,\chi_{-8})}
+  {7\,\zeta(3)L(3,\chi_8)}\Bigr)=0.8835025455039\ldots,
+\]
+where $x$ is the $Q^{-3}$-weighted density of the ladders on which the character is $+1$.
+\end{theorem}
+
+The mechanism is worth recording: on primitive vectors of odd norm the character $(-1)^{n_0}$
+equals $\chi_{-4}$ of the norm (on even norms $\chi_{-4}$ vanishes), and with the odd-ray mass
+$63/64$ this gives
+$\frac{63}{64}\zeta(6)\sum_{\mathcal O}\chi_{-4}(m_{\mathcal O})m_{\mathcal O}^{-3}
+=\beta(3)L(3,\chi_{-8})$ at $D=2$ --- one factor of $\zeta_{K(i)}(3)$ --- while the even-norm part
+contributes a rational multiple of $\zeta(3)L(3,\chi_D)$. At $D=5$ the orbit sum is
+$\zeta(6)P^+_5(3)=\frac{33}{32}\zeta(3)L(3,\chi_5)$, while the order $\Z[\sqrt5]$, the conductor-$2$
+suborder of $\Z[\varphi]$, has $\zeta_{\mathcal O_5}(3)=\frac{37}{32}\zeta(3)L(3,\chi_5)$ (here
+$\zeta_{\mathcal O}$ counts all ideals of $\mathcal O$, by index; the proper ideals give the same
+$\frac{33}{32}$). The two differ by what we shall call the \emph{generator defect}:
+\begin{equation}\label{eq:defect}
+  \zeta_{\mathcal O_5}(3)=\frac{37}{33}\,\zeta(6)P^+_5(3),
+\end{equation}
+so \emph{the cone carries the order zeta $\zeta_{\mathcal O_D}$ up to the factor $37/33$}. The
+defect is not a normalisation. It is the mass of the ideals of $\Z[\sqrt5]$ that are not invertible;
+every ideal of a maximal order is invertible, and there $\zeta(6)P^+_D(3)=\zeta_{\mathcal O_D}(3)$
+exactly when $D$ has a unit of norm $-1$ (otherwise the orbits of primitive pairs split between
+$P^+$ and $P^-$ and it is $\zeta(6)(P^+_D+P^-_D)$ that equals $\zeta_{\mathcal O_D}(3)$). The
+primitive pairs count orbits of generators, the order zeta counts ideals, and at a non-maximal
+order the two sets differ. We verify \eqref{eq:defect} from both sides --- the orbit enumeration and
+the direct chamber sum give $\zeta(6)P^+_5(3)$, the stable-sublattice count of $\Z[\sqrt5]$ gives
+$\zeta_{\mathcal O_5}(3)=1.1881024\ldots$ --- and do not determine the defect at other discriminants
+here. At $\varphi$, where $Q$ is not $M$-invariant, the norm form of the open problems replaces it:
+every twist of the form $\psi\circ N_R$ has an amplitude equal to a Hecke $L$-value (companion
+note, \S6).
+
+\section{Symmetries}\label{sec:sym}
+
+\begin{proposition}\label{prop:sym}
+Let $\varepsilon$ be bounded with all ladder means existing.
+(i) $\rho(\varepsilon\circ\sigma)=\rho(\varepsilon)$; in particular $\rho=0$ on $\sigma$-odd twists,
+which is the mechanism of the $\operatorname{sgn}n_0$ row. (Oddness under $n\mapsto-n$ is not the
+mechanism: $\operatorname{sgn}n_4$ is negation-odd and $\rho(\operatorname{sgn}n_4)=+1$, since
+$n_4>0$ on the chamber.)
+(ii) $\rho(\varepsilon\circ M)=\rho(\varepsilon)$ for all such $\varepsilon$ if and only if
+$r+r'=0$; then $\rho(\varepsilon\circ M^k)=\rho(\varepsilon)$ for every $k$. For $r+r'\ne0$ the
+defect is
+\[
+  \rho(\varepsilon\circ M)-\rho(\varepsilon)
+  =\frac1{2W}\sum_{\mathcal O}w_{\mathcal O}\Bigl[\mu_{\mathcal O}(\varepsilon\circ M\sigma)
+  -\mu_{\mathcal O}(\varepsilon\circ\sigma)\Bigr],
+  \qquad W=\sum_{\mathcal O}w_{\mathcal O},
+\]
+and it is non-zero in general: at $r=\varphi$, $\varepsilon=2\cdot1_{3\mid n_4}-1$ gives
+$\rho=-0.9877249\ldots$ and $\rho(\varepsilon\circ M)=-0.4979424\ldots$. For $r\ne\sqrt D$ this is a
+defect of the symmetrised formula, and the amplitude need not share it. At $r=\varphi$, with the norm
+form $N_R$ and $\vartheta=\frac12\log\frac{n_4+\varphi n_0}{n_4+\varphi'n_0}$ (see the open problems),
+the Galois involution $\tau(n_4,n_0)=(n_4+n_0,-n_0)$ has $N_R\circ\tau=N_R$ and
+$\vartheta\circ\tau=-\vartheta$, so it maps $\{N_R>0,\ |\vartheta|<T\}$ onto itself, while
+$(M\tau n)_4=n_4$. Hence for every twist depending on $n_4$ alone $\varepsilon\circ M\circ\tau
+=\varepsilon$, and $n\mapsto\tau n$ in the chamber sum gives
+$\Phi_{\mathcal C}(T;\varepsilon\circ M)=\Phi_{\mathcal C}(T;\varepsilon)$ for every $T$ and
+$a_\eta(\varepsilon\circ M)=a_\eta(\varepsilon)$. The two numbers above are values of the symmetrised functional $\rho$; the
+coefficient $a_\eta$ has no defect at $\varphi$, so the ratio $a_\eta(\varepsilon)/a_\eta$ does
+not distinguish the two twists.
+(iii) For every character the defect vanishes at every $r$, because $M\sigma\equiv M\pmod2$ and the
+class cycles coincide.
+(iv) $\rho(\varepsilon\circ(-\mathrm{id}))=\rho(\varepsilon)$ fails in general; for a level-$q$
+twist it holds for every $g$ if $-I\in\langle M\rangle\le GL_2(\Z/q)$, and the exact criterion is
+$\nu(c)=\nu(-c)$ for the weighted class-visit measure.
+\end{proposition}
+
+\section{Relation to the literature}\label{sec:lit}
+
+In the untwisted case the object has a name. With $\mathcal C_T$ the chamber cut at rapidity $T$,
+$\Phi_{\mathcal C}(T;1)=\zeta^{\mathcal C_T}_Q(3)$, the value at $s=3$ of Kopp's cone-restricted
+indefinite zeta function \cite[eq.~(1.4)]{kopp}, and $a_\eta$ is the slope of that value in the
+opening of the cone --- not a residue in $s$. Zagier's $Z_Q$ \cite{zagier} is the same object read
+in the $s$ variable for discriminant $1$, and the orbit decomposition is Siegel's \cite{siegel};
+the pole lattice in the log-variable is Hecke's \cite{hecke} and Duke--Imamoglu's
+\cite{duke}. None of these has the character weight.
+
+The reason is structural rather than accidental. The completions of indefinite theta series are error-function type:
+a Gaussian convolution of a piecewise constant function supported on the cone
+\cite{vigneras,zwegers,abmp,westerholt}, not a combination of the locally constant functions
+$1$, $\operatorname{sgn}u$, $\operatorname{sgn}v$, $\operatorname{sgn}Q$, all four of which are
+constant on chambers. A mod-$2$ character is constant on no chamber, so it is neither among those
+locally constant terms nor visible to the null-ray geometry that produces the completion. For a definite form the
+same twist is standard --- it is a theta characteristic --- but an indefinite cone-restricted sum
+has no shift $n\mapsto n+h/2$ available, because the cone is not invariant under it. We have not
+found the twisted coefficient in the literature, and make no priority claim.
+
+The functional's non-locality is the standard duality $\ell^1\subsetneq(\ell^\infty)^*=ba$ and the
+Yosida--Hewitt decomposition \cite{yosida}. What is specific here is that the finitely additive
+measure has cylinder law $q^{-6}$: for periodic twists the class measures on $(\Z/q)^2$ are
+compatible under reduction, so they define a Borel probability measure on the profinite completion
+$\widehat{\Z}^2$ with $\mu\{n\equiv0\ (q)\}=q^{-6}$. Haar measure would give $q^{-2}$, so $\mu$ is
+singular, of local dimension $6$ against Haar's $2$ --- an excess of $4$: the divergence is
+six-dimensional while the lattice is two-dimensional. That is the precise sense in which there is a local weight at every finite level
+and no countably additive density.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item The exact constant in $\Phi_{\mathcal C}(T;\varepsilon)=a_\eta(\varepsilon)T+O(1)$ at a
+  general quadratic irrational, and the rate of the geometric drift. At $r=\sqrt D$ the staircase is
+  exact and the constant is explicit (Theorem~\ref{thm:staircase}), and for a bounded-variation
+  rapidity profile $f\circ\vartheta$ the constant is explicit as well
+  (companion note, \S7). At a general ratio the staircase reduces to the discrepancy of the
+  one-parameter family $T_q=\frac12\log(1+2rq/\delta_q)$, $\delta_q=\lceil qr\rceil-qr$, but the
+  constant has not been computed there.
+
+\item Whether the defect of Proposition~\ref{prop:sym}(ii) can be written as a single ladder-mean
+  functional at $r=\varphi$. Answered in the affirmative and in the negative, and the two are
+  compatible: the defect is $\frac12T_{\mathrm{id}}(\varepsilon\circ M\sigma-\varepsilon\circ\sigma)$,
+  a single functional on a single bounded twist, but it is not a non-negative functional --- it changes
+  sign, $D(\mathbf 1_{3\mid n_4})=-D(\mathbf 1_{3\mid n_0})=0.2449\ldots$ --- so it cannot be a mean
+  in the sense in which a mean is positive. The mechanism is that $\sigma M^k=P^k\sigma$ with
+  $P=\sigma M\sigma$, and $P=M^{-1}$ exactly when $r+r'=0$; that is why the defect vanishes at
+  $r=\sqrt D$ and not at $\varphi$ (companion note, \S3).
+
+\item The amplitude for twists that are neither characters nor periodic. The class is now
+  understood structurally: $\{\varepsilon: a_\eta(\varepsilon)\ \text{exists}\}$ is a closed linear
+  subspace of $\ell^\infty$, stable under $c_0$-perturbation, proper and hence meager, and not an
+  algebra (companion note, \S4); every radial twist $f\circ Q$ lies in it, with
+  $a_\eta(f\circ Q)=\frac2\Delta\sum_kA(k)k^{-3}f(k)$; and no scale of slow variation characterises
+  it --- for every increasing smooth $v$ and every bounded data sequence there is a $C^\infty$ twist
+  $F\circ v$ realising that data along the ladder (companion note, \S5). What remains open is
+  the classification itself: which bounded twists have convergent ladder means.
+
+\item The analogue at $r=\varphi$ of the $L$-value formulas of Theorem~\ref{thm:Lvalues}: there
+  $Q$ is not $M$-invariant, the object is the norm form, and the means are not $\pm1$. Answered
+  (companion note, \S6). The correct object is $N_R(n_4+\varphi n_0)=n_4^2+n_4n_0-n_0^2$, the norm
+  form of the maximal order $\Z[\varphi]$, for which the ladder decomposition is exact and
+  \[
+    a_\eta(\varphi)=\frac{2\,\zeta_{\Z[\varphi]}(3)}{\Delta_\varphi}
+    =\frac{\zeta(3)L(3,\chi_5)}{\log\varphi}=2.1353340841\ldots,
+    \qquad \Delta_\varphi=2\log\varphi ;
+  \]
+  every twist of the form $\psi\circ N_R$ has an amplitude equal to a Hecke $L$-value at $s=3$, and
+  the mod-$2$ characters have ladder mean $-\frac13$, which is the note's Corollary~\ref{cor:phi}
+  with the ladder structure now proved. This amplitude is the one of
+  \cite{rapidity}, $0.7044788\ldots$, divided by $\bigl(\frac{r-r'}{2r}\bigr)^3$; the two should not be
+  identified, but they are not unrelated.
+\end{enumerate}
+
+\section{Conclusion}
+
+The twisted amplitude is not a perturbation of the untwisted one: it is the same object seen through
+a finitely additive state, and the state is what carries the arithmetic. Three facts organise the
+note. The ladder decomposition is exact and the weight $Q_r^{-3}$ is constant on every orbit, so the
+staircase is a sum of one-parameter staircases whose jump sets are the same for every twist --- the
+twist changes the heights, never the positions. The amplitude exists exactly when a single scalar
+sequence converges, its $\liminf$ and $\limsup$ are weighted averages of one-sided ladder means, and
+the passage from the vanishing of the weighted oscillation back to existence fails: ladders of equal
+weight can cancel in antiphase, which is why the coefficient is not a linear functional of any local
+data and why no summable kernel represents it. And on the characters the state has four atoms, whose
+weights are $L$-values at $s=3$; the class $(0,0)\bmod q$ carries exactly $q^{-6}$ of the ladder
+weight at every ratio, a uniformity that no other residue class shares.
+
+What the note leaves is a classification rather than a computation: which bounded twists have
+convergent ladder means. The answers here bracket it --- the class is a closed meager subspace, it
+contains every radial twist with an $\ell^1$ kernel, and no scale of slow variation characterises it
+--- but the class itself is not described, and the oscillation it fails to control can be as large as
+$2a_\eta$.
+
+\begin{thebibliography}{99}
+\bibitem{rapidity} M.~Truong, D.~Smittle, A.~Truong, Open Math, \emph{The rapidity envelope of the
+cone-restricted indefinite lattice sum}, in this project.
+\bibitem{krein} M.~Truong, D.~Smittle, A.~Truong, Open Math, \emph{The indefinite-mass Kaluza--Klein
+tower}, in this project, \S9.
+\bibitem{kopp} G.~S.~Kopp, \emph{Indefinite zeta functions}, Res. Math. Sci. \textbf{8}
+(2021), Paper 17; arXiv:1912.12364.
+\bibitem{zagier} D.~Zagier, \emph{A Kronecker limit formula for real quadratic fields}, Math. Ann.
+\textbf{213} (1975), 153--184.
+\bibitem{siegel} C.~L.~Siegel, \emph{Über die Zetafunktionen indefiniter quadratischer Formen},
+Math. Z. \textbf{43} (1938), 682--708, and \textbf{44} (1939), 398--426.
+\bibitem{hecke} E.~Hecke, \emph{Über analytische Funktionen und die Verteilung von Zahlen mod.
+eins}, Abh. Math. Sem. Univ. Hamburg \textbf{1} (1921), 54--76.
+\bibitem{duke} W.~Duke and Ö.~Imamoglu, \emph{Lattice points in cones and Dirichlet series},
+Int. Math. Res. Not. \textbf{2004} (2004), no.~53, 2823--2836.
+\bibitem{vigneras} M.-F.~Vignéras, \emph{Séries thêta des formes quadratiques indéfinies},
+Séminaire Delange-Pisot-Poitou \textbf{17} (1975--76), Exp.~18.
+\bibitem{zwegers} S.~Zwegers, \emph{Mock theta functions}, PhD thesis, Utrecht, 2002.
+\bibitem{abmp} S.~Alexandrov, S.~Banerjee, J.~Manschot, B.~Pioline, \emph{Indefinite theta series
+and generalized error functions}, arXiv:1606.05495.
+\bibitem{westerholt} M.~Westerholt-Raum, \emph{Indefinite theta series on cones}, arXiv:1608.08874.
+\bibitem{yosida} K.~Yosida and E.~Hewitt, \emph{Finitely additive measures}, Trans. Amer. Math.
+Soc. \textbf{72} (1952), 46--66.
+\end{thebibliography}
+
+\end{document}

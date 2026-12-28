@@ -1,0 +1,15 @@
+import ZeroFreeConditional
+
+#print axioms WeilZeroFree.three_four_one
+#print axioms WeilZeroFree.re_logDeriv_le_neg_logDeriv_re
+#print axioms WeilZeroFree.norm_logDeriv_le_sum
+#print axioms WeilZeroFree.tsum_w_le
+#print axioms WeilZeroFree.norm_logDeriv_le_right
+#print axioms WeilZeroFree.exists_re_neg_logDeriv_le_pole
+#print axioms WeilZeroFree.zero_free_region_of_linear_halfPlane_and_local
+#print axioms WeilCritLineRe.contourShiftMult_of_leftHorizontalEdgeVanishing
+#print axioms WeilCritLineRe.explicitFormula31Mult_of_leftHorizontalEdgeVanishing
+#print axioms WeilCritLineRe.contourShiftReal_of_leftHorizontalEdgeVanishing_and_simple
+#print axioms WeilCritLineRe.explicitFormula31_of_leftHorizontalEdgeVanishing_and_simple
+#print axioms WeilCritLineRe.contourShiftMult_of_leftStripGrowthBound
+#print axioms WeilCritLineRe.explicitFormula31Mult_of_leftStripGrowthBound

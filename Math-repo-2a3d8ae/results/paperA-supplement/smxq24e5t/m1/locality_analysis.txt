@@ -1,0 +1,4 @@
+local-invariant cells: 369, mixed tau: 0
+cells >1 class: 67
+boundary-datum cells: 193, mixed tau: 0
+mixed (N,type,c,ell) cells: 29

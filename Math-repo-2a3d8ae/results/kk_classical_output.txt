@@ -1,0 +1,37 @@
+==============================================================================
+KK classical reduction: exact jet certificates (arithmetic in Q)
+==============================================================================
+
+[1] n=1 Ricci scalar identity  Rhat = R - 2 Box s - 2 (ds)^2 - (eps/4) F^2
+    d=2 eps=+1: residuals [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]  -> ZERO (exact)
+    d=2 eps=-1: residuals [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]  -> ZERO (exact)
+    d=3 eps=+1: residuals [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]  -> ZERO (exact)
+    d=3 eps=-1: residuals [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]  -> ZERO (exact)
+    d=4 eps=+1: residuals [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]  -> ZERO (exact)
+    d=4 eps=-1: residuals [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]  -> ZERO (exact)
+
+[2] n=2 Ricci scalar identity  Rhat = R - 4 Box s - 6 (ds)^2 - (1/4)Tr(gbar^-1 d gbar)^2 - (eps/4) gbar_ab F^a F^b
+    d=2 eps=+1: residuals [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]  -> ZERO (exact)
+    d=2 eps=-1: residuals [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]  -> ZERO (exact)
+    d=4 eps=+1: residuals [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]  -> ZERO (exact)
+    d=4 eps=-1: residuals [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]  -> ZERO (exact)
+
+[2b] n=3 Ricci scalar identity  Rhat = R - 6 Box s - 12 (ds)^2 - (1/4)Tr(gbar^-1 d gbar)^2 - (eps/4) gbar_ab F^a F^b
+    d=2 eps=+1: residuals [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]  -> ZERO (exact)
+    d=2 eps=-1: residuals [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]  -> ZERO (exact)
+    d=3 eps=+1: residuals [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]  -> ZERO (exact)
+    d=3 eps=-1: residuals [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]  -> ZERO (exact)
+
+[3] Weyl identity  R[e^{2w} gt] = e^{-2w}[R[gt] - 2(d-1)Box w - (d-1)(d-2)(dw)^2]
+    d=2: residuals [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]  -> ZERO (exact)
+    d=3: residuals [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]  -> ZERO (exact)
+    d=4: residuals [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]  -> ZERO (exact)
+
+[4] Reduced action / Einstein-frame coefficients (exact algebra)
+    d=4, n=1, D=5: dilaton kinetic coeff = -3/2(dphi)^2,  a^2 = 3,  a = sqrt(3)
+    d=4, n=2, D=6: dilaton kinetic coeff = -1(dphi)^2,  a^2 = 2,  a = sqrt(2)
+    d=4, n=6, D=10: dilaton kinetic coeff = -2/3(dphi)^2,  a^2 = 4/3,  a = sqrt(4/3)
+    d=5, n=1, D=6: dilaton kinetic coeff = -4/3(dphi)^2,  a^2 = 8/3,  a = sqrt(8/3)
+    d=3, n=1, D=4: dilaton kinetic coeff = -2(dphi)^2,  a^2 = 4,  a = sqrt(4)
+
+ALL EXACT CHECKS PASSED

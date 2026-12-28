@@ -1,0 +1,70 @@
+==============================================================================
+verify.py -- negative-energy contracting KK bubble initial datum
+==============================================================================
+
+[1] General Hamiltonian constraint and bolt formula
+[PASS] general identity: -(rho^2/2) R4 = -1 + h1 beta + h2 beta'
+[PASS] bolt Ricci: R_{theta theta}(1) = 1 - alpha'(1) beta(1)
+    R_{theta theta}(rho) [coordinate] = -(rho*a(rho)*Derivative(b(rho), rho) + 2*rho*b(rho)*Derivative(a(rho), rho) + 2*a(rho)*b(rho) - 2)/2
+
+[2] The q=7 family alpha = 1 - rho^(-7)
+[PASS] h1 = 1 - 15 rho^(-7)
+[PASS] h2 = rho + 3/(4 rho^6) > 0
+[PASS] smooth-bolt condition b R^2/(4a) = 1
+    beta(1) = 4/(49*s), a = 7*s/4, b = 7
+[PASS] d/drho log e^J = h1/h2
+[PASS] Q(1) = beta(1)
+[PASS] Q'(rho) = e^J/h2
+[PASS] beta = Q/e^J solves h2 beta' + h1 beta = 1
+[PASS] Q - (beta0 + 64(rho-1)/343) = 244/4459 - 16/(343 rho^6) - 36/(4459 rho^13)
+[PASS] termwise lower bound at rho>=1 vanishes: 244/4459 - 16/343 - 36/4459 = 0
+[PASS] hence Q > 0 on rho > 1 and Q(1)=beta0>0
+[PASS] b1 = D/C = 7/(16 R^2) - 147/208
+[PASS] beta = 1 + b1/rho + O(rho^(-2)) (series)
+[PASS] f1 = 1 - b1/rho + O(rho^(-2))
+[PASS] f2 = 1 + 0/rho + O(rho^(-2)) (mu = 0)
+[PASS] E = -b1/2 = 147/416 - 7/(32 R^2)
+[PASS] R_{theta theta}(1) = 1 - 7 beta0 = 1 - 4/(7 R^2)
+[PASS] ddot A = -8 pi (1 - 4/(7 R^2))
+[PASS] 4/7 < 13/21
+[PASS] interval nonempty: 4/7 < 3/5 < 13/21
+[PASS] at R^2=3/5: beta0 = 20/147
+[PASS] at R^2=3/5: E = -7/624 < 0
+[PASS] at R^2=3/5: R_{theta theta}(1) = 1/21 > 0
+[PASS] at R^2=3/5: ddot A = -8 pi/21 < 0
+    E(3/5) = -7/624, R_theta_theta(1;3/5) = 1/21, ddot A(3/5) = -8*pi/21
+[PASS] at R^2=13/21: E = 0, R_{theta theta}(1) = 1/13, ddot A = -8 pi/13 < 0
+    E(13/21) = 0, R_theta_theta(1;13/21) = 1/13
+
+[3] Direct symbolic Ricci check of the explicit metric at R^2=3/5
+[PASS] explicit metric at R^2=3/5: R^(4) = 0
+[PASS] explicit metric at R^2=3/5: R_{theta theta}(1) = 1/21
+[PASS] near bolt: f2 = 7 eps + O(eps^2)
+[PASS] near bolt: lim_{eps->0} eps f1 = 21/20
+    near rho=1: f2 = 7*eps, f1 = -861/100 + 21/(20*eps)
+
+[4] Independent numerical integration of the beta ODE (SciPy Radau)
+[PASS] ODE at R^2=0.500000: max|beta-beta_exact|=5.90e-08, |E-E_exact|=5.13e-08 < 1e-6
+      E_num=-0.0841345641, E_exact=-0.0841346154
+[PASS] ODE at R^2=0.550000: max|beta-beta_exact|=5.52e-08, |E-E_exact|=4.76e-08 < 1e-6
+      E_num=-0.0443618405, E_exact=-0.0443618881
+[PASS] ODE at R^2=0.571429: max|beta-beta_exact|=5.38e-08, |E-E_exact|=4.64e-08 < 1e-6
+      E_num=-0.0294470690, E_exact=-0.0294471154
+[PASS] ODE at R^2=0.580000: max|beta-beta_exact|=5.33e-08, |E-E_exact|=4.60e-08 < 1e-6
+      E_num=-0.0237897418, E_exact=-0.0237897878
+[PASS] ODE at R^2=0.600000: max|beta-beta_exact|=5.21e-08, |E-E_exact|=4.52e-08 < 1e-6
+      E_num=-0.0112179035, E_exact=-0.0112179487
+[PASS] ODE at R^2=0.610000: max|beta-beta_exact|=5.16e-08, |E-E_exact|=4.44e-08 < 1e-6
+      E_num=-0.0052411284, E_exact=-0.0052411728
+[PASS] ODE at R^2=0.619048: max|beta-beta_exact|=5.11e-08, |E-E_exact|=4.36e-08 < 1e-6
+      E_num=0.0000000436, E_exact=0.0000000000
+[PASS] ODE at R^2=1.000000: max|beta-beta_exact|=3.85e-08, |E-E_exact|=3.22e-08 < 1e-6
+      E_num=0.1346154168, E_exact=0.1346153846
+[PASS] signs at R^2=0.5: E<0? True, ddot A<0? False
+[PASS] signs at R^2=0.58: E<0? True, ddot A<0? True
+[PASS] signs at R^2=0.6: E<0? True, ddot A<0? True
+[PASS] signs at R^2=0.61: E<0? True, ddot A<0? True
+
+==============================================================================
+SUMMARY: 42 checks passed, 0 failed
+ALL CHECKS PASSED

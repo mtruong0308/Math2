@@ -1,0 +1,333 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=2.15cm,top=2.35cm,bottom=2.35cm,headheight=22pt,headsep=8pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs,array,longtable}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{caption}
+
+\definecolor{navy}{HTML}{1B2A49}
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{amber}{HTML}{B45309}
+\definecolor{slate}{HTML}{4B5563}
+\definecolor{softblue}{HTML}{EEF3F9}
+\definecolor{softteal}{HTML}{ECF7F5}
+\definecolor{softamber}{HTML}{FDF6E7}
+\definecolor{rulegray}{HTML}{CBD5E1}
+
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=amber,linktoc=all]{hyperref}
+
+\setlength{\parskip}{0.32em}
+\setlength{\emergencystretch}{3em}
+\tolerance=2300
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}\bfseries Candidate-New Trim of the Tier-1 Proofcheck Funnel}
+\fancyhead[R]{\small\color{slate}M. Truong, D. Smittle \& A. Truong}
+\fancyfoot[L]{\scriptsize\color{slate}DRAFT --- 27 December 2026}
+\fancyfoot[C]{\color{teal}\rule[-1.5pt]{0.55cm}{0.4pt}\quad{\color{navy}\bfseries\thepage}\quad\color{teal}\rule[-1.5pt]{0.55cm}{0.4pt}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!65!navy}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\color{teal}\rule[-1.5pt]{0.55cm}{0.4pt}\quad{\color{navy}\bfseries\thepage}\quad\color{teal}\rule[-1.5pt]{0.55cm}{0.4pt}}\renewcommand{\headrulewidth}{0pt}}
+
+\titleformat{\section}{\normalfont\Large\bfseries\color{navy}}{\textcolor{amber}{\thesection}}{0.7em}{}[{\color{teal}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{2.0ex plus .5ex minus .2ex}{1.1ex}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{teal}}{\textcolor{amber}{\thesubsection}}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{1.5ex plus .4ex minus .2ex}{0.7ex}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\color{navy!80!teal}}{\textcolor{amber}{\thesubsubsection}}{0.55em}{}
+\titlespacing*{\subsubsection}{0pt}{1.2ex plus .3ex}{0.5ex}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{navy!80!teal}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.1ex plus .2ex}{0.45em}
+
+\renewenvironment{abstract}{%
+\begin{tcolorbox}[enhanced,breakable,colback=softblue,colframe=navy!65,coltitle=white,colbacktitle=navy,fonttitle=\bfseries,title={Summary},boxrule=0pt,arc=3pt,left=8pt,right=8pt,top=6pt,bottom=6pt,before skip=4pt,after skip=8pt]\footnotesize\setlength{\parskip}{0.28em}%
+}{\end{tcolorbox}}
+\renewcommand{\cfttoctitlefont}{\color{navy}\Large\bfseries}
+\renewcommand{\cftaftertoctitle}{\par\vspace{-2pt}{\color{teal}\rule{\linewidth}{0.8pt}}}
+\renewcommand{\cftsecfont}{\small\color{navy}\bfseries}
+\renewcommand{\cftsecpagefont}{\small\color{navy}\bfseries}
+\renewcommand{\cftsubsecfont}{\footnotesize\color{slate}}
+\renewcommand{\cftsubsecpagefont}{\footnotesize\color{slate}}
+\renewcommand{\cftsecleader}{\color{teal}\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\color{rulegray}\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{1pt}\setlength{\cftbeforesubsecskip}{0pt}\setlength{\cftsubsecindent}{1.4em}\setlength{\cftsubsecnumwidth}{2.2em}
+
+\captionsetup{font=small,labelfont={bf,color=navy},labelsep=quad}
+\captionsetup[table]{position=top,skip=4pt}
+\renewcommand{\contentsname}{Contents}
+\renewcommand{\tablename}{Table}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\TT}{\mathbb{T}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\om}{\omega}
+
+\newcommand{\ok}{\textcolor{teal!85!black}{\textsf{\footnotesize VERIFIED}}}
+\newcommand{\okc}{\textcolor{amber!90!black}{\textsf{\footnotesize VERIFIED WITH CORRECTION}}}
+
+\newcommand{\resulthead}[2]{%
+  \par\addvspace{1.0em}%
+  \phantomsection\addcontentsline{toc}{subsection}{#1}%
+  \noindent{\bfseries\color{navy}#1.}\hfill{\small #2}\par\nopagebreak\vspace{0.1em}%
+  \begingroup\itshape\noindent\ignorespaces}
+\newcommand{\resultend}{\par\endgroup\addvspace{0.2em}}
+
+\newcommand{\novelty}[1]{\par\medskip\noindent{\small\textcolor{teal}{\bfseries Priority.}\ \textcolor{slate}{\itshape #1}}\par\medskip}
+\newcommand{\noteq}[1]{\par\smallskip\noindent\begin{tcolorbox}[enhanced jigsaw,breakable,boxrule=0pt,leftrule=2.2pt,colframe=amber,colback=softamber,left=6pt,right=6pt,top=3pt,bottom=3pt,arc=0pt,outer arc=0pt,before skip=4pt,after skip=4pt]\small #1\end{tcolorbox}\par}
+
+\hypersetup{pdftitle={Candidate-New Trim of the Tier-1 Proofcheck Funnel: B08-15 Corollary 5.4 (final count 1)},pdfauthor={M. Truong, D. Smittle and A. Truong}}
+
+\begin{document}
+\providecommand{\theHpage}{\arabic{page}}
+\renewcommand{\theHpage}{title.\arabic{page}}
+\hypersetup{pageanchor=false}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-7.3cm]current page.north east);
+  \fill[teal] ([yshift=-7.3cm]current page.north west) rectangle ([yshift=-7.48cm]current page.north east);
+  \fill[amber] ([yshift=-7.48cm]current page.north west) rectangle ([yshift=-7.55cm]current page.north east);
+  \foreach \r in {2.2,3.2,4.2} \draw[white,opacity=0.055,line width=1.4pt] ([xshift=15.9cm,yshift=-3.65cm]current page.north west) circle (\r);
+\end{tikzpicture}\par
+\vspace*{-1.85cm}
+{\color{white}\small\bfseries\MakeUppercase{Open Math OS Proofcheck Funnel Series}\par}
+\vspace{0.95cm}
+{\color{white}\Huge\bfseries Candidate-New Trim\\[2pt] of the Tier-1 Proofcheck Funnel\par}
+\vspace{0.30cm}
+{\color{white}\Large Trimmed list after the priority audit --- final count: 1 candidate-new item\par}
+\vspace{0.35cm}
+{\color{white}\large Candidate-new: B08-15 Corollary 5.4 (the only item kept)\par}
+\vspace{1.55cm}
+{\color{navy}\LARGE M. Truong \quad\textbullet\quad D. Smittle \quad\textbullet\quad A. Truong\par}
+\vspace{0.45cm}
+{\color{slate}\large 27 December 2026 \quad\textbullet\quad\textsc{Draft}\par}
+\vspace{0.85cm}
+\begin{tcolorbox}[enhanced,colback=softblue,colframe=navy!55,boxrule=0.6pt,arc=4pt,left=12pt,right=12pt,top=9pt,bottom=9pt,title={\bfseries Scope of this trim},coltitle=white,colbacktitle=navy,fonttitle=\bfseries]
+\small
+\begin{itemize}[leftmargin=1.35em,itemsep=3pt,topsep=2pt]
+\item This is the trimmed edition of the tier-1 theorem list. The complete record, \texttt{NEW\_THEOREMS.pdf} (37 pp), prints 31 statements with proofs from six reports and the priority audit of all 31; this trim keeps only the statements that remain candidate-new after that audit.
+\item Priority audit (swarms \texttt{smy5xgr3z} and \texttt{smy5yqlr5}, search-relative): \textbf{2 PRIOR, 6 KNOWN VARIANT, 22 ELEMENTARY, 1 NOT FOUND}. Exactly one statement remains candidate-new: \textbf{B08-15 Corollary 5.4} (demagnification and minimum for $0<s<1$). It is the only item printed in this trim.
+\item Excluded: the other 30 statements (2 PRIOR, 6 KNOWN VARIANT, 22 ELEMENTARY). Their statements, proofs and priority lines remain in \texttt{NEW\_THEOREMS.pdf}; Section~2 lists them by report and records the final count.
+\item \textbf{Final count.} The priority audit is complete: the B03-30 cluster was re-audited by the one-member replacement swarm \texttt{smy5yqlr5} (accepted 27 December 2026), which confirms T3.2 PRIOR, P4.4 PRIOR and T5.2 ELEMENTARY. The final count of candidate-new statements is \textbf{1}: B08-15 Corollary 5.4.
+\end{itemize}
+\end{tcolorbox}
+\vfill
+\begin{minipage}{0.92\linewidth}
+\centering\scriptsize\color{slate}
+Sources: \path{results/funnel_tier1/NEW_THEOREMS.pdf} (complete record, 31 items), \path{results/funnel_tier1/NEW_THEOREMS_TRIMMED.tex},\\
+\path{results/funnel_tier1/PRIORITY_AUDIT.md}, \path{results/funnel_tier1/VERDICT.md}, \path{results/funnel_tier1/CORRECTIONS.md}.\\[2pt]
+Composed with \LaTeX\ (\textsf{pdflatex}), \textsf{lmodern}, \textsf{microtype}, \textsf{tcolorbox}, \textsf{TikZ} and \textsf{booktabs}.
+\end{minipage}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\providecommand{\theHpage}{\arabic{page}}
+\pagenumbering{roman}
+\renewcommand{\theHpage}{front.\arabic{page}}
+
+\begin{abstract}
+This is the trimmed edition of the tier-1 theorem list. The complete record \texttt{NEW\_THEOREMS.pdf} (37 pp) prints, with proofs, the 31 headline items of the six proofchecked tier-1 reports (three swarms: \texttt{smy5jdb60} on B02-10 and B08-01; \texttt{smy5ku67y} on B05-04 and B03-31; \texttt{smy5vahgh} on B08-15 and B03-30), each with the outcome of a dedicated priority audit. This trim keeps only the statements that remain candidate-new after that audit. Exactly one does: \textbf{B08-15 Corollary 5.4} (demagnification and minimum for $0<s<1$), status NOT FOUND (search-relative). Its statement, correction note, full proof and priority line are reproduced in Section~1, together with the B08-15 conventions and the statements of the results cited in the proof.
+
+\emph{Priority audit.} All 31 items were audited item by item against primary sources (swarms \texttt{smy5xgr3z} and \texttt{smy5yqlr5}; arXiv, zbMATH, Crossref, OpenAlex/OpenCitations, INSPIRE, DLMF and primary pages; search-relative, no absolute priority claim). The consolidated outcome is \textbf{2 PRIOR, 6 KNOWN VARIANT, 22 ELEMENTARY, 1 NOT FOUND}. The other 30 items are excluded from this trim and remain in the complete record; Section~2 tabulates them by report.
+
+\emph{Final count.} The priority audit is complete. The B03-30 cluster, whose original auditor ended without submitting, was re-audited by the one-member replacement swarm \texttt{smy5yqlr5} (accepted 27 December 2026), which independently confirms T3.2 PRIOR (Zhang, arXiv:1901.01109, Cor.~4, Eq.~(2.21), with $a=1$, $b=m$, $x=t$), P4.4 PRIOR (Zhang, Cor.~6, Eq.~(2.25), with $a=1$, $\alpha=3$, $b=s$) and T5.2 ELEMENTARY. The final count of candidate-new statements is \textbf{1}: B08-15 Corollary 5.4.
+
+\emph{Reading guide.} The kept item carries its label as in the source report and a status: \textcolor{amber!90!black}{\textsf{VERIFIED WITH CORRECTION}} (the statement or proof printed here is the corrected one, with a correction note) or \textcolor{teal!85!black}{\textsf{VERIFIED}} (statement as in the report). A \emph{Priority} line records the audit status and its sources.
+\end{abstract}
+
+\tableofcontents
+
+\clearpage
+\pagenumbering{arabic}
+\renewcommand{\theHpage}{page.\arabic{page}}
+
+\section{B08-15: extended-source magnification for the fractional point lens}\label{sec:B08-15}
+
+This part reproduces report B08-15 of the tier-1 funnel; its source is \path{results/funnel_tier1/B08-15/report.md} (companion
+\path{fractional_general_relativity_findings_v/swarm_smy57rzgn_m7}); the census statements are in
+\path{results/census/B08_items.tsv}, idx~15. Its title is \emph{Extended-source magnification of
+the $d$-dimensional fractional point lens: exact transport identity, exact ball formula,
+and the sharp order threshold $s=1$}. Archived input (not claimed new): the
+$d$-dimensional fractional point lens [iii/m5]
+(\path{fractional_general_relativity_findings_iii/swarm_smy55p1ko_m5}).
+
+\paragraph{In this part.}
+The nine statements give the theory of the extended-source magnification for a
+fractional point lens in $d$ dimensions: the transport identity (Theorem~2.1), the
+exact ball formula (Theorem~3.1) with its annular variant (Corollary~3.2), the small-
+and large-$R$ expansions (Theorems~4.1, 4.3), the explicit demagnification radius
+(Corollary~4.4), strict decay at $p=d$ (Proposition~5.2), the global magnification for
+$s\ge1$ (Theorem~5.3) and the demagnification minimum for $0<s<1$ (Corollary~5.4).
+
+\paragraph{Conventions.}
+Let $d\ge2$ and $0<s<d$ (or the endpoint $s=d$ with $p=1$, $q=2$), and put
+$p:=d+1-s$, $q:=p+1=d+2-s$. After scaling by the Einstein radius, the reduced lens map is
+$F(\theta)=\theta(1-|\theta|^{-q})$. A source at distance $u>0$ has two images
+$\theta_+=y(u)e$, $y(u)>1$ solving $y-y^{-p}=u$, and $\theta_-=-x(u)e$, $x(u)\in(0,1)$
+solving $x^{-p}-x=u$, with unsigned magnifications
+\[
+\mu_+(y)=\frac{1}{(1+p\,y^{-q})(1-y^{-q})^{d-1}},\qquad
+|\mu_-(x)|=\frac{1}{(1+p\,x^{-q})(x^{-q}-1)^{d-1}},
+\]
+and $\mu_{\mathrm{tot}}=\mu_++|\mu_-|$ (archived [iii/m5], Propositions 4--5). For a
+radial surface-brightness profile $I$ the flux magnification is
+\[
+\mathcal M[I]=\frac{\int_0^\infty I(u)\,\mu_{\mathrm{tot}}(u)\,u^{d-1}\,du}
+{\int_0^\infty I(u)\,u^{d-1}\,du}.
+\]
+For $R>0$, let $Y(R)>1$ and $X(R)\in(0,1)$ be the unique roots of $Y-Y^{-p}=R$ and
+$X^{-p}-X=R$, and let $y(t)$ be the inverse function of $t=y-y^{-p}$, so $Y(R)=y(R)$,
+$X(R)=y(-R)$. Set $\mathcal M_{d,s}(R):=\mathcal M[\mathbf 1_{[0,R]}]$.
+
+\paragraph{Cited results (statements only).}
+The proof below refers to the following results of the same report; their proofs, and the remaining B08-15 items, are in the complete record \texttt{NEW\_THEOREMS.pdf}.
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt,topsep=2pt]
+\item \textbf{Theorem 3.1} (exact centered-ball magnification). For every $d\ge2$, every admissible $0<s<d$ (and the endpoint $s=d$ with $p=1$) and every $R>0$,
+\[
+\mathcal M_{d,s}(R):=\mathcal M[\mathbf 1_{[0,R]}]=\frac{Y(R)^d-X(R)^d}{R^d}.
+\]
+\item \textbf{Theorem 4.1} (small-$R$ expansion). Fix $d\ge2$, $0<s<d$ (or $s=d$), put $p=d+1-s$. As $R\downarrow0$,
+\[
+\mathcal M_{d,s}(R)=\frac{2d}{p+1}\,R^{-(d-1)}
+\left[1+\frac{(d+p-2)(d+2p-1)}{6(p+1)^2}\,R^2+O(R^4)\right];
+\]
+in particular $\mathcal M_{d,s}(R)\to+\infty$ with leading coefficient $2d/(p+1)$.
+\item \textbf{Theorem 4.3} (large-$R$ master expansion). Fix $d\ge2$ and $0<s<d$ (or $s=d$), with $p=d+1-s$. As $R\to\infty$,
+\[
+\mathcal M_{d,s}(R)=1+dR^{-(p+1)}-R^{-d(1+1/p)}+O(R^{-2p-2})+O(R^{-d(1+1/p)-1}).
+\]
+In particular, for $0<s<1$ ($p>d$), $\mathcal M_{d,s}(R)=1-R^{-d(1+1/p)}+o(R^{-d(1+1/p)})$.
+\item \textbf{Corollary 4.4} (explicit demagnification radius). Assume $0<s<1$, so $p=d+1-s>d$, and define
+\[
+R_0:=\max\left\{1,\left(d\,2^{d-1+d/p}\right)^{\frac{p}{(p+1)(p-d)}}\right\}.
+\]
+Then $\mathcal M_{d,s}(R)<1$ for every $R\ge R_0$.
+\item \textbf{Proposition 5.2} (strict decay at $p=d$). Let $p=d$, so $s=1$. Then $\mathcal M_{d,1}$ is strictly decreasing on $(0,\infty)$ and $\mathcal M_{d,1}(R)>1$ for every $R>0$.
+\end{itemize}
+
+\resulthead{Corollary 5.4 (demagnification and minimum for $0<s<1$)}{\okc}
+Let $d\ge2$ and $0<s<1$ (so $p>d$). Then:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item $\mathcal M_{d,s}(R)\to+\infty$ as $R\downarrow0$, and $\mathcal M_{d,s}(R)<1$ for
+all $R\ge R_0$ of Corollary 4.4.
+\item There exists $R_c>0$ with $\mathcal M_{d,s}(R_c)=1$; the set
+$\{R>0:\mathcal M_{d,s}(R)<1\}$ is a nonempty open interval extending to $+\infty$.
+\item $\mathcal M_{d,s}$ attains a global minimum on $(0,\infty)$, strictly less than $1$.
+\end{enumerate}
+\resultend
+\noteq{Proof correction: the printed proof of part (2) derives one crossing by the
+intermediate value theorem and $\mathcal M<1$ on $[R_0,\infty)$ but does not prove
+connectedness; the report's own \S7(5) disclaims uniqueness. Part (2) is proved below by the
+strict-unimodality argument of the repair dossier (R1).}
+\begin{proof}
+Part (1) follows from Theorem 4.1 and Corollary 4.4. Part (3): $\mathcal M\to+\infty$ at
+$0$ and $\mathcal M\to1$ at $\infty$ (Theorem 4.3), while $\mathcal M(R_0)<1$; hence the
+infimum is $<1$ and is attained at a finite $R>0$ (the minimum part will also follow from
+the argument below).
+
+For part (2) put $\delta:=p-d=1-s\in(0,1)$ and $\varphi_p(u):=u^d/(u^{p+1}+p)$.
+Differentiating the root equations gives $Y'=1/(1+pY^{-q})$, $X'=-1/(1+pX^{-q})$, and the
+same computation as in Proposition 5.2 yields, for every $p>0$,
+\[
+\mathcal M_{d,s}'(R)=\frac{d(p+1)}{R^{d+1}}
+\bigl[\varphi_p(X(R))-\varphi_p(Y(R))\bigr].
+\]
+Parametrise by $\tau:=X/Y\in(0,1)$. From $Y+X=X^{-p}+Y^{-p}$ and $X=\tau Y$ we get
+\[
+Y^{p+1}=\frac{1+\tau^p}{\tau^p(1+\tau)}=:A,
+\qquad
+\frac{\varphi_p(X)}{\varphi_p(Y)}=h(\tau):=\frac{\tau^d(A+p)}{\tau^{p+1}A+p},
+\]
+and a direct simplification gives
+\[
+h(\tau)-1=\frac{F(\tau)}{(1+\tau)(\tau^{p+1}A+p)},\qquad
+F(\tau)=\tau^{-\delta}+(p+1)\tau^d-(p+1)\tau-\tau^{p+1}+p\tau^{d+1}-p .
+\]
+One computes $F(1)=0$, $F'(1)=2(d-1)(p+1)>0$, $F(0^+)=+\infty$, and
+\[
+\tau^{\delta+2}F''(\tau)=G(\tau):=\delta(\delta+1)+(p+1)d(d-1)\tau^p
++p\tau^{p+1}\bigl[d(d+1)-(p+1)\tau^\delta\bigr].
+\]
+For $0<\tau<1$ and $d\ge2$, $0<\delta<1$,
+\[
+d(d+1)-(p+1)\tau^\delta>d(d+1)-(p+1)=d^2-1-\delta\ge3-\delta>2>0,
+\]
+so $G(\tau)>0$ and $F$ is strictly convex on $(0,1)$. Hence
+$S(\tau):=F(\tau)/(\tau-1)$ (the secant slope from $\tau$ to $1$) is strictly increasing
+on $(0,1)$, with $\lim_{\tau\to0^+}S=-\infty$ and $\lim_{\tau\to1^-}S=F'(1)>0$. Therefore
+$S$ has a unique zero $\tau_*\in(0,1)$; since $\tau-1<0$, $F>0$ on $(0,\tau_*)$ and
+$F<0$ on $(\tau_*,1)$. Thus $h(\tau)>1$ for $\tau<\tau_*$ and $h(\tau)<1$ for
+$\tau>\tau_*$. The function $\tau(R)=X(R)/Y(R)$ decreases strictly from $1$ (as
+$R\downarrow0$) to $0$ (as $R\to\infty$), so there is a unique $R_*>0$ with
+$\tau(R_*)=\tau_*$; moreover $\mathcal M'<0$ on $(0,R_*)$ and $\mathcal M'>0$ on
+$(R_*,\infty)$. Thus $R_*$ is the unique critical point and global minimiser, and
+$\mathcal M(R_*)\le\mathcal M(R_0)<1$. On $(R_*,\infty)$, $\mathcal M$ increases strictly
+to $\lim_{R\to\infty}\mathcal M=1$ (Theorem 4.3), so $\mathcal M(R)<1$ for all $R>R_*$.
+On $(0,R_*)$, $\mathcal M$ decreases strictly from $+\infty$ (Theorem 4.1) to
+$\mathcal M(R_*)<1$, so there is a unique $R_c\in(0,R_*)$ with $\mathcal M(R_c)=1$, with
+$\mathcal M>1$ on $(0,R_c)$ and $\mathcal M<1$ on $(R_c,\infty)$. Hence
+\[
+\{R>0:\mathcal M_{d,s}(R)<1\}=(R_c,\infty),
+\]
+a nonempty open interval extending to $+\infty$. This proves part (2) and completes
+part (3).
+\end{proof}
+\novelty{NOT FOUND (search-relative). No prior statement located; the proof is the self-contained strict-unimodality argument R1; the only remaining candidate-new item.}
+
+\section{Excluded items and final count}\label{sec:trim-excluded}
+
+After the priority audit only one of the 31 statements remains candidate-new. The other 30 are excluded from this trim and remain, with proofs and priority lines, in \texttt{NEW\_THEOREMS.pdf}: B05-04 Theorems 1, 2, 6, 7, 8, Corollary 3, Proposition 9; B02-10 Theorems 3.3, 6.1, 7.2, 7.4; B08-01 Theorems 1.1, 2.2, Corollaries 1.2, 4.2, Proposition 4.3; B03-31 Theorems 5.1, 6.1, 7.1; B08-15 Theorems 2.1, 3.1, 4.1, 4.3, 5.3, Corollaries 3.2, 4.4, Proposition 5.2; B03-30 Theorems 3.2, 5.2, Proposition 4.4. The evidence is in \texttt{PRIORITY\_AUDIT.md}.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+report & audited & PRIOR & KNOWN VARIANT & ELEMENTARY & NOT FOUND & kept here \\
+\midrule
+B05-04 & 7 & 0 & 1 & 6 & 0 & 0 \\
+B02-10 & 4 & 0 & 1 & 3 & 0 & 0 \\
+B08-01 & 5 & 0 & 2 & 3 & 0 & 0 \\
+B03-31 & 3 & 0 & 0 & 3 & 0 & 0 \\
+B08-15 & 9 & 0 & 2 & 6 & 1 & 1 \\
+B03-30$^{\dagger}$ & 3 & 2 & 0 & 1 & 0 & 0 \\
+\midrule
+total & 31 & 2 & 6 & 22 & 1 & 1 \\
+\bottomrule
+\end{tabular}
+\caption{Status of the 31 audited statements by report (search-relative; consolidated rule: the stronger supported prior claim is shown). $^{\dagger}$B03-30 was re-audited by the replacement swarm \texttt{smy5yqlr5} (accepted 27 Dec 2026), which confirms the listed statuses.}
+\end{table}
+
+\begin{tcolorbox}[enhanced,breakable,colback=softteal,colframe=teal!70!black,boxrule=0.6pt,arc=3pt,left=8pt,right=8pt,top=5pt,bottom=5pt,title={\bfseries Final count},coltitle=white,colbacktitle=teal!70!black,fonttitle=\bfseries]
+\small
+The audit is complete. The original B03-30 auditor (member m6 of swarm \texttt{smy5xgr3z}) ended without submitting; its draft report is retained at \texttt{.ultramath/smy5xgr3z/m6/report.md}. The one-member replacement swarm \texttt{smy5yqlr5} re-verified the primary sources and submitted its report on 27 December 2026; its verdicts --- T3.2 PRIOR (Zhang, arXiv:1901.01109, Cor.~4 Eq.~(2.21) with $a=1$, $b=m$, $x=t$), P4.4 PRIOR (Zhang, Cor.~6 Eq.~(2.25) with $a=1$, $\alpha=3$, $b=s$) and T5.2 ELEMENTARY (Auli--Bayad--Beck arXiv:1601.06839 Eq.~(4.2) plus Mellin residues) --- are accepted and confirm the provisional counts: \textbf{2 PRIOR, 6 KNOWN VARIANT, 22 ELEMENTARY, 1 NOT FOUND}. The final count of candidate-new statements is \textbf{1}, namely B08-15 Corollary 5.4.
+\end{tcolorbox}
+
+\bigskip
+\noindent\small
+Prepared by the Open Math OS proofcheck-funnel coordinator from the complete record \texttt{NEW\_THEOREMS.pdf}, the priority audit \texttt{PRIORITY\_AUDIT.md} (swarms \texttt{smy5xgr3z} and \texttt{smy5yqlr5}) and \texttt{CORRECTIONS.md}. Statuses are search-relative; no priority claim is made.
+
+\end{document}

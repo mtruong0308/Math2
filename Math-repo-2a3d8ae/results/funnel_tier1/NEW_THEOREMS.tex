@@ -1,0 +1,2130 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=2.15cm,top=2.35cm,bottom=2.35cm,headheight=22pt,headsep=8pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs,array,longtable}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[table]{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{caption}
+
+\definecolor{navy}{HTML}{1B2A49}
+\definecolor{teal}{HTML}{0F766E}
+\definecolor{amber}{HTML}{B45309}
+\definecolor{slate}{HTML}{4B5563}
+\definecolor{softblue}{HTML}{EEF3F9}
+\definecolor{softteal}{HTML}{ECF7F5}
+\definecolor{softamber}{HTML}{FDF6E7}
+\definecolor{rulegray}{HTML}{CBD5E1}
+
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=teal,urlcolor=amber,linktoc=all]{hyperref}
+
+\setlength{\parskip}{0.32em}
+\setlength{\emergencystretch}{3em}
+\tolerance=2300
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{navy}\bfseries Theorem Statements from the Tier-1 Proofcheck Funnel}
+\fancyhead[R]{\small\color{slate}M. Truong, D. Smittle \& A. Truong}
+\fancyfoot[L]{\scriptsize\color{slate}DRAFT --- 27 December 2026}
+\fancyfoot[C]{\color{teal}\rule[-1.5pt]{0.55cm}{0.4pt}\quad{\color{navy}\bfseries\thepage}\quad\color{teal}\rule[-1.5pt]{0.55cm}{0.4pt}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!65!navy}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\color{teal}\rule[-1.5pt]{0.55cm}{0.4pt}\quad{\color{navy}\bfseries\thepage}\quad\color{teal}\rule[-1.5pt]{0.55cm}{0.4pt}}\renewcommand{\headrulewidth}{0pt}}
+
+\titleformat{\section}{\normalfont\Large\bfseries\color{navy}}{\textcolor{amber}{\thesection}}{0.7em}{}[{\color{teal}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{2.0ex plus .5ex minus .2ex}{1.1ex}
+\titleformat{\subsection}{\normalfont\large\bfseries\color{teal}}{\textcolor{amber}{\thesubsection}}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{1.5ex plus .4ex minus .2ex}{0.7ex}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\color{navy!80!teal}}{\textcolor{amber}{\thesubsubsection}}{0.55em}{}
+\titlespacing*{\subsubsection}{0pt}{1.2ex plus .3ex}{0.5ex}
+\titleformat{\paragraph}[runin]{\normalfont\normalsize\bfseries\color{navy!80!teal}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.1ex plus .2ex}{0.45em}
+
+\renewenvironment{abstract}{%
+\begin{tcolorbox}[enhanced,breakable,colback=softblue,colframe=navy!65,coltitle=white,colbacktitle=navy,fonttitle=\bfseries,title={Summary},boxrule=0pt,arc=3pt,left=8pt,right=8pt,top=6pt,bottom=6pt,before skip=4pt,after skip=8pt]\footnotesize\setlength{\parskip}{0.28em}%
+}{\end{tcolorbox}}
+\renewcommand{\cfttoctitlefont}{\color{navy}\Large\bfseries}
+\renewcommand{\cftaftertoctitle}{\par\vspace{-2pt}{\color{teal}\rule{\linewidth}{0.8pt}}}
+\renewcommand{\cftsecfont}{\small\color{navy}\bfseries}
+\renewcommand{\cftsecpagefont}{\small\color{navy}\bfseries}
+\renewcommand{\cftsubsecfont}{\footnotesize\color{slate}}
+\renewcommand{\cftsubsecpagefont}{\footnotesize\color{slate}}
+\renewcommand{\cftsecleader}{\color{teal}\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\color{rulegray}\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforesecskip}{1pt}\setlength{\cftbeforesubsecskip}{0pt}\setlength{\cftsubsecindent}{1.4em}\setlength{\cftsubsecnumwidth}{2.2em}
+
+\captionsetup{font=small,labelfont={bf,color=navy},labelsep=quad}
+\captionsetup[table]{position=top,skip=4pt}
+\renewcommand{\contentsname}{Contents}
+\renewcommand{\tablename}{Table}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\TT}{\mathbb{T}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\om}{\omega}
+
+\newcommand{\ok}{\textcolor{teal!85!black}{\textsf{\footnotesize VERIFIED}}}
+\newcommand{\okc}{\textcolor{amber!90!black}{\textsf{\footnotesize VERIFIED WITH CORRECTION}}}
+
+\newcommand{\resulthead}[2]{%
+  \par\addvspace{1.0em}%
+  \phantomsection\addcontentsline{toc}{subsection}{#1}%
+  \noindent{\bfseries\color{navy}#1.}\hfill{\small #2}\par\nopagebreak\vspace{0.1em}%
+  \begingroup\itshape\noindent\ignorespaces}
+\newcommand{\resultend}{\par\endgroup\addvspace{0.2em}}
+
+\newcommand{\novelty}[1]{\par\medskip\noindent{\small\textcolor{teal}{\bfseries Priority.}\ \textcolor{slate}{\itshape #1}}\par\medskip}
+\newcommand{\noteq}[1]{\par\smallskip\noindent\begin{tcolorbox}[enhanced jigsaw,breakable,boxrule=0pt,leftrule=2.2pt,colframe=amber,colback=softamber,left=6pt,right=6pt,top=3pt,bottom=3pt,arc=0pt,outer arc=0pt,before skip=4pt,after skip=4pt]\small #1\end{tcolorbox}\par}
+
+\hypersetup{pdftitle={Theorem Statements from the Tier-1 Proofcheck Funnel: full statements, proofs and priority audit},pdfauthor={M. Truong, D. Smittle and A. Truong}}
+
+\begin{document}
+\providecommand{\theHpage}{\arabic{page}}
+\renewcommand{\theHpage}{title.\arabic{page}}
+\hypersetup{pageanchor=false}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-7.3cm]current page.north east);
+  \fill[teal] ([yshift=-7.3cm]current page.north west) rectangle ([yshift=-7.48cm]current page.north east);
+  \fill[amber] ([yshift=-7.48cm]current page.north west) rectangle ([yshift=-7.55cm]current page.north east);
+  \foreach \r in {2.2,3.2,4.2} \draw[white,opacity=0.055,line width=1.4pt] ([xshift=15.9cm,yshift=-3.65cm]current page.north west) circle (\r);
+\end{tikzpicture}\par
+\vspace*{-1.85cm}
+{\color{white}\small\bfseries\MakeUppercase{Open Math OS Proofcheck Funnel Series}\par}
+\vspace{0.95cm}
+{\color{white}\Huge\bfseries Theorems from the Tier-1\\[2pt] Proofcheck Funnel\par}
+\vspace{0.30cm}
+{\color{white}\Large Full statements and proofs, with a dedicated priority audit\par}
+\vspace{0.35cm}
+{\color{white}\large Tier-1 proofcheck funnel: B05-04 $\cdot$ B02-10 $\cdot$ B08-01 $\cdot$ B03-31 $\cdot$ B08-15 $\cdot$ B03-30\par}
+\vspace{1.55cm}
+{\color{navy}\LARGE M. Truong \quad\textbullet\quad D. Smittle \quad\textbullet\quad A. Truong\par}
+\vspace{0.45cm}
+{\color{slate}\large 27 December 2026 \quad\textbullet\quad\textsc{Draft}\par}
+\vspace{0.85cm}
+\begin{tcolorbox}[enhanced,colback=softblue,colframe=navy!55,boxrule=0.6pt,arc=4pt,left=12pt,right=12pt,top=9pt,bottom=9pt,title={\bfseries Scope and contents},coltitle=white,colbacktitle=navy,fonttitle=\bfseries]
+\small
+\begin{itemize}[leftmargin=1.35em,itemsep=3pt,topsep=2pt]
+\item \textbf{B05-04} (fractional supercharges on the circle): 7 of the 15 headline items --- Theorems 1, 2, 6, 7, 8, Corollary 3, Proposition 9.
+\item \textbf{B02-10} (finite-level and profinite $p$-adic circles): 4 of 13 --- Theorems 3.3, 6.1, 7.2, 7.4.
+\item \textbf{B08-01} (lattice Ward identities for the DGR fractional $\Phi^4_3$ measure): 5 of 11 --- Theorems 1.1, 2.2, Corollaries 1.2, 4.2, Proposition 4.3.
+\item \textbf{B03-31} (fractional Laplacian on the circle): 3 of 11 --- Theorems 5.1, 6.1, 7.1.
+\item \textbf{B08-15} (extended-source magnification of the $d$-dimensional fractional point lens): 9 of 9 --- Theorems 2.1, 3.1, 4.1, 4.3, 5.3, Corollaries 3.2, 4.4, 5.4, Proposition 5.2.
+\item \textbf{B03-30} (fractional Weyl calculus on Lambert and Eisenstein series): 3 of 12 listed after the novelty backdrop --- Theorems 3.2, 5.2 and Proposition 4.4.
+\item All 31 statements are proofchecked; 20 are verified as stated and 11 carry a correction. Section~\ref{sec:excluded} lists the items of the same reports that are classical, prior art, elementary or false as stated.
+\item Priority audit (swarms \texttt{smy5xgr3z} and \texttt{smy5yqlr5}, search-relative): 2 PRIOR, 6 KNOWN VARIANT, 22 ELEMENTARY, 1 NOT FOUND. Only B08-15 Corollary 5.4 remains a candidate new statement; see \texttt{PRIORITY\_AUDIT.md}.
+\end{itemize}
+\end{tcolorbox}
+\vfill
+\begin{minipage}{0.92\linewidth}
+\centering\scriptsize\color{slate}
+Sources: \path{results/funnel_tier1/} (B05-04, B02-10, B08-01, B03-31 packages), \path{results/funnel_tier1/VERDICT.md}, \path{results/funnel_tier1/CORRECTIONS.md}.\\[2pt]
+Composed with \LaTeX\ (\textsf{pdflatex}), \textsf{lmodern}, \textsf{microtype}, \textsf{tcolorbox}, \textsf{TikZ} and \textsf{booktabs}.
+\end{minipage}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\providecommand{\theHpage}{\arabic{page}}
+\pagenumbering{roman}
+\renewcommand{\theHpage}{front.\arabic{page}}
+
+\begin{abstract}
+This volume gathers the full statements, and their proofs, of thirty-one headline items
+from six reports of the tier-1 proofcheck funnel: B05-04 (fractional supercharges on the
+circle), B02-10 (finite-level and profinite $p$-adic circles), B08-01 (lattice Ward
+identities for the DGR fractional $\Phi^4_3$ measure), B03-31 (the fractional Laplacian
+on the circle), B08-15 (extended-source magnification for the $d$-dimensional fractional
+point lens) and B03-30 (fractional Weyl calculus on Lambert and Eisenstein series).
+
+Every item was checked statement by statement by several independent members: symbolic
+algebra, high-precision numerics, artefact audit, assumption and circularity audit, and
+analytic-rigor audit. The verification scripts shipped with the reports were rerun and
+their output recorded. Of the thirty-one statements, twenty are verified as stated and
+eleven carry a correction; where a statement was corrected, the corrected statement is
+the one printed here, with a correction note next to it.
+
+A separate priority audit of the same thirty-one items (arXiv, zbMATH, Crossref,
+OpenAlex/OpenCitations, INSPIRE, the DLMF and the primary pages; search-relative) found
+\textbf{2 PRIOR}, \textbf{6 KNOWN VARIANT}, \textbf{22 ELEMENTARY} and
+\textbf{1 NOT FOUND}. Only B08-15 Corollary 5.4 is a candidate new theorem; the other
+thirty are prior statements, known variants, or short derivations from classical results.
+
+The volume opens with an introduction to the fractional differintegral, the common
+language of the six reports; Section~\ref{sec:excluded} lists the items of the same
+reports that were not listed as new, and the conclusion and the references close it. Each item keeps its label
+from the source report and carries a status: \textcolor{teal!85!black}{\textsf{VERIFIED}}
+(statement as in the report) or \textcolor{amber!90!black}{\textsf{VERIFIED WITH
+CORRECTION}} (the statement printed here is the corrected one). A short \emph{Priority}
+line records the priority-audit status and its sources.
+\end{abstract}
+
+\tableofcontents
+
+\clearpage
+\pagenumbering{arabic}
+\renewcommand{\theHpage}{page.\arabic{page}}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+report & subject & headline items & listed here \\
+\midrule
+B05-04 & fractional supercharges on the circle & 15 & 7 \\
+B02-10 & finite-level and profinite $p$-adic circles & 13 & 4 \\
+B08-01 & lattice Ward identities, DGR fractional $\Phi^4_3$ & 11 & 5 \\
+B03-31 & fractional Laplacian on the circle & 11 & 3 \\
+B08-15 & extended-source magnification, fractional point lens & 9 & 9 \\
+B03-30 & fractional Weyl calculus, Lambert/Eisenstein series & 12 & 3 \\
+\bottomrule
+\end{tabular}
+\caption{Reports, headline items, and items listed in this volume.}
+\end{table}
+
+%======================================================================
+\section{Introduction: fractional differintegral theory}\label{sec:intro}
+
+This volume is a proofcheck record, but its six reports speak one language: the
+\emph{fractional differintegral}, a one-parameter family of operators that fills the gap
+between an integral and a derivative. This introduction recalls the definitions, the
+normalisations and the symbols that the reports use, so that each statement can be read
+without leaving the volume. Nothing in this section is new; standard references are
+\cite{samko,kilbas,podlubny,diethelm,gorenflo,oldham,mainardi}.
+
+\subsection{One parameter between integral and derivative}
+
+For $n\ge1$ Cauchy's formula writes the $n$-fold integral as a single convolution,
+\[
+  ({}_{a}I_t^{\,n} f)(t)=\frac{1}{(n-1)!}\int_a^t (t-s)^{n-1}f(s)\,\mathrm{d}s .
+\]
+Replacing the integer $n$ by a complex number $\alpha$ and the factorial by its Gamma
+value extends the formula to $\operatorname{Re}\alpha>0$:
+\begin{equation}\label{eq:rlint}
+  ({}_{a}I_t^{\,\alpha} f)(t)=\frac{1}{\Gamma(\alpha)}
+  \int_a^t (t-s)^{\alpha-1} f(s)\,\mathrm{d}s ,
+  \qquad ({}_{a}I_t^{\,0} f)=f .
+\end{equation}
+The Beta integral gives the semigroup law
+${}_aI_t^{\,\alpha}\,{}_aI_t^{\,\beta}={}_aI_t^{\,\alpha+\beta}$ for
+$\operatorname{Re}\alpha,\operatorname{Re}\beta>0$; it extends by analytic continuation
+to all $\alpha,\beta\in\mathbb{C}$. For $n-1<\operatorname{Re}\alpha\le n$ define
+\begin{equation}\label{eq:rlder}
+  ({}_{a}D_t^{\,\alpha} f)(t):=\frac{\mathrm{d}^n}{\mathrm{d}t^n}
+  \bigl({}_{a}I_t^{\,n-\alpha}f\bigr)(t).
+\end{equation}
+Then ${}_{a}D_t^{\,n}=\partial_t^{\,n}$ for $n\in\mathbb{N}_0$,
+${}_{a}D_t^{\,-\beta}={}_{a}I_t^{\,\beta}$ for $\operatorname{Re}\beta>0$, and
+${}_{a}D_t^{\,\alpha}\,{}_{a}D_t^{\,\beta}={}_{a}D_t^{\,\alpha+\beta}$ on the functions
+for which both sides are defined. A family with this composition law is called a
+\emph{differintegral}. When the law fails it does so for a visible reason: a fixed
+endpoint $a$, a branch cut of $z^{\alpha}$, or a change between two definitions.
+Figure~\ref{fig:ladder} places the orders that occur in this volume on the order axis.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>={Stealth[length=2.4mm]}]
+  % axis: alpha=-1 at x=-6, 0 at -2, 1 at 2, 2 at 6
+  \draw[->,line width=1.1pt,navy] (-7.1,0) -- (7.2,0) node[right] {order $\alpha$};
+  \foreach \tickx/\tickv in {-6/-1, -2/0, 2/1, 6/2} {
+     \draw[navy,line width=0.9pt] (\tickx,0.14) -- (\tickx,-0.14);
+     \node[below=3pt] at (\tickx,-0.14) {$\tickv$};
+  }
+  % coloured segments on the axis
+  \draw[line width=3.2pt,teal!75!black] (-6,0) -- (-2,0);
+  \draw[line width=3.2pt,navy] (-1.75,0) -- (1.75,0);
+  \draw[line width=3.2pt,amber] (2.25,0) -- (6,0);
+  % labels above
+  \node[above=10pt,text width=3.4cm,align=center,font=\footnotesize] at (-4.2,0)
+     {fractional integral\\ ${}_{a}I_t^{\,\beta}$, $\beta>0$\\ (eq.~\eqref{eq:rlint})};
+  \node[above=10pt,text width=3.4cm,align=center,font=\footnotesize] at (0,0)
+     {fractional derivative\\ $0<\alpha<1$: RL, Caputo,\\ Weyl, Gr\"unwald--Letnikov};
+  \node[above=10pt,text width=3.6cm,align=center,font=\footnotesize] at (4.2,0)
+     {fractional Laplacian\\ $(-\Delta)^{\alpha/2}$: symbol $|\xi|^{\alpha}$};
+  % discrete marks
+  \node[below=18pt,font=\footnotesize] at (-2,-0.5) {identity};
+  \node[below=18pt,font=\footnotesize] at (2,-0.5) {$\partial_t$};
+  \node[below=18pt,font=\footnotesize] at (6,-0.5) {$\partial_t^{2}$};
+  \node[below=30pt,font=\footnotesize,text width=13.8cm,align=center] at (0,-0.5)
+     {The six reports use $0<s<1$ and $2s$ (B05-04, B03-31, B03-30, B08-01, B08-15);\\ B02-10 replaces $\mathbb{R}$ by $\mathbb{Q}_p$ and $|\xi|^{\alpha}$ by $|\xi|_p^{\alpha}$.};
+\end{tikzpicture}
+\caption{The order axis of a differintegral. A fractional integral moves to the left of $\alpha=0$, a fractional derivative to the right. Between $0$ and $1$ lie the fractional derivatives; between $1$ and $2$ their squares, i.e.\ the fractional Laplacian $(-\Delta)^{\alpha/2}$ with symbol $|\xi|^{\alpha}$ in one dimension. The legend describes the operators used by the six reports of this volume.}
+\label{fig:ladder}
+\end{figure}
+
+\subsection{The standard representatives}
+
+Table~\ref{tab:operators} lists the constructions that the six reports use. They agree
+on the overlaps of their domains. In particular, for $0<s<1$ the spectral fractional
+Laplacian $(-\Delta)^s$, defined by the Fourier multiplier $|\xi|^{2s}$, is equal to
+the Riesz singular integral
+\[
+  (-\Delta)^s f(x)=c_{d,s}\operatorname{p.v.}\int_{\mathbb{R}^d}
+  \frac{f(x)-f(y)}{|x-y|^{d+2s}}\,\mathrm{d}y,
+  \qquad
+  c_{d,s}=\frac{2^{2s}s\,\Gamma(d/2+s)}{\pi^{d/2}\Gamma(1-s)},
+\]
+and every definition in use agrees with these two \cite{dinezza,kwasnicki}. For a
+general order the spectral definition is the one that makes sense on a compact space
+(a circle, a torus, a finite graph): one takes a power of the Laplacian by functional
+calculus, that is, multiplies the $n$-th Fourier mode by a power of its eigenvalue.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.55cm}>{\raggedright\arraybackslash}p{5.9cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{3.0cm}@{}}
+\toprule
+name & definition & symbol & in this volume \\
+\midrule
+\mbox{Riemann--Liouville} &
+${}_{a}D_t^{\,\alpha}f=\dfrac{\mathrm{d}^n}{\mathrm{d}t^n}\,{}_{a}I_t^{\,n-\alpha}f$, $n-1<\operatorname{Re}\alpha\le n$ &
+$(i\xi)^{\alpha}$ on $\mathbb{R}$ &
+background \\
+Caputo &
+${}^{C}_{a}D_t^{\,\alpha}f={}_{a}I_t^{\,n-\alpha}f^{(n)}$, $n-1<\alpha\le n$ &
+--- (needs $f^{(n)}$) &
+background \\
+\mbox{Gr\"unwald--Letnikov} &
+$\displaystyle\lim_{h\downarrow0}h^{-\alpha}\sum_{k\ge0}(-1)^k\binom{\alpha}{k}f(t-kh)$ &
+--- (discrete) &
+discretisations \\
+Weyl, one-sided &
+$\displaystyle (I^sf)(t)=\frac{1}{\Gamma(s)}\int_t^\infty (u-t)^{s-1}f(u)\,\mathrm{d}u$; \; $I^s e^{-nt}=n^{-s}e^{-nt}$ &
+$n^{-s}$ on $e^{-nt}$ &
+B03-30 \\
+Weyl, periodic &
+$D_T^{\,\alpha}e^{in\om t}=(in\om)^{\alpha}e^{in\om t}$ (principal branch, \S\ref{sec:branch}) &
+$(in\om)^{\alpha}$ &
+background \\
+spectral, circle &
+$(-\Delta)^s e_n=|n|^{2s}e_n$; \; $D_s e_n=\sgn(n)|n|^{s}e_n$ ($n\ne0$), $D_se_0=0$ &
+$|n|^{2s}$, $\sgn(n)|n|^{s}$ &
+B05-04, B03-31 \\
+fractional Laplacian &
+$(-\Delta)^s$: multiplier $|\xi|^{2s}$; singular integral above for $0<s<1$ &
+$|\xi|^{2s}$ &
+B08-01, B08-15 \\
+Riesz kernel &
+$G_s(x)=c_{d,s}|x|^{2s-d}$, $(-\Delta)^sG_s=\delta_0$ &
+$|\xi|^{-2s}$ &
+B08-15 \\
+Vladimirov, $p$-adic &
+Fourier multiplier $|\xi|_p^{\alpha}$ on $\mathbb{Q}_p$ (normalisation of B02-10, Thm.~2.2) &
+$|\xi|_p^{\alpha}$ &
+B02-10 \\
+\bottomrule
+\end{tabular}
+\caption{The standard differintegrals. The fourth column names the report of this volume in which the operator occurs.}
+\label{tab:operators}
+\end{table}
+
+\subsection{The symbol and the principal branch}\label{sec:branch}
+
+A differintegral acts diagonally on the Fourier side: on the line by the Fourier
+transform, on the circle by the Fourier series. For the periodic Weyl derivative
+of period $T$, with $\om=2\pi/T$ and $\hat f(n)=\frac1T\int_0^T f(t)e^{-in\om t}\,\mathrm{d}t$, the symbol of order $\alpha\in\mathbb{C}$ is
+\begin{equation}\label{eq:wbranch}
+  D_T^{\,\alpha}f=\sum_{n\in\mathbb{Z}}(in\om)^{\alpha}\hat f(n)\,e^{in\om t},
+  \qquad
+  (in\om)^{\alpha}:=|n\om|^{\alpha}\,e^{\,i\pi\alpha\,\sgn(n)/2}\quad(n\ne0),
+\end{equation}
+together with $D_T^{\,\alpha}e_0=0$. The factor $e^{i\pi\alpha\sgn(n)/2}$ is the
+principal branch of the power: $\arg(in\om)=+\pi/2$ for $n>0$ and $-\pi/2$ for $n<0$,
+with the cut of $\arg$ along the negative real axis. Figure~\ref{fig:branch} shows the
+two signs. Changing the branch, or replacing $i$ by $-i$, conjugates $(in\om)^{\alpha}$; for
+integer $\alpha$ the two agree, and for non-integer $\alpha$ they are different
+operators.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,>={Stealth[length=2.2mm]}]
+  % axes
+  \draw[->] (-3.4,0) -- (3.7,0) node[right] {$\operatorname{Re}w$};
+  \draw[->] (0,-3.4) -- (0,3.7) node[above] {$\operatorname{Im}w$};
+  % branch cut along the negative real axis
+  \draw[line width=1.3pt,red!65!black,dashed] (-3.15,0.07) -- (-0.08,0.07);
+  \node[above,font=\scriptsize] at (-2.15,0.14) {branch cut};
+  % upper and lower unit semicircles (radius 2.45)
+  \draw[teal!70!black,line width=1.1pt,->] (2.45,0) arc[start angle=0,end angle=180,radius=2.45];
+  \draw[amber,line width=1.0pt,dashed,->] (2.45,0) arc[start angle=360,end angle=180,radius=2.45];
+  % marked points
+  \fill (2.45,0) circle (1.5pt) node[below right=-1pt,font=\scriptsize] {$1$};
+  \fill (0,2.45) circle (1.5pt) node[right=1pt,font=\scriptsize] {$i$};
+  \fill (-2.45,0) circle (1.5pt) node[below left=-1pt,font=\scriptsize] {$-1$};
+  \fill (0,-2.45) circle (1.5pt) node[right=1pt,font=\scriptsize] {$-i$};
+  % phase labels
+  \node[teal!65!black,font=\scriptsize] at (58:3.2) {$e^{i\pi\alpha/2}$};
+  \node[teal!65!black,font=\scriptsize] at (121:3.25) {$\alpha:0\to2$};
+  \node[amber,font=\scriptsize] at (300:3.3) {$e^{-i\pi\alpha/2}$};
+  \node[font=\scriptsize] at (45:1.75) {$\alpha=\tfrac12$};
+\end{tikzpicture}
+\caption{The principal branch of the periodic Weyl symbol $(in\om)^{\alpha}$ (eq.~\eqref{eq:wbranch}). For $n>0$ the phase is $\pi\alpha/2$ (upper semicircle, teal); for $n<0$ it is $-\pi\alpha/2$ (lower semicircle, amber). As $\alpha$ runs from $0$ to $2$ the symbol for $n>0$ travels once around the unit circle, from $1$ through $i$ to $-1$.}
+\label{fig:branch}
+\end{figure}
+
+\subsection{Where the six reports sit on this ladder}
+
+The reports apply the same definitions in six different settings; Figure~\ref{fig:map}
+is a map of them.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\footnotesize,>={Stealth[length=2.2mm]},
+    box/.style={draw,rounded corners=2pt,align=center,text width=4.35cm,inner sep=3pt,line width=0.6pt},
+    every node/.style={font=\footnotesize}]
+  \node[draw,circle,fill=navy!8,draw=navy,line width=0.8pt,align=center,text width=2.35cm,inner sep=4pt] (c) at (0,0) {fractional\\differintegral\\ $D^{\alpha}$};
+  \node[box,draw=teal!70!black] (a1) at (-5.1,2.55) {\textbf{B05-04}: supercharges on $S^1$\\ $D_s=\sgn(n)|n|^s$, $H_s=(- \Delta)^s$};
+  \node[box,draw=teal!70!black] (a2) at (-5.1,0) {\textbf{B02-10}: $p$-adic circles\\ Vladimirov $|\xi|_p^{\alpha}$};
+  \node[box,draw=teal!70!black] (a3) at (-5.1,-2.55) {\textbf{B08-01}: lattice $\Phi^4_3$\\ fractional Laplacian $|\xi|^{2s}$};
+  \node[box,draw=amber] (b1) at (5.1,2.55) {\textbf{B03-31}: $(-\Delta)^s$ on $S^1$\\ theta kernels, Lambert series};
+  \node[box,draw=amber] (b2) at (5.1,0) {\textbf{B08-15}: fractional point lens\\ Riesz kernel $G_s(x)$};
+  \node[box,draw=amber] (b3) at (5.1,-2.55) {\textbf{B03-30}: Weyl calculus\\ Lambert/Eisenstein series};
+  \foreach \t in {a1,a2,a3,b1,b2,b3} \draw[->,slate,line width=0.55pt] (c) -- (\t);
+\end{tikzpicture}
+\caption{The six reports of this volume around the differintegral. Left (teal): the operators $D_s=\sgn(n)|n|^s$ on the circle, the Vladimirov operator on $\mathbb{Q}_p$, and the spectral fractional Laplacian on a lattice. Right (amber): the circle fractional Laplacian with its theta kernels, the Riesz kernel of the fractional point lens, and the one-sided Weyl integral acting on Lambert and Eisenstein series.}
+\label{fig:map}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+report & differintegral & where the symbol lives \\
+\midrule
+B05-04 & $D_s=\sgn(n)|n|^s$ on $\mathbb{T}$ & $n\in\mathbb{Z}$, eigenspaces $e_n$ \\
+B02-10 & Vladimirov $D^{\alpha}$ & $\mathbb{Q}_p$, Fourier character $\xi$ \\
+B08-01 & $(-\Delta)^s$, $0<s<1$, on a torus lattice & $\mathbb{Z}^d/N\mathbb{Z}^d$ \\
+B03-31 & $(-\Delta)^s$ on $\mathbb{T}$ & $n\in\mathbb{Z}$ \\
+B08-15 & $(-\Delta)^s$ on $\mathbb{R}^d$ & $\xi\in\mathbb{R}^d$ \\
+B03-30 & one-sided Weyl integral $I^s$ on $t>0$ & $n\in\mathbb{N}$ (exponentials $e^{-nt}$) \\
+\bottomrule
+\end{tabular}
+\caption{The six reports and their differintegrals.}
+\label{tab:reports-map}
+\end{table}
+
+\subsection{The analytical toolkit}
+
+Three transforms carry almost all the computations of the volume.
+
+\emph{The Laplace transform.} For $\operatorname{Re}s>0$ the fractional integral acts on
+the Laplace side by $s^{-\alpha}$, and the Riemann--Liouville derivative by $s^{\alpha}$
+(up to the initial terms). Many identities of B03-30 are of this type, written in the
+variable $t=-\log q$.
+
+\emph{The Mellin transform.} The Mellin transform turns the Lambert series into zeta
+products,
+\[
+  \int_0^\infty t^{z-1}\sum_{n\ge1}h(n)e^{-nt}\,\mathrm{d}t
+  =\Gamma(z)\sum_{n\ge1}\frac{h(n)}{n^z}.
+\]
+For the Lambert series $L_r(t)=\sum_{n\ge1}\sigma_r(n)e^{-nt}$ this gives
+$\Gamma(z)\zeta(z)\zeta(z-r)$; the poles of this product are the residues that the
+Mellin--Barnes shifts of B03-30 and B03-31 produce, and the coefficients that come
+from the Hurwitz expansion of B03-30 are the Taylor coefficients at these poles
+\cite{dlmf}. (In the volume, $z$ denotes the Mellin variable in these integrals; the
+same sum is written $F_{r,s}(t)=\sum\sigma_r(n)n^{-s}e^{-nt}=(I^sL_r)(t)$.)
+
+\emph{The heat kernel.} The heat trace of the circle fractional Laplacian,
+\[
+  Z_s(t):=\operatorname{Tr}e^{-t(-\Delta)^s}
+  =1+2\sum_{n\ge1}e^{-tn^{2s}} .
+\]
+Its short-time expansion is the Mellin expansion of $\Gamma(z)\zeta(2sz)$: the
+coefficient of $t^m$ is $2(-1)^m\zeta(-2sm)/m!$ (B03-31). The same Mellin
+representation for the $p$-adic operator yields the log-periodic heat profile of
+B02-10.
+
+\subsection{How to read this volume}
+
+The volume is organised report by report. Sections~\ref{sec:B05-04}--\ref{sec:B03-30}
+each open with the source of the report, its conventions, and then the proofchecked
+statements with their proofs. Each item is preceded by its status (VERIFIED or
+VERIFIED WITH CORRECTION) and followed by a short priority line. Section~\ref{sec:excluded}
+lists the items of the same reports that were not listed as new (classical, prior art,
+elementary, or false as stated). The conclusion draws the two questions --- is the
+statement true, and was it known --- together.
+
+\section{B05-04: fractional supercharges on the circle}\label{sec:B05-04}
+
+This part reproduces report B05-04 of the tier-1 funnel; its source is \path{results/funnel_tier1/B05-04/report.md} (companion
+\path{fractional_qft_string_findings/swarm_smy45encj_m6}); the census statements are in
+\path{results/census/B05_items.tsv}, idx~4. Its title is \emph{Fractional supercharges on the
+circle: exact $N=2$ model, index rigidity, and no-go for fractional spin/statistics}.
+
+\paragraph{In this part.}
+The seven statements build one object: the spectral fractional Dirac operator
+$D_s=\sgn(n)|n|^s$ on the circle, its square $H_s=|D|^{2s}$ and the reflection $R$ form
+an $N=2$ superalgebra (Theorem~1), whose Witten index is $1$ (Theorem~2) and remains
+so under odd deformations (Theorem~6). Theorem~7 shows that the $s=1$ case is pure
+gauge, Theorem~8 gives an exact finite-dimensional model on an odd cycle, and
+Proposition~9 states the obstruction on an even cycle.
+
+\paragraph{Conventions.} Let $\TT=\RR/2\pi\ZZ$ and
+$H=L^2(\TT,dx/2\pi)$ with orthonormal basis $e_n(x)=e^{inx}$ ($n\in\ZZ$). Let
+$D=-i\partial_x$, so $De_n=ne_n$. Define
+\[
+Je_0=0,\qquad Je_n=\sgn(n)e_n\quad(n\neq0),
+\]
+and, for $s>0$, the spectral fractional Dirac operator
+\[
+D_s:=J|D|^s,\qquad D_se_n=\sgn(n)|n|^s e_n\quad(n\neq0),\qquad D_se_0=0,
+\]
+with domain $H^s(\TT)$. Let $H_s:=D_s^2=|D|^{2s}$ (the zero mode removed), so
+$H_se_n=|n|^{2s}e_n$ (this is the circle fractional Laplacian $(-\Delta)^s$), and let $R$ be
+the reflection $Re_n=e_{-n}$. Then $R^2=1$, $R=R^*$, $RD_sR=-D_s$ and $RH_s=H_sR$.
+
+\resulthead{Theorem 1 (fractional superalgebra)}{\ok}
+For every $s>0$ put $Q_1:=D_s$ and $Q_2:=iRD_s$. Then $Q_1,Q_2$ are self-adjoint, and on $H$:
+\[
+\{Q_a,Q_b\}=2\delta_{ab}H_s\quad(a,b\in\{1,2\}),\qquad
+\{Q_a,R\}=0,\qquad [Q_a,H_s]=0.
+\]
+Moreover the complex supercharge
+\[
+\mathcal Q:=\frac{Q_1+iQ_2}{\sqrt2}=\frac{(1-R)D_s}{\sqrt2}
+\]
+satisfies
+\[
+\mathcal Q^2=0,\qquad \{\mathcal Q,\mathcal Q^*\}=2H_s,\qquad [\mathcal Q,H_s]=0.
+\]
+\resultend
+
+\begin{proof}
+Self-adjointness of $Q_1$ is immediate from the real multiplier $\sgn(n)|n|^s$. Since $R=R^*$ and $RD_s=-D_sR$,
+\[
+Q_2^*=(iRD_s)^*=-iD_sR=iRD_s=Q_2.
+\]
+Also $Q_2^2=(iRD_s)^2=-RD_sRD_s=D_s^2=H_s$, and
+\[
+Q_1Q_2+Q_2Q_1=iD_sRD_s+iRD_s^2=i(-RD_s)D_s+iRD_s^2=0.
+\]
+Next, $RQ_1R=-Q_1$ and $RQ_2R=iR(RD_s)R=iD_sR=-iRD_s=-Q_2$. Finally, since $D_sR=-RD_s$, $D_s(1-R)=(1+R)D_s$, so
+\[
+\mathcal Q^2=\frac12(1-R)D_s(1-R)D_s=\frac12(1-R)(1+R)D_s^2=0,
+\]
+and the anticommutator identity is the standard consequence of the two real supercharges.
+\end{proof}
+
+\novelty{ELEMENTARY. Four-line algebra from $D_s$ and $RD_sR=-D_s$; the circle operator $D_s$ and its spectrum are prior (Hekmati--Mickelsson, arXiv:0801.2522, Comm.\ Math.\ Phys.\ 299 (2010) 741--763; Quan--Uhlmann arXiv:2204.00965; Bernstein 2016), and the reflection-graded $N=2$ algebra is standard (Junker arXiv:2608.04503 eqs.~(12)--(13); Post--Vinet--Zhedanov arXiv:1107.5844).}
+
+\resulthead{Theorem 2 (spectrum, parity pairing, Witten index)}{\ok}
+Put
+\[
+e_n^\pm:=\frac{e_n\pm e_{-n}}{\sqrt2}\quad(n\ge1),\qquad e_0^+:=e_0.
+\]
+Then $Re_n^\pm=\pm e_n^\pm$, $Re_0^+=e_0^+$, and for $n\ge1$
+\[
+Q_1e_n^+=n^s e_n^-,\quad Q_1e_n^-=n^s e_n^+,\qquad
+Q_2e_n^+=-i\,n^s e_n^-,\quad Q_2e_n^-=i\,n^s e_n^+.
+\]
+The spectrum of $H_s$ is
+\[
+\sigma(H_s)=\{0\}\cup\{n^{2s}:n=1,2,\dots\},
+\]
+with $\ker H_s=\CC e_0^+$ one-dimensional (even) and each $n^{2s}$ ($n\ge1$) of
+multiplicity two, with one even and one odd eigenvector. The Witten supertrace is
+independent of $\beta>0$ and $s>0$:
+\[
+\Tr\!\left(R\,e^{-\beta H_s}\right)=1.
+\]
+Consequently the graded index is
+\[
+\ind(Q_1):=\dim\ker(Q_1|_{H_{\mathrm{even}}})-\dim\ker(Q_1|_{H_{\mathrm{odd}}})=1,
+\]
+supersymmetry is unbroken, and $H_s$ has the unique ground state $e_0$ with energy $0$.
+\resultend
+
+\noteq{Proof-text remark: the printed proof says that on
+$\operatorname{span}\{e_n^+,e_n^-\}$ the reflection $R$ ``exchanges the two basis vectors''.
+In that basis $R=\mathrm{diag}(1,-1)$; $R$ exchanges $e_n\leftrightarrow e_{-n}$ on
+$\operatorname{span}\{e_n,e_{-n}\}$. The trace conclusion is unchanged.}
+
+\begin{proof}
+The formulas for $Q_ae_n^\pm$ follow by applying $D_s$ to $e_n$ and $e_{-n}$, using $\sgn(-n)|-n|^s=-\sgn(n)|n|^s$. The eigenvalues of $H_s$ and their multiplicities follow immediately. For the supertrace, $H_s$ has discrete spectrum with eigenvalues $n^{2s}$ and $e^{-\beta H_s}$ is trace class. On each two-dimensional span $\{e_n,e_{-n}\}$ ($n\ge1$), $R$ exchanges the two basis vectors and has zero diagonal; in the basis $\{e_n^+,e_n^-\}$ it is $\operatorname{diag}(1,-1)$, which has trace $0$. Hence
+\[
+\Tr\!\left(R\,e^{-\beta H_s}\big|_{\operatorname{span}\{e_n,e_{-n}\}}\right)=0.
+\]
+The zero mode $e_0^+$ contributes $e^{0}\cdot(+1)=1$. Hence the total trace is $1$. The graded kernel dimension equals the $\beta\to\infty$ limit of the supertrace because zero modes contribute with weight $1$ and all nonzero energy pairs contribute zero for every $\beta$; hence it is $1$.
+\end{proof}
+
+\novelty{ELEMENTARY. The spectrum is prior (Hekmati--Mickelsson arXiv:0801.2522; companion Part I $\Delta_0^se^{imx}=|m|^{2s}e^{imx}$); the supertrace/index is the two-line parity cancellation (Witten 1982).}
+
+\resulthead{Corollary 3 (equivariant index)}{\ok}
+Let $U_\theta e_n=e^{in\theta}e_n$ be rotation by $\theta\in\RR/2\pi\ZZ$. Then
+\[
+\Tr\!\left(R\,U_\theta\,e^{-\beta H_s}\right)=1
+\]
+for every $\beta>0$, $s>0$ and $\theta\in\RR/2\pi\ZZ$.
+\resultend
+
+\begin{proof}
+On $\operatorname{span}\{e_n,e_{-n}\}$, $n\ge1$, the operator $RU_\theta$ maps $e_n\mapsto e^{in\theta}e_{-n}$ and $e_{-n}\mapsto e^{-in\theta}e_n$, so its $2\times2$ matrix has zero diagonal; all nonzero pairs cancel. The zero mode contributes $1$.
+\end{proof}
+
+\novelty{ELEMENTARY. One-line Fourier computation from Theorem 2; no prior source found.}
+
+\resulthead{Theorem 6 (index rigidity under odd deformations)}{\ok}
+For every $s>0$ and every real smooth odd $f$, with
+\[
+Q_{1,s,f}:=D_s+M_f,\qquad Q_{2,s,f}:=iR\,Q_{1,s,f},\qquad H_{s,f}:=Q_{1,s,f}^2,
+\]
+one has
+\[
+\{Q_{a,s,f},Q_{b,s,f}\}=2\delta_{ab}H_{s,f},\qquad
+\{Q_{a,s,f},R\}=0,\qquad [Q_{a,s,f},H_{s,f}]=0,
+\]
+and
+\[
+\Tr\!\left(R\,e^{-\beta H_{s,f}}\right)=1\qquad\text{for all }\beta>0.
+\]
+Thus
+\[
+\dim\ker(Q_{1,s,f}|_{H_{\mathrm{even}}})-\dim\ker(Q_{1,s,f}|_{H_{\mathrm{odd}}})=1.
+\]
+In particular, for every odd smooth $f$ there is at least one even zero mode, and
+supersymmetry is unbroken for every $s>0$.
+\resultend
+
+\begin{proof}
+The algebra identities are the same as in Theorem 1, using $RD_sR=-D_s$ and $RM_fR=-M_f$. To prove the index statement, consider the continuous family
+\[
+Q(t):=D_s+tM_f,\qquad 0\le t\le1.
+\]
+Each $Q(t)$ is self-adjoint, odd under $R$, and has compact resolvent. Its nonzero eigenvalues are paired: if $Q(t)u=\lambda u$ with $\lambda\ne0$, then $Q(t)(Ru)=-\lambda(Ru)$, and $Ru$ is orthogonal to $u$ because $Q(t)$ is self-adjoint with distinct eigenvalues. Therefore only zero modes contribute to $\Tr(R e^{-\beta Q(t)^2})$, and
+\[
+\Tr\!\left(R\,e^{-\beta Q(t)^2}\right)=\dim\ker(Q(t)|_{H_{\mathrm{even}}})-\dim\ker(Q(t)|_{H_{\mathrm{odd}}})\in\mathbb Z.
+\]
+For fixed $\beta>0$ this trace is continuous in $t$ (Duhamel/heat-kernel estimate; equivalently, local constancy of the graded index of an odd self-adjoint Fredholm family with compact resolvent). An integer-valued continuous function is constant. At $t=0$, Theorem 2 gives value $1$. Hence the value is $1$ for all $t\in[0,1]$, in particular at $t=1$.
+\end{proof}
+
+\novelty{KNOWN VARIANT. A special case of deformation invariance of the Witten index (Witten, Nucl.\ Phys.\ B 202 (1982) 253--316, DOI 10.1016/0550-3213(82)90071-2, pp.~258--259; Spector arXiv:hep-th/9408126 App.~A; Smilga arXiv:2112.13397 Thm 1; Bernstein--Brown 1985; Gesztesy--Simon 1988).}
+
+\resulthead{Theorem 7 (the $s=1$ case is pure gauge; $s\ne1$ is not)}{\okc}
+(i) For $s=1$ and every real smooth odd $f$, there is a periodic smooth function $\phi$ with
+$\phi'=-f$, and
+\[
+Q_{1,1,f}=e^{i\phi}D\,e^{-i\phi},\qquad
+\sigma(Q_{1,1,f})=\ZZ,\qquad
+\sigma(H_{1,f})=\{n^2:n=0,1,2,\dots\},
+\]
+with zero mode $\psi_0=e^{i\phi}$ (and $e^{i\phi}$ is even because $\phi$ may be chosen
+even). Thus the odd deformation at $s=1$ is a unitary gauge transformation.
+
+(ii) For $f=a\sin x$ and any $s>0$, let $E_1(a)$ be either eigenvalue of $H_{s,f}$
+bifurcating from the double eigenvalue $1$ of $H_s$ at $a=0$. Then, as $a\to0$,
+\[
+E_1(a)=1+a^2\,\frac{2^s-2}{2(2^s-1)}+O(a^4).
+\]
+The coefficient $c_2(s):=(2^s-2)/(2(2^s-1))$ vanishes if and only if $s=1$. Hence, for every
+$s\ne1$ and all sufficiently small $a\ne0$, $H_{s,a\sin x}$ is not isospectral to $H_s$,
+and $Q_{1,s,a\sin x}$ is not unitarily equivalent to $D_s$; by Theorem 6 the zero mode and
+index $1$ persist.
+\resultend
+
+\noteq{Correction: the submitted text claimed the $s\ne1$ conclusion ``for every $s\ne1$''
+without restricting $a$; at $a=0$ one has $H_{s,0}=H_s$, so the scope $0<|a|\ll1$ is needed.
+The $O(a^4)$ expansion itself is correct and was re-derived exactly.}
+
+\begin{proof}
+(i) Since $f$ is odd, $\int_{-\pi}^{\pi}f=0$; define $\phi(x)=-\int_0^x f(t)\,dt$. Then $\phi$ is $2\pi$-periodic and even (up to an additive constant), and
+\[
+e^{i\phi}De^{-i\phi}=D-\phi'=D+f.
+\]
+Thus $Q_{1,1,f}$ is unitarily equivalent to $D$. Its zero mode is $e^{i\phi}$.
+
+(ii) Put $H_0=D_s^2$, $H_1=\{D_s,M_{\sin x}\}$, $H_2=M_{\sin x}^2$. On the degenerate pair $P=\operatorname{span}\{e_1,e_{-1}\}$, $PH_0P=I_2$ and $PH_1P=0$. The second-order Kato effective operator is
+\[
+H_{\mathrm{eff}}^{(2)}=PH_2P-PH_1Q(H_0-I)^{-1}QH_1P,
+\]
+where $Q=I-P$. Only the intermediate modes $e_0,e_{\pm2}$ contribute; a direct computation gives
+\[
+H_{\mathrm{eff}}^{(2)}=\frac{2^s-2}{2(2^s-1)}\,I_2.
+\]
+This yields the formula for $E_1(a)$ as $a\to0$; the coefficient vanishes iff $2^s=2$, i.e.\ $s=1$. Since the expansion is as $a\to0$, the non-isospectrality and unitary-inequivalence conclusions hold for $0<|a|\ll1$.
+\end{proof}
+
+\novelty{ELEMENTARY. (i) Classical gauge transformation; (ii) exact three-mode second-order Kato computation of $c_2(s)$; no prior source for the coefficient found.}
+
+\resulthead{Theorem 8 (exact finite-dimensional fractional SUSY on an odd cycle)}{\ok}
+For $N=2M+1$ odd, let $V_N=\CC^N$ with sites $j\in\ZZ/N\ZZ$, let $L_N$ be the nearest-neighbour
+cycle graph Laplacian $(L_Nu)(j)=2u(j)-u(j+1)-u(j-1)$ with Fourier modes
+$e_k(j)=e^{2\pi ikj/N}$ and eigenvalues $\lambda_k=4\sin^2(\pi k/N)$ ($k=0,\dots,N-1$), and
+let $R$ be the reflection $e_k\mapsto e_{N-k}$. Let $N=2M+1$, $s>0$, and define
+$Q_s^{(N)}$ by
+\[
+Q_s^{(N)}e_k=\varepsilon_k\lambda_k^{s/2}e_k,\qquad
+\varepsilon_0=0,\quad \varepsilon_k=+1\ (1\le k\le M),\quad
+\varepsilon_{N-k}=-1\ (1\le k\le M).
+\]
+Then $Q_s^{(N)}$ is self-adjoint, $R Q_s^{(N)}R=-Q_s^{(N)}$, and
+\[
+(Q_s^{(N)})^2=(L_N)^s,\qquad
+\Tr\!\left(R\,e^{-\beta (Q_s^{(N)})^2}\right)=1\quad(\beta>0).
+\]
+Moreover
+\[
+Z_{N,s}(\beta)=1+2\sum_{k=1}^{M}e^{-\beta\lambda_k^s},
+\]
+and the nonzero-spectrum determinant is exact:
+\[
+\prod_{k=1}^{N-1}\lambda_k=N^2,\qquad
+\det\nolimits'\!\big((L_N)^s\big)=\prod_{k=1}^{N-1}\lambda_k^s=N^{2s}.
+\]
+\resultend
+
+\begin{proof}
+The only $R$-fixed Fourier mode is $k=0$ because $N$ is odd; all other modes occur in pairs $k,N-k$ with equal $\lambda_k$, and the signs $\varepsilon_{N-k}=-\varepsilon_k$ make $Q_s^{(N)}$ odd under $R$. Its square is diagonal with entries $\lambda_k^s$, hence equals $(L_N)^s$. The trace computation is identical to Theorem 2: every nonzero pair contributes zero to the $R$-weighted trace, and the zero mode contributes $1$. The determinant identity is the Matrix-Tree theorem.
+\end{proof}
+
+\novelty{ELEMENTARY. Diagonal sign choice on the classical cycle spectrum; the determinant clause duplicates companion Part V Theorem 3.6; no prior source for the signed odd-cycle root found.}
+
+\resulthead{Proposition 9 (even-cycle obstruction)}{\okc}
+Let $N$ be even and $s>0$. There is no self-adjoint operator $Q$ on $V_N$ such that
+\[
+Q^2=(L_N)^s,\qquad RQR=-Q.
+\]
+Indeed, the mode $k=N/2$ is $R$-fixed ($Re_{N/2}=e_{N/2}$) and its eigenvalue
+$\lambda_{N/2}=4$ is simple. Since $Q$ commutes with $Q^2=(L_N)^s$, it preserves this
+one-dimensional eigenspace; being odd under $R$ forces $Q=0$ on it, contradicting
+$Q^2=4^s>0$.
+\resultend
+
+\noteq{Correction: the hypothesis $s>0$ was added (it is needed for $(L_N)^s$ on the kernel
+and for $4^s>0$) and the redundant wording ``no such $Q$ exists with $Q^2$ equal to the full
+$(L_N)^s$'' was replaced by the statement above.}
+
+\begin{proof}
+Indeed, the mode $k=N/2$ is $R$-fixed ($Re_{N/2}=e_{N/2}$) and its eigenvalue $\lambda_{N/2}=4$ is simple. Since $Q$ commutes with $Q^2=(L_N)^s$, it preserves this one-dimensional eigenspace; being odd under $R$ forces $Q=0$ on it, contradicting $Q^2=4^s>0$ (here $s>0$).
+\end{proof}
+
+\novelty{ELEMENTARY. Two-line linear algebra from the simple $R$-fixed eigenvalue $\lambda_{N/2}=4$; no prior source found.}
+
+%======================================================================
+\section{B02-10: finite-level and profinite $p$-adic circles}\label{sec:B02-10}
+
+This part reproduces report B02-10 of the tier-1 funnel; its source is \path{results/funnel_tier1/B02-10/report.md} (companion
+\path{padic_kk_findings/swarm_smxveokvc_m2}); the census statements are in
+\path{results/census/B02_items.tsv}, idx~10. Its title is \emph{Finite-level and profinite
+$p$-adic circles: spectra, heat traces, zeta functions, and Newton polygons}.
+
+\paragraph{In this part.}
+This is the $p$-adic circle: the four statements give the Mellin expansion of the heat
+trace of the Vladimirov operator with its log-periodic profile (Theorem~3.3), the
+profinite limit of the cycle Ihara zeta (Theorem~6.1), a first Newton slope
+(Theorem~7.2) and the pole trichotomy of a one-parameter family of zeta functions
+(Theorem~7.4).
+
+\paragraph{Conventions.} Let $p$ be a prime and $\alpha>0$. The scale-invariant
+Laplacian $D^\alpha$ acts on $L^2(\ZZ_p)$ with eigenvalues $0$ (multiplicity $1$) and
+$p^{\alpha j}$ (multiplicity $\varphi(p^j)$), $j\ge1$. Its heat trace and spectral zeta are
+\[
+H(t)=\Tr e^{-tD^\alpha}=1+\sum_{j\ge1}\varphi(p^j)e^{-tp^{\alpha j}},\qquad
+\zeta_D(s)=\Tr(D^\alpha)^{-s}=\frac{p-1}{p^{\alpha s}-p}\quad(\operatorname{Re}s>1/\alpha).
+\]
+For the $\ell$-adic interpolation: fix a prime $\ell\ne p$,
+put $m_\ell=\ell-1$ for $\ell$ odd and $m_2=2$, let
+$L_p=\log_\ell\langle p\rangle$, $c=\alpha m_\ell L_p$, $B=p^{1-\alpha r}$,
+$C=(p-1)p^{-\alpha r}$, and define
+\[
+F_r(t)=\frac{p-1}{p^{\alpha r}e^{ct}-p}=\frac{C}{e^{ct}-B}=\sum_{n\ge0}a_n t^n .
+\]
+The Eulerian polynomials $A_n$ have generating function
+$\sum_{n\ge0}A_n(u)\frac{x^n}{n!}=\frac{1-u}{e^{x(u-1)}-u}$.
+
+\resulthead{Theorem 3.3 (Mellin expansion)}{\ok}
+For $\operatorname{Re}s>1/\alpha$,
+\[
+\int_0^\infty\bigl(H(t)-1\bigr)t^{s-1}\,dt=\Gamma(s)\zeta_D(s),
+\qquad
+\zeta_D(s)=\frac{p-1}{p^{\alpha s}-p}.
+\]
+Put
+\[
+s_k=\frac{1+2\pi i k/\log p}{\alpha},\qquad
+R=\frac{1-p^{-1}}{\alpha\log p}=\operatorname{Res}_{s=s_k}\zeta_D(s),
+\]
+and
+\[
+P(x)=R\sum_{k\in\ZZ}\Gamma(s_k)\exp\!\left(-\frac{2\pi i kx}{\alpha}\right).
+\]
+Then for every $t>0$ the following identities are exact, and all series converge absolutely:
+\[
+H(t)=\sum_{k\in\ZZ}R\,\Gamma(s_k)\,t^{-s_k}
++\sum_{m\ge1}\frac{(-1)^m}{m!}\zeta_D(-m)t^m
+\]
+and
+\[
+H(t)=t^{-1/\alpha}P(\log_p t)
++(1-p^{-1})\sum_{m\ge1}\frac{(-1)^{m-1}}{1-p^{-1-\alpha m}}\frac{t^m}{m!}.
+\]
+The two series have the same coefficients, since
+\[
+\frac{(-1)^m}{m!}\zeta_D(-m)
+=(1-p^{-1})\frac{(-1)^{m-1}}{m!(1-p^{-1-\alpha m})}.
+\]
+The function $P$ is real-analytic, $\alpha$-periodic, positive, and nonconstant. In
+particular
+\[
+\limsup_{t\to0^+}t^{1/\alpha}H(t)=\max_{\RR/\alpha\ZZ}P>0,\qquad
+\liminf_{t\to0^+}t^{1/\alpha}H(t)=\min_{\RR/\alpha\ZZ}P>0,
+\]
+and both limits are strict, so $t^{1/\alpha}H(t)$ has no limit as $t\to0^+$.
+\resultend
+
+\begin{proof}
+Termwise integration of $H(t)-1=\sum_{j\ge1}\varphi(p^j)e^{-tp^{\alpha j}}$ (Tonelli) gives the Mellin transform. Mellin inversion gives
+\[
+H(t)-1=\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}\Gamma(s)\zeta_D(s)t^{-s}\,ds,\qquad c>1/\alpha.
+\]
+Shifting the contour to $\operatorname{Re}s=1/\alpha-\varepsilon$ crosses the poles $s_k$ and gives
+\[
+H(t)-1=\sum_{k\in\mathbb Z}R\,\Gamma(s_k)t^{-s_k}+O(t^{-1/\alpha+\varepsilon}).
+\]
+Shifting further to $\operatorname{Re}s=-1/2$ crosses $s=0$, whose residue is $\zeta_D(0)=-1$; this cancels the $+1$ in $H=1+(H-1)$, and the remaining integral is $O(t^{1/2})$. Hence
+\[
+H(t)=t^{-1/\alpha}P(\log_pt)+O(t^{1/2}),\qquad t\to0^+ .
+\]
+Absolute convergence of the sum over $k$ follows from $|\Gamma(\sigma+iy)|\sim\sqrt{2\pi}|y|^{\sigma-1/2}e^{-\pi|y|/2}$ and $y_k=2\pi k/(\alpha\log p)$.
+
+Now insert this at the argument $s_N=p^{-\alpha N}t$ into the finite iteration $H(p^{-\alpha N}t)=p^{-N}H(t)+\cdots$ (the recursion $H(p^{-\alpha}t)=pH(t)-(p-1)(1-e^{-t})$). Since $\log_p s_N=\log_pt-N\alpha$ and $P$ has period $\alpha$,
+\[
+p^{-N}H(p^{-\alpha N}t)=t^{-1/\alpha}P(\log_pt)+O(p^{-N}p^{-\alpha N/2}t^{1/2})\longrightarrow t^{-1/\alpha}P(\log_pt).
+\]
+Letting $N\to\infty$ gives
+\[
+H(t)=t^{-1/\alpha}P(\log_pt)+(1-p^{-1})\sum_{j\ge0}p^{-j}\bigl(1-e^{-tp^{-\alpha j}}\bigr).
+\]
+The series converges absolutely because $1-e^{-x}\le x$ for $x\ge0$ and $\sum_j p^{-(1+\alpha)j}<\infty$. Expanding $1-e^{-x}=\sum_{m\ge1}(-1)^{m-1}x^m/m!$ and interchanging sums (justified by $\sum_j p^{-j}\sum_m(tp^{-\alpha j})^m/m!<\infty$) gives the second display and the coefficient identity; comparing with the residues gives the first display.
+
+For reality: $s_{-k}=\overline{s_k}$ and $\Gamma(\overline z)=\overline{\Gamma(z)}$, so the Fourier series is real. Periodicity in $x$ has period $\alpha$. Nonconstancy: $\Gamma(s_k)\ne0$ for all $k$, and the $k=1$ Fourier coefficient of $P$ is nonzero. Positivity: if $P(x_0)=0$, choose $t_j\to0^+$ with $\log_pt_j\equiv x_0\pmod\alpha$; then $H(t_j)=\sum_{m\ge1}\frac{(-1)^m}{m!}\zeta_D(-m)t_j^m=O(t_j)\to0$, contradicting $H(t)\ge1$. Hence $P>0$; compactness gives a positive minimum. The stricthess of $\limsup$ and $\liminf$ follows from nonconstancy and continuity.
+\end{proof}
+
+\novelty{KNOWN VARIANT. The Mellin identity and the log-periodic profile are same-volume B02-02 Theorem 4(ii--iii)/5(v); $P(x)=\frac{p-1}{p}F(x/\alpha)$ is the $\mathbb Q_p$ heat-kernel profile of Bendikov--Cygan--Woess (arXiv:1610.03292, Theorem 3.2); the exact two-series identity is an elementary remainder.}
+
+\resulthead{Theorem 6.1 (profinite Ihara zeta)}{\okc}
+Let $u\in\QQ_p$. As $n\to\infty$,
+\[
+Z_{C_{p^n}}(u)=(1-u^{p^n})^{-2}\longrightarrow
+\begin{cases}
+1, & |u|_p<1,\\
+0, & |u|_p>1,\\
+(1-\om(u))^{-2}, & p\text{ odd},\ u\in\ZZ_p^\times,\ \om(u)\ne1,\\
+\text{diverges }(|Z|\to\infty), & p\text{ odd},\ u\in\ZZ_p^\times,\ \om(u)=1,\\
+\text{diverges}, & p=2,\ u\in\ZZ_2^\times,
+\end{cases}
+\]
+where $\om(u)=\lim_{n\to\infty}u^{p^n}$ is the Teichm\"uller lift ($\om^{p-1}=1$ for $p$
+odd, $\om(u)=1$ for $p=2$). On the open unit disc $|u|_p<1$ the limit is identically $1$;
+the boundary values are discontinuous and there is no analytic profinite Ihara zeta
+function extending them.
+\resultend
+
+\noteq{Correction: the submitted statement allowed $u\in\CC_p$ and omitted the case
+$|u|_p>1$; the limit can fail for $\CC_p$ units outside $\QQ_p$ (e.g.\ $\zeta_3$ at $p=2$),
+and for $u\in\QQ_p$ with $|u|_p>1$ the limit is $0$.}
+
+\begin{proof}
+If $|u|_p<1$, then $|u^{p^n}|_p=|u|_p^{p^n}\to0$, so $Z\to1$. If $|u|_p>1$, then $|u^{p^n}|_p\to\infty$, so $Z\to0$. If $u\in\mathbb Z_p^\times$ and $p$ is odd, write $u=\omega(u)\langle u\rangle$ with $\langle u\rangle\in1+p\mathbb Z_p$. Then $u^{p^n}=\omega(u)^{p^n}\langle u\rangle^{p^n}=\omega(u)\langle u\rangle^{p^n}\to\omega(u)$ because $p^n\equiv1\pmod{p-1}$ and $\langle u\rangle^{p^n}\to1$ in $\mathbb Z_p$. If $\omega(u)\ne1$, the limit is $(1-\omega(u))^{-2}$; if $\omega(u)=1$, the denominator tends to $0$ and $|Z_n|_p\to\infty$. For $p=2$, $\omega(u)=1$ for every odd $u$ (since the residue field is $\mathbb F_2$), so the same computation gives divergence for every $u\in\mathbb Z_2^\times$. For $u\in\mathbb Q_p$ these cases exhaust all $u$. (For $\mathbb C_p$-units outside $\mathbb Q_p$ the limit can fail, e.g.\ a primitive cube root of unity at $p=2$.)
+\end{proof}
+
+\novelty{ELEMENTARY. The cycle Ihara formula $(1-u^N)^{-2}$ is classical (Terras, Example 1); the $p$-adic Teichm\"uller limit is a five-line case check.}
+
+\resulthead{Theorem 7.2 (first Newton slope, $\ell$ odd)}{\ok}
+Let $\ell$ be odd, $\ell\ne p$, $\alpha\in\ZZ_{>0}$, $r\in\ZZ$, and assume
+\[
+B=p^{1-\alpha r}\not\equiv1\pmod\ell .
+\]
+Then $v_\ell(1-B)=0$, $v_\ell(p-1)=0$ (so $a_0$ is an $\ell$-adic unit), $F_r$ is analytic
+on $\ZZ_\ell$, and
+\[
+\sigma:=v_\ell(c)-\frac{1}{\ell-1}
+=v_\ell(\alpha)+v_\ell(L_p)-\frac{1}{\ell-1}>0,\qquad
+v_\ell(a_n)\ge n\sigma\quad(n\ge1).
+\]
+Moreover, for every $k\ge1$,
+\[
+v_\ell(a_{\ell^k})=\ell^k\sigma+\frac{1}{\ell-1},
+\]
+and consequently the first slope of the Newton polygon of $F_r$ (lower convex hull of
+$(n,v_\ell(a_n))$) is exactly $\sigma$:
+\[
+\inf_{n\ge1}\frac{v_\ell(a_n)-v_\ell(a_0)}{n}=\sigma .
+\]
+The infimum is not attained at any finite $n$: since $s_\ell(n)\ge1$, all ratios are
+$>\sigma$, while the chords from $(0,0)$ to $(\ell^k,v_\ell(a_{\ell^k}))$ have slopes
+$\sigma+1/((\ell-1)\ell^k)\to\sigma$.
+\resultend
+
+\begin{proof}
+From the Eulerian formula for the Taylor coefficients,
+\[
+v_\ell(a_n)=v_\ell(p-1)+n\,v_\ell(c)+v_\ell(A_n(B))-(n+1)v_\ell(1-B)-v_\ell(n!).
+\]
+In the present case $v_\ell(1-B)=0$ and $v_\ell(p-1)=0$ (if $p\equiv1\pmod\ell$ then $B\equiv1$). Since $B\in\mathbb Z_\ell^\times$ and $A_n$ has integer coefficients, $v_\ell(A_n(B))\ge0$. By Legendre's formula $v_\ell(n!)=(n-s_\ell(n))/(\ell-1)$, where $s_\ell(n)$ is the sum of the base-$\ell$ digits. Hence
+\[
+v_\ell(a_n)\ge n\,v_\ell(c)-\frac{n-s_\ell(n)}{\ell-1}=n\sigma+\frac{s_\ell(n)}{\ell-1}\ge n\sigma ,
+\]
+proving the lower bound. For the exact values at $n=\ell^k$, use the congruence
+\[
+A_{\ell^k}(t)\equiv(1-t)^{\ell^k-1}\pmod\ell .
+\]
+Indeed, by Worpitzky's identity $\sum_{m\ge0}m^n t^m=tA_n(t)/(1-t)^{n+1}$; for $n=\ell^k$ Fermat's little theorem gives $m^{\ell^k}\equiv m\pmod\ell$, so $tA_{\ell^k}(t)/(1-t)^{\ell^k+1}\equiv t/(1-t)^2\pmod\ell$, giving the congruence. For $B\in\mathbb F_\ell^\times\setminus\{1\}$, $B^{\ell^k}=B$, hence
+\[
+A_{\ell^k}(B)\equiv (1-B)^{\ell^k-1}=\frac{1-B^{\ell^k}}{1-B}=1\pmod\ell,
+\]
+so $v_\ell(A_{\ell^k}(B))=0$. Also $s_\ell(\ell^k)=1$ and $v_\ell((\ell^k)!)=(\ell^k-1)/(\ell-1)$. Substituting into the Eulerian formula gives
+\[
+v_\ell(a_{\ell^k})=v_\ell(p-1)+\ell^kv_\ell(c)-\frac{\ell^k-1}{\ell-1}=\ell^k\sigma+\frac1{\ell-1},
+\]
+since $v_\ell(p-1)=0$. Dividing by $\ell^k$ gives $\sigma+1/((\ell-1)\ell^k)\to\sigma$, while the lower bound shows no ratio is below $\sigma$; hence the first slope is $\sigma$.
+\end{proof}
+
+\novelty{ELEMENTARY. Eulerian generating function + Worpitzky/Fermat congruence + Legendre; no prior for $F_r$; archived \texttt{smxvenfuf\_m6}/\texttt{smxveokvc\_m3} treat a different series.}
+
+\resulthead{Theorem 7.4 (pole trichotomy)}{\okc}
+Let $\ell$ be odd, $B\equiv1\pmod\ell$, $B\ne1$, $\delta=v_\ell(1-B)\ge1$ and
+$\gamma=v_\ell(c)$. The pole $t_0=\log_\ell(B)/c$ of $F_r$ has
+$v_\ell(t_0)=\delta-\gamma$, and the first Newton slope is $\gamma-\delta$ in all three
+cases:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item if $\delta>\gamma$: $t_0$ lies inside the open unit disc and the first slope is
+$\gamma-\delta<0$;
+\item if $\delta=\gamma$: $t_0$ lies on the unit circle and the first slope is $0$;
+\item if $\delta<\gamma$: $t_0$ lies outside the closed unit disc, all slopes are $\ge0$
+and the first slope is $\gamma-\delta>0$;
+\end{enumerate}
+with $v_\ell(a_n)-v_\ell(a_0)=n(\gamma-\delta)$ for odd $\ell$. ($B=1$ gives a pole at $0$,
+so there is no Taylor series.)
+\resultend
+
+\noteq{Correction: the submitted part (3) claimed that for $\delta<\gamma$ ``the exact first
+slope depends on the Eulerian values $A_n(B)$''. That clause is false; the first slope is
+$\gamma-\delta$ in all three cases (witness $\ell=3,p=7,\alpha=3,r=0$: slope $1$).}
+
+\begin{proof}
+Let $\varepsilon=1-B$, $v_\ell(\varepsilon)=\delta\ge1$. By the Eulerian generating function with $x(B-1)=-\varepsilon x$,
+\[
+\sum_{n\ge0}A_n(B)\frac{x^n}{n!}=\frac{1-B}{e^{x(B-1)}-B}=\frac{\varepsilon}{e^{-\varepsilon x}-1+\varepsilon}=\frac{1}{1-xE(-\varepsilon x)},\qquad E(y)=\frac{e^y-1}{y}=\sum_{r\ge0}\frac{y^r}{(r+1)!}.
+\]
+Hence for $n\ge1$,
+\[
+\frac{A_n(B)}{n!}=\sum_{m=1}^{n}[x^{n-m}]E(-\varepsilon x)^m=1+\sum_{m=1}^{n-1}\sum_{r_1+\cdots+r_m=n-m}\frac{(-\varepsilon)^{n-m}}{\prod_i(r_i+1)!}.
+\]
+For $m<n$ put $N=n-m\ge1$. Since $v_\ell((r+1)!)=(r+1-s_\ell(r+1))/(\ell-1)\le r/(\ell-1)$ (as $s_\ell(r+1)\ge1$), every term with $m<n$ has valuation
+\[
+\ge N\delta-\sum_i\frac{r_i}{\ell-1}=N\delta-\frac{N}{\ell-1}\ge N\Big(1-\frac{1}{\ell-1}\Big)\ge\frac N2\ge\frac12,
+\]
+so it is $\ge1$. The $m=n$ term is $1$. Therefore $A_n(B)/n!\equiv1\pmod\ell$ and $v_\ell(A_n(B))=v_\ell(n!)$ for all $n\ge1$. The Eulerian formula for $a_n$ then gives, since $v_\ell(a_0)=v_\ell(C)-\delta$,
+\[
+v_\ell(a_n)-v_\ell(a_0)=n(\gamma-\delta)+[v_\ell(A_n(B))-v_\ell(n!)]=n(\gamma-\delta).
+\]
+So the first slope is exactly $\gamma-\delta$ in all three cases: negative if $\delta>\gamma$ (pole $t_0$ inside the open unit disc), $0$ if $\delta=\gamma$ (pole on the unit circle), positive if $\delta<\gamma$ (pole outside the closed unit disc). ($B=1$ gives a pole at $0$, so there is no Taylor series.)
+\end{proof}
+
+\novelty{ELEMENTARY. Same Eulerian valuation estimate ($v_\ell(A_n(B))=v_\ell(n!)$); no prior source found.}
+
+%======================================================================
+\section{B08-01: lattice Ward identities for the DGR fractional $\Phi^4_3$ measure}\label{sec:B08-01}
+
+This part reproduces report B08-01 of the tier-1 funnel; its source is \path{results/funnel_tier1/B08-01/report.md} (companion
+\path{fractional_open_qft_iii_findings/swarm_smy4re7kw_m1}); the census statements are in
+\path{results/census/B08_items.tsv}, idx~1. Its title is \emph{Lattice Ward identities and
+metric-strain response for the DGR fractional $\Phi^4_3$ measure}.
+
+\paragraph{In this part.}
+These five statements are Ward identities for the lattice approximation of the
+fractional $\Phi^4_3$ measure: the finite-volume strain identity and its trace
+companion (Theorem~1.1, Corollary~1.2), the infinite-lattice tail (Theorem~2.2), the
+first-order strain response with its mass renormalisation (Corollary~4.2), and the
+pure-trace structure of the one-loop translation Ward source (Proposition~4.3).
+
+\paragraph{Conventions.} Let $\varepsilon>0$, $M=L>0$, $N=M/\varepsilon\in\NN$,
+$\Lambda_{\varepsilon,M}=(\varepsilon\ZZ/M\ZZ)^3$, $V=|\Lambda_{\varepsilon,M}|=N^3\varepsilon^3$.
+With momenta $k\in\frac{2\pi}{M}\ZZ^3$ modulo $\frac{2\pi}{\varepsilon}\ZZ^3$, put
+\[
+v_i(k):=\frac{2}{\varepsilon}\sin\frac{\varepsilon k_i}{2},\qquad
+q_\varepsilon(k)^2:=\sum_{i=1}^3v_i(k)^2=\frac{2}{\varepsilon^2}\sum_{i=1}^3(1-\cos\varepsilon k_i).
+\]
+The finite-volume DGR measure is
+\[
+d\mu_{\varepsilon,M}(\phi)=Z_{\varepsilon,M}^{-1}
+\exp\!\Big[-2\varepsilon^3\sum_{x\in\Lambda_{\varepsilon,M}}
+\Big(\frac12\phi_x(L_{\varepsilon,s}\phi)_x
++\frac{m^2-r_{\varepsilon,M}}2\phi_x^2+\frac{\lambda}{4}\phi_x^4\Big)\Big]\,d\phi,
+\]
+with $m^2>0$, $\lambda>0$ and counterterm $r_{\varepsilon,M}\in\RR$. For the metric family
+$h=(h^{ij})$ near $0$, $g^{ij}=\delta^{ij}+h^{ij}$,
+\[
+Q_{\varepsilon,h}(k):=q_\varepsilon(k)^2+\sum_{i=1}^3 h^{ii}v_i(k)^2
++2\sum_{1\le i<j\le3}h^{ij}u_i(k)u_j(k),
+\]
+with $u_i(k)=k_i+O(\varepsilon^2|k|^3)$, and $S_{\varepsilon,h}$ is the action obtained by
+replacing $q_\varepsilon^2\to Q_{\varepsilon,h}(\cdot)^s$ and multiplying by
+$w(h)=(\det(I+h))^{-1/2}$ (for $\lambda=0$ the Gaussian covariance is
+$c_{\varepsilon,h}(k)=1/[2w(h)(Q_{\varepsilon,h}(k)^s+a)]$, $a=m^2-r$). The lattice stress
+kernels are
+\[
+b_{ii}(k):=s\,q_\varepsilon(k)^{2s-2}v_i(k)^2,\qquad
+b_{ij}(k):=s\,q_\varepsilon(k)^{2s-2}u_i(k)u_j(k)\quad(i\ne j),
+\]
+\[
+B_{ij}(z)=\frac{1}{N^3}\sum_k e^{ik\cdot z}b_{ij}(k),\qquad
+Q_{ij}(\phi):=\varepsilon^3\sum_{x,y\in\Lambda_{\varepsilon,M}}
+\phi_xB_{ij}(x-y)\phi_y-\frac{\delta_{ij}}2S_{\varepsilon,M}(\phi).
+\]
+
+\resulthead{Theorem 1.1 (exact finite-volume strain Ward identity)}{\okc}
+For every $N,M,\varepsilon>0$, $m^2,\lambda>0$, $r\in\RR$, every symmetric matrix
+$\eta=(\eta^{ij})$, and every bounded $C^1$ cylinder function $F$ of finitely many lattice
+fields (or any polynomial with sufficient integrability under the finite-volume quartic
+measure),
+\[
+\left.\frac{d}{d\tau}\right|_{\tau=0}
+\mathbb{E}_{\mu_{\varepsilon,M,\tau\eta}}[F]
+=-\sum_{i,j=1}^3\eta^{ij}\,
+\Cov_{\mu_{\varepsilon,M}}\!\big(F,Q_{ij}\big),
+\]
+where $\mu_{\varepsilon,M,\tau\eta}$ is the measure with action at $h=\tau\eta$. In
+particular
+\[
+\left.\frac{d}{d\tau}\right|_{\tau=0}\log Z_{\varepsilon,\tau\eta}
+=-\sum_{i,j}\eta^{ij}\langle Q_{ij}\rangle_{\mu_{\varepsilon,M}}.
+\]
+For the component form with a symmetric variation supported on one pair $i\ne j$, the right
+side is $-2\Cov(F,Q_{ij})$.
+\resultend
+
+\noteq{Correction: the kernel in (1.5) was mis-normalized; with the (0.3)-consistent
+convention it is $B_{ij}(z)=(1/N^3)\sum_k e^{ik\cdot z}b_{ij}(k)$ (equivalently
+$\varepsilon^3/V\sum_k$), as printed above. The literal $1/V$ version fails the \S1
+identities at $\varepsilon\ne1$.}
+
+\begin{proof}
+$S_{\varepsilon,h}$ is a finite-dimensional $C^1$ function of $h$ for each $\phi$, and the Boltzmann weight is integrable with quartic domination uniformly for $h$ in a small neighbourhood of $0$ (finite volume, $\lambda>0$). Differentiating the finite sum/integral $\mathbb E_h[F]=Z_h^{-1}\int F e^{-S_h}d\phi$ gives
+$\partial_{h^{ij}}\mathbb E_h[F]|_0=-\Cov(F,\partial_{h^{ij}}S_h|_0)$.
+With the corrected kernel $B_{ij}(z)=N^{-3}\sum_k e^{ik\cdot z}b_{ij}(k)$, equations (1.1)–(1.3) give, with the double-sum convention of (1.6), $\partial_{h^{ij}}S_{\varepsilon,h}|_0=Q_{ij}$. This is (1.9)–(1.10).
+\end{proof}
+
+\novelty{KNOWN VARIANT. The generic parameter-derivative covariance identity is prior (Maul\'en--Davis--Pons arXiv:2403.09860 Eq.~(1); Can et al.\ arXiv:2007.01523v2 Eq.~(28)); no DGR-specific prior found.}
+
+\resulthead{Corollary 1.2 (exact trace identity)}{\okc}
+Define
+\[
+S^{\mathrm{kin}}_{\varepsilon}:=\varepsilon^3\sum_x\phi_x(L_{\varepsilon,s}\phi)_x,\qquad
+S^{\mathrm{pot}}_{\varepsilon}:=
+2\varepsilon^3\sum_x\Big(\frac{m^2-r_{\varepsilon,M}}2\phi_x^2+\frac{\lambda}{4}\phi_x^4\Big),
+\]
+\[
+S_{\varepsilon,M}=S^{\mathrm{kin}}_{\varepsilon}+S^{\mathrm{pot}}_{\varepsilon}.
+\]
+Then the following operator identity holds pointwise in $\phi$ on every finite torus:
+\[
+\sum_{i=1}^3Q_{ii}(\phi)
+=\Big(s-\frac32\Big)S^{\mathrm{kin}}_{\varepsilon}(\phi)-\frac32 S^{\mathrm{pot}}_{\varepsilon}(\phi).
+\]
+Equivalently, on the free measure $\lambda=0$ (where $S^{\mathrm{pot}}_{\varepsilon}=a\varepsilon^3\sum_x\phi_x^2$),
+\[
+\sum_{i=1}^3Q^{\mathrm{free}}_{ii}
+=\Big(s-\frac32\Big)S^{\mathrm{kin}}_{\varepsilon}
+-\frac{3a}{2}\varepsilon^3\sum_x\phi_x^2
+=s\,S^{\mathrm{kin}}_{\varepsilon}-\frac32 S_{\varepsilon,M}.
+\]
+\resultend
+
+\noteq{Correction: inherits the kernel normalization of Theorem 1.1.}
+
+\begin{proof}
+From (1.1), for $h^{ii}$ only, $Q_{\varepsilon,h}=q_\varepsilon^2+\sum_i h^{ii}v_i^2+\cdots$, hence
+\[
+\sum_{i=1}^3b_{ii}(k)=s\,q_\varepsilon(k)^{2s-2}\sum_i v_i(k)^2=s\,q_\varepsilon(k)^{2s}=s\,\lambda_\varepsilon(k).
+\]
+Therefore, with the corrected kernel, $\sum_i\varepsilon^3\sum_{x,y}\phi_xB_{ii}(x-y)\phi_y=sS^{\mathrm{kin}}_\varepsilon$. The volume term in (1.7) contributes $-\frac32S_{\varepsilon,M}$. Insert $S_{\varepsilon,M}=S^{\mathrm{kin}}_\varepsilon+S^{\mathrm{pot}}_\varepsilon$.
+\end{proof}
+
+\novelty{ELEMENTARY. Two-line symbol identity $\sum_i b_{ii}=s\,q_\varepsilon^{2s}$ plus the volume term.}
+
+\resulthead{Theorem 2.2 (exact infinite-lattice tail)}{\ok}
+Set $\varepsilon=1$ and let $B_{ij}(z)=\frac{1}{(2\pi)^3}\int_{[-\pi,\pi]^3}e^{ik\cdot z}b_{ij}(k)\,dk$
+be the infinite-lattice kernel. Let
+\[
+K_{3,s}:=\frac{4^s s\,\Gamma(\frac32+s)}{\pi^{3/2}\Gamma(1-s)}>0.
+\]
+Then, as $|z|\to\infty$,
+\[
+B_{ij}(z)=
+-\frac{K_{3,s}}2\,|z|^{-5-2s}
+\Big[(2s+3)z_iz_j-\delta_{ij}|z|^2\Big]
++O\big(|z|^{-5-2s}\big),
+\]
+where the error is relatively $O(|z|^{-2})$ (next homogeneity $2s+2$). In particular
+\[
+\sum_{i=1}^3B_{ii}(z)=s\,L_{1,s}(z)=-sK_{3,s}|z|^{-3-2s}+O(|z|^{-5-2s}),
+\]
+so the leap kernel $H^{\mathrm{sp}}_1(z)=-L_{1,s}(z)\sim K_{3,s}|z|^{-3-2s}$ recovers the
+spectral tail with constant $c_{3,s}=K_{3,s}$.
+\resultend
+
+\begin{proof}
+The Fourier symbol $b_{ij}(k)$ is smooth on $[-\pi,\pi]^3\setminus\{0\}$ and near $k=0$ equals $s|k|^{2s-2}k_ik_j+O(|k|^{2s+2})$ (the next term is homogeneous of degree $2s+2$). Split $b_{ij}=\chi(k)b^{\mathrm{hom}}_{ij}+\rho$, where $\chi$ is smooth, equals $1$ near $0$, and is supported near $0$, and $b^{\mathrm{hom}}_{ij}=s|k|^{2s-2}k_ik_j$. Away from $0$, $b_{ij}$ is smooth, so the compactly supported part has a rapidly decaying Fourier transform; near $0$ the remainder $\rho$ has leading homogeneous behaviour of degree $2s+2$ (not $C^\infty$ at $0$), whose inverse Fourier transform is $O(|z|^{-3-(2s+2)})=O(|z|^{-5-2s})$ by homogeneous-distribution scaling. By Poisson summation the leading Fourier coefficient of $\chi b^{\mathrm{hom}}$ is the Fourier transform of $b^{\mathrm{hom}}$ at $z$ (cutoff differences are rapidly decaying).
+
+In $\mathbb R^3$, with $A:=\frac{c_3(-2s)}{(2\pi)^3}$ and $c_3(\alpha)=\pi^{3/2}2^{3-\alpha}\Gamma(\frac{3-\alpha}2)/\Gamma(\frac\alpha2)$, one computes using the Riesz transform $\mathcal F^{-1}(|k|^{2s})=-K_{3,s}|z|^{-3-2s}$ that
+\[
+\mathcal F^{-1}\!\big(k_i k_j|k|^{2s-2}\big)(z)=\frac{A}{2s}\,|z|^{-5-2s}\big[(2s+3)z_i z_j-\delta_{ij}|z|^2\big].
+\]
+(Indeed, in $x$-space $|k|^2\leftrightarrow-\Delta$, $\partial_{k_i}\leftrightarrow -ix_i$, and the identity is the direct differentiation formula $\Delta(x_ix_j r^\gamma)=g(g+5)x_ix_j r^{\gamma-2}+2\delta_{ij}r^\gamma$ for $\gamma=-3-2s$.) Multiplying by $s$ and using $A=-K_{3,s}$ gives (2.3). The trace formula (2.4) follows by contraction: $\sum_i[(2s+3)z_i^2-|z|^2]=2s|z|^2$, so the tail is $-\frac{K}{2}\cdot2s|z|^{-3-2s}=-sK|z|^{-3-2s}$.
+\end{proof}
+
+\novelty{KNOWN VARIANT. The scalar trace is explicitly prior (Hake--Keller--Pogorzelski arXiv:2601.00902 Theorem A.1, $d=3,\sigma=s$; archived \texttt{smy4pcj4c/m1} Lemma 3.1); the tensor part is the twice-differentiated classical Riesz kernel.}
+
+\resulthead{Corollary 4.2 (first-order strain response = free, after mass renormalization)}{\okc}
+Under the renormalized family of Theorem 4.1 (with the $h$-dependent counterterm
+$r_h=3\lambda C_{\varepsilon,h}(0)$), for every symmetric variation $\eta$,
+\[
+\left.\frac{d}{d\tau}\right|_0\langle\phi(x)\phi(y)\rangle^{\mathrm{ren}}_{\tau\eta}
+=-2\sum_{i,j}\eta^{ij}(C_{\varepsilon,m}B_{ij}C_{\varepsilon,m})(x-y)
++\frac{\operatorname{tr}\eta}{2}C_{\varepsilon,m}(x-y)+O(\lambda^2).
+\]
+In particular, for an off-diagonal variation ($i\ne j$) the trace term is absent and the
+response is
+\[
+-4\eta^{ij}(C_{\varepsilon,m}B_{ij}C_{\varepsilon,m})(x-y)+O(\lambda^2)
+\]
+(if the two symmetric entries are both $\eta^{ij}$). Its Fourier kernel contains the factor
+$c_{\varepsilon,m}(k)^2b_{ij}(k)$ with $b_{ij}(k)$ the non-polynomial lattice symbol of
+Lemma 2.1(4). Hence no finite-range/finite-differential-order local lattice tensor can
+reproduce it, and in the continuum limit it converges to the nonlocal kernel of Theorem 3.1
+with $m$ the renormalized mass:
+\[
+\left.\frac{d}{d\tau}\right|_0\langle\phi(x)\phi(y)\rangle^{\mathrm{ren}}_{\tau\eta}
+\longrightarrow
+-2s\sum_{ij}\eta^{ij}\int\frac{d^3p}{(2\pi)^3}e^{ip(x-y)}
+c_m(p)^2\,|p|^{2s-2}p_ip_j+\cdots+O(\lambda^2),
+\]
+with $c_m(p)=\frac{1}{2(|p|^{2s}+m^2)}$ and the trace term as in (3.1). Thus the
+$O(\lambda)$ renormalized stress response is still nonlocal and non-polynomial for every
+$0<s<1$.
+\resultend
+
+\noteq{Correction: the $h$-dependent counterterm $r_h=3\lambda C_{\varepsilon,h}(0)$ is
+needed for the stated renormalized family; the finite-range wording is vacuous on a finite
+torus (the continuum nonlocal statement is the content).}
+
+\begin{proof}
+By Theorem 4.1, with the $h$-dependent counterterm $r_h=3\lambda C_{\varepsilon,h}(0)$ the renormalized covariance equals the free covariance at metric $g$ to order $\lambda$ for every $g$, so its metric derivative equals the free derivative to order $\lambda$. The rest is (3.4) and Theorem 3.1.
+\end{proof}
+
+\novelty{ELEMENTARY. Combines the internal one-loop covariance (\texttt{smy4920nh/m6} Prop.~4.6; same-swarm m8) with the metric derivative; $h$-dependent counterterm $r_h=3\lambda C_{\varepsilon,h}(0)$.}
+
+\resulthead{Proposition 4.3 (the one-loop translation-Ward source is pure trace)}{\ok}
+In the continuum momentum-space convention of \texttt{smy4pcj4c/m6} (a symmetric bilinear
+vertex $V_{ij}(p,q)$ with total momentum $k=p+q$ and $(p+q)^iV_{ij}=A_j$), the propagator
+is normalized as $G_0(p)=1/K(p)$; the DGR covariance is $C(p)=G_0(p)/2$. Then
+\[
+G_\lambda(p)=G_0(p)-\frac32\,\lambda G_0(0)\,G_0(p)^2+O(\lambda^2),
+\qquad G_0(0)=2C(0);
+\]
+write $G(p)=G_0(p)+\lambda G_1(p)+O(\lambda^2)$ with $G_1(p)=-\alpha G_0(p)^2$ and
+\[
+\alpha:=\frac32 G_0(0)=3C(0).
+\]
+Then the linearized canonical Ward equation
+\[
+(p+q)^iV^{(1)}_{ij}(p,q)\,G_0(p)G_0(q)
+=p_jG_1(p)+q_jG_1(q)-A^{(0)}_j\big(G_1(p)G_0(q)+G_0(p)G_1(q)\big),
+\]
+with $A^{(0)}_j=(p_jG_0(p)+q_jG_0(q))/(G_0(p)G_0(q))$, reduces to
+\[
+A^{(1)}_j:=(p+q)^iV^{(1)}_{ij}(p,q)=\alpha(p_j+q_j).
+\]
+A particular polynomial solution is $V^{(1)}_{ij}=\alpha\delta_{ij}$, a momentum-independent
+pure trace (local mass/$\phi^2$ sector) operator; the mass counterterm of Theorem 4.1
+removes it. No traceless local operator is selected by the one-loop Ward source.
+\resultend
+
+\begin{proof}
+Substituting $G_1(p)=-\alpha G_0(p)^2$, $G_1(q)=-\alpha G_0(q)^2$ and $A^{(0)}_j=(p_jG_0(p)+q_jG_0(q))/(G_0(p)G_0(q))$ into the right-hand side of the linearized Ward equation gives
+\[
+-\alpha p_jG_0(p)^2-\alpha q_jG_0(q)^2+\alpha(p_jG_0(p)+q_jG_0(q))(G_0(p)+G_0(q))=\alpha(p_j+q_j)G_0(p)G_0(q).
+\]
+Dividing by $G_0(p)G_0(q)$ yields $(p+q)^iV^{(1)}_{ij}(p,q)=\alpha(p_j+q_j)$. Hence $V^{(1)}_{ij}=\alpha\delta_{ij}$ is a polynomial solution, a momentum-independent pure trace (local mass/$\phi^2$ sector) operator; the mass counterterm of Theorem 4.1 removes it. No traceless local operator is selected by the one-loop Ward source.
+\end{proof}
+
+\novelty{ELEMENTARY. Three-line substitution in the linearised Ward equation; internal Ward identity (archived B09-06 Theorem 2.1).}
+
+%======================================================================
+\section{B03-31: fractional Laplacian on the circle}\label{sec:B03-31}
+
+This part reproduces report B03-31 of the tier-1 funnel; its source is \path{results/funnel_tier1/B03-31/report.md} (companion
+\path{fractional_qseries_modular_findings/swarm_smy4v4gqj_m7}); the census statements are in
+\path{results/census/B03_items.tsv}, idx~31. Its title is \emph{Fractional Laplacian on the
+circle, Jacobi theta kernels, and fractional Lambert series}.
+
+\paragraph{In this part.}
+The three statements are exact identities for the circle fractional Laplacian and the
+Jacobi theta kernel: the fractional Lambert expansion of $L_s\log\vartheta$ with
+divisor-sum coefficients (Theorem~5.1), the Mellin transform of the same series with
+rational twists and its cusp asymptotics (Theorem~6.1), and the no-go theorem for a
+scalar $S$-modular weight (Theorem~7.1).
+
+\paragraph{Conventions.} Let $\TT=\RR/\ZZ$; write $f(x)=\sum_{n\in\ZZ}\hat f(n)e^{2\pi inx}$,
+$\hat f(n)=\int_0^1f(x)e^{-2\pi inx}\,dx$. The spectral fractional Laplacian is
+\[
+L_s:=(-\Delta_{\TT})^{s/2},\qquad \widehat{L_sf}(n)=(2\pi|n|)^s\hat f(n);
+\]
+the zero mode is annihilated for every $s>0$. The theta kernel is
+$\vartheta(x,t):=\sum_{n\in\ZZ}e^{-\pi t(x+n)^2}$, $t>0$.
+
+\resulthead{Theorem 5.1 (fractional Lambert expansion)}{\ok}
+Let $t>0$, $x\in\RR$, and set $Q:=e^{-\pi/t}\in(0,1)$. Then
+\[
+\vartheta(x,t)=t^{-1/2}\Theta(x,Q),
+\]
+and for every $s>0$,
+\[
+\log\Theta(x,Q)
+=\log(Q^2;Q^2)_\infty
++2\sum_{k=1}^{\infty}\frac{(-1)^{k-1}}{k}\frac{Q^k}{1-Q^{2k}}\cos(2\pi kx).
+\]
+Since $L_s$ annihilates constants, $L_s\log\vartheta(x,t)=L_s\log\Theta(x,Q)$. Therefore
+\[
+L_s\log\vartheta(x,t)
+=2(2\pi)^s\sum_{k=1}^{\infty}
+(-1)^{k-1}k^{s-1}\frac{Q^k}{1-Q^{2k}}\cos(2\pi kx).
+\]
+At $x=0$ this is a fractional Lambert series with exact divisor-sum coefficients:
+\[
+L_s\log\vartheta(0,t)
+=2(2\pi)^s\sum_{n=1}^{\infty}
+\left(\sum_{\substack{k\mid n\\ n/k\ \mathrm{odd}}}
+(-1)^{k-1}k^{s-1}\right)Q^n.
+\]
+At $s=1$ it simplifies further to
+\[
+L_1\log\vartheta(0,t)
+=4\pi\sum_{j=0}^{\infty}\frac{Q^{2j+1}}{1+Q^{2j+1}}.
+\]
+For $s=2$, the expansion equals the local expression $-\partial_x^2\log\vartheta(x,t)$.
+\resultend
+
+\begin{proof}
+The equality $\vartheta(x,t)=t^{-1/2}\Theta(x,Q)$ is Poisson summation in the form (2.1). Taking the real logarithm of the triple product,
+\[
+\log\Theta(x,Q)=\log(Q^2;Q^2)_\infty+\sum_{n\ge1}\log(1+Q^{2n-1}e^{2\pi ix})+\sum_{n\ge1}\log(1+Q^{2n-1}e^{-2\pi ix}).
+\]
+Using $\log(1+z)=\sum_{k\ge1}(-1)^{k-1}z^k/k$, summing the geometric series in $n$, and pairing the two conjugates gives the logarithmic expansion. Multiplication by $(2\pi k)^s$ gives the expansion of $L_s\log\vartheta(x,t)$. The coefficient identity at $x=0$ follows by expanding $(1-Q^{2k})^{-1}=\sum_{j\ge0}Q^{2kj}$. At $s=1$, summing over $k$ first in $\sum_{k\ge1}(-1)^{k-1}Q^{k(2j+1)}$ gives $\sum_{j\ge0}Q^{2j+1}/(1+Q^{2j+1})$.
+\end{proof}
+
+\novelty{ELEMENTARY. Termwise from the Jacobi triple product (DLMF 20.5.3) and the Fourier-multiplier definition of $L_s$ (Roncal--Stinga Eq.~(1.1)); no verbatim prior found.}
+
+\resulthead{Theorem 6.1 (Mellin transform, rational twists, and cusp asymptotics)}{\okc}
+Let $s>0$, $a\in\RR$. For $\operatorname{Re}z>(s+1)/2$,
+\[
+\int_0^\infty u^{z-1}F_{s,0}(u)\,du
+=2\Gamma(z)\pi^{-z}\zeta(2z-s).
+\]
+For $u\to0^+$, for every integer $K\ge0$,
+\[
+F_{s,0}(u)
+=\pi^{-(s+1)/2}\Gamma\!\left(\frac{s+1}{2}\right)u^{-(s+1)/2}
++2\sum_{k=0}^{K}\frac{(-1)^k\pi^k}{k!}\zeta(-s-2k)u^k
++O_{s,K}(u^{K+1}).
+\]
+Equivalently, as $t\to\infty$,
+\[
+\begin{aligned}
+L_s\vartheta(0,t)
+=(2\pi)^s\Big[&\pi^{-(s+1)/2}\Gamma\!\left(\frac{s+1}{2}\right)t^{s/2}\\
+&+2\sum_{k=0}^{K}\frac{(-1)^k\pi^k}{k!}\zeta(-s-2k)t^{-k-1/2}\Big]
++O(t^{-K-3/2}).
+\end{aligned}
+\]
+If $s=2j$ is a positive even integer, all $\zeta(-2j-2k)=0$, so these reduce to their first
+term plus an error smaller than every power; indeed the exact remainder is exponentially
+small.
+
+For a rational $a=r/N$ with $1\le r\le N-1$, let
+\[
+C_{r/N}(w):=\sum_{m=1}^{\infty}\frac{\cos(2\pi m r/N)}{m^w}.
+\]
+It extends to an entire function of $w$, and
+\[
+C_{r/N}(w)
+=\frac{N^{-w}}2\sum_{j=1}^{N}
+\left(e^{2\pi i rj/N}+e^{-2\pi i rj/N}\right)
+\zeta\!\left(w,\frac jN\right).
+\]
+For such $a=r/N$, for every $K\ge0$,
+\[
+F_{s,r/N}(u)
+=2\sum_{k=0}^{K}\frac{(-1)^k\pi^k}{k!}
+C_{r/N}(-s-2k)u^k+O_{s,K,r}(u^{K+1}),
+\]
+and hence, with $u=1/t$,
+\[
+L_s\vartheta(r/N,t)
+=2(2\pi)^s\sum_{k=0}^{K}\frac{(-1)^k\pi^k}{k!}
+C_{r/N}(-s-2k)t^{-k-1/2}
++O(t^{-K-3/2}).
+\]
+In particular, for $r/N=1/2$ one has
+\[
+C_{1/2}(w)=(2^{1-w}-1)\zeta(w),
+\]
+so for $s\notin2\ZZ_{>0}$ the leading term as $t\to\infty$ is
+\[
+L_s\vartheta(1/2,t)
+\sim 2(2\pi)^s(2^{1+s}-1)\zeta(-s)t^{-1/2};
+\]
+for $s=2j$ ($j\ge1$) this coefficient vanishes and $L_s\vartheta(1/2,t)$ is exponentially
+small. More generally, the $t^{-1/2}$ coefficient of a rational twist $r/N$ is
+$2(2\pi)^sC_{r/N}(-s)$, and the leading term is $t^{-1/2}$ only when $C_{r/N}(-s)\ne0$.
+Finally, as $t\to0^+$ (equivalently $u\to\infty$),
+\[
+F_{s,a}(u)=2e^{-\pi u}\cos(2\pi a)+O_{s,a}(e^{-4\pi u}),
+\qquad
+L_s\vartheta(x,t)=O\!\left(t^{-1/2}e^{-\pi/t}\right).
+\]
+\resultend
+
+\noteq{Correction: the submitted eq.~(6.11) asserted
+$L_s\vartheta(1/2,t)\sim2(2\pi)^s(2^{1+s}-1)\zeta(-s)t^{-1/2}$ for all $s>0$. For every
+positive even integer $s=2j$ the coefficient $\zeta(-2j)=0$ while the left side is nonzero
+and exponentially small (witness $s=2$, $t=10$: $-0.717499356656\ldots$ versus $0$).
+Likewise the line-551 claim that the leading term is $t^{-1/2}$ with coefficient
+$C_{r/N}(-s)$ fails when $C_{r/N}(-s)=0$; for every rational $r/N$, $C_{r/N}(-2j)=0$
+(witness $r/N=1/4$, $s=2$, $t=10$: $-25.8146817\ldots$). The cutoff index is written $K$
+here to avoid the clash with the denominator $N$.}
+
+\begin{proof}
+Integrating termwise in the half-plane $\operatorname{Re}z>(s+1)/2$ gives
+\[
+\int_0^\infty u^{z-1}F_{s,0}(u)\,du=2\Gamma(z)\pi^{-z}\sum_{m=1}^{\infty}m^{s-2z}=2\Gamma(z)\pi^{-z}\zeta(2z-s).
+\]
+Mellin inversion is
+\[
+F_{s,0}(u)=\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}2\pi^{-z}\Gamma(z)\zeta(2z-s)u^{-z}\,dz,\qquad c>(s+1)/2.
+\]
+The integrand has a simple pole at $z_0=(s+1)/2$ with residue $\pi^{-z_0}\Gamma(z_0)$, and simple poles of $\Gamma$ at $z=-k$ with residues $(-1)^k/k!$; shifting the contour to the left and using standard Stirling/zeta bounds yields (6.4) and (6.5). For $a=r/N\ne0$, the same computation gives the Mellin integrand $2\pi^{-z}\Gamma(z)C_{r/N}(2z-s)$. The Hurwitz formula (6.7) shows that the pole at $w=1$ cancels because $\sum_{j=1}^{N}e^{2\pi i rj/N}=0$; hence $C_{r/N}$ is entire, and shifting the contour across the poles of $\Gamma$ alone gives (6.8). The $u\to\infty$ statement follows from the nearest nonzero Gaussian terms $m=\pm1$.
+
+If $s=2j$ is a positive even integer, all $\zeta(-2j-2k)=0$ (and likewise $C_{r/N}(-2j-2k)=0$ for rational twists), so the series reduce to their first term plus an error smaller than every power; the exact remainder is exponentially small. In particular (6.11), $\zeta(-s)\ne0$ holds precisely when $s\notin2\mathbb Z_{>0}$, which is the condition for the stated leading term; for a general twist, the $t^{-1/2}$ term is present only when $C_{r/N}(-s)\ne0$.
+\end{proof}
+
+\novelty{ELEMENTARY. Standard Mellin inversion and Hurwitz formulas (De N\'apoli--Stinga \S2--3; DLMF 25.11); a later companion volume (II m2 Theorem 1.5) generalises it.}
+
+\resulthead{Theorem 7.1 (no scalar $S$-modular weight)}{\ok}
+For every $s>0$, there do \textbf{not} exist $C\in\CC\setminus\{0\}$ and $k\in\CC$ such that
+\[
+\mathcal F_s(-1/\tau)=C(-i\tau)^k\mathcal F_s(\tau)
+\qquad\text{for all }\tau\in\HH,
+\]
+where
+\[
+\mathcal F_s(\tau):=\sum_{m\ne0}|m|^s e^{\pi i\tau m^2}
+=2\sum_{m=1}^{\infty}m^s q^{m^2},\qquad q=e^{\pi i\tau}.
+\]
+In particular, $\mathcal F_s$ is not a holomorphic scalar modular form (of any complex
+weight, with any one-dimensional multiplier) under a group containing the inversion
+$\tau\mapsto-1/\tau$, for any $s>0$.
+\resultend
+
+\begin{proof}
+Suppose $\mathcal F_s(-1/\tau)=C(-i\tau)^k\mathcal F_s(\tau)$ for all $\tau\in\mathbb H$. Put $\tau=it$ with $t>0$, and let $t\to0^+$. On the one hand, $\tau'=i/t$ has imaginary part $1/t\to+\infty$, so by the $q$-expansion (with $q=e^{-\pi/t}$),
+\[
+\mathcal F_s(i/t)=2e^{-\pi/t}+O(e^{-4\pi/t}).
+\]
+On the other hand, (6.4) with $u=t$ gives
+\[
+\mathcal F_s(it)=A_s\,t^{-(s+1)/2}+O(1),\qquad A_s:=\pi^{-(s+1)/2}\Gamma\!\left(\frac{s+1}{2}\right)>0.
+\]
+The assumed relation at $\tau=it$ reads
+\[
+\mathcal F_s(i/t)=C\,t^k\mathcal F_s(it)=C A_s\,t^{k-(s+1)/2}(1+o(1)).
+\]
+The left side decays exponentially like $e^{-\pi/t}$, whereas the right side is a nonzero complex multiple of a power of $t$; these cannot agree as $t\to0^+$. Contradiction.
+\end{proof}
+
+\novelty{ELEMENTARY. Two-line cusp comparison (exponential vs power); Kaneko--Zagier quasimodular context.}
+
+%======================================================================
+\section{B08-15: extended-source magnification for the fractional point lens}\label{sec:B08-15}
+
+This part reproduces report B08-15 of the tier-1 funnel; its source is \path{results/funnel_tier1/B08-15/report.md} (companion
+\path{fractional_general_relativity_findings_v/swarm_smy57rzgn_m7}); the census statements are in
+\path{results/census/B08_items.tsv}, idx~15. Its title is \emph{Extended-source magnification of
+the $d$-dimensional fractional point lens: exact transport identity, exact ball formula,
+and the sharp order threshold $s=1$}. Archived input (not claimed new): the
+$d$-dimensional fractional point lens [iii/m5]
+(\path{fractional_general_relativity_findings_iii/swarm_smy55p1ko_m5}).
+
+\paragraph{In this part.}
+The nine statements give the theory of the extended-source magnification for a
+fractional point lens in $d$ dimensions: the transport identity (Theorem~2.1), the
+exact ball formula (Theorem~3.1) with its annular variant (Corollary~3.2), the small-
+and large-$R$ expansions (Theorems~4.1, 4.3), the explicit demagnification radius
+(Corollary~4.4), strict decay at $p=d$ (Proposition~5.2), the global magnification for
+$s\ge1$ (Theorem~5.3) and the demagnification minimum for $0<s<1$ (Corollary~5.4).
+
+\paragraph{Conventions.}
+Let $d\ge2$ and $0<s<d$ (or the endpoint $s=d$ with $p=1$, $q=2$), and put
+$p:=d+1-s$, $q:=p+1=d+2-s$. After scaling by the Einstein radius, the reduced lens map is
+$F(\theta)=\theta(1-|\theta|^{-q})$. A source at distance $u>0$ has two images
+$\theta_+=y(u)e$, $y(u)>1$ solving $y-y^{-p}=u$, and $\theta_-=-x(u)e$, $x(u)\in(0,1)$
+solving $x^{-p}-x=u$, with unsigned magnifications
+\[
+\mu_+(y)=\frac{1}{(1+p\,y^{-q})(1-y^{-q})^{d-1}},\qquad
+|\mu_-(x)|=\frac{1}{(1+p\,x^{-q})(x^{-q}-1)^{d-1}},
+\]
+and $\mu_{\mathrm{tot}}=\mu_++|\mu_-|$ (archived [iii/m5], Propositions 4--5). For a
+radial surface-brightness profile $I$ the flux magnification is
+\[
+\mathcal M[I]=\frac{\int_0^\infty I(u)\,\mu_{\mathrm{tot}}(u)\,u^{d-1}\,du}
+{\int_0^\infty I(u)\,u^{d-1}\,du}.
+\]
+For $R>0$, let $Y(R)>1$ and $X(R)\in(0,1)$ be the unique roots of $Y-Y^{-p}=R$ and
+$X^{-p}-X=R$, and let $y(t)$ be the inverse function of $t=y-y^{-p}$, so $Y(R)=y(R)$,
+$X(R)=y(-R)$. Set $\mathcal M_{d,s}(R):=\mathcal M[\mathbf 1_{[0,R]}]$.
+
+\resulthead{Theorem 2.1 (transport identity)}{\ok}
+For every $d\ge2$, $0<s<d$ (or the endpoint $s=d$ with $p=1$, $q=2$) and every nonnegative
+radial profile $I$ for which the integrals converge,
+\[
+\int_0^\infty I(u)\,\mu_{\mathrm{tot}}(u)\,u^{d-1}\,du
+=\int_1^\infty I\!\left(y-y^{-p}\right)y^{d-1}\,dy
++\int_0^1 I\!\left(x^{-p}-x\right)x^{d-1}\,dx.
+\]
+\resultend
+\begin{proof}
+Split $\mu_{\mathrm{tot}}=\mu_++|\mu_-|$. On the positive-parity branch substitute
+$u=y-y^{-p}$ for $y\in(1,\infty)$: then $du/dy=1+p\,y^{-p-1}=1+p\,y^{-q}$ and $u=y(1-y^{-q})$, so
+\[
+\mu_+(y)\,u^{d-1}\,\frac{du}{dy}
+=\frac{1}{(1+p\,y^{-q})(1-y^{-q})^{d-1}}\,y^{d-1}(1-y^{-q})^{d-1}\,(1+p\,y^{-q})=y^{d-1}.
+\]
+On the negative-parity branch substitute $u=x^{-p}-x$ for $x\in(0,1)$; as $x$ decreases from
+$1$ to $0$, $u$ increases from $0$ to $\infty$, $|du/dx|=1+p\,x^{-q}$ and $u=x(x^{-q}-1)$, so
+\[
+|\mu_-(x)|\,u^{d-1}\,\left|\frac{du}{dx}\right|
+=\frac{1}{(1+p\,x^{-q})(x^{-q}-1)^{d-1}}\,x^{d-1}(x^{-q}-1)^{d-1}\,(1+p\,x^{-q})=x^{d-1}.
+\]
+Adding the two contributions (orientation reversal on the second) gives the identity;
+for nonnegative integrands the change of variables is justified by monotone convergence.
+\end{proof}
+\novelty{KNOWN VARIANT. $d=2,s=2$ is the classical extended-source area formula (Witt--Mao ApJ 430 (1994) 505; Gould ApJ 421 (1994) L71; Mao--Witt 1998; Narayan--Bartelmann Eq.~(25)); the general $(d,s)$ identity follows from archived [iii/m5] Props.~4--5.}
+
+\resulthead{Theorem 3.1 (exact centered-ball magnification)}{\ok}
+For every $d\ge2$, every admissible $0<s<d$ (and the endpoint $s=d$ with $p=1$) and every
+$R>0$,
+\[
+\mathcal M_{d,s}(R):=\mathcal M[\mathbf 1_{[0,R]}]=\frac{Y(R)^d-X(R)^d}{R^d}.
+\]
+\resultend
+\begin{proof}
+Apply Theorem 2.1 with $I=\mathbf 1_{[0,R]}$. On the positive branch
+$0<y-y^{-p}<R$ holds exactly for $1<y<Y(R)$; on the negative branch
+$0<x^{-p}-x<R$ holds exactly for $X(R)<x<1$. Hence
+\[
+\int_0^\infty I(u)\mu_{\mathrm{tot}}(u)u^{d-1}du
+=\int_1^{Y(R)}y^{d-1}\,dy+\int_{X(R)}^1x^{d-1}\,dx
+=\frac{Y(R)^d-X(R)^d}{d}.
+\]
+The unlensed flux denominator is $\int_0^Ru^{d-1}du=R^d/d$. Dividing yields the formula.
+\end{proof}
+\novelty{KNOWN VARIANT. $d=2,s=2$ is Witt--Mao Eq.~(14), $\sqrt{1+4/R^2}$ (also Gould Eq.~(2.4); Lee et al.\ arXiv:0901.1316); the general $(d,s)$ formula follows by integrating Theorem 2.1 and was not found verbatim.}
+
+\resulthead{Corollary 3.2 (annular sources)}{\ok}
+For $0\le R_1<R_2$, with $Y_i=Y(R_i)$, $X_i=X(R_i)$ (and $Y(0)=X(0)=1$),
+\[
+\mathcal M_{d,s}[\mathbf 1_{(R_1,R_2)}]
+=\frac{Y_2^d-Y_1^d+X_1^d-X_2^d}{R_2^d-R_1^d};
+\]
+the centered-ball formula is the case $R_1=0$.
+\resultend
+\begin{proof}
+The same substitution as in Theorem 3.1 replaces the source annulus by $y\in(Y_1,Y_2)$ and
+$x\in(X_2,X_1)$.
+\end{proof}
+\novelty{ELEMENTARY. Difference of two centred balls; $d=2,s=2$ shell formula Mao--Witt Eqs.~(17),(19).}
+
+\resulthead{Theorem 4.1 (small-$R$ expansion)}{\ok}
+Fix $d\ge2$, $0<s<d$ (or $s=d$), put $p=d+1-s$. As $R\downarrow0$,
+\[
+\mathcal M_{d,s}(R)
+=\frac{2d}{p+1}\,R^{-(d-1)}
+\left[1+\frac{(d+p-2)(d+2p-1)}{6(p+1)^2}\,R^2+O(R^4)\right].
+\]
+In particular $\mathcal M_{d,s}(R)\to+\infty$ with leading coefficient $2d/(p+1)$.
+\resultend
+\begin{proof}
+Since $f(y)=y-y^{-p}$ is analytic near $y=1$ with $f'(1)=1+p>0$, its inverse $y(t)$ is
+analytic near $t=0$. Write $y(t)=1+a_1t+a_2t^2+a_3t^3+O(t^4)$. Expanding $y-y^{-p}=t$ gives
+\[
+(1+p)a_1=1,\qquad a_2=\frac p2a_1^2,\qquad a_3=\frac{p(p-1)}3a_1^3,
+\]
+i.e.\ $a_1=\frac1{p+1}$, $a_2=\frac{p}{2(p+1)^2}$, $a_3=\frac{p(p-1)}{3(p+1)^3}$. Since
+$Y(R)^d-X(R)^d=y(R)^d-y(-R)^d$ is odd in $R$,
+\[
+y(R)^d-y(-R)^d=AR+BR^3+O(R^5),
+\]
+with $A=2da_1=\frac{2d}{p+1}$ and, by the binomial expansion,
+\[
+B=2da_3+2d(d-1)a_1a_2+\frac{d(d-1)(d-2)}3a_1^3
+=\frac{d\,(d+p-2)(d+2p-1)}{3(p+1)^3}.
+\]
+Dividing by $R^d$ yields the expansion.
+\end{proof}
+\novelty{ELEMENTARY. Inverse-function Taylor expansion at $y=1$; $d=2,s=2$ expansion of $\sqrt{1+4/R^2}$.}
+
+\resulthead{Theorem 4.3 (large-$R$ master expansion)}{\ok}
+Fix $d\ge2$ and $0<s<d$ (or $s=d$), with $p=d+1-s$. As $R\to\infty$,
+\[
+\mathcal M_{d,s}(R)
+=1+dR^{-(p+1)}-R^{-d(1+1/p)}
++O(R^{-2p-2})+O(R^{-d(1+1/p)-1}).
+\]
+Consequently
+\[
+\mathcal M_{d,s}(R)=
+\begin{cases}
+1-R^{-d(1+1/p)}+o\!\left(R^{-d(1+1/p)}\right), & 0<s<1\ \ (p>d),\\
+1+(d-1)R^{-(d+1)}+o\!\left(R^{-(d+1)}\right), & s=1\ \ (p=d),\\
+1+dR^{-(p+1)}+o\!\left(R^{-(p+1)}\right), & 1<s\le d,
+\end{cases}
+\]
+where the last line uses $p=1$ at the endpoint $s=d$.
+\resultend
+\begin{proof}
+First, for every $R>0$,
+\[
+R<Y(R)<R+R^{-p},\qquad (R+1)^{-1/p}<X(R)<R^{-1/p}.
+\]
+Indeed $Y=R+Y^{-p}>R$ gives $Y^{-p}<R^{-p}$, hence $Y<R+R^{-p}$; and $X^{-p}=R+X>R$
+gives $X<R^{-1/p}$, while $X<1$ gives $X^{-p}=R+X<R+1$, hence $X>(R+1)^{-1/p}$.
+Therefore $Y/R\in(1,1+R^{-p-1})$, so $Y^{-p}=R^{-p}(1+O(R^{-p-1}))$ and
+\[
+Y^d=R^d\left(1+\frac{Y-R}{R}\right)^d
+=R^d\left[1+dR^{-p-1}+O(R^{-2p-2})\right]
+=R^d+dR^{d-1-p}+O(R^{d-2p-2}).
+\]
+Also $X=(R+X)^{-1/p}=R^{-1/p}(1+X/R)^{-1/p}=R^{-1/p}(1+O(R^{-1}))$, so
+$X^d=R^{-d/p}(1+O(R^{-1}))$. Dividing $Y^d-X^d$ by $R^d$ gives the master expansion. For
+the three cases compare the exponents $E_+:=p+1$ and $E_-:=d(1+1/p)$:
+\[
+E_+-E_-=\frac{(p+1)(p-d)}p .
+\]
+If $p>d$ then $E_+>E_-$ and $-R^{-E_-}$ dominates; if $p=d$ then $E_+=E_-=d+1$ and the
+coefficients $d$ and $-1$ add to $d-1>0$; if $p<d$ then $E_+<E_-$ and $dR^{-E_+}$
+dominates.
+\end{proof}
+\novelty{ELEMENTARY. Elementary root bounds; no prior general $(d,s)$ found.}
+
+\resulthead{Corollary 4.4 (explicit demagnification radius for $0<s<1$)}{\okc}
+Assume $0<s<1$, so $p=d+1-s>d$, and define
+\[
+R_0:=\max\left\{1,\left(d\,2^{d-1+d/p}\right)^{\frac{p}{(p+1)(p-d)}}\right\}.
+\]
+Then $\mathcal M_{d,s}(R)<1$ for every $R\ge R_0$.
+\resultend
+\noteq{Proof correction: the printed proof shows the bound is $<1$ for $R>R_0$; at
+$R=R_0$ the displayed chain is non-strict. The strict root bounds below give
+$\mathcal M_{d,s}(R_0)<1$ as well; also the inner $\max\{1,\cdot\}$ is redundant since
+$d\,2^{d-1+d/p}>1$.}
+\begin{proof}
+For $R\ge1$, the root bounds give $Y<R+R^{-p}\le2R$ and
+$X>(R+1)^{-1/p}\ge2^{-1/p}R^{-1/p}$, both strict in the first factor since $Y>R$ and
+$X<1$. By the mean value theorem,
+\[
+Y^d-R^d\le d(2R)^{d-1}(Y-R)<d\,2^{d-1}R^{d-1}R^{-p},
+\qquad
+\frac{X^d}{R^d}>2^{-d/p}R^{-d(1+1/p)}.
+\]
+Therefore
+\[
+\mathcal M_{d,s}(R)
+<1+d\,2^{d-1}R^{-(p+1)}-2^{-d/p}R^{-d(1+1/p)}.
+\]
+The right-hand side is strictly less than $1$ when
+\[
+d\,2^{d-1+d/p}R^{E_--E_+}<1
+\quad\Longleftrightarrow\quad
+R>\left(d\,2^{\,d-1+d/p}\right)^{1/(E_+-E_-)},
+\]
+where $E_+-E_-=(p+1)(p-d)/p$. Since the inequality holds at $R=R_0$ (the bound is strict,
+not merely $\le$), $\mathcal M_{d,s}(R)<1$ for every $R\ge R_0$.
+\end{proof}
+\novelty{ELEMENTARY. Mean-value bound from the root inequalities; strict at $R=R_0$.}
+
+\resulthead{Proposition 5.2 (strict decay at $p=d$)}{\ok}
+Let $p=d$, so $s=1$. Then $\mathcal M_{d,1}$ is strictly decreasing on $(0,\infty)$ and
+$\mathcal M_{d,1}(R)>1$ for every $R>0$.
+\resultend
+\begin{proof}
+Put $q=d+1$. From $Y-Y^{-d}=R$ and $X^{-d}-X=R$,
+\[
+Y'=\frac{1}{1+dY^{-q}},\qquad X'=-\frac{1}{1+dX^{-q}}.
+\]
+Let $A=Y^d-X^d$. Then
+\[
+\frac{d}{dR}\left(\frac{A}{R^d}\right)
+=\frac{d}{R^{d+1}}\left[R\left(\frac{Y^{d-1}}{1+dY^{-q}}
++\frac{X^{d-1}}{1+dX^{-q}}\right)-A\right].
+\]
+Using $R=Y-Y^{-d}=Y(1-Y^{-q})$ in the $Y$-term and $R=X^{-d}-X=X(X^{-q}-1)$ in the
+$X$-term, the bracket equals
+\[
+(d+1)\left[\frac{X^{-1}}{1+dX^{-q}}-\frac{Y^{-1}}{1+dY^{-q}}\right]
+=(d+1)\left[\phi(X)-\phi(Y)\right],
+\qquad \phi(t):=\frac{t^d}{t^{d+1}+d}.
+\]
+Thus $\operatorname{sgn}\mathcal M_{d,1}'(R)=\operatorname{sgn}(\phi(X(R))-\phi(Y(R)))$.
+Now
+\[
+\phi'(t)=\frac{t^{d-1}(d^2-t^{d+1})}{(t^{d+1}+d)^2},
+\]
+so $\phi$ is strictly increasing on $(0,t_*)$ and strictly decreasing on $(t_*,\infty)$,
+where $t_*:=d^{2/(d+1)}>1$. We show $\phi(X)<\phi(Y)$. Since $0<X<1<Y$:
+\begin{itemize}
+\item If $Y\le t_*$, then $X,Y\in(0,t_*]$ and $\phi$ is strictly increasing there, so
+$\phi(X)<\phi(Y)$.
+\item If $Y>t_*$, then from $X^{-d}=R+X>R$ we get $X<R^{-1/d}$, hence
+$\phi(X)=\frac{X^d}{X^{d+1}+d}<\frac{X^d}{d}<\frac{1}{dR}$. On the other hand, using
+$R=Y-Y^{-d}$,
+\[
+\phi(Y)>\frac{1}{dR}
+\iff d(R)Y^d>Y^{d+1}+d
+\iff (d-1)Y>2dY^{-d}
+\iff Y^{d+1}>\frac{2d}{d-1}.
+\]
+Since $Y>t_*$, $Y^{d+1}>t_*^{d+1}=d^2$, and for $d\ge2$ one has
+$d^2\ge\frac{2d}{d-1}\iff(d-2)(d+1)\ge0$, strict for $Y>t_*$. Thus
+$\phi(Y)>1/(dR)>\phi(X)$.
+\end{itemize}
+In both cases $\phi(X)<\phi(Y)$, so $\mathcal M_{d,1}'(R)<0$ for all $R>0$. By
+Theorem 4.3 at $p=d$, $\lim_{R\to\infty}\mathcal M_{d,1}(R)=1$. A strictly decreasing
+continuous function on $(0,\infty)$ with limit $1$ at infinity satisfies
+$\mathcal M_{d,1}(R)>1$ everywhere (if it were $\le1$ at some $R_0$, strict decrease would
+force a limit $<1$).
+\end{proof}
+\novelty{ELEMENTARY (no prior found; the cluster auditor kept NOT FOUND). One-variable calculus: sign of $\phi(X)-\phi(Y)$.}
+
+\resulthead{Theorem 5.3 (global magnification for $s\ge1$)}{\ok}
+Let $d\ge2$, $0<s<d$ (or the endpoint $s=d$ with $p=1$). For every $R>0$,
+\[
+s\ge1\quad\Longrightarrow\quad \mathcal M_{d,s}(R)>1.
+\]
+\resultend
+\begin{proof}
+For fixed $R>0$, differentiating $Y-Y^{-p}=R$ and $X^{-p}-X=R$ in $p$ gives
+\[
+Y_p=-\frac{Y^{-p}\log Y}{1+pY^{-p-1}}<0,\qquad
+X_p=-\frac{-X^{-p}\log X}{-pX^{-p-1}-1}>0,
+\]
+so $\partial_p(Y^d-X^d)=d(Y^{d-1}Y_p-X^{d-1}X_p)<0$ and
+$\partial_p\mathcal M_{d,s}(R)<0$. If $s=1$, the conclusion is Proposition 5.2. If $s>1$,
+then $p=d+1-s<d$, so $\mathcal M_{d,s}(R)>\mathcal M_{d,1}(R)>1$ for every fixed $R>0$.
+At the endpoint $s=d$, $p=1<d$ and the same comparison applies.
+\end{proof}
+\novelty{ELEMENTARY (no prior found; the cluster auditor kept NOT FOUND). From Proposition 5.2 and $\partial_p\mathcal M<0$.}
+
+\resulthead{Corollary 5.4 (demagnification and minimum for $0<s<1$)}{\okc}
+Let $d\ge2$ and $0<s<1$ (so $p>d$). Then:
+\begin{enumerate}[label=(\arabic*),leftmargin=*]
+\item $\mathcal M_{d,s}(R)\to+\infty$ as $R\downarrow0$, and $\mathcal M_{d,s}(R)<1$ for
+all $R\ge R_0$ of Corollary 4.4.
+\item There exists $R_c>0$ with $\mathcal M_{d,s}(R_c)=1$; the set
+$\{R>0:\mathcal M_{d,s}(R)<1\}$ is a nonempty open interval extending to $+\infty$.
+\item $\mathcal M_{d,s}$ attains a global minimum on $(0,\infty)$, strictly less than $1$.
+\end{enumerate}
+\resultend
+\noteq{Proof correction: the printed proof of part (2) derives one crossing by the
+intermediate value theorem and $\mathcal M<1$ on $[R_0,\infty)$ but does not prove
+connectedness; the report's own \S7(5) disclaims uniqueness. Part (2) is proved below by the
+strict-unimodality argument of the repair dossier (R1).}
+\begin{proof}
+Part (1) follows from Theorem 4.1 and Corollary 4.4. Part (3): $\mathcal M\to+\infty$ at
+$0$ and $\mathcal M\to1$ at $\infty$ (Theorem 4.3), while $\mathcal M(R_0)<1$; hence the
+infimum is $<1$ and is attained at a finite $R>0$ (the minimum part will also follow from
+the argument below).
+
+For part (2) put $\delta:=p-d=1-s\in(0,1)$ and $\varphi_p(u):=u^d/(u^{p+1}+p)$.
+Differentiating the root equations gives $Y'=1/(1+pY^{-q})$, $X'=-1/(1+pX^{-q})$, and the
+same computation as in Proposition 5.2 yields, for every $p>0$,
+\[
+\mathcal M_{d,s}'(R)=\frac{d(p+1)}{R^{d+1}}
+\bigl[\varphi_p(X(R))-\varphi_p(Y(R))\bigr].
+\]
+Parametrise by $\tau:=X/Y\in(0,1)$. From $Y+X=X^{-p}+Y^{-p}$ and $X=\tau Y$ we get
+\[
+Y^{p+1}=\frac{1+\tau^p}{\tau^p(1+\tau)}=:A,
+\qquad
+\frac{\varphi_p(X)}{\varphi_p(Y)}=h(\tau):=\frac{\tau^d(A+p)}{\tau^{p+1}A+p},
+\]
+and a direct simplification gives
+\[
+h(\tau)-1=\frac{F(\tau)}{(1+\tau)(\tau^{p+1}A+p)},\qquad
+F(\tau)=\tau^{-\delta}+(p+1)\tau^d-(p+1)\tau-\tau^{p+1}+p\tau^{d+1}-p .
+\]
+One computes $F(1)=0$, $F'(1)=2(d-1)(p+1)>0$, $F(0^+)=+\infty$, and
+\[
+\tau^{\delta+2}F''(\tau)=G(\tau):=\delta(\delta+1)+(p+1)d(d-1)\tau^p
++p\tau^{p+1}\bigl[d(d+1)-(p+1)\tau^\delta\bigr].
+\]
+For $0<\tau<1$ and $d\ge2$, $0<\delta<1$,
+\[
+d(d+1)-(p+1)\tau^\delta>d(d+1)-(p+1)=d^2-1-\delta\ge3-\delta>2>0,
+\]
+so $G(\tau)>0$ and $F$ is strictly convex on $(0,1)$. Hence
+$S(\tau):=F(\tau)/(\tau-1)$ (the secant slope from $\tau$ to $1$) is strictly increasing
+on $(0,1)$, with $\lim_{\tau\to0^+}S=-\infty$ and $\lim_{\tau\to1^-}S=F'(1)>0$. Therefore
+$S$ has a unique zero $\tau_*\in(0,1)$; since $\tau-1<0$, $F>0$ on $(0,\tau_*)$ and
+$F<0$ on $(\tau_*,1)$. Thus $h(\tau)>1$ for $\tau<\tau_*$ and $h(\tau)<1$ for
+$\tau>\tau_*$. The function $\tau(R)=X(R)/Y(R)$ decreases strictly from $1$ (as
+$R\downarrow0$) to $0$ (as $R\to\infty$), so there is a unique $R_*>0$ with
+$\tau(R_*)=\tau_*$; moreover $\mathcal M'<0$ on $(0,R_*)$ and $\mathcal M'>0$ on
+$(R_*,\infty)$. Thus $R_*$ is the unique critical point and global minimiser, and
+$\mathcal M(R_*)\le\mathcal M(R_0)<1$. On $(R_*,\infty)$, $\mathcal M$ increases strictly
+to $\lim_{R\to\infty}\mathcal M=1$ (Theorem 4.3), so $\mathcal M(R)<1$ for all $R>R_*$.
+On $(0,R_*)$, $\mathcal M$ decreases strictly from $+\infty$ (Theorem 4.1) to
+$\mathcal M(R_*)<1$, so there is a unique $R_c\in(0,R_*)$ with $\mathcal M(R_c)=1$, with
+$\mathcal M>1$ on $(0,R_c)$ and $\mathcal M<1$ on $(R_c,\infty)$. Hence
+\[
+\{R>0:\mathcal M_{d,s}(R)<1\}=(R_c,\infty),
+\]
+a nonempty open interval extending to $+\infty$. This proves part (2) and completes
+part (3).
+\end{proof}
+\novelty{NOT FOUND (search-relative). No prior statement located; the proof is the self-contained strict-unimodality argument R1; the only remaining candidate-new item.}
+
+%======================================================================
+\section{B03-30: fractional Weyl calculus on Lambert and Eisenstein series}\label{sec:B03-30}
+
+This part reproduces report B03-30 of the tier-1 funnel; its source is \path{results/funnel_tier1/B03-30/report.md} (companion
+\path{fractional_qseries_modular_findings/swarm_smy4v4gqj_m6}); the census statements are in
+\path{results/census/B03_items.tsv}, idx~30. Its title is \emph{Fractional Weyl calculus on
+Lambert and Eisenstein series: Mellin--Barnes asymptotics, modular reciprocities, and
+root-of-unity boundary expansions}. After the priority audit none of the three listed items
+is new: Theorem 3.2 and Proposition 4.4 are \emph{PRIOR} (Zhang, arXiv:1901.01109) and
+Theorem 5.2 is an elementary corollary of the Hurwitz representation; the nine other
+headline items of the report are classical or known variants (Section~\ref{sec:excluded}).
+
+\paragraph{In this part.}
+The three statements concern fractional Weyl calculus applied to Lambert and Eisenstein
+series: the resonance expansion at integer order $s=m$ (Theorem~3.2), the failure of
+finite modular termination (Proposition~4.4), and the radial asymptotics at roots of
+unity (Theorem~5.2).
+
+\paragraph{Conventions.}
+Put $q=e^{-t}$, $t>0$, and $D=q\,d/dq=-d/dt$. For $r\ge0$ let
+\[
+L_r(t):=\sum_{n\ge1}\frac{n^r}{e^{nt}-1}=\sum_{N\ge1}\sigma_r(N)e^{-Nt},
+\qquad L:=L_0
+\]
+(the Lambert divisor series, $\sigma_r(N)=\sum_{d\mid N}d^r$). The right-sided Weyl
+fractional integral is
+\[
+(I^sf)(t)=\frac{1}{\Gamma(s)}\int_t^\infty (u-t)^{s-1}f(u)\,du\quad(\operatorname{Re}s>0),
+\]
+with analytic continuation $I^sf=\sum a_nn^{-s}e^{-nt}$ for $f=\sum a_ne^{-nt}$; $I^s$ is
+the fractional inverse of $D$. For a primitive $m$-th root of unity $\omega$ and $N\ge1$,
+put
+\[
+F_s^{(\omega)}(t):=\sum_{N\ge1}d(N)\omega^N N^{-s}e^{-Nt},\qquad
+D(w,\omega):=\sum_{n\ge1}d(n)\omega^n n^{-w}\quad(\operatorname{Re}w>1),
+\]
+where $d(N)=\sigma_0(N)$. Euler's constant is $\gamma$, $\psi=\Gamma'/\Gamma$,
+$H_r=\sum_{j=1}^rj^{-1}$, $H_r^{(2)}=\sum_{j=1}^rj^{-2}$, and $\gamma_1$ is the first
+Stieltjes constant: $\zeta(1+w)=w^{-1}+\gamma-\gamma_1w+O(w^2)$.
+
+\resulthead{Theorem 3.2 (resonance $s=m\in\mathbb{Z}_{\ge1}$)}{\ok}
+Let $m\ge1$, $r_0:=m-1$, $c_{r_0}:=(-1)^{r_0}/r_0!$. Then, as $t\to0^+$, for every integer
+$N>r_0$,
+\[
+\begin{aligned}
+I^mL(t)=c_{r_0}t^{r_0}\Big[&\frac{(\log t)^2}{2}-(H_{r_0}+\gamma)\log t
++\frac{H_{r_0}^2}{2}+\gamma H_{r_0}-\frac{\gamma^2}{2}+\frac{H_{r_0}^{(2)}}2
++\frac{\pi^2}{12}-2\gamma_1\Big]\\
+&+\sum_{\substack{0\le k<N\\ k\ne r_0}}\frac{(-1)^k}{k!}\,\zeta(m-k)^2t^k+O(t^N).
+\end{aligned}
+\]
+In particular, for $m=1$ ($r_0=0$):
+\[
+I^1L(t)=\frac{(\log t)^2}{2}-\gamma\log t-\frac{\gamma^2}{2}+\frac{\pi^2}{12}-2\gamma_1
++\sum_{k=1}^{N-1}\frac{(-1)^k}{k!}\,\zeta(1-k)^2t^k+O(t^N).
+\]
+\resultend
+\begin{proof}
+The Mellin integrand is $\Gamma(z)\zeta(z+m)^2t^{-z}$. At $z_0=1-m=-r_0$ the simple pole
+of $\Gamma$ meets the double pole of $\zeta(z+m)^2$, giving a triple pole. Write
+$z=-r_0+w$ and $L_t=\log t$. Using
+\[
+\Gamma(-r_0+w)=\frac{(-1)^{r_0}}{r_0!}
+\Big[\frac1w+(H_{r_0}-\gamma)+\Big(\frac{(H_{r_0}-\gamma)^2}{2}+\frac{H_{r_0}^{(2)}}2
++\frac{\pi^2}{12}\Big)w+O(w^2)\Big],
+\]
+$\zeta(1+w)^2=w^{-2}+2\gamma w^{-1}+(\gamma^2-2\gamma_1)+O(w)$, and
+$t^{-z}=t^{r_0}(1-L_tw+\frac12L_t^2w^2+O(w^3))$, the coefficient of $w^{-1}$ in the product
+is
+\[
+c_{r_0}t^{r_0}\Big[\tfrac12L_t^2-(H_{r_0}+\gamma)L_t
++\tfrac12H_{r_0}^2+\gamma H_{r_0}-\tfrac12\gamma^2
++\tfrac12H_{r_0}^{(2)}+\tfrac{\pi^2}{12}-2\gamma_1\Big].
+\]
+The remaining simple poles at $z=-k$ give the series (the term $k=r_0$ is removed); the
+trivial zeros only cancel coefficients $\zeta(m-k)^2$ that are already zero; the same
+contour estimate gives $O(t^N)$.
+\end{proof}
+\noteq{The printed proof has the sign typo ``$-m+k=-2\ell$'' for the trivial-zero condition;
+it should read $m-k=-2\ell$. The formula is unaffected.}
+\novelty{PRIOR. Zhang, arXiv:1901.01109, Cor.~4 Eq.~(2.21), with $a=1$, $b=m$, $x=t$; also the $\alpha=\beta=m$ limit of Dorigoni--Kleinschmidt arXiv:2001.11035 Eq.~(3.7).}
+
+\resulthead{Proposition 4.4 (failure of finite modular termination)}{\okc}
+Take $r=3$, so $L_3(t)=\sum_N\sigma_3(N)e^{-Nt}=(E_4(it/(2\pi))-1)/240$. For every
+$s\notin\mathbb{Z}_{\ge1}$, the general expansion gives
+\[
+I^sL_3(t)=\Gamma(1-s)\zeta(-2)t^{s-1}
++\Gamma(4-s)\zeta(4)t^{s-4}
++\sum_{k=0}^{N-1}\frac{(-1)^k}{k!}\zeta(s-k)\zeta(s-k-3)t^k+O(t^N).
+\]
+Since $\zeta(-2)=0$, the first term vanishes. For example at $s=\frac12$,
+\[
+I^{1/2}L_3(t)=\Gamma\!\left(\frac72\right)\zeta(4)t^{-7/2}
++\sum_{k=0}^{N-1}\frac{(-1)^k}{k!}\zeta\!\left(\frac12-k\right)
+\zeta\!\left(-\frac52-k\right)t^k+O(t^N),
+\]
+with $\Gamma(7/2)\zeta(4)=\frac{15\sqrt{\pi}}{8}\cdot\frac{\pi^4}{90}
+=\frac{\pi^{9/2}}{48}\neq0$. The half-integer exponent $t^{-7/2}$ cannot occur in a finite
+polynomial in $t^{-1}$ plus an exponentially small dual series, and the power series does
+not terminate; thus the exact modular finite termination of Theorem 4.1 does not survive
+fractional integration.
+\resultend
+\noteq{Proof correction: the printed proof checked only the coefficients $k=0,1,2$; the
+argument below shows that every coefficient is nonzero.}
+\begin{proof}
+The displayed expansion is the $r=3$ case of the Mellin--Barnes expansion; the coefficient of
+$t^{-7/2}$ is $\Gamma(7/2)\zeta(4)=\pi^{9/2}/48\ne0$. For the nontermination, the $k$-th
+coefficient of the power series is
+\[
+c_k=\frac{(-1)^k}{k!}\,\zeta\!\left(\frac12-k\right)\zeta\!\left(-\frac52-k\right).
+\]
+For $k=0$ both factors are nonzero ($\zeta(\frac12)\ne0$, $\zeta(-\frac52)\ne0$). For
+$k\ge1$, the arguments $\frac12-k$ and $-\frac52-k$ are negative half-integers, hence never
+negative even integers; for real $s<0$ the functional equation
+\[
+\zeta(s)=2^s\pi^{s-1}\sin\!\left(\frac{\pi s}{2}\right)\Gamma(1-s)\zeta(1-s)
+\]
+has $\sin(\pi s/2)\ne0$ and $\zeta(1-s)>0$ (as $1-s>1$), so $\zeta(s)\ne0$. Hence
+$c_k\ne0$ for every $k\ge0$, and the series does not terminate.
+\end{proof}
+\novelty{PRIOR. Zhang, arXiv:1901.01109, Cor.~6 Eq.~(2.25), with $a=1$, $\alpha=3$, $b=1/2$; also Dorigoni--Kleinschmidt Eq.~(3.7) at $(\alpha,\beta)=(1/2,-5/2)$. The nontermination addendum is elementary.}
+
+\resulthead{Theorem 5.2 (radial asymptotics at roots of unity)}{\ok}
+Let $\omega$ be a primitive $m$-th root of unity and assume
+$s\in\mathbb{C}\setminus\mathbb{Z}_{\ge1}$. Define
+\[
+C_0:=\frac{1}{m^2}\sum_{a,b=1}^{m}\omega^{ab},\qquad
+C_1:=-\frac{1}{m^2}\sum_{a,b=1}^{m}\omega^{ab}
+\left[\psi\!\left(\frac am\right)+\psi\!\left(\frac bm\right)+2\log m\right].
+\]
+Then $C_0=1/m$, and for every $N\ge1$,
+\[
+F_s^{(\omega)}(t)
+=\Gamma(1-s)t^{s-1}\Big[C_1+C_0\bigl(\psi(1-s)-\log t\bigr)\Big]
++\sum_{k=0}^{N-1}\frac{(-1)^k}{k!}D(s-k,\omega)\,t^k+O(t^N)
+\]
+as $t\to0^+$.
+\resultend
+\noteq{Proof remark: the initial Mellin contour must satisfy
+$c>\max(0,1-\operatorname{Re}s)$ (the corrected strip of Theorem 5.1).}
+\begin{proof}
+By the finite Hurwitz-zeta representation
+\[
+D(w,\omega)=m^{-2w}\sum_{a,b=1}^{m}\omega^{ab}\,
+\zeta\!\left(w,\frac am\right)\zeta\!\left(w,\frac bm\right)
+\qquad(\operatorname{Re}w>1),
+\]
+the Mellin integrand of $F_s^{(\omega)}$ is $\Gamma(z)D(z+s,\omega)t^{-z}$, with inversion
+contour $c>\max(0,1-\operatorname{Re}s)$. The function $D(w,\omega)$ has a double pole at
+$w=1$. From $\zeta(w,a/m)=\frac{1}{w-1}-\psi(a/m)+O(w-1)$ and
+$m^{-2w}=m^{-2}(1-2(w-1)\log m+O((w-1)^2))$, with $\varepsilon=w-1$,
+\[
+D(w,\omega)=\frac{C_0}{\varepsilon^2}+\frac{C_1}{\varepsilon}+O(1).
+\]
+The residue of $\Gamma(z)D(z+s,\omega)t^{-z}$ at $z_0=1-s$ gives
+$\Gamma(1-s)t^{s-1}[C_1+C_0(\psi(1-s)-\log t)]$; the poles at $z=-k$ give
+$(-1)^kD(s-k,\omega)t^k/k!$; the contour estimate gives $O(t^N)$. Finally, with
+$\omega$ primitive, $\sum_{a=1}^m\omega^{ab}=0$ for $1\le b<m$ and equals $m$ for $b=m$;
+hence $\sum_{a,b}\omega^{ab}=m$ and $C_0=m^{-2}\cdot m=1/m$.
+\end{proof}
+\novelty{ELEMENTARY. Pole part of $D(w,\omega)$ from Auli--Bayad--Beck arXiv:1601.06839 Eq.~(4.2) (entire remainder) plus Mellin residues; $C_1=(2/m)(\gamma-\log m)$; the $s=0$ case is in Dorigoni--Kleinschmidt \S2.4; no verbatim prior found.}
+
+%======================================================================
+\section{Excluded from this list}\label{sec:excluded}
+
+For completeness, the following items of the same six reports were \emph{not} listed as new:
+they are classical, prior art, elementary consequences, or false as stated (the corrected
+statements are in the census TSVs and \texttt{CORRECTIONS.md}).
+
+\paragraph{B05-04.}
+Theorems 4 and 5 (classical spectral zeta and heat-trace asymptotics; the archive's Part I
+Theorem 3.1 gives the leading coefficient); Propositions 10 and 11 (classical Fourier-symbol
+facts; archive Part I Theorem 2.1/Corollary 2.2); Proposition 12 (its title no-go is true
+after correction, but its classification clause was false and the corrected content is
+elementary Fourier algebra); Propositions 13--15 (expository consequences of the scalar
+symbol $|p|^{2s}$ and permutation symmetry).
+
+\paragraph{B02-10.}
+The core is prior or duplicate: Theorem 3.1 duplicates same-volume B02-02 Theorem 3
+(and CCZG Lemma 6.1); Theorem 3.5 is B02-02 Theorem 4(i) and Sun arXiv:2608.26726v2
+Theorem 3.1; Theorem 4.1 is CCZG Example 5.1/Theorem 7.5, Karlsson \S4.1 and B02-02
+Theorem 5 (and its ``no functional equation'' clause was false); Theorem 4.3 duplicates
+B02-02 Theorem 6; Theorems 2.2, 4.5, 6.2, 6.3 and Result 1 are low/elementary or
+compilations; Theorem 1.1(b) and the proof of Theorem 6.2 carry small corrections.
+
+\paragraph{B08-01.}
+Theorem 3.1, Theorem 3.2 and Corollary 3.3 overlap same-swarm m3 and archived B09-06
+(and physics prior: Paulos--Rychkov--van Rees--Zan, Rajabpour); Theorem 4.1 is in
+same-swarm m8 and the archive (\texttt{smy4920nh/m6} Prop 4.6 / \texttt{smy4920nh/m8});
+Proposition 5.1 overlaps archived \texttt{smy4pcj4c/m3}; Lemma 2.1(4) is vacuous on a
+finite torus literally read.
+
+\paragraph{B03-31.}
+Theorems 1.1, 3.1 and 4.1 are prior art: Roncal--Stinga, Commun.\ Contemp.\ Math.\ 18
+(2016) 1550033, arXiv:1209.6104 (Theorem 1.5, eq.~(1.5)); De N\'apoli--Stinga, Contemp.\
+Math.\ 723 (2019) 167--189, arXiv:1709.00448 (\S2--4); Gay--Sebbar, Quantum Stud.\ Math.\
+Found.\ 11 (2024). Theorems 2.1, 3.2, 3.3, 4.2 and Corollary 2.2 are elementary
+consequences; Theorems 4.1 and 4.2 restate classical modular reciprocity; Corollary 4.3 is
+an extension.
+
+\paragraph{B08-15.}
+All nine headline items of B08-15 are listed above; the $d=2,s=2$ specialization is the
+classical uniform-disk point-lens formula (Witt--Mao 1994; Gould 1994) and its elementary
+expansion, and the remaining general-$(d,s)$ statements are plausible new. The report's
+line-199 parity/analyticity remark is false (the numerator $y(R)^d-y(-R)^d$ is odd and
+$\mathcal M$ has a pole of order $d-1$ at $0$) and is corrected in the proof of
+Theorem~4.1 above.
+
+\paragraph{B03-30.}
+Theorem 1.1 (standard fractional Weyl calculus on exponentials), Theorem 2.1 (standard
+Mellin transform), Theorem 3.1 and Theorem 3.4 (at $s=0$ the classical Lambert asymptotics;
+the fractional versions are direct Mellin residue computations; Banerjee--Wilkerson,
+arXiv:1602.01085), Theorems 4.1 and 4.2 (classical modular and quasimodular reciprocity),
+Corollary 4.3 (immediate parity truncation; an extension), Theorem 5.1 (elementary
+divisor-convolution Hurwitz identity; its printed Mellin-strip clause $\operatorname{Re}(z+s)>1$
+is false and was corrected to $\operatorname{Re}z>\max(0,1-\operatorname{Re}s)$ in the census),
+and Corollary 5.3 (specialization of Theorem 5.2). Closest prior for Theorem 5.2 and
+Corollary 5.3: Dorigoni--Kleinschmidt, arXiv:2001.11035 (root-of-unity and fractional-derivative
+Lambert expansions); for the classical Lambert asymptotics: Knopp 1907, Wigert 1916,
+Banerjee--Wilkerson 2016/17; see also Dixit--Kesarwani--Kumar, arXiv:2012.12064.
+
+\paragraph{Remaining tier-1 reports.}
+B08-34, B08-04, B10-07, B02-02, B01-05 and B03-17 have not yet been proofchecked.
+
+%======================================================================
+\section{Conclusion}\label{sec:conclusion}
+
+This volume asked two questions about each headline item of the six proofchecked
+reports of the tier-1 funnel: is the printed statement true as written, and was the
+result known? The record above keeps the two answers apart. Of the thirty-one
+statements printed here, twenty were verified as stated and eleven carry a correction;
+each item is marked with its status, and where a correction was needed it is the
+corrected statement that is printed. A separate priority audit of the same thirty-one
+items found \textbf{2 PRIOR}, \textbf{6 KNOWN VARIANT}, \textbf{22 ELEMENTARY} and
+\textbf{1 NOT FOUND}. Only one statement, B08-15 Corollary 5.4 (the demagnification
+radius and strict minimum for $0<s<1$), survives as a candidate new theorem.
+Figure~\ref{fig:outcome} and Table~\ref{tab:outcome} summarise the counts.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\small,x=0.34cm]
+  \draw[->,thick,navy] (-0.3,0) -- (24.6,0) node[right,font=\footnotesize] {items};
+  \foreach \x in {0,5,10,15,20} {
+    \draw[navy,line width=0.5pt] (\x,0.09) -- (\x,-0.09);
+    \node[below,font=\scriptsize] at (\x,-0.1) {\x};
+  }
+  \fill[teal!80!black] (0,2.15) rectangle (22,2.65);
+  \node[right,font=\footnotesize] at (22.1,2.40) {22};
+  \node[left,font=\footnotesize] at (-0.25,2.40) {ELEMENTARY};
+  \fill[navy] (0,1.45) rectangle (6,1.95);
+  \node[right,font=\footnotesize] at (6.1,1.70) {6};
+  \node[left,font=\footnotesize] at (-0.25,1.70) {KNOWN VARIANT};
+  \fill[amber] (0,0.75) rectangle (2,1.25);
+  \node[right,font=\footnotesize] at (2.1,1.00) {2};
+  \node[left,font=\footnotesize] at (-0.25,1.00) {PRIOR};
+  \fill[slate] (0,0.05) rectangle (1,0.55);
+  \node[right,font=\footnotesize] at (1.1,0.30) {1};
+  \node[left,font=\footnotesize] at (-0.25,0.30) {NOT FOUND};
+\end{tikzpicture}
+\caption{Priority-audit outcome over the thirty-one statements listed in this volume (search-relative): 22 ELEMENTARY, 6 KNOWN VARIANT, 2 PRIOR, 1 NOT FOUND.}
+\label{fig:outcome}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+report & listed & VERIFIED & VWC & PRIOR & KNOWN VAR. & ELEM. & NOT FOUND \\
+\midrule
+B05-04 & 7 & 5 & 2 & 0 & 1 & 6 & 0 \\
+B02-10 & 4 & 2 & 2 & 0 & 1 & 3 & 0 \\
+B08-01 & 5 & 2 & 3 & 0 & 2 & 3 & 0 \\
+B03-31 & 3 & 2 & 1 & 0 & 0 & 3 & 0 \\
+B08-15 & 9 & 7 & 2 & 0 & 2 & 6 & 1 \\
+B03-30 & 3 & 2 & 1 & 2 & 0 & 1 & 0 \\
+\midrule
+total & 31 & 20 & 11 & 2 & 6 & 22 & 1 \\
+\bottomrule
+\end{tabular}
+\caption{Proofcheck status and priority outcome per report (VWC = verified with correction; counts of the statements listed in this volume).}
+\label{tab:outcome}
+\end{table}
+
+\paragraph{What the audit says about the differintegral.}
+Read together, the six parts tell a consistent story. Where a report proves an exact
+transform, the transform is usually classical once its variables are matched: the
+Mellin identity of B02-10 is the $p$-adic heat-kernel profile of
+Bendikov--Cygan--Woess, the modular reciprocity of B03-30 is the classical reciprocity
+of Lambert series, and the $d=2$, $s=2$ lens formulas of B08-15 are those of
+Witt--Mao and Gould. What is left, once the classical core is identified, is a set of
+explicit constants, thresholds and examples that are exact but short derivations from
+the classical toolkit: twenty-two of the thirty-one items are elementary in this
+sense. The second question therefore has a sober answer. The fractional differintegral
+is a flexible language, not a magic wand: it changes the form of an identity and often
+its constants, but the audit found only one statement that could not be matched with
+known results.
+
+\paragraph{The corrections.}
+The eleven corrections differ in size. Some concern a constant or a normalisation, as
+in Theorem 7 of B05-04, Theorem 6.1 of B03-31 or Theorem 1.1 of B08-01. Some concern
+a hypothesis or a quantifier, as in Proposition 9 of B05-04 or Corollary 4.2 of
+B08-01. And some replace a false clause by a true one, as in Theorem 7.4 of B02-10 or
+the Mellin-strip clause of Theorem 5.1 of B03-30. In every case the statement printed
+above is the statement we stand by; the before/after records are collected in
+\texttt{results/funnel\_tier1/CORRECTIONS.md}.
+
+\paragraph{Outlook.}
+Six of the twelve tier-1 reports remain to be proofchecked: B08-34, B08-04, B10-07,
+B02-02, B01-05 and B03-17. They pass through the same funnel --- several independent
+statement-by-statement checks, then a separate priority audit --- and their results
+will be recorded in the same form. All priority statements in this volume are
+search-relative: ``NOT FOUND'' means that no prior statement was located in the
+searches described, not that the statement is new.
+
+%======================================================================
+\begin{thebibliography}{99}
+\small
+
+\bibitem{samko} S.~G. Samko, A.~A. Kilbas, O.~I. Marichev, \emph{Fractional Integrals and Derivatives: Theory and Applications}, Gordon and Breach, Yverdon, 1993.
+
+\bibitem{kilbas} A.~A. Kilbas, H.~M. Srivastava, J.~J. Trujillo, \emph{Theory and Applications of Fractional Differential Equations}, North-Holland Math. Stud. 204, Elsevier, Amsterdam, 2006.
+
+\bibitem{podlubny} I. Podlubny, \emph{Fractional Differential Equations}, Math. Sci. Engrg. 198, Academic Press, San Diego, 1999.
+
+\bibitem{diethelm} K. Diethelm, \emph{The Analysis of Fractional Differential Equations}, Lecture Notes in Math. 2004, Springer, Berlin, 2010.
+
+\bibitem{oldham} K.~B. Oldham, J. Spanier, \emph{The Fractional Calculus}, Academic Press, New York, 1974.
+
+\bibitem{mainardi} F. Mainardi, \emph{Fractional Calculus and Waves in Linear Viscoelasticity}, Imperial College Press, London, 2010.
+
+\bibitem{gorenflo} R. Gorenflo, F. Mainardi, \emph{Fractional calculus: integral and differential equations of fractional order}, in: Fractals and Fractional Calculus in Continuum Mechanics, Springer, 1997, pp.~223--276; arXiv:0805.3823.
+
+\bibitem{dlmf} F.~W.~J. Olver et al.\ (eds.), \emph{NIST Digital Library of Mathematical Functions}, \url{https://dlmf.nist.gov}.
+
+\bibitem{dinezza} E. Di Nezza, G. Palatucci, E. Valdinoci, Hitchhiker's guide to the fractional Sobolev spaces, \emph{Bull. Sci. Math.} 136 (2012) 521--573; arXiv:1104.4345.
+
+\bibitem{kwasnicki} M. Kwa\'snicki, Ten equivalent definitions of the fractional Laplace operator, \emph{Fract. Calc. Appl. Anal.} 20 (2017) 7--51; arXiv:1507.07356.
+
+\bibitem{vladimirov} V.~S. Vladimirov, I.~V. Volovich, E.~I. Zelenov, \emph{$p$-adic Analysis and Mathematical Physics}, World Scientific, Singapore, 1994.
+
+\bibitem{kochubei} A.~N. Kochubei, \emph{Pseudo-differential Equations and Stochastics over Non-Archimedean Fields}, Marcel Dekker, New York, 2001.
+
+\bibitem{bendikov} A. Bendikov, W. Cygan, W. Woess, Oscillating heat kernels on ultrametric spaces, arXiv:1610.03292 (2016).
+
+\bibitem{hekmati} P. Hekmati, J. Mickelsson, Fractional loop group and twisted $K$-theory, \emph{Comm. Math. Phys.} 299 (2010) 741--763; arXiv:0801.2522.
+
+\bibitem{quan} H. Quan, G. Uhlmann, The Calder\'on problem for the fractional Dirac operator, arXiv:2204.00965 (2022).
+
+\bibitem{junker} G. Junker, Hidden supersymmetry in Wigner--Yang quantum mechanics, arXiv:2608.04503 (2026).
+
+\bibitem{post} S. Post, L. Vinet, A. Zhedanov, Supersymmetric quantum mechanics with reflections, arXiv:1107.5844 (2011).
+
+\bibitem{witten} E. Witten, Constraints on supersymmetry breaking, \emph{Nucl. Phys. B} 202 (1982) 253--316.
+
+\bibitem{spector} D. Spector, Supersymmetry, vacuum statistics, and the fundamental theorem of algebra, arXiv:hep-th/9408126 (1994).
+
+\bibitem{smilga} A. Smilga, Witten index for weak supersymmetric systems: invariance under deformations, arXiv:2112.13397 (2021).
+
+\bibitem{maulen} B. Maul\'en, S. Davis, D. Pons, A quantum expectation identity: applications to statistical mechanics, arXiv:2403.09860 (2024).
+
+\bibitem{can} K.~U. Can et al., Lattice QCD evaluation of the Compton amplitude employing the Feynman--Hellmann theorem, arXiv:2007.01523 (2020).
+
+\bibitem{hake} P. Hake, M. Keller, F. Pogorzelski, Optimal Hardy inequality for fractional Laplacians on the lattice, arXiv:2601.00902 (2025).
+
+\bibitem{sun} Y. Sun, Weyl's law and P\'olya's conjecture for the Vladimirov--Taibleson operator, arXiv:2608.26726 (2026).
+
+\bibitem{wittmao} H.~J. Witt, S. Mao, \emph{ApJ} 430 (1994) 505.
+
+\bibitem{gould} A. Gould, \emph{ApJ} 421 (1994) L71.
+
+\bibitem{maowitt} S. Mao, H.~J. Witt (1998), as cited in B08-15.
+
+\bibitem{narayan} R. Narayan, M. Bartelmann, Lectures on gravitational lensing, arXiv:astro-ph/9606001.
+
+\bibitem{lee} C.-H. Lee, A. Riffeser, S. Seitz, R. Bender, Finite source effects in microlensing: a precise, easy to implement, fast and numerically stable formalism, arXiv:0901.1316 (2009).
+
+\bibitem{zhang} R. Zhang, Asymptotics of certain $q$-series, arXiv:1901.01109 (2018).
+
+\bibitem{dorigoni} D. Dorigoni, A. Kleinschmidt, Resurgent expansion of Lambert series and iterated Eisenstein integrals, arXiv:2001.11035 (2020).
+
+\bibitem{auli} J.~S. Auli, A. Bayad, M. Beck, Reciprocity theorems for Bettin--Conrey sums, arXiv:1601.06839 (2016).
+
+\bibitem{banerjee} S. Banerjee, B. Wilkerson, Lambert series and $q$-functions near $q=1$, arXiv:1602.01085 (2016).
+
+\bibitem{dixit} A. Dixit, A. Kesarwani, R. Kumar, Explicit transformations of certain Lambert series, \emph{Res. Math. Sci.} 9 (2022) Paper 34; arXiv:2012.12064.
+
+\bibitem{wigert} S. Wigert, Sur la s\'erie de Lambert et son application \`a la th\'eorie des nombres, \emph{Acta Math.} 41 (1916) 197--218.
+
+\bibitem{kaneko} M. Kaneko, D. Zagier, A generalized Jacobi theta function and quasimodular forms, in: \emph{The Moduli Space of Curves}, Birkh\"auser, 1995, pp.~165--172.
+
+\bibitem{roncal} L. Roncal, P.~R. Stinga, Fractional Laplacian on the torus, \emph{Commun. Contemp. Math.} 18 (2016) 1550033; arXiv:1209.6104.
+
+\bibitem{denapoli} P.~L. De N\'apoli, P.~R. Stinga, Fractional Laplacians on the sphere, the Minakshisundaram zeta function and semigroups, \emph{Contemp. Math.} 723 (2019) 167--189; arXiv:1709.00448.
+
+\bibitem{gaysebbar} Gay, Sebbar, \emph{Quantum Stud. Math. Found.} 11 (2024), as cited in B03-31.
+
+\end{thebibliography}
+
+\bigskip
+\noindent\small
+Prepared by the Open Math OS proofcheck-funnel coordinator from the member reports of
+swarms \texttt{smy5jdb60} (B02-10, B08-01), \texttt{smy5ku67y} (B05-04, B03-31) and \texttt{smy5vahgh} (B08-15, B03-30), the
+census item statements, and \texttt{results/funnel\_tier1/CORRECTIONS.md}. No priority
+claim is made.
+
+\end{document}

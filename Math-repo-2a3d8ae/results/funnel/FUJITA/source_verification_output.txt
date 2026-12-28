@@ -1,0 +1,86 @@
+==============================================================================
+verify.py -- deterministic checks for report.md (Fujita threshold 1+2/d)
+mpmath precision: 30 decimal digits
+==============================================================================
+
+------------------------------------------------------------------------------
+CHECK 1 -- Lemma 1: symbol lower bound with c_s = 2^s - 1 (sharp)
+------------------------------------------------------------------------------
+PASS  1a symbolic psi(lambda) = (2^s-1) lam^{2s}
+PASS  1b grid: psi >= c_s*(lam^{2s-2}xi^2 or xi^{2s}), 5x4x481 points   [min ratio psi/lb = 1.0]
+PASS  1c sharpness: min ratio equals 1 (attained at y=1)
+PASS  1d F(w)=(1+w)^s-w^s strictly decreasing on (0,1]
+PASS  1e chord: (1+z)^s-1 >= (2^s-1) z on [0,1] for all tested s
+
+------------------------------------------------------------------------------
+CHECK 2 -- Lemma 2: kernel L^infinity bound, exponents, scaling
+------------------------------------------------------------------------------
+PASS  2a d=1,s=1/2: int p_{1,t} = 1 at t=0.3   [mass=1.0]
+PASS  2a d=1,s=1/2: int p_{1,t} = 1 at t=1.0   [mass=1.0]
+PASS  2a d=1,s=1/2: int p_{1,t} = 1 at t=7.0   [mass=1.0]
+PASS  2b p_{1,t} > 0 on grid
+PASS  2c sup_x p_{1,t} <= A t^{-1/2} + B t^{-1} on t-grid   [max ratio = 0.73477843 ; A=0.43831155 B=0.76846804]
+PASS  2d t>=1: sup_x p_{1,t} <= C t^{-1/2} (C=C_{1,s})   [max ratio = 0.431565]
+PASS  2e tempered: log-log slope of sup p_{1,t} -> -d/2 = -1/2   [slope=-0.500073267]
+PASS  2f untempered: log-log slope of sup p_{0,t} -> -d/(2s) = -1   [slope=-1.0]
+PASS  2g archived scaling p_{lam,t}(x) = lam^d p_{1,lam^{2s}t}(lam x)   [max rel err = 3.29069e-30]
+PASS  2h symbol scaling psi_{1,s}(xi/lam)=lam^{-2s}psi_{lam,s}(xi)
+
+------------------------------------------------------------------------------
+CHECK 3 -- archived tilt (2.4) and moments (5.2): s=1/2 explicit q_t
+------------------------------------------------------------------------------
+PASS  3a int mu_{lam,t} = 1   [Z=1.0]
+PASS  3b E[S_t] = s lam^{2s-2} t   [num=0.26923076923077]
+PASS  3c Var(S_t) = s(1-s) lam^{2s-4} t
+PASS  3d consistency with archived moment (5.2): 2d E[S_t] = 2dst lam^{2s-2}
+
+------------------------------------------------------------------------------
+CHECK 4 -- Theorem A: blow-up chain, monotonicity, time bound T_*
+------------------------------------------------------------------------------
+PASS  4a (1-p)(-d/2) = theta
+PASS  4b G0<=K(T+1)^{-d/2} implies G0^{1-p}<=K^{1-p}(T+1)^theta
+PASS  4c f'(T) = (p-1)(T+1)^{-theta-1}(1+(1-theta)T)
+PASS  4d 1-dp/2 = -d/2 - (theta-1)
+    (lambda=1, s=1/2; M = ||u_0||_1)
+    d=1.0 p=1.5 M=0.1 : theta=0.25 T_*=13.000639  f(T_*)/K^{1-p}=1.16738  t_blow=11.136609
+    d=1.0 p=2.0 M=0.05 : theta=0.5 T_*=549.33096  f(T_*)/K^{1-p}=1.41293  t_blow=388.78904
+    d=1.0 p=2.5 M=1.0 : theta=0.75 T_*=1.0  f(T_*)/K^{1-p}=1.18239  t_blow=0.84574474
+    d=2.0 p=1.5 M=0.3 : theta=0.5 T_*=23.815052  f(T_*)/K^{1-p}=1.38543  t_blow=17.189703
+    d=3.0 p=1.2 M=0.2 : theta=0.3 T_*=18.885076  f(T_*)/K^{1-p}=1.21223  t_blow=15.578739
+    d=1.0 p=2.9 M=0.01 : theta=0.95 T_*=1.1031525e+73  f(T_*)/K^{1-p}=1.93187  t_blow=5.7102755e+72
+    d=5.0 p=1.1 M=0.05 : theta=0.25 T_*=32.397339  f(T_*)/K^{1-p}=1.1802  t_blow=27.45064
+PASS  4e T_* is a valid upper bound on the existence time (grid of 8 cases)
+PASS  4f f(T) increasing on the grid (theta=0.75)
+PASS  4g theta(p_c)=1 for d=1,p=3
+PASS  4h endpoint: large datum satisfies K^{1-p} < p-1 (conditional blow-up)   [K=603.39  K^{1-p}=2.74665e-6  p-1=2.0]
+PASS  4i endpoint: small datum does NOT satisfy the criterion (left open)
+
+------------------------------------------------------------------------------
+CHECK 5 -- Theorem B: explicit constants, conditions, bounds
+------------------------------------------------------------------------------
+    d=1.0 s=0.5   p=4.0  theta=1.5      c_s=0.414214  A=0.438312  B=0.768468  a0=0.519102  cond=(True,True,True,True)
+    d=1.0 s=0.5   p=10.0 theta=4.5      c_s=0.414214  A=0.438312  B=0.768468  a0=0.650422  cond=(True,True,True,True)
+    d=2.0 s=0.5   p=2.5  theta=1.5      c_s=0.414214  A=0.192117  B=0.927623  a0=0.167194  cond=(True,True,True,True)
+    d=2.0 s=0.5   p=5.0  theta=4.0      c_s=0.414214  A=0.192117  B=0.927623  a0=0.379918  cond=(True,True,True,True)
+    d=3.0 s=0.7   p=2.0  theta=1.5      c_s=0.624505  A=0.0454864 B=0.106093  a0=0.0634542 cond=(True,True,True,True)
+    d=3.0 s=0.7   p=4.0  theta=4.5      c_s=0.624505  A=0.0454864 B=0.106093  a0=0.218395  cond=(True,True,True,True)
+    d=1.0 s=0.3   p=3.2  theta=1.1      c_s=0.231144  A=0.58675   B=5.50121   a0=0.155386  cond=(True,True,True,True)
+    d=5.0 s=0.5   p=3.0  theta=5.0      c_s=0.414214  A=0.0161776 B=5.29004   a0=0.0606865 cond=(True,True,True,True)
+PASS  5a all four conditions (0.8) hold at a = a0; a0 > 0 for the table
+PASS  5b derived bounds (4.1),(4.2),(4.3a),(4.3b) hold with a=a0 on t-grid
+
+------------------------------------------------------------------------------
+CHECK 6 -- threshold arithmetic and consistency at s=1
+------------------------------------------------------------------------------
+PASS  6a 1+2s/d < 1+2/d for 0<s<1 (grid)
+PASS  6b d=1,s=1/2: p_c(0)=2, p_c(lam)=3, and p=2.5 is strictly between
+PASS  6c p=2.5: tempered theta=3/4<1 (blow-up) and untempered theta_0=3/2>1 (existence)
+PASS  6d s=1: psi_{lam,1}(xi) = |xi|^2
+PASS  6e s=1: c_1 = 1 and A_{d,1} = (4 pi)^{-d/2}
+PASS  6f s->1: 1+2s/d -> 1+2/d
+PASS  6g B_{1,s} closed form matches quadrature at s=0.5   [num=0.768468044262 exact=0.768468044262]
+PASS  6g B_{1,s} closed form matches quadrature at s=0.333   [num=3.19318549757 exact=3.19318549757]
+
+==============================================================================
+total checks: 38   passed: 38   failed: 0
+ALL CHECKS PASSED
