@@ -1,0 +1,69 @@
+======================================================================
+Q5 SMALL CERTIFICATES (exact arithmetic)
+======================================================================
+
+[1] Block invariants
+  B1: mods=(2, 4) a=(1, 6) c={} c_value=4 size=8
+  B2: mods=(2, 4) a=(1, 14) c={} c_value=0 size=8
+  C: mods=(2, 8) a=(1, 12) c={} c_value=0 size=16
+  Cp: mods=(2, 8) a=(3, 4) c={} c_value=0 size=16
+  A+: mods=(2, 2, 4, 8) a=(1, 1, 2, 4) c={} c_value=4 size=128
+  A-: mods=(2, 2, 4, 8) a=(1, 1, 10, 4) c={} c_value=0 size=128
+
+[2] Real/chiral and anti-isometry maps
+  B1: real=True anti_map=((1, 2), (1, 1))
+  B2: real=True anti_map=((1, 2), (1, 1))
+  C: real=False anti_map=None
+  Cp: real=False anti_map=None
+  A+: real=True anti_map=((0, 1, 2, 0), (1, 0, 2, 4), (1, 1, 1, 2), (0, 1, 1, 5))
+  A-: real=True anti_map=((0, 1, 2, 0), (1, 0, 2, 4), (1, 1, 1, 2), (0, 1, 1, 1))
+
+  Exhaustive |Aut(C)|=16, |Anti(C)|=0 (must be 0)
+  C' = -C, and C is not isometric to -C: verified
+  C is metabolic: explicit Lagrangian L_C = {(0,0),(0,4),(1,2),(1,6)}
+  reality.tex B -> B2 map: ((1, 0), (1, 1))
+  reality.tex C -> C  map: ((1, 0), (0, 1))
+  reality.tex A -> A- map: ((0, 1, 0, 0), (1, 0, 0, 0), (0, 1, 1, 2), (0, 0, 1, 3))
+
+[3] Cancellation failure
+  B1+C isometric to B1+(-C): map ((0, 1, 2, 0), (1, 0, 0, 0), (0, 1, 1, 2), (0, 1, 1, 7))
+  B2+C isometric to B2+(-C): map ((0, 1, 2, 0), (1, 0, 0, 0), (0, 1, 1, 2), (0, 1, 1, 3))
+  B' = theta^{-1}(B2) in A has |B'|= 8 and |B'^perp|= 16 ; B' iso B2, B'^perp iso -C, C not iso -C => isometry B2->B' does not extend
+
+[4] Small-order lower bound for nondegenerate failure
+  order 1: 1 classes
+  order 2: 2 classes
+  order 4: 9 classes
+  order 8: 12 classes
+  order 16: 30 classes
+    order 1 real classes (1): [((), 0)]
+    order 2 real classes (0): []
+    order 4 real classes (3): [((('C', 1, 1), ('C', 1, 3)), 0), ((('E', 1),), 0), ((('F', 1),), 4)]
+    order 8 real classes (2): [((('C', 1, 1), ('C', 2, 3)), 4), ((('C', 1, 1), ('C', 2, 7)), 0)]
+    order 16 real classes (8): [((('C', 1, 1), ('C', 1, 1), ('C', 1, 1), ('C', 1, 1)), 4), ((('C', 1, 1), ('C', 1, 1), ('C', 1, 3), ('C', 1, 3)), 0), ((('C', 2, 1), ('C', 2, 3)), 4), ((('C', 2, 1), ('C', 2, 7)), 0), ((('E', 1), ('E', 1)), 0), ((('E', 1), ('F', 1)), 4), ((('E', 2),), 0), ((('F', 2),), 0)]
+  Chiral classes with c in {0,4}, order <=16:
+    order 1: 0 []
+    order 2: 0 []
+    order 4: 0 []
+    order 8: 0 []
+    order 16: 2 [(('C', 1, 1), ('C', 3, 3)), (('C', 1, 3), ('C', 3, 1))]
+  All 3x2=6 sums of a real order-4 class and a chiral c=0/4 order-16 class are chiral: verified
+  A+ = (real order4) + (real order32) and A- = (real order4) + (real order32): verified
+
+[5] Lagrangian extension failure at order 16
+  A=(Z/2)^4, q=(x1^2+x2^2+3x3^2+3x4^2)/4: |Aut|=20160, |Anti|=8
+  #Lagrangians = 2
+    L=[(0, 0, 0, 0), (0, 1, 0, 1), (1, 0, 1, 0), (1, 1, 1, 1)]: restrictions=2 < |Aut(L)|=6
+    L=[(0, 0, 0, 0), (0, 1, 1, 0), (1, 0, 0, 1), (1, 1, 1, 1)]: restrictions=2 < |Aut(L)|=6
+
+[5b] Characteristic Lagrangian failure E_2=(Z/4)^2, q=xy/4
+  E2: |Aut|=96, |Anti|=4
+  L0=2E2=[(0, 0), (0, 2), (2, 0), (2, 2)], characteristic=True, |Aut(L0)|=6, |restrictions|=2
+
+[6] Z/25 Lagrangian example
+  A25 mods (25,) a (25,) c 0
+  |Aut| 20 anti maps [((7,),), ((18,),)]
+   anti 7 maps 5 -> 10 = 5* 2
+   anti 18 maps 5 -> 15 = 5* 3
+
+ALL SMALL CERTIFICATES PASSED

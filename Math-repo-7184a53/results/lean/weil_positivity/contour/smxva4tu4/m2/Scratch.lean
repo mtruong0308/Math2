@@ -1,0 +1,12 @@
+import Mathlib
+open Filter
+#check Tendsto.congr'
+#check Tendsto.congr
+#check tendsto_nhds_unique
+#check nhdsWithin_le_nhds
+#check self_mem_nhdsWithin
+#check Metric.ball_mem_nhds
+#check Metric.mem_ball
+#check Complex.abs_re_le_norm
+#check Complex.norm_le_abs_re_add_abs_im
+#check Complex.normSq_eq_norm_sq

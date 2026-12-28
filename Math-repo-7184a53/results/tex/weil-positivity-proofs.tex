@@ -1,0 +1,2840 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black,citecolor=blue!50!black,
+  pdftitle={Weil positivity and the Riemann hypothesis: the proofs},
+  pdfauthor={M. Truong}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\LN}[1]{\texttt{#1}}
+
+\setlength{\emergencystretch}{3em}
+\tolerance=2000
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape Weil positivity and the Riemann hypothesis: the proofs}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+
+\title{\bfseries Weil positivity and the Riemann hypothesis:\\[0.3em]
+the proofs\\[0.5em]
+{\large\mdseries a proof companion to the Lean~4 status report}}
+
+\author{M.~Truong}
+\date{28 December 2026 --- draft}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This is the proof companion to the status report \emph{Weil positivity and the Riemann
+hypothesis: a Lean~4 formalization}.  We give, in ordinary mathematical prose, the proofs of
+the results that are stated in the status report: the elementary identities of the transform
+$\Phi_f$; the zero structure of $\zeta$ and the Riemann--von Mangoldt bound
+$N(T)\le C\,T\log T$; convergence of the symmetric zero sums; the truncated Mellin--Perron
+identity; Gauss's digamma representation and the archimedean identity; the real-part
+critical-line limit; the good-height Borel--Carath\'eodory bound; the multiplicity-weighted
+Weil explicit formula (unconditional; the distinct-zero form follows from simplicity of the
+zeros, \LN{SimpleNontrivialZeros}); and the easy half of Weil's criterion,
+$\mathrm{RH}\Rightarrow$ Weil positivity.  Weil's converse (positivity of the Weil quadratic
+form implies the Riemann hypothesis) is not proved in the formal development: it is cited
+from Weil's 1952 theorem and kept as the explicit hypothesis \LN{WeilConverse}; simplicity
+of the nontrivial zeros (\LN{SimpleNontrivialZeros}) is likewise a hypothesis, needed only
+for the distinct-zero form.  \textbf{No proof of the Riemann hypothesis is claimed.}
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+The status report \cite{report} describes a Lean~4 formalization of Weil's criterion for the
+Riemann hypothesis and states, with Lean names and status labels, what is proved and what
+is not.  This companion writes out the corresponding proofs in the usual mathematical
+language.  The statements are those of the status report; the Lean names are quoted in
+typewriter where useful.  Nothing here is a new proof of the Riemann hypothesis: the
+direction ``Weil positivity implies RH'' is the classical theorem of Weil \cite{Weil52} and
+is not proved in the formal development, where it is isolated as the hypothesis
+\LN{WeilConverse}.
+
+\paragraph{Conventions.}
+$\Lambda$ is the von Mangoldt function and $\psi=\Gamma'/\Gamma$ the digamma function,
+$\gamma_E$ Euler's constant.  For $f:\R\to\R$ we write
+\[
+  \widehat f(z)=\int_\R f(u)\,e^{izu}\,\dd u,\qquad
+  \Phi_f(s)=\int_\R f(u)\,e^{(s-\frac12)u}\,\dd u .
+\]
+A \emph{test function} is an even real $f\in C_c^\infty(\R)$ (\LN{EvenRealTest}).  The
+nontrivial zeros of $\zeta$ are the zeros of $\zeta$ other than $1$ and the trivial zeros
+$-2(n+1)$ ($n\in\N$) (\LN{WeilEF.NontrivialZero}); equivalently, they are exactly the zeros
+with $0<\operatorname{Re}\rho<1$ (\LN{ZetaZeroStructure.nontrivialZero\_iff}).  At the few
+places where $\zeta$ enters through its analytic continuation, the standard notation
+$\zeta'/\zeta$ is used; for the standard analytic theory of $\zeta$ we refer to
+\cite{Titchmarsh86,IK04}.  We write
+\[
+  Q_T(f)=\sum_{\substack{\rho\ \text{a nontrivial zero}\\ |\rho|\le T}}\Phi_f(\rho)^2 .
+\]
+
+\paragraph{What is proved in this companion.}
+Section~\ref{sec:elem} proves the elementary identities of $\Phi_f$;
+Section~\ref{sec:zeros} treats the zeros of $\zeta$ and the zero-counting bound;
+Section~\ref{sec:mp} proves the truncated Mellin--Perron identity;
+Section~\ref{sec:arch} proves Gauss's digamma representation and the archimedean identity;
+Section~\ref{sec:crit} proves the real-part critical-line limit;
+Section~\ref{sec:explicit} proves the good-height bound and the Weil explicit formula;
+Section~\ref{sec:weil} the easy half of Weil's criterion, the prime-only formula, and the
+criterion conditional on \LN{WeilConverse}.  Section~\ref{sec:open} recalls what is not
+proved.  Appendix~\ref{app:prereq} gives complete proofs of the analytic prerequisites
+used in the main text (Euler product and non-vanishing, the functional equation, growth
+bounds, Jensen's formula, the Borel--Carath\'eodory inequality, Fourier inversion, and
+the half-residue rectangle identity).
+
+Throughout, a reference such as \LN{WeilEF.Phi\_convSelf} names the Lean declaration that
+carries the certified version of the statement (in \LN{results/lean/weil\_positivity/});
+the proof written here is the mathematical argument behind that declaration.  Namespaces
+are omitted when they are clear from the context, and the typewriter font is also used for
+file paths and for a declaration applied to arguments.
+
+\section{Elementary identities of the transform \texorpdfstring{$\Phi_f$}{Phi}}\label{sec:elem}
+
+\begin{definition}\label{def:test}
+A function $f:\R\to\R$ is a \emph{test function} if it is $C^\infty$, compactly supported and
+even.  For such $f$ and $s\in\C$,
+\[
+  \widehat f(z)=\int_\R f(u)e^{izu}\dd u,\qquad
+  \Phi_f(s)=\int_\R f(u)e^{(s-\frac12)u}\dd u .
+\]
+\end{definition}
+
+\begin{proposition}\label{prop:elem}
+Let $f$ be a test function.  Then:
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item $\Phi_f(s)=\widehat f\bigl((s-\tfrac12)/i\bigr)$ for all $s\in\C$
+      (\LN{Phi\_eq\_fhat});
+\item $\overline{\Phi_f(s)}=\Phi_f(\bar s)$ (\LN{Phi\_conj});
+\item $\Phi_f(1-s)=\Phi_f(s)$ and in particular $\Phi_f(1)=\Phi_f(0)$
+      (\LN{Phi\_one\_sub}, \LN{Phi\_one\_eq\_Phi\_zero});
+\item $\Phi_f(\tfrac12+i\gamma)=\int_\R f(u)\cos(\gamma u)\dd u\in\R$ for $\gamma\in\R$
+      (\LN{Phi\_critical\_line});
+\item $s\mapsto\Phi_f(s)$ is entire (\LN{Phi\_differentiable});
+\item $\Phi_{f*f}(s)=\Phi_f(s)^2$, where $(f*f)(u)=\int_\R f(x)f(u-x)\dd x$
+      (\LN{Phi\_convSelf}).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) With $z=(s-\tfrac12)/i$ we have $izu=(s-\tfrac12)u$.
+(2) Since $f$ is real, conjugating the integrand replaces $e^{(s-\frac12)u}$ by
+$e^{(\bar s-\frac12)u}$.
+(3) Substituting $u\mapsto -u$ and using $f(-u)=f(u)$,
+\[
+  \Phi_f(1-s)=\int_\R f(-u)e^{(1-s-\frac12)(-u)}\dd u
+  =\int_\R f(u)e^{(s-\frac12)u}\dd u=\Phi_f(s),
+\]
+because $-(1-s-\tfrac12)=s-\tfrac12$; putting $s=0$ gives $\Phi_f(1)=\Phi_f(0)$.
+(4) $\Phi_f(\tfrac12+i\gamma)=\int_\R f(u)e^{i\gamma u}\dd u
+=\int_\R f(u)\cos(\gamma u)\dd u+i\int_\R f(u)\sin(\gamma u)\dd u$; the sine part is zero
+because $f$ is even and $\sin$ is odd.
+(5) On a compact set of $s$ the integrand is bounded by $|f(u)|e^{C|u|}$, which is
+integrable with compact support; differentiation under the integral gives
+$\Phi_f'(s)=\int_\R u f(u)e^{(s-\frac12)u}\dd u$, and induction gives all derivatives.
+(6) By Fubini,
+\[
+  \Phi_{f*f}(s)=\iint f(x)f(y)e^{(s-\frac12)(x+y)}\dd x\dd y
+  =\Bigl(\int_\R f(x)e^{(s-\frac12)x}\dd x\Bigr)^2=\Phi_f(s)^2. \qedhere
+\]
+\end{proof}
+
+\section{The zeros of \texorpdfstring{$\zeta$}{zeta} and the zero-counting bound}\label{sec:zeros}
+
+\begin{definition}[Nontrivial zero; \LN{WeilEF.NontrivialZero}]
+$\rho\in\C$ is a \emph{nontrivial zero} if $\zeta(\rho)=0$, $\rho\ne1$ and $\rho$ is not of
+the form $-2(n+1)$ with $n\in\N$.  For $T\ge0$, \LN{zeroSet T} is the finite set of
+nontrivial zeros with $|\rho|\le T$.
+\end{definition}
+
+\begin{lemma}[Zero structure]\label{lem:zerostruct}
+\leavevmode
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item If $\zeta(s)=0$, then either $s=-2(n+1)$ for some $n\in\N$, or
+      $0<\operatorname{Re}s<1$ (\LN{zeta\_eq\_zero\_imp\_trivial\_or\_strip}).
+\item $\zeta(s)=0$ with $\operatorname{Re}s\le0$ iff $s=-2(n+1)$ for some $n\in\N$
+      (\LN{trivial\_zero\_iff}).
+\item $\rho$ is a nontrivial zero iff $\zeta(\rho)=0$ and $0<\operatorname{Re}\rho<1$
+      (\LN{nontrivialZero\_iff}).
+\item If $\rho$ is a nontrivial zero, so are $\bar\rho$, $1-\rho$ and $1-\bar\rho$
+      (\LN{NontrivialZero.conj}, \LN{NontrivialZero.one\_sub}).
+\item For every $T$ the set $\{\rho:\ \rho\text{ nontrivial zero},\
+      |\operatorname{Im}\rho|\le T\}$ is finite
+      (\LN{finite\_nontrivialZeros\_im\_le}).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We use the following standard facts, writing them alongside their Lean names.
+First, $\zeta(s)\ne0$ for $\operatorname{Re}s\ge1$: for $\operatorname{Re}s>1$ this is
+the Euler product, and on the line $\operatorname{Re}s=1$ it is the classical
+non-vanishing theorem \cite{Titchmarsh86,IK04}; at $s=1$ the function has its pole and
+therefore no zero.  In Lean, where the function is total and the value at $1$ is
+ascribed a nonzero constant, this is the single lemma
+\LN{riemannZeta\_ne\_zero\_of\_one\_le\_re}.  Second, the functional equation in the
+form of \LN{riemannZeta\_one\_sub}: for $u\in\C$ such that $u\ne-n$ for every $n\in\N$
+and $u\ne1$,
+\[
+  \zeta(1-u)=2\,(2\pi)^{-u}\,\Gamma(u)\,\cos\Bigl(\frac{\pi u}{2}\Bigr)\,\zeta(u).
+\]
+Third, we use that $\Gamma$ has no zeros (its reciprocal $1/\Gamma$ is entire with zeros
+only at $0,-1,-2,\dots$), so $\Gamma(u)\ne0$ for $u\ne-n$ ($n\in\N$)
+(\LN{Complex.Gamma\_ne\_zero}), that $\cos w=0$ iff $w=(2k+1)\pi/2$ for some $k\in\Z$
+(\LN{Complex.cos\_eq\_zero\_iff}), $\zeta(0)=-\tfrac12$ (\LN{riemannZeta\_zero}),
+and $\zeta(\bar s)=\overline{\zeta(s)}$ (\LN{riemannZeta\_conj}, from the real
+Dirichlet coefficients and analytic continuation).  Recall that
+\LN{WeilEF.NontrivialZero} and \LN{ZetaZeroStructure.NontrivialZero} are the same
+definition: $\rho$ is a nontrivial zero iff $\rho\in\mathtt{riemannZetaZeros}$,
+$\rho\ne1$, and $\rho\ne-2(n+1)$ for all $n\in\N$.
+
+\smallskip
+\textbf{(1).}  Let $\zeta(s)=0$.  By the non-vanishing on $\operatorname{Re}s\ge1$ we
+have $\operatorname{Re}s<1$.  If $\operatorname{Re}s>0$, then
+$0<\operatorname{Re}s<1$ and we are done.  Suppose therefore that
+$\operatorname{Re}s\le0$.  Then $s\ne0$, because $\zeta(0)=-\tfrac12$.  Put $u=1-s$.
+Then $\operatorname{Re}u=1-\operatorname{Re}s\ge1$, so $\zeta(u)\ne0$; also $u\ne1$,
+since $s\ne0$, and $u\ne-n$ for every $n\in\N$, since $\operatorname{Re}u\ge1$ while
+$\operatorname{Re}(-n)=-n\le0$.  Applying the functional equation at $u$ gives
+\[
+  0=\zeta(s)=\zeta(1-u)
+   =2\,(2\pi)^{-u}\,\Gamma(u)\,\cos\Bigl(\frac{\pi u}{2}\Bigr)\,\zeta(u).
+\]
+The complex numbers $2$, $(2\pi)^{-u}=\exp(-u\log(2\pi))$ and $\Gamma(u)$ are nonzero
+(the last by \LN{Complex.Gamma\_ne\_zero}), and $\zeta(u)\ne0$; hence
+$\cos(\pi u/2)=0$.  By \LN{Complex.cos\_eq\_zero\_iff} there is $k\in\Z$ with
+$\pi u/2=(2k+1)\pi/2$.  Cancelling $\pi\ne0$ gives $u=2k+1$, hence
+$s=1-u=-2k$.  Taking real parts, $-2k=\operatorname{Re}s\le0$, so $k\ge0$; and $k\ne0$
+because $s\ne0$.  Thus $k\ge1$, and with $n=k-1\in\N$ we obtain
+$s=-2k=-2(n+1)$.
+
+\smallskip
+\textbf{(2).}  If $\zeta(s)=0$ and $\operatorname{Re}s\le0$, the alternative
+$0<\operatorname{Re}s<1$ in (1) is impossible, so $s=-2(n+1)$ for some $n\in\N$.
+Conversely, let $s=-2(n+1)$ with $n\in\N$ and put $u=1-s=2n+3\ge3$.  Then $u\ne1$ and
+$u\ne-m$ for every $m\in\N$, so the functional equation gives
+\[
+  \zeta(s)=\zeta(1-u)
+  =2\,(2\pi)^{-u}\,\Gamma(u)\,\cos\Bigl(\frac{\pi u}{2}\Bigr)\,\zeta(u)=0,
+\]
+because $\pi u/2=(2(n+1)+1)\pi/2$ and therefore $\cos(\pi u/2)=0$ by
+\LN{Complex.cos\_eq\_zero\_iff} (with $k=n+1$).  Moreover
+$\operatorname{Re}s=-2(n+1)\le0$.  This is
+\LN{riemannZeta\_neg\_two\_mul\_nat\_add\_one}.
+
+\smallskip
+\textbf{(3).}  If $\rho$ is a nontrivial zero, then by definition
+$\zeta(\rho)=0$, and (1) gives either $\rho=-2(n+1)$ for some $n\in\N$, which is
+excluded by the definition, or $0<\operatorname{Re}\rho<1$.  Conversely, if
+$\zeta(\rho)=0$ and $0<\operatorname{Re}\rho<1$, then
+$\rho\in\mathtt{riemannZetaZeros}$ (\LN{mem\_riemannZetaZeros}); $\rho\ne1$ because
+$\operatorname{Re}\rho<1=\operatorname{Re}1$; and $\rho\ne-2(n+1)$ for every $n\in\N$ because
+$\operatorname{Re}(-2(n+1))=-2(n+1)\le0<\operatorname{Re}\rho$.  Hence $\rho$ is a
+nontrivial zero (\LN{nontrivialZero\_iff}).
+
+\smallskip
+\textbf{(4).}  Let $\rho$ be a nontrivial zero.  By (3), $\zeta(\rho)=0$ and
+$0<\operatorname{Re}\rho<1$.
+
+\emph{Conjugation.}  Since $\zeta(\bar s)=\overline{\zeta(s)}$, we have
+$\zeta(\bar\rho)=\overline{\zeta(\rho)}=0$, and
+$\operatorname{Re}\bar\rho=\operatorname{Re}\rho\in(0,1)$; by (3), $\bar\rho$ is a
+nontrivial zero (\LN{NontrivialZero.conj}).
+
+\emph{The symmetry $s\mapsto1-s$.}  Let $s\in\C$ with $0<\operatorname{Re}s<1$.
+Then $s\ne1$, and $s\ne-n$ for every $n\in\N$ because $\operatorname{Re}s>0$ while
+$\operatorname{Re}(-n)=-n\le0$; so the functional equation at $s$ reads
+\[
+  \zeta(1-s)=2\,(2\pi)^{-s}\,\Gamma(s)\,\cos\Bigl(\frac{\pi s}{2}\Bigr)\,\zeta(s).
+\]
+Its prefactor is nonzero: $2\ne0$; $(2\pi)^{-s}=\exp(-s\log(2\pi))\ne0$;
+$\Gamma(s)\ne0$ by \LN{Complex.Gamma\_ne\_zero}; and $\cos(\pi s/2)\ne0$, since
+$\cos(\pi s/2)=0$ would give, by \LN{Complex.cos\_eq\_zero\_iff}, an integer
+$k\in\Z$ with $\pi s/2=(2k+1)\pi/2$, i.e.\ $s=2k+1$ and
+$\operatorname{Re}s=2k+1\in\Z$, contradicting $0<\operatorname{Re}s<1$.
+Therefore $\zeta(1-s)=0\iff\zeta(s)=0$
+(\LN{riemannZeta\_one\_sub\_eq\_zero\_iff}).  With $s=\rho$ this gives
+$\zeta(1-\rho)=0$, and $\operatorname{Re}(1-\rho)=1-\operatorname{Re}\rho\in(0,1)$;
+so $1-\rho$ is a nontrivial zero by (3) (\LN{NontrivialZero.one\_sub}).
+Equivalently, in terms of the completed entire function $\xi$ of the proof of
+Theorem~\ref{thm:rvm} (\LN{XiBasic.xi}), (3) and \LN{XiBasic.xi\_eq\_zero\_iff} give
+$\xi(\rho)=0$, then $\xi(1-\rho)=\xi(\rho)=0$ by \LN{XiBasic.xi\_one\_sub}, and
+\LN{XiBasic.xi\_eq\_zero\_iff} again yields $\zeta(1-\rho)=0$ and
+$0<\operatorname{Re}(1-\rho)<1$.
+
+\emph{The fourth point.}  Since $\bar\rho$ is a nontrivial zero, the previous paragraph
+applied to $\bar\rho$ shows that $1-\bar\rho$ is a nontrivial zero; equivalently,
+$1-\bar\rho=\overline{1-\rho}$ and the conjugation symmetry applied to $1-\rho$ gives
+the same conclusion (\LN{NontrivialZero.one\_sub\_conj} in \LN{ZetaZeroStructure}).
+
+\smallskip
+\textbf{(5).}  Fix $T\in\R$ and put $R=1+\max(T,0)$.  Let $\rho$ be a nontrivial zero
+with $|\operatorname{Im}\rho|\le T$.  By (3), $0<\operatorname{Re}\rho<1$, so
+$|\operatorname{Re}\rho|\le1$; also
+$|\operatorname{Im}\rho|\le T\le\max(T,0)$.  Hence
+\[
+  \|\rho\|
+  =\sqrt{(\operatorname{Re}\rho)^2+(\operatorname{Im}\rho)^2}
+  \le |\operatorname{Re}\rho|+|\operatorname{Im}\rho|
+  \le 1+\max(T,0)=R ,
+\]
+the first inequality following by squaring.  Thus every such $\rho$ lies in the
+compact closed disc $D=\{z\in\C:|z|\le R\}$ and in $\mathtt{riemannZetaZeros}$.
+The zeros of the meromorphic function $\zeta$ are discrete: on the connected open
+set $\C\setminus\{1\}$ the identity theorem applies to the analytic function $\zeta$,
+which is not identically zero, so its zeros have no accumulation point there; and
+near the simple pole $1$ one has $(s-1)\zeta(s)\to1\ne0$, so a punctured neighbourhood
+of $1$ contains no zero either.  Therefore a compact set contains only finitely many
+zeros; formally, \LN{IsCompact.inter\_riemannZetaZeros\_finite} says that
+$D\cap\mathtt{riemannZetaZeros}$ is finite.  The set
+$\{\rho:\ \rho\text{ nontrivial zero},\ |\operatorname{Im}\rho|\le T\}$ is a subset
+of this finite set and is therefore finite (\LN{finite\_nontrivialZeros\_im\_le}).
+\end{proof}
+
+\begin{definition}[Zero-counting bound; \LN{WeilZeroConv.ZeroCountingBound}]
+\leavevmode
+\[
+  \exists C>0,\ \forall T\ge2:\qquad \#\{\rho\in\texttt{zeroSet}\,T\}\ \le\ C\,T\log T .
+\]
+\end{definition}
+
+\begin{theorem}[Riemann--von Mangoldt upper bound; \LN{TargetA.zeroCountingBound}]\label{thm:rvm}
+The zero-counting bound holds: there is $C>0$ with $N(T):=\#\texttt{zeroSet}\,T\le C\,T\log T$
+for all $T\ge2$.
+\end{theorem}
+
+\begin{proof}
+Let
+\[
+  \xi(s)=\tfrac12\,s(s-1)\,\pi^{-s/2}\Gamma\bigl(\tfrac s2\bigr)\zeta(s)
+  =\tfrac12\bigl(s(s-1)\,Z(s)+1\bigr),
+\]
+where $Z=\mathtt{completedRiemannZeta}_0$ (the Lean identifier has a
+subscript zero) is Mathlib's pole-free completed zeta function, characterized by
+$Z(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)+\tfrac1s+\tfrac1{1-s}$; the product $s(s-1)Z(s)$ is entire
+and has value $0$ at $s=0,1$.  Here $\xi$ is \LN{XiBasic.xi}, and $\xi$ is entire,
+$\xi(0)=\xi(1)=\tfrac12$, and its zeros are exactly the nontrivial zeros of $\zeta$
+(\LN{XiBasic.xi\_eq\_zero\_iff}).  The growth bound is
+\[
+  |\xi(s)|\ \le\ \exp\bigl(C(\|s\|+3)\log(\|s\|+3)\bigr)\qquad (\|s\|\ge2)
+  \tag{3.1}
+\]
+(\LN{XiBasic.exists\_xi\_bound}); it follows from the analytic continuation and growth of
+the completed zeta function and of Euler's Gamma function (Stirling's formula).
+
+Jensen's formula for an entire function $\xi$ with $\xi(0)\ne0$, applied to the circle
+$|s|=2T$ (Figure~\ref{fig:jensen}; zeros counted with multiplicity), reads
+\[
+  \log|\xi(0)|+\sum_{|\rho|\le 2T}\log\frac{2T}{|\rho|}
+  =\frac{1}{2\pi}\int_0^{2\pi}\log|\xi(2Te^{i\theta})|\dd\theta
+  \le \max_{|s|=2T}\log|\xi(s)|\ \le C'\,T\log T
+\]
+by (3.1).  Every zero with $|\rho|\le T$ contributes at least $\log 2$ to the sum, so
+$N(T)\log2\le C'\,T\log T+\log 2$, i.e.\ $N(T)\le C\,T\log T$.  The formal proof uses
+Mathlib's Jensen formula for the divisor sum, \LN{AnalyticOnNhd.sum\_divisor\_le}, on
+$\operatorname{closedBall}(0,T)\subset\operatorname{closedBall}(0,2T)$
+(\LN{contour/TargetA.lean}).
+\end{proof}
+
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>={Stealth[length=2mm]},font=\small]
+  \draw[->] (-3.0,0) -- (3.1,0) node[right] {$\operatorname{Re}s$};
+  \draw[->] (0,-2.8) -- (0,2.9) node[above] {$\operatorname{Im}s$};
+  \fill[blue!6] (0,0) circle (1.22);
+  \draw[dashed,blue!60!black] (0,0) circle (1.22);
+  \draw[thick] (0,0) circle (2.45);
+  \foreach \p in {(0.38,0.58),(-0.55,0.25),(0.05,-0.62),(-0.42,-0.55),(0.72,-0.32)}
+    \fill[red!75!black] \p circle (1.4pt);
+  \foreach \p in {(1.58,0.78),(-1.35,1.18),(-1.62,-0.55),(0.78,-1.80),(1.60,-1.10)}
+    \fill[red!75!black] \p circle (1.4pt);
+  \fill (0,0) circle (1.4pt);
+  \node[below right,inner sep=1pt] at (0.06,-0.05) {$\xi(0)=\tfrac12$};
+  \node[fill=white,inner sep=1pt,text=blue!60!black] at (0.95,0.82) {$|s|=T$};
+  \node[fill=white,inner sep=1pt] at (2.20,1.48) {$|s|=2T$};
+  \node[red!75!black] at (-1.95,-2.10) {zeros $\rho$};
+  \draw[->,red!75!black,thin] (-1.25,-1.92) -- (-0.60,-0.68);
+\end{tikzpicture}
+\caption{Jensen's formula on the circle $|s|=2T$ (Theorem~\ref{thm:rvm}). Every zero with
+$|\rho|\le T$ (inner disk) contributes $\log(2T/|\rho|)\ge\log2$ to the divisor sum; the
+zeros with $T<|\rho|\le2T$ contribute nonnegative terms, and the circle average is at most
+$\max_{|s|=2T}\log|\xi(s)|\le C'T\log T$ by the growth bound (3.1).}
+\label{fig:jensen}
+\end{figure}
+
+\begin{lemma}[Rapid decay of $\Phi_f$]\label{lem:decay}
+Let $f$ be a test function and $a\le b$.  For every $n\in\N$ there is $C_n\ge0$ such that
+\[
+  |\Phi_f(s)|\ \le\ \frac{C_n}{(1+|\operatorname{Im}s|)^n}\qquad
+  \text{for all }s\text{ with }a\le\operatorname{Re}s\le b .
+\]
+(\LN{WeilFourier.exists\_Phi\_decay\_strip\_pow}.)
+\end{lemma}
+
+\begin{proof}
+$\Phi_f(\sigma+it)=\int_\R f(u)e^{(\sigma-\frac12)u}e^{itu}\dd u$.  For $|t|\le1$ the
+crude bound $|\Phi_f(s)|\le C_0$ (from compact support) suffices.  For $|t|>1$, integrating
+by parts $n$ times in $u$ and using that $f$ is $C^\infty$ with compact support, the boundary
+terms vanish and one gains a factor $(it)^{-n}$; the remaining integral is bounded uniformly
+for $\sigma\in[a,b]$ since $f$ has compact support, so $|\Phi_f(s)|\le C_n|t|^{-n}\le
+2^nC_n(1+|t|)^{-n}$; combining the constants gives the claim.
+\end{proof}
+
+\begin{theorem}[Convergence of the zero sums; \LN{TargetA.weilConvergence}]\label{thm:conv}
+For every test function $f$ the real parts $\operatorname{Re}Q_T(f)$ converge as $T\to\infty$
+(\LN{WeilEF.WeilConvergence}).  In fact the argument below proves the absolute convergence of
+$\sum_\rho\Phi_f(\rho)^2$, hence convergence of $Q_T(f)$ in $\C$ (compare
+\LN{WeilZeroConv.tendsto\_Qtrunc}).
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:decay} with $n=4$ and $\sigma=\operatorname{Re}\rho\in(0,1)$ (so
+$1+|\operatorname{Im}\rho|\ge(1+|\rho|)/2$), $|\Phi_f(\rho)|^2\le C(1+|\rho|)^{-4}$.  By the zero-counting bound and partial summation
+(or direct comparison with $\int_1^\infty (1+t)^{-4}\dd N(t)$, $N(t)\le Ct\log t$),
+\[
+  \sum_{|\rho|\le T}|\Phi_f(\rho)|^2\ \le\ C\sum_{|\rho|\le T}(1+|\rho|)^{-4}\ \le\ C'
+  + C''\int_1^\infty \frac{N(t)}{(1+t)^{5}}\dd t<\infty .
+\]
+Hence $\sum_\rho\Phi_f(\rho)^2$ converges absolutely, and its real part converges to a
+limit $L$; that is \LN{IsWeilLimit f L}.
+\end{proof}
+
+\section{The truncated Mellin--Perron identity}\label{sec:mp}
+
+\begin{theorem}[Truncated Mellin--Perron; \LN{WeilMP.mellinPerron}]\label{thm:mellinperron}
+Let $g$ be a test function and $c>1$.  Then, as $T\to\infty$,
+\[
+  \frac{1}{2\pi}\int_{-T}^{T}\Bigl(-\frac{\zeta'}{\zeta}\Bigr)(c+it)\,\Phi_g(c+it)\dd t
+  \ \longrightarrow\ \sum_{n\ge1}\frac{\Lambda(n)}{\sqrt n}\,g(\log n).
+  \tag{4.1}
+\]
+(Equivalently the limit is $\frac12\mathrm{primeSumGen}(g)$, where
+$\mathrm{primeSumGen}(g)=\sum_{n\ge1}\Lambda(n)n^{-1/2}\bigl(g(\log n)+g(-\log n)\bigr)$;
+$\mathrm{primeSum}(g)=2\sum_{n\ge1}\Lambda(n)n^{-1/2}g(\log n)$, and
+$\mathrm{primeSumGen}(g)=\mathrm{primeSum}(g)$ for even $g$.)
+\end{theorem}
+
+\begin{proof}
+For $\operatorname{Re}s=c>1$ the Dirichlet series $-\zeta'/\zeta(s)=\sum_{n\ge1}\Lambda(n)n^{-s}$
+converges absolutely and locally uniformly.  Inserting it into the left-hand side of (4.1)
+and using $\Phi_g(c+it)=\int_\R g(u)e^{(c-\frac12)u}e^{itu}\dd u$:
+\[
+\begin{aligned}
+  \frac{1}{2\pi}\int_{-T}^{T}\Bigl(-\frac{\zeta'}{\zeta}\Bigr)(c+it)\Phi_g(c+it)\dd t
+  &=\sum_{n\ge1}\Lambda(n)n^{-c}\,\frac{1}{2\pi}\int_{-T}^{T}\Phi_g(c+it)e^{-it\log n}\dd t\\
+  &=\sum_{n\ge1}\Lambda(n)n^{-c}\int_{\R}g(u)e^{(c-\frac12)u}
+     \Bigl(\frac{1}{2\pi}\int_{-T}^{T}e^{it(u-\log n)}\dd t\Bigr)\dd u .
+\end{aligned}
+\]
+The inner integral is the Dirichlet kernel $D_T(u-\log n)=\sin(T(u-\log n))/(\pi(u-\log n))$,
+so the $u$-integral is $\int_\R g(u)e^{(c-\frac12)u}D_T(u-\log n)\dd u$, an approximate
+identity: it tends to $g(\log n)\,e^{(c-\frac12)\log n}=g(\log n)\,n^{c-\frac12}$ as
+$T\to\infty$ by continuity of $g$ at $\log n$.  Therefore each term tends to
+$\Lambda(n)n^{-c}g(\log n)n^{c-\frac12}=\Lambda(n)n^{-\frac12}g(\log n)$.
+
+To pass to the series, note that on the line $\operatorname{Re}s=c$ the function
+$\Phi_g(c+it)$ decays as $|t|\to\infty$: repeated integration by parts (as $g$ is smooth
+with compact support) gives $|\Phi_g(c+it)|\le C'(1+t^2)^{-1}$ with $C'$ independent of
+$T$.  Hence the $n$-th summand is, uniformly in $T$,
+\[
+  \Bigl|\Lambda(n)n^{-c}\,\frac{1}{2\pi}\int_{-T}^{T}\Phi_g(c+it)e^{-it\log n}\dd t\Bigr|
+  \ \le\ \Lambda(n)n^{-c}\,\frac{1}{2\pi}\int_\R|\Phi_g(c+it)|\dd t
+  \ =\ C''\,\Lambda(n)n^{-c},
+\]
+and $\sum_n\Lambda(n)n^{-c}<\infty$ for $c>1$; dominated convergence for series gives (4.1).
+The formal statement is \LN{WeilMP.mellinPerron}.
+\end{proof}
+
+\section{Gauss's digamma representation and the archimedean identity}\label{sec:arch}
+
+\begin{theorem}[Gauss's representation; \LN{GaussProof.digamma\_eq\_integral}]\label{thm:gauss}
+For $\operatorname{Re}s>0$,
+\[
+  \psi(s)=-\gamma_E+\int_0^1\frac{1-x^{s-1}}{1-x}\,\dd x .
+  \tag{5.1}
+\]
+\end{theorem}
+
+\begin{proof}
+For $\operatorname{Re}s>0$ and $\operatorname{Re}t>0$, the Beta integral gives
+\[
+  B(s,t)=\int_0^1x^{s-1}(1-x)^{t-1}\dd x=\frac{\Gamma(s)\Gamma(t)}{\Gamma(s+t)} .
+\]
+As $t\to0^+$, $\Gamma(t)=t^{-1}-\gamma_E+O(t)$ and
+$\Gamma(s+t)=\Gamma(s)\bigl(1+t\psi(s)+O(t^2)\bigr)$; hence
+\[
+  B(s,t)=\bigl(t^{-1}-\gamma_E+O(t)\bigr)\bigl(1-t\psi(s)+O(t^2)\bigr)
+  =t^{-1}-\gamma_E-\psi(s)+O(t).
+\]
+On the other hand, since $\int_0^1(1-x)^{t-1}\dd x=t^{-1}$,
+\[
+  B(s,t)-t^{-1}=\int_0^1\bigl(x^{s-1}(1-x)^{t-1}-(1-x)^{t-1}\bigr)\dd x
+  =\int_0^1(x^{s-1}-1)(1-x)^{t-1}\dd x .
+\]
+As $t\to0^+$ the integrand tends to $(x^{s-1}-1)/(1-x)$, which is integrable on $(0,1)$
+for $\operatorname{Re}s>0$: for $0<t<1$ one has $(1-x)^{t-1}\le(1-x)^{-1}$; near $x=1$,
+$x^{s-1}-1=(s-1)\log x+O((x-1)^2)$ is $O(1-x)$, so the integrand is bounded there; near
+$x=0$ it is dominated by $x^{\sigma-1}+1$ with $\sigma=\operatorname{Re}s>0$, which is
+integrable.  Dominated convergence yields
+\[
+  -\gamma_E-\psi(s)=\int_0^1\frac{x^{s-1}-1}{1-x}\dd x
+  =-\int_0^1\frac{1-x^{s-1}}{1-x}\dd x,
+\]
+which is (5.1).
+\end{proof}
+
+Setting $s=\tfrac14+\tfrac{it}{2}$ and substituting $x=e^{-2u}$ gives the real form
+\[
+  \operatorname{Re}\psi\Bigl(\tfrac14+\tfrac{it}{2}\Bigr)
+  =-\gamma_E+\int_0^\infty\frac{2\bigl[e^{-2u}-e^{-u/2}\cos(tu)\bigr]}{1-e^{-2u}}\dd u
+  \tag{5.2}
+\]
+(\LN{WeilArch.gaussDigamma}), where the integral converges absolutely (near $u=0$ the
+integrand is bounded; at $\infty$ it is $O(e^{-u/2})$).
+
+\begin{definition}[Archimedean integral and $x$-side]
+For $g\in C_c^\infty(\R)$ (in Lean \LN{WeilEF.archIntegral} is defined, by the same
+formula, for every $g:\R\to\R$) put
+\[
+  \mathrm{archIntegral}(g)=\frac{1}{2\pi}\int_\R\Bigl(\int_\R g(u)\cos(tu)\dd u\Bigr)
+  \Bigl(-\log\pi+\operatorname{Re}\psi\bigl(\tfrac14+\tfrac{it}{2}\bigr)\Bigr)\dd t,
+\]
+and, for $L>0$,
+\[
+  \mathrm{archX}(g,L)=-\bigl(\gamma_E+\log\pi+\log(1-e^{-4L})\bigr)g(0)
+  +\int_0^{2L}\frac{2\,[e^{-2x}g(0)-e^{-x/2}g(x)]}{1-e^{-2x}}\dd x .
+\]
+\end{definition}
+
+\begin{theorem}[Archimedean identity; \LN{WeilArch.archimedeanIdentity}]\label{thm:arch}
+Let $f$ be a test function and $L>0$ with $\operatorname{supp}f\subset[-L,L]$.  Then
+\[
+  \mathrm{archIntegral}(f*f)=\mathrm{archX}(f*f,L).
+  \tag{5.3}
+\]
+\end{theorem}
+
+\begin{proof}
+Let $g\in C_c^\infty(\R)$ be even and real with support in $[-2L,2L]$ (in the application
+$g=f*f$ with $f$ a test function).  Insert (5.2) and multiply by
+$\widehat g(t)/(2\pi)$.  Fourier inversion for the even function $g$ gives
+\[
+  \frac{1}{2\pi}\int_\R\widehat g(t)\dd t=g(0),\qquad
+  \frac{1}{2\pi}\int_\R\widehat g(t)\cos(tx)\dd t=g(x) .
+\]
+Integrating (5.2) against $\widehat g(t)$ and using these identities,
+\[
+\begin{aligned}
+  \frac{1}{2\pi}\int_\R\widehat g(t)\Bigl[\operatorname{Re}\psi\bigl(\tfrac14+\tfrac{it}{2}\bigr)-\log\pi\Bigr]\dd t
+  &=-(\gamma_E+\log\pi)g(0)\\
+  &\quad+\int_0^\infty\frac{2\,[e^{-2x}g(0)-e^{-x/2}g(x)]}{1-e^{-2x}}\dd x .
+\end{aligned}
+\]
+(The interchange of the $t$- and $x$-integrals is justified by absolute convergence: since
+$g\in C_c^\infty$, integration by parts gives $|\widehat g(t)|\le C_N(1+|t|)^{-N}$ for
+every $N$; with the kernel $\operatorname{archK}(t,x)=2(e^{-2x}-e^{-x/2}\cos(tx))/(1-e^{-2x})$
+of (5.2) and the bound $|\operatorname{archK}(t,x)|\le100(1+t^2)e^{-x/2}$ of the Lean
+proof (\LN{Arch.archK\_abs\_le}, $x>0$), taking $N=4$ gives
+$\iint|\widehat g(t)\operatorname{archK}(t,x)|\dd x\dd t<\infty$.)
+Since $g(x)=0$ for $x>2L$, splitting the $x$-integral at $2L$ leaves the tail
+\[
+  \int_{2L}^\infty\frac{2e^{-2x}g(0)}{1-e^{-2x}}\dd x
+  =g(0)\bigl[\log(1-e^{-2x})\bigr]_{2L}^{\infty}=-g(0)\log(1-e^{-4L}).
+\]
+Inserting this gives (5.3) for $g$.  Applying it to $g=f*f$ — which is even, smooth,
+supported in $[-2L,2L]$ — gives the archimedean identity in the form used in the
+explicit formula.  The formal statements are \LN{WeilArch.archimedeanIdentity} and
+\LN{WeilArch.archimedeanIdentity\_general\_unconditional}.
+\end{proof}
+
+\section{The real-part critical-line limit}\label{sec:crit}
+
+\begin{definition}
+For a test function $g$ and $T>0$ let
+\[
+  \mathrm{critLineRePartial}(g,T)
+  =\frac{1}{2\pi}\int_{-T}^{T}\operatorname{Re}\Bigl[\Bigl(-\frac{\zeta'}{\zeta}\Bigr)\bigl(\tfrac12+it\bigr)\,
+  \Phi_g\bigl(\tfrac12+it\bigr)\Bigr]\dd t .
+\]
+\end{definition}
+
+\begin{theorem}[\LN{WeilCritLineRe.tendsto\_two\_mul\_critLineRePartial}]\label{thm:crit}
+For every test function $g$,
+\[
+  2\,\mathrm{critLineRePartial}(g,T)\ \longrightarrow\ \mathrm{archIntegral}(g)
+  \qquad(T\to\infty).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $g$ be a test function. Put
+\[
+  \varphi(t)=\int_{\R}g(u)\cos(tu)\dd u,\qquad
+  \psi_0(t)=\operatorname{Re}\psi\Bigl(\tfrac14+\frac{it}{2}\Bigr)
+  \qquad(t\in\R),
+\]
+and write
+\[
+  s=\tfrac12+it,\qquad \Gamma_{\R}(s)=\pi^{-s/2}\Gamma\bigl(\tfrac s2\bigr),
+  \qquad \mathcal Z(s)=\Gamma_{\R}(s)\zeta(s).
+\]
+By Proposition~\ref{prop:elem}(4),
+\[
+  \Phi_g\bigl(\tfrac12+it\bigr)=\varphi(t)\in\R .
+  \tag{1}
+\]
+We first record the critical-line identity. For $t\in\R$ with $\zeta(\tfrac12+it)\ne0$,
+the completed zeta function $\mathcal Z$ is nonzero at $s=\tfrac12+it$, and the
+functional equation $\mathcal Z(s)=\mathcal Z(1-s)$ together with the conjugation
+symmetry $\mathcal Z(\bar s)=\overline{\mathcal Z(s)}$ (for $\operatorname{Re}s>0$)
+gives, since $\bar s=1-s$,
+\[
+  \mathcal Z(s)=\mathcal Z(1-s)=\mathcal Z(\bar s)=\overline{\mathcal Z(s)} .
+\]
+Thus $t\mapsto\mathcal Z(\tfrac12+it)$ is real-valued. Its derivative with respect to
+$t$ is therefore real, while the chain rule gives $i\mathcal Z'(s)$. Writing
+$\mathcal Z'(s)=a+ib$ with $a,b\in\R$, the condition $i\mathcal Z'(s)=-b+ia\in\R$
+forces $a=0$; hence $\operatorname{Re}(\mathcal Z'/\mathcal Z)(s)=0$. On the other
+hand, differentiating $\Gamma_{\R}(s)=\pi^{-s/2}\Gamma(s/2)$ logarithmically gives
+\[
+  \frac{\Gamma_{\R}'}{\Gamma_{\R}}(s)
+  =-\frac12\log\pi+\frac12\,\psi\bigl(\tfrac s2\bigr),
+\]
+and $\zeta=\mathcal Z/\Gamma_{\R}$ yields
+\[
+  -\frac{\zeta'}{\zeta}(s)
+  =-\frac{\mathcal Z'}{\mathcal Z}(s)
+   +\frac{\Gamma_{\R}'}{\Gamma_{\R}}(s).
+\]
+Taking real parts and substituting $s=\tfrac12+it$,
+\[
+  \operatorname{Re}\Bigl(-\frac{\zeta'}{\zeta}\Bigl(\tfrac12+it\Bigr)\Bigr)
+  =-\frac12\log\pi+\frac12\,\psi_0(t).
+  \tag{2}
+\]
+The exceptional set $E=\{t\in\R:\zeta(\tfrac12+it)=0\}$ has Lebesgue measure zero:
+on every interval $[-n,n]$ the function $t\mapsto\zeta(\tfrac12+it)$ is analytic and
+not identically zero, hence has finitely many zeros there, and $E$ is a countable
+union of these finite sets. Thus (2) holds for almost every $t\in\R$.
+
+Next we bound $\psi_0$. By Theorem~\ref{thm:gauss}, followed by the substitution
+$x=e^{-2u}$ (so $\dd x=-2e^{-2u}\dd u$),
+\[
+  \psi_0(t)=-\gamma_E+\int_0^\infty K(t,x)\dd x,
+  \qquad
+  K(t,x)=\frac{2\bigl(e^{-2x}-e^{-x/2}\cos(tx)\bigr)}{1-e^{-2x}} .
+  \tag{3}
+\]
+For $x>0$ one has $e^{2x}\ge1+2x$, hence
+\[
+  1-e^{-2x}\ge 1-\frac{1}{1+2x}=\frac{2x}{1+2x}>0 .
+\]
+Consequently $1-e^{-2x}\ge\frac{2x}{3}$ when $0<x\le1$, and
+$1-e^{-2x}\ge\frac12$ when $x>1$ (because $e^{-2x}\le e^{-2}<\frac12$).
+Also, by the mean value theorem applied to $y\mapsto e^{-y}$ on $[x/2,2x]$,
+\[
+  \bigl|e^{-2x}-e^{-x/2}\bigr|\le 2x-\frac{x}{2}=\frac{3x}{2},
+\]
+since the derivative has absolute value $e^{-y}\le1$ on $[0,\infty)$. Using
+$0\le1-\cos y\le y^2/2$ and $e^{-x/2}\le1$,
+\[
+\begin{aligned}
+  \bigl|e^{-2x}-e^{-x/2}\cos(tx)\bigr|
+  &\le \bigl|e^{-2x}-e^{-x/2}\bigr|
+       +e^{-x/2}\bigl(1-\cos(tx)\bigr)\\
+  &\le \frac{3x}{2}+\frac{t^2x^2}{2}.
+\end{aligned}
+\]
+Therefore, for $0<x\le1$,
+\[
+  |K(t,x)|\le
+  \frac{2\bigl(\frac32x+\frac12t^2x^2\bigr)}{\frac23x}
+  =\frac32(3+t^2x)\le\frac92(1+t^2)
+  \le 100(1+t^2)e^{-x/2},
+\]
+where the last inequality uses $e^{-x/2}\ge e^{-1/2}\ge\frac12$ for $x\le1$.
+For $x>1$,
+\[
+  |K(t,x)|\le
+  \frac{2\bigl(e^{-2x}+e^{-x/2}\bigr)}{\frac12}
+  \le 8e^{-x/2}
+  \le 100(1+t^2)e^{-x/2}.
+\]
+Thus in all cases
+\[
+  |K(t,x)|\le 100(1+t^2)e^{-x/2}\qquad(x>0).
+  \tag{4}
+\]
+Since $\int_0^\infty e^{-x/2}\dd x=2$, the integral in (3) converges absolutely
+and, using $|\gamma_E|\le1$ (indeed $\tfrac12<\gamma_E<\tfrac23$),
+\[
+  |\psi_0(t)|
+  \le |\gamma_E|+\int_0^\infty|K(t,x)|\dd x
+  \le 1+200(1+t^2)
+  \le 201(1+t^2).
+  \tag{5}
+\]
+Now set
+\[
+  R(t)=\varphi(t)\Bigl(-\frac12\log\pi+\frac12\psi_0(t)\Bigr).
+\]
+We have $0<\log\pi<3$ (since $\pi\in(3,4)$ and $\log\pi\le\pi-1$), and by (5),
+\[
+\begin{aligned}
+  \Bigl|-\frac12\log\pi+\frac12\psi_0(t)\Bigr|
+  &\le \frac32+\frac{201}{2}(1+t^2)\\
+  &\le 102(1+t^2).
+\end{aligned}
+\]
+Hence
+\[
+  |R(t)|\le102(1+t^2)|\varphi(t)|,
+  \qquad
+  \bigl|\varphi(t)(-\log\pi+\psi_0(t))\bigr|=2|R(t)|.
+  \tag{6}
+\]
+By Lemma~\ref{lem:decay} with $n=4$ and $\operatorname{Re}s=\tfrac12$,
+\[
+  |\varphi(t)|=\bigl|\Phi_g(\tfrac12+it)\bigr|
+  \le \frac{C_4}{(1+|t|)^4}.
+\]
+Since $1+t^2\le(1+|t|)^2$, it follows that
+$(1+t^2)|\varphi(t)|\le C_4(1+|t|)^{-2}$, which is integrable on $\R$.
+Therefore $R$, and also $\varphi(t)(-\log\pi+\psi_0(t))=2R(t)$, are integrable on
+$\R$. (Both are measurable: $\varphi$ is continuous by dominated convergence in its
+integral definition, and $\psi_0$ is continuous because $\psi$ is holomorphic on
+$\operatorname{Re}s>0$; the exceptional set $E$ is null.)
+
+By (1) and (2), for almost every $t\in\R$,
+\[
+  \operatorname{Re}\Bigl[\Bigl(-\frac{\zeta'}{\zeta}\Bigr)
+    \Bigl(\tfrac12+it\Bigr)\Phi_g\Bigl(\tfrac12+it\Bigr)\Bigr]
+  =\operatorname{Re}\Bigl(-\frac{\zeta'}{\zeta}\Bigr)\Bigl(\tfrac12+it\Bigr)\varphi(t)
+  =R(t).
+\]
+Consequently, for every $T>0$,
+\[
+  \int_{-T}^{T}
+    \operatorname{Re}\Bigl[\Bigl(-\frac{\zeta'}{\zeta}\Bigr)
+      \Bigl(\tfrac12+it\Bigr)\Phi_g\Bigl(\tfrac12+it\Bigr)\Bigr]\dd t
+  =\int_{-T}^{T}R(t)\dd t.
+\]
+Since $R$ is integrable, dominated convergence applied to
+$\mathbf 1_{[-T,T]}R$ gives
+\[
+  \lim_{T\to\infty}\int_{-T}^{T}R(t)\dd t=\int_\R R(t)\dd t.
+\]
+Using the definition of $\mathrm{critLineRePartial}$ and the constant $2$, we obtain
+\[
+  \lim_{T\to\infty}2\,\mathrm{critLineRePartial}(g,T)
+  =\frac{1}{\pi}\int_\R R(t)\dd t.
+  \tag{7}
+\]
+On the other hand, by the definition of $\mathrm{archIntegral}$ and (1),
+\[
+\begin{aligned}
+  \mathrm{archIntegral}(g)
+  &=\frac{1}{2\pi}\int_\R\varphi(t)
+      \bigl(-\log\pi+\psi_0(t)\bigr)\dd t\\
+  &=\frac{1}{2\pi}\int_\R 2R(t)\dd t
+  =\frac{1}{\pi}\int_\R R(t)\dd t .
+\end{aligned}
+\]
+Together with (7), this proves
+$2\,\mathrm{critLineRePartial}(g,T)\to\mathrm{archIntegral}(g)$ as $T\to\infty$.
+
+This is the unconditional real-part form of the critical-line integral; the literal
+complex absolute-integrability statement fails at a critical-line zero $\rho$ with
+$\Phi_g(\rho)\ne0$ and is not used.
+\end{proof}
+
+\section{Good heights and the explicit formula}\label{sec:explicit}
+
+\begin{definition}[Good height]\label{def:goodheight}
+$\mathrm{GoodHeight}(\eta,T)$ means that every nontrivial zero $\rho$ satisfies
+$\eta\le\bigl|T-|\operatorname{Im}\rho|\bigr|$, i.e.\ $T$ lies at distance at least $\eta$
+from all ordinates of zeros.
+\end{definition}
+
+\begin{lemma}[One Borel--Carath\'eodory step; \LN{GoodHeight.bc\_step}]\label{lem:bc}
+Let $0<R$, $M,N\ge0$, $z_0\in\C$.  Suppose that on the ball $B(z_0,R)$ the function $\zeta$
+is zero-free and $1\notin B(z_0,R)$ (so $\zeta$ is holomorphic there), that
+$|\zeta(z)|\le e^{M}$ on $B(z_0,R)$, and that $|\zeta(z_0)|\ge e^{-N}$.  Then
+\[
+  |\zeta(z)|\ \ge\ e^{-(3N+2M+2)}\quad (|z-z_0|\le R/2),\qquad
+  \Bigl|\frac{\zeta'}{\zeta}(z_0)\Bigr|\ \le\ \frac{4(M+N+1)}{R}.
+\]
+\end{lemma}
+
+\begin{proof}
+Set $B=B(z_0,R)$ and $A=M+N+1>0$.  Since $1\notin B$, the function $\zeta$ is
+holomorphic on $B$ (\LN{analyticOn\_riemannZeta},
+\LN{differentiableAt\_riemannZeta}), and since $\zeta$ is zero-free on $B$, its
+logarithmic derivative $\zeta'/\zeta=\LN{logDeriv}\,\zeta$ is holomorphic on $B$
+(\LN{logDeriv\_apply}).
+
+Because $B$ is a ball, it is convex and in particular simply connected; hence
+$\zeta'/\zeta$ has a primitive $P$ on $B$ (\LN{DifferentiableOn.isExactOn\_ball}):
+$P$ is holomorphic on $B$ and $P'(z)=\zeta'(z)/\zeta(z)$ for every $z\in B$.
+Put $H(z)=\zeta(z)e^{-P(z)}$.  Then $H$ is holomorphic on $B$ and, for $z\in B$,
+\[
+  H'(z)=\zeta'(z)e^{-P(z)}-\zeta(z)e^{-P(z)}P'(z)
+  =e^{-P(z)}\Bigl(\zeta'(z)-\zeta(z)\frac{\zeta'(z)}{\zeta(z)}\Bigr)=0 .
+\]
+As $B$ is open and convex, a holomorphic function on $B$ whose derivative vanishes
+identically is constant on $B$
+(\LN{IsOpen.is\_const\_of\_deriv\_eq\_zero}); thus $H(z)=H(z_0)$ for
+all $z\in B$.  Note that $z_0\in B$ because $R>0$.  Let $\operatorname{Log}$ denote a
+complex logarithm.  Then
+\[
+  L(z)=P(z)-P(z_0)+\operatorname{Log}\zeta(z_0)\qquad(z\in B)
+\]
+is holomorphic on $B$ with $L'=P'=\zeta'/\zeta$.  Using
+$H(z)=H(z_0)$, i.e.\ $\zeta(z)e^{-P(z)}=\zeta(z_0)e^{-P(z_0)}$, and
+$\zeta(z_0)\ne0$, we obtain
+\[
+  e^{L(z)}=e^{P(z)}e^{-P(z_0)}\zeta(z_0)
+  =e^{P(z)}\zeta(z)e^{-P(z)}=\zeta(z)
+  \qquad(z\in B).
+\]
+Taking absolute values gives $e^{\operatorname{Re}L(z)}=|\zeta(z)|$, and therefore
+\[
+  \operatorname{Re}L(z)=\log|\zeta(z)|\qquad(z\in B).
+\]
+
+Now define $g(w)=L(z_0+w)-L(z_0)$ for $w\in B(0,R)$.  Then $g$ is holomorphic on
+$B(0,R)$, $g(0)=0$, and for $w\in B(0,R)$ (so that $z_0+w\in B$)
+\[
+  \operatorname{Re}g(w)
+  =\log|\zeta(z_0+w)|-\log|\zeta(z_0)|
+  \le M-(-N)=M+N<A :
+\]
+here $|\zeta(z_0+w)|\le e^M$ and $|\zeta(z_0)|\ge e^{-N}$, and the logarithms are
+well defined because $\zeta$ is zero-free on $B$.  The zero-at-the-origin
+Borel--Carath\'eodory inequality (Mathlib's \LN{Complex.borelCaratheodory\_zero};
+the general form is \LN{Complex.borelCaratheodory}) therefore gives
+\[
+  |g(w)|\le \frac{2A\,|w|}{R-|w|}\qquad(w\in B(0,R)).
+\]
+Let $|z-z_0|\le R/2$ and put $w=z-z_0$.  Since $R>0$, we have
+$|w|\le R/2<R$, so $w\in B(0,R)$ and $z=z_0+w\in B$; moreover
+$|w|/(R-|w|)\le1$.  Hence $|L(z)-L(z_0)|=|g(w)|\le2A$, and in particular
+\[
+  \operatorname{Re}L(z)-\operatorname{Re}L(z_0)\ge-|L(z)-L(z_0)|\ge-2A.
+\]
+Since $\operatorname{Re}L(z_0)=\log|\zeta(z_0)|\ge-N$ and
+$\operatorname{Re}L(z)=\log|\zeta(z)|$, it follows that
+\[
+  \log|\zeta(z)|\ge-N-2A=-(3N+2M+2),
+\]
+and exponentiating gives $|\zeta(z)|\ge e^{-(3N+2M+2)}$.
+
+It remains to bound $\zeta'/\zeta$ at $z_0$.  For $|w|=R/2$ the
+Borel--Carath\'eodory estimate gives
+$|g(w)|\le2A\cdot(R/2)/(R-R/2)=2A$.  Since $g$ is holomorphic on the disk
+$B(0,R)$, Cauchy's integral formula on the circle $|w|=R/2$ (which lies in
+$B(0,R)$) gives
+\[
+  g'(0)=\frac{1}{2\pi i}\int_{|w|=R/2}\frac{g(w)}{w^2}\dd w ,
+\]
+whence, writing $w=(R/2)e^{i\theta}$,
+\[
+  |g'(0)|\le\frac{1}{2\pi}\int_0^{2\pi}
+  \frac{|g((R/2)e^{i\theta})|}{(R/2)^2}\,\frac{R}{2}\dd\theta
+  \le\frac{2A}{R/2}=\frac{4A}{R}=\frac{4(M+N+1)}{R}.
+\]
+(Equivalently, this is Cauchy's derivative estimate,
+\LN{Complex.norm\_deriv\_le\_of\_forall\_\allowbreak{}mem\_\allowbreak{}sphere\_\allowbreak{}norm\_\allowbreak{}le}.)
+Finally, by the chain rule and $g=L(z_0+\cdot)-L(z_0)$,
+\[
+  g'(0)=L'(z_0)=\frac{\zeta'(z_0)}{\zeta(z_0)}
+  =\LN{logDeriv}\,\zeta(z_0),
+\]
+which proves the second assertion.
+\end{proof}
+
+\begin{lemma}[Good-height logarithmic-derivative bound; \LN{GoodHeight.logDeriv\_bound\_of\_good}]\label{lem:gh}
+Fix $0<\gamma\le\frac1{16}$ and $c>1$.  There are $C>0$ and $A\ge0$ such that for all
+$T\ge16$ with $\mathrm{GoodHeight}(\gamma/\log(T+2),T)$,
+\[
+  \Bigl|\frac{\zeta'}{\zeta}(\sigma+iT)\Bigr|\ \le\ C\,T^{A}
+  \qquad\text{for all }\sigma\in\bigl[\tfrac12,c\bigr].
+  \tag{7.1}
+\]
+(For $\sigma\le2$ this is \LN{GoodHeight.logDeriv\_bound\_strip}; the extension to
+$\sigma\le c$ is \LN{logDeriv\_bound\_of\_good}.)
+\end{lemma}
+
+\begin{proof}
+Let $T\ge16$ and put $L:=\log(T+2)$ and $\eta:=\gamma/L$.  Since $T+2\ge18>e^2$,
+we have $L\ge2$, and since $0<\gamma\le\frac1{16}$,
+\[
+  0<\eta\le\frac1{32}<\frac18 .
+\]
+Write $\delta:=\eta/2$.
+
+\smallskip
+\noindent\textit{Upper bound on the band.}
+We first record the bound (7.1) below on the band $|\operatorname{Im}z-T|\le1$,
+$0\le\operatorname{Re}z\le3$.  By the growth bound (3.1) for $\xi$ from the proof of
+Theorem~\ref{thm:rvm} (formalized as \LN{XiBasic.exists\_xi\_bound}) and Stirling's
+formula, there is $C_z>0$ such that
+\[
+  |\zeta(z)|\le \exp\bigl(C_z(\|z\|+3)\log(\|z\|+3)\bigr)
+  \qquad(0\le\operatorname{Re}z\le3,\ |\operatorname{Im}z|\ge15).
+\]
+Indeed, for such $z$ we have $z\notin\{0,1\}$, $\|z\|\ge|\operatorname{Im}z|\ge15\ge2$,
+and, using $\xi(z)=\frac12 z(z-1)\pi^{-z/2}\Gamma(z/2)\zeta(z)$ and (3.1),
+\[
+  |\zeta(z)|
+  =\frac{2|\xi(z)|}{|z|\,|z-1|\,\pi^{-\operatorname{Re}z/2}\,|\Gamma(z/2)|}
+  \le \frac{2\pi^{3/2}}{225\,|\Gamma(z/2)|}\,|\xi(z)| .
+\]
+Stirling's formula, uniformly on the compact vertical strip $0\le\operatorname{Re}w\le\frac32$,
+gives a constant $c_\Gamma>0$ with
+$|\Gamma(a+ib)|\ge c_\Gamma |b|^{-1}e^{-\pi|b|/2}$ for $0\le a\le\frac32$, $|b|\ge1$
+(the uniform asymptotic is $|\Gamma(a+ib)|\sim\sqrt{2\pi}\,|b|^{a-1/2}e^{-\pi|b|/2}$,
+and $a-\frac12\ge-1$ on the strip);
+applied to $w=z/2$ (so $a=\frac12\operatorname{Re}z\in[0,\frac32]$ and
+$|b|=\frac12|\operatorname{Im}z|\ge1$) and combined with (3.1), this gives, since
+$|\operatorname{Im}z|\le\|z\|$ and $\log\|z\|\le\|z\|$,
+\[
+\begin{aligned}
+  |\zeta(z)|&\le \frac{2\pi^{3/2}}{225c_\Gamma}\,
+  |\operatorname{Im}z|\,
+  e^{\pi|\operatorname{Im}z|/4}
+  \exp\bigl(C(\|z\|+3)\log(\|z\|+3)\bigr)\\
+  &\le \frac{2\pi^{3/2}}{225c_\Gamma}\,
+  \exp\bigl((C+2)(\|z\|+3)\log(\|z\|+3)\bigr),
+\end{aligned}
+\]
+where $C>0$ is the constant of (3.1); here $|\operatorname{Im}z|\le\|z\|\le e^{\|z\|}
+\le e^{(\|z\|+3)\log(\|z\|+3)}$ (using $\log\|z\|\le\|z\|$ and
+$\log(\|z\|+3)>2$), and we used
+$\pi|\operatorname{Im}z|/4\le\|z\|\log(\|z\|+3)$
+(because $\log(\|z\|+3)\ge\log18>2>\pi/4$) and
+$\|z\|\log(\|z\|+3)\le(\|z\|+3)\log(\|z\|+3)$; both extra factors are
+therefore at most $e^{(\|z\|+3)\log(\|z\|+3)}$.
+Absorbing the multiplicative constant into the exponential (using $\|z\|+3\ge18$ and
+$x\log x\ge1$ for $x\ge18$) yields the displayed bound with
+$C_z:=C+2+\bigl|\log\bigl(2\pi^{3/2}/(225c_\Gamma)\bigr)\bigr|$.
+This is the estimate \LN{GoodHeight.zeta\_upper\_band}.
+
+Now suppose $T\ge16$, $|\operatorname{Im}z-T|\le1$ and $0\le\operatorname{Re}z\le3$.
+Then $\operatorname{Im}z\ge T-1\ge15$, so the preceding estimate applies.  Moreover
+\[
+  \|z\|\le|\operatorname{Re}z|+|\operatorname{Im}z|\le3+(T+1)=T+4,
+\]
+so $\|z\|+3\le T+7$; since $x\mapsto x\log x$ is increasing on $[1,\infty)$,
+we obtain
+\[
+  |\zeta(z)|\le \exp\bigl(C_z(T+7)\log(T+7)\bigr)=e^{M},
+  \qquad M:=C_z(T+7)\log(T+7)\ge0. \tag{$\ast$}
+\]
+
+\smallskip
+\noindent\textit{The starting lower bound at $\sigma=2$.}
+Since $\zeta(s)=\sum_{n\ge1}n^{-s}$ for $\operatorname{Re}s>1$, at $s=2+iT$ we have
+\[
+  |\zeta(2+iT)-1|
+  \le\sum_{n\ge2}n^{-2}
+  =\frac{\pi^2}{6}-1,
+\]
+hence
+\[
+  |\zeta(2+iT)|\ge1-\Bigl(\frac{\pi^2}{6}-1\Bigr)
+  =2-\frac{\pi^2}{6}=:c_0 .
+\]
+As $3<\pi<3.15$, we have $9<\pi^2<10<12$, so $0<c_0<\frac12<1$.  Put
+$N_0:=-\log c_0\ge0$; then
+\[
+  |\zeta(2+iT)|\ge c_0=e^{-N_0}. \tag{$\ast\ast$}
+\]
+(This is \LN{zeta\_at\_two\_lower\_aux}.)
+
+\smallskip
+\noindent\textit{Geometry of the balls.}
+We record the following consequence of $\mathrm{GoodHeight}(\eta,T)
+=\mathrm{GoodHeight}(\gamma/\log(T+2),T)$.  If $w\in\C$ satisfies
+$\operatorname{Im}w=T$ and $\frac12-\delta\le\operatorname{Re}w\le2$, then every
+$z$ with $|z-w|<\eta$ satisfies
+\[
+  |\operatorname{Im}z-T|<\eta,\qquad
+  0\le\operatorname{Re}z\le3,\qquad
+  z\ne1,\qquad \zeta(z)\ne0,\qquad |\zeta(z)|\le e^{M}. \tag{$\ast\ast\ast$}
+\]
+Indeed, $|\operatorname{Im}z-T|\le|z-w|<\eta$ and
+$|\operatorname{Re}z-\operatorname{Re}w|\le|z-w|<\eta$.  Hence
+\[
+  \operatorname{Re}z>\operatorname{Re}w-\eta
+  \ge\frac12-\delta-\eta=\frac12-\frac{3\eta}{2}
+  \ge\frac12-\frac{3}{16}>0,
+\]
+and $\operatorname{Re}z<\operatorname{Re}w+\eta\le2+\frac18<3$.  Also
+$\operatorname{Im}z>T-\eta\ge16-\frac18>0$, so $z\ne1$ and $z$ is not a trivial zero
+$-2(n+1)$ ($n\in\N$).  If $\zeta(z)=0$, then $z$ is a nontrivial zero, so
+$\mathrm{GoodHeight}(\eta,T)$ gives $\eta\le|T-|\operatorname{Im}z||$; but
+$|\operatorname{Im}z|=\operatorname{Im}z$ and
+$|T-\operatorname{Im}z|=|\operatorname{Im}z-T|<\eta$, a contradiction.  Thus
+$\zeta(z)\ne0$, and the last bound follows from $(\ast)$ because
+$|\operatorname{Im}z-T|<\eta\le\frac18\le1$, $0\le\operatorname{Re}z\le3$ and $T\ge16$.
+
+\smallskip
+\noindent\textit{Propagation.}
+For $j\in\N$ define
+\[
+  z_j:=2-j\delta+iT,\qquad N_j:=3^j(N_0+M+1)-(M+1).
+\]
+Then $N_0$ is the constant just defined,
+\[
+  N_{j+1}=3N_j+2M+2 \qquad(j\in\N),
+\]
+and $N_j\ge0$ for all $j$ by induction, since $N_0,M\ge0$.  We claim that
+\[
+  |\zeta(z_j)|\ge e^{-N_j}
+  \qquad\text{whenever }\ \frac12-\delta\le2-j\delta . \tag{$\dagger$}
+\]
+We prove this by induction on $j$.  For $j=0$, it is $(\ast\ast)$.  Suppose
+$(\dagger)$ holds for $j$ and $\frac12-\delta\le2-(j+1)\delta$.  Then
+$\frac12-\delta\le2-j\delta\le2$, so the real part of $z_j$ lies in
+$[\frac12-\delta,2]$, and $\operatorname{Im}z_j=T$; by $(\ast\ast\ast)$ the ball
+$B(z_j,\eta)$ satisfies the hypotheses of Lemma~\ref{lem:bc} with $R=\eta$, $M=M$
+and $N=N_j$ (note $\eta>0$ and $M,N_j\ge0$).  Lemma~\ref{lem:bc} therefore yields
+\[
+  |\zeta(z)|\ge e^{-(3N_j+2M+2)}=e^{-N_{j+1}}
+  \qquad (|z-z_j|\le\eta/2).
+\]
+Since $|z_{j+1}-z_j|=\delta=\eta/2$, the claim follows.  (This propagation is
+\LN{Nsol} and \LN{chain\_lower}.)
+
+\smallskip
+\noindent\textit{The strip $\frac12\le\sigma\le2$.}
+Let $\sigma\in[\frac12,2]$ and set
+$k:=\lceil(2-\sigma)/\delta\rceil\in\N$.  Since $0\le2-\sigma\le\frac32$,
+\[
+  2-\sigma\le k\delta<2-\sigma+\delta .
+\]
+Hence $\sigma-\delta<2-k\delta\le\sigma$.  In particular
+$\frac12-\delta\le2-k\delta\le2$ and
+$|(2-k\delta)-\sigma|<\delta=\eta/2$.  By $(\dagger)$ we have
+$|\zeta(z_k)|\ge e^{-N_k}$, and $(\ast\ast\ast)$ applies to the ball $B(z_k,\eta)$.
+Writing $s:=\sigma+iT$ (so $|s-z_k|<\eta/2$), Lemma~\ref{lem:bc} with $N=N_k$
+gives
+\[
+  |\zeta(s)|\ge e^{-(3N_k+2M+2)}=e^{-N_{k+1}}. \tag{$\dagger\dagger$}
+\]
+Since $\operatorname{Re}s=\sigma\in[\frac12,2]$ and $\operatorname{Im}s=T$,
+$(\ast\ast\ast)$ also applies to the ball $B(s,\eta)$.  Applying
+Lemma~\ref{lem:bc} at $s$ with $N=N_{k+1}$ gives
+\[
+  \Bigl|\frac{\zeta'}{\zeta}(s)\Bigr|
+  \le\frac{4(M+N_{k+1}+1)}{\eta}. \tag{$\dagger\dagger\dagger$}
+\]
+
+\smallskip
+\noindent\textit{Estimating the constants.}
+Since $0\le2-\sigma\le\frac32$ and $\delta=\eta/2=\gamma/(2L)$,
+\[
+  \frac{2-\sigma}{\delta}=\frac{2(2-\sigma)L}{\gamma}\le\frac{3L}{\gamma}.
+\]
+By definition of the ceiling, $k<3L/\gamma+1$.  As $L\ge2$ and
+$0<\gamma\le\frac1{16}$ imply $L/\gamma\ge1$, we get
+\[
+  k<\frac{3L}{\gamma}+1\le\frac{4L}{\gamma}\le\frac{7L}{\gamma}.
+\]
+Since $\log3<2$ (because $3<e^2$), it follows that
+$k\log3<14L/\gamma$, and hence
+\[
+  3^{k+1}=3e^{k\log3}\le3e^{14L/\gamma}=3(T+2)^{14/\gamma}.
+\]
+Next, for $T\ge16$, we have $T+7\le2(T+2)$ and
+$\log(T+7)\le T+6\le2(T+2)$ (using $\log u\le u-1$).  Thus
+\[
+  M=C_z(T+7)\log(T+7)\le4C_z(T+2)^2.
+\]
+Since $(T+2)^2\ge1$ and $N_0\ge0$,
+\[
+  N_0+M+1\le(N_0+1+4C_z)(T+2)^2.
+\]
+Using $N_{k+1}=3^{k+1}(N_0+M+1)-(M+1)\le3^{k+1}(N_0+M+1)$ we obtain
+\[
+  N_{k+1}\le3(N_0+1+4C_z)(T+2)^{14/\gamma+2}.
+\]
+Also $M\le4C_z(T+2)^{14/\gamma+2}$ and $1\le(T+2)^{14/\gamma+2}$, because
+$14/\gamma\ge0$ and $T+2\ge1$.  Therefore, with
+\[
+  K_1:=4C_z+9(N_0+1+4C_z)+1>0,
+\]
+we have
+\[
+  M+N_{k+1}+1
+  \le\bigl(4C_z+3(N_0+1+4C_z)+1\bigr)(T+2)^{14/\gamma+2}
+  \le K_1(T+2)^{14/\gamma+2},
+\]
+since $N_0+1+4C_z>0$ and $3\le9$.
+Substituting this and $1/\eta=L/\gamma$ into $(\dagger\dagger\dagger)$ gives,
+using $L=\log(T+2)\le T+2$ and $T+2\ge1$,
+\[
+  \Bigl|\frac{\zeta'}{\zeta}(\sigma+iT)\Bigr|
+  \le\frac{4K_1}{\gamma}(T+2)^{14/\gamma+2}L
+  \le\frac{4K_1}{\gamma}(T+2)^{14/\gamma+3}
+  \le\frac{4K_1}{\gamma}(T+2)^{14/\gamma+4}.
+\]
+Set
+\[
+  A:=\frac{14}{\gamma}+4>0,\qquad
+  C_1:=\frac{4K_1}{\gamma}\,2^A>0 .
+\]
+Since $T+2\le2T$ for $T\ge16$, we have $(T+2)^A\le(2T)^A=2^AT^A$, so
+\[
+  \Bigl|\frac{\zeta'}{\zeta}(\sigma+iT)\Bigr|\le C_1T^A
+  \qquad\text{for all }\sigma\in\Bigl[\frac12,2\Bigr]. \tag{$\mathrm{S}$}
+\]
+
+\smallskip
+\noindent\textit{The range $2<\sigma\le c$.}
+For $\operatorname{Re}s>1$, the Euler product gives
+\[
+  -\frac{\zeta'}{\zeta}(s)=\sum_{n\ge1}\Lambda(n)n^{-s}
+\]
+(absolutely and locally uniformly; formalized as \LN{WeilMP.neg\_logDeriv\_eq\_tsum}).
+Hence for $\operatorname{Re}s\ge2$,
+\[
+  \Bigl|\frac{\zeta'}{\zeta}(s)\Bigr|
+  \le\sum_{n\ge1}\Lambda(n)n^{-\operatorname{Re}s}
+  \le\sum_{n\ge1}\Lambda(n)n^{-2}=:C_2'<\infty,
+\]
+because $\Lambda(n)\le\log n$ and $\sum_{n\ge1}(\log n)n^{-2}<\infty$
+(by comparison with $\int_1^\infty t^{-2}\log t\dd t$)
+(this is \LN{exists\_logDeriv\_bound\_ge\_two}).  Put $C_2:=C_2'+1>0$.  Since $T\ge16$
+and $A>0$ imply $T^A\ge1$, for $2<\sigma\le c$ we get
+\[
+  \Bigl|\frac{\zeta'}{\zeta}(\sigma+iT)\Bigr|
+  \le C_2\le C_2T^A\le\max(C_1,C_2)\,T^A,
+\]
+while for $\frac12\le\sigma\le2$ the bound $C_1T^A\le\max(C_1,C_2)T^A$ follows
+from $T^A>0$ and $(\mathrm{S})$.  Thus the asserted estimate holds with
+\[
+  C:=\max(C_1,C_2)>0,\qquad A=\frac{14}{\gamma}+4\ge0 .
+\]
+This is the assertion \LN{logDeriv\_bound\_of\_good}; its first case is
+\LN{logDeriv\_bound\_strip}.
+\end{proof}
+
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>={Stealth[length=2mm]},font=\small,x=2.1cm,y=2.0cm]
+  \fill[blue!6] (0.25,-0.50) rectangle (2.45,0.50);
+  \draw[blue!60!black,dashed] (0.25,0.50) -- (2.45,0.50);
+  \draw[blue!60!black,dashed] (0.25,-0.50) -- (2.45,-0.50);
+  \draw[->] (0.25,-1.05) -- (0.25,1.30) node[above] {$\operatorname{Im}s$};
+  \draw[->] (0.25,-1.05) -- (2.70,-1.05) node[right] {$\operatorname{Re}s$};
+  \node[left] at (0.21,0) {$T$};
+  \node[left] at (0.21,0.50) {$T+\eta$};
+  \node[left] at (0.21,-0.50) {$T-\eta$};
+  \draw (0.25,0) -- (2.52,0);
+  \draw[dashed] (0.52,-0.92) -- (0.52,1.16);
+  \node[below] at (0.52,-1.05) {$\frac12$};
+  \draw[blue!60!black] (1.00,0) circle (0.50);
+  \node[blue!60!black] at (1.00,0.29) {$B(z_j,\eta)$};
+  \draw[->,blue!60!black] (0.98,0.08) -- (0.79,0.08);
+  \foreach \x in {2.0,1.75,1.50,1.25,1.00,0.75,0.50} \fill (\x,0) circle (1.2pt);
+  \node[below,inner sep=1pt] at (2.0,-0.04) {$z_0$};
+  \node[below,inner sep=1pt] at (1.00,-0.04) {$z_j$};
+  \fill[red!75!black] (0.80,0.69) circle (1.4pt);
+  \fill[red!75!black] (0.67,-0.68) circle (1.4pt);
+  \node[red!75!black] at (1.12,0.92) {zeros $\rho$};
+  \draw[->,red!75!black,thin] (0.99,0.85) -- (0.84,0.72);
+  \node at (1.95,0.26) {$|\zeta|\le e^{M}$};
+  \node at (1.80,-0.80) {$N_{j+1}=3N_j+2M+2$};
+\end{tikzpicture}
+\caption{One propagation step in the proof of Lemma~\ref{lem:gh} at height $T$. By the
+good-height condition every zero $\rho$ satisfies $|\operatorname{Im}\rho-T|\ge\eta$, so
+the ball $B(z_j,\eta)$ around the grid point $z_j=2-j\eta/2+iT$ is zero-free (and avoids
+$1$). The uniform band bound $|\zeta|\le e^{M}$, $M=C_z(T+7)\log(T+7)$, is used at every
+step; only the lower bound $|\zeta(z_j)|\ge e^{-N_j}$ propagates, with
+$N_{j+1}=3N_j+2M+2$ (Lemma~\ref{lem:bc} with $R=\eta$).}
+\label{fig:goodheight}
+\end{figure}
+
+\begin{lemma}[Existence of good heights]\label{lem:goodseq}
+There exist $0<\gamma\le\frac1{16}$ and a sequence $T:\N\to\R$ with $T_n\to\infty$,
+$T_n\ge16$ and $\mathrm{GoodHeight}(\gamma/\log(T_n+2),T_n)$ for all $n$
+(\LN{GoodHeight.exists\_good\_height\_seq}).
+\end{lemma}
+
+\begin{proof}
+By Theorem~\ref{thm:rvm} (in the form \LN{WeilCritLineRe.zeroCountingBound\_unconditional})
+fix $C_z>0$ such that
+\[
+  \#\texttt{zeroSet}\,T\ \le\ C_z\,T\log T\qquad\text{for all }T\ge2 .
+\]
+Set
+\[
+  \gamma=\min\Bigl\{\frac1{16},\ \frac{1}{64C_z}\Bigr\}.
+\]
+Then $0<\gamma\le\frac1{16}$ and $16\gamma C_z\le\frac14<\frac12$.
+
+We first prove the following claim: for every real $X\ge2$ there exists $T'\in(X,2X)$ such that
+$\mathrm{GoodHeight}(\gamma/\log(T'+2),T')$ holds
+(\LN{GoodHeight.exists\_good\_height\_between}).
+Let $X\ge2$ and put
+\[
+  \delta=\frac{\gamma}{\log(X+2)}.
+\]
+Since $X+2\ge4>e$, we have $\log(X+2)\ge1$, so $0<\delta\le\gamma<1$. Let
+\[
+  S=\bigl\{\,|\operatorname{Im}\rho|:\ \rho\in\texttt{zeroSet}\,(4X)\,\bigr\}.
+\]
+The set $S$ is finite and, since $4X\ge8\ge2$ and $4X\le(X+2)^2$ (indeed
+$(X+2)^2-4X=X^2+4>0$), the zero-counting bound together with
+$\log(4X)\le\log((X+2)^2)=2\log(X+2)$ gives
+\[
+  \#S\ \le\ \#\texttt{zeroSet}\,(4X)\ \le\ C_z\,(4X)\log(4X)
+  \ \le\ 8C_z X\log(X+2).
+\]
+Suppose now that no $T'\in(X,2X)$ has the required property. Then for every
+$t\in(X,2X)$ there is a nontrivial zero $\rho$ of $\zeta$ with
+\[
+  \bigl|t-|\operatorname{Im}\rho|\bigr|\ <\ \frac{\gamma}{\log(t+2)}.
+\]
+Because $t>X\ge2$, we have $\log(t+2)\ge\log(X+2)>0$, so the right-hand side is at most
+$\delta$, and therefore $\bigl|t-|\operatorname{Im}\rho|\bigr|<\delta$. By
+Lemma~\ref{lem:zerostruct}(3), $0<\operatorname{Re}\rho<1$, so
+$|\operatorname{Re}\rho|\le1$. Moreover $t<2X$ and $\delta<1$ imply
+\[
+  |\operatorname{Im}\rho|\ <\ t+\delta\ <\ 2X+1,
+\]
+and hence
+\[
+  |\rho|\ \le\ |\operatorname{Re}\rho|+|\operatorname{Im}\rho|
+  \ <\ 1+(2X+1)=2X+2\ \le\ 4X
+\]
+(as $X\ge2$). Thus $\rho\in\texttt{zeroSet}\,(4X)$ and
+$|\operatorname{Im}\rho|\in S$. Since
+$|\operatorname{Im}\rho|-\delta<t<|\operatorname{Im}\rho|+\delta$, we have
+\[
+  (X,2X)\ \subseteq\ \bigcup_{s\in S}(s-\delta,s+\delta).
+\]
+Taking Lebesgue measures (or simply comparing total lengths of the finitely many intervals),
+\[
+  X\ =\ \operatorname{vol}\bigl((X,2X)\bigr)
+  \ \le\ \sum_{s\in S}\operatorname{vol}\bigl((s-\delta,s+\delta)\bigr)
+  \ =\ 2\delta\,\#S
+  \ \le\ 2\delta\cdot 8C_zX\log(X+2)
+  \ =\ 16\gamma C_z X
+  \ \le\ \frac12X .
+\]
+Since $X\ge2>0$, this is a contradiction. This proves the claim.
+
+Finally, for each $n\in\N$ apply the claim with $X=2^{n+4}\ge16\ge2$; we obtain
+$T_n\in(2^{n+4},2^{n+5})$ with
+$\mathrm{GoodHeight}(\gamma/\log(T_n+2),T_n)$. Then $T_n>2^{n+4}\ge16$ for every $n$,
+and $T_n\to\infty$ because $2^{n+4}\to\infty$
+(\LN{GoodHeight.exists\_good\_height\_seq}). This proves the lemma.
+\end{proof}
+
+\begin{lemma}[Vanishing of the upper edge]\label{lem:horiz}
+Let $g$ be a test function, $c>1$, and let $T_n\to\infty$ be a sequence with $T_n\ge16$ and
+$\bigl|\frac{\zeta'}{\zeta}(\sigma+iT_n)\bigr|\le C\,T_n^{A}$ for all $\sigma\in[\frac12,c]$
+(the good-height sequence of Lemma~\ref{lem:goodseq} satisfies this by Lemma~\ref{lem:gh},
+with its $\gamma\le\frac1{16}$).
+Then
+\[
+  \int_{1/2}^{c}\Bigl(-\frac{\zeta'}{\zeta}\Bigr)(\sigma+iT_n)\,
+  \Phi_g(\sigma+iT_n)\dd\sigma\ \longrightarrow\ 0
+  \qquad(n\to\infty).
+\]
+(\LN{GoodHeight.tendsto\_horizontal\_plus\_seq}.)
+\end{lemma}
+
+\begin{proof}
+By (7.1) the integrand is bounded in absolute value by $C T_n^A\max_{\sigma\in[1/2,c]}|\Phi_g(\sigma+iT_n)|$,
+and by Lemma~\ref{lem:decay} the latter is $O(T_n^{-N})$ for every $N$; choosing $N>A+1$
+gives the result.
+\end{proof}
+
+\begin{theorem}[Contour shift and the explicit formula]\label{thm:explicit}
+\leavevmode
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item The contour-shift error
+  \[
+  \begin{aligned}
+    E(T)&=\frac{1}{2\pi i}\int_{c-iT}^{c+iT}\Bigl(-\frac{\zeta'}{\zeta}\Bigr)(s)\Phi_g(s)\dd s
+          -\mathrm{critLineRePartial}(g,T)\\
+        &\quad-\Bigl(\Phi_g(1)-\sum_{\substack{|\operatorname{Im}\rho|\le T}}m_\rho\,\omega_\rho\,\Phi_g(\rho)\Bigr).
+  \end{aligned}
+  \]
+  (in the normalization of \LN{lineIntegralTrunc}; $\omega_\rho=1$ for
+  $\operatorname{Re}\rho>\frac12$, $\frac12$ for $\operatorname{Re}\rho=\frac12$,
+  $0$ otherwise; $m_\rho$ is the multiplicity of the zero $\rho$, the analytic order,
+  \LN{WeilCritLineRe.zeroMult}) has a limit as $T\to\infty$ for every test function $g$ and every $c>1$
+  (this is \LN{WeilCritLineRe.exists\_tendsto\_contourErrorMult}); it follows from
+  convergence of the multiplicity-weighted zero sum
+  (\LN{TargetA.exists\_tendsto\_multiplicity\_zeroSum}), Mellin--Perron, the critical-line
+  limit (Theorem~\ref{thm:crit}) and the ball/strip agreement
+  (\LN{ballStripAgreementMult\_of\_multZeroCounting}).
+\item Along the good-height sequence $T_n$, $E(T_n)\to0$: the vertical edges converge by
+  Mellin--Perron and the critical-line limit, the residues at $s=1$ and at the zeros
+  in the strip are the displayed terms, and the upper horizontal edge tends to $0$ by
+  Lemma~\ref{lem:horiz}; the lower edge is the complex conjugate of the upper edge
+  (\LN{WeilFourier.horizontal\_minus\_eq\_conj\_plus}, using $\Phi_g(\bar s)=\overline{\Phi_g(s)}$
+  and $\zeta(\bar s)=\overline{\zeta(s)}$), hence also tends to $0$; the rectangle identity is
+  \LN{WeilCSM.contour\_identity\_half}.
+\item Consequently $E(T)\to0$ as $T\to\infty$ (the limit exists and its value is $0$
+  along a sequence); this is \LN{GoodHeight.contourShiftMult\_of\_good\_heights},
+  i.e.\ \LN{WeilCritLineRe.ContourShiftMult}.
+\item The contour shift is equivalent to the multiplicity-weighted explicit formula
+  (\LN{WeilCritLineRe.contourShiftMult\_iff\_explicitFormula31Mult}); hence
+  \[
+    \Phi_g(1)+\Phi_g(0)-\sum_{|\rho|\le T}m_\rho\Phi_g(\rho)
+    \ \longrightarrow\ \mathrm{primeSumGen}(g)-\mathrm{archIntegral}(g),
+  \]
+  and, since $\Phi_g(1)=\Phi_g(0)$ and $\mathrm{primeSumGen}(g)=\mathrm{primeSum}(g)$ for even
+  $g$, equivalently $2\Phi_g(1)-\sum_{|\rho|\le T}m_\rho\Phi_g(\rho)\to
+  \mathrm{primeSum}(g)-\mathrm{archIntegral}(g)$, for every test function $g$
+  (\LN{GoodHeight.explicitFormula31Mult\_unconditional},
+  \LN{explicitFormulaMult\_unconditional}).  (The ball truncation $|\rho|\le T$ used here
+  and the strip truncation $|\operatorname{Im}\rho|\le T$ of (1) agree in the limit, by
+  \LN{ballStripAgreementMult\_of\_multZeroCounting}.)
+\item If all nontrivial zeros are simple (\LN{SimpleNontrivialZeros}), then $m_\rho=1$,
+  and the distinct-zero form \LN{WeilEF.ExplicitFormula31} follows
+  (\LN{GoodHeight.explicitFormula31\_of\_simple\_unconditional}); equivalently, by
+  \LN{WeilEF.explicitFormula31\_iff}, the symmetrised distinct-zero form
+  \LN{WeilEF.ExplicitFormula} follows.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $g$ be a test function and $c>1$; for $T>0$ put
+\[
+  L_T(c)=\frac{1}{2\pi}\int_{-T}^{T}\Bigl(-\frac{\zeta'}{\zeta}\Bigr)(c+it)\,\Phi_g(c+it)\dd t,
+  \qquad
+  P_T=\operatorname{critLineRePartial}(g,T).
+\]
+All zero sums below run over nontrivial zeros of $\zeta$, and $m_\rho$ denotes the
+analytic order of $\zeta$ at $\rho$ ($\LN{WeilCritLineRe.zeroMult}$).  Let
+$\mathcal S_T$ be the finite set of nontrivial zeros with $|\operatorname{Im}\rho|\le T$
+(finite by Lemma~\ref{lem:zerostruct}(5); this is $\LN{WeilContour.stripSet}\,T$ by
+\LN{mem\_stripSet}) and let $\mathcal B_T=\mathtt{zeroSet}\,T$
+be the finite set of nontrivial zeros with $|\rho|\le T$.  Set
+\[
+  W_T=\sum_{\rho\in\mathcal S_T}m_\rho\,\omega_\rho\,\Phi_g(\rho),
+  \qquad
+  S_T=\sum_{\rho\in\mathcal S_T}m_\rho\,\Phi_g(\rho),
+  \qquad
+  B_T=\sum_{\rho\in\mathcal B_T}m_\rho\,\Phi_g(\rho),
+\]
+where $\omega_\rho=1$ for $\operatorname{Re}\rho>\tfrac12$, $\omega_\rho=\tfrac12$
+for $\operatorname{Re}\rho=\tfrac12$ and $\omega_\rho=0$ for
+$\operatorname{Re}\rho<\tfrac12$.  Thus the error in (1) is
+\[
+  E_T(c)=L_T(c)-\bigl(\Phi_g(1)-W_T\bigr)-P_T,
+\]
+and part (3) (\LN{GoodHeight.contourShiftMult\_\allowbreak{}of\_\allowbreak{}good\_\allowbreak{}heights}, i.e.\
+\LN{WeilCritLineRe.\allowbreak{}ContourShiftMult}) says that
+\[
+  E_T(c)\longrightarrow 0\qquad(T\to\infty)
+\]
+for every test function $g$ and every $c>1$.  We identify real numbers with their
+images in $\C$ whenever they are added to complex quantities.
+
+\medskip
+\noindent\textbf{Step 1: the weighted strip sum.}
+For every test function $g$ and every $T>0$,
+\[
+  W_T=\frac{1}{2}\,S_T. \tag{A}
+\]
+Indeed, every nontrivial zero satisfies $0<\operatorname{Re}\rho<1$
+(Lemma~\ref{lem:zerostruct}(3)), so $\mathcal S_T$ is the disjoint union of
+\[
+  A=\{\rho\in\mathcal S_T:\operatorname{Re}\rho>\tfrac12\},\quad
+  B=\{\rho\in\mathcal S_T:\operatorname{Re}\rho<\tfrac12\},\quad
+  C=\{\rho\in\mathcal S_T:\operatorname{Re}\rho=\tfrac12\}.
+\]
+For a nontrivial zero $\rho$, the point $1-\rho$ is again a nontrivial zero with
+$|\operatorname{Im}(1-\rho)|=|\operatorname{Im}\rho|$
+(Lemma~\ref{lem:zerostruct}(4)); hence $\rho\mapsto1-\rho$ is an involution of
+$\mathcal S_T$ that exchanges $A$ and $B$ and preserves $C$.  It preserves $\Phi_g$
+by Proposition~\ref{prop:elem}(3).  It also preserves the multiplicity $m_\rho$:
+by the functional equation in the form
+\[
+  \zeta(1-s)=2(2\pi)^{-s}\Gamma(s)\cos(\pi s/2)\,\zeta(s)
+\]
+(\LN{riemannZeta\_one\_sub}), valid for $s$ near $\rho$ because
+$0<\operatorname{Re}\rho<1$, the factor
+$F(s)=2(2\pi)^{-s}\Gamma(s)\cos(\pi s/2)$ is holomorphic and nonzero near $\rho$.
+By the local factorization of $\zeta$ at a zero (\LN{riemannZeta\_local\_factor}),
+$\zeta(z)=(z-\rho)^{m_\rho}u(z)$ with $u$ holomorphic and $u(\rho)\ne0$ near
+$\rho$; then for $w$ near $1-\rho$, writing $z=1-w$,
+\[
+  \zeta(w)=F(1-w)\,\zeta(1-w)
+  =(-1)^{m_\rho}\,(w-(1-\rho))^{m_\rho}\,F(1-w)\,u(1-w),
+\]
+and the last factor is holomorphic and nonzero at $w=1-\rho$; hence
+$m_{1-\rho}=m_\rho$ (\LN{analyticOrderNatAt\_riemannZeta\_one\_sub}).
+Consequently the substitution $\rho\mapsto1-\rho$ gives
+\[
+  \sum_{\rho\in A}m_\rho\Phi_g(\rho)=\sum_{\rho\in B}m_\rho\Phi_g(\rho).
+\]
+Since $\omega_\rho=1$ on $A$, $\omega_\rho=0$ on $B$ and $\omega_\rho=\tfrac12$ on
+$C$,
+\[
+  W_T=\sum_{\rho\in A}m_\rho\Phi_g(\rho)+\frac12\sum_{\rho\in C}m_\rho\Phi_g(\rho)
+  =\frac12\Bigl(\sum_{\rho\in A}+\sum_{\rho\in B}+\sum_{\rho\in C}\Bigr)
+    m_\rho\Phi_g(\rho)
+  =\frac12\,S_T,
+\]
+which is (A).  The formal statement is \LN{sum\_strip\_weighted\_mult}.
+
+\medskip
+\noindent\textbf{Step 2: ball versus strip truncation.}
+There are constants $C_f\ge0$ (depending on $g$) and $C_0>0$ (independent of $g$ and
+$T$) such that for every $T\ge2$,
+\[
+  |S_T-B_T|\ \le\ 16\,C_f\,C_0\,\frac{\log T}{T}. \tag{B}
+\]
+In particular $S_T-B_T\to0$ as $T\to\infty$.
+
+First, by Lemma~\ref{lem:decay} with $n=2$ and $[a,b]=[0,1]$, there is $C_f\ge0$ such
+that
+\[
+  |\Phi_g(s)|\le\frac{C_f}{(1+|\operatorname{Im}s|)^2}
+  \le\frac{C_f}{1+(\operatorname{Im}s)^2}
+  \qquad(0\le\operatorname{Re}s\le1), \tag{C}
+\]
+because $(1+|t|)^2\ge1+t^2$.  Second, we use the multiplicity-weighted zero-counting
+bound
+\[
+  \sum_{\rho\in\mathcal B_T}m_\rho\ \le\ C_0\,T\log T\qquad(T\ge2). \tag{D}
+\]
+It is the multiplicity form of the Jensen estimate in the proof of
+Theorem~\ref{thm:rvm} (\LN{TargetA.exists\_multiplicity\_zeroCountingBound}).  In
+detail, $\xi$ is entire with $\xi(0)=\tfrac12$, its zeros are exactly the nontrivial
+zeros of $\zeta$ (\LN{XiBasic.xi\_eq\_zero\_iff}), and at such a zero $\rho$ the
+analytic orders of $\xi$ and of $\zeta$ agree because the prefactor
+$\tfrac12 s(s-1)\pi^{-s/2}\Gamma(s/2)$ is holomorphic and nonvanishing on
+$0<\operatorname{Re}s<1$ (\LN{TargetAMultiplicity.analyticOrderNatAt\_xi\_eq\_zeta}).
+By the growth bound (3.1),
+$|\xi(s)|\le\exp\bigl(C(\|s\|+3)\log(\|s\|+3)\bigr)$ for $\|s\|\ge2$
+(\LN{XiBasic.exists\_xi\_bound}).  Applying Jensen's formula on the circles
+$|s|=T$ and $|s|=2T$ as in the proof of Theorem~\ref{thm:rvm} (Mathlib's
+\LN{AnalyticOnNhd.sum\_divisor\_le}), with zeros counted with multiplicity, gives a
+constant $C'=12C$ such that for all $T\ge2$
+\[
+  \log|\xi(0)|+\sum_{|\rho|\le2T}m_\rho\log\frac{2T}{|\rho|}
+  \ \le\ C'\,T\log T
+\]
+(indeed on $|s|=2T$ we have $\|s\|=2T$, $2T+3\le4T$ and
+$\log(2T+3)\le\log(4T)\le3\log T$ for $T\ge2$, so the right-hand side of (3.1)
+is at most $\exp(12C\,T\log T)$).
+All terms of the sum are nonnegative, and for $|\rho|\le T$ one has
+$\log(2T/|\rho|)\ge\log2$.  Dropping the terms with $T<|\rho|\le2T$ and using
+$\log|\xi(0)|=-\log2$ yields
+\[
+  (\log2)\sum_{\rho\in\mathcal B_T}m_\rho
+  \ \le\ C'\,T\log T+\log2\ \le\ (C'+1)\,T\log T
+\]
+for $T\ge2$ (since $\log2\le T\log T$), which is (D) with
+$C_0=(C'+1)/\log2$.
+
+Now let $T\ge2$.  If $\rho\in\mathcal B_T$, then $|\rho|\le T$ and
+$|\operatorname{Im}\rho|\le|\rho|\le T$, so $\mathcal B_T\subseteq\mathcal S_T$.
+Hence
+\[
+  S_T-B_T=\sum_{\rho\in\mathcal S_T\setminus\mathcal B_T}m_\rho\,\Phi_g(\rho).
+\]
+For $\rho\in\mathcal S_T\setminus\mathcal B_T$ we have $|\operatorname{Im}\rho|\le T$
+and $|\rho|>T$ (by the definition of $\mathcal B_T$), while
+$0<\operatorname{Re}\rho<1$ by Lemma~\ref{lem:zerostruct}(3).  In particular
+$(\operatorname{Re}\rho)^2\le1$ and
+\[
+  T^2<|\rho|^2=(\operatorname{Re}\rho)^2+(\operatorname{Im}\rho)^2
+  \le 1+(\operatorname{Im}\rho)^2,
+\]
+so $1+(\operatorname{Im}\rho)^2\ge T^2/4$ for $T\ge2$.  By (C),
+\[
+  |\Phi_g(\rho)|\le\frac{C_f}{1+(\operatorname{Im}\rho)^2}
+  \le\frac{4C_f}{T^2}.
+\]
+Since $|m_\rho|=m_\rho$,
+\[
+  |S_T-B_T|\le\sum_{\rho\in\mathcal S_T\setminus\mathcal B_T}
+    m_\rho\,\frac{4C_f}{T^2}
+  =\frac{4C_f}{T^2}\sum_{\rho\in\mathcal S_T\setminus\mathcal B_T}m_\rho.
+\]
+Every $\rho$ in this difference satisfies
+$|\rho|\le|\operatorname{Re}\rho|+|\operatorname{Im}\rho|<1+T<T+2$, so it belongs
+to $\mathcal B_{T+2}$.  By (D) applied at $T+2$,
+\[
+  \sum_{\rho\in\mathcal S_T\setminus\mathcal B_T}m_\rho
+  \ \le\sum_{\rho\in\mathcal B_{T+2}}m_\rho
+  \ \le C_0(T+2)\log(T+2).
+\]
+For $T\ge2$ we have $T+2\le2T$ and $T+2\le T^2$, hence
+$\log(T+2)\le2\log T$ and $(T+2)\log(T+2)\le4\,T\log T$.  Combining these bounds,
+\[
+  |S_T-B_T|\le\frac{4C_f}{T^2}\cdot4C_0\,T\log T
+  =16\,C_f\,C_0\,\frac{\log T}{T}.
+\]
+Since $\log T/T\to0$ as $T\to\infty$, this proves (B).  The formal statements are
+\LN{norm\_stripSub\_ball\_mult\_le} and
+\LN{ballStripAgreementMult\_of\_multZeroCounting} (with
+\LN{multZeroCountingBound\_unconditional}).
+
+\medskip
+\noindent\textbf{Step 3: the two limits.}
+By Theorem~\ref{thm:mellinperron} (\LN{WeilMP.mellinPerron}), for every test
+function $g$ and every $c>1$,
+\[
+  L_T(c)\longrightarrow\frac12\operatorname{primeSumGen}(g)
+  \qquad(T\to\infty)
+\]
+in $\C$.  By Theorem~\ref{thm:crit}
+(\LN{WeilCritLineRe.tendsto\_two\_mul\_critLineRePartial}),
+$2P_T\to\operatorname{archIntegral}(g)$ in $\R$, hence
+$P_T\to\tfrac12\operatorname{archIntegral}(g)$ in $\C$.  By Step~2,
+$S_T-B_T\to0$, and by Step~1, $W_T=\tfrac12S_T$.
+
+\medskip
+\noindent\textbf{Proof of (1).}
+By Step~3, $L_T(c)\to\frac12\operatorname{primeSumGen}(g)$ and
+$P_T\to\frac12\operatorname{archIntegral}(g)$.  We show that
+$B_T\to B:=\sum_\rho m_\rho\Phi_g(\rho)$ (absolutely).  By Lemma~\ref{lem:decay} with
+$n=4$, and $1+|\operatorname{Im}\rho|\ge(1+|\rho|)/2$ for $0<\operatorname{Re}\rho<1$
+(Lemma~\ref{lem:zerostruct}(3)),
+\[
+  |\Phi_g(\rho)|\le\frac{C_4}{(1+|\operatorname{Im}\rho|)^4}
+  \le\frac{16C_4}{(1+|\rho|)^4}.
+\]
+Writing $M(t)=\sum_{\rho\in\mathcal B_t}m_\rho$, the multiplicity-weighted zero count (D)
+and partial summation give, for every $T\ge2$,
+\[
+  \sum_{\rho\in\mathcal B_T}\frac{m_\rho}{(1+|\rho|)^4}
+  =\frac{M(T)}{(1+T)^4}+4\int_0^T\frac{M(t)}{(1+t)^5}\dd t
+  \le C+4C_0\int_2^\infty\frac{t\log t}{(1+t)^5}\dd t<\infty .
+\]
+Hence $\sum_\rho m_\rho|\Phi_g(\rho)|<\infty$ and $B_T\to B$.  By Step~2,
+$S_T-B_T\to0$, so $S_T\to B$; by Step~1, $W_T=\frac12S_T\to\frac12B$.  Therefore
+\[
+\begin{aligned}
+  E_T(c)&=L_T(c)-\bigl(\Phi_g(1)-W_T\bigr)-P_T\\
+  &\longrightarrow\frac12\operatorname{primeSumGen}(g)-\Phi_g(1)+\frac12B
+  -\frac12\operatorname{archIntegral}(g)\qquad(T\to\infty),
+\end{aligned}
+\]
+which proves (1).
+
+\medskip
+\noindent\textbf{Proof of (2).}
+We first prove the rectangle identity: if $T>0$ is such that no nontrivial zero $\rho$
+satisfies $|\operatorname{Im}\rho|=T$, then
+\[
+  E_T(c)=-\frac{1}{2\pi i}\Bigl(\int_{1/2}^{c}F(x-iT)\dd x-\int_{1/2}^{c}F(x+iT)\dd x\Bigr),
+  \qquad F(s)=\Bigl(-\frac{\zeta'}{\zeta}\Bigr)(s)\Phi_g(s). \tag{E}
+\]
+Choose $a\in(\frac12,1)$ such that no zero has $\operatorname{Re}\rho=a$ or lies on the
+horizontal edges of $[a,c]\times[-T,T]$; this is possible because there are only
+finitely many zeros with $|\operatorname{Im}\rho|\le T$ (Lemma~\ref{lem:zerostruct}(5)).
+The residue theorem on the counterclockwise rectangle $[a,c]\times[-T,T]$, applied to
+$F$ (whose singularities are the pole $s=1$ and the nontrivial zeros), gives
+\[
+  \begin{aligned}
+  \mathrm{lineIntegralTrunc}(g,c,T)-\mathrm{lineIntegralTrunc}(g,a,T)
+  &=\Phi_g(1)-\sum_{\substack{a<\operatorname{Re}\rho<c\\ |\operatorname{Im}\rho|<T}}m_\rho\Phi_g(\rho)\\
+  &\quad-\frac{1}{2\pi i}\Bigl(\int_a^cF(x-iT)\dd x\\
+  &\qquad\qquad-\int_a^cF(x+iT)\dd x\Bigr).
+  \end{aligned}
+\tag{F}
+\]
+Indeed, the right edge gives $\mathrm{lineIntegralTrunc}(g,c,T)$, the left edge gives
+$-\mathrm{lineIntegralTrunc}(g,a,T)$, the bottom and top edges give the two integrals;
+the residue of $F$ at $s=1$ is $\Phi_g(1)$, and at a zero $\rho$ of order $m_\rho$ the
+residue is $-m_\rho\Phi_g(\rho)$.
+
+Let $\mathcal C_T$ be the finite set of critical-line zeros with
+$|\operatorname{Im}\rho|<T$.  Near each $\rho\in\mathcal C_T$ we have
+\[
+  F(s)=-\frac{m_\rho\Phi_g(\rho)}{s-\rho}+H_\rho(s),
+  \qquad H_\rho\ \text{holomorphic near }\rho,
+\]
+and
+\[
+  H(s)=F(s)+\sum_{\rho\in\mathcal C_T}\frac{m_\rho\Phi_g(\rho)}{s-\rho}
+\]
+extends holomorphically over a neighbourhood of $\{\frac12+it:\ |t|\le T\}$, with
+removable singularities at the points of $\mathcal C_T$ and no other singularity there.
+Hence $H$ is bounded on $\{\frac12\le\operatorname{Re}s\le\frac12+\delta_0,\
+|\operatorname{Im}s|\le T\}$ for some $\delta_0>0$, and dominated convergence gives
+\[
+  \int_{-T}^{T}H(a+it)\dd t\ \longrightarrow\ \int_{-T}^{T}H(\tfrac12+it)\dd t
+  \qquad(a\downarrow\tfrac12).
+\]
+For one critical-line zero $\rho=\frac12+i\gamma$ and $\varepsilon=a-\frac12\downarrow0$,
+\[
+  \frac{1}{2\pi}\int_{-T}^{T}\frac{-m_\rho\Phi_g(\rho)}{\varepsilon+i(t-\gamma)}\dd t
+  \ \longrightarrow\ -\frac12\,m_\rho\Phi_g(\rho)
+  +i\,\frac{m_\rho\Phi_g(\rho)}{2\pi}\log\frac{T-\gamma}{T+\gamma},
+\]
+since $\frac{1}{\pi}\int_{-A}^{B}\frac{\dd u}{\varepsilon+iu}\to1$ as
+$\varepsilon\downarrow0$ for fixed $A=T+\gamma>0$, $B=T-\gamma>0$.  Moreover
+$\mathrm{lineIntegralTrunc}(g,a,T)\in\R$ for $a>\frac12$, because
+$F(a-it)=\overline{F(a+it)}$ by $\zeta(\bar s)=\overline{\zeta(s)}$,
+$\Phi_g(\bar s)=\overline{\Phi_g(s)}$ and $g$ real.  Taking real parts and using
+$\Phi_g(\frac12+it)\in\R$ (Proposition~\ref{prop:elem}(4)) and the definition of
+$\mathrm{critLineRePartial}$ therefore yields
+\[
+  \lim_{a\downarrow1/2}\mathrm{lineIntegralTrunc}(g,a,T)
+  =\mathrm{critLineRePartial}(g,T)
+   -\frac12\sum_{\rho\in\mathcal C_T}m_\rho\Phi_g(\rho). \tag{G}
+\]
+
+Pass to the limit $a\downarrow\frac12$ in (F).  Since no zero has height $\pm T$, $F$ is
+continuous on the horizontal segments, so the horizontal integrals converge; the zero
+sum tends to the sum over $\frac12<\operatorname{Re}\rho$, $|\operatorname{Im}\rho|\le T$.
+Inserting (G) and using $\omega_\rho=1$ for $\operatorname{Re}\rho>\frac12$ and
+$\omega_\rho=\frac12$ for $\operatorname{Re}\rho=\frac12$ gives
+\[
+\begin{aligned}
+  &\mathrm{lineIntegralTrunc}(g,c,T)-\mathrm{critLineRePartial}(g,T)\\
+  &\qquad-\Bigl(\Phi_g(1)-\sum_{|\operatorname{Im}\rho|\le T}m_\rho\omega_\rho\Phi_g(\rho)\Bigr)\\
+  &\qquad=-\frac{1}{2\pi i}\Bigl(\int_{1/2}^{c}F(x-iT)\dd x-\int_{1/2}^{c}F(x+iT)\dd x\Bigr),
+\end{aligned}
+\]
+which is (E).
+
+Now let $T_n$ be the good-height sequence of Lemma~\ref{lem:goodseq} with its
+$0<\gamma\le\frac1{16}$.  Then
+$|T_n-|\operatorname{Im}\rho||\ge\gamma/\log(T_n+2)>0$ for every nontrivial zero
+$\rho$, so (E) holds with $T=T_n$.  By Lemma~\ref{lem:gh} and Lemma~\ref{lem:horiz},
+$\int_{1/2}^{c}F(x+iT_n)\dd x\to0$; and by
+\LN{WeilFourier.horizontal\_minus\_eq\_conj\_plus},
+$\int_{1/2}^{c}F(x-iT_n)\dd x=\overline{\int_{1/2}^{c}F(x+iT_n)\dd x}\to0$.
+Hence $E(T_n)\to0$, which proves (2).
+
+\medskip
+\noindent\textbf{Proof of (3).}
+By (1), $E_T(c)$ has a limit as $T\to\infty$; since $T_n\to\infty$ and
+$E(T_n)\to0$ by (2), uniqueness of limits shows that this limit is $0$.  Hence
+$E_T(c)\to0$ as $T\to\infty$, which is \LN{WeilCritLineRe.ContourShiftMult}; this
+proves (3).
+
+\medskip
+\noindent\textbf{Step 4: the contour shift and the multiplicity-weighted explicit
+formula are equivalent.}
+Suppose first that $\LN{WeilCritLineRe.ContourShiftMult}$ holds, so that
+$E_T(c)\to0$ for every $c>1$; take $c=2$.  Using $W_T=\tfrac12S_T$,
+\[
+\begin{aligned}
+  2L_T(2)-2P_T-2E_T(2)+(S_T-B_T)
+  &=2L_T(2)-2P_T-2\bigl(L_T(2)-\Phi_g(1)+W_T-P_T\bigr)\\
+  &\quad+S_T-B_T\\
+  &=2\Phi_g(1)-2W_T+S_T-B_T\\
+  &=2\Phi_g(1)-B_T .
+\end{aligned}
+\]
+By Proposition~\ref{prop:elem}(3), $\Phi_g(1)=\Phi_g(0)$, so the last term equals
+$\Phi_g(1)+\Phi_g(0)-B_T$.  Letting $T\to\infty$ and using Step~3 gives
+\[
+\begin{aligned}
+  \Phi_g(1)+\Phi_g(0)-B_T
+  &\ \longrightarrow\
+  2\cdot\frac12\operatorname{primeSumGen}(g)-\operatorname{archIntegral}(g)\\
+  &=\operatorname{primeSumGen}(g)-\operatorname{archIntegral}(g).
+\end{aligned}
+\]
+This is precisely $\LN{WeilCritLineRe.ExplicitFormula31Mult}$; the argument is
+\LN{explicitFormula31Mult\_of\_mellinPerron\_contourMult\_ballStripMult}, or
+\LN{explicitFormula31Mult\_of\_multZeroCounting\_contourMult} after Step~2.
+
+Conversely, suppose that $\LN{WeilCritLineRe.ExplicitFormula31Mult}$ holds.  Then
+\[
+  \Phi_g(1)+\Phi_g(0)-B_T
+  \ \longrightarrow\ \operatorname{primeSumGen}(g)-\operatorname{archIntegral}(g).
+\]
+Using $\Phi_g(1)=\Phi_g(0)$ we get
+\[
+  B_T\ \longrightarrow\ 2\Phi_g(1)
+    -\bigl(\operatorname{primeSumGen}(g)-\operatorname{archIntegral}(g)\bigr).
+\]
+Adding $S_T-B_T\to0$ from Step~2 gives the same limit for $S_T$, and Step~1 gives
+\[
+  W_T=\frac12S_T\ \longrightarrow\
+  \Phi_g(1)-\frac12\bigl(\operatorname{primeSumGen}(g)
+    -\operatorname{archIntegral}(g)\bigr).
+\]
+For any fixed $c>1$, Step~3 therefore yields
+\[
+\begin{aligned}
+  E_T(c)&=L_T(c)-\Phi_g(1)+W_T-P_T\\
+  &\longrightarrow\ \frac12\operatorname{primeSumGen}(g)-\Phi_g(1)+\Phi_g(1)\\
+  &\qquad-\frac12\bigl(\operatorname{primeSumGen}(g)-\operatorname{archIntegral}(g)\bigr)
+    -\frac12\operatorname{archIntegral}(g)=0.
+\end{aligned}
+\]
+Thus $\LN{WeilCritLineRe.ContourShiftMult}$ holds.  This is
+\LN{contourShiftMult\_\allowbreak{}of\_\allowbreak{}explicitFormula31Mult}.  Together with the preceding
+paragraph it proves
+\[
+  \LN{WeilCritLineRe.ContourShiftMult}\iff
+  \LN{WeilCritLineRe.ExplicitFormula31Mult},
+\]
+which is \LN{contourShiftMult\_iff\_explicitFormula31Mult}.
+
+\medskip
+\noindent\textbf{Step 5: the symmetric multiplicity-weighted form.}
+For every test function $g$ and every $T>0$,
+\[
+  \Phi_g(1)+\Phi_g(0)-B_T=2\Phi_g(1)-B_T
+\]
+by Proposition~\ref{prop:elem}(3).  Moreover, since $g$ is even and compactly
+supported, only finitely many terms are nonzero and
+\[
+  \operatorname{primeSumGen}(g)
+  =\sum_{n\ge1}\frac{\Lambda(n)}{\sqrt n}\bigl(g(\log n)+g(-\log n)\bigr)
+  =2\sum_{n\ge1}\frac{\Lambda(n)}{\sqrt n}\,g(\log n)
+  =\operatorname{primeSum}(g).
+\]
+Hence the convergence statement $\LN{WeilCritLineRe.ExplicitFormula31Mult}$ is
+equivalent to
+\[
+  2\Phi_g(1)-B_T\ \longrightarrow\
+  \operatorname{primeSum}(g)-\operatorname{archIntegral}(g)
+\]
+for every test function $g$, which is
+$\LN{WeilCritLineRe.ExplicitFormulaMult}$; this is
+\LN{explicitFormula31Mult\_iff}.
+
+\medskip
+\noindent\textbf{Step 6: proof of (4).}
+By part (3), $\LN{WeilCritLineRe.ContourShiftMult}$ holds.  Step~4 gives
+$\LN{WeilCritLineRe.ExplicitFormula31Mult}$, that is,
+\[
+  \Phi_g(1)+\Phi_g(0)-\sum_{|\rho|\le T}m_\rho\Phi_g(\rho)
+  \ \longrightarrow\ \operatorname{primeSumGen}(g)-\operatorname{archIntegral}(g),
+\]
+and Step~5 gives $\LN{WeilCritLineRe.ExplicitFormulaMult}$, that is,
+\[
+  2\Phi_g(1)-\sum_{|\rho|\le T}m_\rho\Phi_g(\rho)
+  \ \longrightarrow\ \operatorname{primeSum}(g)-\operatorname{archIntegral}(g),
+\]
+for every test function $g$; these are
+\LN{GoodHeight.explicitFormula31Mult\_unconditional} and
+\LN{explicitFormulaMult\_unconditional}.  Finally, the passage from the strip
+truncation in (1) to the ball truncation used here is justified by Steps~1 and~2:
+\[
+  2\bigl(\Phi_g(1)-W_T\bigr)=2\Phi_g(1)-S_T,
+  \qquad
+  \bigl(2\Phi_g(1)-B_T\bigr)-\bigl(2\Phi_g(1)-S_T\bigr)=S_T-B_T\to0,
+\]
+which is \LN{ballStripAgreementMult\_of\_multZeroCounting}.  This proves (4).
+
+\medskip
+\noindent\textbf{Step 7: proof of (5).}
+Assume $\LN{WeilCritLineRe.SimpleNontrivialZeros}$, i.e.\
+$m_\rho=1$ for every nontrivial zero $\rho$.  Then for every test function $g$ and
+every $T>0$,
+\[
+  \Phi_g(1)+\Phi_g(0)-\sum_{|\rho|\le T}m_\rho\Phi_g(\rho)
+  =\Phi_g(1)+\Phi_g(0)-\sum_{|\rho|\le T}\Phi_g(\rho),
+\]
+so $\LN{WeilCritLineRe.ExplicitFormula31Mult}$ is identical with
+$\LN{WeilEF.ExplicitFormula31}$
+(\LN{explicitFormula31\_iff\_mult\_of\_simple}).  Since the former holds by Step~6,
+$\LN{WeilEF.ExplicitFormula31}$ holds; this is the content of
+\LN{GoodHeight.explicitFormula31\_\allowbreak{}of\_\allowbreak{}simple\_\allowbreak{}unconditional}.  Applying the same
+simplification $m_\rho=1$ in Step~5 (equivalently \LN{WeilEF.explicitFormula31\_iff})
+gives
+\[
+  2\Phi_g(1)-\sum_{|\rho|\le T}\Phi_g(\rho)
+  \ \longrightarrow\ \operatorname{primeSum}(g)-\operatorname{archIntegral}(g),
+\]
+i.e.\ $\LN{WeilEF.ExplicitFormula}$ holds.  This proves (5).
+\end{proof}
+
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>={Stealth[length=2mm]},font=\small]
+  \fill[blue!4] (0,-1.5) rectangle (4.0,1.5);
+  \draw[thick] (0,-1.5) rectangle (4.0,1.5);
+  \draw[dashed] (1.60,-1.5) -- (1.60,1.5);
+  \fill[red!75!black] (1.60,0) circle (1.8pt);
+  \node[right,red!75!black] at (1.64,0.02) {$s=1$: $\Phi_g(1)$};
+  \foreach \p in {(0.35,0.65),(0.95,0.95),(0.55,-0.55),(1.15,-0.95),(0.80,-0.15),(1.30,0.40)}
+    \fill[red!75!black] \p circle (1.5pt);
+  \node[red!75!black,anchor=east] at (3.95,-1.2) {zeros $\rho$};
+  \node[above] at (2.0,1.50) {$\operatorname{Im}s=T_n$};
+  \node[below] at (0,-1.50) {$\frac12$};
+  \node[below] at (1.60,-1.50) {$1$};
+  \node[below] at (4.0,-1.50) {$c$};
+  \node[rotate=90,above] at (-0.10,0) {$\operatorname{Re}s=\frac12$};
+  \node[rotate=90,below] at (4.12,0) {$\operatorname{Re}s=c$};
+\end{tikzpicture}
+\caption{The rectangle of Theorem~\ref{thm:explicit}:
+$\frac12\le\operatorname{Re}s\le c$, $|\operatorname{Im}s|\le T_n$. The right edge
+$\operatorname{Re}s=c$ is the contour integral (Mellin--Perron), the pole $s=1$ contributes
+$\Phi_g(1)$, the zeros $\rho$ in the strip contribute $m_\rho\omega_\rho\Phi_g(\rho)$, the
+left edge is the critical line ($\mathrm{critLineRePartial}$), the top edge tends to $0$
+by Lemma~\ref{lem:horiz}, and the bottom edge is the complex conjugate of the top edge.}
+\label{fig:contour}
+\end{figure}
+
+\section{Weil's criterion}\label{sec:weil}
+
+\begin{definition}[Weil quadratic form]
+For a test function $f$ put $Q_T(f)=\sum_{|\rho|\le T}\Phi_f(\rho)^2$, and $Q(f)=\lim_{T\to\infty}Q_T(f)$
+when the limit exists.  In Lean, \LN{WeilSum f L} is this complex convergence statement
+$Q_T(f)\to L\in\C$, \LN{IsWeilLimit f L} is the real-part statement
+$\operatorname{Re}Q_T(f)\to L\in\R$, and the total real-valued \LN{WeilEF.WeilQ} is the
+limiting value of $\operatorname{Re}Q_T(f)$ if it exists, and $0$ otherwise.  \emph{Weil positivity} (\LN{WeilPositivity}) is the statement that
+every real limiting value of $\operatorname{Re}Q_T(f)$ (for every test function $f$) is
+nonnegative.  \emph{Weil's converse} (\LN{WeilEF.WeilConverse}) is the implication
+\[
+  \text{Weil positivity}\ \Longrightarrow\ \text{Riemann hypothesis}.
+\]
+\end{definition}
+
+\begin{theorem}[The easy half: RH implies positivity]\label{thm:easy}
+Assume the Riemann hypothesis.  Then for every test function $f$ and every $\rho$
+nontrivial zero, $(\Phi_f(\rho))^2=\bigl(\int_\R f(u)\cos(\operatorname{Im}(\rho)u)\dd u\bigr)^2\in[0,\infty)$;
+moreover
+\[
+  Q_T(f)=2\sum_{\substack{\rho\in\texttt{zeroSet}\,T\\ \operatorname{Im}\rho>0}}\Phi_f(\rho)^2
+  +\begin{cases}\Phi_f(\frac12)^2,& \frac12\in\texttt{zeroSet}\,T,\\
+  0,&\text{otherwise},\end{cases}
+\]
+both sides being real and nonnegative; and if $Q_T(f)\to L\in\C$, then
+$\operatorname{Im}L=0$ and $0\le\operatorname{Re}L$.
+\end{theorem}
+
+\begin{proof}
+Under RH every nontrivial zero is $\rho=\frac12+i\gamma$ with $\gamma=\operatorname{Im}\rho\in\R$.
+Then $\Phi_f(\rho)=\Phi_f(\frac12+i\gamma)=\int_\R f(u)\cos(\gamma u)\dd u\in\R$ by
+Proposition~\ref{prop:elem}(4), so $\Phi_f(\rho)^2\ge0$.  The zeros come in conjugate pairs
+$\rho=\frac12+i\gamma$, $\bar\rho=\frac12-i\gamma$ with equal values $(\Phi_f(\rho))^2$;
+the only self-conjugate zero is $\rho=\frac12$ ($\gamma=0$), which contributes
+$\Phi_f(\frac12)^2=(\int_\R f)^2$ once.  Summing gives the displayed identity.  The last
+assertion follows by taking limits $T\to\infty$.  (Lean: \LN{Phi\_sq\_eq\_of\_RH},
+\LN{Qtrunc\_pairing\_of\_RH}, \LN{RH\_implies\_WeilSum\_nonneg},
+\LN{weilPositivity\_of\_RH}.)
+\end{proof}
+
+\begin{theorem}[Prime-only formula; \LN{weilQ\_eq\_geometric}]\label{thm:primeonly}
+Let $f$ be a test function with $\operatorname{supp}f\subset[-L,L]$, $L>0$, and let
+$g=f*f$.  Then, under the distinct-zero explicit formula (Theorem~\ref{thm:explicit}(5),
+i.e.\ assuming \LN{SimpleNontrivialZeros}), convergence of the zero sums
+(Theorem~\ref{thm:conv}; \LN{WeilEF.WeilConvergence}) and the archimedean identity
+(Theorem~\ref{thm:arch}),
+\[
+  Q(f)=2\bigl(\operatorname{Re}\Phi_f(1)\bigr)^2+\mathrm{archX}(g,L)-\mathrm{primeSum}(g),
+  \tag{8.1}
+\]
+where $\mathrm{primeSum}(g)=2\sum_{n\ge1}\Lambda(n)n^{-1/2}g(\log n)$.  The right-hand
+side involves only the prime-power sum (terms with $n\ge2$ and $\Lambda(n)\ne0$, i.e.\
+$n=p^k$ with $k\ge1$), the archimedean integral, and one pole term; no zeros occur.
+\end{theorem}
+
+\begin{proof}
+Apply the distinct-zero explicit formula (Theorem~\ref{thm:explicit}(5)) to the test function
+$g=f*f$.  By Proposition~\ref{prop:elem}(6), $\Phi_g(s)=\Phi_f(s)^2$, so
+$\Phi_g(1)=\Phi_f(1)^2$ and $\Phi_g(\rho)=\Phi_f(\rho)^2$.  Since $g$ is even,
+$\mathrm{primeSumGen}(g)=\mathrm{primeSum}(g)=2\sum_{n\ge1}\Lambda(n)n^{-1/2}g(\log n)$
+(as proved in \LN{WeilEF.explicitFormula31\_iff}).  Thus the left side
+$\Phi_g(1)+\Phi_g(0)-\sum_\rho\Phi_g(\rho)=2\Phi_g(1)-Q(f)$, and the explicit formula
+rearranges to
+\[
+  Q(f)=2\Phi_f(1)^2-\mathrm{primeSum}(g)+\mathrm{archIntegral}(g).
+\]
+Since $\Phi_f(1)\in\mathbb R$ (\LN{Phi\_one\_im}), $\Phi_f(1)^2=(\operatorname{Re}\Phi_f(1))^2$;
+and by Theorem~\ref{thm:conv} the limit $Q(f)=\lim_T Q_T(f)$ exists in $\C$ with
+$\operatorname{Re}Q(f)=\mathrm{WeilQ}\,f$ (\LN{WeilEF.WeilQ}).  By the archimedean identity
+$\mathrm{archIntegral}(g)=\mathrm{archX}(g,L)$, which gives
+(8.1).  Finally $g(\log n)=0$ for $\log n>2L$, so only $n\le e^{2L}$ contribute, and for
+$n\ge2$, $\Lambda(n)\ne0$ iff $n=p^k$ ($k\ge1$).  (Lean: \LN{WeilEF.weilQ\_eq\_geometric};
+the archimedean identity can be discharged, \LN{WeilArch.weilQ\_eq\_geometric\_unconditional}.)
+\end{proof}
+
+\begin{theorem}[Weil's criterion, conditional on the converse]\label{thm:criterion}
+Assume the distinct-zero explicit formula \LN{WeilEF.ExplicitFormula} (equivalently
+\LN{WeilEF.ExplicitFormula31}; available from \LN{SimpleNontrivialZeros} by
+Theorem~\ref{thm:explicit}(5)), convergence of the zero sums (Theorem~\ref{thm:conv}), the
+archimedean identity, and Weil's converse \LN{WeilConverse}.  Then
+\[
+\begin{aligned}
+  &\text{Riemann hypothesis}\iff \text{Weil positivity}\\
+  &\iff \forall f\text{ test function}\ \forall L>0:\quad
+  \bigl(\forall u,\ L<|u|\to f\,u=0\bigr)\ \Rightarrow\ 0\le G(f,L),
+\end{aligned}
+\]
+where $G(f,L)$ is the right-hand side of (8.1).  (Lean: \LN{weil\_criterion\_of\_converse};
+\LN{weil\_criterion\_geometric}, which takes the archimedean identity as a hypothesis; and
+\LN{WeilArch.weil\_criterion\_geometric\_unconditional}, with the archimedean identity
+discharged by Theorem~\ref{thm:arch}.)
+\end{theorem}
+
+\begin{proof}
+$\mathrm{RH}\Rightarrow$ Weil positivity is Theorem~\ref{thm:easy}; the converse is the
+hypothesis \LN{WeilConverse}; so $\mathrm{RH}\Leftrightarrow$ Weil positivity needs only
+\LN{WeilConverse} (\LN{weil\_criterion\_of\_converse}).  The equivalence of Weil positivity
+with positivity of $G(f,L)$ is Theorem~\ref{thm:primeonly} (formula (8.1)), applied to all
+$f$ supported in $[-L,L]$; note that every test function is supported in some $[-L,L]$.
+\end{proof}
+
+\paragraph{The converse is not proved here.}
+``Weil positivity $\Rightarrow$ Riemann hypothesis'' is Weil's theorem of 1952
+\cite{Weil52}: if $\rho_0=\frac12+\delta+i\gamma_0$ is a non-real zero with $\delta\ne0$, the
+zeros form the symmetric quadruple $\{\rho_0,\bar\rho_0,1-\rho_0,1-\bar\rho_0\}$ (Figure~\ref{fig:quadruple}); choosing
+a test function $f$ whose Fourier transform is sharply peaked at
+$(\rho_0-\frac12)/i$ with phase $i$ gives a negative contribution $-4$ from this quadruple,
+which dominates the remaining terms (Paley--Wiener).  In the Lean formalization this
+implication is \emph{not} proved; it is kept as the hypothesis \LN{WeilEF.WeilConverse}, and
+the formalization records five reductions of it to explicit hypotheses: the regularity
+triple \LN{WeilConverseHyp}, the isolation/tail hypothesis \LN{EvenIsolationTail}
+$\wedge$ \LN{NoRealNontrivialZero}, the Bochner--Schwartz hypothesis \LN{HBS}, the
+detection hypothesis \LN{DetectionHypothesis}, and the moment/peak separation hypotheses
+\LN{MomentSeparation}/\LN{PeakSeparation} (status report, \S6).  None of these hypotheses
+is proved.
+
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[>={Stealth[length=2mm]},font=\small,x=1.3cm,y=1.25cm]
+  \fill[blue!4] (-2,-1.6) rectangle (2,1.6);
+  \draw (-2,-1.6) -- (-2,1.6);
+  \draw (2,-1.6) -- (2,1.6);
+  \draw[dashed] (0,-1.6) -- (0,1.6);
+  \draw[->] (-2.5,0) -- (2.55,0) node[right] {$\operatorname{Re}s$};
+  \draw[->] (0,-1.75) -- (0,1.95) node[above] {$\operatorname{Im}s$};
+  \node[below] at (-2,-1.60) {$0$};
+  \node[below] at (2,-1.60) {$1$};
+  \node[anchor=north] at (0,-1.66) {$\operatorname{Re}s=\frac12$};
+  \draw[red!70!black,densely dashed] (-1.05,0.9) -- (1.05,0.9) -- (1.05,-0.9) -- (-1.05,-0.9) -- cycle;
+  \fill[red!75!black] (1.05,0.9) circle (1.5pt);
+  \fill[red!75!black] (1.05,-0.9) circle (1.5pt);
+  \fill[red!75!black] (-1.05,-0.9) circle (1.5pt);
+  \fill[red!75!black] (-1.05,0.9) circle (1.5pt);
+  \node[right,red!75!black] at (1.12,0.90) {$\rho_0$};
+  \node[right,red!75!black] at (1.12,-0.90) {$\bar\rho_0$};
+  \node[left,red!75!black] at (-1.12,-0.90) {$1-\rho_0$};
+  \node[left,red!75!black] at (-1.12,0.90) {$1-\bar\rho_0$};
+\end{tikzpicture}
+\caption{The symmetric quadruple $\{\rho_0,\bar\rho_0,1-\rho_0,1-\bar\rho_0\}$ of a
+non-real off-line zero $\rho_0=\frac12+\delta+i\gamma_0$ ($\delta\ne0$, $\gamma_0\ne0$):
+conjugation reflects across the real axis and $s\mapsto1-s$ across the critical line
+$\operatorname{Re}s=\frac12$. In Weil's converse a peak at $(\rho_0-\frac12)/i$ makes the
+four squares contribute $-4$.}
+\label{fig:quadruple}
+\end{figure}
+
+\section{What is not proved}\label{sec:open}
+
+Nothing in this companion is a proof of the Riemann hypothesis.  The unproved statements
+used here are:
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \LN{WeilEF.WeilConverse}: Weil positivity $\Rightarrow$ RH; this is the classical
+  theorem of Weil \cite{Weil52}, cited here, not proved;
+\item \LN{SimpleNontrivialZeros}: all nontrivial zeros are simple (needed only for the
+  distinct-zero form of the explicit formula; the multiplicity-weighted form is
+  unconditional);
+\item the five analytic hypotheses to which Weil's converse is reduced in the status
+  report's \S6.
+\end{itemize}
+The status report's ledger also lists \LN{WeilMultConverse}, \LN{AllNontrivialZerosSimple},
+\LN{ContourShiftReal} and \LN{CritLineIntegrable} among the named hypotheses never proved.
+
+\appendix
+\section{Analytic prerequisites and gap-filling proofs}\label{app:prereq}
+
+This appendix proves the analytic inputs that the main text invokes, in
+particular the growth bound (A.7) used in
+Theorem~\ref{thm:rvm}, the Borel--Carath\'eodory inequality behind
+Lemma~\ref{lem:bc}, Jensen's formula, Fourier inversion for smooth compactly
+supported functions, the archimedean kernel bound, and the half-residue
+rectangle identity behind Theorem~\ref{thm:explicit}.  Standard results quoted below are: the identity
+theorem, Schwarz's lemma, the mean value property of harmonic functions,
+the residue theorem, the Dirichlet integral and Riemann--Lebesgue lemma,
+and Euler's integral for $\Gamma$.
+
+\subsection{Euler product and non-vanishing on $\operatorname{Re}s\ge1$}
+
+\begin{lemma}\label{lem:app-euler}
+\leavevmode
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item For $\operatorname{Re}s>1$ the Dirichlet series
+  $\sum_{n\ge1}n^{-s}$ converges absolutely and
+  \[
+    \zeta(s)=\prod_p(1-p^{-s})^{-1},
+    \qquad
+    \log\zeta(s)=\sum_p\sum_{k\ge1}\frac{p^{-ks}}{k},
+  \]
+  both absolutely; in particular $\zeta(s)\ne0$ for $\operatorname{Re}s>1$.
+\item $\zeta(s)\ne0$ for $\operatorname{Re}s\ge1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write $s=\sigma+it$.  For $\sigma>1$, $\sum_{n\ge1}n^{-\sigma}<\infty$ (it
+equals the absolutely convergent series for $\zeta(\sigma)$).  For $Y>0$ let $P_Y$ be the set of primes $p\le Y$, and let $S_Y$ be the set
+of positive integers all of whose prime factors are $\le Y$.  By the
+geometric series and absolute convergence,
+\[
+  \prod_{p\le Y}(1-p^{-s})^{-1}
+  =\sum_{m\in S_Y}m^{-s}.
+\]
+Every $n\notin S_Y$ has a prime factor $p>Y$, hence $n>Y$, and
+\[
+  \Bigl|\sum_{m\notin S_Y}m^{-s}\Bigr|
+  \le\sum_{n>Y}n^{-\sigma}\longrightarrow0
+  \qquad(Y\to\infty).
+\]
+Thus the finite products converge to $\sum_n n^{-s}=\zeta(s)$.  Moreover,
+for $|p^{-s}|=p^{-\sigma}<1$,
+\[
+  -\log(1-p^{-s})=\sum_{k\ge1}\frac{p^{-ks}}{k},
+\]
+and $\sum_p\sum_{k\ge1}|p^{-ks}|/k=\sum_p\sum_{k\ge1}p^{-k\sigma}/k
+\le\sum_{n\ge2}n^{-\sigma}<\infty$.  Hence the product is the exponential
+of an absolutely convergent series, is non-zero, and the displayed
+logarithm formula holds.
+
+For the line $\sigma=1$, take any real $t_0$ and $\sigma>1$.  From the
+logarithm formula,
+\[
+\begin{aligned}
+ &3\log|\zeta(\sigma)|+4\log|\zeta(\sigma+it_0)|+\log|\zeta(\sigma+2it_0)|\\
+ &\quad=\sum_p\sum_{k\ge1}\frac{p^{-k\sigma}}{k}
+   \bigl(3+4\cos(k t_0\log p)+\cos(2k t_0\log p)\bigr)\ge0,
+\end{aligned}
+\]
+because $3+4\cos\theta+\cos(2\theta)=2(1+\cos\theta)^2\ge0$.  Exponentiating,
+\[
+  |\zeta(\sigma)|^3\,|\zeta(\sigma+it_0)|^4\,|\zeta(\sigma+2it_0)|\ge1
+  \qquad(\sigma>1).
+\tag{A.1}
+\]
+Suppose $\zeta(1+it_0)=0$.  If $t_0=0$, then $s=1$, where $\zeta$ has its
+pole and not a zero.  If $t_0\ne0$, then $\zeta$ is holomorphic at
+$1+it_0\ne1$; let $m\ge1$ be the order of the zero at $1+it_0$, so that
+\[
+  |\zeta(\sigma+it_0)|=O\bigl((\sigma-1)^m\bigr)\qquad(\sigma\downarrow1).
+\]
+Since $\zeta$ has a simple pole at $1$,
+$|\zeta(\sigma)|=O((\sigma-1)^{-1})$; and $|\zeta(\sigma+2it_0)|=O(1)$
+because $1+2it_0\ne1$ and $\zeta$ is holomorphic there.  Hence the
+left-hand side of (A.1) is
+$O((\sigma-1)^{-3}(\sigma-1)^{4m})=O((\sigma-1)^{4m-3})\to0$ as
+$\sigma\downarrow1$ (as $4m-3\ge1$).  This contradicts (A.1).  Thus
+$\zeta$ has no zeros on $\operatorname{Re}s=1$; with the Euler product this
+proves (2).
+\end{proof}
+
+\subsection{Functional equation, zero structure, and the function $\xi$}
+
+\begin{lemma}\label{lem:app-fe}
+\leavevmode
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item If $\zeta(s)=0$, then either $s=-2(n+1)$ for some $n\in\N$, or
+  $0<\operatorname{Re}s<1$.
+\item $\zeta(s)=0$ with $\operatorname{Re}s\le0$ iff $s=-2(n+1)$ for some
+  $n\in\N$.
+\item $\rho$ is a nontrivial zero (in the sense of
+  \LN{WeilEF.NontrivialZero}) iff $\zeta(\rho)=0$ and
+  $0<\operatorname{Re}\rho<1$.
+\item If $\rho$ is a nontrivial zero, then so are $\bar\rho$, $1-\rho$ and
+  $1-\bar\rho$.
+\item For every $T$ the set $\{\rho:\rho\text{ nontrivial zero},\
+  |\operatorname{Im}\rho|\le T\}$ is finite.
+\item The function
+  \[
+    \xi(s)=\frac12\,s(s-1)\pi^{-s/2}\Gamma\!\left(\frac{s}{2}\right)\zeta(s)
+  \]
+  extends to an entire function with $\xi(0)=\xi(1)=\frac12$,
+  $\xi(s)=\xi(1-s)$, and $\xi(\rho)=0$ iff $\rho$ is a nontrivial zero.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We use the functional equation
+\[
+  \zeta(s)=2^s\pi^{s-1}\sin\!\left(\frac{\pi s}{2}\right)\Gamma(1-s)\zeta(1-s),
+\tag{A.2}
+\]
+valid as a meromorphic identity (Mathlib: \LN{riemannZeta\_one\_sub}); in
+particular it holds for all $s$ with $\operatorname{Re}s\le0$, $s\ne0$, and
+for all $s$ in the open strip $0<\operatorname{Re}s<1$.  We also use that
+$\Gamma$ has no zeros and has poles only at $0,-1,-2,\dots$ (Mathlib:
+\LN{Complex.Gamma\_ne\_zero}).
+
+Part (1).  By Lemma~\ref{lem:app-euler}, $\zeta(s)\ne0$ for
+$\operatorname{Re}s\ge1$.  Suppose $\operatorname{Re}s<0$ and $\zeta(s)=0$.
+Then $\operatorname{Re}(1-s)>1$, so $\zeta(1-s)\ne0$; also
+$\Gamma(1-s)\ne0$ and $2^s\pi^{s-1}\ne0$.  By (A.2) we get
+$\sin(\pi s/2)=0$, so $s$ is an even integer; $\operatorname{Re}s<0$
+forces $s=-2(n+1)$ for some $n\in\N$.  Conversely, if
+$s=-2(n+1)$ with $n\in\N$, then $\sin(\pi s/2)=0$ and all other factors in
+(A.2) are finite (indeed $1-s=1+2(n+1)>1$ and $1-s\ne1$), so
+$\zeta(s)=0$ (Mathlib: \LN{riemannZeta\_neg\_two\_mul\_nat\_add\_one}).
+For $\operatorname{Re}s=0$ write $s=it$.  If $t\ne0$, then
+$\zeta(1-it)\ne0$ by Lemma~\ref{lem:app-euler}, $\Gamma(1-it)\ne0$ since
+$\operatorname{Re}(1-it)=1>0$, and
+$\sin(\pi it/2)=i\sinh(\pi t/2)\ne0$; hence (A.2) gives
+$\zeta(it)\ne0$.  At $s=0$, $\zeta(0)=-\frac12$ (Mathlib:
+\LN{riemannZeta\_zero}); also immediate from (A.2) using
+$\zeta(1-s)\sim-1/s$ and $\sin(\pi s/2)\sim\pi s/2$).  Therefore any zero
+with $\operatorname{Re}s\le0$ is trivial, and with the absence of zeros for
+$\operatorname{Re}s\ge1$ this proves (1).
+
+Part (2).  This follows from (1) and $\zeta(-2(n+1))=0$ with
+$\operatorname{Re}(-2(n+1))\le0$.
+
+Part (3).  If $\rho$ is nontrivial, then $\zeta(\rho)=0$, $\rho\ne1$ and
+$\rho\ne-2(n+1)$; by (1) its real part lies in $(0,1)$.  Conversely, if
+$\zeta(\rho)=0$ and $0<\operatorname{Re}\rho<1$, then $\rho$ is neither
+$1$ nor a trivial zero, so it is nontrivial.
+
+Part (4).  Since the Dirichlet series has real coefficients, the identity
+theorem gives $\zeta(\bar s)=\overline{\zeta(s)}$ for all $s\ne1$ (Mathlib:
+\LN{riemannZeta\_conj}).  Hence $\bar\rho$ is a nontrivial zero.  For
+$1-\rho$, use (A.2) at $\rho$:
+\[
+  \zeta(\rho)=2^\rho\pi^{\rho-1}\sin\!\left(\frac{\pi\rho}{2}\right)
+  \Gamma(1-\rho)\,\zeta(1-\rho).
+\]
+Here $\operatorname{Re}(1-\rho)\in(0,1)$, so $\Gamma(1-\rho)\ne0$, and
+$\sin(\pi\rho/2)\ne0$ because the zeros of sine are the real even integers.
+All prefactors are non-zero, so $\zeta(\rho)=0$ iff $\zeta(1-\rho)=0$; since
+$\operatorname{Re}(1-\rho)\in(0,1)$, $1-\rho$ is nontrivial.  Finally
+$1-\bar\rho=\overline{1-\rho}$ is nontrivial by the conjugation and
+$1-\rho$ statements.
+
+Part (5).  By (3) the set lies in the compact rectangle
+$K=\{0\le\operatorname{Re}s\le1,\ |\operatorname{Im}s|\le T\}$.  If it were
+infinite, it would have an accumulation point $s_0\in K$.  If $s_0\ne1$,
+then $\zeta$ is holomorphic near $s_0$; continuity gives $\zeta(s_0)=0$,
+and because $\zeta$ is not identically zero ($\zeta(2)\ne0$), the identity
+theorem makes the zeros of $\zeta$ near $s_0$ isolated, a contradiction.
+If $s_0=1$, put $g(s)=(s-1)\zeta(s)$.  Since $\zeta$ has a simple pole
+with residue $1$ at $1$, $g$ is holomorphic near $1$ with $g(1)=1\ne0$.
+Hence $g$ has no zeros in a small disk around $1$, and since $s-1\ne0$
+for $s\ne1$, $\zeta(s)=g(s)/(s-1)$ has no zeros in a punctured
+neighbourhood of $1$; this contradicts the accumulation of zeros at $1$.
+Hence the set is finite.
+
+Part (6).  At $s\ne0,1$ formula (A.2) shows that the poles of
+$\Gamma(s/2)$ at $s=-2,-4,\dots$ are cancelled by the simple zeros
+$\zeta(-2(n+1))=0$; at $s=0$ use $\Gamma(s/2)=2\Gamma(1+s/2)/s$, so that
+\[
+  \xi(s)=\frac12 s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)
+  =(s-1)\pi^{-s/2}\Gamma(1+s/2)\zeta(s)
+\]
+is holomorphic near $0$, with value
+$(-1)\cdot1\cdot1\cdot\zeta(0)=\frac12$.  Near $s=1$, using
+$\zeta(s)=1/(s-1)+O(1)$ and $\Gamma(1/2)=\sqrt\pi$,
+\[
+  \xi(1)=\frac12\cdot1\cdot\Gamma(1/2)\pi^{-1/2}=\frac12.
+\]
+At all other points the formula is a product of holomorphic functions.
+Thus $\xi$ is entire and $\xi(0)=\xi(1)=\frac12$.
+
+For the symmetry, insert (A.2) into the definition and use
+$\Gamma(s/2)\Gamma(1-s/2)=\pi/\sin(\pi s/2)$:
+\[
+  \xi(s)=s(s-1)2^{s-1}\pi^{s/2}
+  \frac{\Gamma(1-s)}{\Gamma(1-s/2)}\,\zeta(1-s).
+\]
+On the other hand,
+\[
+  \xi(1-s)=\frac12\,s(s-1)\,\pi^{(s-1)/2}
+  \Gamma\!\left(\frac{1-s}{2}\right)\zeta(1-s).
+\]
+The coefficients agree by Legendre's duplication formula
+\[
+  \Gamma\!\left(\frac{1-s}{2}\right)
+  \Gamma\!\left(1-\frac{s}{2}\right)
+  =2^{s}\sqrt\pi\,\Gamma(1-s),
+\]
+so $\xi(s)=\xi(1-s)$.
+
+Finally, away from $0,1$ and the trivial zeros the prefactors
+$s(s-1)\pi^{-s/2}\Gamma(s/2)$ are non-zero.  At $s=-2(n+1)$ the simple
+pole of $\Gamma(s/2)$ is cancelled by the simple zero of $\zeta$ (simple
+because $\sin(\pi s/2)$ has a simple zero there and all other factors in
+(A.2) are non-zero), and the resulting value of $\xi$ is non-zero.
+Since $\xi(0)=\xi(1)=\frac12$, the zeros of $\xi$ are exactly the zeros of
+$\zeta$ in $0<\operatorname{Re}s<1$, i.e.\ the nontrivial zeros by (3).
+\end{proof}
+
+\subsection{An Euler--Maclaurin estimate for $\zeta$}
+
+\begin{lemma}\label{lem:app-em}
+For $\operatorname{Re}s>0$, $s\ne1$,
+\[
+  \zeta(s)=\frac{s}{s-1}-s\int_1^\infty\{x\}\,x^{-s-1}\,\dd x,
+\tag{A.3}
+\]
+the integral converging absolutely and locally uniformly on
+$\{\operatorname{Re}s>0\}$.  In particular, if
+$\operatorname{Re}s\ge\frac12$ and $|s|\ge2$, then
+\[
+  |\zeta(s)|\le 3|s|.
+\tag{A.4}
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\{x\}=x-\lfloor x\rfloor$.  For $n\ge1$ and $s\ne1$, integration by
+parts gives
+\[
+\begin{aligned}
+  -s\int_n^{n+1}(x-n)x^{-s-1}\,\dd x
+  &=\int_n^{n+1}(x-n)\,\dd(x^{-s})\\
+  &=\bigl[(x-n)x^{-s}\bigr]_n^{n+1}-\int_n^{n+1}x^{-s}\,\dd x\\
+  &=(n+1)^{-s}-\frac{n^{1-s}-(n+1)^{1-s}}{s-1}.
+\end{aligned}
+\]
+Summing $n=1,\dots,M$ and using $\{x\}=x-n$ on $[n,n+1)$,
+\[
+  -s\int_1^{M+1}\{x\}x^{-s-1}\,\dd x
+  =\sum_{n=2}^{M+1}n^{-s}-\frac{1-(M+1)^{1-s}}{s-1}.
+\]
+For $\operatorname{Re}s>1$, letting $M\to\infty$ gives
+\[
+  -s\int_1^\infty\{x\}x^{-s-1}\,\dd x
+  =(\zeta(s)-1)-\frac{1}{s-1},
+\]
+which is (A.3).  For general $\operatorname{Re}s>0$, $s\ne1$, the
+right-hand side of (A.3) is holomorphic: on every strip
+$\delta\le\operatorname{Re}s\le\delta^{-1}$ ($\delta>0$) the integrand is
+continuous in $(s,x)$ and bounded by $x^{-\delta-1}$, integrable on
+$[1,\infty)$, so the standard holomorphic parameter-integral theorem
+(dominated convergence, or Morera's theorem) gives holomorphy in $s$.  It
+agrees with $\zeta(s)$ on $\operatorname{Re}s>1$; by the identity theorem on
+the connected open set $\{\operatorname{Re}s>0,\ s\ne1\}$ it equals
+$\zeta(s)$ there.
+
+Now let $\sigma=\operatorname{Re}s\ge\frac12$ and $|s|\ge2$.  Since
+$|\{x\}|\le1$ and $|\{x\}x^{-s-1}|=|\{x\}|x^{-\sigma-1}$,
+\[
+  |\zeta(s)|
+  \le\frac{|s|}{|s-1|}+|s|\int_1^\infty x^{-\sigma-1}\,\dd x
+  =\frac{|s|}{|s-1|}+\frac{|s|}{\sigma}.
+\]
+Because $|s-1|\ge|s|-1\ge|s|/2$ and $\sigma\ge\frac12$,
+\[
+  |\zeta(s)|\le 2+2|s|\le3|s|,
+\]
+since $|s|\ge2$.  This proves (A.4).
+\end{proof}
+
+\subsection{A bound for $\Gamma$ and the growth of $\xi$}
+
+\begin{lemma}\label{lem:app-gamma}
+If $\operatorname{Re}z\ge\frac14$ and $|z|\ge1$, then
+\[
+  |\Gamma(z)|\le 144\,|z|^{|z|}.
+\tag{A.5}
+\]
+\end{lemma}
+
+\begin{proof}
+For $\operatorname{Re}z>0$ Euler's integral
+\[
+  \Gamma(z)=\int_0^\infty t^{z-1}e^{-t}\,\dd t
+\]
+(Mathlib: \LN{Complex.Gamma\_eq\_integral}) gives
+\[
+  |\Gamma(z)|\le\int_0^\infty t^{\operatorname{Re}z-1}e^{-t}\,\dd t
+  =\Gamma(\operatorname{Re}z).
+\]
+Let $x=\operatorname{Re}z\ge\frac14$.  First suppose $x\ge1$.  We claim
+\[
+  \Gamma(x)\le 3x^x.
+\tag{A.6}
+\]
+Indeed,
+\[
+  \int_0^1 t^{x-1}e^{-t}\,\dd t
+  \le\int_0^1t^{x-1}\,\dd t=\frac1x\le1.
+\]
+For $t\ge1$, the derivative of $t^{x-1}e^{-t/2}$ vanishes at $t=2(x-1)$.
+If $2(x-1)\le1$ (i.e.\ $x\le\frac32$), the function is decreasing on
+$[1,\infty)$ and its maximum there is at $t=1$, equal to $e^{-1/2}<1\le
+x^{x-1}$.  If $2(x-1)>1$, its maximum there is
+\[
+  (2(x-1))^{x-1}e^{-(x-1)}
+  =x^{x-1}\Bigl(\frac{2(x-1)}{xe}\Bigr)^{x-1}
+  \le x^{x-1},
+\]
+because $2(x-1)/x\le2<e$.  In both cases the maximum of
+$t^{x-1}e^{-t/2}$ on $[1,\infty)$ is at most $x^{x-1}$, and the case $x=1$
+gives at most $1=x^{x-1}$.  Hence
+\[
+  \int_1^\infty t^{x-1}e^{-t}\,\dd t
+  =\int_1^\infty\bigl(t^{x-1}e^{-t/2}\bigr)e^{-t/2}\,\dd t
+  \le x^{x-1}\cdot 2e^{-1/2}<2x^{x-1}.
+\]
+Thus $\Gamma(x)\le1+2x^{x-1}\le3x^x$, proving (A.6).  For
+$\frac14\le x\le1$, use $\Gamma(x+1)=x\Gamma(x)$ and (A.6) at
+$x+1\ge1$:
+\[
+  \Gamma(x)=\frac{\Gamma(x+1)}{x}
+  \le\frac{3(x+1)^{x+1}}{x}
+  \le\frac{3\cdot4}{1/4}=48.
+\]
+Also $\log x\ge1-1/x$, so $x\log x\ge x-1\ge-\frac34$ and
+$x^x\ge e^{-3/4}>\frac13$ (since $e^{3/4}<3$); thus
+$\Gamma(x)\le48<144x^x$.  Together with
+(A.6) this gives $\Gamma(x)\le144x^x$ for all $x\ge\frac14$.
+
+If $x\in[\frac14,1]$, then $x^x\le1\le|z|^{|z|}$.  If $x\ge1$, then
+$x\le|z|$ and $u\mapsto u^u$ is increasing on $[1,\infty)$, so
+$x^x\le|z|^{|z|}$.  Hence $|\Gamma(z)|\le\Gamma(x)\le144|z|^{|z|}$.
+\end{proof}
+
+\begin{lemma}\label{lem:app-xigrowth}
+For the entire function $\xi$ of Lemma~\ref{lem:app-fe}(6),
+\[
+  |\xi(s)|\le\exp\!\bigl(108\,(\|s\|+3)\log(\|s\|+3)\bigr)
+  \qquad(\|s\|\ge2).
+\tag{A.7}
+\]
+\end{lemma}
+
+\begin{proof}
+Let $s=\sigma+it$ with $|s|\ge2$.  Suppose first $\sigma\ge\frac12$.
+Then $\pi^{-\sigma/2}\le1$, $\frac12|s(s-1)|\le|s|^2$ (as
+$|s-1|\le|s|+1\le\frac32|s|$), and by Lemma~\ref{lem:app-em},
+$|\zeta(s)|\le3|s|$.  Since $\operatorname{Re}(s/2)\ge\frac14$ and
+$|s/2|\ge1$, Lemma~\ref{lem:app-gamma} gives
+\[
+  \left|\Gamma\!\left(\frac s2\right)\right|
+  \le144\left|\frac s2\right|^{|s|/2}
+  \le144\exp\!\left(\frac{|s|}{2}\log|s|\right).
+\]
+Hence
+\[
+  |\xi(s)|\le432\,|s|^3\exp\!\left(\frac{|s|}{2}\log|s|\right).
+\tag{A.8}
+\]
+For $|s|\ge2$ we have $\log|s|\ge\log2>\frac12$ (because $e^{1/2}<2$),
+so $|s|\log|s|>\frac{|s|}{2}>1$ and
+$3\log|s|\le3|s|\le6|s|\log|s|$.  Also
+$432<e^{20}\le e^{20|s|\log|s|}$ (as $e>2$ gives $e^{20}>2^{20}>432$).  Therefore
+\[
+  432\,|s|^3\le\exp\!\bigl((6+20)|s|\log|s|\bigr),
+\]
+and (A.8) gives
+\[
+  |\xi(s)|\le\exp\!\left(\frac{53}{2}|s|\log|s|\right)
+  \le\exp\bigl(27(|s|+3)\log(|s|+3)\bigr).
+\]
+If $\sigma<\frac12$, use $\xi(s)=\xi(1-s)$ from
+Lemma~\ref{lem:app-fe}(6).  Put $w=1-s$; then
+$\operatorname{Re}w=1-\sigma>\frac12$ and
+\[
+  |w|^2=|s|^2-2\sigma+1>|s|^2\ge4,
+\]
+so $|w|\ge2$ and the preceding case applies.  Moreover
+$|w|+3\le|s|+4\le2(|s|+3)$ and
+$\log(|w|+3)\le\log(2(|s|+3))\le2\log(|s|+3)$, hence
+\[
+  (|w|+3)\log(|w|+3)\le4(|s|+3)\log(|s|+3).
+\]
+Thus $|\xi(s)|\le\exp(108(|s|+3)\log(|s|+3))$.  Since $108\ge27$, this
+also covers the first case and proves (A.7).
+\end{proof}
+
+\subsection{Jensen's formula and an explicit zero-counting bound}
+
+\begin{lemma}\label{lem:app-jensen}
+Let $f$ be entire, $f(0)\ne0$, and let $R>0$ be such that $f$ has no zeros
+on the circle $|z|=R$.  Let $a_1,\dots,a_N$ be the zeros of $f$ in
+$|z|<R$, counted with multiplicity.  Then
+\[
+  \log|f(0)|+\sum_{j=1}^N\log\frac{R}{|a_j|}
+  =\frac1{2\pi}\int_0^{2\pi}\log|f(Re^{i\theta})|\,\dd\theta.
+\tag{A.9}
+\]
+\end{lemma}
+
+\begin{proof}
+Set $g(z)=f(z)/\prod_{j=1}^N(z-a_j)$.  Then $g$ is holomorphic and
+non-vanishing on a neighbourhood of the closed disk $|z|\le R$, so
+$\log|g|$ is harmonic there.  By the mean value property of harmonic
+functions,
+\[
+  \frac1{2\pi}\int_0^{2\pi}\log|g(Re^{i\theta})|\,\dd\theta=\log|g(0)|.
+\]
+For every $|a|<R$,
+\[
+  \frac1{2\pi}\int_0^{2\pi}\log|Re^{i\theta}-a|\,\dd\theta=\log R.
+\tag{A.10}
+\]
+Indeed,
+\[
+  \log|Re^{i\theta}-a|
+  =\log R+\operatorname{Re}\log\!\left(1-\frac aR e^{-i\theta}\right),
+\]
+and $z\mapsto1-(a/R)z$ is holomorphic and non-zero on the unit disk, so
+the real part of its logarithm is harmonic and has circle average equal to
+its value at $z=0$, namely $0$.  Therefore
+\[
+  \frac1{2\pi}\int_0^{2\pi}\log|f(Re^{i\theta})|\,\dd\theta
+  =\log|g(0)|+\sum_{j=1}^N\log R
+  =\log|f(0)|-\sum_{j=1}^N\log|a_j|+N\log R,
+\]
+which is (A.9).
+\end{proof}
+
+\begin{corollary}\label{cor:app-rvm}
+For every $T\ge2$,
+\[
+  \#\{\rho:\rho\text{ nontrivial zero},\ |\rho|\le T\}
+  \le\frac{1297}{\log2}\,T\log T.
+\tag{A.11}
+\]
+\end{corollary}
+
+\begin{proof}
+Fix $T\ge2$.  By Lemma~\ref{lem:app-fe}(5), the nontrivial zeros with
+$|\operatorname{Im}\rho|\le3T$ are finite, so we may choose
+$R\in[2T,2T+1]$ not equal to $|\rho|$ for any zero of $\xi$ with
+$|\rho|\le3T$.  Then $\xi$ has no zeros on $|z|=R$: any zero on that circle
+would have $|\rho|=R\le2T+1\le3T$ and would have been excluded.  All zeros
+with $|\rho|\le T$ lie in $|z|<R$ because $T<R-1$ for $T\ge2$ (since
+$R\ge2T$).
+
+Apply Lemma~\ref{lem:app-jensen} to $\xi$ and $R$.  By
+Lemma~\ref{lem:app-fe}(6), $\xi(0)=\frac12$ and the zeros of $\xi$ are the
+nontrivial zeros, counted with multiplicity in (A.9).  Every zero
+with $|\rho|\le T$ satisfies $R/|\rho|\ge2T/T=2$ and therefore each of its
+multiplicity terms in the sum of (A.9) is at least $\log2$; in
+particular each distinct zero contributes at least $\log2$.  With $N(T)$
+denoting the number of distinct nontrivial zeros with $|\rho|\le T$,
+\[
+  N(T)\log2
+  \le\sum_{|\rho|\le T}\log\frac{R}{|\rho|}
+  \le\frac1{2\pi}\int_0^{2\pi}\log|\xi(Re^{i\theta})|\,\dd\theta
+   -\log|\xi(0)|.
+\]
+The second inequality is Jensen's formula (A.9) with the sum over all zeros
+in $|z|<R$; the omitted zeros with $T<|\rho|<R$ contribute nonnegative terms
+$\log(R/|\rho|)>0$.
+Here $\log|\xi(0)|=\log\frac12=-\log2$.  By Lemma~\ref{lem:app-xigrowth}
+and $R\ge2T\ge4$,
+\[
+  \frac1{2\pi}\int_0^{2\pi}\log|\xi(Re^{i\theta})|\,\dd\theta
+  \le108(R+3)\log(R+3)
+  \le108(2T+4)\log(2T+4).
+\]
+For $T\ge2$, $2T+4\le4T$ and
+$\log(2T+4)\le\log(4T)=\log4+\log T\le3\log T$, since
+$\log4=2\log2\le2\log T$.  Hence
+\[
+  N(T)\log2\le108\cdot4T\cdot3\log T+\log2
+  \le(1296+1)T\log T,
+\]
+because $T\log T\ge2\log2>1>\log2$.  Dividing by $\log2$ gives
+(A.11).
+\end{proof}
+
+\subsection{The Borel--Carath\'eodory inequality}
+
+\begin{lemma}\label{lem:app-bc}
+Let $R>0$, $A\ge0$, and let $h$ be holomorphic on the disk $B(0,R)$ with
+$h(0)=0$ and $\operatorname{Re}h(w)\le A$ for all $w\in B(0,R)$.  Then
+\[
+  |h(w)|\le\frac{2A|w|}{R-|w|}\qquad(0<|w|<R),
+\tag{A.12}
+\]
+and, consequently,
+\[
+  |h(w)|\le2A\quad(|w|\le R/2),\qquad
+  |h'(0)|\le\frac{2A}{R}\le\frac{4A}{R}.
+\tag{A.13}
+\]
+\end{lemma}
+
+\begin{proof}
+If $A=0$, then for every $\varepsilon>0$ we also have
+$\operatorname{Re}h\le\varepsilon$; applying the argument below with $A$
+replaced by $\varepsilon$ and letting $\varepsilon\downarrow0$ gives
+$|h(w)|\le0$, hence $h\equiv0$, and the claims hold.  Assume $A>0$.  Fix
+$0<r<R$ and define
+\[
+  G(z)=\frac{h(z)}{2A-h(z)}\qquad(|z|<R).
+\]
+Since $\operatorname{Re}h\le A$, we have $\operatorname{Re}(2A-h)\ge A>0$,
+so $2A-h$ does not vanish and $G$ is holomorphic on $B(0,R)$.  Moreover
+$G(0)=0$ and, for $z\in B(0,R)$,
+\[
+  |2A-h(z)|^2-|h(z)|^2
+  =4A\bigl(A-\operatorname{Re}h(z)\bigr)\ge0,
+\]
+so $|G(z)|\le1$.  By Schwarz's lemma on the disk $B(0,r)$,
+\[
+  |G(w)|\le\frac{|w|}{r}\qquad(|w|<r).
+\]
+Letting $r\uparrow R$ gives $|G(w)|\le|w|/R$.  Hence
+\[
+  |h(w)|\le\frac{|w|}{R}|2A-h(w)|
+  \le\frac{|w|}{R}\bigl(2A+|h(w)|\bigr),
+\]
+and rearranging gives (A.12).  Schwarz's lemma also gives
+$|G'(0)|\le1/R$.  Since $h(0)=0$ and
+$h'=G'(2A-h)-Gh'$, we have $h'(0)=2A\,G'(0)$, so $|h'(0)|\le2A/R$.
+Finally, (A.12) at $|w|\le R/2$ gives $|h(w)|\le2A$.
+\end{proof}
+
+\noindent Applying Lemma~\ref{lem:app-bc} to
+$h(w)=L(z_0+w)-L(z_0)$ with $A=M+N+1$ gives exactly the two conclusions
+of Lemma~\ref{lem:bc}.
+
+\subsection{Fourier inversion and rapid decay}
+
+\begin{lemma}\label{lem:app-fourier}
+Let $g\in C_c^\infty(\R)$ and $\widehat g(t)=\int_\R g(u)e^{itu}\,\dd u$.
+Then:
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item For every $N\in\N$ there is $C_N<\infty$ such that
+  \[
+    |\widehat g(t)|\le C_N(1+|t|)^{-N}\qquad(t\in\R).
+  \tag{A.14}
+  \]
+\item For every $x\in\R$,
+  \[
+    \lim_{T\to\infty}\frac1{2\pi}\int_{-T}^T\widehat g(t)e^{-itx}\,\dd t
+    =g(x).
+  \tag{A.15}
+  \]
+  If moreover $g$ is real and even, then $\widehat g$ is real and even and
+  \[
+    \frac1{2\pi}\int_\R\widehat g(t)\cos(tx)\,\dd t=g(x),
+    \qquad
+    \frac1{2\pi}\int_\R\widehat g(t)\,\dd t=g(0).
+  \tag{A.16}
+  \]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Integrating by parts $N$ times and using $g\in C_c^\infty$,
+\[
+  \widehat g(t)=\int_\R g(u)\frac1{(it)^N}\frac{\dd^N}{\dd u^N}e^{itu}\,\dd u
+  =\frac{(-1)^N}{(it)^N}\int_\R g^{(N)}(u)e^{itu}\,\dd u,
+\]
+so $|\widehat g(t)|\le|t|^{-N}\|g^{(N)}\|_{L^1}$ for $t\ne0$.  Combining
+with $|\widehat g(t)|\le\|g\|_{L^1}$ for $|t|\le1$ gives (A.14).
+
+(2) Fix $x$ and choose $B>0$ so that $g(x+s)=0$ for $|s|>B$ (for instance,
+$B=\operatorname{diam}(\operatorname{supp}g)+|x|$).  By Fubini,
+\[
+\begin{aligned}
+  \frac1{2\pi}\int_{-T}^T\widehat g(t)e^{-itx}\,\dd t
+  &=\frac1{2\pi}\int_{-T}^T\int_\R g(u)e^{it(u-x)}\,\dd u\,\dd t\\
+  &=\int_{-B}^{B}g(x+s)\frac{\sin(Ts)}{\pi s}\,\dd s
+  =:\int_{-B}^{B}g(x+s)D_T(s)\,\dd s,
+\end{aligned}
+\]
+where $D_T(s)=\sin(Ts)/(\pi s)$ (and $D_T(0)=T/\pi$).  The Dirichlet
+integral gives $\int_\R D_T(s)\,\dd s=1$ for $T>0$.  Since
+$s\mapsto\mathbf 1_{|s|>B}/s$ belongs to $L^1(\R)$, the
+Riemann--Lebesgue lemma gives
+\[
+  \int_{|s|>B}D_T(s)\,\dd s\longrightarrow0,
+  \qquad\text{hence}\qquad
+  \int_{-B}^{B}D_T(s)\,\dd s\longrightarrow1
+  \quad(T\to\infty).
+\]
+Therefore
+\[
+  \frac1{2\pi}\int_{-T}^T\widehat g(t)e^{-itx}\,\dd t-g(x)
+  =\frac1\pi\int_{-B}^{B}\frac{g(x+s)-g(x)}{s}\sin(Ts)\,\dd s
+   +g(x)\Bigl(\int_{-B}^{B}D_T(s)\,\dd s-1\Bigr).
+\]
+The function $s\mapsto(g(x+s)-g(x))/s$ extends continuously to $s=0$ with
+value $g'(x)$ and is supported in $[-B,B]$, hence is in $L^1(\R)$; the
+Riemann--Lebesgue lemma makes the first term tend to $0$, and the second
+term tends to $0$ by the preceding limit.  This proves (A.15).
+
+If $g$ is real and even, then
+$\widehat g(t)=\int_\R g(u)\cos(tu)\,\dd u$ is real and even.  Taking real
+parts in (A.15) (the imaginary part is the integral of an odd
+function) and using evenness gives (A.16).
+\end{proof}
+
+\begin{lemma}\label{lem:app-archk}
+For $t\in\R$ and $x>0$ put
+\[
+  K(t,x)=\frac{2\bigl(e^{-2x}-e^{-x/2}\cos(tx)\bigr)}{1-e^{-2x}}.
+\]
+Then
+\[
+  |K(t,x)|\le 100(1+t^2)e^{-x/2}\qquad(x>0).
+\tag{A.16a}
+\]
+Consequently, if $g\in C_c^\infty(\R)$ is real and even, then
+\[
+  \int_\R\int_0^\infty
+  |\widehat g(t)\,K(t,x)|\,\dd x\,\dd t<\infty,
+\tag{A.16b}
+\]
+where $\widehat g(t)=\int_\R g(u)\cos(tu)\,\dd u$.
+\end{lemma}
+
+\begin{proof}
+For $x>0$, $e^{2x}\ge1+2x$, hence
+\[
+  1-e^{-2x}\ge1-\frac{1}{1+2x}=\frac{2x}{1+2x}.
+\]
+Thus $1-e^{-2x}\ge\frac{2x}{3}$ for $0<x\le1$, while
+$1-e^{-2x}\ge\frac12$ for $x>1$ (because $e^{-2x}\le e^{-2}<\frac12$).
+By the mean value theorem applied to $y\mapsto e^{-y}$ on $[x/2,2x]$,
+\[
+  |e^{-2x}-e^{-x/2}|\le2x-\frac x2=\frac{3x}{2}.
+\]
+Using $0\le1-\cos y\le y^2/2$ and $e^{-x/2}\le1$,
+\[
+  |e^{-2x}-e^{-x/2}\cos(tx)|
+  \le |e^{-2x}-e^{-x/2}|+e^{-x/2}|1-\cos(tx)|
+  \le\frac{3x}{2}+\frac{t^2x^2}{2}.
+\]
+Therefore, for $0<x\le1$,
+\[
+  |K(t,x)|\le\frac{2(\frac32x+\frac12t^2x^2)}{\frac23x}
+  =\frac32(3+t^2x)\le\frac92(1+t^2)
+  \le100(1+t^2)e^{-x/2},
+\]
+where the last inequality uses $e^{-x/2}\ge e^{-1/2}\ge\frac12$.  For $x>1$,
+\[
+  |K(t,x)|\le\frac{2(e^{-2x}+e^{-x/2})}{\frac12}
+  \le8e^{-x/2}\le100(1+t^2)e^{-x/2}.
+\]
+This proves (A.16a).
+For (A.16b), (A.14) with $N=4$ and the bound (A.16a) give
+\[
+  |\widehat g(t)|\int_0^\infty|K(t,x)|\,\dd x
+  \le C_4(1+|t|)^{-4}\cdot200(1+t^2),
+\]
+and $(1+t^2)\le(1+|t|)^2$, so the right-hand side is integrable on $\R$.
+Fubini--Tonelli gives (A.16b).
+\end{proof}
+
+\subsection{Residues and the half-residue rectangle identity}
+
+\begin{lemma}\label{lem:app-contour}
+Let $g$ be a test function, $c>1$, and $T>0$ such that no nontrivial zero
+$\rho$ satisfies $|\operatorname{Im}\rho|=T$.  Write $m_\rho$ for the order
+of vanishing of $\zeta$ at a nontrivial zero $\rho$ and
+\[
+  \omega_\rho=\begin{cases}
+    1,&\operatorname{Re}\rho>\frac12,\\
+    \frac12,&\operatorname{Re}\rho=\frac12,\\
+    0,&\operatorname{Re}\rho<\frac12.
+  \end{cases}
+\]
+Here, for $a\in\R$ such that $a\ne1$ and no zero of $\zeta$ lies on
+$\operatorname{Re}s=a$, we use the normalization
+\[
+  \mathrm{lineIntegralTrunc}(g,a,T)
+  :=\frac1{2\pi}\int_{-T}^{T}
+  \Bigl(-\frac{\zeta'}{\zeta}\Bigr)(a+it)\,\Phi_g(a+it)\,\dd t,
+\]
+and $\mathrm{critLineRePartial}$ is as in the main text.  Then
+\[
+\begin{aligned}
+  &\mathrm{lineIntegralTrunc}(g,c,T)
+  -\Bigl(\Phi_g(1)-\sum_{\substack{\rho\text{ nontrivial}\\
+      |\operatorname{Im}\rho|\le T}}m_\rho\,\omega_\rho\,\Phi_g(\rho)\Bigr)
+  -\mathrm{critLineRePartial}(g,T)\\
+  &\qquad=-\frac1{2\pi i}
+  \left(\int_{1/2}^{c}\Bigl(-\frac{\zeta'}{\zeta}\Bigr)(x-iT)\Phi_g(x-iT)\,\dd x
+  -\int_{1/2}^{c}\Bigl(-\frac{\zeta'}{\zeta}\Bigr)(x+iT)\Phi_g(x+iT)\,\dd x\right).
+\end{aligned}
+\tag{A.17}
+\]
+\end{lemma}
+
+\begin{proof}
+Put $F(s)=(-\zeta'/\zeta)(s)\Phi_g(s)$.  Since $\Phi_g$ is entire
+(Proposition~\ref{prop:elem}(5)), the singularities of $F$ come from
+$-\zeta'/\zeta$.  At $s=1$, $\zeta$ has a simple pole of residue $1$, so
+\[
+  \operatorname{Res}_{s=1}F=\Phi_g(1).
+\]
+At a nontrivial zero $\rho$ of order $m_\rho$, write
+$\zeta(s)=(s-\rho)^{m_\rho}h(s)$ with $h$ holomorphic and $h(\rho)\ne0$;
+then
+\[
+  -\frac{\zeta'}{\zeta}(s)=-\frac{m_\rho}{s-\rho}-\frac{h'(s)}{h(s)},
+  \qquad
+  \operatorname{Res}_{s=\rho}F=-m_\rho\Phi_g(\rho).
+\tag{A.18}
+\]
+The trivial zeros of $\zeta$ are also poles of $-\zeta'/\zeta$, but they
+have $\operatorname{Re}s<0$; hence in the half-plane
+$\operatorname{Re}s>\frac12$ (and in particular on all rectangles used
+below) the only singularities of $F$ are $s=1$ and the nontrivial zeros.
+
+\emph{Step 1: a rectangle avoiding the critical line.}  Choose
+$a\in(\frac12,1)$ such that no zero $\rho$ has $\operatorname{Re}\rho=a$
+or lies on the horizontal edges of $[a,c]\times[-T,T]$; this is possible
+since there are only finitely many zeros with $|\operatorname{Im}\rho|\le T$
+(Lemma~\ref{lem:app-fe}(5)).  By the residue theorem on the
+counterclockwise rectangle,
+\[
+\begin{aligned}
+  &\mathrm{lineIntegralTrunc}(g,c,T)-\mathrm{lineIntegralTrunc}(g,a,T)\\
+  &\quad+\frac1{2\pi i}\Bigl(\int_a^c F(x-iT)\,\dd x
+    -\int_a^c F(x+iT)\,\dd x\Bigr)\\
+  &=\Phi_g(1)-\sum_{\substack{\rho:\ a<\operatorname{Re}\rho<c\\
+      |\operatorname{Im}\rho|<T}}m_\rho\Phi_g(\rho).
+\end{aligned}
+\tag{A.19}
+\]
+Here the right vertical edge gives $2\pi i\,\mathrm{lineIntegralTrunc}(g,c,T)$,
+the left downward edge gives
+$-2\pi i\,\mathrm{lineIntegralTrunc}(g,a,T)$, the bottom edge is traversed
+left to right and the top right to left.
+
+\emph{Step 2: the limit $a\downarrow\frac12$.}  Restrict $a\in(\frac12,1)$
+to values for which no zero with $|\operatorname{Im}\rho|\le T$ has
+$\operatorname{Re}\rho=a$ (all but finitely many values near $\frac12$).
+For such $a$, the conjugate symmetry $\zeta(\bar s)=\overline{\zeta(s)}$ and
+$g$ real give $F(a-it)=\overline{F(a+it)}$, so
+$\mathrm{lineIntegralTrunc}(g,a,T)\in\R$.  We claim
+\[
+  \lim_{a\downarrow1/2}\mathrm{lineIntegralTrunc}(g,a,T)
+  =\mathrm{critLineRePartial}(g,T)
+   -\frac12\sum_{\substack{\rho\text{ nontrivial}\\
+      \rho\text{ on }\operatorname{Re}s=1/2,\ |\operatorname{Im}\rho|<T}}
+      m_\rho\Phi_g(\rho).
+\tag{A.20}
+\]
+Let $C$ be the finite set of critical-line zeros with
+$|\operatorname{Im}\rho|<T$.  Around each $\rho\in C$ choose a small
+disjoint disk on which, by (A.18),
+\[
+  F(s)=-\frac{m_\rho\Phi_g(\rho)}{s-\rho}+H_\rho(s),
+  \qquad H_\rho\ \text{holomorphic}.
+\]
+Put $H(s)=F(s)+\sum_{\rho\in C}\frac{m_\rho\Phi_g(\rho)}{s-\rho}$; then
+$H$ extends holomorphically across the critical-line segment
+$\{\frac12+it:\ |t|\le T\}$ (the apparent singularities at the points of
+$C$ are removable), so it is bounded there and the integrals
+$\int_{-T}^{T}H(a+it)\,\dd t$ converge to
+$\int_{-T}^{T}H(\frac12+it)\,\dd t$ as $a\downarrow\frac12$ by bounded
+convergence on compact pieces (split off the small disks, where $H_\rho$
+is bounded).  For one pole $\rho=\frac12+i\gamma$ with $|\gamma|<T$, recall that
+$\Phi_g(\rho)$ is real (Proposition~\ref{prop:elem}(4)).  The real part of
+the pole contribution therefore satisfies
+\[
+  \frac1{2\pi}\int_{-T}^T
+  \operatorname{Re}\left(\frac{-m_\rho\Phi_g(\rho)}
+  {(a-\frac12)+i(t-\gamma)}\right)\,\dd t
+  \longrightarrow -\frac12\,m_\rho\Phi_g(\rho)
+  \qquad(a\downarrow\tfrac12).
+\]
+Indeed, writing $\varepsilon=a-\frac12>0$,
+$L=-T-\gamma<0<U=T-\gamma$, and using the primitive
+$\frac1i\log(\varepsilon+iu)$ of $1/(\varepsilon+iu)$,
+\[
+  \operatorname{Re}\int_L^U\frac{\dd u}{\varepsilon+iu}
+  \longrightarrow \pi
+  \qquad(\varepsilon\downarrow0),
+\]
+because the real part of $\frac1i\log w$ is the change of the argument of
+$w=\varepsilon+iu$ along the vertical segment, which stays in the right
+half-plane and whose argument changes by $\pi$; the imaginary part, which
+is not needed, tends to $-\log(U/|L|)$.  At $a=\frac12$,
+$\Phi_g(\frac12+it)$ is real
+(Proposition~\ref{prop:elem}(4)), and near a critical-line zero the
+singular part $\frac{-m_\rho\Phi_g(\rho)}{i(t-\gamma)}$ is purely
+imaginary; hence the real part of $F(\frac12+it)$ is integrable and
+\[
+  \frac1{2\pi}\int_{-T}^T\operatorname{Re}F(\tfrac12+it)\,\dd t
+  =\mathrm{critLineRePartial}(g,T).
+\]
+The real part of $H(\frac12+it)$ equals the real part of
+$F(\frac12+it)$, because the added terms
+$\frac{m_\rho\Phi_g(\rho)}{i(t-\gamma)}$ are purely imaginary.
+Since $\mathrm{lineIntegralTrunc}(g,a,T)$ is real for admissible
+$a>\frac12$, and $H=F+\sum_{\rho\in C}\frac{m_\rho\Phi_g(\rho)}{s-\rho}$,
+we may take real parts in the decomposition and use the two limits above:
+\[
+  \lim_{a\downarrow1/2}\mathrm{lineIntegralTrunc}(g,a,T)
+  =\frac1{2\pi}\int_{-T}^T\operatorname{Re}F(\tfrac12+it)\,\dd t
+   -\frac12\sum_{\rho\in C}m_\rho\Phi_g(\rho),
+\]
+which is (A.20).
+
+\emph{Step 3: passing to the limit in (A.19).}  Because no zero has
+height $\pm T$, $F$ is continuous on the horizontal segments at height
+$\pm T$, and
+\[
+  \int_a^c F(x\pm iT)\,\dd x\longrightarrow
+  \int_{1/2}^c F(x\pm iT)\,\dd x
+  \qquad(a\downarrow\tfrac12).
+\]
+The zero sum on the right of (A.19) has no zeros on
+$\operatorname{Re}s=\frac12$ for $a>\frac12$, so it tends to the sum over
+$\frac12<\operatorname{Re}\rho<c$, $|\operatorname{Im}\rho|<T$.  Inserting
+(A.20) into (A.19) and rearranging yields
+\[
+\begin{aligned}
+ &\mathrm{lineIntegralTrunc}(g,c,T)-\mathrm{critLineRePartial}(g,T)\\
+ &\qquad-\Bigl(\Phi_g(1)-\sum_{\substack{\rho:\ 1/2<\operatorname{Re}\rho<c\\
+    |\operatorname{Im}\rho|<T}}m_\rho\Phi_g(\rho)
+  -\frac12\sum_{\rho\in C}m_\rho\Phi_g(\rho)\Bigr)\\
+ &=-\frac1{2\pi i}\Bigl(\int_{1/2}^{c}F(x-iT)\,\dd x
+  -\int_{1/2}^{c}F(x+iT)\,\dd x\Bigr).
+\end{aligned}
+\]
+Since every nontrivial zero lies on one of
+$\operatorname{Re}s=\frac12$, $\operatorname{Re}s>\frac12$,
+$\operatorname{Re}s<\frac12$, and the weight $\omega_\rho$ is $1$,
+$\frac12$, $0$ accordingly, the sum on the left is exactly the weighted
+sum in (A.17).  This proves (A.17).
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{report} M.~Truong, \emph{Weil positivity and the Riemann hypothesis: a Lean~4
+formalization}, draft, 28 December 2026 (\LN{results/weil-positivity.pdf}).
+\bibitem{Weil52} A.~Weil, \emph{Sur les formules explicites de la th\'eorie des nombres
+premiers}, Comm. S\'em. Math. Univ. Lund, Tome suppl\'ementaire (1952), 252--265.
+\bibitem{Titchmarsh86} E.~C.~Titchmarsh, \emph{The Theory of the Riemann Zeta-Function},
+2nd ed., revised by D.~R.~Heath-Brown, Oxford University Press, 1986.
+\bibitem{IK04} H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, American
+Mathematical Society Colloquium Publications 53, 2004.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,435 @@
+batch	volume	swarm_dir	file	title	chars	already_audited
+B01	adelic_kk_findings	swarm_smxvgo1ze_m1	report.md	Higher-rank adelic Kaluza--Klein: the GL₂ automorphic spectrum, Eisenstein scattering, and obstructions to circle local factors	44252	N
+B01	adelic_kk_findings	swarm_smxvgo1ze_m2	report.md	$p$-adic interpolation of Kaluza--Klein spectra: local analytic heat traces and global obstructions	55254	N
+B01	adelic_kk_findings	swarm_smxvgo1ze_m3	report.md	Product-formula constraints, finite-level quotients, and the limits of adelic Kaluza--Klein unification	63376	N
+B01	adelic_kk_findings	swarm_smxvgo1ze_m4	report.md	Non-Archimedean heat-kernel geometry and compact adelic products	47462	N
+B01	adelic_kk_findings	swarm_smxvgo1ze_m6	report.md	Polynomial-dispersion adelic Kaluza--Klein spectral densities: exact renormalized Euler products, physical-half-plane obstructions, and the binary Epstein identity	48891	N
+B01	adelic_kk_findings	swarm_smxvgo1ze_m7	report.md	Zeta-regularized spectral determinants and multiplicative anomalies of Kaluza--Klein towers	58220	N
+B01	adelic_kk_findings	swarm_smxvgr9e1_m1	report.md	Number-field additive adelic Laplacians: product-formula obstruction, unit-lattice properness, and super-polynomial KK towers	32589	N
+B01	adelic_kk_findings	swarm_smxvgr9e1_m2	report.md	Shintani cone decompositions and exact partial-zeta L-value identities for real quadratic fields	30696	N
+B01	adelic_kk_findings	swarm_smxvgr9e1_m3	report.md	Global theta/Poisson summation on number-field adele class groups and ideal-class tori	55090	N
+B01	adelic_kk_findings	swarm_smxvgr9e1_m4	report.md	Conductor counting, Möbius inversion and exact spectral zetas over number fields	45766	N
+B01	adelic_kk_findings	swarm_smxvgr9e1_m5	report.md	Non-abelian adelic Kaluza–Klein spectra: compact Shimura curves, exact heat-trace coefficients, spectral-zeta values, and sharp obstructions	47725	N
+B01	adelic_kk_findings	swarm_smxvgr9e1_m6	report.md	$p$-adic interpolation and sharp no-go theorems for number-field Hecke and Kaluza--Klein spectral zeta values	60329	N
+B01	adelic_kk_findings	swarm_smxvgr9e1_m7	report.md	Local-global factorization and sharp obstructions for multiplicative Kaluza--Klein spectral zetas over number fields	53203	N
+B01	adelic_kk_findings	swarm_smxvgr9e1_m8	report.md	Adelic Kaluza--Klein on a product of idele class groups: exact spectral zeta, heat trace and obstructions	40108	N
+B01	fractional_qseries_modular_findings_vi	swarm_smy5a3jpa_m1	report.md	Proof of the Barnes-grouped multiplicative anomaly identity for fractional GJMS determinants on round spheres	27262	N
+B01	fractional_qseries_modular_findings_vi	swarm_smy5a3jpa_m2	report.md	Fractional Eichler integrals on the upper half-plane: rational-cusp reflection and a scalar quantum-modular obstruction	26577	N
+B01	fractional_qseries_modular_findings_vi	swarm_smy5a3jpa_m3	report.md	A logarithmic cusp obstruction for the partial-theta fractional $q$-integral at order $\alpha=3$	15608	N
+B01	fractional_qseries_modular_findings_vi	swarm_smy5a3jpa_m4	report.md	All zeros of the order-3/2 Mittag--Leffler determinant $E_{3/2,2}$ are non-real	14713	N
+B01	fractional_qseries_modular_findings_vi	swarm_smy5a3jpa_m5	report.md	Twisted Epstein zeta values on the square torus beyond the two half-twists: exact evaluations at the 3- and 4-torsion twists, and the dimension-four all-half twist	32472	N
+B01	fractional_qseries_modular_findings_vi	swarm_smy5a3jpa_m6	report.md	Nonlinear theta-characteristic obstructions for fractional theta moments	23582	N
+B01	fractional_qseries_modular_findings_vi	swarm_smy5a3jpa_m7	report.md	Optimal $p$-adic Lipschitz exponent at every $n$ and the sharp dependence modulus modulo every composite modulus for the fractional partition polynomials $p_\alpha(n)$	22021	N
+B01	fractional_qseries_modular_findings_vi	swarm_smy5a3jpa_m8	report.md	Parity-twisted fractional Lambert series: exact dilation identity, Borel singularities, and the resonant Stokes jump	37562	N
+B01	fractional_pde_findings_v	swarm_smy550zgn_m1	report.md	All-order large-radius asymptotics of Bessel-tempered and untempered fractional heat kernels, with explicit third-order terms	24263	N
+B01	fractional_pde_findings_v	swarm_smy550zgn_m2	report.md	Exact zero count of `E_alpha(-x)` on two concrete subintervals of `(4/3, 3/2)`	21135	N
+B01	fractional_pde_findings_v	swarm_smy550zgn_m3	report.md	Vanishing-moment tail asymptotics for the space-fractional wave equation	18304	N
+B01	fractional_pde_findings_v	swarm_smy550zgn_m4	report.md	Strict monotonicity and exact supremum of the spectral-to-restricted torsion ratio on \((-1,1)\) at order \(s=\tfrac12\)	7982	N
+B01	fractional_pde_findings_v	swarm_smy550zgn_m5	report.md	Full small-time asymptotic series of the fractional heat kernel on $\mathbb S^1$: antipodal coefficients, exact third term at $s=3/2$, and fixed-angle asymptotics	26568	N
+B01	fractional_pde_findings_v	swarm_smy550zgn_m6	report.md	Nonlinear orbital instability of focusing fractional cubic NLS plane waves on the circle for $\alpha>1$	25379	N
+B01	fractional_pde_findings_v	swarm_smy550zgn_m7	report.md	Continuum non-uniqueness for the linear-growth half-line fractional obstacle problem ($s\in[1/2,1)$)	13702	N
+B01	fractional_pde_findings_v	swarm_smy550zgn_m8	report.md	Boundary asymptotics and sharp Sobolev threshold for the spectral half-Laplacian with boundary-singular forcing on $(-1,1)$	27628	N
+B02	padic_kk_findings	swarm_smxvenfuf_m1	report.md	$p$-Adic Strings and $p$-Adic Wheeler--DeWitt Minisuperspace: Exact Kernels, Vacuum Linearization and Spectral Obstructions	40892	N
+B02	padic_kk_findings	swarm_smxvenfuf_m2	report.md	p-adic Kaluza--Klein theory on the compact p-adic circle	57353	N
+B02	padic_kk_findings	swarm_smxvenfuf_m3	report.md	Multiplicative adelic Kaluza–Klein theory	18655	N
+B02	padic_kk_findings	swarm_smxvenfuf_m4	report.md	p-adic Kaluza--Klein with polynomial momentum dispersion: Igusa local zeta functions, Newton polygons and p-adic stationary phase	34862	N
+B02	padic_kk_findings	swarm_smxvenfuf_m5	report.md	Adelic Kaluza--Klein theory: the product-formula obstruction and the renormalized additive Laplacian	44123	N
+B02	padic_kk_findings	swarm_smxvenfuf_m6	report.md	p-adic interpolation of the prime-restricted KK tower: Volkenborn–Mellin average, first Newton slope, and audit	33073	N
+B02	padic_kk_findings	swarm_smxvenfuf_m7	report.md	p-adic Kaluza--Klein reduction: algebraic identities, positivity/action obstructions, and Berkovich tropicalisation	42010	N
+B02	padic_kk_findings	swarm_smxvenfuf_m8	report.md	Bruhat–Tits tree Kaluza–Klein theory	49345	N
+B02	padic_kk_findings	swarm_smxveokvc_m1	report.md	p-adic tachyon condensation and KK minisuperspace on p-adic circles	36017	N
+B02	padic_kk_findings	swarm_smxveokvc_m2	report.md	Finite-level and profinite p-adic circles: spectra, heat traces, zeta functions, and Newton polygons	67769	N
+B02	padic_kk_findings	swarm_smxveokvc_m3	report.md	The Newton polygon of the p-adic circle zeta $H_\ell$ and obstructions to a p-adic prime zeta	33770	N
+B02	padic_kk_findings	swarm_smxveokvc_m4	report.md	p-adic Kaluza–Klein II: Bruhat–Tits tree quotients, p-adic BTZ and exact propagators	42662	N
+B02	padic_kk_findings	swarm_smxveokvc_m6	report.md	p-adic Kaluza–Klein mass matrices: exact spectral laws for random symmetric matrices over $\mathbb Z_p$	38445	N
+B02	padic_kk_findings	swarm_smxveokvc_m7	report.md	p-adic Kaluza–Klein reductions: exact identities, analytic solutions, and positivity/rigidity obstructions	39929	N
+B02	padic_kk_findings	swarm_smxveokvc_m8	report.md	Adelic Kaluza--Klein: exact spectrum, product-formula obstruction, spectral-zeta divergence and the Poisson trace formula	42329	N
+B02	relativistic_mechanics_findings_ii	swarm_smy587bzq_m1	report.md	Global Riemann–Liouville dynamics of the relativistic fractional oscillator	19375	N
+B02	relativistic_mechanics_findings_ii	swarm_smy587bzq_m2	report.md	Sharp finite-propagation criterion for passive memory kernels in the linearised relativistic shear sector	25988	N
+B02	relativistic_mechanics_findings_ii	swarm_smy587bzq_m3	report.md	Fixed-base fractional Noether theorem for proper-time Caputo worldline actions	18218	N
+B02	relativistic_mechanics_findings_ii	swarm_smy587bzq_m4	report.md	Preferred-frame obstruction for nonlinear time-fractional wave equations: principal-symbol no-go and sharp order-2 characterization	31402	N
+B02	relativistic_mechanics_findings_ii	swarm_smy587bzq_m5	report.md	Periodic response, global attraction, and sharp resonance for the driven linearised relativistic fractional oscillator	21927	N
+B02	relativistic_mechanics_findings_ii	swarm_smy587bzq_m6	report.md	General-dimension Riesz distributions: sharp Huygens orders, explicit kernels, and the positivity threshold for fractional powers of the d'Alembertian	27303	N
+B02	relativistic_mechanics_findings_ii	swarm_smy587bzq_m7	report.md	Distributed-order proper-time kinetic relaxation: exact spectral clock, endpoint asymptotics, and a conservation no-go theorem	28506	N
+B02	relativistic_mechanics_findings_ii	swarm_smy587bzq_m8	report.md	Finite rest crossing, absorbing impact law and energy inequality for proper-time Caputo relaxation of order \(1<\alpha<2\)	30651	N
+B02	fractional_qseries_modular_findings_v	swarm_smy591bsg_m1	report.md	Non-real fractional $q$-Sturm–Liouville eigenvalues and the $q\to1^-$ spectral limit for order $3/2$	21833	N
+B02	fractional_qseries_modular_findings_v	swarm_smy591bsg_m2	report.md	Sharp $p$-adic Lipschitz continuity and optimal mod-$p^m$ dependence moduli for the fractional partition polynomials $p_\alpha(n)$	14311	N
+B02	fractional_qseries_modular_findings_v	swarm_smy591bsg_m3	report.md	Theta moments with rational characteristics: an explicit modular system and the non-even obstruction	25064	N
+B02	fractional_qseries_modular_findings_v	swarm_smy591bsg_m4	report.md	Parity collapse of the odd-level Landen modular equation	19994	N
+B02	fractional_qseries_modular_findings_v	swarm_smy591bsg_m5	report.md	Cusp asymptotics of the fractional \(q\)-Airy transform and a product/eta obstruction at irrational order	24452	N
+B02	fractional_qseries_modular_findings_v	swarm_smy591bsg_m6	report.md	Character-twisted Lambert series: exact median Borel summation, Borel poles and exponentially small Stokes jumps	30450	N
+B02	fractional_qseries_modular_findings_v	swarm_smy591bsg_m7	report.md	Removable integer-order singularities and exact product limits for the fractional-calculus ${}_1\phi_1$ kernel	17122	N
+B02	fractional_qseries_modular_findings_v	swarm_smy591bsg_m8	report.md	Complete solution of the multiplicative-anomaly parity and divisibility questions for fractional GJMS determinants on round spheres	24348	N
+B03	riemann_hypothesis_findings_ii	swarm_smy55x32g_m1	report.md	Globally convergent fractional-Riesz representations of \(\log|\xi|\) summed over the zeta zeros	23118	N
+B03	riemann_hypothesis_findings_ii	swarm_smy55x32g_m2	report.md	Exact logarithmic endpoint at Sobolev order \(s=1/2\) in the Riemann–Weil explicit formula	31650	N
+B03	riemann_hypothesis_findings_ii	swarm_smy55x32g_m3	report.md	Forward fractional heat semigroups for $s>1$: the Gaussian test and the completed Laguerre--Pólya obstruction	21375	N
+B03	riemann_hypothesis_findings_ii	swarm_smy55x32g_m4	report.md	Fractional Li positivity on unbounded order sequences: lacunary invisibility and arithmetic-progression sufficiency	29324	N
+B03	riemann_hypothesis_findings_ii	swarm_smy55x32g_m5	report.md	Exact inverse-Mellin branch-cut expansion of the fractional Riesz prime-counting mean near zeta zeros	26940	N
+B03	riemann_hypothesis_findings_ii	swarm_smy55x32g_m6	report.md	Degree-two fractional Jensen/Laguerre–Pólya preservation: an exact Riemann–Liouville classification	20631	N
+B03	riemann_hypothesis_findings_ii	swarm_smy55x32g_m7	report.md	Finite complex fractional-moment interpolation by off-critical-line symmetric zero models	26179	N
+B03	riemann_hypothesis_findings_ii	swarm_smy55x32g_m8	report.md	Renormalized and cutoff-dependent Hadamard calculus for theta kernels: exact boundary terms and critical-strip Mellin representations	41328	N
+B03	riemann_hypothesis_findings_ii	swarm_smy578f5e_m1	report.md	Two-dimensional Riesz fractional Laplacian of \(\log|\xi|\) in the complex \(s\)-plane	35196	N
+B03	riemann_hypothesis_findings_ii	swarm_smy578f5e_m2	report.md	Fractional generator powers of the completed xi-function: sharp real-zero preservation and endpoint asymptotics	24398	N
+B03	riemann_hypothesis_findings_ii	swarm_smy578f5e_m3	report.md	Cofinite integer-moment determinacy, canonical products, and infinite limiting models for admissible zero multisets	22543	N
+B03	riemann_hypothesis_findings_ii	swarm_smy578f5e_m4	report.md	Variable-order fractional Riesz means in the intermediate regime: a uniform RH bound, mean-square sharpness, and power-mode thresholds	25516	N
+B03	riemann_hypothesis_findings_ii	swarm_smy578f5e_m5	report.md	Critical Lorentz–Besov endpoint classification and the sharp zero-sum functional at the logarithmic order \(\alpha=3\) in the Riemann–Weil explicit formula	41180	N
+B03	riemann_hypothesis_findings_ii	swarm_smy578f5e_m6	report.md	Shifted arithmetic progressions for fractional Li positivity: an exact resonance classification	36614	N
+B03	riemann_hypothesis_findings_ii	swarm_smy578f5e_m7	report.md	Hadamard–Sobolev regularity of zeta kernels and annihilator zero-free thresholds in the Hardy–Beurling–Nyman space	14306	N
+B03	riemann_hypothesis_findings_ii	swarm_smy578f5e_m8	report.md	Arbitrary-order renormalized Hadamard calculus and general theta-kernel endpoint finite parts	36515	N
+B03	fractional_general_relativity_findings_iv	swarm_smy567602_m1	report.md	Isotropic $\alpha$-stable Lévy noise in the fractional TT gravitational-wave model: sharp almost-sure energy threshold, heavy-tail index, and non-causality	44845	N
+B03	fractional_general_relativity_findings_iv	swarm_smy567602_m2	report.md	A generally covariant nonlocal quadratic tensor action with fractional TT reduction, an off-shell Bianchi identity, and a positive quadratic form	15222	N
+B03	fractional_general_relativity_findings_iv	swarm_smy567602_m3	report.md	Fractional Yamabe non-uniqueness versus Lichnerowicz rigidity on the round sphere	16698	N
+B03	fractional_general_relativity_findings_iv	swarm_smy567602_m4	report.md	Exact conformal fractional Green kernel and universal positivity on the cylinder \(S^n\times\mathbb R\)	32484	N
+B03	fractional_general_relativity_findings_iv	swarm_smy567602_m5	report.md	Regular thin-shell sources force a minimal sphere in the 0<s<1 fractional Lichnerowicz problem	22707	N
+B03	fractional_general_relativity_findings_iv	swarm_smy567602_m6	report.md	Scalar-field fractional FLRW minisuperspace: exact Noether defect and weighted-action no-go	19776	N
+B03	fractional_general_relativity_findings_iv	swarm_smy567602_m7	report.md	Multi-plane fractional thin-lens chains: Fermat functional, global existence and properness	33570	N
+B03	fractional_general_relativity_findings_iv	swarm_smy567602_m8	report.md	Distributional construction, exact response thresholds and renormalization obstruction for fractional Gaussian noise with Hurst index \(H<\tfrac12\)	39742	N
+B03	fractional_qseries_modular_findings	swarm_smy4v4gqj_m1	report.md	Hadamard fractional calculus of false theta functions at roots of unity	19460	N
+B03	fractional_qseries_modular_findings	swarm_smy4v4gqj_m2	report.md	Fractional calculus on the upper half-plane: fractional Laplacians, fractional Maass shifts, Kronecker limits, and fractional Eichler integrals	23891	N
+B03	fractional_qseries_modular_findings	swarm_smy4v4gqj_m3	report.md	Fractional q-Calculus of q-Pochhammer Products, Theta-Type Series and Lambert Series	32709	N
+B03	fractional_qseries_modular_findings	swarm_smy4v4gqj_m4	report.md	Fractional powers of the duplication (Landen) operator: the fractional Landen group, fractional AGM, and an algebraicity dichotomy	24149	N
+B03	fractional_qseries_modular_findings	swarm_smy4v4gqj_m5	report.md	Fractional powers of the Dedekind eta function and generalized Euler products	20401	N
+B03	fractional_qseries_modular_findings	swarm_smy4v4gqj_m6	report.md	Fractional Weyl calculus on Lambert and Eisenstein series: Mellin--Barnes asymptotics, modular reciprocities, and root-of-unity boundary expansions	28184	N
+B03	fractional_qseries_modular_findings	swarm_smy4v4gqj_m7	report.md	Fractional Laplacian on the circle, Jacobi theta kernels, and fractional Lambert series	23559	N
+B03	fractional_qseries_modular_findings	swarm_smy4v4gqj_m8	report.md	Conformal fractional GJMS operators on round spheres: exact spectra, zeta determinants, heat traces and fractional Green kernels	27754	N
+B03	fractional_pde_findings_iv	swarm_smy53rnyl_m1	report.md	Exact zero count of the scalar Mittag--Leffler kernel `E_alpha(-x)` for `1 < alpha <= 4/3`	17661	N
+B03	fractional_pde_findings_iv	swarm_smy53rnyl_m2	report.md	Nonlinear orbital instability of fractional cubic NLS plane waves for $0<\alpha<1$	29671	N
+B03	fractional_pde_findings_iv	swarm_smy53rnyl_m3	report.md	Uniform two-parameter boundary-layer asymptotics as $s\to\tfrac12$ for the spectral fractional Dirichlet problem on $(-1,1)$	26163	N
+B03	fractional_pde_findings_iv	swarm_smy53rnyl_m4	report.md	Explicit linear-growth complementarity solutions of the one-dimensional fractional obstacle problem on a half-line for $s\in[1/2,1)$	17561	N
+B03	fractional_pde_findings_iv	swarm_smy53rnyl_m5	report.md	Two-term small-time asymptotics of the antipodal fractional heat kernel on $\mathbb S^1$ for $1<s<2$	15628	N
+B03	fractional_pde_findings_iv	swarm_smy53rnyl_m6	report.md	Second-order large-radius asymptotics of Bessel-tempered and untempered fractional heat kernels for every order $s\in(0,1)$	18776	N
+B03	fractional_pde_findings_iv	swarm_smy53rnyl_m7	report.md	Zero optimal time radius of positivity for the time-fractional diffusion-wave equation on an interval: boundary-layer kernel negativity from the Mittag--Leffler Fourier cusp	18541	N
+B03	fractional_pde_findings_iv	swarm_smy53rnyl_m8	report.md	Sharp Hardy inequality for the spectral Dirichlet fractional Laplacian on the half-line	26800	N
+B04	fractional_differential_geometry_findings_iv	swarm_smy53zv3c_m1	report.md	Global metricity of the spectral fractional Green resistance on the round two-sphere for \(1<s\le 3/2\)	26784	Y
+B04	fractional_differential_geometry_findings_iv	swarm_smy53zv3c_m2	report.md	Exact heat-tensor identity, trace formula, and non-Ricci obstruction for the quadratic spectral fractional tensor $Q_s$	21390	N
+B04	fractional_differential_geometry_findings_iv	swarm_smy53zv3c_m3	report.md	Nonzero initial slope does not restore gauge covariance or the cocycle law for Caputo fractional parallel transport of order $1<\alpha<2$	20612	N
+B04	fractional_differential_geometry_findings_iv	swarm_smy53zv3c_m4	report.md	Linearized convexity preservation and a nonlinear minimum-curvature criterion for spectral fractional curve shortening	29571	N
+B04	fractional_differential_geometry_findings_iv	swarm_smy53zv3c_m5	report.md	Exact spectrum, non-compact spectral defect, and fractional heat-trace term for the geodesic-kernel fractional Laplacian on the circle	21701	N
+B04	fractional_differential_geometry_findings_iv	swarm_smy53zv3c_m6	report.md	Sharp spectral-dimension threshold for fractional resistance on discrete $d$-tori	16886	N
+B04	fractional_differential_geometry_findings_iv	swarm_smy53zv3c_m7	report.md	Nilpotent degree-$+1$ graded derivations of the de Rham algebra are Lie-algebroid differentials on $TM$	25412	N
+B04	fractional_differential_geometry_findings_iv	swarm_smy53zv3c_m8	report.md	Hyperbolic fractional perimeter with an intrinsic exponential-cutoff kernel on $\mathbb H^2$: exact nonlocal curvature of horoballs and geodesic balls	20769	N
+B04	fractional_differential_geometry_findings_iv	swarm_smy55f1fh_m1	report.md	Regional fractional-harmonic profiles on an interval: critical rigidity, exact boundary layer, and critical point capacity	30894	N
+B04	fractional_differential_geometry_findings_iv	swarm_smy55f1fh_m2	report.md	Sharp two-sided fractional heat-kernel bounds in snowflake variables on closed Riemannian manifolds	24265	N
+B04	fractional_differential_geometry_findings_iv	swarm_smy55f1fh_m3	report.md	Riemann–Liouville and Hadamard fractional parallel transport: singular endpoint obstruction and exact cocycle/gauge defects	24846	N
+B04	fractional_differential_geometry_findings_iv	swarm_smy55f1fh_m4	report.md	Curvature obstructions to spectral fractionalization of twisted covariant exterior derivatives	20473	N
+B04	fractional_differential_geometry_findings_iv	swarm_smy55f1fh_m5	report.md	Spectral fractional Laplacian and Green resistance on a compact quantum star graph: exact junction constants and sharp metricity range	41683	N
+B04	fractional_differential_geometry_findings_iv	swarm_smy55f1fh_m6	report.md	Critical endpoint failure of the fractional Green resistance triangle inequality on $S^5$ at $s=3$	24035	N
+B04	fractional_differential_geometry_findings_iv	swarm_smy55f1fh_m7	report.md	Exact length dissipation, a fractional Sobolev gradient metric, and failure of signed-area monotonicity for spectral fractional curve shortening	21964	N
+B04	fractional_differential_geometry_findings_iv	swarm_smy55f1fh_m8	report.md	Exact global constant shift for the geodesic-kernel fractional Laplacian on \(S^3\)	22431	N
+B04	fractional_cosmology_findings_ii	swarm_smy5940yz_m1	report.md	First zero of the fractional cosine $E_\beta(-t^\beta)$ for $1<\beta<2$: localization, universal bounds and endpoint rates	21385	N
+B04	fractional_cosmology_findings_ii	swarm_smy5940yz_m2	report.md	Fractional cosmological perturbations on the exact Caputo–FLRW dust background: exact growth equation, sharp Jeans thresholds, and asymptotic growth indices	50445	N
+B04	fractional_cosmology_findings_ii	swarm_smy5940yz_m3	report.md	Fractional stochastic inflation with constant slow-roll drift: exact exit law, tilt-dependent heavy tail, and sharp moment threshold under Caputo memory	29775	N
+B04	fractional_cosmology_findings_ii	swarm_smy5940yz_m4	report.md	Caputo-fractional primordial-black-hole evaporation with a general emission exponent: exact scaling, p-monotonicity, and explicit two-sided lifetime bounds	24119	N
+B04	fractional_cosmology_findings_ii	swarm_smy5940yz_m5	report.md	Global causal horizons of the exact Caputo–FLRW dust model: unique event-horizon maximum, sharp particle–apparent threshold, and entropy-law obstructions	24693	N
+B04	fractional_cosmology_findings_ii	swarm_smy5940yz_m6	report.md	Exact image count, collinearity and ring structure of a coaxial two-plane fractional point-lens chain	19023	N
+B04	fractional_cosmology_findings_ii	swarm_smy5940yz_m7	report.md	The fractional $\Lambda>0$ minisuperspace problem at orders $1<\alpha\le 2$: two-sided Sturm--Liouville spectrum, de Sitter saddle, and the sharp derivative-trace threshold $\alpha=\tfrac32$	35149	N
+B04	fractional_cosmology_findings_ii	swarm_smy5940yz_m8	report.md	Non-autonomous fractional Raychaudhuri focusing with time-dependent shear, rotation and Ricci curvature	24647	N
+B04	riemann_hypothesis_findings_v	swarm_smy59z6f0_m1	report.md	Riemann–Liouville fractional derivatives of depressed real-rooted cubics: exact criterion and sharp order threshold $7/5$	20105	N
+B04	riemann_hypothesis_findings_v	swarm_smy59z6f0_m2	report.md	Global inverse-Mellin branch-cut representation of the fractional Riesz prime-counting mean \(J_\alpha(x)\) under RH	33901	N
+B04	riemann_hypothesis_findings_v	swarm_smy59z6f0_m3	report.md	Fractional derivatives of $\zeta(s)$ with respect to $s$: exact Weyl–Marchaud representation, maximal analytic continuation, and integer-order rigidity	28935	N
+B04	riemann_hypothesis_findings_v	swarm_smy59z6f0_m4	report.md	Fractional-jump calculus of the Riemann–Siegel argument and the exact finite part of the radial zero zeta at \(s=1\)	28314	N
+B04	riemann_hypothesis_findings_v	swarm_smy59z6f0_m5	report.md	Vanishing of Sobolev-regularity \(1/2\) obstructions in the Hardy–Beurling–Nyman space	20192	N
+B04	riemann_hypothesis_findings_v	swarm_smy59z6f0_m6	report.md	Fractional Gram transition for the Riemann–Siegel theta function	25032	N
+B04	riemann_hypothesis_findings_v	swarm_smy59z6f0_m7	report.md	Nonlinear fractional moments of the Riemann zeta function on vertical lines: exact limits up to order 4 and the exact boundedness abscissa for $2\le p\le 4$	28035	N
+B04	riemann_hypothesis_findings_v	swarm_smy59z6f0_m8	report.md	Sharp Binet–digamma endpoint constants and complete monotonicity of the Binet remainder	17113	N
+B04	riemann_hypothesis_findings_iii	swarm_smy58ipnt_m1	report.md	Non-preservation of real-zeroedness by non-integer fractional de Bruijn flows of the completed xi-function	26587	N
+B04	riemann_hypothesis_findings_iii	swarm_smy58ipnt_m2	report.md	Critical Sobolev endpoint of finite zeta-kernel combinations in the Hardy–Beurling–Nyman annihilator	17933	N
+B04	riemann_hypothesis_findings_iii	swarm_smy58ipnt_m3	report.md	Determinacy of admissible zero multisets by complex affine-ray moments, with a sharp slope threshold at $a=2$	17952	N
+B04	riemann_hypothesis_findings_iii	swarm_smy58ipnt_m4	report.md	Fractional Riesz means of the Liouville function: a fixed Mellin pole at \(s=\tfrac12\), an exact RH criterion, and an unconditional lower bound	15740	N
+B04	riemann_hypothesis_findings_iii	swarm_smy58ipnt_m5	report.md	Endpoint theory of the two-dimensional Riesz fractional Laplacian of \(\log|\xi|\): the critical weak-\(L^p\) boundary and the \(\beta=1\) finite part	29603	N
+B04	riemann_hypothesis_findings_iii	swarm_smy58ipnt_m6	report.md	Exact zero-sampling threshold in the two-parameter Lorentz–logarithmic scale for the Riemann–Weil explicit formula	25930	N
+B04	riemann_hypothesis_findings_iii	swarm_smy58ipnt_m7	report.md	Second-order zero-count asymptotics: the exact `7/4` constant in the zero heat trace and meromorphic continuation of the radial zero zeta to `Re(s) > -1`	17705	N
+B04	riemann_hypothesis_findings_iii	swarm_smy58ipnt_m8	report.md	Frozen-order variable-order Hadamard calculus on theta kernels: exact Mellin modes and failure of the one-parameter group law	26396	N
+B05	fractional_qft_string_findings	swarm_smy45encj_m1	report.tex	\bfseries Reflection positivity, K\"all\'en--Lehmann spectral density,\\ and a sharp threshold for the massive spectral fractional Laplacian	54989	N
+B05	fractional_qft_string_findings	swarm_smy45encj_m2	report.tex	\bfseries Canonical quantization and no-go theorems for\\ fractional Klein--Gordon and Dirac fields	73597	N
+B05	fractional_qft_string_findings	swarm_smy45encj_m4	report.tex	\bfseries Spectral fractional worldsheets: exact determinants,\\ reflection positivity, and no-go obstructions\\ for the critical completion	60459	N
+B05	fractional_qft_string_findings	swarm_smy45encj_m6	report.md	Fractional supercharges on the circle: exact N=2 model, index rigidity, and no-go for fractional spin/statistics	46743	N
+B05	fractional_qft_string_findings	swarm_smy45encj_m7	report.md	Fractional gauge theory in the spectral-Maxwell family: exact transverse reduction, reflection-positivity threshold, and no-go for UV-smoothing powers	24906	N
+B05	fractional_qft_string_findings	swarm_smy45encj_m8	report.md	Fractional calculus in quantum field theory and string theory: a primary-source audit with exact benchmark checks	89781	N
+B05	kk_fractional_findings	swarm_smy59k4c7_m1	report.md	Fractional Kaluza–Klein thermal cosmology: exact high-temperature equation of state, two-sided bounds, and a sharp acceleration threshold	28598	N
+B05	kk_fractional_findings	swarm_smy59k4c7_m2	report.md	Fractional KK graviton dispersion: exact phase-space weight, emission threshold and group-velocity trichotomy	20970	N
+B05	kk_fractional_findings	swarm_smy59k4c7_m3	report.md	Fractional Kaluza--Klein monopole: exact flux law, Bianchi obstruction, and sharp tail thresholds	17146	N
+B05	kk_fractional_findings	swarm_smy59k4c7_m4	report.md	Fractional Gregory–Laflamme threshold of a Kaluza–Klein black string on a spectral fractional circle	42161	N
+B05	kk_fractional_findings	swarm_smy59k4c7_m5	report.md	Fractional Goldberger–Wise radion stabilization: sharp trace threshold at $s=\tfrac12$, exact effective potential, and a certified stabilized minimum	25752	N
+B05	kk_fractional_findings	swarm_smy59k4c7_m6	report.md	Fractional–p-adic Kaluza–Klein dictionary and obstruction theorems	35086	N
+B05	kk_fractional_findings	swarm_smy59k4c7_m7	report.md	Fractional Kaluza--Klein circle: exact tower, one-loop vacuum energy, and sharp thresholds	31880	N
+B05	kk_fractional_findings	swarm_smy59k4c7_m8	report.md	Caputo time-fractional Kaluza--Klein tower: exact two-ended asymptotics, convergence threshold, and survival-probability loss	28041	N
+B05	fractional_algebraic_geometry_findings	swarm_smy4yer44_m1	report.md	Fractional calculus on tropical curves (finite metric graphs): fractional period determinants, spectral fractional determinants, and a sharp positivity-order threshold	27970	N
+B05	fractional_algebraic_geometry_findings	swarm_smy4yer44_m2	report.md	Fractional Hasse–Schmidt parameterizations and a formal-group obstruction on elliptic curves in characteristic $p$	15217	N
+B05	fractional_algebraic_geometry_findings	swarm_smy4yer44_m3	report.md	Fractional calculus of algebraic functions on $\mathbb P^1$	31651	N
+B05	fractional_algebraic_geometry_findings	swarm_smy4yer44_m4	report.md	Fractional Laplacians on weighted projective lines: exact spectra, fractional heat traces, and isospectrality	19655	N
+B05	fractional_algebraic_geometry_findings	swarm_smy4yer44_m5	report.md	Fractional Laplacian on flat elliptic curves: shifted Epstein fractional Green kernels, CM determinants, and a meromorphic no-go theorem	37025	N
+B05	fractional_algebraic_geometry_findings	swarm_smy4yer44_m6	report.md	Fractional compositional roots of Lattès maps on the equianharmonic elliptic curve	16637	N
+B05	fractional_algebraic_geometry_findings	swarm_smy4yer44_m7	report.md	Fractional integrals, complex powers and Bernstein–Sato data at plane curve singularities	40404	N
+B05	fractional_algebraic_geometry_findings	swarm_smy4yer44_m8	report.md	Fractional jets and invariant algebraic curves of linear Caputo systems	19320	N
+B05	fractional_cosmology_findings	swarm_smy57uud3_m1	report.md	Fractional stochastic inflation on a bounded plateau: exact survival law, heavy tail, and infinite mean duration under Caputo memory	33738	N
+B05	fractional_cosmology_findings	swarm_smy57uud3_m2	report.md	Exact time delay of the fractional point lens: Fermat identities, a sharp lower bound, and the time-delay distance	18098	N
+B05	fractional_cosmology_findings	swarm_smy57uud3_m3	report.md	Fractional Jeans instability: sharp threshold and exact Mittag–Leffler density modes in a space-time fractional Euler–Poisson model	28497	N
+B05	fractional_cosmology_findings	swarm_smy57uud3_m4	report.md	End-anchored fractional slow-roll inflation: exact quadratic attractor and a sharp fractional-order e-fold bound	17646	N
+B05	fractional_cosmology_findings	swarm_smy57uud3_m5	report.md	Apparent-horizon thermodynamics of the exact fractional Caputo–FLRW dust model: exact effective equation of state, monotone surface-gravity threshold, and first-law no-go	33184	N
+B05	fractional_cosmology_findings	swarm_smy57uud3_m6	report.md	Exact scaling, finite extinction and explicit two-sided bounds for Caputo-fractional primordial-black-hole evaporation	21259	N
+B05	fractional_cosmology_findings	swarm_smy57uud3_m7	report.md	FLRW rigidity and bounce obstruction for the proper-time Caputo Raychaudhuri model	20804	N
+B05	fractional_cosmology_findings	swarm_smy57uud3_m8	report.md	Pointwise nonnegativity and strict positivity of the fractional $\Lambda>0$ minisuperspace saddle	17637	N
+B06	fractional_interacting_qft_findings	swarm_smy4920nh_m1	report.md	Källén–Lehmann spectral constraints, mass-gap comparisons, and a quartic-tail counterexample for fractional $\Phi^4_3$	41269	N
+B06	fractional_interacting_qft_findings	swarm_smy4920nh_m3	report.md	Fractional $\Phi^4_3$: lattice anisotropy, rotation invariance, and uniqueness of accumulation points	67180	N
+B06	fractional_interacting_qft_findings	swarm_smy4920nh_m4	report.md	Correlation inequalities, infrared bounds, and phase structure for fractional lattice Φ⁴	61099	N
+B06	fractional_interacting_qft_findings	swarm_smy4920nh_m5	report.md	On-site interactions cannot restore reflection positivity of fractional lattice $\Phi^4$ for $s>1$	40219	N
+B06	fractional_interacting_qft_findings	swarm_smy4920nh_m6	report.md	Constructive estimates for fractional \(\Phi^4_d\): fractional Green functions, Wick-power thresholds, power counting, lattice variance, and Gaussian quadratic moments	52257	N
+B06	fractional_interacting_qft_findings	swarm_smy4920nh_m7	report.md	Osterwalder–Schrader reduction for fractional $\Phi^4_3$ accumulation points	53342	N
+B06	fractional_interacting_qft_findings	swarm_smy4920nh_m8	report.md	Primary-source audit and exact benchmarks for fractional Φ⁴₃ and Osterwalder–Schrader reconstruction	29381	N
+B06	fractional_krein_space_findings_ii	swarm_smy5apaiy_m1	report.md	Sharp Källén–Lehmann threshold and Pauli–Villars no-go for fractional mass-shell boundary values	32533	Y
+B06	fractional_krein_space_findings_ii	swarm_smy5apaiy_m2	report.md	Zero-mode obstruction and Stieltjes regularization for reflection positivity of the periodic Weyl fractional Gaussian covariance	21397	N
+B06	fractional_krein_space_findings_ii	swarm_smy5apaiy_m3	report.md	Inertia of the fractional-derivative boundary Hankel form: exact Pontryagin indices and the positive-metric threshold	30555	Y
+B06	fractional_krein_space_findings_ii	swarm_smy5apaiy_m4	report.md	PT-symmetric rank-two perturbations of the fractional Laplacian on the circle: exact real-spectrum cones, exceptional rays, and an explicit positive metric	32508	N
+B06	fractional_krein_space_findings_ii	swarm_smy5apaiy_m5	report.md	Krein–Langer negative index and finite Pick thresholds for a fractional Källén–Lehmann function with atomic ghosts	33558	N
+B06	fractional_krein_space_findings_ii	swarm_smy5apaiy_m6	report.md	Indefinite rank-one boundary forms for the two-sided fractional Sturm–Liouville operator: boundary triple, Weyl–Titchmarsh function, and sharp Pontryagin-index threshold	30318	N
+B06	fractional_krein_space_findings_ii	swarm_smy5apaiy_m7	report.md	Order barrier for higher-order Caputo work forms and exact Ostrogradsky inertia of all-order Pais–Uhlenbeck models	30062	N
+B06	fractional_krein_space_findings_ii	swarm_smy5apaiy_m8	report.md	A uniform $O(d)$ finite-size Weyl law for Fourier–Galerkin compressions of bandlimited indefinite weights	19068	Y
+B06	fractional_qft_string_findings_vii	swarm_smy570aac_m1	report.md	Exact massive spacelike tail of the fractional Klein--Gordon field	19653	N
+B06	fractional_qft_string_findings_vii	swarm_smy570aac_m2	report.md	No finite Stieltjes interpolant for the massless fractional Matsubara sequence $|n|^{-\alpha}$, $0<\alpha<2$	16432	N
+B06	fractional_qft_string_findings_vii	swarm_smy570aac_m3	report.md	Pointwise null-energy failure and exact null-line averaged positivity for the full local free scalar stress tensor with its pair sector	27545	N
+B06	fractional_qft_string_findings_vii	swarm_smy570aac_m4	report.md	Sharp dichotomy for $O(d)$-invariant reflection-positive measures in $d\ge 2$: no finite-variance nonconstant field, and an explicit non-Gaussian gapless mass-mixture field	43972	N
+B06	fractional_qft_string_findings_vii	swarm_smy570aac_m5	report.md	Three-loop linearized anisotropic mixing in fractional $\Phi^4_3$: the exact $V=3$ coefficient at $s=\frac{11}{12}$	16079	N
+B06	fractional_qft_string_findings_vii	swarm_smy570aac_m6	report.md	Second shape variation of the Steklov determinant on rotationally symmetric Riemannian annuli: a nondegenerate hyperbolic-collar minimum and a flat-cone obstruction	37602	N
+B06	fractional_qft_string_findings_vii	swarm_smy570aac_m7	report.md	All-order endpoint variance ordering for the interval L1-Caputo Gaussian measure	13257	N
+B06	fractional_qft_string_findings_vii	swarm_smy570aac_m8	report.md	Exact zeta values, eta invariants and determinants of the conformal fractional Laplacian on three-dimensional lens spaces	34121	N
+B06	fractional_quantum_mechanics_findings_iv	swarm_smy56e487_m1	report.md	Exact minimal nonlocal pair-flux kernel for fractional Schrödinger dynamics on a finite cycle	20003	N
+B06	fractional_quantum_mechanics_findings_iv	swarm_smy56e487_m2	report.md	Sharp Rényi-entropy concavity threshold on four-dimensional density matrices	29679	Y
+B06	fractional_quantum_mechanics_findings_iv	swarm_smy56e487_m3	report.md	Small-order Weyl law for the fractional harmonic oscillator: accumulation at every energy above the bottom $\kappa$	22564	N
+B06	fractional_quantum_mechanics_findings_iv	swarm_smy56e487_m4	report.md	Complete positivity of the Fréchet derivative of operator functions: infinite-dimensional Löwner characterization and fixed-state fractional-power thresholds	28325	Y
+B06	fractional_quantum_mechanics_findings_iv	swarm_smy56e487_m5	report.md	Exact Airy spectrum of the one-dimensional fractional oscillator at $(\alpha,p)=(1,2)$ and $(2,1)$	29801	N
+B06	fractional_quantum_mechanics_findings_iv	swarm_smy56e487_m6	report.md	Sharp exterior decay of the free fractional Klein--Gordon cosine kernel at order $\alpha=1$ in dimensions $d\ge2$	18681	N
+B06	fractional_quantum_mechanics_findings_iv	swarm_smy56e487_m7	report.md	Real-time phase-space Fresnel path integral for the fractional Schrödinger equation with a smooth bounded potential	22893	N
+B06	fractional_quantum_mechanics_findings_iv	swarm_smy56e487_m8	report.md	Complete-positivity threshold for time-fractional Lindblad dynamics with bounded generators	19779	N
+B06	fractional_qft_string_findings_ii	swarm_smy4zfn80_m5	report.md	Exact torus determinant and modular anomaly of the spectral fractional bosonic worldsheet	29031	N
+B07	fractional_open_qft_findings	swarm_smy4nezdq_m1	report.md	Continuous symmetry breaking and Goldstone modes in fractional $O(N)$ models: nonlocal counterexamples, a thermodynamic Goldstone theorem, and the sharp $2s=d$ threshold	75582	N
+B07	fractional_open_qft_findings	swarm_smy4nezdq_m2	report.md	Constant-mode criteria, convex massive bounds, and an exact Curie–Weiss double-well phase for fractional Φ⁴	46772	N
+B07	fractional_open_qft_findings	swarm_smy4nezdq_m3	report.md	Sharp invariant-theoretic and functional-analytic obstructions to $O(3)$ rotation invariance of fractional $\Phi^4_3$ accumulation points	34488	N
+B07	fractional_open_qft_findings	swarm_smy4nezdq_m4	report.md	Clustering without a mass gap, and exact transfer-matrix obstructions for fractional $\Phi^4_3$	33234	N
+B07	fractional_open_qft_findings	swarm_smy4nezdq_m5	report.md	High-temperature cluster expansions for lattice fractional $\Phi^4$: a zero-radius obstruction, convergent regimes, and the DGR scaling gap	49980	N
+B07	fractional_open_qft_findings	swarm_smy4nezdq_m6	report.md	Fractional OS reconstruction and the absence of a local stress tensor generating translations	25837	N
+B07	fractional_open_qft_findings	swarm_smy4nezdq_m7	report.md	Nonlocal BRST for fractional gauge theories: kinematic nilpotency, a non-Abelian gauge-invariance rigidity theorem, and positivity limits	38305	N
+B07	fractional_open_qft_findings	swarm_smy4nezdq_m8	report.md	Perturbative RG irrelevance of cubic anisotropy in fractional $\Phi^4_3$	40307	N
+B07	fractional_pde_findings_ii	swarm_smy4zvbn2_m1	report.md	Critical fractional Hardy inequalities at order s = 1/2 in one dimension	28999	N
+B07	fractional_pde_findings_ii	swarm_smy4zvbn2_m2	report.md	Sharp linearized dynamics of plane waves for the cubic fractional NLS on the torus at order $\alpha>1$: exact $H^s$ operator norms, the $m=0$ Jordan obstruction, and the Euclidean contrast	34160	N
+B07	fractional_pde_findings_ii	swarm_smy4zvbn2_m3	report.md	Sharp comparison, unique crossing, crossover asymptotics and diffusive limit for the Bessel-tempered fractional heat kernel at $s=\tfrac12$	30848	N
+B07	fractional_pde_findings_ii	swarm_smy4zvbn2_m4	report.md	Nodal set of the 1D half-wave kernel and the vanishing-mass tail	22600	N
+B07	fractional_pde_findings_ii	swarm_smy4zvbn2_m5	report.md	The exact spectral Green kernel at critical order and the pointwise ordering $u_S\le u_I$ on $(-1,1)$	26037	N
+B07	fractional_pde_findings_ii	swarm_smy4zvbn2_m6	report.md	The fractional quadratic obstacle on balls in $\mathbb R^n$: exact solution, sharp critical order $s=n/2$, and global uniqueness for $0<s<n/2$	31734	N
+B07	fractional_pde_findings_ii	swarm_smy4zvbn2_m7	report.md	Global positivity of $E_{\alpha,2}(-x)$ for $1<\alpha\le 3/2$, and the exact zero count of $E_{3/2,2}(-x)$	26908	N
+B07	fractional_pde_findings_ii	swarm_smy4zvbn2_m8	report.md	Modularity and anomaly of the spectral fractional Laplacian of order $s=\tfrac12$ on a flat two-torus	34209	N
+B07	riemann_hypothesis_findings_iv	swarm_smy594pev_m1	report.md	Exact complex-slope determinacy of complex affine-ray zero moments, with an algebraic-degree criterion for every shift	27939	N
+B07	riemann_hypothesis_findings_iv	swarm_smy594pev_m2	report.md	Non-real zeros of the integer-order ($s=2$) fractional de Bruijn flow of the completed xi-function	19022	N
+B07	riemann_hypothesis_findings_iv	swarm_smy594pev_m3	report.md	Forward variable-order quantization \(U_\alpha=D_x\mathcal W_{1-\alpha(\cdot)}\) on exponential modes: exact first-order defect and sign reversal of the group-law obstruction	33974	N
+B07	riemann_hypothesis_findings_iv	swarm_smy594pev_m4	report.md	Exact zero-sampling threshold in the iterated-logarithmic Lorentz scale for the Riemann–Weil explicit formula	37360	N
+B07	riemann_hypothesis_findings_iv	swarm_smy594pev_m5	report.md	Shifted arithmetic progressions in the fractional Li criterion: sharp step-size threshold and a multi-quartet zero-sum obstruction	23333	N
+B07	riemann_hypothesis_findings_iv	swarm_smy594pev_m6	report.md	Single-element divergence of the archimedean integral at the logarithmic endpoint of the Riemann--Weil explicit formula	25252	N
+B07	riemann_hypothesis_findings_iv	swarm_smy594pev_m7	report.md	Infinite zeta-kernel series with a real-part gap in the Hardy–Beurling–Nyman space	18825	N
+B07	riemann_hypothesis_findings_iv	swarm_smy594pev_m8	report.md	The $\beta=2$ Poincaré–Lelong endpoint and the first-order renormalized finite part of the two-dimensional Riesz fractional Laplacian of $\log|\xi|$	22771	N
+B07	fractional_pde_findings_vi	swarm_smy56pqbi_m1	report.md	Growth-class rigidity for the one-sided fractional obstacle problem at and above the critical order $s=\tfrac12$	16452	N
+B07	fractional_pde_findings_vi	swarm_smy56pqbi_m2	report.md	Higher-dimensional sharp Hardy inequality for the spectral Dirichlet fractional Laplacian on half-spaces	16130	N
+B07	fractional_pde_findings_vi	swarm_smy56pqbi_m3	report.md	Uniform all-order small-time expansion of the spectral fractional heat kernel on the $d$-torus, including the diagonal layer and every point of the torus	21938	N
+B07	fractional_pde_findings_vi	swarm_smy56pqbi_m4	report.md	Complete next-term tail asymptotics for the space-fractional wave equation: the cancellation case and the general second-order term	21628	N
+B07	fractional_pde_findings_vi	swarm_smy56pqbi_m5	report.md	Sharp far-field asymptotics of the one-dimensional time-fractional diffusion-wave fundamental solution	17249	N
+B07	fractional_pde_findings_vi	swarm_smy56pqbi_m6	report.md	Nonlinear orbital instability of focusing fractional cubic NLS plane waves on the circle in the multi-mode regime $4A^2\ge S_2$	32211	N
+B07	fractional_pde_findings_vi	swarm_smy56pqbi_m7	report.md	Unique transition parameter and exact zero count of `E_alpha(-x)` throughout `(71/50, 36/25)`	23238	N
+B07	fractional_pde_findings_vi	swarm_smy56pqbi_m8	report.md	Exact Besov regularity of the boundary-singular spectral half-Laplacian solution on $(-1,1)$	30831	N
+B07	fractional_differential_geometry_findings_ii	swarm_smy518nlu_m1	report.md	Failure of positivity for the scalar spectral fractional heat semigroup on $S^1$ at every order $s>1$	9879	N
+B07	fractional_differential_geometry_findings_ii	swarm_smy518nlu_m2	report.md	Second variation and long-wavelength instability of the periodic fractional half-slab on flat tori	20794	N
+B07	fractional_differential_geometry_findings_ii	swarm_smy518nlu_m3	report.md	Second-order nonabelian Picard defect for Caputo fractional parallel transport	15019	N
+B07	fractional_differential_geometry_findings_ii	swarm_smy518nlu_m4	report.md	Sharp triangle law for the one-step intrinsic Gagliardo cost	9369	N
+B07	fractional_differential_geometry_findings_ii	swarm_smy518nlu_m5	report.md	Exact positivity set of distance-2 entries of a fractional graph Laplacian on an explicit six-vertex graph	18422	N
+B07	fractional_differential_geometry_findings_ii	swarm_smy518nlu_m6	report.md	Second heat-trace coefficient of the spectral fractional Laplacian on closed surfaces	10491	N
+B07	fractional_differential_geometry_findings_ii	swarm_smy518nlu_m7	report.md	Higher-codimension linearization of spectral fractional curve shortening around a round circle	17904	N
+B07	fractional_differential_geometry_findings_ii	swarm_smy518nlu_m8	report.md	Sharp critical-line staircase rate in Part VI	12210	N
+B08	fractional_open_qft_iii_findings	swarm_smy4re7kw_m1	report.md	Lattice Ward identities and metric-strain response for the DGR fractional $\Phi^4_3$ measure	36620	N
+B08	fractional_open_qft_iii_findings	swarm_smy4re7kw_m2	report.md	Exact cumulant and positivity constraints for reflection-positive fractional measures	42369	N
+B08	fractional_open_qft_iii_findings	swarm_smy4re7kw_m3	report.md	Covariant metric variation of spectral fractional actions: exact pseudodifferential stress-tensor kernel, Weyl scaling, and the locality obstruction	35300	N
+B08	fractional_open_qft_iii_findings	swarm_smy4re7kw_m4	report.md	Nonlinear anisotropic RG in fractional $\Phi^4_3$: harmonic convolution identities, quartic anomalous dimensions, kinetic–quartic mixing, and the Wilson–Fisher tower	36289	N
+B08	fractional_open_qft_iii_findings	swarm_smy4re7kw_m5	report.md	Constant-mode and susceptibility bounds in the nonconvex fractional $\Phi^4$ regime	26214	N
+B08	fractional_open_qft_iii_findings	swarm_smy4re7kw_m6	report.md	O(3)-covariant and Haar-randomized regularizations of fractional Phi^4_3: lattice no-go, averaged-symbol calculus, and obstructions to unconditional comparison	35802	N
+B08	fractional_open_qft_iii_findings	swarm_smy4re7kw_m7	report.md	Exactly solvable fractional $O(N)$ $\Phi^4$ model at large $N$: fractional phase diagram, non-clustering, and algebraic clustering without an OS spectral gap	45712	N
+B08	fractional_open_qft_iii_findings	swarm_smy4re7kw_m8	report.md	Two-loop mass renormalization and continuum identities for the DGR fractional $\Phi^4_3$ lattice family	42800	N
+B08	fractional_general_relativity_findings_v	swarm_smy57rzgn_m1	report.md	Explicit short-time tails of integer spectral powers on the round sphere	24398	N
+B08	fractional_general_relativity_findings_v	swarm_smy57rzgn_m2	report.md	Fixed-angular-velocity Kerr–Newman–AdS ensemble: exact tricritical arc, absence of neutral tricritical points, and fractional critical coefficients	25350	N
+B08	fractional_general_relativity_findings_v	swarm_smy57rzgn_m3	report.md	Green-kernel sign change and constraint obstruction for fractional conformal Laplacians on flat and conformally flat tori	20475	N
+B08	fractional_general_relativity_findings_v	swarm_smy57rzgn_m4	report.md	Fractional gravitational-wave energy density under inverse-gamma fractional noise: exact cumulants, sharp almost-sure threshold and heavy-tail moment index	37206	N
+B08	fractional_general_relativity_findings_v	swarm_smy57rzgn_m5	report.md	Self-adjoint extensions and coupled spectra of the Wheeler–DeWitt operator on the two-sheeted scale-factor domain	40609	N
+B08	fractional_general_relativity_findings_v	swarm_smy57rzgn_m6	report.md	Smooth regular sources force a minimal sphere for every order $0<s<1$ of the fractional Lichnerowicz problem	28510	N
+B08	fractional_general_relativity_findings_v	swarm_smy57rzgn_m7	report.md	Extended-source magnification of the \(d\)-dimensional fractional point lens: exact transport identity, exact ball formula, and the sharp order threshold \(s=1\)	25673	N
+B08	fractional_general_relativity_findings_v	swarm_smy57rzgn_m8	report.md	The \(H\ge 1\) frontier of the fractional Gaussian-noise gravitational-wave model: sharp positivity obstruction, degenerate \(H=1\) endpoint, and discontinuous energy thresholds	33283	N
+B08	fractional_krein_space_findings	swarm_smy58rl4k_m1	report.md	Exact Pontryagin index of finite-cycle reflection forms for rational spectral fractional covariances	16056	N
+B08	fractional_krein_space_findings	swarm_smy58rl4k_m2	report.md	Krein-space self-adjoint extensions and a Krein collision for a fractional Sturm–Liouville point interaction	43067	N
+B08	fractional_krein_space_findings	swarm_smy58rl4k_m3	report.md	Krein–Langer index of the fractional power kernel $z^\alpha$	20353	N
+B08	fractional_krein_space_findings	swarm_smy58rl4k_m4	report.md	Krein-space spectrum of the fractional Laplacian with finite-rank indefinite weights, sharp two-mode thresholds, and exact finite-mode truncation indices for a sign-changing trigonometric weight	39380	N
+B08	fractional_krein_space_findings	swarm_smy58rl4k_m5	report.md	A four-site PT-symmetric fractional lattice operator: exact exceptional point, positive metric, and Krein-space index	22460	N
+B08	fractional_krein_space_findings	swarm_smy58rl4k_m6	report.md	Fractional finite differences in Krein space: exact Pontryagin index on the cycle and asymptotic index on the path	19415	N
+B08	fractional_krein_space_findings	swarm_smy58rl4k_m7	report.md	Fractional Källén–Lehmann ghosts on a mass window: exact Pontryagin index of truncated Hankel moment matrices and a sharp coupling threshold	22231	N
+B08	fractional_krein_space_findings	swarm_smy58rl4k_m8	report.md	Pontryagin index one of the Caputo work form: the boundary ghost of the fractional oscillator of order $1<\alpha<2$	27719	N
+B08	friction_findings_ii	swarm_smy54hzfw_m1	report.md	Discrete KYP storage and Herglotz realizations for positive-real friction kernels	27197	N
+B08	friction_findings_ii	swarm_smy54hzfw_m2	report.md	Nonlinear compositions and bidegree restoration for fractional kernels	32085	N
+B08	friction_findings_ii	swarm_smy54hzfw_m3	report.md	Power potentials in the fractional convex inclusion: no finite-time extinction and exact algebraic tails	33668	N
+B08	friction_findings_ii	swarm_smy54hzfw_m4	report.md	m4 report: Sharp $(b,T)$ permanent-arrest threshold for the signed Sonine pair	16815	N
+B08	friction_findings_ii	swarm_smy54hzfw_m5	report.md	Two complete hysteresis loops determine a fractional springpot with unknown parallel spring and arbitrary odd friction	20077	N
+B08	friction_findings_ii	swarm_smy54hzfw_m6	report.md	No finite-dimensional nonlinear state realization of the R4 fractional relaxation element	22619	N
+B08	friction_findings_ii	swarm_smy54hzfw_m7	report.md	The Caputo initial-value transient to the Weyl periodic state for the linear fractionally damped oscillator	27277	N
+B08	friction_findings_ii	swarm_smy54hzfw_m8	report.md	A power-singular positive Sonine kernel with nonnegative cosine transform and negative storage modulus	14416	N
+B08	fractional_krein_space_findings_iii	swarm_smy5elw3c_m2	report.md	Positivity-preservation threshold for the fractional discrete Laplacian on $\mathbb Z^d$ ($d\ge 2$)	23442	N
+B08	fractional_krein_space_findings_iii	swarm_smy5elw3c_m4	report.md	Inertia dichotomy for signed distributed-order fractional Fourier multipliers on the torus	42675	N
+B08	fractional_krein_space_findings_iii	swarm_smy5elw3c_m5	report.md	Positive-power Riesz kernels on spheres as Pontryagin forms: alternating finite-index windows, mass regularization, and ghost counting	22510	N
+B08	fractional_krein_space_findings_iii	swarm_smy5elw3c_m6	report.md	A two-dimensional finite-size Weyl law for bandlimited Toeplitz compressions	20086	N
+B08	fractional_krein_space_findings_iii	swarm_smy5elw3c_m7	report.md	Krein–Langer index of the 2×2 matrix-valued fractional Pick kernel	25985	N
+B09	fractional_open_qft_ii_findings	swarm_smy4pcj4c_m1	report.md	Algebraic tails and absence of an OS mass gap in the convex massive fractional $\Phi^4$ regime	29143	N
+B09	fractional_open_qft_ii_findings	swarm_smy4pcj4c_m2	report.md	Two-loop anisotropic mixing and all-order linear UV finiteness in fractional $\Phi^4_3$	29606	N
+B09	fractional_open_qft_ii_findings	swarm_smy4pcj4c_m3	report.md	Integral versus spectral fractional lattice Laplacian for the DGR model: exact symbol asymptotics, anisotropy weights, and discretization robustness	43239	N
+B09	fractional_open_qft_ii_findings	swarm_smy4pcj4c_m4	report.md	Ferromagnetic correlation inequalities for fractional $\Phi^4_3$: GHS, the sign of the connected four-point function, and non-$O(3)$ witnesses	27259	N
+B09	fractional_open_qft_ii_findings	swarm_smy4pcj4c_m5	report.md	Reflection positivity forbids homogeneous marginal cubic anisotropy in fractional scalar covariances for $0<s<1$, with a sharp order-$2$ exception	27706	N
+B09	fractional_open_qft_ii_findings	swarm_smy4pcj4c_m6	report.md	Ward-identity classification of local stress tensors in fractional theories: all-order scalar composites, the nonlocal canonical tensor, and fractional Maxwell	48691	N
+B09	fractional_open_qft_ii_findings	swarm_smy4pcj4c_m7	report.md	Haar $O(3)$-symmetrization, reflection-positivity loss, and sharp moment/orientational-universality obstructions for fractional $\Phi^4_3$ accumulation points	39420	N
+B09	fractional_open_qft_ii_findings	swarm_smy4pcj4c_m8	report.md	Weighted fractional Sobolev norms, simultaneous rotation-generator blow-up, and the angular regularity needed to force $O(3)$ invariance	30170	N
+B09	fractional_general_relativity_findings_iii	swarm_smy55p1ko_m1	report.md	Critical and supercritical fractional Lichnerowicz orders: the sharp threshold at $s=\tfrac32$, logarithmic fundamental solution, and nonexistence of positive decaying compact-source data	24067	N
+B09	fractional_general_relativity_findings_iii	swarm_smy55p1ko_m2	report.md	Exact solution and late-time asymptotics of the fractional gravitational-wave memory equation on a power-law FLRW background	38424	N
+B09	fractional_general_relativity_findings_iii	swarm_smy55p1ko_m3	report.md	The order barrier for the Caputo Jacobi equation above $\alpha=2$: extra-data nonuniqueness, arbitrary conjugate points, and the three-mode Mittag–Leffler solution space	22707	N
+B09	fractional_general_relativity_findings_iii	swarm_smy55p1ko_m4	report.md	Lorentzian spectral powers on the Einstein static cylinder: two-sided-spectrum obstruction, exact causal fractional kernel, and the compactness tail threshold	26386	N
+B09	fractional_general_relativity_findings_iii	swarm_smy55p1ko_m5	report.md	Higher-dimensional fractional thin-lens screens: point-source order barrier, exact scaling, and a universal \(s=2\) magnification endpoint	27002	N
+B09	fractional_general_relativity_findings_iii	swarm_smy55p1ko_m6	report.md	Operator-order and self-adjoint-extension classification for the Wheeler–DeWitt minisuperspace Hamiltonian on the half-line	37159	N
+B09	fractional_general_relativity_findings_iii	swarm_smy55p1ko_m7	report.md	Second and fourth moments of the fractional gravitational-wave energy density in the Gaussian fractional-noise model	39151	N
+B09	fractional_general_relativity_findings_iii	swarm_smy55p1ko_m8	report.md	Kerr–Newman–AdS at fixed rotation and charge: an exact tricritical arc, absence of order \(5/4\) Davies points, and the fractional critical coefficients	24229	N
+B09	fractional_quantum_mechanics_findings_iii	swarm_smy54xc8w_m1	report.md	Two-sided Marchaud–Weyl fractional derivatives on the whole time line: exact adjointness, unitarity, contraction, and probability thresholds	20627	N
+B09	fractional_quantum_mechanics_findings_iii	swarm_smy54xc8w_m2	report.md	Real-order matrix monotonicity and convexity on the positive-definite cone	24844	Y
+B09	fractional_quantum_mechanics_findings_iii	swarm_smy54xc8w_m3	report.md	Sharp Rényi-entropy concavity threshold on three-dimensional density matrices	27444	Y
+B09	fractional_quantum_mechanics_findings_iii	swarm_smy54xc8w_m4	report.md	Sharp complete-positivity threshold and nonzero-derivative positivity obstruction for the Caputo fractional Liouville equation	25939	N
+B09	fractional_quantum_mechanics_findings_iii	swarm_smy54xc8w_m5	report.md	Higher-dimensional sharp exterior decay of the free fractional Klein--Gordon cosine kernel	17793	N
+B09	fractional_quantum_mechanics_findings_iii	swarm_smy54xc8w_m6	report.md	Maximal regularity and sharp domain thresholds for the time-fractional probability source with unbounded self-adjoint generators	27800	N
+B09	fractional_quantum_mechanics_findings_iii	swarm_smy54xc8w_m7	report.md	Exact logarithmic resolvent asymptotics of the critical fractional Coulomb operator at $\alpha=1$	41063	N
+B09	fractional_quantum_mechanics_findings_iii	swarm_smy54xc8w_m8	report.md	A rigorous phase-space Fresnel path integral and a finite-complex-measure obstruction for the free space-fractional propagator	26028	N
+B09	kk_open_questions_findings	swarm_smy5auys4_m1	report.md	An explicit negative-energy Kaluza–Klein bubble initial datum that starts out contracting	14300	Y
+B09	kk_open_questions_findings	swarm_smy5auys4_m2	report.md	Obstruction to all-place identities for non-binary quadratic Kaluza--Klein dispersions: pole mismatch for local Igusa densities and the archimedean Epstein zeta	24342	N
+B09	kk_open_questions_findings	swarm_smy5auys4_m3	report.md	Planar twisted 5D null-KK vacua: complete classification, exact curvature, and Newton–Cartan torsion dictionary	24188	N
+B09	kk_open_questions_findings	swarm_smy5auys4_m4	report.md	Absolute RR-1-form normalization from 11D and D6/KK-monopole charge quantization	17022	N
+B09	kk_open_questions_findings	swarm_smy5auys4_m5	report.md	Rotating Kaluza–Klein black holes: exact thermodynamics, 4D EMD dictionary, and the finite-area extremal boundary	30653	N
+B09	kk_open_questions_findings	swarm_smy5auys4_m6	report.md	A charged dilatonic Kaluza–Klein black string with charge-independent Gregory–Laflamme threshold	30649	N
+B09	kk_open_questions_findings	swarm_smy5auys4_m7	report.md	Gauss–Bonnet second variation on product Kaluza–Klein vacua: failure of the maximally symmetric rescaling and exact KK-sector ratios	22518	N
+B09	kk_open_questions_findings	swarm_smy5auys4_m8	report.md	Massive KK-graviton spectral power from circular binaries and a sharp threshold theorem	32855	N
+B09	friction_findings_iii	swarm_smy56pqk6_m1	report.md	A Caputo-to-Weyl transient theorem for the nonlinear fractionally damped oscillator with small Lipschitz friction	19698	N
+B09	friction_findings_iii	swarm_smy56pqk6_m2	report.md	Moving-set fractional sweeping for nested intervals, boxes and shrinking balls: explicit projection solutions and uniqueness	22183	N
+B09	friction_findings_iii	swarm_smy56pqk6_m3	report.md	Full algebraic tail for the power potential in the fractional convex inclusion	12934	N
+B09	friction_findings_iii	swarm_smy56pqk6_m4	report.md	Two complete hysteresis loops identify a fractional Kelvin--Voigt interface with arbitrary (asymmetric) velocity friction	24055	N
+B09	friction_findings_iii	swarm_smy56pqk6_m5	report.md	Minimal and finite-dimensional lossless KYP/Herglotz realizations for positive-real friction kernels	33948	N
+B09	friction_findings_iii	swarm_smy56pqk6_m6	report.md	Global existence and uniqueness for the forced fractional oscillator with cubic friction	18029	N
+B09	friction_findings_iii	swarm_smy56pqk6_m7	report.md	Vector-valued finite-time arrest for nonnegative Sonine pairs	17698	N
+B09	friction_findings_iii	swarm_smy56pqk6_m8	report.md	Both members strictly positive in a Sonine pair with negative storage modulus	14919	N
+B10	fractional_qft_string_findings_v	swarm_smy53ro7n_m1	report.md	A conserved Hermitian KL-diagonal stress tensor for the OS-reconstructed spectral fractional generalized free field	23007	N
+B10	fractional_qft_string_findings_v	swarm_smy53ro7n_m2	report.md	Spectral fractional Maxwell on higher-genus Riemann surfaces: harmonic holonomies, flux sectors, and a genus-dependent Weyl--Polyakov law	31081	N
+B10	fractional_qft_string_findings_v	swarm_smy53ro7n_m3	report.md	Second shape variation of the zeta-regularized Steklov determinant on a planar annulus	23902	N
+B10	fractional_qft_string_findings_v	swarm_smy53ro7n_m4	report.md	Exact zeta values, determinants and Polyakov data for the conformal fractional Laplacian $P_s$ on round spheres	39671	N
+B10	fractional_qft_string_findings_v	swarm_smy53ro7n_m5	report.md	Vanishing of the three-loop MS field renormalization in fractional $\Phi^4_3$ at $s=3/4$	32018	N
+B10	fractional_qft_string_findings_v	swarm_smy53ro7n_m6	report.md	Periodic fractional memory kernels on the thermal circle: Bernstein-class classification, OS positivity, and sharp zero-mode and transfer-matrix obstructions	50907	N
+B10	fractional_qft_string_findings_v	swarm_smy53ro7n_m7	report.md	Exact zeta determinants, multiplicative anomaly and Weyl scaling of the GJMS operators $P_2$, $P_4$ and the fractional spectral Laplacian on $\mathbb{CP}^2$	30922	N
+B10	fractional_qft_string_findings_v	swarm_smy53ro7n_m8	report.md	Lorentz-covariant fractional Dirac field in 3+1 dimensions: sharp positive-energy window, matrix Källén–Lehmann density, and canonical-CAR obstruction	38016	N
+B10	relativistic_mechanics_findings_iv	swarm_smy5akore_m1	report.md	Constraint propagation for proper-time Caputo dissipation on the mass hyperboloid: an ambient obstruction and a global velocity-ball vector law	38670	N
+B10	relativistic_mechanics_findings_iv	swarm_smy5akore_m2	report.md	Necessary work passivity and the sharp active band of the fractional Maxwell kernel in linearised relativistic shear hydrodynamics	30045	Y
+B10	relativistic_mechanics_findings_iv	swarm_smy5akore_m3	report.md	No nonlinear pointwise Caputo prolongations for proper-time target maps of order $0<\alpha<2$	21528	N
+B10	relativistic_mechanics_findings_iv	swarm_smy5akore_m4	report.md	No finite stopping and exact algebraic tails for continuous vanishing proper-time Caputo restoring laws	26449	N
+B10	relativistic_mechanics_findings_iv	swarm_smy5akore_m5	report.md	Signed endpoint atoms in distributed-order proper-time relaxation: complete classification, conservation threshold, and exact asymptotics	43941	N
+B10	relativistic_mechanics_findings_iv	swarm_smy5akore_m6	report.md	A Fujita-type blow-up threshold for the causal time-fractional semilinear wave equation of order $1<\gamma<2$	28778	N
+B10	relativistic_mechanics_findings_iv	swarm_smy5akore_m7	report.md	Sharp positivity threshold in the positive initial-slope regime for proper-time Caputo relaxation of order $3/2$	19792	N
+B10	relativistic_mechanics_findings_iv	swarm_smy5akore_m8	report.md	Lorentz-covariant prescriptions and Källén–Lehmann spectral densities for the massive fractional propagator	34265	Y
+B10	fractional_pde_findings_vii	swarm_smy59stgp_m1	report.md	The Fujita critical exponent of the Bessel-tempered fractional heat equation is $1+\frac{2}{d}$	34451	Y
+B10	fractional_pde_findings_vii	swarm_smy59stgp_m2	report.md	Anisotropic quadratic Bessel-tempered kernels: exact tail and sharp radial exponential-moment threshold depending on eigenvalue multiplicity	30314	N
+B10	fractional_pde_findings_vii	swarm_smy59stgp_m3	report.md	Local oscillatory singularity of the space-fractional wave kernel at the source	23769	N
+B10	fractional_pde_findings_vii	swarm_smy59stgp_m4	report.md	Uniform two-sided bounds for the symmetric $s$-stable heat kernel with explicit constants, in every dimension	22905	N
+B10	fractional_pde_findings_vii	swarm_smy59stgp_m5	report.md	The origin value of the space–time fractional diffusion–wave fundamental solution, and failure of positivity for \(\alpha>2s\)	28698	N
+B10	fractional_pde_findings_vii	swarm_smy59stgp_m6	report.md	Two-scale crossover of the Mittag–Leffler mode as $\alpha\uparrow1$	24215	N
+B10	fractional_pde_findings_vii	swarm_smy59stgp_m7	report.md	The fractional obstacle problem on balls for every integer power obstacle $A(R^2-|x|^2)_+^p$: exact solution, free-boundary polynomial, and sharp threshold	24953	N
+B10	fractional_pde_findings_vii	swarm_smy59stgp_m8	report.md	Sharp fractional Hardy inequalities on bounded intervals for every order $s\in(0,1)$	23204	N
+B10	fractional_quantum_mechanics_findings_ii	swarm_smy530777_m1	report.md	The order limit $\alpha\to0^+$ of the confined fractional oscillator: sharp clustering at $\kappa$ and first-order asymptotics	26794	N
+B10	fractional_quantum_mechanics_findings_ii	swarm_smy530777_m2	report.md	Finite-cycle local-current no-go and the exact aliasing threshold for spectral fractional Schrödinger dynamics	20079	N
+B10	fractional_quantum_mechanics_findings_ii	swarm_smy530777_m3	report.md	Imaginary-time positivity thresholds for spectral fractional Laplacians on finite cycles	15120	N
+B10	fractional_quantum_mechanics_findings_ii	swarm_smy530777_m4	report.md	Borderline Sobolev failure at $\alpha=d$: an explicit logarithmic counterexample and cutoff delta-well renormalization	17705	N
+B10	fractional_quantum_mechanics_findings_ii	swarm_smy530777_m5	report.md	Zero-energy resonance and threshold resolvent behavior of the critical fractional Coulomb operator at $\alpha=1$	41544	N
+B10	fractional_quantum_mechanics_findings_ii	swarm_smy530777_m6	report.md	Sharp exterior decay of the free fractional Klein--Gordon cosine kernel in the subluminal regime	31068	N
+B10	fractional_quantum_mechanics_findings_ii	swarm_smy530777_m7	report.md	Sharp Rényi-entropy concavity threshold on two-dimensional density matrices	20069	Y
+B10	fractional_quantum_mechanics_findings_ii	swarm_smy530777_m8	report.md	Global strict modulus bound for the Mittag-Leffler mode $E_\alpha(-iy)$	25264	N
+B10	fractional_qseries_modular_findings_iii	swarm_smy4yp98g_m2	report.md	Reciprocity of twisted Epstein zeta functions, simple trivial zeros, and rational-twist Dirichlet series	30685	N
+B10	fractional_qseries_modular_findings_iii	swarm_smy4yp98g_m3	report.md	Sharp $q\to1^-$ asymptotics, non-$O(1-q)$ fractional rates, and complex-parameter limits for fractional $q$-calculus	38583	N
+B10	fractional_qseries_modular_findings_iii	swarm_smy4yp98g_m5	report.md	Arithmetic, zeros, and varying-$\alpha$ asymptotics of the fractional partition polynomials $p_\alpha(n)$	27576	N
+B10	fractional_qseries_modular_findings_iii	swarm_smy4yp98g_m7	report.md	Fractional Landen–Hecke correspondences II: reciprocity, level reduction, exact branch norms, explicit coefficients and CM values	53819	N
+B11	fractional_qft_string_findings_iv	swarm_smy52f1ow_m1	report.md	Exact zeta functions, determinants and Weyl anomaly for the GJMS Paneitz operator $P_4$ versus the spectral square $(-\Delta_{S^6})^2$ on the round six-sphere	30063	N
+B11	fractional_qft_string_findings_iv	swarm_smy52f1ow_m2	report.md	Full local conformal anomaly and Polyakov formula for the conformal fractional Laplacian $P_{1/2}$ on $S^2$	27583	N
+B11	fractional_qft_string_findings_iv	swarm_smy52f1ow_m3	report.md	Two-loop MS beta function of the fractional $\Phi^4_3$ model at $s=3/4$	28035	N
+B11	fractional_qft_string_findings_iv	swarm_smy52f1ow_m4	report.md	Fractional Maxwell on the round two-sphere: magnetic-flux sectors, curved-space completions, and exact determinants	41829	N
+B11	fractional_qft_string_findings_iv	swarm_smy52f1ow_m5	report.md	Exact fractional Steklov determinants on a flat Möbius band and a round annulus	33799	N
+B11	fractional_qft_string_findings_iv	swarm_smy52f1ow_m6	report.md	N6 (new run) — Entire-kinetic zeta on the p-adic Tate-curve worldsheet: a log-periodic obstruction and the exact fractional determinant	34418	N
+B11	fractional_qft_string_findings_iv	swarm_smy52f1ow_m7	report.md	Curved-space zeta anomaly of fractional Dirac operators on round spheres	28349	N
+B11	fractional_qft_string_findings_iv	swarm_smy52f1ow_m8	report.md	Timelike branches, no-go for real branches, and finite-mode stress positivity of the spectral fractional scalar	39746	N
+B11	fractional_qft_string_findings_iii	swarm_smy50crzj_m1	report.md	Zeta determinants, Weyl anomaly and positivity/unitarity obstructions for the GJMS Paneitz operator $P_4$ versus the spectral operator $(-\Delta)^2$ on the round four-sphere	24309	N
+B11	fractional_qft_string_findings_iii	swarm_smy50crzj_m2	report.md	Exact zeta determinant, constant-Weyl anomaly, and spectral-fractional mismatch of the conformal fractional Laplacian $P_{1/2}$ on $S^2$	32374	N
+B11	fractional_qft_string_findings_iii	swarm_smy50crzj_m3	report.md	Fractional $\Phi^4_3$ at one loop: exact fish integrals, marginal beta function, and sharp UV classification	27081	N
+B11	fractional_qft_string_findings_iii	swarm_smy50crzj_m4	report.md	Fractional Maxwell on a flat two-torus: exact BRST partition, Weyl/modular anomalies, and a local stress-tensor no-go	35196	N
+B11	fractional_qft_string_findings_iii	swarm_smy50crzj_m5	report.md	Massive fractional Steklov/Dirichlet–to–Neumann operator on a flat annulus: exact determinant, anomaly, and reflection positivity	30824	N
+B11	fractional_qft_string_findings_iii	swarm_smy50crzj_m6	report.md	N6 — One-loop obstruction between the spectral fractional scalar and an entire-kinetic (p-adic/nonlocal-string) scalar on the flat two-torus	32594	N
+B11	fractional_qft_string_findings_iii	swarm_smy50crzj_m7	report.md	Fractional Dirac operator on the flat torus and plane: exact determinants, nonlocal stress tensor, no-go for locality, and trace anomaly	35987	N
+B11	fractional_qft_string_findings_iii	swarm_smy50crzj_m8	report.md	Nonlocal stress tensor of the spectral fractional scalar: null-energy threshold, explicit counterexample, and flat-torus modular Ward identity	28311	N
+B11	relativistic_mechanics_findings_iii	swarm_smy59d7ve_m1	report.md	Exact super-exponential tail and moment class of the inverse-clock relativistic telegraph process	20839	N
+B11	relativistic_mechanics_findings_iii	swarm_smy59d7ve_m2	report.md	Sharp finite-propagation criterion for passive memory kernels in the linearised relativistic sound sector	28891	N
+B11	relativistic_mechanics_findings_iii	swarm_smy59d7ve_m3	report.md	Fixed-base fractional Noether theorem for proper-time Caputo actions of order $1<\alpha<2$	27586	N
+B11	relativistic_mechanics_findings_iii	swarm_smy59d7ve_m4	report.md	Compatibility obstruction and linearised tail for the Riemann–Liouville relativistic oscillator of order $1<\alpha<2$	19207	N
+B11	relativistic_mechanics_findings_iii	swarm_smy59d7ve_m5	report.md	Orders \(1<\alpha<2\) and general periodic forcing for the driven linearised relativistic fractional oscillator	29902	N
+B11	relativistic_mechanics_findings_iii	swarm_smy59d7ve_m6	report.md	Massive fractional propagators in all spacetime dimensions: exact Bessel kernels, full-cone support, and failure of positivity for every fractional order	22249	N
+B11	relativistic_mechanics_findings_iii	swarm_smy59d7ve_m7	report.md	Distributed-order proper-time relaxation beyond positive interior measures: endpoint atoms, an exact signed-kernel criterion, and a sharp counterexample	41486	N
+B11	relativistic_mechanics_findings_iii	swarm_smy59d7ve_m8	report.md	Threshold (Coulomb) forces in proper-time Caputo relaxation of order $0<\alpha<2$: finite stopping, order-dependent impact reaction, and the positive-initial-slope obstruction	28183	N
+B11	fractional_general_relativity_findings_ii	swarm_smy54b9w9_m1	report.md	The fractional $\Lambda>0$ minisuperspace Euler problem: two-sided Sturm–Liouville spectrum, exact trace identity, and uniqueness of the de Sitter saddle	34266	N
+B11	fractional_general_relativity_findings_ii	swarm_smy54b9w9_m2	report.md	Exact Bunch–Davies solution and the horizon-crossing factor for the fractional de Sitter tensor mode	27267	N
+B11	fractional_general_relativity_findings_ii	swarm_smy54b9w9_m3	report.md	Path-independent fractional order on a multidimensional thermodynamic manifold: a no-go theorem, a canonical fiberwise construction, and the Reissner–Nordström–AdS critical point	26862	N
+B11	fractional_general_relativity_findings_ii	swarm_smy54b9w9_m4	report.md	Sharp rotation and shear thresholds in the fractional Raychaudhuri equation	17673	N
+B11	fractional_general_relativity_findings_ii	swarm_smy54b9w9_m5	report.md	Lorentz-covariant causal positive-definite noise kernels in four dimensions: a sharp no-go and exact Riesz-distribution classification	31478	N
+B11	fractional_general_relativity_findings_ii	swarm_smy54b9w9_m6	report.md	Higher-order fractional Lichnerowicz initial data for $1<s<\tfrac32$: unique decaying solutions, divergent ADM flux, and the $s=\tfrac54$ geometric transition	33438	N
+B11	fractional_general_relativity_findings_ii	swarm_smy54b9w9_m7	report.md	Direct maximum-principle and heat-semigroup positivity witnesses for spectral fractional Laplacians on spheres for every real order α>1	14958	N
+B11	fractional_general_relativity_findings_ii	swarm_smy54b9w9_m8	report.md	Finite-offset demagnification of the fractional point lens for every low fractional order \(0<s\le 1\)	10256	N
+B11	fractional_pde_findings_iii	swarm_smy52eqrp_m2	report.md	Exact evaluation of the open constant \(I_{2,1/2}\) for the Caputo boundary-gradient problem	10608	N
+B11	fractional_pde_findings_iii	swarm_smy52eqrp_m3	report.md	The fractional quartic obstacle on balls in $\mathbb R^n$: exact solution, sharp threshold and uniqueness	16695	N
+B11	fractional_pde_findings_iii	swarm_smy52eqrp_m4	report.md	Higher-dimensional Bessel-tempered heat kernels at $s=\frac12$: exact Bessel form, monotone likelihood ratio and unique crossing; and the general-order first diffusive correction	25706	N
+B11	fractional_pde_findings_iii	swarm_smy52eqrp_m5	report.md	Exact small-time asymptotics of the antipodal fractional heat kernel on $\mathbb S^1$ for $1<s<2$: negative leading coefficient and strict negativity	19150	N
+B11	fractional_pde_findings_iii	swarm_smy52eqrp_m6	report.md	Non-attainment of the critical logarithmic Hardy constant on the half-line	25823	N
+B11	fractional_pde_findings_iii	swarm_smy52eqrp_m7	report.md	Sharpened positivity/zero threshold for $E_{\alpha,2}(-x)$: positivity on $(1,79/50]$ and a certified negative value at $\alpha=1.59911521$	22059	N
+B11	fractional_pde_findings_iii	swarm_smy52eqrp_m8	report.md	Exact fractional heat trace on a flat two-torus for general order $s\in(0,1)$	24163	N
+B12	fractional_qft_string_findings_vi	swarm_smy550znf_m1	report.md	Exact zeta determinants of the conformal fractional Laplacian $P_s$ on round spheres $S^d$, with a $Q$-curvature normalization obstruction on $S^4$	25809	N
+B12	fractional_qft_string_findings_vi	swarm_smy550znf_m2	report.md	Single-temperature reflection-positive memory kernels: exact Stieltjes classification, zero-mode threshold, and sharp spectral obstructions	41077	N
+B12	fractional_qft_string_findings_vi	swarm_smy550znf_m3	report.md	Null-energy positivity and pair-sector rigidity for the KL-diagonal fractional stress tensor in $d\ge 2$ dimensions	38109	N
+B12	fractional_qft_string_findings_vi	swarm_smy550znf_m4	report.md	Radial reflection-positive Gaussian fields: a sharp $d\ge 2$ obstruction, an explicit cusp counterexample, and the sharp $d=1$ construction	38113	N
+B12	fractional_qft_string_findings_vi	swarm_smy550znf_m5	report.md	All-orders vanishing of the MS field renormalization in fractional $\Phi^4$ for $0<s<1$	19084	N
+B12	fractional_qft_string_findings_vi	swarm_smy550znf_m6	report.md	Second shape variation of the Steklov determinant on a planar annulus under simultaneous deformations of both boundary components	31202	N
+B12	fractional_qft_string_findings_vi	swarm_smy550znf_m7	report.md	Exact fractional zeta functions, determinants and heat-trace data for the magnetic monopole Laplacian and twisted Dirac operator on $S^2$	37749	N
+B12	fractional_qft_string_findings_vi	swarm_smy550znf_m8	report.md	Supercritical spectrum, eta invariant and absolute zeta determinant of the conformal fractional Laplacian $P_s$ on round spheres	32034	N
+B12	fractional_qseries_modular_findings_ii	swarm_smy4wuytj_m1	report.md	Fractional quantum modularity and cocycles for $Z_{\chi,h/k}(s)$	30641	N
+B12	fractional_qseries_modular_findings_ii	swarm_smy4wuytj_m2	report.md	Higher-dimensional fractional torus kernels, twisted Epstein zeta values, and the arithmetic of rational-twist Dirichlet series	45407	N
+B12	fractional_qseries_modular_findings_ii	swarm_smy4wuytj_m3	report.md	The $q\to1^-$ limit of fractional $q$-operators and of $q$-Mittag-Leffler solutions	34781	N
+B12	fractional_qseries_modular_findings_ii	swarm_smy4wuytj_m5	report.md	Individual asymptotics and a full asymptotic expansion for the fractional partition numbers $p_\alpha(n)$, $0<\alpha<1$	21617	N
+B12	fractional_qseries_modular_findings_ii	swarm_smy4wuytj_m6	report.md	Borel structure, non-summability, resummation and sharp remainder bounds for fractional Weyl–Lambert expansions	40445	N
+B12	fractional_qseries_modular_findings_ii	swarm_smy4wuytj_m7	report.md	Fractional Landen–Hecke correspondences: general rational levels, complex time, and the complex fractional AGM	42287	N
+B12	fractional_qseries_modular_findings_ii	swarm_smy4wuytj_m8	report.md	Fractional GJMS determinants on round spheres for general order: Gamma-ratio zeta, exact values, determinant formula and heat coefficients	32661	N
+B12	fractional_quantum_mechanics_findings_v	swarm_smy57rz97_m1	report.md	Homogeneous solutions of the critical fractional Coulomb equation: complete spherical-harmonic classification in the strip $1-d<\nu<1$	35738	N
+B12	fractional_quantum_mechanics_findings_v	swarm_smy57rz97_m2	report.md	Real-time phase-space Fresnel path integral for the fractional Schrödinger equation with a quadratic confining potential	24711	N
+B12	fractional_quantum_mechanics_findings_v	swarm_smy57rz97_m3	report.md	Small-order Weyl law for the one-dimensional quartic fractional oscillator	24215	N
+B12	fractional_quantum_mechanics_findings_v	swarm_smy57rz97_m4	report.md	Fractional graph Laplacians have full-support pair flux: exact kernels and sharp stencil thresholds	28782	N
+B12	fractional_quantum_mechanics_findings_v	swarm_smy57rz97_m5	report.md	Sharp Rényi-entropy concavity threshold on five-dimensional density matrices, with failure in every dimension $n\ge 5$	33047	Y
+B12	fractional_quantum_mechanics_findings_v	swarm_smy57rz97_m6	report.md	Unbounded Löwner–Fréchet complete-positivity theorem and the sharp boundary-zero case	29765	Y
+B12	fractional_quantum_mechanics_findings_v	swarm_smy57rz97_m7	report.md	Nonzero initial-derivative obstruction for Caputo–Lindblad dynamics with pure dephasing and Hamiltonian detuning	14716	N
+B12	fractional_quantum_mechanics_findings_v	swarm_smy57rz97_m8	report.md	Sharp exterior decay of the free fractional Klein--Gordon sine propagator at order $\alpha=1$ in dimensions $d\ge2$	23423	N
+B12	fractional_differential_geometry_findings_iii	swarm_smy52qsdd_m1	report.md	Exact constrained second variation and Rayleigh--Plateau instability of Euclidean fractional CMC cylinders	26711	N
+B12	fractional_differential_geometry_findings_iii	swarm_smy52qsdd_m2	report.md	Sharp higher-dimensional threshold for the intrinsic Gagliardo energy on $[0,1]^m$	32432	N
+B12	fractional_differential_geometry_findings_iii	swarm_smy52qsdd_m3	report.md	Third-order nonabelian Caputo Picard defect and cocycle/gauge obstructions	28762	N
+B12	fractional_differential_geometry_findings_iii	swarm_smy52qsdd_m4	report.md	Exact lower-order symbol of the normalized geodesic-distance Slobodeckij operator minus the spectral fractional Laplacian	20445	N
+B12	fractional_differential_geometry_findings_iii	swarm_smy52qsdd_m5	report.md	Exact integer-order spectral fractional resistance on the round two-sphere	22089	N
+B12	fractional_differential_geometry_findings_iii	swarm_smy52qsdd_m6	report.md	All-order positivity of distance-two entries of the spectral fractional Laplacian on cycles	19016	N
+B12	fractional_differential_geometry_findings_iii	swarm_smy52qsdd_m7	report.md	Spectral fractional Hodge theory on an interval with absolute boundary conditions	22870	N
+B12	fractional_differential_geometry_findings_iii	swarm_smy52qsdd_m8	report.md	Fractional hypersurface shortening at the round sphere: exact extinction, spherical-harmonic linearization, and a full sign theorem on $S^2$	25382	N
+B12	fractional_qseries_modular_findings_iv	swarm_smy57ytle_m1	report.md	Rigidity and exact backward-orbit values for the fractional-calculus ${}_1\phi_1$ kernel	16176	N
+B12	fractional_qseries_modular_findings_iv	swarm_smy57ytle_m2	report.md	P-adic interpolation, exact denominators, and Frobenius congruences for fractional partition polynomials	17757	N
+B12	fractional_qseries_modular_findings_iv	swarm_smy57ytle_m3	report.md	Vector-valued quasimodular and almost holomorphic completions of even fractional theta moments	12223	N
+B12	fractional_qseries_modular_findings_iv	swarm_smy57ytle_m4	report.md	No product-eta evaluation of the partial-theta fractional $q$-transform: exact cusp asymptotics and a logarithmic obstruction	21070	N
+B12	fractional_qseries_modular_findings_iv	swarm_smy57ytle_m5	report.md	Exact lateral Borel sums, median resummation and Stokes jump for the Lambert divisor series	16258	N
+B12	fractional_qseries_modular_findings_iv	swarm_smy57ytle_m6	report.md	Fractional $q$-Sturm–Liouville Dirichlet problem: determinant, zero-free disk, and meromorphic continuation	21347	N
+B12	fractional_qseries_modular_findings_iv	swarm_smy57ytle_m7	report.md	Integrality of the odd-level Landen branch polynomials $P_N(X,k)$ for every odd $N$	18886	N
+B12	fractional_qseries_modular_findings_iv	swarm_smy57ytle_m8	report.md	Proof of the Barnes-grouped-product multiplicative anomaly identity for fractional GJMS determinants on round spheres	30077	N

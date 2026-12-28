@@ -1,0 +1,763 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hhline}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{xcolor}
+\usepackage{array}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\thetaR}{\theta}
+\newcommand{\OS}{\mathrm{OS}}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Imag}{\operatorname{Im}}
+
+\title{\bfseries Reflection positivity, K\"all\'en--Lehmann spectral density,\\ and a sharp threshold for the massive spectral fractional Laplacian}
+\author{Swarm report \texttt{smy45encj}, member m1}
+\date{26 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the Euclidean Gaussian field on $\R^d$ with covariance
+\[
+  C_{s,\mu}=\big((-\Delta)^s+\mu^{2s}\big)^{-1},\qquad s>0,\ \mu>0,
+\]
+where $(-\Delta)^s$ is the spectral fractional Laplacian.  The main results are:
+(i) a sharp Osterwalder--Schrader threshold: $C_{s,\mu}$ is reflection positive in every coordinate if and only if $0<s\le 1$;
+(ii) for $0<s\le1$ an exact Stieltjes/K\"all\'en--Lehmann representation with explicit positive spectral density
+\[
+  \rho_{s,\mu}(\lambda)=\frac{\sin(\pi s)}{\pi}\,
+  \frac{\lambda^s}{\mu^{4s}+2\mu^{2s}\lambda^s\cos(\pi s)+\lambda^{2s}},
+  \qquad 0<s<1,
+\]
+and an explicit Osterwalder--Schrader reconstruction as a generalized free Wightman field with continuous mass spectrum $(0,\infty)$ and no mass gap for $s<1$ (while $s=1$ is the local free scalar of mass $\mu$);
+(iii) for every $s>1$ an elementary two-slice continuum violation of reflection positivity, together with simple complex poles $z_\pm=\mu^2e^{\pm i\pi/s}$ and negative K\"all\'en--Lehmann density for $1<s<2$;
+(iv) an exact finite-dimensional counterexample on an $8$-site time cycle at $s=2,\mu=1$ where a single-site test vector has reflected expectation $-2/85<0$, and an exact finite-cycle proof of reflection positivity for $0<s\le1$ by an explicit Hausdorff moment representation.
+We also give the exact finite-temperature two-point function, compare the model with the standard fractional Gaussian field $((-\Delta)+\mu^2)^{-s}$, and audit the primary literature.
+\end{abstract}
+
+\tableofcontents
+
+\section{Scope, model, and relation to the repository}
+\label{sec:scope}
+
+Everything below concerns a precisely defined Euclidean Gaussian measure and its reflection positivity.  It is not fractional statistics, anyons, fractional spacetime dimension, nor a replacement for local quantum field theory or string theory.
+
+\paragraph{Model.}
+Let $d\ge1$ and $s,\mu>0$.  On $\R^d$ let $-\Delta\ge0$ be the nonnegative Laplacian and define the Fourier multiplier
+\begin{equation}\label{eq:symbol}
+  \widehat C_{s,\mu}(p)=\frac{1}{(|p|^2)^s+\mu^{2s}},\qquad p\in\R^d .
+\end{equation}
+Equivalently $C_{s,\mu}=((-\Delta)^s+\mu^{2s})^{-1}$ in the spectral functional calculus.  In formal path-integral notation the Euclidean action is $S_{s,\mu}[\phi]=\frac12\int_{\R^d}\phi\,((-\Delta)^s+\mu^{2s})\phi$; the measure $\mathrm d\mu_{s,\mu}$ is its rigorous Gaussian (free) measure.  In position space $C_{s,\mu}$ is a positive-definite tempered distribution, hence the characteristic functional
+\[
+  \chi_{s,\mu}(f)=\exp\!\Big(-\frac12\langle f,C_{s,\mu}*f\rangle\Big),
+  \qquad f\in\mathcal S(\R^d),
+\]
+defines (by Bochner--Minlos) a centred Gaussian probability measure $\mathrm d\mu_{s,\mu}$ on $\mathcal S'(\R^d)$ with covariance $C_{s,\mu}$.  The symbol \eqref{eq:symbol} is positive for every $s>0$: the Euclidean path integral is a positive measure for all $s>0$.  The issue addressed here is the additional Osterwalder--Schrader (OS) positivity under time reflection.
+
+The parameter $\mu$ has mass dimension $1$; indeed $(-\Delta)^s$ has dimension $\mathrm{mass}^{2s}$, and $\mu^{2s}$ has the same dimension.  At $s=1$ one recovers the ordinary local massive scalar of mass $\mu$.  For finite lattices and circles below all lattice spacings are set to $1$ and $\mu=1$ in explicit numerical examples; the continuum formulas retain $\mu$.
+
+On a spatial torus or a finite lattice, $-\Delta$ is replaced by the corresponding spectral (functional-calculus) fractional Laplacian; on a thermal circle $S^1_\beta$ of circumference $\beta$, the momenta in the continued time direction are the Matsubara frequencies $\omega_n=2\pi n/\beta$.  We always use the \emph{spectral} fractional Laplacian $L^s$ (not a one-sided Gr\"unwald--Letnikov difference and not the restricted fractional Laplacian with exterior Dirichlet data).
+
+\paragraph{Reflection positivity.}
+For the reflection $\theta(t,\mathbf x)=(-t,\mathbf x)$ in one Euclidean coordinate, a Gaussian covariance $C$ is reflection positive if for every real (or complex, with the natural conjugate) test function $f$ supported in the closed half-space $t\ge0$,
+\begin{equation}\label{eq:RPdef}
+  Q_C(f):=\int_{\R^d\times\R^d}\overline{f(x)}\,f(y)\,
+  C(\theta x-y)\dd x\dd y\ \ge 0 .
+\end{equation}
+For a Gaussian measure, \eqref{eq:RPdef} is equivalent to OS positivity of the full hierarchy of Wick polynomials, because all higher Schwinger functions are Wick products of the covariance.  We write $Q_{s,\mu}:=Q_{C_{s,\mu}}$.
+
+\paragraph{Relation to the existing repository.}
+The repository's fractional-quantum-mechanics findings document in \texttt{results/} studies finite-cycle spectral fractional Schr\"odinger dynamics (its Theorem~2.1) and a fractional Klein--Gordon wave equation with fractional spatial operator and second time derivative.  The p-adic/adelic material is unrelated.  The present report uses the same finite-cycle spectral fractional operator as a covariance inverse, but asks a different question: Euclidean reflection positivity, the OS transfer/spectral reconstruction, the exact K\"all\'en--Lehmann density and the sharp threshold in the order.  The repository's fractional differential-geometry report also proves positivity of the scalar fractional heat semigroup for $0<s\le1$ (and failure for $s\ge2$) and positivity of finite-graph fractional conductances for $0<s\le1$; those are different positivity notions (heat-semigroup/Markov positivity and graph conductance, not OS reflection positivity of the massive Euclidean covariance).  No existing repository result on the OS/K\"all\'en--Lehmann questions of this report was found (a search for reflection positivity, Osterwalder--Schrader, K\"all\'en--Lehmann in \texttt{results/} returns only unrelated uses in conformal/anomaly and relativistic-mechanics notes).  No existing file or PDF was modified.
+
+\paragraph{What is new, and what is not.}
+Positive reflection positivity for the lattice version of $((-\Delta)^s+\mu^{2s})^{-1}$ with $0<s<1$ (even with a local $\phi^4$ interaction) is already contained in the fractional $\Phi^4_3$ construction of Gubinelli--Hofmanov\'a \cite{GH2021} (Section~7, Theorem~7.1 and Corollary~7.2), whose proof uses an auxiliary fractional-power covariance $(a-\Delta)^{-s}$.  The same Stieltjes mechanism underlies Calcagni's discussion of fractional operators \cite{Calcagni2021}.  We therefore do not claim priority for the positive lattice existence statement.  The contributions of this report relative to the surveyed literature and the repository are: the explicit elementary Hausdorff-moment proof and exact finite-cycle formula (Section~\ref{sec:lattice}); the exact continuum Stieltjes/K\"all\'en--Lehmann density and OS reconstruction with its mass-gap/scaling consequences (Sections~\ref{sec:stieltjes}--\ref{sec:OS}); the sharp no-go for every $s>1$ with an explicit two-slice continuum witness and an exact finite $8$-site counterexample (Section~\ref{sec:nogo}); the exact thermal two-point function (Section~\ref{sec:thermal}); and the comparison with the standard fractional Gaussian field (Section~\ref{sec:FGF}).  The rational $s=2$ continuum obstruction is a special case of the rational-propagator theorem of Arici et al.\ \cite{Arici2018}; our finite $8$-site single-site witness is new as an exact finite-dimensional statement.
+
+\section{Main results}
+\label{sec:main}
+
+\begin{theorem}[Stieltjes representation and order threshold]\label{thm:stieltjes}
+Let $\mu>0$ and let $h_s(z)=1/(z^s+\mu^{2s})$ with the principal branch on $\C\setminus(-\infty,0]$.
+\begin{enumerate}[label=(\alph*)]
+\item If $0<s<1$, then
+\begin{equation}\label{eq:rho}
+  h_s(z)=\int_0^\infty\frac{\rho_{s,\mu}(\lambda)}{z+\lambda}\dd\lambda,
+  \qquad
+  \rho_{s,\mu}(\lambda)=\frac{\sin(\pi s)}{\pi}\,
+  \frac{\lambda^s}{\mu^{4s}+2\mu^{2s}\lambda^s\cos(\pi s)+\lambda^{2s}}>0
+  \quad(\lambda>0).
+\end{equation}
+\item If $s=1$, then $h_1(z)=1/(z+\mu^2)=\int_0^\infty (z+\lambda)^{-1}\dd\delta_{\mu^2}(\lambda)$.
+\item If $s>1$, then $h_s$ is not a Stieltjes function.  It has the simple complex-conjugate poles
+\begin{equation}\label{eq:poles}
+  z_\pm=\mu^2 e^{\pm i\pi/s}\in\C\setminus(-\infty,0].
+\end{equation}
+For $1<s<2$ the discontinuity density obtained from the cut is
+$\tilde\rho_{s,\mu}(\lambda)=-(1/\pi)\Im h_s(-\lambda+i0)=\rho_{s,\mu}(\lambda)$ from \eqref{eq:rho}, and it is strictly negative for all $\lambda>0$.
+\end{enumerate}
+\end{theorem}
+
+Recall that a Stieltjes function is a function analytic on $\C\setminus(-\infty,0]$, nonnegative on $(0,\infty)$, with $\Im h(z)\le0$ for $\Im z>0$; equivalently $h(z)=a+\int_0^\infty (z+\lambda)^{-1}\dd\nu(\lambda)$ with $a\ge0$ and a positive measure $\nu$.  The representation \eqref{eq:rho} is the standard Stieltjes inversion formula.
+
+\begin{theorem}[Reflection positivity and OS reconstruction for $0<s\le1$]\label{thm:rp}
+Let $d\ge1$, $\mu>0$, and $0<s\le1$.  The Gaussian measure with covariance $C_{s,\mu}$ is reflection positive in every coordinate hyperplane.  It satisfies clustering, and OS reconstruction produces a Poincar\'e-covariant Wightman generalized free scalar field $\phi$ in $d$ spacetime dimensions with two-point function
+\begin{equation}\label{eq:W}
+  \mathcal W_{s,\mu}(x)=\int_0^\infty \dd\rho_{s,\mu}(\lambda)\,
+  \int_{\R^{d-1}}\frac{\dd^{d-1}p}{(2\pi)^{d-1}}\,
+  \frac{e^{-i(E_{\mathbf p,\lambda}x^0-\mathbf p\cdot\mathbf x)}}{2E_{\mathbf p,\lambda}},
+  \qquad E_{\mathbf p,\lambda}=\sqrt{|\mathbf p|^2+\lambda},
+\end{equation}
+where $\dd\rho_{1,\mu}(\lambda)=\dd\delta_{\mu^2}(\lambda)$ and, for $0<s<1$, $\rho_{s,\mu}$ is \eqref{eq:rho}.  All $n$-point Schwinger functions are Wick products of $C_{s,\mu}$.
+\begin{enumerate}[label=(\alph*)]
+\item For $s=1$, $\phi$ is the ordinary local free massive scalar of mass $\mu$, with isolated one-particle mass $\mu$ and exponential clustering of the Euclidean two-point function.
+\item For $0<s<1$, the spectral measure has support $(0,\infty)$ with $\rho_{s,\mu}(\lambda)>0$ everywhere; the spectrum has no gap (infimum $0$), even though the symbol contains $\mu^{2s}$.
+\item For $0<s\le1$ and $0<2s<d$, the short-distance two-point function has the Riesz scaling
+\begin{equation}\label{eq:short}
+  C_{s,\mu}(x)\sim
+  \frac{\Gamma((d-2s)/2)}{4^s\pi^{d/2}\Gamma(s)}\,|x|^{2s-d}
+  \qquad (x\to0,\ x\ne0),
+\end{equation}
+so the UV scaling dimension of the field is $(d-2s)/2$.  For $0<s<1$ and $x\ne0$, the large-distance tail is
+\begin{equation}\label{eq:long}
+  C_{s,\mu}(x)\sim
+  \frac{2^{2s}\Gamma((d+2s)/2)}
+       {\pi^{d/2}\,|\Gamma(-s)|\,\mu^{4s}}\,|x|^{-d-2s}
+  \qquad (|x|\to\infty),
+\end{equation}
+up to contact terms at coincidence.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Sharp no-go for $s>1$]\label{thm:nogo}
+Let $\mu>0$ and $s>1$.  The Gaussian covariance $C_{s,\mu}$ is not reflection positive.  More explicitly:
+\begin{enumerate}[label=(\alph*)]
+\item In $d=1$, with $C_s(t)=\frac1{2\pi}\int_\R e^{i\omega t}/(|\omega|^{2s}+\mu^{2s})\dd\omega$, the $2\times2$ Hankel determinant satisfies
+\begin{equation}\label{eq:Dneg}
+  D_s(\tau):=C_s(0)C_s(2\tau)-C_s(\tau)^2<0
+\end{equation}
+for every sufficiently small $\tau>0$.  Hence the test vector on the two time slices $0,\tau$ with weights $(C_s(\tau),-C_s(0))$ has negative OS form $C_s(0)D_s(\tau)<0$.  The same holds in every $d\ge1$ after localizing a spatial wave packet in momentum space.
+\item On the $8$-site time cycle with $s=2$, $\mu=1$, zero spatial momentum, one has exactly
+\[
+  C_0=\frac{33}{85},\quad C_1=\frac{4}{17},\quad C_2=\frac{7}{85},\quad
+  C_4=-\frac{2}{85},
+\]
+so the single-site test vector at time $j=2$ (with $\theta(2)=6$) gives
+$\langle \phi_2\,\theta\phi_2\rangle=C_4=-2/85<0$.
+\item On the $4$-site cycle at $s=2$, $\mu=1$ the $3\times3$ OS matrix on $\{0,1,2\}$ is
+\[
+  A=\frac1{85}\begin{pmatrix}31&20&14\\20&14&20\\14&20&31\end{pmatrix},
+  \qquad \det A=-\frac{2}{425},
+\]
+and the vector $v=(1,-2,1)$ gives $v^TAv=-14/85<0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exact finite-cycle positivity for $0<s\le1$]\label{thm:cycle}
+Let $N\ge2$, let $T_N$ be the finite cycle with Laplacian eigenvalues $\lambda_\ell=2-2\cos(2\pi\ell/N)$ ($\ell=0,\dots,N-1$), and fix a spatial momentum squared $\kappa^2\ge0$.  Define
+\begin{equation}\label{eq:chatN}
+  \widehat C_\ell=\frac{1}{(\kappa^2+\lambda_\ell)^s+\mu^{2s}},
+  \qquad
+  C_n=\frac1N\sum_{\ell=0}^{N-1}\widehat C_\ell\,e^{2\pi i\ell n/N}.
+\end{equation}
+For $0<s\le1$ there exists a finite positive measure $\eta_{\kappa}$ on $(0,1]$ such that, for $0\le n\le N$,
+\begin{equation}\label{eq:CNmoment}
+  C_n=\int_0^1\frac{x^n+x^{N-n}}{1-x^N}\dd\eta_{\kappa}(x).
+\end{equation}
+Consequently, for $\theta(j)=-j\bmod N$ and $H_+=\{0,1,\dots,\lfloor N/2\rfloor\}$, the OS matrix
+\begin{equation}\label{eq:AN}
+  A_{ij}=C_{(i+j)\bmod N},\qquad i,j\in H_+,
+\end{equation}
+is positive semidefinite.  At $s=1$ the measure $\eta_\kappa$ is a single atom and $A$ has rank at most $2$; for $0<s<1$ and finite $H_+$, $A$ is positive definite.  The same statement holds for a finite spatial torus after summing over spatial momentum modes.
+\end{theorem}
+
+\begin{theorem}[Thermal circle]\label{thm:thermal}
+Let $\beta>0$, $d\ge1$, and let $(-\Delta)$ be the Laplacian on $S^1_\beta\times\R^{d-1}$ (or on a spatial torus), with Matsubara momenta $\omega_n=2\pi n/\beta$ and spatial momentum $\mathbf k$.  For $0<s\le1$ the covariance with symbol
+\[
+  \widehat C^\beta_{s,\mu}(\omega_n,\mathbf k)
+  =\frac{1}{(\omega_n^2+|\mathbf k|^2)^s+\mu^{2s}}
+\]
+is reflection positive in the Euclidean time coordinate.  Its OS reconstruction yields the KMS state of the generalized free field at inverse temperature $\beta$, with exact thermal two-point function for $|t|\le\beta$:
+\begin{equation}\label{eq:thermal}
+  C^\beta_{s,\mu}(t,\mathbf k)
+  =\frac1\beta\sum_{n\in\Z}\frac{e^{i\omega_n t}}
+      {(\omega_n^2+|\mathbf k|^2)^s+\mu^{2s}}
+  =\int_0^\infty\dd\rho_{s,\mu}(\lambda)\,
+      \frac{\cosh\!\big(E_{\mathbf k,\lambda}(\beta/2-|t|)\big)}
+           {2E_{\mathbf k,\lambda}\sinh(\beta E_{\mathbf k,\lambda}/2)},
+\end{equation}
+where $E_{\mathbf k,\lambda}=\sqrt{|\mathbf k|^2+\lambda}$.
+\end{theorem}
+
+\begin{proposition}[Standard fractional Gaussian field versus the inverse-sum field]\label{prop:FGF}
+Let $\mu>0$.
+\begin{enumerate}[label=(\alph*)]
+\item The fractional Gaussian field (FGF) covariance with symbol
+$C^{F}_{s,\mu}(p)=(|p|^2+\mu^2)^{-s}$ is reflection positive for every coordinate if and only if $0<s\le1$.  For $0<s<1$ it has the Stieltjes representation
+\[
+  (z+\mu^2)^{-s}
+  =\frac{\sin(\pi s)}{\pi}\int_{\mu^2}^\infty
+      \frac{(\lambda-\mu^2)^{-s}}{z+\lambda}\dd\lambda .
+\]
+Its spectral support is $[\mu^2,\infty)$, its mass gap is $\mu$, and its Euclidean two-point function decays exponentially with rate $\mu$.
+\item The inverse-sum covariance $C_{s,\mu}(p)=(|p|^{2s}+\mu^{2s})^{-1}$ of this paper has, for $0<s<1$, the density \eqref{eq:rho} with support $(0,\infty)$ and no mass gap, even though both families share the same UV scaling exponent $(d-2s)/2$.  At $s=1$ both reduce to the local massive scalar with mass $\mu$.
+\end{enumerate}
+\end{proposition}
+
+\section{Stieltjes representation: proof of Theorem~\ref{thm:stieltjes}}
+\label{sec:stieltjes}
+
+Let $z=re^{i\phi}$ with $0<\phi<\pi$ and $0<s\le1$.  With the principal branch $z^s=r^s e^{is\phi}$ we have $0<s\phi\le\pi$; for $s<1$ this lies strictly in $(0,\pi)$, and at $s=1$ it lies in $(0,\pi)$.  Therefore $\Im z^s=r^s\sin(s\phi)>0$.  Hence
+\[
+  h_s(z)=\frac{1}{\mu^{2s}+z^s},\qquad
+  \Imag h_s(z)
+  =-\frac{\Imag(z^s)}{|\mu^{2s}+z^s|^2}<0
+  \qquad(\Imag z>0,\ 0<s\le1).
+\]
+On the positive real axis $h_s(x)>0$.  Furthermore $h_s$ is analytic on $\C\setminus(-\infty,0]$ and $h_s(z)\to0$ as $|z|\to\infty$ along every non-tangential direction.  By the standard Stieltjes/Pick characterization (Stieltjes inversion; see e.g.\ Widder \cite{Widder1941}), $h_s$ is a Stieltjes function.  Since $h_s(z)\to0$ at infinity and $zh_s(z)\to0$ at $z\to0$ (for $0<s<1$), there is no constant term and no atom at $\lambda=0$, so \eqref{eq:rho} is purely continuous.  The density is obtained from the jump across the cut:
+for $\lambda>0$,
+\[
+  h_s(-\lambda+i0)=\frac{1}{\mu^{2s}+\lambda^s e^{i\pi s}},
+  \qquad
+  \rho_{s,\mu}(\lambda)
+  =-\frac1\pi\Imag h_s(-\lambda+i0)
+  =\frac{\sin(\pi s)}{\pi}\frac{\lambda^s}
+  {|\mu^{2s}+\lambda^s e^{i\pi s}|^2}.
+\]
+Expanding the denominator gives \eqref{eq:rho}.  Positivity is immediate because $\sin(\pi s)>0$ and the denominator is positive for $0<s<1$.  The asymptotics
+\begin{equation}\label{eq:rhoasym}
+  \rho_{s,\mu}(\lambda)\sim \frac{\sin(\pi s)}{\pi\mu^{4s}}\lambda^s
+  \quad(\lambda\downarrow0),\qquad
+  \rho_{s,\mu}(\lambda)\sim \frac{\sin(\pi s)}{\pi}\lambda^{-s}
+  \quad(\lambda\to\infty)
+\end{equation}
+will be used below.
+
+At $s=1$, $1/(z+\mu^2)=\int_0^\infty(z+\lambda)^{-1}\dd\delta_{\mu^2}(\lambda)$.
+
+For $s>1$, let $z_\pm=\mu^2e^{\pm i\pi/s}$.  Since $\pi/s\in(0,\pi)$ for $s>1$, these are in the slit plane and $z_\pm^s=\mu^{2s}e^{\pm i\pi}=-\mu^{2s}$, while the derivative $s z_\pm^{s-1}\ne0$.  Thus $h_s$ has simple poles off $(-\infty,0]$, so it cannot be analytic on $\C\setminus(-\infty,0]$ and hence is not Stieltjes.  For $1<s<2$ the boundary-value formula above gives $\rho_{s,\mu}(\lambda)<0$ because $\sin(\pi s)<0$ and the denominator is positive.  This proves Theorem~\ref{thm:stieltjes}.  Numerical checks of the identity \eqref{eq:rho} and of the Pick property are summarized in Section~\ref{sec:numerics}.
+
+\section{Reflection positivity and OS reconstruction for $0<s\le1$}
+\label{sec:OS}
+
+\subsection{The local massive covariance is reflection positive}
+
+For $\lambda>0$ let
+\[
+  C_\lambda(x)=\int_{\R^d}\frac{\dd^dp}{(2\pi)^d}\frac{e^{ip\cdot x}}{|p|^2+\lambda}
+  =\int_{\R^{d-1}}\frac{\dd^{d-1}k}{(2\pi)^{d-1}}\,
+    e^{i\mathbf k\cdot\mathbf x'}\frac{e^{-E_{\mathbf k,\lambda}|t|}}
+    {2E_{\mathbf k,\lambda}},
+  \qquad E_{\mathbf k,\lambda}=\sqrt{|\mathbf k|^2+\lambda},
+\]
+where $x=(t,\mathbf x')$.  For a real test function $f$ supported in $t\ge0$ and $\theta(t,\mathbf x')=(-t,\mathbf x')$,
+\begin{align}
+  Q_{C_\lambda}(f)
+  &=\int \dd t\dd s\dd\mathbf x'\dd\mathbf y'\,
+    f(t,\mathbf x')f(s,\mathbf y')\,
+    C_\lambda(-t-s,\mathbf x'-\mathbf y')\notag\\
+  &=\int_{\R^{d-1}}\frac{\dd^{d-1}k}{(2\pi)^{d-1}}\,
+    \frac{1}{2E_{\mathbf k,\lambda}}
+    \left|\int_0^\infty\dd t\,\widehat f_{\mathbf k}(t)e^{-E_{\mathbf k,\lambda}t}\right|^2
+    \ge0, \label{eq:Qlocal}
+\end{align}
+where $\widehat f_{\mathbf k}(t)=\int\dd^{d-1}x' f(t,\mathbf x')e^{-i\mathbf k\cdot\mathbf x'}$.  This is the standard Fourier proof of reflection positivity for the free massive Euclidean field.  Equation \eqref{eq:Qlocal} is also the transfer-matrix representation in the momentum variable $\mathbf k$.
+
+\subsection{Positive mixtures and proof for $0<s\le1$}
+
+By Theorem~\ref{thm:stieltjes}, for $0<s\le1$,
+\[
+  C_{s,\mu}(x)=\int_0^\infty \dd\nu_{s,\mu}(\lambda)\,C_\lambda(x),
+  \qquad
+  \dd\nu_{s,\mu}(\lambda)=\rho_{s,\mu}(\lambda)\dd\lambda
+  \quad(0<s<1),\qquad
+  \dd\nu_{1,\mu}=\dd\delta_{\mu^2}.
+\]
+For real $f$ supported in the half-space, Tonelli's theorem applied to the nonnegative integrand \eqref{eq:Qlocal} gives
+\[
+  Q_{s,\mu}(f)=\int_0^\infty Q_{C_\lambda}(f)\dd\nu_{s,\mu}(\lambda)\ge0.
+\]
+(The integral is finite for compactly supported smooth $f$; near $\lambda=0$ the growth of $Q_{C_\lambda}(f)$ is integrable against $\rho_{s,\mu}\sim\lambda^s$ for $s>0$.)  This proves reflection positivity in the time coordinate.  Since $C_{s,\mu}$ is a function of $|p|^2$ and hence rotation invariant, the same argument applies to any Euclidean coordinate.  Notice that this proof does not assert that the reconstructed transfer matrix is the exponential of a local lattice Hamiltonian; it only produces the positivity required by OS reconstruction.  For $s=1$ the mixture is the single local mass $\mu$ and one recovers the usual transfer matrix.
+
+\subsection{OS reconstruction, spectrum and correlators}
+
+The covariance $C_{s,\mu}$ is bounded in momentum space, $\widehat C_{s,\mu}(p)\le\mu^{-2s}$ for $0<s\le1$, so the associated Gaussian measure on $\mathcal S'(\R^d)$ is tempered and Euclidean invariant.  Reflection positivity was proved above.  The two-point Euclidean function satisfies $C_{s,\mu}(x)\to0$ as $|x|\to\infty$ (for $s=1$ exponentially; for $0<s<1$ by the KL representation \eqref{eq:rho} and the Bessel bound for $C_\lambda$), which gives clustering and uniqueness of the vacuum in the OS reconstruction.  The OS hypotheses (temperedness, Euclidean invariance, reflection positivity, symmetry and clustering) are therefore met; OS reconstruction \cite{OS1973,OS1975} gives a Poincar\'e-covariant Wightman field with positive-energy spectrum.
+
+The K\"all\'en--Lehmann two-point function is \eqref{eq:W}: in momentum space it has the positive spectral weight $\rho_{s,\mu}$ on the mass hyperboloids $\lambda\ge0$.  The one-particle Hilbert space is the direct integral over $\lambda\in(0,\infty)$ of the free mass-shell spaces with measure $\dd\nu_{s,\mu}(\lambda)$; for a real test function $f$ the norm squared of the smeared one-particle vector is proportional to
+\[
+ \int_0^\infty\dd\nu_{s,\mu}(\lambda)\int_{\R^{d-1}}\frac{\dd^{d-1}p}{(2\pi)^{d-1}}
+ \frac{|\widehat f(E_{\mathbf p,\lambda},\mathbf p)|^2}{2E_{\mathbf p,\lambda}}\ge0,
+\]
+so the Fock-space inner product is positive because $\rho_{s,\mu}\ge0$; microcausality follows because for spacelike $x-y$ each free Pauli--Jordan distribution $\Delta(x-y;\lambda)$ vanishes, hence
+$[\phi(x),\phi(y)]=i\int_0^\infty\Delta(x-y;\lambda)\dd\nu_{s,\mu}(\lambda)=0$ (in the distributional sense).  Thus the reconstructed field is Wightman-local (spacelike commuting).  It is a generalized free field: for $0<s<1$ its one-particle spectral measure is continuous and has no isolated mass shell; it is not a finite sum of free fields at finitely many masses, and no finite-order local Klein--Gordon-type equation $P(\Box)\phi=0$ can produce a two-point function whose spectral support is the whole half-line $(0,\infty)$.  The phrase ``nonlocal'' here refers to the fractional kinetic operator and the absence of a local finite-order wave equation; spacelike commutativity is not lost.  In particular, the Euclidean nonlocality of $(-\Delta)^s$ does not imply a violation of Wightman microcausality in this free Gaussian construction; what fails for $s>1$ is positivity, not spacelike commutativity (the latter is a property of the reconstructed field only when OS positivity holds).
+
+For $s=1$ the spectral measure is the single atom $\delta_{\mu^2}$ and \eqref{eq:W} is the standard local free massive scalar.  For $0<s<1$, $\rho_{s,\mu}(\lambda)>0$ on $(0,\infty)$; the infimum of the mass spectrum is $0$, so there is no mass gap despite the presence of the parameter $\mu$.  This is a sharp distinction from the standard FGF $(|p|^2+\mu^2)^{-s}$ (Proposition~\ref{prop:FGF}), whose spectral support starts at $\lambda=\mu^2$.
+
+\paragraph{Position-space asymptotics.}
+For $0<2s<d$, the high-momentum leading term $\widehat C_{s,\mu}(p)\sim|p|^{-2s}$ gives the Riesz kernel \eqref{eq:short}; the constant follows from the standard Fourier transform
+\[
+  \int_{\R^d}\frac{\dd^dp}{(2\pi)^d}e^{ip\cdot x}|p|^{-2s}
+  =\frac{\Gamma((d-2s)/2)}{4^s\pi^{d/2}\Gamma(s)}|x|^{2s-d}.
+\]
+For $|x|\to\infty$ and $x\ne0$, the small-momentum nonanalytic term of $\widehat C_{s,\mu}$ is $-\mu^{-4s}|p|^{2s}+O(|p|^{4s})$, whose Fourier transform gives \eqref{eq:long}, using
+\[
+  \int_{\R^d}\frac{\dd^dp}{(2\pi)^d}e^{ip\cdot x}|p|^{2s}
+  =\frac{2^{2s}\Gamma((d+2s)/2)}{\pi^{d/2}\Gamma(-s)}|x|^{-d-2s},
+  \qquad \Gamma(-s)<0\ \ (0<s<1).
+\]
+Contact terms at $x=0$ and higher powers are not displayed.  Equation \eqref{eq:short} identifies the UV scaling dimension $\Delta_\phi=(d-2s)/2$ when $2s<d$; at $s=1$ this is the canonical $(d-2)/2$.  Thus the model realizes a continuous interpolation of UV dimensions while retaining OS positivity for $0<s\le1$.
+
+\section{No-go for $s>1$: proofs}
+\label{sec:nogo}
+
+We give two independent proofs of Theorem~\ref{thm:nogo}: an elementary position/time-space witness that produces an explicit negative OS quadratic form, and the analytic/pole obstruction.
+
+\subsection{The two-slice determinant for $s>1$}
+
+Work first in $d=1$ and set
+\[
+  C_{s,\mu}(t)=\frac{1}{2\pi}\int_{\R}\frac{e^{i\omega t}}{|\omega|^{2s}+\mu^{2s}}\dd\omega
+  =\frac1\pi\int_0^\infty\frac{\cos(\omega t)}{\omega^{2s}+\mu^{2s}}\dd\omega,
+\]
+with $\mu=1$ in the numerical examples.  For $t>0$, define $\delta_s(t)=C_{s,\mu}(0)-C_{s,\mu}(t)$.  We compute its leading small-$t$ behavior in three regimes.
+
+\emph{Case $1<s<3/2$.}  Substitute $u=\omega t$:
+\[
+  \delta_s(t)=\frac{t^{2s-1}}{\pi}\int_0^\infty
+  \frac{1-\cos u}{u^{2s}+\mu^{2s}t^{2s}}\dd u.
+\]
+As $t\downarrow0$, the integrand converges pointwise to $(1-\cos u)u^{-2s}$, which is integrable at $0$ for $s<3/2$ and at $\infty$ for $s>1/2$.  Using
+\[
+  \int_0^\infty\frac{1-\cos u}{u^{1+\alpha}}\dd u
+  =\frac{\pi}{2\Gamma(1+\alpha)\sin(\pi\alpha/2)}
+  \qquad(0<\alpha<2)
+\]
+with $1+\alpha=2s$ (so $\alpha=2s-1$ and $\sin(\pi(2s-1)/2)=-\cos(\pi s)$), we get
+\begin{equation}\label{eq:delta1}
+  \delta_s(t)=a_s\,t^{2s-1}+o(t^{2s-1}),\qquad
+  a_s=\frac{1}{2\Gamma(2s)(-\cos\pi s)}>0.
+\end{equation}
+Set $p=2s-1\in(1,2)$ and $\tau>0$.  Then
+\[
+  D_s(\tau)
+  =C(0)C(2\tau)-C(\tau)^2
+  =C(0)\big(2\delta_s(\tau)-\delta_s(2\tau)\big)-\delta_s(\tau)^2
+  =C(0)a_s(2-2^p)\tau^p+o(\tau^p)<0,
+\]
+since $2^p>2$ for $p>1$.
+
+\emph{Case $s=3/2$.}  Substituting $u=\omega t$ gives
+\[
+  \delta_{3/2}(t)=\frac{t^2}{\pi}\int_0^\infty
+  \frac{1-\cos u}{u^3+\mu^3t^3}\dd u.
+\]
+Near $u=0$, $(1-\cos u)\sim u^2/2$, and $\int_t^1 u^{-1}\dd u=\log(1/t)$; the remaining region gives $O(1)$.  Hence
+\begin{equation}\label{eq:delta32}
+  \delta_{3/2}(t)=\frac{t^2}{2\pi}\log(1/t)+O(t^2).
+\end{equation}
+Then
+\[
+  D_{3/2}(\tau)
+  =C(0)\Big(2\delta(\tau)-\delta(2\tau)\Big)+O(\tau^4\log^2\tau)
+  =C(0)\frac{\tau^2}{2\pi}\big(-2\log(1/\tau)+4\log2\big)+O(\tau^2)<0
+\]
+for small $\tau$.
+
+\emph{Case $s>3/2$.}  Now $\omega^2/(\omega^{2s}+\mu^{2s})$ is integrable on $(0,\infty)$, so $C_{s,\mu}\in C^2$ at $0$ and
+\[
+  C_{s,\mu}''(0)
+  =-\frac1\pi\int_0^\infty\frac{\omega^2}{\omega^{2s}+\mu^{2s}}\dd\omega<0.
+\]
+Writing $C_{s,\mu}''(0)=-2b$ with $b>0$, we have $\delta_s(t)=b t^2+o(t^2)$ and
+\[
+  D_s(\tau)=C(0)\big(2b\tau^2-4b\tau^2\big)+o(\tau^2)=-2C(0)b\tau^2+o(\tau^2)<0.
+\]
+This proves \eqref{eq:Dneg} for all $s>1$.
+
+The OS form for a test vector on the two time slices $0,\tau$ is the quadratic form of the $2\times2$ matrix
+\[
+  K=\begin{pmatrix} C(0)&C(\tau)\\ C(\tau)&C(2\tau)\end{pmatrix}.
+\]
+The vector $v=(C(\tau),-C(0))$ gives
+\[
+  v^TKv=C(\tau)^2C(0)-2C(\tau)^2C(0)+C(0)^2C(2\tau)
+  =C(0)\big(C(0)C(2\tau)-C(\tau)^2\big)<0.
+\]
+Smooth test functions supported in $t\ge0$ approximating the two $\delta$-slices reproduce this negative value by continuity (for $s>1$, $C_s(t)$ is continuous at $t=0$).  This proves failure of reflection positivity in $d=1$.
+
+For $d\ge1$, fix a spatial momentum $\mathbf k$ and set
+\[
+  C_{\mathbf k}(t)=\frac1{2\pi}\int_\R
+  \frac{e^{i\omega t}}{(\omega^2+|\mathbf k|^2)^s+\mu^{2s}}\dd\omega.
+\]
+At large $|\omega|$ the denominator has the same leading term $|\omega|^{2s}$, so the three asymptotic computations above apply verbatim with the same leading coefficients; in particular $D_{\mathbf k}(\tau)<0$ for small $\tau$ for every fixed $\mathbf k$ (with $\tau$ depending on $\mathbf k$).  Choosing a smooth spatial test function $h$ with Fourier transform supported in a sufficiently small neighborhood of $\mathbf k$ then gives a compactly supported half-space test function with negative OS form, because the OS quadratic form is the positive integral over $\mathbf k$ of the two-slice form weighted by $|\widehat h(\mathbf k)|^2$ and the negative value at one $\mathbf k$ persists on an open neighborhood.  This proves (a).
+
+\subsection{Poles and K\"all\'en--Lehmann positivity}
+
+For $s>1$, Theorem~\ref{thm:stieltjes}(c) gives the complex poles \eqref{eq:poles}.  A Stieltjes function is holomorphic on $\C\setminus(-\infty,0]$ with a cut only on the negative real axis; complex poles in the slit plane are an immediate analytic obstruction to a positive K\"all\'en--Lehmann representation.  For $1<s<2$ the discontinuity density $\rho_{s,\mu}$ is explicitly negative for every $\lambda>0$, so the candidate spectral measure is not positive.  This is the continuum explanation of the negative determinant \eqref{eq:Dneg}.  At $s=2$ the symbol is $1/(|p|^4+\mu^4)$, a rational propagator with complex poles at $p^2=\pm i\mu^2$; this is a special case of the theorem of Arici et al.\ \cite{Arici2018} that rational scalar propagators with complex poles fail reflection positivity.  Our contribution here is the elementary two-slice witness for all real $s>1$ and the exact finite lattice example below.
+
+\subsection{Exact finite-cycle counterexample at $s=2$}
+
+Let $N=8$, $\kappa=0$, $\mu=1$, $s=2$.  The cycle Laplacian eigenvalues are
+\[
+  \lambda_\ell=2-2\cos(\pi\ell/4)\in\{0,2-\sqrt2,2,2+\sqrt2,4,2+\sqrt2,2,2-\sqrt2\}.
+\]
+Thus $\widehat C_\ell=1/(\lambda_\ell^2+1)$ and
+\[
+  C_n=\frac18\sum_{\ell=0}^{7}\widehat C_\ell e^{i\pi\ell n/4}.
+\]
+Using $\cos(\pi n/2)$ and $\cos(\pi n/4)$ (or direct symbolic simplification; see \texttt{verify.py}), one obtains
+\[
+  (C_0,C_1,C_2,C_3,C_4,C_5,C_6,C_7)
+  =\left(\frac{33}{85},\frac4{17},\frac7{85},0,-\frac2{85},0,\frac7{85},\frac4{17}\right).
+\]
+For the reflection $\theta(j)=-j\bmod 8$, the site $j=2$ is not fixed ($\theta(2)=6$), and the OS form of the single-site test vector $f=\delta_{j=2}$ is
+\[
+  \langle \phi_2\,\theta\phi_2\rangle
+  =C_{2-6}=C_{-4}=C_4=-\frac{2}{85}<0.
+\]
+This is an exact rational counterexample with support strictly in the interior half-space $\{1,2,3\}$; it avoids any convention issue about fixed points of the reflection.
+
+For completeness, the smaller $N=4$ example at $s=2,\mu=1$ has
+\[
+  C=\Big(\frac{31}{85},\frac4{17},\frac{14}{85},\frac4{17}\Big)
+\]
+and OS matrix on $\{0,1,2\}$ equal to the matrix displayed in Theorem~\ref{thm:nogo}(c); its determinant is $-2/425$ and $v=(1,-2,1)$ gives $v^TAv=-14/85$.  Here the fixed sites are $0$ and $2$.
+
+\section{Exact finite-cycle positivity for $0<s\le1$}
+\label{sec:lattice}
+
+This section gives an independent elementary proof of Theorem~\ref{thm:cycle}.  It also makes explicit the transfer/rank structure at $s=1$ versus the full-rank continuous-mixture structure at $s<1$.
+
+\subsection{Hausdorff moment representation}
+
+Fix a spatial momentum square $\kappa^2\ge0$ and let $\theta\in[-\pi,\pi]$ be the time Fourier angle.  Put
+\[
+  g(\theta)=\frac{1}{(\kappa^2+2-2\cos\theta)^s+\mu^{2s}},
+  \qquad c_n=\frac1{2\pi}\int_{-\pi}^{\pi}g(\theta)e^{in\theta}\dd\theta
+  \quad(n\in\Z),
+\]
+so $c_{-n}=c_n$.  For $0<s<1$, use Theorem~\ref{thm:stieltjes}:
+\[
+  g(\theta)=\int_0^\infty\frac{\rho_{s,\mu}(\lambda)}
+  {\kappa^2+\lambda+2-2\cos\theta}\dd\lambda.
+\]
+For $A\ge2$ one has the elementary Fourier expansion
+\[
+  \frac{1}{A-2\cos\theta}
+  =\frac{1}{\sqrt{A^2-4}}\left(1+2\sum_{n\ge1}r_A^n\cos n\theta\right)
+  =\frac{1}{\sqrt{A^2-4}}\sum_{n\in\Z}r_A^{|n|}e^{in\theta},
+\]
+where
+\[
+  r_A=\frac{A-\sqrt{A^2-4}}2\in(0,1]\quad(A\ge2).
+\]
+Applying this with $A=\kappa^2+\lambda+2$ and integrating in $\lambda$ gives
+\begin{equation}\label{eq:cnmoment}
+  c_n=\int_0^1 x^{|n|}\dd\eta_{\kappa}(x),
+  \qquad
+  \dd\eta_{\kappa}(x)
+  :=\sum_{\lambda:r_{\kappa^2+\lambda+2}=x}
+  \frac{\rho_{s,\mu}(\lambda)}{\sqrt{(\kappa^2+\lambda+2)^2-4}}\dd\lambda
+\end{equation}
+(the pushforward of the positive density under the strictly decreasing map $\lambda\mapsto r_{\kappa^2+\lambda+2}$).  For $s=1$, $\rho=\delta_{\mu^2}$ and $\eta_\kappa$ is the single atom at $x_0=r_{\kappa^2+\mu^2+2}$ with weight $1/\sqrt{(\kappa^2+\mu^2+2)^2-4}$.  In both cases $\eta_\kappa$ is a finite positive measure on $(0,1)$; for $\mu>0$ there is no atom at $x=1$ (for $s<1$, $\lambda=0$ has zero $\rho$-mass; for $s=1$, the atom sits at $\lambda=\mu^2>0$).  This proves \eqref{eq:cnmoment} for the infinite time line.
+
+Now let $N\ge2$ and let $C_n$ be the finite-cycle covariance \eqref{eq:chatN}.  By the discrete Poisson summation formula (or direct Fourier transform on the cyclic group),
+\[
+  C_n=\sum_{m\in\Z}c_{n+mN},\qquad 0\le n\le N.
+\]
+Inserting \eqref{eq:cnmoment} and summing the geometric series in $m$ yields
+\[
+  \sum_{m\in\Z}x^{|n+mN|}
+  =\frac{x^n+x^{N-n}}{1-x^N}\qquad(0<x<1,\ 0\le n\le N),
+\]
+which is \eqref{eq:CNmoment}.
+
+\subsection{Positivity of the OS matrix}
+
+Let $\theta(j)=-j\bmod N$ and $H_+=\{0,1,\dots,\lfloor N/2\rfloor\}$.  For $i,j\in H_+$ we have $i+j\le N$, and
+\[
+  A_{ij}=C_{(i+j)\bmod N}
+  =\int_0^1\frac{x^{i+j}+x^{N-i-j}}{1-x^N}\dd\eta_\kappa(x).
+\]
+Since $0\le i,j\le N/2$, we can write
+\[
+  x^{i+j}=x^ix^j,\qquad
+  x^{N-i-j}=x^{N/2-i}x^{N/2-j}
+\]
+(with $x^{N/2}$ understood as a positive real power if $N$ is odd).  Therefore for any real vector $v=(v_i)_{i\in H_+}$,
+\[
+  \sum_{i,j\in H_+}v_iv_jA_{ij}
+  =\int_0^1\frac{1}{1-x^N}\left[
+    \left(\sum_{i\in H_+}v_i x^i\right)^2
+    +\left(\sum_{i\in H_+}v_i x^{N/2-i}\right)^2
+  \right]\dd\eta_\kappa(x)\ge0.
+\]
+This proves positive semidefiniteness.  If $0<s<1$, the support of $\eta_\kappa$ contains an interval (because $\rho_{s,\mu}(\lambda)>0$ on $(0,\infty)$), so a polynomial $\sum v_ix^i$ or $\sum v_i x^{N/2-i}$ vanishing on the support must be zero; hence $A$ is positive definite for finite $H_+$.  If $s=1$, $\eta_\kappa$ is a single atom and the kernel is a sum of two rank-one kernels; hence $\operatorname{rank}A\le2$.
+
+For a finite spatial torus, the covariance is block-diagonal in spatial Fourier modes; the OS form is the direct sum of the matrices above weighted by positive multiplicities, hence is positive semidefinite.  The finite-volume free partition function is the exact finite product
+\[
+  Z_{\rm free}=(2\pi)^{|V|/2}(\det C)^{1/2}
+  =(2\pi)^{|V|/2}\prod_{\mathbf k,\ell}
+  \big((\lambda_{\mathbf k}+\lambda_\ell)^s+\mu^{2s}\big)^{-1/2}
+\]
+(for the Gaussian normalization $\int e^{-\frac12\phi^TC^{-1}\phi}\dd\phi$).
+
+\subsection{The $s=2$, $N=8$ exact calculation}
+
+For completeness we record how the exact counterexample in Theorem~\ref{thm:nogo}(b) is obtained.  At $s=2,\mu=1,\kappa=0$ one has
+$\widehat C_\ell=1/(\lambda_\ell^2+1)$ with the eigenvalues listed in Section~\ref{sec:nogo}.  Using the cosine expansion rather than complex exponentials,
+\[
+  C_n=\frac18\left[
+    \widehat C_0+\widehat C_4(-1)^n
+    +2\sum_{\ell=1}^{3}\widehat C_\ell\cos(\pi\ell n/4)
+  \right],
+\]
+and the trigonometric values $\cos(\pi/4)=\sqrt2/2$, $\cos(\pi/2)=0$, $\cos(3\pi/4)=-\sqrt2/2$ simplify the radicals.  In particular
+\[
+  C_4=\frac18\left[1+\frac1{17}+\frac25
+  -2\left(\frac7{17}+\frac{4\sqrt2}{17}\right)
+  -2\left(\frac7{17}-\frac{4\sqrt2}{17}\right)\right]
+  =\frac18\left(\frac75-\frac{27}{17}\right)=-\frac2{85}.
+\]
+All entries given in Theorem~\ref{thm:nogo} follow similarly and were checked symbolically with SymPy.
+
+\section{Thermal circle and KMS reconstruction}
+\label{sec:thermal}
+
+On $S^1_\beta\times\R^{d-1}$ (or a spatial torus) the spectral fractional Laplacian has eigenvalues $(\omega_n^2+|\mathbf k|^2)^s$ with $\omega_n=2\pi n/\beta$.  This is the translation-invariant Fourier-multiplier fractional operator on the circle, not an anchored Caputo or Riemann--Liouville time derivative of the kind analyzed in the repository's fractional-GR thermal-circle note.  For $0<s\le1$, Theorem~\ref{thm:stieltjes} gives the Stieltjes decomposition of the symbol.  For each local mass $\sqrt\lambda$, the finite-temperature Euclidean covariance
+\[
+  C^\beta_\lambda(t,\mathbf k)
+  =\frac1\beta\sum_{n\in\Z}\frac{e^{i\omega_n t}}{\omega_n^2+|\mathbf k|^2+\lambda}
+  =\frac{\cosh\!\big(E_{\mathbf k,\lambda}(\beta/2-|t|)\big)}
+         {2E_{\mathbf k,\lambda}\sinh(\beta E_{\mathbf k,\lambda}/2)},
+  \qquad |t|\le\beta,
+\]
+is reflection positive in the circle time coordinate (its reflected kernel on $[0,\beta/2]$ is a sum of two positive rank-one kernels; equivalently, it is the standard Gibbs covariance of a free scalar).  Integrating over $\lambda$ with the positive measure $\dd\nu_{s,\mu}$ proves reflection positivity for all $0<s\le1$ and gives the first equality in \eqref{eq:thermal} by swapping the Matsubara sum and the Stieltjes integral.  The OS reconstruction on the cylinder produces the KMS state of the generalized free field at inverse temperature $\beta$, and \eqref{eq:thermal} is its two-point function.  For $s>1$ the complex poles \eqref{eq:poles} again obstruct Stieltjes positivity; the finite $N=8,s=2$ counterexample is already a thermal circle of circumference $8$.
+
+At $0<s<1$ the thermal correlator has the same UV divergence structure as the zero-temperature one (the Matsubara sum converges at $t\ne0$ but requires the distributional interpretation at $t=0$ when $s\le1/2$); we verified \eqref{eq:thermal} numerically at $s=3/4$ (Section~\ref{sec:numerics}).
+
+\section{Comparison with the standard fractional Gaussian field}
+\label{sec:FGF}
+
+The terminology ``fractional Gaussian field'' in the probabilistic literature (Lodhia--Sheffield--Sun--Watson \cite{LSSW2016}) normally refers to
+\[
+  \mathrm{FGF}_s(\R^d)=(-\Delta)^{-s/2}W,
+  \qquad \widehat C^{\mathrm{FGF}}_s(p)=|p|^{-2s},
+\]
+or its massive version $(|p|^2+\mu^2)^{-s}$.  This is a fractional \emph{power of the local covariance}, whereas our model is the \emph{inverse of a fractional kinetic operator plus mass},
+\[
+  C^{F}_{s,\mu}(p)=\frac{1}{(|p|^2+\mu^2)^s}
+  \quad\text{versus}\quad
+  C_{s,\mu}(p)=\frac{1}{(|p|^2)^s+\mu^{2s}}.
+\]
+They have the same UV decay $|p|^{-2s}$ and the same threshold $s\le1$, but different spectral supports.  For the Gaussian-noise version of the fractional-power family, the threshold $0<s\le1$ was proved earlier by Albeverio--Gottschalk \cite{AG2016} (their equation $(-\Delta+m_0^2)^\alpha\phi=\eta$ with Gaussian noise has covariance exponent $s=2\alpha$, and positive metric holds iff $\alpha\le1/2$, i.e.\ $s\le1$; $\alpha=1/2$ is the local free field and $0<\alpha<1/2$ is a generalized free field).
+
+For $0<s<1$, the Stieltjes representation of the FGF symbol is
+\[
+  (z+\mu^2)^{-s}
+  =\frac{\sin(\pi s)}{\pi}\int_{\mu^2}^\infty
+  (\lambda-\mu^2)^{-s}\frac{\dd\lambda}{z+\lambda},
+\]
+so its spectral density is positive on $[\mu^2,\infty)$ and vanishes below $\mu^2$: the reconstructed theory has a mass gap $\mu$ and the Euclidean correlator decays exponentially like $e^{-\mu|x|}$ (times a power).  For $s>1$, the same Stieltjes test fails: for $z$ in the upper half-plane with $\arg(z+\mu^2)$ close to $\pi$, $(z+\mu^2)^{-s}$ has positive imaginary part when $s>1$ (and for $1<s<2$ the cut density $(\sin\pi s)(\lambda-\mu^2)^{-s}/\pi$ is negative).  Thus both families are reflection positive exactly for $0<s\le1$; this is the same Stieltjes mechanism, but the massive inverse-sum model has \emph{no mass gap} for $0<s<1$ because its spectral density extends down to $\lambda=0$ with $\rho\sim\lambda^s$.
+
+At $s=1$ both symbols equal $(z+\mu^2)^{-1}$ and all differences disappear.  The massless limit $\mu\downarrow0$ of our formula \eqref{eq:rho} is
+\[
+  \rho_{s,0}(\lambda)=\frac{\sin(\pi s)}{\pi}\lambda^{-s}
+  \qquad(0<s<1),
+\]
+which agrees with the spectral representation used for the massless fractional Laplacian by Frassino--Panella \cite{FP2019} (with their $\alpha=2s$).  Our massive formula \eqref{eq:rho} is the smooth deformation of that massless continuum; the parameter $\mu$ does not open a gap for $s<1$.
+
+\section{Numerical and symbolic verification}
+\label{sec:numerics}
+
+The script \texttt{verify.py} (in this directory) reproduces the checks below; its output is saved in \texttt{verification\_output.txt}.  All computations use \texttt{numpy}, \texttt{scipy} and \texttt{sympy}.  The exact rational/algebraic identities were verified symbolically; the integrals were evaluated by adaptive quadrature.
+
+\begin{center}
+\begin{tabular}{@{}p{0.39\linewidth}p{0.55\linewidth}@{}}
+\toprule
+Check & Result \\
+\midrule
+Stieltjes identity \eqref{eq:rho} for $s=0.2,0.5,0.75,0.999$ and four complex $z$ &
+maximum $|h_s(z)-\int\rho/(z+\lambda)\dd\lambda|=1.9\times10^{-11}$ \\
+Pick property for $0<s\le1$ on a grid in $\C^+$ &
+$\max\Im h_s(z)<0$ in all cases \\
+Explicit Pick violations for $s=1.1,1.25,1.5,2,2.5,3$ & $\Im h_s(z)>0$ at the listed points \\
+Complex poles $z_\pm=\mu^2e^{\pm i\pi/s}$, $s>1$ & $|z_\pm^s+\mu^{2s}|<4\times10^{-16}$ \\
+Continuum $D_s(0.5)=C(0)C(1)-C(0.5)^2$ &
+positive for $s=0.8$; exactly zero at $s=1$; negative for $s=1.1,1.25,1.5,2,3$ \\
+Continuum $s=1.25$ small-$\tau$ test & $D/\tau^{3/2}\to-0.185335$ (predicted); numerical $-0.157,-0.176,-0.182$ at $\tau=10^{-2},10^{-3},10^{-4}$ \\
+Exact $N=8,s=2,\mu=1$ & $C_4=-2/85$; single-site OS form $-2/85<0$ \\
+Exact $N=4,s=2,\mu=1$ & $\det A=-2/425$, $v^TAv=-14/85$ \\
+Hausdorff moment quadrature vs FFT coefficient, $s=0.3,0.5,0.75$ &
+maximum difference $2.5\times10^{-10},9.5\times10^{-13},1.3\times10^{-15}$ \\
+$N=8$ OS matrix on $H_+=\{1,2,3\}$ & min eigenvalue positive for $s=0.5,0.75$; zero ($<2\cdot10^{-17}$) at $s=1$; negative for $s=1.25,1.5,2$ \\
+Thermal formula \eqref{eq:thermal}, $s=0.75,\beta=2,k=1,t=0.3$ &
+Matsubara sum vs Stieltjes integral: difference $2.5\times10^{-10}$ \\
+FGF Stieltjes identity $(z+1)^{-s}=\int_1^\infty\frac{\sin\pi s}{\pi}(\lambda-1)^{-s}/(z+\lambda)\dd\lambda$ & error $<3\times10^{-11}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The negative OS eigenvalues for $N=8$ on $\{1,2,3\}$ at $s=1.25,1.5,2$ are approximately $-2.47\times10^{-3},-7.12\times10^{-3},-2.35\times10^{-2}$, while at $s=1$ the matrix has rank $2$ (the zero is the expected rank drop from the single local mass).  The small-$\tau$ convergence in the continuum is slow because of the subleading $O(\tau^p)$ terms; the analytic asymptotic proof in Section~\ref{sec:nogo} is exact.
+
+\section{Primary-source prior art and status}
+\label{sec:prior}
+
+\paragraph{OS reconstruction and reflection positivity.}
+The OS axioms and reconstruction theorem are due to Osterwalder and Schrader \cite{OS1973,OS1975}; a standard textbook account is Glimm--Jaffe \cite{GJ1987}.  Reflection positivity for the local free massive field and the relation to operator monotonicity/Green's functions are discussed by Jaffe--Ritter \cite{JR2008}.  The rational-propagator classification we use as a cross-check is Theorem~3.7 of Arici--Becker--Ripken--Saueressig--van Suijlekom \cite{Arici2018}: for a real rational symbol $C(\Delta)$ with no poles on $\R_+$, reflection positivity holds iff every pole lies on $\R_-$, is simple and has nonnegative residue.  This covers the $s=2$ rational case in the continuum and excludes complex poles and higher-order poles; it does not by itself cover non-rational real powers such as the symbol \eqref{eq:symbol} for $s\notin\Z$.
+
+\paragraph{Fractional scalar fields and the positive range.}
+Calcagni \cite{Calcagni2021} studies scalar theories with fractional d'Alembertian; Appendix~B gives a reflection-positivity (equivalently, K\"all\'en--Lehmann positivity) analysis for the fractional-power propagator $(|p|^2+\mu^2)^{-s}$ and finds the allowed range $0<s<1$ (plus negative intervals with non-positive spectral dimension).  Calcagni--Rachwa\l{} \cite{CR2023} develop the K\"all\'en--Lehmann representation for propagators with branch cuts, prove a no-go theorem showing that a propagator scaling faster than $|k|^{-2}$ in the UV cannot have a nonnegative spectral density, and discuss complex poles and the Anselmi--Piva/fakeon prescription.  Calcagni--Nardelli \cite{CN2025} analyze self-adjoint fractional d'Alembertians with complex-conjugate poles and fakeon removal; Calcagni--Briscese \cite{CB2026} further analyze perturbative unitarity and fakeon prescriptions in fractional field theories and gravity.  These papers concern Lorentzian fractional operators and their perturbative/unitarity status; our Euclidean OS threshold and explicit finite-$s$ counterexamples are complementary and use the massive spectral fractional Laplacian $((-\Delta)^s+\mu^{2s})^{-1}$ rather than $(|p|^2+\mu^2)^{-s}$ or a branch-cut model.
+
+Gubinelli--Hofmanov\'a \cite{GH2021}, Section~7, prove reflection positivity for the lattice fractional $\Phi^4_3$ model with kinetic term of our type (their Theorem~7.1 proves reflection positivity for the Gaussian measure with covariance $(a-\Delta_\varepsilon)^{-s}$, and Corollary~7.2 transfers it to the measure with local potential and $((-\Delta_\varepsilon)^s+m^2)^{-1}$ as $a\to0$).  They remark that the result is folklore and provide a proof attributed to A.\ Abdesselam.  Duch--Gubinelli--Rinaldi \cite{DGR2023} construct the fractional $\Phi^4_3$ measure in the full subcritical regime and verify translation invariance, reflection positivity and stretched exponential tails.  Thus positive reflection positivity in the range $0<s<1$ on the lattice, and the existence of the interacting fractional $\Phi^4_3$ measure with RP in the subcritical regime, are already established; we have cited them and do not claim priority.  Our lattice proof in Section~\ref{sec:lattice} is an independent elementary Hausdorff-moment proof giving the exact finite-$N$ formula and the rank dichotomy $s=1$ versus $s<1$.
+
+Trinchero \cite{Trinchero2017,Trinchero2018} studies reflection positivity for higher-derivative fields and scalar fields on non-integer-dimensional spaces (NIDS); the NIDS propagator has a different form factor and different parameter range.  Bailleul et al.\ \cite{Bailleul2023} show that a \emph{spectral cutoff} of the ordinary Gaussian free field (keeping low Laplacian modes) fails reflection positivity; this is a different operation from taking the spectral fractional power $(-\Delta)^s$, and our positive result for $0<s\le1$ does not contradict it.  Frassino--Panella \cite{FP2019} quantize a massless fractional scalar via the Caffarelli--Silvestre extension and exhibit the massless spectral representation $\rho(\lambda)\propto\lambda^{-s}$, matching the $\mu\downarrow0$ limit of \eqref{eq:rho}; they do not discuss the massive deformation or the OS threshold.  Albeverio--Gottschalk \cite{AG2016} prove that convoluted generalized white-noise fields have positive metric iff the noise is Gaussian and the fractional covariance exponent obeys $s\le1$; their theorem is the fractional-power $(|p|^2+m^2)^{-s}$ counterpart of our inverse-sum threshold and is an important primary source for the $s\le1$ boundary.
+
+\paragraph{Primary sources checked for terminology.}
+The FGF convention and the distinction between $(-\Delta)^{-s}W$ and inverse operators are from Lodhia--Sheffield--Sun--Watson \cite{LSSW2016}.  The K\"all\'en--Lehmann representation and spectral positivity are standard; original references are K\"all\'en \cite{Kallen1952} and Lehmann \cite{Lehmann1954}.  The Stieltjes/complete-monotonicity inversion used in Theorem~\ref{thm:stieltjes} is the classical Stieltjes--Widder theory \cite{Widder1941}.  Our search of the repository's \texttt{results/} found no prior Euclidean reflection-positivity or K\"all\'en--Lehmann result for $((-\Delta)^s+\mu^{2s})^{-1}$.
+
+\paragraph{What remains open.}
+(1) Interacting continuum fractional models in $d=4$ (power-counting renormalizability, construction of a non-Gaussian measure, and whether the reconstructed Wightman theory has local observables/stress tensor) are not addressed here; in $d=3$ subcritical $\Phi^4_3$ the known constructions cited above provide reflection positivity for $s>3/4$.  (2) For $s>1$ we prove failure of reflection positivity for the free Gaussian covariance.  An interacting measure with a different covariance is not covered by this proof; the complex-pole/negative-spectral-density obstruction is specific to the free two-point symbol and does not by itself prove a no-go for arbitrary interacting theories.  (3) The generalized free field for $0<s<1$ is OS-positive and Wightman-local, but it has no mass gap and its UV singularity $|x|^{2s-d}$ is more severe than that of a canonical local scalar when $2s<d$; for $2s\ge d$ the short-distance behavior is dominated by contact terms (it remains a tempered distribution, as used in the OS reconstruction).  We make no claim that it is a fundamental local QFT or a string-theory construction.  (4) The zero-mass limit $\mu\downarrow0$ on noncompact $\R^d$ requires an infrared regularization/zero-mode removal; on a finite torus it is well-defined after excluding or treating the zero mode.
+
+\section*{Reproducibility}
+The files accompanying this report in the member directory are:
+\texttt{report.tex}, \texttt{report.pdf}, \texttt{verify.py}, \texttt{verification\_output.txt}.  Running \texttt{python3 verify.py} regenerates all numbers quoted in Section~\ref{sec:numerics}.
+
+\begin{thebibliography}{99}
+
+\bibitem{OS1973}
+K.~Osterwalder and R.~Schrader,
+\emph{Axioms for Euclidean Green's functions},
+Comm.\ Math.\ Phys.\ \textbf{31} (1973), 83--112.
+DOI: \href{https://doi.org/10.1007/BF01645738}{10.1007/BF01645738}.
+
+\bibitem{OS1975}
+K.~Osterwalder and R.~Schrader,
+\emph{Axioms for Euclidean Green's functions. II},
+Comm.\ Math.\ Phys.\ \textbf{42} (1975), 281--305.
+DOI: \href{https://doi.org/10.1007/BF01608978}{10.1007/BF01608978}.
+
+\bibitem{GJ1987}
+J.~Glimm and A.~Jaffe,
+\emph{Quantum Physics: A Functional Integral Point of View}, 2nd ed.,
+Springer, 1987.
+
+\bibitem{JR2008}
+A.~Jaffe and G.~Ritter,
+\emph{Reflection positivity and monotonicity},
+J.\ Math.\ Phys.\ \textbf{49} (2008), 052301,
+arXiv:0705.0712, DOI: \href{https://doi.org/10.1063/1.2907660}{10.1063/1.2907660}.
+
+\bibitem{Arici2018}
+F.~Arici, D.~Becker, C.~Ripken, F.~Saueressig and W.~D.~van Suijlekom,
+\emph{Reflection positivity in higher derivative scalar theories},
+J.\ Math.\ Phys.\ \textbf{59} (2018), 052301,
+arXiv:1712.04308, DOI: \href{https://doi.org/10.1063/1.5027231}{10.1063/1.5027231}.
+
+\bibitem{Calcagni2021}
+G.~Calcagni,
+\emph{Quantum scalar field theories with fractional operators},
+Class.\ Quantum Grav.\ \textbf{38} (2021), 165006,
+arXiv:2102.03363, DOI: \href{https://doi.org/10.1088/1361-6382/ac103c}{10.1088/1361-6382/ac103c}.
+
+\bibitem{CR2023}
+G.~Calcagni and L.~Rachwa\l,
+\emph{Ultraviolet-complete quantum field theories with fractional operators},
+JCAP \textbf{09} (2023), 003,
+arXiv:2210.04914, DOI: \href{https://doi.org/10.1088/1475-7516/2023/09/003}{10.1088/1475-7516/2023/09/003}.
+
+\bibitem{CN2025}
+G.~Calcagni and G.~Nardelli,
+\emph{Representations of the fractional d'Alembertian and initial conditions in fractional dynamics},
+Chaos Solitons Fractals \textbf{201} (2025), 117401,
+arXiv:2505.21485, DOI: \href{https://doi.org/10.1016/j.chaos.2025.117401}{10.1016/j.chaos.2025.117401}.
+
+\bibitem{GH2021}
+M.~Gubinelli and M.~Hofmanov\'a,
+\emph{A PDE construction of the Euclidean $\Phi^4_3$ quantum field theory},
+Comm.\ Math.\ Phys.\ \textbf{384} (2021), 1--75,
+arXiv:1810.01700, DOI: \href{https://doi.org/10.1007/s00220-021-04022-0}{10.1007/s00220-021-04022-0}.
+
+\bibitem{DGR2023}
+P.~Duch, M.~Gubinelli and P.~Rinaldi,
+\emph{Parabolic stochastic quantisation of the fractional $\Phi^4_3$ model in the full subcritical regime},
+arXiv:2303.18112 (2023), DOI: \href{https://doi.org/10.4171/JEMS/1816}{10.4171/JEMS/1816}.
+
+\bibitem{Trinchero2017}
+R.~Trinchero,
+\emph{Examples of reflection positive Euclidean field theories},
+Int.\ J.\ Geom.\ Methods Mod.\ Phys.\ \textbf{15} (2018), 1850022,
+arXiv:1703.07735, DOI: \href{https://doi.org/10.1142/S0219887818500226}{10.1142/S0219887818500226}.
+
+\bibitem{Trinchero2018}
+R.~Trinchero,
+\emph{Critical behaviour of a non-local $\phi^4$ field theory and asymptotic freedom},
+Phys.\ Rev.\ D \textbf{98} (2018), 056023,
+arXiv:1807.03691, DOI: \href{https://doi.org/10.1103/PhysRevD.98.056023}{10.1103/PhysRevD.98.056023}.
+
+\bibitem{FP2019}
+A.~M.~Frassino and O.~Panella,
+\emph{Quantization of nonlocal fractional field theories via the extension problem},
+Phys.\ Rev.\ D \textbf{100} (2019), 116008,
+arXiv:1907.00733, DOI: \href{https://doi.org/10.1103/PhysRevD.100.116008}{10.1103/PhysRevD.100.116008}.
+
+\bibitem{LSSW2016}
+A.~Lodhia, S.~Sheffield, X.~Sun and S.~S.~Watson,
+\emph{Fractional Gaussian fields: a survey},
+Probab.\ Surveys \textbf{13} (2016), 1--56,
+arXiv:1407.5598, DOI: \href{https://doi.org/10.1214/14-PS243}{10.1214/14-PS243}.
+
+\bibitem{Bailleul2023}
+I.~Bailleul, N.~V.~Dang, L.~Ferdinand, G.~Leclerc and J.~Lin,
+\emph{Spectrally cut-off GFF, regularized $\Phi^4$ measure, and reflection positivity},
+arXiv:2312.15511 (2023).
+
+\bibitem{CB2026}
+G.~Calcagni and F.~Briscese,
+\emph{Perturbative unitarity of fractional field theories and gravity},
+JHEP \textbf{09} (2026), 206, arXiv:2603.25709,
+DOI: \href{https://doi.org/10.1007/JHEP09(2026)206}{10.1007/JHEP09(2026)206}.
+
+\bibitem{AG2016}
+S.~Albeverio and H.~Gottschalk,
+\emph{Quantum fields obtained from convoluted generalized white noise never have positive metric},
+Lett.\ Math.\ Phys.\ \textbf{106} (2016), 575--581,
+arXiv:1506.01329, DOI: \href{https://doi.org/10.1007/s11005-016-0817-y}{10.1007/s11005-016-0817-y}.
+
+\bibitem{Widder1941}
+D.~V.~Widder,
+\emph{The Laplace Transform},
+Princeton University Press, 1941 (Stieltjes inversion and completely monotone functions).
+
+\bibitem{Kallen1952}
+G.~K\"all\'en,
+\emph{On the definition of the renormalization constants in quantum electrodynamics},
+Helv.\ Phys.\ Acta \textbf{25} (1952), 417--434.
+
+\bibitem{Lehmann1954}
+H.~Lehmann,
+\emph{\"Uber Eigenschaften von Ausbreitungsfunktionen und Renormierungskonstanten quantisierter Felder},
+Nuovo Cimento \textbf{11} (1954), 342--357.
+
+\end{thebibliography}
+
+\end{document}

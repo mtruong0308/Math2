@@ -1,0 +1,26 @@
+import HeightReduction
+open WeilHeight
+#print axioms WeilHeight.exists_good_height_near
+#print axioms WeilHeight.continuous_lineIntegralTrunc
+#print axioms WeilHeight.continuous_critLineRePartial
+#print axioms WeilHeight.exists_lineIntegralTrunc_lipschitz
+#print axioms WeilHeight.exists_critLineRePartial_lipschitz
+#print axioms WeilHeight.norm_strip_mult_sub_le
+#print axioms WeilHeight.norm_strip_sub_le
+#print axioms WeilHeight.tendsto_jumpMult
+#print axioms WeilHeight.tendsto_jumpReal
+#print axioms WeilHeight.tendsto_zero_of_generic_bound
+#print axioms WeilHeight.tendsto_contourErrMult_of_generic
+#print axioms WeilHeight.tendsto_contourErrReal_of_generic
+#print axioms WeilHeight.contourShiftMult_of_generic
+#print axioms WeilHeight.contourShiftReal_of_generic
+#print axioms WeilHeight.contourShiftMult_iff_generic
+#print axioms WeilHeight.contourShiftReal_iff_generic
+#print axioms WeilHeight.explicitFormula31_of_generic_mult_simple
+#print axioms WeilHeight.explicitFormula31_of_generic_real
+#check @WeilHeight.contourShiftMult_of_generic
+#check @WeilHeight.contourShiftReal_of_generic
+#check @WeilHeight.contourShiftMult_iff_generic
+#check @WeilHeight.contourShiftReal_iff_generic
+#check @WeilHeight.explicitFormula31_of_generic_mult_simple
+#check @WeilHeight.explicitFormula31_of_generic_real

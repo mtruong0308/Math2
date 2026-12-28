@@ -1,0 +1,13 @@
+batch	reports	screened	audited	swarm	member	model	n_items	n_new	n_ext	n_cls	n_unc	path
+B01	30	30	0	smy5flko2	m12	mistralai/mistral-5-flash	149	84	47	17	1	.ultramath/smy5flko2/m12/census.tsv
+B02	31	31	0	smy5flko2	m9	moonshotai/kimi-k3.1-pro	149	114	17	18	0	.ultramath/smy5flko2/m9/census.tsv
+B03	40	40	0	smy5flko2	m6	deepseek/deepseek-v4.1-flash	177	137	29	11	0	.ultramath/smy5flko2/m6/census.tsv
+B04	40	39	1	smy5flko2	m1	deepseek/deepseek-v4.1-flash	139	108	20	11	0	.ultramath/smy5flko2/m1/census.tsv
+B05	30	30	0	smy5flko2	m4	deepseek/deepseek-v4.1-flash	140	109	18	13	0	.ultramath/smy5flko2/m4/census.tsv
+B06	32	27	5	smy5flko2	m7	moonshotai/kimi-k3.1-pro	94	54	25	15	0	.ultramath/smy5flko2/m7/census.tsv
+B07	40	40	0	smy5flko2	m3	deepseek/deepseek-v4.1-flash	134	122	10	2	0	.ultramath/smy5flko2/m3/census.tsv
+B08	37	37	0	smy5ft49z	m1	deepseek/deepseek-v4.1-flash	172	136	28	8	0	.ultramath/smy5ft49z/m1/census.tsv
+B09	40	37	3	smy5ft49z	m2	deepseek/deepseek-v4.1-flash	161	89	51	19	2	.ultramath/smy5ft49z/m2/census.tsv
+B10	36	32	4	smy5fuc6z	m2	mistralai/mistral-5-flash	120	67	52	1	0	.ultramath/smy5fuc6z/m2/census.tsv
+B11	39	39	0	smy5fv0pg	m1	deepseek/deepseek-v4.1-flash	134	107	23	4	0	.ultramath/smy5fv0pg/m1/census.tsv
+B12	39	37	2	smy5flko2	m5	deepseek/deepseek-v4.1-flash	119	110	8	1	0	.ultramath/smy5flko2/m5/census.tsv

@@ -1,0 +1,171 @@
+========================================================================
+Deterministic verification: fractional-derivative boundary Hankel form
+========================================================================
+
+[1] Symbolic Beta/difference identity (3.1) and Beta identity (3.3)
+PASS: (3.1) symbolic for k=0
+PASS: (3.1) symbolic for k=1
+PASS: (3.1) symbolic for k=2
+PASS: (3.1) symbolic for k=3
+PASS: (3.1) symbolic for k=4
+PASS: (3.1) exact half-integer alpha=1/2, k=0
+PASS: (3.1) exact half-integer alpha=1/2, k=1
+PASS: (3.1) exact half-integer alpha=1/2, k=2
+PASS: (3.1) exact half-integer alpha=1/2, k=3
+PASS: (3.1) exact half-integer alpha=1/2, k=4
+PASS: (3.1) exact half-integer alpha=3/2, k=0
+PASS: (3.1) exact half-integer alpha=3/2, k=1
+PASS: (3.1) exact half-integer alpha=3/2, k=2
+PASS: (3.1) exact half-integer alpha=3/2, k=3
+PASS: (3.1) exact half-integer alpha=3/2, k=4
+PASS: (3.1) exact half-integer alpha=5/2, k=0
+PASS: (3.1) exact half-integer alpha=5/2, k=1
+PASS: (3.1) exact half-integer alpha=5/2, k=2
+PASS: (3.1) exact half-integer alpha=5/2, k=3
+PASS: (3.1) exact half-integer alpha=5/2, k=4
+PASS: (3.1) numeric identity alpha=0.2, k=0..5
+PASS: (3.1) numeric identity alpha=0.7, k=0..5
+PASS: (3.1) numeric identity alpha=1.4, k=0..5
+PASS: (3.1) numeric identity alpha=1.8, k=0..5
+PASS: (3.1) numeric identity alpha=2.3, k=0..5
+PASS: (3.1) numeric identity alpha=3.7, k=0..5
+
+[2] Gauss continued-fraction coefficient specialization (4.2)-(4.4)
+PASS: Gauss coefficient a_1 matches (4.4)
+PASS: Gauss coefficient a_2 matches (4.4)
+PASS: Gauss coefficient a_3 matches (4.4)
+PASS: Gauss coefficient a_4 matches (4.4)
+PASS: Gauss coefficient a_5 matches (4.4)
+PASS: Gauss coefficient a_6 matches (4.4)
+PASS: Gauss coefficient a_7 matches (4.4)
+PASS: Gauss coefficient a_8 matches (4.4)
+PASS: Gauss coefficient a_9 matches (4.4)
+PASS: Gauss coefficient a_10 matches (4.4)
+PASS: Gauss coefficient a_11 matches (4.4)
+PASS: Gauss coefficient a_12 matches (4.4)
+PASS: Gauss coefficient a_13 matches (4.4)
+PASS: Gauss coefficient a_14 matches (4.4)
+PASS: beta_1 = a_0a_1 formula (4.15)
+PASS: beta_2 = a_1a_2 formula (4.15)
+PASS: beta_3 = a_2a_3 formula (4.15)
+PASS: beta_4 = a_3a_4 formula (4.15)
+PASS: beta_5 = a_4a_5 formula (4.15)
+PASS: beta_6 = a_5a_6 formula (4.15)
+PASS: beta_7 = a_6a_7 formula (4.15)
+PASS: beta_8 = a_7a_8 formula (4.15)
+PASS: unique negative beta_j at j=k+1 for M=0 (found [1])
+PASS: unique negative beta_j at j=k+1 for M=1 (found [1])
+PASS: unique negative beta_j at j=k+1 for M=2 (found [2])
+PASS: unique negative beta_j at j=k+1 for M=3 (found [2])
+PASS: unique negative beta_j at j=k+1 for M=4 (found [3])
+PASS: unique negative beta_j at j=k+1 for M=5 (found [3])
+PASS: sign sin(pi alpha)=(-1)^M for M=0
+PASS: Gamma(1-alpha) sign for M=0
+PASS: sign sin(pi alpha)=(-1)^M for M=1
+PASS: Gamma(1-alpha) sign for M=1
+PASS: sign sin(pi alpha)=(-1)^M for M=2
+PASS: Gamma(1-alpha) sign for M=2
+PASS: sign sin(pi alpha)=(-1)^M for M=3
+PASS: Gamma(1-alpha) sign for M=3
+PASS: sign sin(pi alpha)=(-1)^M for M=4
+PASS: Gamma(1-alpha) sign for M=4
+PASS: sign sin(pi alpha)=(-1)^M for M=5
+PASS: Gamma(1-alpha) sign for M=5
+
+[3] S/J-fraction Taylor coefficients reproduce mu_k = k!/(1-alpha)_k
+PASS: J-fraction with a_m reproduces mu_0..mu_8 for alpha=1/2
+PASS: J-fraction with a_m reproduces mu_0..mu_8 for alpha=2/3
+PASS: J-fraction with a_m reproduces mu_0..mu_8 for alpha=5/3
+PASS: J-fraction with a_m reproduces mu_0..mu_8 for alpha=7/4
+PASS: J-fraction with a_m reproduces mu_0..mu_8 for alpha=5/2
+
+[4] Determinant formula (1.5) against high-precision determinants
+PASS: det formula (1.5) at 80 dps for alpha=0.2, n=1..6
+PASS: det formula (1.5) at 80 dps for alpha=0.5, n=1..6
+PASS: det formula (1.5) at 80 dps for alpha=0.8, n=1..6
+PASS: det formula (1.5) at 80 dps for alpha=1.3, n=1..6
+PASS: det formula (1.5) at 80 dps for alpha=1.7, n=1..6
+PASS: det formula (1.5) at 80 dps for alpha=2.2, n=1..6
+PASS: det formula (1.5) at 80 dps for alpha=3.4, n=1..6
+PASS: det formula (1.5) at 80 dps for alpha=4.7, n=1..6
+PASS: det formula (1.5) at 80 dps for alpha=6.2, n=1..6
+
+[5] Exact rational inertia: alpha=1/2 and alpha=3/2, n=1..10
+PASS: exact rational inertia for alpha=1/2, n=1..10
+PASS: exact rational inertia for alpha=3/2, n=1..10
+
+[6] Exact integer-inertia check of (1.9)-(1.10), M=0..5, n=1..7
+PASS: exact integer inertia formula for M=0, n=1..7
+PASS: exact integer inertia formula for M=1, n=1..7
+PASS: exact integer inertia formula for M=2, n=1..7
+PASS: exact integer inertia formula for M=3, n=1..7
+PASS: exact integer inertia formula for M=4, n=1..7
+PASS: exact integer inertia formula for M=5, n=1..7
+
+[7] High-precision inertia and leading-minor signs, general alpha
+PASS: high-precision inertia for alpha=2/5, n=1..5
+PASS: high-precision inertia for alpha=7/5, n=1..5
+PASS: high-precision inertia for alpha=12/5, n=1..5
+PASS: high-precision inertia for alpha=17/5, n=1..5
+PASS: high-precision inertia for alpha=22/5, n=1..5
+PASS: high-precision inertia for alpha=27/5, n=1..5
+PASS: high-precision inertia for alpha=1/3, n=1..5
+PASS: high-precision inertia for alpha=4/3, n=1..5
+PASS: high-precision inertia for alpha=7/3, n=1..5
+PASS: high-precision inertia for alpha=10/3, n=1..5
+PASS: high-precision inertia for alpha=13/3, n=1..5
+PASS: high-precision inertia for alpha=16/3, n=1..5
+PASS: leading-principal-minor sign rule (4.17) for alpha=0.3, n=1..8
+PASS: leading-principal-minor sign rule (4.17) for alpha=0.7, n=1..8
+PASS: leading-principal-minor sign rule (4.17) for alpha=1.4, n=1..8
+PASS: leading-principal-minor sign rule (4.17) for alpha=1.9, n=1..8
+PASS: leading-principal-minor sign rule (4.17) for alpha=2.3, n=1..8
+PASS: leading-principal-minor sign rule (4.17) for alpha=3.8, n=1..8
+PASS: leading-principal-minor sign rule (4.17) for alpha=4.4, n=1..8
+PASS: leading-principal-minor sign rule (4.17) for alpha=5.9, n=1..8
+
+[8] Jet-form identity (5.2) at integer orders
+PASS: jet-form identity (5.2) M=0, n=1
+PASS: jet-form identity (5.2) M=1, n=2
+PASS: jet-form identity (5.2) M=2, n=3
+PASS: jet-form identity (5.2) M=3, n=4
+PASS: jet-form identity (5.2) M=4, n=5
+PASS: jet-form identity (5.2) M=5, n=5
+PASS: jet-form identity (5.2) M=6, n=5
+
+[9] Positive Beta representation (6.1) and finite-part identity (2.7)
+PASS: Beta representation (6.1) numerically for alpha=-0.3
+PASS: Beta representation (6.1) numerically for alpha=-1.7
+PASS: Beta representation (6.1) numerically for alpha=-3.2
+PASS: finite-part Beta identity (2.7) alpha=0.3, k=0
+PASS: finite-part Beta identity (2.7) alpha=0.3, k=1
+PASS: finite-part Beta identity (2.7) alpha=0.3, k=2
+PASS: finite-part Beta identity (2.7) alpha=0.3, k=3
+PASS: finite-part Beta identity (2.7) alpha=0.3, k=4
+PASS: finite-part Beta identity (2.7) alpha=1.4, k=0
+PASS: finite-part Beta identity (2.7) alpha=1.4, k=1
+PASS: finite-part Beta identity (2.7) alpha=1.4, k=2
+PASS: finite-part Beta identity (2.7) alpha=1.4, k=3
+PASS: finite-part Beta identity (2.7) alpha=1.4, k=4
+PASS: finite-part Beta identity (2.7) alpha=2.6, k=0
+PASS: finite-part Beta identity (2.7) alpha=2.6, k=1
+PASS: finite-part Beta identity (2.7) alpha=2.6, k=2
+PASS: finite-part Beta identity (2.7) alpha=2.6, k=3
+PASS: finite-part Beta identity (2.7) alpha=2.6, k=4
+
+[10] Riemann-Liouville monomial identity D^alpha x^k|_{x=1}=m_k (2.2)
+PASS: RL monomial identity alpha=0.3, k=0
+PASS: RL monomial identity alpha=0.3, k=1
+PASS: RL monomial identity alpha=0.3, k=2
+PASS: RL monomial identity alpha=0.3, k=3
+PASS: RL monomial identity alpha=0.3, k=4
+PASS: RL monomial identity alpha=0.7, k=0
+PASS: RL monomial identity alpha=0.7, k=1
+PASS: RL monomial identity alpha=0.7, k=2
+PASS: RL monomial identity alpha=0.7, k=3
+PASS: RL monomial identity alpha=0.7, k=4
+
+========================================================================
+TOTAL CHECKS: 143
+ALL CHECKS PASSED
+========================================================================

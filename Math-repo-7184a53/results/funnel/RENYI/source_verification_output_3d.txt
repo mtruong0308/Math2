@@ -1,0 +1,100 @@
+=== 1. Endpoint system and constants ===
+[OK] L* > log 2
+[OK] 0 < tau* < 1
+[OK] psi(L*, tau*) = tau*: error = 8.0731e-72
+[OK] dpsi/dL(L*, tau*) = 0: error = 6.9111e-72
+[OK] alpha* matches 50-digit value: error = 5.6034e-61
+    L*      = 3.632947157684412520190785731058769643356
+    u*      = 37.82412617732154186806225063932239036993
+    tau*    = 0.8092052676588483046255059862868305765265
+    alpha*  = 1.809205267658848304625505986286830576527
+[OK] p* sums to one: error = 0.0
+[OK] Q_alpha*(p*) = alpha*: error = 1.8111e-71
+    p*      = (0.949779186840289527593091, 0.02511040657985523620345451, 0.02511040657985523620345451)
+[OK] M(0.8092) < 0.8092
+[OK] M(0.8093) > 0.8093
+    M(0.8092)-0.8092 = -1.19471e-5
+    M(0.8093)-0.8093 = 0.0002149234
+
+=== 2. Global one-variable checks ===
+[OK] M(0.8) < 0.8
+[OK] M(0.81) > 0.81
+    M(0.8) = 0.779731569138111051664227236662
+    M(0.81) = 0.811807136512838821849954507547
+[OK] psi(0.1,1) formula: error = 1.5211e-72
+[OK] psi(0.1,1) < 2
+[OK] psi(1.0,1) formula: error = 4.5278e-72
+[OK] psi(1.0,1) < 2
+[OK] psi(3.0,1) formula: error = 1.8111e-71
+[OK] psi(3.0,1) < 2
+[OK] psi(8.0,1) formula: error = 7.2445e-71
+[OK] psi(8.0,1) < 2
+[OK] lim_{L->inf} psi(L,1) = 2: error = 0.0
+
+=== 3. Hessian criterion and boundary binary bound ===
+[OK] case 1: sign(Q-alpha) matches Hessian definiteness
+    case 1: Q=1.36588705690900777 <= alpha=1.8, min Hessian eig=2.8085997
+[OK] case 2: sign(Q-alpha) matches Hessian definiteness
+    case 2: Q=1.03367259104753881 <= alpha=1.5, min Hessian eig=3.7758492
+[OK] case 3: sign(Q-alpha) matches Hessian definiteness
+    case 3: Q=1.56505799875265484 <= alpha=1.81, min Hessian eig=1.2104976
+[OK] binary bound tau=0.2, t=0.01
+[OK] binary bound tau=0.2, t=0.5
+[OK] binary bound tau=0.2, t=2.0
+[OK] binary bound tau=0.2, t=6.0
+[OK] binary bound tau=0.5, t=0.01
+[OK] binary bound tau=0.5, t=0.5
+[OK] binary bound tau=0.5, t=2.0
+[OK] binary bound tau=0.5, t=6.0
+[OK] binary bound tau=0.8, t=0.01
+[OK] binary bound tau=0.8, t=0.5
+[OK] binary bound tau=0.8, t=2.0
+[OK] binary bound tau=0.8, t=6.0
+[OK] binary bound tau=0.95, t=0.01
+[OK] binary bound tau=0.95, t=0.5
+[OK] binary bound tau=0.95, t=2.0
+[OK] binary bound tau=0.95, t=6.0
+
+=== 4. Explicit counterexamples above the threshold ===
+[OK] Q_{1.81}(19/20,1/40,1/40) > 1.81
+[OK] S'' along (2,-1,-1) > 0 at alpha=1.81
+    Q_1.81  = 1.81180705093359757059414590656
+    S''_1.81 = 0.019681603497859779158
+[OK] Q_2(p^(2)) = 2.8818: error = 0.0
+[OK] Q_2(p^(2)) > 2
+[OK] S'' along (2,-1,-1) > 0 at alpha=2
+    Q_2     = 2.8818
+    S''_2   = 3.8224773545959828269
+[OK] Q_{2.5}(1-2eps,eps,eps) > 2.5 for eps=1e-4
+[OK] S'' along (2,-1,-1) > 0 at alpha=2.5
+    Q_2.5   = 200.8996150797000075
+    S''_2.5 = 6.6192757634727614954
+
+=== 5. Symbolic derivative factor check for Q_tau^two(u) ===
+[OK] symbolic Q' factor identity
+    dQ/du numerator = -2*u*(-tau*u*u**tau + tau*u/u**tau - 2*tau*u**tau + 2*tau/u**tau + u*u**tau - 2*u + u/u**tau - 2*u**tau + 4 - 2/u**tau)
+
+=== 6. Deterministic sanity checks of classical concavity below threshold ===
+[OK] concavity alpha=1.8 pair 1 t=0.25
+[OK] concavity alpha=1.8 pair 1 t=0.5
+[OK] concavity alpha=1.8 pair 1 t=0.75
+[OK] concavity alpha=1.8 pair 2 t=0.25
+[OK] concavity alpha=1.8 pair 2 t=0.5
+[OK] concavity alpha=1.8 pair 2 t=0.75
+[OK] concavity alpha=1.8 pair 3 t=0.25
+[OK] concavity alpha=1.8 pair 3 t=0.5
+[OK] concavity alpha=1.8 pair 3 t=0.75
+
+=== 7. Quantum-to-classical majorization sanity check ===
+[OK] trial 0: S(rho_t) >= S(w)
+[OK] trial 0: S(w) >= average
+[OK] trial 1: S(rho_t) >= S(w)
+[OK] trial 1: S(w) >= average
+[OK] trial 2: S(rho_t) >= S(w)
+[OK] trial 2: S(w) >= average
+[OK] trial 3: S(rho_t) >= S(w)
+[OK] trial 3: S(w) >= average
+[OK] trial 4: S(rho_t) >= S(w)
+[OK] trial 4: S(w) >= average
+
+ALL CHECKS PASSED

@@ -1,0 +1,106 @@
+[01] OK: boundary value (w-i0)^(-a) = u^(-a) exp(+i*pi*a)
+[02] OK: boundary value (w+i0)^(-a) = u^(-a) exp(-i*pi*a)
+[03] OK: KL density rho_a = Im G_a / pi = sin(pi*a)/pi * u^(-a)
+[04] OK: conjugate boundary value gives density -rho_a
+[05] OK: sin(pi*a) > 0 for 0 < a < 1 (symbolic samples)
+[06] OK: sin(pi*a) < 0 for 1 < a < 2 (symbolic samples)
+[07] OK: sin(2*pi) = 0 (endpoint a=2)
+[08] OK: symbolic Beta integral at alpha=1/5
+[09] OK: symbolic Beta integral at alpha=1/3
+[10] OK: symbolic Beta integral at alpha=1/2
+[11] OK: symbolic Beta integral at alpha=3/4
+[12] OK: symbolic Beta integral at alpha=9/10
+[13] OK: 60-digit Beta/Stieltjes identity (1.6) for six alpha and three A values; max residual 1.089e-60
+[14] OK: Euclidean symbol G_a(p^2=-Q^2) = (Q^2+m^2)^(-a) > 0
+[15] OK: massless limit of the threshold kernel at m -> 0
+[16] OK: derivative of cumulative mass equals rho_a(L)
+[17] OK: cumulative mass over [m^2,m^2+L] tends to 1 as alpha -> 1-
+[18] OK: positive cumulative mass alpha=0.3 L=0.4
+[19] OK: positive cumulative mass alpha=0.3 L=2.5
+[20] OK: positive cumulative mass alpha=0.8 L=0.4
+[21] OK: positive cumulative mass alpha=0.8 L=2.5
+[22] OK: negative spectral mass diverges as -inf near threshold, alpha=1.2
+[23] OK: negative spectral mass diverges as -inf near threshold, alpha=1.5
+[24] OK: negative spectral mass diverges as -inf near threshold, alpha=1.8
+[25] OK: Euler reflection identity Gamma(a)Gamma(1-a)=pi/sin(pi*a)
+[26] OK: weak-delta test: sin(pi a)/pi * Gamma(1-a) = 1/Gamma(a)
+[27] OK: weak-delta test tends to psi(0)=1 as alpha -> 1-
+[28] OK: weak-delta numerical approach alpha=0.9
+[29] OK: weak-delta numerical approach alpha=0.99
+[30] OK: weak-delta numerical approach alpha=0.999
+[31] OK: antiderivative of v^(1-a)(1-v)
+[32] OK: antiderivative at v=1 equals 1/((2-a)(3-a))
+[33] OK: scaling integral I_chi = int v^(-a) v(1-v) dv = 1/((2-a)(3-a))
+[34] OK: I_chi equals Beta(2-a,2)
+[35] OK: threshold scaling blows up like n^(alpha-1), alpha=1.2
+[36] OK: threshold scaling blows up like n^(alpha-1), alpha=1.5
+[37] OK: threshold scaling blows up like n^(alpha-1), alpha=1.8
+[38] OK: subcritical scaling decreases, alpha=0.2
+[39] OK: subcritical scaling decreases, alpha=0.5
+[40] OK: subcritical scaling decreases, alpha=0.8
+[41] OK: smooth C_c^infinity(0,1) bump has finite nonzero threshold integral
+[42] OK: rho_a is negative on positive test phi=u^2(1-u)^2, alpha=1.2
+[43] OK: conjugate density is positive on phi (but still not integrable), alpha=1.2
+[44] OK: rho_a is negative on positive test phi=u^2(1-u)^2, alpha=1.5
+[45] OK: conjugate density is positive on phi (but still not integrable), alpha=1.5
+[46] OK: rho_a is negative on positive test phi=u^2(1-u)^2, alpha=1.8
+[47] OK: conjugate density is positive on phi (but still not integrable), alpha=1.8
+[48] OK: scaling exponent alpha-1 vanishes at alpha=1
+[49] OK: rational alpha=1/2 has 2 real branch(es) on w>0
+[50] OK: principal branch is real for alpha=1/2
+[51] OK: even denominator gives principal and negative branches for alpha=1/2
+[52] OK: rational alpha=1/3 has 1 real branch(es) on w>0
+[53] OK: principal branch is real for alpha=1/3
+[54] OK: odd denominator gives only positive principal branch for alpha=1/3
+[55] OK: rational alpha=2/3 has 1 real branch(es) on w>0
+[56] OK: principal branch is real for alpha=2/3
+[57] OK: odd denominator gives only positive principal branch for alpha=2/3
+[58] OK: rational alpha=3/2 has 2 real branch(es) on w>0
+[59] OK: principal branch is real for alpha=3/2
+[60] OK: even denominator gives principal and negative branches for alpha=3/2
+[61] OK: rational alpha=5/4 has 2 real branch(es) on w>0
+[62] OK: principal branch is real for alpha=5/4
+[63] OK: even denominator gives principal and negative branches for alpha=5/4
+[64] OK: rational alpha=7/6 has 2 real branch(es) on w>0
+[65] OK: principal branch is real for alpha=7/6
+[66] OK: even denominator gives principal and negative branches for alpha=7/6
+[67] OK: rational alpha=4/3 has 1 real branch(es) on w>0
+[68] OK: principal branch is real for alpha=4/3
+[69] OK: odd denominator gives only positive principal branch for alpha=4/3
+[70] OK: rational alpha=5/3 has 1 real branch(es) on w>0
+[71] OK: principal branch is real for alpha=5/3
+[72] OK: odd denominator gives only positive principal branch for alpha=5/3
+[73] OK: rational alpha=11/10 has 2 real branch(es) on w>0
+[74] OK: principal branch is real for alpha=11/10
+[75] OK: even denominator gives principal and negative branches for alpha=11/10
+[76] OK: branch reality criterion for alpha=1/2, n=0
+[77] OK: branch reality criterion for alpha=1/2, n=1
+[78] OK: branch reality criterion for alpha=1/3, n=0
+[79] OK: branch reality criterion for alpha=1/3, n=1
+[80] OK: branch reality criterion for alpha=1/3, n=2
+[81] OK: branch reality criterion for alpha=3/2, n=0
+[82] OK: branch reality criterion for alpha=3/2, n=1
+[83] OK: branch reality criterion for alpha=5/4, n=0
+[84] OK: branch reality criterion for alpha=5/4, n=1
+[85] OK: branch reality criterion for alpha=5/4, n=2
+[86] OK: branch reality criterion for alpha=5/4, n=3
+[87] OK: negative coefficient gives negative spectral mass near threshold (alpha=0.4, c1=-0.5)
+[88] OK: negative coefficient gives negative spectral mass near threshold (alpha=0.7, c1=-0.2)
+[89] OK: positive coefficients give positive spectral mass near threshold (alpha=0.4)
+[90] OK: leading threshold term dominates O(eps) remainder at alpha=0.2
+[91] OK: leading threshold term dominates O(eps) remainder at alpha=0.5
+[92] OK: leading threshold term dominates O(eps) remainder at alpha=0.8
+[93] OK: PV sum-zero c=[1,-1] fails positivity near second threshold, alpha=0.3
+[94] OK: PV sum-zero c=[1,-1] fails positivity near second threshold, alpha=0.7
+[95] OK: mixed-order combination with alpha>1 has unbounded threshold scaling, alpha=1.2
+[96] OK: mixed-order combination with alpha>1 has unbounded threshold scaling, alpha=1.5
+[97] OK: mixed-order combination with alpha>1 has unbounded threshold scaling, alpha=1.8
+[98] OK: positive atom weight c=3/2 > 0
+[99] OK: positive atom weight c=1 > 0
+[100] OK: negative atom weight forbidden
+[101] OK: derivative identity underlying (w-i0)^(-2)-(w+i0)^(-2)=-2*pi*i*delta'(w)
+[102] OK: endpoint alpha=2 scaling exponent is 1 (non-measure)
+[103] OK: massless limit m->0 recovers archived weight sin(pi*a)/pi * s^(-a)
+
+Total checks: 103
+ALL CHECKS PASSED

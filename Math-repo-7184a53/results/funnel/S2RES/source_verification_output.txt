@@ -1,0 +1,35 @@
+========================================================================
+Verification of global metricity of R_s on S^2 for 1 < s <= 3/2
+========================================================================
+
+[1] Symbolic identities
+  H identity ........................ OK
+  second derivative kernel identity . OK
+  Riesz ratio algebra ............... OK
+  ratio >= 1/(3d) follows from y+y^2 > 0
+
+[2] Bessel coefficient identity
+  max relative error = 3.8128e-33  OK
+
+[3] Integral formulas against the exact s=2 closed form
+  R_2 max relative error         = 1.1172e-32
+  R_2' max relative error        = 3.3423e-33  OK
+
+[4] Monotonicity of sigma_s(t) = w_s(t)/sinh(t)
+  maximum log-derivative sampled = -0.00208332 < 0  OK
+
+[5] Strict concavity: R_s''(gamma) < 0
+  maximum sampled R_s'' = -0.0830427 < 0  OK
+
+[6] Triangle inequality on spherical triples
+  minimum triangle margin sampled = 0.000342565 > 0  OK
+  strict increase at s=3/2 .......... OK
+
+[7] Sharpness checks on collinear triples (eps, eps, 2eps)
+  s=1.5: R(2eps)-2R(eps) = -0.00034256547
+  s=1.6: R(2eps)-2R(eps) = 0.0018931501
+  s=2.0: R(2eps)-2R(eps) = 0.001116172
+
+========================================================================
+ALL CHECKS PASSED
+========================================================================

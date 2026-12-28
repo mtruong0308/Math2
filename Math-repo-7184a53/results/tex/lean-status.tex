@@ -1,0 +1,218 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,
+  pdftitle={What is ours: Lean formalisation status of twisted-open}}
+
+\title{What is ours\\[0.3em]
+{\large the Lean 4 formalisation of \emph{The twisted amplitude of the cone-restricted indefinite sum}}}
+\author{M.~Truong}
+\date{15 December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\section*{Summary}
+
+This note records which numbered statements of \texttt{results/tex/twisted-open.tex}
+(the 15-page note, 24 numbered theorems, lemmas and corollaries) are covered by
+committed, machine-checked Lean 4 / Mathlib proofs in \texttt{results/lean/}, and
+which are not.
+
+All twenty-four numbered statements are covered by committed proofs, with recorded
+shortfalls on several of them: Lemma~3.1 (\texttt{lem:f2}), Theorem~3.2 (\texttt{thm:A}), Corollary~3.3
+(\texttt{cor:shell}), Theorem~3.5 (\texttt{thm:B}), Theorem~4.1 (\texttt{thm:defect}: the $\varphi$-ladder data in
+\texttt{twisted\_open\_defect.lean}, and the concrete $\sqrt D$ reduced-direction vanishing
+in \texttt{twisted\_open\_defect\_sqrt.lean}), Theorem~5.1 (\texttt{thm:S}: $\mathcal S$ a closed linear subspace,
+$c_0$-stable, positive norm-one amplitude, meager, not an algebra), Theorem~5.2
+(\texttt{thm:radial}: the amplitude formula, ladder constancy and absolute convergence in
+\texttt{twisted\_open\_radial.lean}, and the Euler-product sentence at $D=2$ in
+\texttt{twisted\_open\_radial\_euler.lean}), Theorem~5.3
+(\texttt{thm:extension}: every generalised limit is a positive norm-one extension of $\rho$,
+the extensions are not unique, their values at $\varepsilon$ fill the $\liminf$--$\limsup$
+interval, and uniqueness holds exactly on $\mathcal S$; in the arithmetic setup of
+Theorem~5.1), Corollary~5.6 (\texttt{cor:dual}: $\Sigma_{\varepsilon_\theta}(K)=\Delta^{-1}B_K(\theta)$, the equivalence with convergence of $B_K(\theta)$ and the two limit formulas), Theorem~5.7
+(\texttt{thm:torus}: additive characters (i)--(iv), including a from-scratch pointwise
+Birkhoff ergodic theorem), Lemma~5.4
+(\texttt{lem:dual}: the dual-torus identity), Lemma~5.5 (\texttt{lem:H}: the infinite family
+of reduced directions), Theorem~6.1 (\texttt{thm:scale}: the bounded $C^\infty$ interpolation in
+\texttt{twisted\_open\_scale.lean} and the entire strengthening in
+\texttt{twisted\_open\_scale\_entire.lean}),
+Theorem~6.3 (\texttt{thm:logper}: the convergence criterion is proved in the a.e.\ form, and
+pointwise for continuous $h$), Theorem~7.1 (\texttt{thm:phi1}: the ladder decomposition at
+$\varphi$ with the corrected chamber hypothesis), Theorem~7.3 (\texttt{thm:phi2}:
+$a_\eta(\varphi)=\zeta(3)L(3,\chi_5)/\log\varphi=2\zeta_{\mathbb{Z}[\varphi]}(3)/\Delta_\varphi$; the decimal
+enclosure in \texttt{twisted\_open\_phi2\_numerics.lean}),
+Theorems~7.4 and~7.5 (\texttt{thm:phi3},
+\texttt{thm:phi4}: the character values and the Hecke $L$-values at $\varphi$, with the
+ideal-theoretic Hecke $L$ dictionary in \texttt{twisted\_open\_hecke\_ideal.lean}),
+Theorem~8.4 (\texttt{thm:rung}: the rung decomposition at every irrational ratio, the
+optimal constant $B(r)$ and its sharpness over $r$) and Corollary~8.5 (\texttt{cor:rungS}:
+the normalised convergence criterion), and Corollary~5.8 (\texttt{cor:AP}: a real-analytic
+twist outside $\mathcal S$, and $\mathcal S\cap AP$ a proper closed, nowhere dense, meagre
+subspace of the almost-periodic algebra $AP$), Theorem~8.1 (\texttt{thm:graph}: the graph-twist expansion and its absolute convergence, for real growth exponent $p$), Corollary~8.2 (\texttt{cor:bv}: the explicit bounded-variation constant, the exact telescoping identity and the moment law; real exponent and BV on $\mathbb{R}$ in \texttt{twisted\_open\_cor\_bv\_real.lean}), and Theorem~8.7 (\texttt{thm:o1}: the exact expansion for general quadratic algebraic integers in \texttt{twisted\_open\_o1\_general.lean} with a signed boundary correction, and the $r=\sqrt D$ exact staircase in \texttt{twisted\_open\_o1\_sqrtD.lean}). Two remarks are also proved: Remark~3.4
+(\texttt{rem:shellmass}) and Remark~6.2 (\texttt{rem:scale-means}). For Theorem~7.5 the Hecke $L$-value is identified with the ideal-theoretic series
+$\sum_{I\ne0}\psi(NI)N(I)^{-3}=L_{\mathbb{Z}[\varphi]}(3;\psi\circ N)$ over the concrete
+maximal order $\mathbb{Z}[\varphi]$ in \texttt{twisted\_open\_hecke\_ideal.lean} (at $s=3$). All committed theorems have no
+\texttt{sorry}, no \texttt{admit}, no new \texttt{axiom}, and their
+\texttt{\#print axioms} output is exactly
+\texttt{[propext, Classical.choice, Quot.sound]}.
+
+\section{Committed Lean files}
+
+{\small\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{5.4cm}r>{\raggedright\arraybackslash}p{7.2cm}@{}}
+\toprule
+file & lines & contents \\
+\midrule
+\texttt{twisted\_open\_defs.lean} & 259 & shared definitions in \texttt{namespace TwistedOpen}\\
+\texttt{twisted\_open\_block\_law.lean} & 1817 & sequence and finite-family block law, cluster lemmas (m2)\\
+\texttt{twisted\_open\_thm\_B.lean} & 5732 & Lemma~3.1, ladder/shell partition, Theorem~3.2, Theorem~3.5\\
+\texttt{twisted\_open\_shell.lean} & 4034 & Corollary~3.3, Remark~3.4 (sharpness, alphabet)\\
+\texttt{twisted\_open\_defect.lean} & 3068 & Theorem~4.1 (defect at $\varphi$; $\sqrt D$ vanishing abstract)\\
+\texttt{twisted\_open\_defect\_sqrt.lean} & 1293 & Theorem~4.1(iii) at $\sqrt D$: concrete reduced-direction defect vanishes\\
+\texttt{twisted\_open\_thm\_S.lean} & 5415 & Theorem~5.1 (structure of the convergence class $\mathcal S$)\\
+\texttt{twisted\_open\_radial.lean} & 4432 & Theorem~5.2 (radial amplitude formula)\\
+\texttt{twisted\_open\_radial\_euler.lean} & 6475 & Theorem~5.2 Euler-product sentence at $D=2$ (multiplicativity of $a$ and $A$; Euler product)\\
+\texttt{twisted\_open\_extension.lean} & 6296 & Theorem~5.3 (generalised limits as positive norm-one extensions of $\rho$)\\
+\texttt{twisted\_open\_cor56.lean} & 7064 & Corollary~5.6 (the $B_K$ reduction, the convergence equivalence and the limit formulas)\\
+\texttt{twisted\_open\_torus/} & 6469 & 19-file chain: Lemma~5.4, Cor.~5.6 identity, Thm~5.7 (i) reduction, (iii), (iv), Cor.~5.8 first sentence\\
+\texttt{twisted\_open\_corAP.lean} & 10135 & Corollary~5.8 (real-analytic twist outside $\mathcal S$; $\mathcal S\cap AP$ proper closed, nowhere dense, meagre)\\
+\texttt{twisted\_open\_thm\_torus.lean} & 9439 & Theorem~5.7 (i)--(iv); pointwise Birkhoff ergodic theorem proved from scratch\\
+\texttt{twisted\_open\_lem\_H.lean} & 1033 & Lemma~5.5 (kernel $H$: continuity, zero mean, $H(0)$, bound)\\
+\texttt{twisted\_open\_scale.lean} & 710 & Theorem~6.1 (bounded $C^\infty$ part), Remark~6.2\\
+\texttt{twisted\_open\_scale\_entire.lean} & 753 & Theorem~6.1 entire strengthening (Weierstrass interpolation from scratch)\\
+\texttt{twisted\_open\_phi1.lean} & 2037 & Theorem~7.1 (ladder decomposition at $\varphi$), Remark~7.2 counterexample, Theorem~7.3 conditional\\
+\texttt{twisted\_open\_phi2.lean} & 5589 & Theorem~7.3 (Dedekind-zeta identity $\zeta(6)\sum_d N_R(d)^{-3}=\zeta(3)L(3,\chi_5)$; unconditional $a_\eta(\varphi)$)\\
+\texttt{twisted\_open\_phi2\_numerics.lean} & 774 & Theorem~7.3 decimal enclosure $|a_\eta(\varphi)-2.1353340841|<10^{-10}$\\
+\texttt{twisted\_open\_phi3\_phi4.lean} & 5244 & Theorems~7.4 and~7.5 (character values and Hecke $L$-values at $\varphi$)\\
+\texttt{twisted\_open\_hecke\_ideal.lean} & 6497 & Theorem~7.5 ideal-theoretic Hecke $L$ dictionary (class number one; ideal series $=$ \texttt{heckeL} at $s=3$)\\
+\texttt{twisted\_open\_logper.lean} & 1504 & Theorem~6.3 (log-periodic law; companion ranges $\pm\frac13$, $\pm\frac{e-1}{e+1}$)\\
+\texttt{twisted\_open\_rung.lean} & 2809 & Theorem~8.4 and Corollary~8.5 (rung reduction, remainder bound and convergence criterion)\\
+\texttt{twisted\_open\_o1\_sqrtD.lean} & 5279 & Theorem~8.7 at $r=\sqrt D$ (exact staircase, periodic expansion, mean, amplitude; general case open)\\
+\texttt{twisted\_open\_o1\_general.lean} & 4316 & Theorem~8.7 general quadratic $r$ (exact expansion with signed $I_{\rm corr}\in\{-1,0,1\}$, periodic form and mean)\\
+\texttt{twisted\_open\_cor\_bv.lean} & 6233 & Theorem~8.1 and Corollary~8.2 (graph twists, BV constant, telescoping identity, moment law)\\
+\texttt{twisted\_open\_cor\_bv\_real.lean} & 7108 & Corollary~8.2 with real exponent and BV on $\mathbb{R}$\\
+\texttt{twisted\_open\_graph.lean} & 4981 & Theorem~8.1 (graph-twist expansion and absolute convergence, real exponent $p$)\\
+\texttt{twisted\_open\_toolbox.lean} & 2173 & accepted real-analysis toolkit (round 1, m2)\\
+\bottomrule
+\end{longtable}}
+
+All files compile (exit 0) under Lean 4.33.1 / Mathlib; the torus chain in
+\texttt{twisted\_open\_torus/} uses local imports and is compiled in dependency order by
+its \texttt{compile.sh} with \texttt{LEAN\_PATH}. The accompanying \texttt{.md} files in
+\texttt{results/lean/} are reports and audits; \texttt{twisted-open-partial-audit.md}
+records the audit of the salvaged partial files of members m4, m5 and m6.
+
+\section{Theorem-by-theorem ledger}
+
+{\small\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.05cm}>{\raggedright\arraybackslash}p{9.4cm}>{\raggedright\arraybackslash}p{2.55cm}@{}}
+\toprule
+item & content & status \\
+\midrule
+Lemma 3.1 & bounded rapidity $0<\vartheta(d)\le\Delta$ of reduced directions & proved\\
+Theorem 3.2 & $\liminf$/$\limsup$ and existence of $a_\eta$ via $\Sigma_\varepsilon(K)$; limit-point set is a closed interval & proved\\
+Corollary 3.3 & shell partition $E_k$, constant shell weight $2\zeta(6)W$, bound, Cesàro criterion & proved\\
+Theorem 3.5 & every closed $[A,B]\subseteq[-a_\eta,a_\eta]$ is a limit-point set; maximal defect $2a_\eta$ attained & proved\\
+\midrule
+Theorem 4.1 & the defect at $\varphi$ & proved\\
+\midrule
+Theorem 5.1 & structure of the convergence class $\mathcal S$ & proved\\
+Theorem 5.2 & radial twists and Euler product at $D=2$ & proved\\
+Theorem 5.3 & extensions of $\rho$ & proved (Setup scope; generalised limits via \texttt{IsGenLim})\\
+Lemma 5.4 & dual-torus identity & proved\\
+Lemma 5.5 & regularity of $H$ & proved (infinite reduced family)\\
+Corollary 5.6 & $\Sigma_{\varepsilon_\theta}=\Delta^{-1}B_K(\theta)$ & proved\\
+Theorem 5.7 & additive characters (i)--(iv) & proved\\
+Corollary 5.8 & analytic twist outside $\mathcal S$; $\mathcal S\cap AP$ meager & proved\\
+\midrule
+Theorem 6.1 & value realisation by bounded $C^\infty$ (or entire) $F\circ v$ & proved (bounded $C^\infty$ and entire)\\
+Theorem 6.3 & log-periodic law & proved (a.e.\ convergence criterion; pointwise for continuous $h$)\\
+\midrule
+Theorem 7.1 & ladder decomposition at $\varphi$ (with the corrected chamber hypothesis) & proved\\
+Theorem 7.3 & $a_\eta(\varphi)=\zeta(3)L(3,\chi_5)/\log\varphi$ & proved (including decimal enclosure)\\
+Theorem 7.4 & character values at $\varphi$ & proved (ladder mean $-\frac13$, atoms, $\rho(\chi_e)=-\frac5{16}$, $\rho((-1)^{Q_0})=-\frac{31}{32}$)\\
+Theorem 7.5 & Hecke $L$-values at $\varphi$ & proved (ideal-theoretic dictionary; $\rho(\chi_5\circ N_R)=\frac{124}{125}$)\\
+\midrule
+Theorem 8.1 & graph twists identity & proved (real exponent $p$)\\
+Corollary 8.2 & bounded variation and telescoping identity & proved (real exponent via $|\vartheta|^{2p}$; BV on $\mathbb{R}$)\\
+Theorem 8.4 & rung reduction at irrational ratios & proved\\
+Corollary 8.5 & remainder convergence and the convergence criterion & proved (normalised form)\\
+Theorem 8.7 & exact $O(1)$ term at a quadratic irrational & proved (general $r$; signed $I_{\rm corr}\in\{-1,0,1\}$; paper's $\{0,1\}$-valued $I_{\mathcal O}$ needs correction; boundary-set countability open)\\
+\bottomrule
+\end{longtable}}
+
+The two remarks proved are Remark~3.4 (\texttt{rem\_shellmass} in
+\texttt{twisted\_open\_shell.lean}: every bounded sequence $|x_k|\le M C_0$ is
+$G_\varepsilon(k)$ for some $|\varepsilon|\le M$, and the $\{\pm1\}$-alphabet) and
+Remark~6.2 (\texttt{cO\_succ\_sub}, \texttt{abs\_cO\_succ\_sub\_le},
+\texttt{not\_exists\_cO\_alternating} in \texttt{twisted\_open\_scale.lean}).
+Theorem~3.2 is proved at actual strength in \texttt{twisted\_open\_thm\_B.lean} for
+$\liminf$, $\limsup$ and the convergence criterion
+(\texttt{Phi\_liminf\_limsup\_eq\_SigmaEps}, \texttt{Phi\_tendsto\_iff\_SigmaEps},
+\texttt{Phi\_realCluster\_eq\_SigmaEps}); the closed-interval cluster-set clause is
+proved in sequence/finite-family form in \texttt{twisted\_open\_block\_law.lean}
+(\texttt{stair\_cluster\_eq\_Icc}, \texttt{family\_cluster\_eq\_Icc},
+\texttt{seqCluster\_eq\_Icc\_liminf\_limsup}) and transfers to the actual staircase
+through \texttt{Phi\_realCluster\_eq\_SigmaEps} and the weighted-mean cluster lemma.
+A definition-level erratum: \texttt{TwistedOpen.BK} in \texttt{twisted\_open\_defs.lean}
+(and its copies in the other files) applies \texttt{sigmaDual} after \texttt{Uact\^{}[k]},
+whereas the paper's \texttt{B\_K} has \texttt{U\^{}k(sigmaDual $\theta$)}; \texttt{BK} is
+unused, and Corollary~5.6 is proved for the paper's order in \texttt{twisted\_open\_cor56.lean}.
+
+\section{Pre-existing Lean files (not produced in this round)}
+
+The following results in \texttt{results/lean/} predate this formalisation round and are
+not counted as ``ours'' above, but they cover fragments of the ledger:
+\begin{itemize}
+\item \texttt{thm\_13\_4\_orbit.lean}: \texttt{PellData.etaR\_le\_Delta} and
+  \texttt{reduced\_iff} (a proof of Lemma~3.1 at general Pell data).
+\item \texttt{A1\_lem\_onet.lean}: the untwisted, axis-free case of the rung estimate
+  (a fragment of Theorem~8.4, superseded by \texttt{twisted\_open\_rung.lean}).
+\item \texttt{twisted\_T1.lean}: $N_R(Mx)=N_R(x)$, $M\in SL_2(\mathbb Z)$ (a fragment
+  of Theorem~7.1); \texttt{twisted\_T2.lean}: the finite four-atom arithmetic at
+  $\varphi$ (core of Theorem~7.4); \texttt{twisted\_T3.lean}: the $q^{-6}$ law and
+  $q=3$ ray average; \texttt{twisted\_T4.lean}: the $\sqrt2$ block law.
+\item \texttt{step5\_chi5.lean}, \texttt{genus\_lvalue.lean}: the Dirichlet series
+  identity for $\zeta(3)L(3,\chi_5)$ (a fragment of Theorem~7.3).
+\end{itemize}
+
+\section{Errata in \texttt{twisted-open.tex}}
+
+Two statements were corrected in the paper (commit \texttt{4880127}):
+\begin{enumerate}
+\item \texttt{thm:phi1}: added the chamber hypothesis $n_4>0$ (equivalently
+  $n\in\{N_R>0,\vartheta>0\}$); the previous wording is refuted by
+  $n=(-10,1)$, which has $N_R=89>0$ and $n_0=1>0$ but $n_4=-10<0$ and
+  $\vartheta(n)<0$ (Remark~7.2).
+\item \texttt{cor:rungS}: the criterion is convergence of the normalised sums
+  $L_\varepsilon(T)/T$, not of $L_\varepsilon(T)$ itself; at $r=\sqrt2$,
+  $\varepsilon\equiv1$ has $L_\varepsilon(T)=2\sum_{q:\,T_q<T}W_q$ divergent along
+  the Pell denominators where $W_q=1$, although $1\in\mathcal S$ (Remark~8.6).
+\end{enumerate}
+
+\section{Open items and Mathlib gaps}
+
+Every numbered statement of the paper is now covered by a committed proof. The one
+recorded caveat is Theorem~8.7: it is proved for general quadratic $r$ with a signed
+boundary correction $I_{\rm corr}\in\{-1,0,1\}$ (for $\lambda_{\mathcal O}>0$ the correction is
+$+w_{\mathcal O}$, which the paper's $\{0,1\}$-valued $I_{\mathcal O}$ cannot represent), and
+countability of its boundary set is not proved. Mathlib still has no general
+Dedekind-zeta/Hecke $L$-function dictionary for real quadratic orders; the dictionary is
+proved concretely for $\mathbb{Z}[\varphi]$ in \texttt{twisted\_open\_hecke\_ideal.lean}. The pointwise Birkhoff ergodic theorem and the Weierstrass
+interpolation theorem missing from Mathlib are now proved from scratch in
+\texttt{twisted\_open\_thm\_torus.lean} and \texttt{twisted\_open\_scale\_entire.lean}. Lemma~5.5 was first submitted for a finite
+family $P$ of reduced directions and rejected, because the paper sums over all of
+them; the resubmission with the infinite reduced family was accepted
+(\texttt{twisted\_open\_lem\_H.lean}).
+
+\end{document}

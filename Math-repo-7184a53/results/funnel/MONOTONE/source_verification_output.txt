@@ -1,0 +1,114 @@
+=== 1. Negative-order integral identity (1.2) ===
+PASS: integral identity (1.2) relative error < 1e-40 (max=1.1918e-71)
+
+=== 2. Sufficiency on random positive-definite matrices ===
+PASS: random monotonicity A<=B => A^p>=B^p for p in [-0.25, -0.5, -0.75, -1.0] (worst eig=1.306e-02)
+PASS: random resolvent monotonicity/convexity checks passed (worst dec=3.600e-03, conv=5.360e-05)
+PASS: random convexity slack >= 0 for p in [-0.25, -0.5, -0.75, -1.0, 1.25, 1.5, 1.75, 2.0] (worst eig=3.189e-05)
+
+=== 3. Scalar convexity/concavity failures ===
+PASS: 0<p<1 strict scalar concavity => convexity fails at p=0.1
+PASS: 0<p<1 strict scalar concavity => convexity fails at p=0.25
+PASS: 0<p<1 strict scalar concavity => convexity fails at p=0.5
+PASS: 0<p<1 strict scalar concavity => convexity fails at p=0.75
+PASS: 0<p<1 strict scalar concavity => convexity fails at p=0.9
+PASS: p<0 or p>1 scalar convexity => concavity fails at p=-2.0
+PASS: p<0 or p>1 scalar convexity => concavity fails at p=-1.5
+PASS: p<0 or p>1 scalar convexity => concavity fails at p=-1.0
+PASS: p<0 or p>1 scalar convexity => concavity fails at p=-0.5
+PASS: p<0 or p>1 scalar convexity => concavity fails at p=1.1
+PASS: p<0 or p>1 scalar convexity => concavity fails at p=1.5
+PASS: p<0 or p>1 scalar convexity => concavity fails at p=2.5
+PASS: p<0 or p>1 scalar convexity => concavity fails at p=3.0
+
+=== 4. Positive-definite monotonicity counterexamples ===
+PASS: monotonicity perturbed pair A_eps, B_eps is positive definite
+PASS: monotonicity perturbed pair satisfies A_eps <= B_eps
+PASS: archived singular determinant formula (3.1) < 0 at q=1.1
+PASS: B_eps^q - A_eps^q has negative eigenvalue at q=1.1 (min=-1.037e-02)
+PASS: inverted pair satisfies X<=Y for q=1.1
+PASS: t^(-q) fails nonincreasing monotonicity on inverted pair at q=1.1
+PASS: archived singular determinant formula (3.1) < 0 at q=1.5
+PASS: B_eps^q - A_eps^q has negative eigenvalue at q=1.5 (min=-5.770e-02)
+PASS: inverted pair satisfies X<=Y for q=1.5
+PASS: t^(-q) fails nonincreasing monotonicity on inverted pair at q=1.5
+PASS: archived singular determinant formula (3.1) < 0 at q=2.0
+PASS: B_eps^q - A_eps^q has negative eigenvalue at q=2.0 (min=-1.147e-01)
+PASS: inverted pair satisfies X<=Y for q=2.0
+PASS: t^(-q) fails nonincreasing monotonicity on inverted pair at q=2.0
+PASS: archived singular determinant formula (3.1) < 0 at q=3.0
+PASS: B_eps^q - A_eps^q has negative eigenvalue at q=3.0 (min=-1.944e-01)
+PASS: inverted pair satisfies X<=Y for q=3.0
+PASS: t^(-q) fails nonincreasing monotonicity on inverted pair at q=3.0
+PASS: archived singular determinant formula (3.1) < 0 at q=5.0
+PASS: B_eps^q - A_eps^q has negative eigenvalue at q=5.0 (min=-2.566e-01)
+PASS: inverted pair satisfies X<=Y for q=5.0
+PASS: t^(-q) fails nonincreasing monotonicity on inverted pair at q=5.0
+
+=== 5. Convexity counterexample for p>2 ===
+PASS: symbolic trace of M_lambda equals (lambda+1)/2
+PASS: symbolic determinant of M_lambda equals lambda/8
+PASS: p=2.01: alpha_lambda r_+^p = 1.01396 > 1/4
+PASS: p=2.01: alpha_lambda r_+^p >= 2^(p-4)
+PASS: p=2.05: alpha_lambda r_+^p = 1.07177 > 1/4
+PASS: p=2.05: alpha_lambda r_+^p >= 2^(p-4)
+PASS: p=2.1: alpha_lambda r_+^p = 1.1487 > 1/4
+PASS: p=2.1: alpha_lambda r_+^p >= 2^(p-4)
+PASS: p=2.5: alpha_lambda r_+^p = 2.00073 > 1/4
+PASS: p=2.5: alpha_lambda r_+^p >= 2^(p-4)
+PASS: p=3.0: alpha_lambda r_+^p = 4.01581 > 1/4
+PASS: p=3.0: alpha_lambda r_+^p >= 2^(p-4)
+PASS: p=4.0: alpha_lambda r_+^p = 16.012 > 1/4
+PASS: p=4.0: alpha_lambda r_+^p >= 2^(p-4)
+PASS: p=5.0: alpha_lambda r_+^p = 62.5731 > 1/4
+PASS: p=5.0: alpha_lambda r_+^p >= 2^(p-4)
+PASS: p=10.0: alpha_lambda r_+^p = 50957.6 > 1/4
+PASS: p=10.0: alpha_lambda r_+^p >= 2^(p-4)
+PASS: p=2.5: projection-family slack has negative eig and <v,Sv>=-1.78196
+PASS: p=2.5: perturbed pair is positive definite (eps=9.438e-07)
+PASS: p=2.5: positive-definite perturbed slack has negative eig (-2.877e+00)
+PASS: p=3.0: projection-family slack has negative eig and <v,Sv>=-3.78125
+PASS: p=3.0: perturbed pair is positive definite (eps=9.429e-06)
+PASS: p=3.0: positive-definite perturbed slack has negative eig (-5.140e+00)
+PASS: p=4.0: projection-family slack has negative eig and <v,Sv>=-15.7656
+PASS: p=4.0: perturbed pair is positive definite (eps=1.371e-05)
+PASS: p=4.0: positive-definite perturbed slack has negative eig (-1.823e+01)
+PASS: p=5.0: projection-family slack has negative eig and <v,Sv>=-62.324
+PASS: p=5.0: perturbed pair is positive definite (eps=7.774e-06)
+PASS: p=5.0: positive-definite perturbed slack has negative eig (-6.713e+01)
+PASS: p=10.0: projection-family slack has negative eig and <v,Sv>=-50957.4
+PASS: p=10.0: perturbed pair is positive definite (eps=9.786e-08)
+PASS: p=10.0: positive-definite perturbed slack has negative eig (-5.112e+04)
+
+=== 6. Convexity counterexample for p<-1 ===
+PASS: q=1.01: sigma_q=0.0098517314 satisfies (1-sigma/2)^(q+1)<1-sigma
+PASS: q=1.01: (S_r,d)_{11} = -2.475283e-05 < 0
+PASS: q=1.01: S_r,d has a negative eigenvalue (-2.475283e-05)
+PASS: q=1.01: finite-(r,d) entry agrees with limit (3.20) (diff=4.384e-11)
+PASS: q=1.05: sigma_q=0.046457607 satisfies (1-sigma/2)^(q+1)<1-sigma
+PASS: q=1.05: (S_r,d)_{11} = -5.954668e-04 < 0
+PASS: q=1.05: S_r,d has a negative eigenvalue (-5.954669e-04)
+PASS: q=1.05: finite-(r,d) entry agrees with limit (3.20) (diff=5.760e-09)
+PASS: q=1.2: sigma_q=0.15151515 satisfies (1-sigma/2)^(q+1)<1-sigma
+PASS: q=1.2: (S_r,d)_{11} = -8.369597e-03 < 0
+PASS: q=1.2: S_r,d has a negative eigenvalue (-8.369597e-03)
+PASS: q=1.2: finite-(r,d) entry agrees with limit (3.20) (diff=6.474e-09)
+PASS: q=1.5: sigma_q=0.26666667 satisfies (1-sigma/2)^(q+1)<1-sigma
+PASS: q=1.5: (S_r,d)_{11} = -4.224835e-02 < 0
+PASS: q=1.5: S_r,d has a negative eigenvalue (-4.224835e-02)
+PASS: q=1.5: finite-(r,d) entry agrees with limit (3.20) (diff=1.278e-08)
+PASS: q=2.0: sigma_q=0.33333333 satisfies (1-sigma/2)^(q+1)<1-sigma
+PASS: q=2.0: (S_r,d)_{11} = -1.266667e-01 < 0
+PASS: q=2.0: S_r,d has a negative eigenvalue (-1.266667e-01)
+PASS: q=2.0: finite-(r,d) entry agrees with limit (3.20) (diff=4.552e-08)
+PASS: q=5.0: sigma_q=0.26666667 satisfies (1-sigma/2)^(q+1)<1-sigma
+PASS: q=5.0: (S_r,d)_{11} = -6.331595e-01 < 0
+PASS: q=5.0: S_r,d has a negative eigenvalue (-6.331595e-01)
+PASS: q=5.0: finite-(r,d) entry agrees with limit (3.20) (diff=6.841e-08)
+
+=== 7. Order-n independence by embedding ===
+PASS: embedded 3x3 p=3 slack has negative eigenvalue (-5.140e+00)
+
+=== 8. Summary ===
+All analytic identities and explicit counterexamples verified.
+ALL CHECKS PASSED

@@ -1,0 +1,23 @@
+import Main
+import TitchmarshBridge
+
+#print axioms WeilNoGo.not_softStripBound
+#print axioms WeilSharp.horizontalGrowthBoundStrip_imp_goodHeightGrowthBound
+#print axioms WeilSharp.exists_bad_height_near_zero
+#print axioms WeilSharp.no_poly_bound_of_predicate_accumulates
+#print axioms WeilSharp.not_horizontalGrowthBoundStrip_of_zeroInStrip
+#print axioms WeilSharp.not_pointwise_poly_bound_of_zeroInStrip
+#print axioms WeilCritLineRe.contourErrMult_re_eq_neg_hcorr_noHSig
+#print axioms WeilCritLineRe.contourShiftMult_of_goodHeightGrowthBound
+#print axioms WeilCritLineRe.explicitFormula31Mult_of_goodHeightGrowthBound
+#print axioms WeilCritLineRe.contourShiftReal_of_goodHeightGrowthBound_and_simple
+#print axioms WeilCritLineRe.explicitFormula31_of_goodHeightGrowthBound_simple
+#print axioms WeilSharp.goodHeightGrowthBound_iff
+#print axioms WeilSharp.contourShiftMult_of_goodHeight
+#print axioms WeilSharp.explicitFormula31Mult_of_goodHeight
+#print axioms WeilSharp.contourShiftReal_of_goodHeight_and_simple
+#print axioms WeilSharp.explicitFormula31_of_goodHeight_and_simple
+#print axioms WeilSharp.goodHeightGrowthBound_of_partialFractionBound
+#print axioms WeilSharp.contourShiftMult_of_partialFractionBound
+#print axioms WeilSharp.explicitFormula31Mult_of_partialFractionBound
+#print axioms WeilSharp.explicitFormula31_of_partialFractionBound_simple

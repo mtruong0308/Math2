@@ -1,0 +1,64 @@
+==============================================================================
+A. Ramanujan-sum arithmetic (P = 30, 210, 2310)
+==============================================================================
+P=  30  phi(P)=  8  max|c_product-c_divisor|=0.0  max|c_product-c_fourier|=1.792e-79
+         Parseval sum c^2 = 240  (P*phi(P)=240)  unit/prime mismatches < 5^2: 0
+         max |c_P(m)|/gcd(m,P) = 1.0 (for m != 0)
+P= 210  phi(P)= 48  max|c_product-c_divisor|=0.0  max|c_product-c_fourier|=7.658e-78
+         Parseval sum c^2 = 10080  (P*phi(P)=10080)  unit/prime mismatches < 7^2: 0
+         max |c_P(m)|/gcd(m,P) = 1.0 (for m != 0)
+P=2310  phi(P)=480  max|c_product-c_divisor|=0.0  max|c_product-c_fourier|=1.122e-75
+         Parseval sum c^2 = 1108800  (P*phi(P)=1108800)  unit/prime mismatches < 11^2: 0
+         max |c_P(m)|/gcd(m,P) = 1.0 (for m != 0)
+
+==============================================================================
+B. Poisson-Ramanujan identity and rigorous dual truncation bound
+   eps = 1e-30; M is the least integer with bound <= eps
+==============================================================================
+P= 30 t= 0.7 phi= 8 M=  66  direct=0.4965853037914107843994
+      dual  =0.4965853037914107843994  |diff|=1.7401e-32  bound=1.8496e-31  OK
+P= 30 t= 3.0 phi= 8 M= 136  direct=0.04978706836786394297934
+      dual  =0.04978706836786394297934  |diff|=1.1008e-31  bound=6.8952e-31  OK
+P=210 t= 0.7 phi=48 M= 466  direct=0.4965853037914095147048
+      dual  =0.4965853037914095147048  |diff|=1.2209e-33  bound=9.804e-31  OK
+P=210 t= 3.0 phi=48 M= 966  direct=0.04978706836786394297934
+      dual  =0.04978706836786394297934  |diff|=1.838e-33  bound=8.8178e-31  OK
+
+==============================================================================
+C. Dual-width growth from the rigorous bound (eps=1e-30)
+   P_y = product of primes <= y: 30 (y=5), 210 (y=7), 2310 (y=11)
+==============================================================================
+P=  30 t= 0.7  M=   66  M/(P sqrt(t))=2.6295029
+P=  30 t= 3.0  M=  136  M/(P sqrt(t))=2.6173212
+P= 210 t= 0.7  M=  466  M/(P sqrt(t))=2.6522692
+P= 210 t= 3.0  M=  966  M/(P sqrt(t))=2.6558112
+P=2310 t= 0.7  M= 5215  M/(P sqrt(t))=2.6983191
+P=2310 t= 3.0  M=10795  M/(P sqrt(t))=2.6980503
+
+==============================================================================
+D. Inclusion-exclusion: theta_P(t) = sum_{d|P} mu(d) theta_full(d^2 t)
+==============================================================================
+P= 30 t= 0.7  |inclusion-exclusion diff|=5.2711e-82
+P= 30 t= 3.0  |inclusion-exclusion diff|=0.0
+P=210 t= 0.7  |inclusion-exclusion diff|=5.2711e-82
+P=210 t= 3.0  |inclusion-exclusion diff|=0.0
+
+==============================================================================
+E. Exact modularity check F_P(gamma z) = nu (cz+d)^(1/2) F_P(z)
+   P=30, level 4P^2=3600, gamma in Gamma_0(3600)
+==============================================================================
+gamma1=(1,0;3600,1): Im z=0.000277778, Im gamma z=0.000138889, N=614
+   |F(gamma z) - nu(cz+d)^(1/2)F(z)| = 8.4338e-81  OK
+gamma2=(5143,10;3600,7): Im z=0.00194444, Im gamma z=1.98413e-5, N=1460
+   |F(gamma z) - nu(cz+d)^(1/2)F(z)| = 4.0668e-76  OK
+
+==============================================================================
+F. Prime extraction: Theta_pr = sum_{p<=y} + theta_{P_y}^+ - e^{-t} - E_y
+   E_y = sum_{composite n, P^-(n)>y} e^{-t n^2}, bound using next prime q>y
+==============================================================================
+y= 5 P= 30 t=0.01 q= 7  E_y=3.7375713e-11  bound=7.5514196e-11  residual=0.0  OK
+y= 5 P= 30 t= 0.1 q= 7  E_y=5.319795e-105  bound=5.8626312e-105  residual=0.0  OK
+y= 5 P= 30 t= 0.7 q= 7  E_y=1.2057694e-730  bound=1.2233462e-730  residual=1.3178e-82  OK
+y= 7 P=210 t=0.01 q=11  E_y=2.5998297e-64  bound=3.6741395e-64  residual=4.2169e-81  OK
+y= 7 P=210 t= 0.1 q=11  E_y=1.4107467e-636  bound=1.469042e-636  residual=0.0  OK
+y= 7 P=210 t= 0.7 q=11  E_y=1.1120987e-4451  bound=1.1186636e-4451  residual=1.3178e-82  OK

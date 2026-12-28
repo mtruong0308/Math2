@@ -1,0 +1,39 @@
+=== Check 1: symbolic identity H'''(w) = beta(beta+1)(beta+2)(w^{beta-1}+w^{-beta-3}) > 0 ===
+[PASS] symbolic third derivative matches expected positive formula
+[PASS] H(1)=0
+[PASS] H'(1)=0
+[PASS] H''(1)=0
+[PASS] H''' positive on sample grid beta>0, w>=1
+=== Check 2: Loewner determinant negative for alpha > 1 ===
+[PASS] det L_alpha(s,t)<0 on 175 grid pairs (max det=-6.006e-10)
+[PASS] alpha=2 determinant equals -(t-s)^2 symbolically
+=== Check 3: finite-difference Frechet derivative equals Loewner/Schur formula ===
+[PASS] alpha=0.3: finite-difference vs Loewner formula relative error 4.46e-10
+[PASS] alpha=0.5: finite-difference vs Loewner formula relative error 8.55e-10
+[PASS] alpha=1.5: finite-difference vs Loewner formula relative error 7.56e-10
+[PASS] alpha=2.0: finite-difference vs Loewner formula relative error 1.27e-10
+[PASS] alpha=-0.5: finite-difference vs Loewner formula relative error 5.89e-10
+=== Check 4: positive integral representation for 0 < alpha < 1 ===
+[PASS] alpha=0.25: positive integral representation error 9.15e-10
+[PASS] alpha=0.5: positive integral representation error 1.27e-09
+[PASS] alpha=0.75: positive integral representation error 8.76e-10
+=== Check 5: non-power log identity and finite difference ===
+[PASS] log derivative integral vs finite difference error 3.38e-10
+=== Check 6: Loewner matrices for operator-monotone and non-monotone functions ===
+[PASS] sqrt: Loewner matrix PSD (min eig=1.77e-05)
+[PASS] log: Loewner matrix PSD (min eig=4.00e-05)
+[PASS] t/(1+t): Loewner matrix PSD (min eig=-1.47e-16)
+[PASS] t^2: Loewner matrix not PSD (min eig=-1.72e+00)
+[PASS] t^1.5: Loewner matrix not PSD (min eig=-4.36e-01)
+[PASS] negative order p=-0.5: D_p(X)[I] negative on diagonal
+=== Check 7: 4x4 block embedding and two-dimensional spectral compression ===
+[PASS] 4x4 compression equals 2x2 Loewner matrix
+[PASS] 2x2 compressed determinant negative (-0.9444+0.0000j)
+[PASS] full 4x4 D_alpha(X)[Y] has a negative eigenvalue
+[PASS] scalar X=cI yields positive semidefinite derivative
+=== Check 8: finite-t resolvent identity (5.9) for fractional powers ===
+[PASS] alpha=0.35: finite-t identity error 7.73e-14
+[PASS] alpha=0.5: finite-t identity error 2.17e-16
+[PASS] alpha=0.8: finite-t identity error 6.33e-12
+
+ALL CHECKS PASSED (29 checks)

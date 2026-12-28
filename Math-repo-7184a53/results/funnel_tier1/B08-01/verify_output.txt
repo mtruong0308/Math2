@@ -1,0 +1,122 @@
+==============================================================================
+S1. Symbolic metric variation of Q_g(k)^s and trace identity
+==============================================================================
+PASS | S1: d(Q^s)/dg^11 = s q^(2s-2) v_1^2 
+PASS | S1: d(Q^s)/dg^22 = s q^(2s-2) v_2^2 
+PASS | S1: d(Q^s)/dg^33 = s q^(2s-2) v_3^2 
+PASS | S1: d(Q^s)/dg^{12} = 2 s q^(2s-2) v1 v2 
+PASS | S1: sum_i b_{ii} = s lambda (exact trace identity) 
+
+==============================================================================
+S2. Riesz Fourier calculus and exact stress-kernel tail
+==============================================================================
+PASS | S2: A = c_3(-2s)/(2pi)^3 = -K_{3,s} | ratio simplified to -1
+PASS | S2: inverse FT identity i=j=1 
+PASS | S2: inverse FT identity i=1,j=2 
+PASS | S2: trace of inverse FT = A r^{-3-2s} 
+PASS | S2: s*A/(2s) = A/2 = -K/2 
+Numerical K_{3,s}:
+  s=3/4: K_3s = 0.119050567377
+  s=4/5: K_3s = 0.110683858970
+  s=9/10: K_3s = 0.073487221229
+  s=1: K_3s = 0.000000000000
+PASS | S2: K_{3,s} -> 0 at s=1 (1/Gamma(1-s) zero) | K(1)=0.000000000000
+PASS | S2: -2 c^2 b_cont = -(s/2)|p|^{2s-2}p_i p_j/(|p|^{2s}+m^2)^2 
+
+==============================================================================
+S3. Finite-torus exact identities (N=6, eps=0.7, s=0.8, m2=1.2)
+==============================================================================
+PASS | S3: pointwise trace sum_i b_ii = s lambda on torus | max err 1.78e-15
+PASS | S3: b_ij(k) real and even under k -> -k | max err 5.72e-16
+PASS | S3: free covariance metric variation dC/dh^{12} = -4 c^2 b_12 | max relative error 2.51e-10
+PASS | S3: free covariance metric variation dC/dh^{11} = -2 c^2 b_11 + (1/2)c | max relative error 5.11e-11
+PASS | S3: real-space kernels B_ij(z) are real and even | max symmetry err 2.22e-16
+
+==============================================================================
+S4. Wick combinatorics, one-loop covariance, mass counterterm cancellation
+==============================================================================
+PASS | S4: Wick Cov(x y, w^4) = 12 Cxw Cyw Cww | 12*cww*cxw*cyw
+  Free coincident covariance C_0(0) = (1/V) sum_k c(k) = 0.194887575504
+PASS | S4: lattice convolution identity eps^3 sum_w C(w)^2 = (1/V) sum_k c(k)^2 | lhs=1.663076657365e-02, rhs=1.663076657365e-02
+PASS | S4: counterterm cancels one-loop covariance correction pointwise 
+PASS | S4: renorm covariance equals free covariance to O(lambda) 
+
+==============================================================================
+S5. One-loop translation-Ward source is pure trace (symbolic)
+==============================================================================
+PASS | S5: linearized Ward source A1_j = alpha (p_j+q_j) | alpha*(p + q)
+PASS | S5: V1 = alpha delta_ij is pure trace local mass insertion 
+PASS | S5: m6 normalization alpha=(3/2)G0(0)=3C(0) 
+PASS | S5: DGR covariance convention alpha=6C(0) is the same after G=2C 
+
+==============================================================================
+S6. Exact lattice stress-kernel tail (FFT vs analytic formula; N=128)
+==============================================================================
+  K_3s(s=0.8) = 0.110683858970
+  z            component    FFT value          analytic tail       ratio
+  (12, 0, 0)   (0,0)     -2.25345832e-06   -2.16333146e-06   1.041661
+PASS | S6: tail ratio near 1 at z=(12, 0, 0), comp=(0,0) | ratio=1.041661
+  (12, 0, 0)   (1,1)      6.28357271e-07    6.00925405e-07   1.045649
+PASS | S6: tail ratio near 1 at z=(12, 0, 0), comp=(1,1) | ratio=1.045649
+PASS | S6: off-axis tail vanishing at z=(12, 0, 0), comp=(0,1) | val=4.63e-37
+  (16, 0, 0)   (0,0)     -5.89196628e-07   -5.75976650e-07   1.022952
+PASS | S6: tail ratio near 1 at z=(16, 0, 0), comp=(0,0) | ratio=1.022952
+  (16, 0, 0)   (1,1)      1.63923012e-07    1.59993514e-07   1.024560
+PASS | S6: tail ratio near 1 at z=(16, 0, 0), comp=(1,1) | ratio=1.024560
+PASS | S6: off-axis tail vanishing at z=(16, 0, 0), comp=(0,1) | val=4.63e-37
+  (12, 8, 0)   (0,0)     -5.59825638e-07   -5.63486628e-07   0.993503
+PASS | S6: tail ratio near 1 at z=(12, 8, 0), comp=(0,0) | ratio=0.993503
+  (12, 8, 0)   (1,1)     -1.13719156e-07   -1.07141824e-07   1.061389
+PASS | S6: tail ratio near 1 at z=(12, 8, 0), comp=(1,1) | ratio=1.061389
+  (12, 8, 0)   (0,1)     -5.54788095e-07   -5.47613765e-07   1.013101
+PASS | S6: tail ratio near 1 at z=(12, 8, 0), comp=(0,1) | ratio=1.013101
+  (12, 8, 6)   (0,0)     -3.01556176e-07   -3.06379389e-07   0.984257
+PASS | S6: tail ratio near 1 at z=(12, 8, 6), comp=(0,0) | ratio=0.984257
+  (12, 8, 6)   (1,1)     -3.87425378e-08   -3.69061214e-08   1.049759
+PASS | S6: tail ratio near 1 at z=(12, 8, 6), comp=(1,1) | ratio=1.049759
+  (12, 8, 6)   (0,1)     -3.22355622e-07   -3.23367921e-07   0.996870
+PASS | S6: tail ratio near 1 at z=(12, 8, 6), comp=(0,1) | ratio=0.996870
+  (16, 12, 0)  (0,0)     -1.11091882e-07   -1.11432680e-07   0.996942
+PASS | S6: tail ratio near 1 at z=(16, 12, 0), comp=(0,0) | ratio=0.996942
+  (16, 12, 0)  (1,1)     -3.82823234e-08   -3.76027975e-08   1.018071
+PASS | S6: tail ratio near 1 at z=(16, 12, 0), comp=(1,1) | ratio=1.018071
+  (16, 12, 0)  (0,1)     -1.27141844e-07   -1.26565514e-07   1.004554
+PASS | S6: tail ratio near 1 at z=(16, 12, 0), comp=(0,1) | ratio=1.004554
+PASS | S6: trace sum B_ii=(16,0,0) vs -s K r^{-3-2s} | val=-2.61350605e-07, tail=-2.55989622e-07, ratio=1.020942
+
+==============================================================================
+S7. Spectral b_ij small-momentum expansion and non-polynomiality
+==============================================================================
+  v_i(k) = eps**4*k**5/1920 - eps**2*k**3/24 + k
+  u_i(k) = eps**4*k**5/120 - eps**2*k**3/6 + k
+  q^2 = -eps**2*k1**4/12 - eps**2*k2**4/12 - eps**2*k3**4/12 + k1**2 + k2**2 + k3**2
+PASS | S7: q^2 = |k|^2 + O(eps^2) 
+PASS | S7: v_i=k_i+O(eps^2) 
+PASS | S7: u_i=k_i+O(eps^2) 
+PASS | S7: at s=1/2 axis value is |t| (non-polynomial) 
+
+==============================================================================
+S8. Integral-discretization metric variation identity (finite sum)
+==============================================================================
+PASS | S8: termwise metric derivative of integral jump kernel (off-diagonal) 
+  integrand factor for b^int,ij = |w|^{-(3+2s)}(1-cos)[(3+2s)/2 * w_i w_j/|w|^2 - 1/2 delta_ij]
+PASS | S8: sum_i bracket = s 
+PASS | S8: numerical finite-difference metric derivative vs formula (offdiag) | fd=3.4672199223e-01, formula=3.4672198812e-01, rel=1.19e-08
+  finite-difference check at s=0.8, eps=0.3, Wmax=6: rel err 1.19e-08
+
+==============================================================================
+S9. Trace/volume identity, Euler relation, and s=1 improvement
+==============================================================================
+PASS | S9: sum_i Q_ii = (s-3/2) S_kin - (3/2) S_pot 
+PASS | S9: Euler/virial identity expression 
+PASS | S9: corrected free trace identity (1.13) two printed forms agree 
+PASS | S9: rescaled scaling identity (1.17c) 
+PASS | S9: Jacobian contribution in (1.17b,d) is -(3-2s)N^3/2 | Nsym**3*(2*s - 3)/2
+  s=1 improvement c in standard normalization: 1/16
+PASS | S9: s=1 improvement coefficient c=1/16 | 1/16
+
+==============================================================================
+SUMMARY
+==============================================================================
+54/54 checks passed.
+ALL CHECKS PASSED

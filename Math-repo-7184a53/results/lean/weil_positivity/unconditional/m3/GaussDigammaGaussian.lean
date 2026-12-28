@@ -1,0 +1,2763 @@
+import Mathlib
+
+
+open Real Filter MeasureTheory Complex
+open scoped Topology Convolution ContDiff
+
+open Classical
+
+namespace WeilEF
+
+/-! ## Test functions and transforms -/
+
+structure EvenRealTest (f : ℝ → ℝ) : Prop where
+  contDiff : ContDiff ℝ ∞ f
+  compact_support : HasCompactSupport f
+  even : Function.Even f
+
+namespace EvenRealTest
+
+lemma continuous {f : ℝ → ℝ} (hf : EvenRealTest f) : Continuous f :=
+  hf.contDiff.continuous
+
+lemma integrable {f : ℝ → ℝ} (hf : EvenRealTest f) : Integrable f :=
+  hf.continuous.integrable_of_hasCompactSupport hf.compact_support
+
+/-- A compactly supported function vanishes outside a closed interval `[-R, R]`. -/
+lemma exists_support_radius {f : ℝ → ℝ} (hf : EvenRealTest f) :
+    ∃ R : ℝ, 0 ≤ R ∧ ∀ u : ℝ, R < |u| → f u = 0 := by
+  obtain ⟨R, hR⟩ := (Metric.isBounded_iff_subset_closedBall (0 : ℝ)).mp
+    hf.compact_support.isCompact.isBounded
+  refine ⟨max R 0, le_max_right _ _, fun u hu => ?_⟩
+  by_contra h
+  have hu' : u ∈ Metric.closedBall (0 : ℝ) R := hR (subset_tsupport f h)
+  rw [Metric.mem_closedBall, dist_zero_right] at hu'
+  have : |u| ≤ R := by simpa [Real.norm_eq_abs] using hu'
+  linarith [le_max_left R 0]
+
+end EvenRealTest
+
+/-- The Fourier transform `f̂(z) = ∫_ℝ f(u) e^{i z u} du`, entire in `z`. -/
+noncomputable def fhat (f : ℝ → ℝ) (z : ℂ) : ℂ :=
+  ∫ u : ℝ, (f u : ℂ) * Complex.exp (Complex.I * z * u)
+
+/-- The Mellin transform `Φ(s) = ∫_ℝ f(u) e^{(s-1/2)u} du = f̂((s-1/2)/i)` of the
+note (kk-weil-explicit-formula.md §1). -/
+noncomputable def Phi (f : ℝ → ℝ) (s : ℂ) : ℂ :=
+  ∫ u : ℝ, (f u : ℂ) * Complex.exp ((s - 1 / 2) * u)
+
+lemma integrable_Phi_integrand {f : ℝ → ℝ} (hf : EvenRealTest f) (s : ℂ) :
+    Integrable (fun u : ℝ => (f u : ℂ) * Complex.exp ((s - 1 / 2) * u)) := by
+  refine Continuous.integrable_of_hasCompactSupport ?_ ?_
+  · exact (Complex.continuous_ofReal.comp hf.continuous).mul (by fun_prop)
+  · have h1 : HasCompactSupport (fun u : ℝ => (f u : ℂ)) :=
+      HasCompactSupport.comp_left (g := fun x : ℝ => (x : ℂ)) hf.compact_support (by simp)
+    exact h1.mul_right (f' := fun u : ℝ => Complex.exp ((s - 1 / 2) * u))
+
+/-- The normalisation relation of the note: `Φ(s) = f̂((s-1/2)/i)`. -/
+theorem Phi_eq_fhat (f : ℝ → ℝ) (s : ℂ) :
+    Phi f s = fhat f ((s - 1 / 2) / Complex.I) := by
+  simp only [Phi, fhat]
+  congr 1 with u
+  congr 1
+  have hI : Complex.I ≠ 0 := Complex.I_ne_zero
+  field_simp [hI]
+
+/-- Conjugation symmetry of `Φ`: for real-valued `f`, `conj (Φ f s) = Φ f (conj s)`. -/
+theorem Phi_conj (f : ℝ → ℝ) (s : ℂ) :
+    starRingEnd ℂ (Phi f s) = Phi f (starRingEnd ℂ s) := by
+  simp only [Phi]
+  rw [← integral_conj]
+  congr 1 with u
+  simp only [map_mul, ← Complex.exp_conj, Complex.conj_ofReal]
+  congr 1
+  rw [map_sub]
+  simp [Complex.conj_ofNat]
+
+/-- Evenness of `f` gives the functional-equation symmetry `Φ(1 - s) = Φ(s)`. -/
+theorem Phi_one_sub (f : ℝ → ℝ) (hf : Function.Even f) (s : ℂ) :
+    Phi f (1 - s) = Phi f s := by
+  simp only [Phi]
+  have h : (fun u : ℝ => (f u : ℂ) * Complex.exp ((1 - s - 1 / 2) * u))
+      = fun u : ℝ => (f (-u) : ℂ) * Complex.exp ((s - 1 / 2) * (-u)) := by
+    ext u
+    rw [hf u]
+    congr 2
+    ring
+  rw [h]
+  simpa using (integral_neg_eq_self (fun u : ℝ => (f u : ℂ) * Complex.exp ((s - 1 / 2) * u)) volume)
+
+/-- The two pole terms of the explicit formula coincide for even `f`: `Φ(1) = Φ(0)`. -/
+theorem Phi_one_eq_Phi_zero (f : ℝ → ℝ) (hf : Function.Even f) :
+    Phi f 1 = Phi f 0 := by
+  have h := Phi_one_sub f hf 0
+  simpa using h
+
+/-- On the critical line `s = 1/2 + iγ`, `Φ` is the real cosine transform
+`F(γ) = ∫ f(u) cos(γu) du`. -/
+theorem Phi_critical_line {f : ℝ → ℝ} (hf : EvenRealTest f) (γ : ℝ) :
+    Phi f (1 / 2 + Complex.I * γ) =
+      Complex.ofReal (∫ u : ℝ, f u * Real.cos (γ * u)) := by
+  have hconj : starRingEnd ℂ (Phi f (1 / 2 + Complex.I * γ))
+      = Phi f (1 / 2 + Complex.I * γ) := by
+    rw [Phi_conj]
+    have hc : starRingEnd ℂ (1 / 2 + Complex.I * γ) = 1 - (1 / 2 + Complex.I * γ) := by
+      simp only [map_add, map_mul, map_div₀, map_one, map_ofNat, Complex.conj_I,
+        Complex.conj_ofReal]
+      ring
+    rw [hc]
+    exact Phi_one_sub f hf.even _
+  have him : (Phi f (1 / 2 + Complex.I * γ)).im = 0 := Complex.conj_eq_iff_im.mp hconj
+  have hint : Integrable (fun u : ℝ =>
+      (f u : ℂ) * Complex.exp ((1 / 2 + Complex.I * γ - 1 / 2) * u)) := by
+    simpa using integrable_Phi_integrand hf (1 / 2 + Complex.I * γ)
+  have hre : (Phi f (1 / 2 + Complex.I * γ)).re
+      = ∫ u : ℝ, f u * Real.cos (γ * u) := by
+    simp only [Phi]
+    change Complex.reCLM (∫ u : ℝ,
+      (f u : ℂ) * Complex.exp ((1 / 2 + Complex.I * γ - 1 / 2) * u)) = _
+    rw [← Complex.reCLM.integral_comp_comm hint]
+    congr 1 with u
+    have hexp : (1 / 2 + Complex.I * γ - 1 / 2) * u =
+        Complex.ofReal (γ * u) * Complex.I := by
+      rw [Complex.ofReal_mul]
+      ring
+    rw [hexp, Complex.exp_ofReal_mul_I]
+    simp only [Complex.reCLM_apply, Complex.mul_re, Complex.add_re, Complex.ofReal_re,
+      Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_zero, sub_zero, add_zero, zero_mul,
+      mul_one, sub_self]
+  apply Complex.ext
+  · rw [Complex.ofReal_re, hre]
+  · rw [Complex.ofReal_im, him]
+
+/-- `Φ` is even around `1/2` on the critical line: `Φ(1/2 - iγ) = Φ(1/2 + iγ)`. -/
+theorem Phi_critical_line_neg {f : ℝ → ℝ} (hf : EvenRealTest f) (γ : ℝ) :
+    Phi f (1 / 2 + Complex.I * (-γ)) = Phi f (1 / 2 + Complex.I * γ) := by
+  have h := Phi_one_sub f hf.even (1 / 2 + Complex.I * γ)
+  have hc : (1 : ℂ) - (1 / 2 + Complex.I * γ) = 1 / 2 + Complex.I * (-γ) := by ring
+  rw [hc] at h
+  exact h
+
+/-- For even real `f`, `Φ f 1` is real. -/
+theorem Phi_one_im (f : ℝ → ℝ) : (Phi f 1).im = 0 := by
+  have h : starRingEnd ℂ (Phi f 1) = Phi f 1 := by
+    rw [Phi_conj]
+    simp
+  exact Complex.conj_eq_iff_im.mp h
+
+/-- For even real `f`, `Φ f 0` is real. -/
+theorem Phi_zero_im (f : ℝ → ℝ) : (Phi f 0).im = 0 := by
+  have h : starRingEnd ℂ (Phi f 0) = Phi f 0 := by
+    rw [Phi_conj]
+    simp
+  exact Complex.conj_eq_iff_im.mp h
+
+/-! ## Entireness of `Φ` -/
+
+lemma hasDerivAt_Phi {f : ℝ → ℝ} (hf : EvenRealTest f) (s : ℂ) :
+    HasDerivAt (fun w : ℂ => Phi f w)
+      (∫ u : ℝ, (f u : ℂ) * (u * Complex.exp ((s - 1 / 2) * u))) s := by
+  obtain ⟨R, hR0, hR⟩ := hf.exists_support_radius
+  set B : ℝ := R * Real.exp ((‖s‖ + 3 / 2) * R) with hBdef
+  set F : ℂ → ℝ → ℂ := fun w u => (f u : ℂ) * Complex.exp ((w - 1 / 2) * u) with hF
+  set F' : ℂ → ℝ → ℂ := fun w u => (f u : ℂ) * (u * Complex.exp ((w - 1 / 2) * u)) with hF'
+  have hmeas : ∀ w : ℂ, AEStronglyMeasurable (F w) volume := fun w =>
+    ((Complex.continuous_ofReal.comp hf.continuous).mul (by fun_prop)).aestronglyMeasurable
+  have hmeas' : AEStronglyMeasurable (F' s) volume := by
+    have h1 : Continuous (fun u : ℝ => (f u : ℂ)) := Complex.continuous_ofReal.comp hf.continuous
+    have h2 : Continuous (fun u : ℝ => Complex.exp ((s - 1 / 2) * (u : ℂ))) := by fun_prop
+    exact (h1.mul (continuous_ofReal.mul h2)).aestronglyMeasurable
+  have hbound : ∀ᵐ u : ℝ ∂volume, ∀ w ∈ Metric.ball s 1, ‖F' w u‖ ≤ B * ‖f u‖ := by
+    filter_upwards with u
+    intro w hw
+    by_cases hu : f u = 0
+    · simp [F', hu]
+    · have huR : |u| ≤ R := not_lt.mp (fun h => hu (hR u h))
+      have hw1 : ‖w‖ ≤ ‖s‖ + 1 := by
+        have hws : ‖w - s‖ < 1 := by simpa [Metric.mem_ball, dist_eq_norm] using hw
+        calc ‖w‖ = ‖(w - s) + s‖ := by ring_nf
+          _ ≤ ‖w - s‖ + ‖s‖ := norm_add_le _ _
+          _ ≤ 1 + ‖s‖ := by linarith
+          _ = ‖s‖ + 1 := by ring
+      have hre_upper : ((w - 1 / 2) * (u : ℂ)).re ≤ (‖s‖ + 3 / 2) * R := by
+        rw [Complex.mul_re]
+        simp only [Complex.ofReal_im, Complex.ofReal_re, mul_zero, sub_zero]
+        calc (w - 1 / 2).re * u ≤ |(w - 1 / 2).re * u| := le_abs_self _
+          _ = |(w - 1 / 2).re| * |u| := abs_mul _ _
+          _ ≤ ‖w - 1 / 2‖ * R := by
+              exact mul_le_mul (Complex.abs_re_le_norm _) huR (abs_nonneg _) (norm_nonneg _)
+          _ ≤ (‖s‖ + 3 / 2) * R := by
+              have h2 : ‖w - (1 / 2 : ℂ)‖ ≤ ‖w‖ + ‖(1 / 2 : ℂ)‖ := norm_sub_le _ _
+              have h3 : ‖(1 / 2 : ℂ)‖ = 1 / 2 := by norm_num
+              have : ‖w - 1 / 2‖ ≤ ‖s‖ + 3 / 2 := by linarith
+              exact mul_le_mul_of_nonneg_right this hR0
+      have hexp : ‖Complex.exp ((w - 1 / 2) * u)‖ ≤ Real.exp ((‖s‖ + 3 / 2) * R) := by
+        rw [Complex.norm_exp]
+        exact Real.exp_le_exp.mpr hre_upper
+      calc ‖F' w u‖ = ‖(f u : ℂ)‖ * (‖(u : ℂ)‖ * ‖Complex.exp ((w - 1 / 2) * u)‖) := by
+              simp only [F', norm_mul]
+        _ = ‖f u‖ * (|u| * ‖Complex.exp ((w - 1 / 2) * u)‖) := by
+              simp [Complex.norm_real, Real.norm_eq_abs]
+        _ ≤ ‖f u‖ * (R * Real.exp ((‖s‖ + 3 / 2) * R)) := by
+              exact mul_le_mul_of_nonneg_left
+                (mul_le_mul huR hexp (norm_nonneg _) hR0) (norm_nonneg _)
+        _ = B * ‖f u‖ := by rw [hBdef]; ring
+  have hint_bound : Integrable (fun u : ℝ => B * ‖f u‖) volume :=
+    hf.integrable.norm.const_mul B
+  have hdiff : ∀ᵐ u : ℝ ∂volume, ∀ w ∈ Metric.ball s 1,
+      HasDerivAt (fun z : ℂ => F z u) (F' w u) w := by
+    filter_upwards with u
+    intro w _
+    have h1 : HasDerivAt (fun z : ℂ => (z - 1 / 2) * (u : ℂ)) (u : ℂ) w := by
+      have h := ((hasDerivAt_id w).sub_const (1 / 2)).mul_const (u : ℂ)
+      simpa using h
+    have h2 : HasDerivAt (fun z : ℂ => Complex.exp ((z - 1 / 2) * u))
+        (Complex.exp ((w - 1 / 2) * u) * u) w := h1.cexp
+    have h3 : HasDerivAt (fun z : ℂ => (f u : ℂ) * Complex.exp ((z - 1 / 2) * u))
+        ((f u : ℂ) * (Complex.exp ((w - 1 / 2) * u) * u)) w := h2.const_mul _
+    convert h3 using 1
+    simp [F', mul_comm, mul_left_comm]
+  have key := hasDerivAt_integral_of_dominated_loc_of_deriv_le
+    (μ := volume) (𝕜 := ℂ) (E := ℂ)
+    (F := F) (F' := F') (s := Metric.ball s 1) (x₀ := s) (bound := fun u => B * ‖f u‖)
+    (Metric.ball_mem_nhds s zero_lt_one)
+    (Eventually.of_forall hmeas) (by simpa [F] using integrable_Phi_integrand hf s)
+    hmeas' hbound hint_bound hdiff
+  simpa [F, F', Phi] using key.2
+
+/-- `Φ` is an entire function of `s`. -/
+theorem Phi_differentiable {f : ℝ → ℝ} (hf : EvenRealTest f) :
+    Differentiable ℂ (fun s : ℂ => Phi f s) :=
+  fun s => (hasDerivAt_Phi hf s).differentiableAt
+
+/-! ## Convolution and `Φ(f * f) = Φ(f)^2` -/
+
+/-- The convolution `(f * f)(u) = ∫_ℝ f(x) f(u - x) dx` of the note (4.1) (for even real
+`f`, `g = f * f = f * f̃`). -/
+noncomputable def convSelf (f : ℝ → ℝ) (u : ℝ) : ℝ :=
+  ∫ x : ℝ, f x * f (u - x)
+
+lemma convSelf_even {f : ℝ → ℝ} (hf : EvenRealTest f) : Function.Even (convSelf f) := by
+  intro u
+  simp only [convSelf]
+  have h : (fun x : ℝ => f x * f (-u - x)) = fun x : ℝ => f (-x) * f (u - (-x)) := by
+    ext x
+    rw [hf.even x, (hf.even (-u - x)).symm]
+    ring_nf
+  rw [h]
+  exact integral_neg_eq_self (fun x : ℝ => f x * f (u - x)) volume
+
+lemma integrable_conv_integrand {f : ℝ → ℝ} (hf : EvenRealTest f) (s : ℂ) :
+    Integrable (fun p : ℝ × ℝ => (f p.1 : ℂ) * (f (p.2 - p.1) : ℂ) *
+      Complex.exp ((s - 1 / 2) * p.2)) := by
+  refine Continuous.integrable_of_hasCompactSupport ?_ ?_
+  · have hcont : Continuous (fun p : ℝ × ℝ =>
+        ((f p.1 : ℂ) * (f (p.2 - p.1) : ℂ)) *
+          Complex.exp ((s - 1 / 2) * p.2)) := by
+      have h1 : Continuous (fun p : ℝ × ℝ => (f p.1 : ℂ)) :=
+        Complex.continuous_ofReal.comp (hf.continuous.comp continuous_fst)
+      have h2 : Continuous (fun p : ℝ × ℝ => (f (p.2 - p.1) : ℂ)) :=
+        Complex.continuous_ofReal.comp (hf.continuous.comp (continuous_snd.sub continuous_fst))
+      exact (h1.mul h2).mul (by fun_prop)
+    simpa [mul_assoc] using hcont
+  · -- compact support in the product
+    obtain ⟨R, hR0, hR⟩ := hf.exists_support_radius
+    refine HasCompactSupport.of_support_subset_isCompact
+      (isCompact_closedBall (0 : ℝ × ℝ) (max 1 (2 * R))) ?_
+    intro p hp
+    have hp1 : (f p.1 : ℂ) ≠ 0 := by
+      intro h; exact hp (by simp [h])
+    have hp2 : (f (p.2 - p.1) : ℂ) ≠ 0 := by
+      intro h; exact hp (by simp [h])
+    have h1 : |p.1| ≤ R := not_lt.mp (fun h => hp1 (by simp [hR p.1 h]))
+    have h2 : |p.2 - p.1| ≤ R := not_lt.mp (fun h => hp2 (by simp [hR (p.2 - p.1) h]))
+    have h3 : |p.2| ≤ 2 * R := by
+      calc |p.2| = |(p.2 - p.1) + p.1| := by ring_nf
+        _ ≤ |p.2 - p.1| + |p.1| := abs_add_le _ _
+        _ ≤ 2 * R := by linarith
+    rw [Metric.mem_closedBall, dist_zero_right, Prod.norm_def]
+    simp only [Real.norm_eq_abs]
+    have hmax : 2 * R ≤ max 1 (2 * R) := le_max_right _ _
+    have hRle : R ≤ max 1 (2 * R) := by linarith
+    exact max_le (h1.trans hRle) (h3.trans hmax)
+
+lemma integrable_convSelf_factor {f : ℝ → ℝ} (hf : EvenRealTest f) (u : ℝ) :
+    Integrable (fun x : ℝ => f x * f (u - x)) := by
+  refine Continuous.integrable_of_hasCompactSupport ?_ ?_
+  · exact hf.continuous.mul (hf.continuous.comp (continuous_const.sub continuous_id))
+  · obtain ⟨R, hR0, hR⟩ := hf.exists_support_radius
+    refine HasCompactSupport.of_support_subset_isCompact
+      (isCompact_closedBall (0 : ℝ) R) ?_
+    intro x hx
+    have hx1 : f x ≠ 0 := by
+      intro h; exact hx (by simp [h])
+    have : |x| ≤ R := not_lt.mp (fun h => hx1 (hR x h))
+    rw [Metric.mem_closedBall, dist_zero_right, Real.norm_eq_abs]
+    exact this
+
+/-- For an even real test function `f`, `Φ(f * f)(s) = Φ(f)(s)^2` (the `g = f * f`,
+`ĝ(z) = F(z)^2` identity of the note (4.1)). -/
+theorem Phi_convSelf {f : ℝ → ℝ} (hf : EvenRealTest f) (s : ℂ) :
+    Phi (convSelf f) s = (Phi f s) ^ 2 := by
+  set a : ℂ := s - 1 / 2 with ha
+  have hint : Integrable (fun p : ℝ × ℝ =>
+      (f p.1 : ℂ) * (f (p.2 - p.1) : ℂ) * Complex.exp (a * p.2)) volume := by
+    simpa [a] using integrable_conv_integrand hf s
+  -- Step 1: unfold `convSelf` inside `Phi`
+  have step1 : Phi (convSelf f) s =
+      ∫ u : ℝ, ∫ x : ℝ, (f x : ℂ) * (f (u - x) : ℂ) * Complex.exp (a * u) := by
+    simp only [Phi, convSelf]
+    congr 1 with u
+    have hcomp := Complex.ofRealCLM.integral_comp_comm (integrable_convSelf_factor hf u)
+    -- hcomp : ∫ x, ↑(f x * f (u - x)) = ↑(∫ x, f x * f (u - x))
+    rw [← Complex.ofRealCLM_apply (∫ x : ℝ, f x * f (u - x)), ← hcomp]
+    simp only [Complex.ofRealCLM_apply, Complex.ofReal_mul]
+    rw [integral_mul_const]
+  -- Step 2: Fubini
+  have step2 : (∫ u : ℝ, ∫ x : ℝ, (f x : ℂ) * (f (u - x) : ℂ) * Complex.exp (a * u)) =
+      ∫ x : ℝ, ∫ u : ℝ, (f x : ℂ) * (f (u - x) : ℂ) * Complex.exp (a * u) := by
+    have hint' : Integrable (Function.uncurry (fun x u : ℝ =>
+        (f x : ℂ) * (f (u - x) : ℂ) * Complex.exp (a * u))) (volume.prod volume) := by
+      rw [← Measure.volume_eq_prod]
+      exact hint
+    exact (integral_integral_swap (μ := volume) (ν := volume)
+      (f := fun x u : ℝ => (f x : ℂ) * (f (u - x) : ℂ) * Complex.exp (a * u)) hint').symm
+  -- Step 3: inner integral by translation invariance
+  have step3 : ∀ x : ℝ,
+      ∫ u : ℝ, (f x : ℂ) * (f (u - x) : ℂ) * Complex.exp (a * u)
+        = (f x : ℂ) * Complex.exp (a * x) * Phi f s := by
+    intro x
+    have h_exp : ∀ u : ℝ, Complex.exp (a * u) =
+        Complex.exp (a * x) * Complex.exp (a * (u - x)) := by
+      intro u
+      rw [← Complex.exp_add]
+      congr 1
+      ring
+    have h1 : (fun u : ℝ => (f x : ℂ) * (f (u - x) : ℂ) * Complex.exp (a * u))
+        = fun u : ℝ => ((f x : ℂ) * Complex.exp (a * x)) *
+            ((f (u - x) : ℂ) * Complex.exp (a * (u - x))) := by
+      ext u
+      rw [h_exp u]
+      ring
+    rw [h1, integral_const_mul]
+    congr 1
+    have htrans := integral_add_left_eq_self (μ := volume)
+      (fun v : ℝ => (f v : ℂ) * Complex.exp (a * v)) (-x)
+    simpa [Phi, a, add_comm, sub_eq_add_neg] using htrans
+  calc Phi (convSelf f) s
+      = ∫ u : ℝ, ∫ x : ℝ, (f x : ℂ) * (f (u - x) : ℂ) * Complex.exp (a * u) := step1
+    _ = ∫ x : ℝ, ∫ u : ℝ, (f x : ℂ) * (f (u - x) : ℂ) * Complex.exp (a * u) := step2
+    _ = ∫ x : ℝ, (f x : ℂ) * Complex.exp (a * x) * Phi f s := by
+          congr 1 with x
+          exact step3 x
+    _ = (∫ x : ℝ, (f x : ℂ) * Complex.exp (a * x)) * Phi f s := by
+          rw [integral_mul_const]
+    _ = (Phi f s) ^ 2 := by
+          have : (∫ x : ℝ, (f x : ℂ) * Complex.exp (a * x)) = Phi f s := by
+            simp [Phi, a]
+          rw [this, sq]
+
+/-! ## Nontrivial zeros, zero symmetry, and the truncated Weil sum -/
+
+/-- The nontrivial zeros of `ζ`: zeros other than `s = 1` and the trivial zeros
+`-2, -4, -6, …`.  (Mathlib's `riemannZetaZeros` includes the trivial zeros.) -/
+def NontrivialZero (ρ : ℂ) : Prop :=
+  ρ ∈ riemannZetaZeros ∧ ρ ≠ 1 ∧ ¬ ∃ n : ℕ, ρ = -2 * (n + 1)
+
+lemma NontrivialZero.zeta_eq_zero {ρ : ℂ} (h : NontrivialZero ρ) : riemannZeta ρ = 0 :=
+  mem_riemannZetaZeros.mp h.1
+
+lemma NontrivialZero.ne_one {ρ : ℂ} (h : NontrivialZero ρ) : ρ ≠ 1 := h.2.1
+
+lemma NontrivialZero.not_trivial {ρ : ℂ} (h : NontrivialZero ρ) :
+    ¬ ∃ n : ℕ, ρ = -2 * (n + 1) := h.2.2
+
+/-- Conjugation symmetry of the nontrivial zeros (from `ζ(conj s) = conj ζ(s)`). -/
+lemma NontrivialZero.conj {ρ : ℂ} (h : NontrivialZero ρ) :
+    NontrivialZero (starRingEnd ℂ ρ) := by
+  refine ⟨?_, ?_, ?_⟩
+  · rw [mem_riemannZetaZeros, riemannZeta_conj, h.zeta_eq_zero, map_zero]
+  · intro hc
+    apply h.2.1
+    have := congrArg (starRingEnd ℂ) hc
+    simpa using this
+  · rintro ⟨n, hn⟩
+    apply h.2.2
+    refine ⟨n, ?_⟩
+    have hreal : starRingEnd ℂ ρ = ((-2 * ((n + 1 : ℕ) : ℝ) : ℝ) : ℂ) := by
+      rw [hn]; push_cast; ring
+    calc ρ = starRingEnd ℂ (starRingEnd ℂ ρ) := by simp
+      _ = starRingEnd ℂ ((-2 * ((n + 1 : ℕ) : ℝ) : ℝ) : ℂ) := by rw [hreal]
+      _ = ((-2 * ((n + 1 : ℕ) : ℝ) : ℝ) : ℂ) := Complex.conj_ofReal _
+      _ = -2 * ((n : ℂ) + 1) := by push_cast; ring
+
+/-- `ζ(-k) ≠ 0` for odd `k`: the zeros of `ζ` at non-positive integers are exactly the
+trivial zeros `-2, -4, …`.  Proved from the functional equation `riemannZeta_one_sub`
+(the factors `(2π)^{-s}`, `Γ(s)`, `cos(πs/2)` and `ζ(s)` are all nonzero at `s = k+1`). -/
+lemma riemannZeta_neg_odd_ne_zero {k : ℕ} (hk : Odd k) : riemannZeta (-(k : ℂ)) ≠ 0 := by
+  obtain ⟨m, hm⟩ := hk
+  have hk_eq : k = 2 * m + 1 := by omega
+  subst hk_eq
+  set s : ℂ := ((2 * m + 1 : ℕ) : ℂ) + 1 with hsdef
+  have hs_neg : ∀ n : ℕ, s ≠ -(n : ℂ) := by
+    intro n hn
+    have hre := congrArg Complex.re hn
+    have hs_re : s.re = (2 * m + 2 : ℝ) := by simp [s]; ring
+    rw [hs_re] at hre
+    simp at hre
+    have hn0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+    linarith
+  have hs_one : s ≠ 1 := by
+    intro hn
+    have hre := congrArg Complex.re hn
+    have hs_re : s.re = (2 * m + 2 : ℝ) := by simp [s]; ring
+    rw [hs_re] at hre
+    simp at hre
+    have hm0 : (0 : ℝ) ≤ m := Nat.cast_nonneg m
+    linarith
+  have hfe := riemannZeta_one_sub (s := s) hs_neg hs_one
+  have harg : (1 : ℂ) - s = -((2 * m + 1 : ℕ) : ℂ) := by
+    simp [s]
+  rw [harg] at hfe
+  rw [hfe]
+  refine mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero ?_ ?_) ?_) ?_) ?_
+  · norm_num
+  · rw [Complex.cpow_ne_zero_iff]
+    left
+    exact mul_ne_zero two_ne_zero (Complex.ofReal_ne_zero.mpr Real.pi_ne_zero)
+  · exact Complex.Gamma_ne_zero hs_neg
+  · -- cos(π s / 2) ≠ 0
+    have hs_eq : s = ((2 * (m + 1) : ℕ) : ℂ) := by
+      simp [s]; ring
+    rw [hs_eq]
+    have harg2 : (↑Real.pi * ((2 * (m + 1) : ℕ) : ℂ) / 2) =
+        Complex.ofReal (Real.pi * ((m + 1 : ℕ) : ℝ)) := by
+      push_cast; ring
+    rw [harg2, ← Complex.ofReal_cos]
+    simp only [Complex.ofReal_ne_zero]
+    have harg3 : Real.pi * ((m + 1 : ℕ) : ℝ) = ((m + 1 : ℕ) : ℝ) * Real.pi := by ring
+    rw [harg3, Real.cos_nat_mul_pi]
+    exact pow_ne_zero _ (by norm_num)
+  · exact riemannZeta_ne_zero_of_one_lt_re (by simp [s]; positivity)
+
+/-- A nontrivial zero is not a non-positive integer. -/
+lemma NontrivialZero.ne_neg_nat {ρ : ℂ} (h : NontrivialZero ρ) : ∀ n : ℕ, ρ ≠ -(n : ℂ) := by
+  intro n hn
+  rcases Nat.even_or_odd n with ⟨m, hm⟩ | hnodd
+  · rcases m with _ | m
+    · have hρ0 : ρ = 0 := by
+        have : n = 0 := by omega
+        rw [this] at hn
+        simpa using hn
+      rw [hρ0] at h
+      have := h.zeta_eq_zero
+      simp [riemannZeta_zero] at this
+    · apply h.2.2
+      refine ⟨m, ?_⟩
+      rw [hn]
+      have hmn : n = 2 * (m + 1) := by omega
+      rw [hmn]
+      push_cast
+      ring
+  · have hz := riemannZeta_neg_odd_ne_zero hnodd
+    apply hz
+    rw [← hn]
+    exact h.zeta_eq_zero
+
+/-- Functional-equation symmetry of the nontrivial zeros: `ρ ↦ 1 - ρ`. -/
+lemma NontrivialZero.one_sub {ρ : ℂ} (h : NontrivialZero ρ) : NontrivialZero (1 - ρ) := by
+  refine ⟨?_, ?_, ?_⟩
+  · rw [mem_riemannZetaZeros]
+    have hfe := riemannZeta_one_sub (s := ρ) h.ne_neg_nat h.2.1
+    rw [h.zeta_eq_zero, mul_zero] at hfe
+    exact hfe
+  · intro hc
+    apply h.ne_neg_nat 0
+    have h2 : -ρ = 0 := by
+      have := congrArg (fun z : ℂ => z - 1) hc
+      simpa using this
+    simpa using neg_eq_zero.mp h2
+  · rintro ⟨n, hn⟩
+    have hre : ρ = ((2 * n + 3 : ℕ) : ℂ) := by
+      have := hn
+      push_cast at this ⊢
+      linear_combination -this
+    have hlt : 1 < ρ.re := by
+      rw [hre]
+      simp
+      have hn0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+      linarith
+    exact riemannZeta_ne_zero_of_one_lt_re hlt h.zeta_eq_zero
+
+/-- The zeros of `ζ` in the closed disc of radius `T`; finite because the disc is compact
+and the zero set is discrete (`IsCompact.inter_riemannZetaZeros_finite`). -/
+noncomputable def zerosInBall (T : ℝ) : Finset ℂ :=
+  ((isCompact_closedBall (0 : ℂ) T).inter_riemannZetaZeros_finite).toFinset
+
+lemma mem_zerosInBall {T : ℝ} {ρ : ℂ} :
+    ρ ∈ zerosInBall T ↔ ρ ∈ Metric.closedBall (0 : ℂ) T ∧ riemannZeta ρ = 0 := by
+  simp only [zerosInBall, Set.Finite.mem_toFinset, Set.mem_inter_iff, mem_riemannZetaZeros]
+
+/-- The nontrivial zeros in the closed ball of radius `T`. -/
+noncomputable def zeroSet (T : ℝ) : Finset ℂ :=
+  (zerosInBall T).filter (fun ρ => NontrivialZero ρ)
+
+lemma mem_zeroSet {T : ℝ} {ρ : ℂ} :
+    ρ ∈ zeroSet T ↔ ρ ∈ Metric.closedBall (0 : ℂ) T ∧ NontrivialZero ρ := by
+  simp only [zeroSet, Finset.mem_filter, mem_zerosInBall]
+  constructor
+  · rintro ⟨⟨h1, _⟩, h3⟩; exact ⟨h1, h3⟩
+  · rintro ⟨h1, h3⟩; exact ⟨⟨h1, h3.zeta_eq_zero⟩, h3⟩
+
+/-- Conjugation invariance of the zeros in a closed ball. -/
+lemma zerosInBall_conj {T : ℝ} {ρ : ℂ} (h : ρ ∈ zerosInBall T) :
+    starRingEnd ℂ ρ ∈ zerosInBall T := by
+  rw [mem_zerosInBall] at h ⊢
+  refine ⟨?_, ?_⟩
+  · simpa [Metric.mem_closedBall, Complex.norm_conj] using h.1
+  · rw [riemannZeta_conj, h.2, map_zero]
+
+/-- The symmetric truncation of the Weil quadratic form:
+`Q_T(f) = ∑_{ρ nontrivial, |ρ| ≤ T} Φ(ρ)^2`. -/
+noncomputable def Qtrunc (f : ℝ → ℝ) (T : ℝ) : ℂ :=
+  ∑ ρ ∈ zeroSet T, (Phi f ρ) ^ 2
+
+/-- Under RH, each summand of `Qtrunc` is the square of the real number
+`F(γ) = ∫ f(u) cos(γu) du`, where `ρ = 1/2 + iγ`. -/
+theorem Phi_sq_eq_of_RH (hRH : RiemannHypothesis) {f : ℝ → ℝ} (hf : EvenRealTest f)
+    {ρ : ℂ} (hρ : NontrivialZero ρ) :
+    (Phi f ρ) ^ 2 = Complex.ofReal ((∫ u : ℝ, f u * Real.cos (ρ.im * u)) ^ 2) := by
+  have hre : ρ.re = 1 / 2 := hRH ρ hρ.1 hρ.2.2 hρ.2.1
+  have hρeq : ρ = 1 / 2 + Complex.I * (ρ.im : ℂ) := by
+    calc ρ = (ρ.re : ℂ) + (ρ.im : ℂ) * Complex.I := (Complex.re_add_im ρ).symm
+      _ = (1 / 2 : ℂ) + (ρ.im : ℂ) * Complex.I := by rw [hre]; norm_num
+      _ = 1 / 2 + Complex.I * (ρ.im : ℂ) := by ring
+  calc (Phi f ρ) ^ 2 = (Phi f (1 / 2 + Complex.I * (ρ.im : ℂ))) ^ 2 := by
+        conv_lhs => rw [hρeq]
+    _ = (Complex.ofReal (∫ u : ℝ, f u * Real.cos (ρ.im * u))) ^ 2 := by
+        rw [Phi_critical_line hf ρ.im]
+    _ = Complex.ofReal ((∫ u : ℝ, f u * Real.cos (ρ.im * u)) ^ 2) := by
+        rw [Complex.ofReal_pow]
+
+/-- Under RH every truncated sum has nonnegative real part. -/
+theorem re_Qtrunc_nonneg_of_RH (hRH : RiemannHypothesis) {f : ℝ → ℝ}
+    (hf : EvenRealTest f) (T : ℝ) :
+    0 ≤ (Qtrunc f T).re := by
+  rw [Qtrunc, Complex.re_sum]
+  refine Finset.sum_nonneg ?_
+  intro ρ hρ
+  rw [zeroSet, Finset.mem_filter] at hρ
+  rw [Phi_sq_eq_of_RH hRH hf hρ.2, Complex.ofReal_re]
+  exact sq_nonneg _
+
+/-- Under RH every truncated sum is real (`Im = 0`). -/
+theorem im_Qtrunc_eq_zero_of_RH (hRH : RiemannHypothesis) {f : ℝ → ℝ}
+    (hf : EvenRealTest f) (T : ℝ) :
+    (Qtrunc f T).im = 0 := by
+  rw [Qtrunc, Complex.im_sum]
+  refine Finset.sum_eq_zero ?_
+  intro ρ hρ
+  rw [zeroSet, Finset.mem_filter] at hρ
+  rw [Phi_sq_eq_of_RH hRH hf hρ.2, Complex.ofReal_im]
+
+/-- Monotonicity of the truncated real parts under RH. -/
+theorem Qtrunc_re_mono_of_RH (hRH : RiemannHypothesis) {f : ℝ → ℝ}
+    (hf : EvenRealTest f) {T₁ T₂ : ℝ} (h : T₁ ≤ T₂) :
+    (Qtrunc f T₁).re ≤ (Qtrunc f T₂).re := by
+  rw [Qtrunc, Qtrunc, Complex.re_sum, Complex.re_sum]
+  have hsub : zeroSet T₁ ⊆ zeroSet T₂ := by
+    intro ρ hρ
+    rw [mem_zeroSet] at hρ ⊢
+    exact ⟨Metric.closedBall_subset_closedBall h hρ.1, hρ.2⟩
+  refine Finset.sum_le_sum_of_subset_of_nonneg hsub ?_
+  intro ρ hρ _
+  rw [zeroSet, Finset.mem_filter] at hρ
+  rw [Phi_sq_eq_of_RH hRH hf hρ.2, Complex.ofReal_re]
+  exact sq_nonneg _
+
+/-! ## Conjugation pairing: `Q_T(f) = 2 Σ_{γ>0} F(γ)^2` (note (4.2)) -/
+
+/-- Combinatorial lemma: a conjugation-invariant finite sum over a set containing at most
+one real point (`1/2`) splits into twice the upper half-plane sum plus the real point. -/
+lemma sum_conj_pairing (S : Finset ℂ) (g : ℂ → ℂ)
+    (hS : ∀ ρ ∈ S, starRingEnd ℂ ρ ∈ S)
+    (hconj : ∀ ρ ∈ S, g (starRingEnd ℂ ρ) = g ρ)
+    (hax : ∀ ρ ∈ S, ρ.im = 0 → ρ = 1 / 2) :
+    ∑ ρ ∈ S, g ρ =
+      2 * ∑ ρ ∈ S.filter (fun ρ => 0 < ρ.im), g ρ
+        + (if (1 / 2 : ℂ) ∈ S then g (1 / 2) else 0) := by
+  set A := S.filter (fun ρ : ℂ => 0 < ρ.im) with hA
+  set B := S.filter (fun ρ : ℂ => ρ.im < 0) with hB
+  set C := S.filter (fun ρ : ℂ => ρ.im = 0) with hC
+  -- split S into A and the complement of A, then the complement into B and C
+  have h1 : ∑ ρ ∈ S, g ρ = ∑ ρ ∈ A, g ρ
+      + ∑ ρ ∈ S.filter (fun ρ : ℂ => ¬ 0 < ρ.im), g ρ :=
+    (Finset.sum_filter_add_sum_filter_not S (fun ρ : ℂ => 0 < ρ.im) g).symm
+  have hsplit : ∑ ρ ∈ S.filter (fun ρ : ℂ => ¬ 0 < ρ.im), g ρ
+      = ∑ ρ ∈ B, g ρ + ∑ ρ ∈ C, g ρ := by
+    rw [← Finset.sum_filter_add_sum_filter_not (S.filter (fun ρ : ℂ => ¬ 0 < ρ.im))
+      (fun ρ : ℂ => ρ.im = 0) g]
+    rw [add_comm]
+    congr 1
+    · refine Finset.sum_congr ?_ (fun _ _ => rfl)
+      ext ρ
+      rw [Finset.mem_filter, Finset.mem_filter, hB, Finset.mem_filter]
+      constructor
+      · rintro ⟨⟨hρS, hnotpos⟩, hne⟩
+        exact ⟨hρS, lt_of_le_of_ne (le_of_not_gt hnotpos) hne⟩
+      · rintro ⟨hρS, hneg⟩
+        exact ⟨⟨hρS, not_lt.mpr (le_of_lt hneg)⟩, ne_of_lt hneg⟩
+    · refine Finset.sum_congr ?_ (fun _ _ => rfl)
+      ext ρ
+      rw [Finset.mem_filter, Finset.mem_filter, hC, Finset.mem_filter]
+      constructor
+      · rintro ⟨⟨hρS, _⟩, hzero⟩; exact ⟨hρS, hzero⟩
+      · rintro ⟨hρS, hzero⟩
+        exact ⟨⟨hρS, by rw [hzero]; simp⟩, hzero⟩
+  -- conjugation is a bijection B → A
+  have hBA : ∑ ρ ∈ B, g ρ = ∑ ρ ∈ A, g ρ := by
+    refine Finset.sum_bij (fun ρ _ => (starRingEnd ℂ) ρ) ?_ ?_ ?_ ?_
+    · intro ρ hρ
+      rw [hB, Finset.mem_filter] at hρ
+      rw [hA, Finset.mem_filter]
+      exact ⟨hS ρ hρ.1, by rw [Complex.conj_im]; linarith [hρ.2]⟩
+    · intro ρ₁ _ ρ₂ _ heq
+      have := congrArg (starRingEnd ℂ) heq
+      simpa using this
+    · intro b hb
+      rw [hA, Finset.mem_filter] at hb
+      refine ⟨starRingEnd ℂ b, ?_, ?_⟩
+      · rw [hB, Finset.mem_filter]
+        exact ⟨hS b hb.1, by rw [Complex.conj_im]; linarith [hb.2]⟩
+      · simp
+    · intro ρ hρ
+      rw [hB, Finset.mem_filter] at hρ
+      exact (hconj ρ hρ.1).symm
+  -- C is empty or `{1/2}`
+  have hCeq : C = if (1 / 2 : ℂ) ∈ S then {(1 / 2 : ℂ)} else ∅ := by
+    ext ρ
+    rw [hC, Finset.mem_filter]
+    by_cases h12 : (1 / 2 : ℂ) ∈ S
+    · rw [if_pos h12]
+      simp only [Finset.mem_singleton]
+      constructor
+      · rintro ⟨hρS, him⟩
+        exact hax ρ hρS him
+      · rintro rfl
+        exact ⟨h12, by simp⟩
+    · rw [if_neg h12]
+      simp only [Finset.notMem_empty, iff_false]
+      rintro ⟨hρS, him⟩
+      exact h12 (by rw [← hax ρ hρS him]; exact hρS)
+  have hCsum : ∑ ρ ∈ C, g ρ = if (1 / 2 : ℂ) ∈ S then g (1 / 2) else 0 := by
+    rw [hCeq]
+    split_ifs <;> simp
+  calc ∑ ρ ∈ S, g ρ
+      = ∑ ρ ∈ A, g ρ + ∑ ρ ∈ S.filter (fun ρ : ℂ => ¬ 0 < ρ.im), g ρ := h1
+    _ = ∑ ρ ∈ A, g ρ + (∑ ρ ∈ B, g ρ + ∑ ρ ∈ C, g ρ) := by rw [hsplit]
+    _ = ∑ ρ ∈ A, g ρ + (∑ ρ ∈ A, g ρ + ∑ ρ ∈ C, g ρ) := by rw [hBA]
+    _ = 2 * ∑ ρ ∈ A, g ρ + ∑ ρ ∈ C, g ρ := by ring
+    _ = 2 * ∑ ρ ∈ A, g ρ + (if (1 / 2 : ℂ) ∈ S then g (1 / 2) else 0) := by rw [hCsum]
+
+/-- **Conjugation pairing under RH** (note (4.2)): the truncated zero sum equals twice
+the sum over zeros with positive imaginary part, plus the contribution of a zero at
+`ρ = 1/2` (`γ = 0`) if present — a single square `F(0)^2 = (∫ f)^2`. -/
+theorem Qtrunc_pairing_of_RH (hRH : RiemannHypothesis) {f : ℝ → ℝ} (hf : EvenRealTest f)
+    (T : ℝ) :
+    Qtrunc f T =
+      2 * ∑ ρ ∈ (zeroSet T).filter (fun ρ => 0 < ρ.im), (Phi f ρ) ^ 2
+        + (if (1 / 2 : ℂ) ∈ zeroSet T then (Phi f (1 / 2)) ^ 2 else 0) := by
+  have hS : ∀ ρ ∈ zeroSet T, starRingEnd ℂ ρ ∈ zeroSet T := by
+    intro ρ hρ
+    rw [mem_zeroSet] at hρ ⊢
+    refine ⟨?_, hρ.2.conj⟩
+    simpa [Metric.mem_closedBall, Complex.norm_conj] using hρ.1
+  have hconj : ∀ ρ ∈ zeroSet T, (Phi f (starRingEnd ℂ ρ)) ^ 2 = (Phi f ρ) ^ 2 := by
+    intro ρ hρ
+    rw [mem_zeroSet] at hρ
+    have hre := hRH ρ hρ.2.1 hρ.2.2.2 hρ.2.2.1
+    have hconjeq : starRingEnd ℂ ρ = 1 - ρ := by
+      apply Complex.ext
+      · simp [hre]; norm_num
+      · simp
+    rw [hconjeq, Phi_one_sub f hf.even ρ]
+  have hax : ∀ ρ ∈ zeroSet T, ρ.im = 0 → ρ = 1 / 2 := by
+    intro ρ hρ him
+    rw [mem_zeroSet] at hρ
+    have hre := hRH ρ hρ.2.1 hρ.2.2.2 hρ.2.2.1
+    exact Complex.ext (by simp [hre]) (by simp [him])
+  exact sum_conj_pairing (zeroSet T) (fun ρ => (Phi f ρ) ^ 2) hS hconj hax
+
+/-- The `γ = 0` term is a single square `F(0)^2 = (∫ f)^2`. -/
+theorem Phi_half_eq (hf : EvenRealTest f) :
+    Phi f (1 / 2) = Complex.ofReal (∫ u : ℝ, f u) := by
+  have h := Phi_critical_line hf 0
+  simpa [mul_zero, Real.cos_zero] using h
+
+/-- Under RH, the real part of the truncated Weil sum is twice the sum of the squares
+`F(γ)^2` over positive ordinates of zeros in the ball, plus `F(0)^2` if `ρ = 1/2` is a
+zero in the ball. -/
+theorem re_Qtrunc_eq_of_RH (hRH : RiemannHypothesis) {f : ℝ → ℝ} (hf : EvenRealTest f)
+    (T : ℝ) :
+    (Qtrunc f T).re =
+      2 * ∑ ρ ∈ (zeroSet T).filter (fun ρ => 0 < ρ.im),
+            (∫ u : ℝ, f u * Real.cos (ρ.im * u)) ^ 2
+        + (if (1 / 2 : ℂ) ∈ zeroSet T then (∫ u : ℝ, f u) ^ 2 else 0) := by
+  have h2re : ((2 : ℂ)).re = 2 := by norm_num
+  have h2im : ((2 : ℂ)).im = 0 := by norm_num
+  rw [Qtrunc_pairing_of_RH hRH hf T, Complex.add_re, Complex.mul_re, h2re, h2im,
+    zero_mul, sub_zero]
+  congr 1
+  · congr 1
+    rw [Complex.re_sum]
+    refine Finset.sum_congr rfl ?_
+    intro ρ hρ
+    rw [Finset.mem_filter] at hρ
+    rw [mem_zeroSet] at hρ
+    rw [Phi_sq_eq_of_RH hRH hf hρ.1.2, Complex.ofReal_re]
+  · split_ifs with h
+    · rw [Phi_half_eq hf, ← Complex.ofReal_pow, Complex.ofReal_re]
+    · simp
+
+/-! ## The symmetric limit, Weil positivity and Weil's criterion -/
+
+/-- `WeilSum f L` says that the symmetric truncations `Qtrunc f T` converge to `L`
+as `T → ∞` (the explicit summability convention for the zero sum (4.1)). -/
+def WeilSum (f : ℝ → ℝ) (L : ℂ) : Prop :=
+  Tendsto (fun T : ℝ => Qtrunc f T) atTop (𝓝 L)
+
+/-- **Easy direction of Weil's criterion** (note (4.2)): under RH, every symmetric
+limit of `Qtrunc f T` is a nonnegative real number. -/
+theorem RH_implies_WeilSum_nonneg (hRH : RiemannHypothesis) {f : ℝ → ℝ}
+    (hf : EvenRealTest f) {L : ℂ} (hL : WeilSum f L) :
+    L.im = 0 ∧ 0 ≤ L.re := by
+  have hre : Tendsto (fun T : ℝ => (Qtrunc f T).re) atTop (𝓝 L.re) :=
+    Complex.reCLM.continuous.tendsto L |>.comp hL
+  have him : Tendsto (fun T : ℝ => (Qtrunc f T).im) atTop (𝓝 L.im) :=
+    Complex.imCLM.continuous.tendsto L |>.comp hL
+  have hzero : (fun T : ℝ => (Qtrunc f T).im) =ᶠ[atTop] fun _ => (0 : ℝ) := by
+    filter_upwards [eventually_ge_atTop (0 : ℝ)] with T _
+    exact im_Qtrunc_eq_zero_of_RH hRH hf T
+  have him0 : L.im = 0 := by
+    have h0 : Tendsto (fun T : ℝ => (Qtrunc f T).im) atTop (𝓝 (0 : ℝ)) :=
+      Tendsto.congr' hzero.symm tendsto_const_nhds
+    exact tendsto_nhds_unique him h0
+  refine ⟨him0, ?_⟩
+  refine ge_of_tendsto hre ?_
+  filter_upwards [eventually_ge_atTop (0 : ℝ)] with T _
+  exact re_Qtrunc_nonneg_of_RH hRH hf T
+
+/-- Convergence of the real parts alone. -/
+def IsWeilLimit (f : ℝ → ℝ) (L : ℝ) : Prop :=
+  Tendsto (fun T : ℝ => (Qtrunc f T).re) atTop (𝓝 L)
+
+/-- Under RH, real convergence of the truncations upgrades to complex convergence. -/
+lemma weilSum_of_isWeilLimit (hRH : RiemannHypothesis) {f : ℝ → ℝ}
+    (hf : EvenRealTest f) {L : ℝ} (hL : IsWeilLimit f L) :
+    WeilSum f (L : ℂ) := by
+  unfold WeilSum
+  have him0 : Tendsto (fun T : ℝ => (Qtrunc f T).im) atTop (𝓝 (0 : ℝ)) := by
+    have hzero : (fun T : ℝ => (Qtrunc f T).im) =ᶠ[atTop] fun _ => (0 : ℝ) := by
+      filter_upwards [eventually_ge_atTop (0 : ℝ)] with T _
+      exact im_Qtrunc_eq_zero_of_RH hRH hf T
+    exact Tendsto.congr' hzero.symm tendsto_const_nhds
+  have hprod : Tendsto (fun T : ℝ => ((Qtrunc f T).re, (Qtrunc f T).im)) atTop
+      (𝓝 (L, 0)) := hL.prodMk_nhds him0
+  have hcont : Continuous (fun p : ℝ × ℝ => (p.1 : ℂ) + (p.2 : ℂ) * Complex.I) := by
+    fun_prop
+  have hcomp := (hcont.tendsto (L, (0 : ℝ))).comp hprod
+  simp only [Function.comp_def] at hcomp
+  have hval : ((L : ℝ) : ℂ) + ((0 : ℝ) : ℂ) * Complex.I = (L : ℂ) := by simp
+  rw [hval] at hcomp
+  exact Tendsto.congr (fun T => Complex.re_add_im (Qtrunc f T)) hcomp
+
+/-- The precise form of Weil positivity: every symmetric limiting value `L` of the
+truncated zero sum `Q_T(f)` is nonnegative. -/
+def WeilPositivity : Prop :=
+  ∀ (f : ℝ → ℝ) (L : ℝ), EvenRealTest f → IsWeilLimit f L → 0 ≤ L
+
+/-- **Easy direction of Weil's criterion**, limit form (note (4.2)). -/
+theorem weilPositivity_of_RH (hRH : RiemannHypothesis) : WeilPositivity := by
+  intro f L hf hL
+  exact (RH_implies_WeilSum_nonneg hRH hf (weilSum_of_isWeilLimit hRH hf hL)).2
+
+/-- The Weil quadratic form `Q(f)` as a total real-valued function: the value of the
+symmetric zero sum when it converges, and `0` otherwise. -/
+noncomputable def WeilQ (f : ℝ → ℝ) : ℝ :=
+  if h : ∃ L : ℝ, IsWeilLimit f L then Classical.choose h else 0
+
+lemma WeilQ_eq_of_tendsto {f : ℝ → ℝ} {L : ℝ} (h : IsWeilLimit f L) : WeilQ f = L := by
+  unfold WeilQ
+  rw [dif_pos ⟨L, h⟩]
+  exact tendsto_nhds_unique (Classical.choose_spec ⟨L, h⟩) h
+
+/-- Convergence of the symmetric zero sum for every even real test function.
+(For `f ∈ C_c^∞` this is a consequence of absolute convergence of the zero sum;
+it is isolated as a hypothesis, not proved in this file.) -/
+def WeilConvergence : Prop :=
+  ∀ f : ℝ → ℝ, EvenRealTest f → ∃ L : ℝ, IsWeilLimit f L
+
+/-- The Weil positivity statement in the form `∀ f even real, 0 ≤ Q(f)`. -/
+def WeilPositivityQ : Prop :=
+  ∀ f : ℝ → ℝ, EvenRealTest f → 0 ≤ WeilQ f
+
+theorem weilQ_nonneg_of_WeilPositivity (hconv : WeilConvergence)
+    (hpos : WeilPositivity) : WeilPositivityQ := by
+  intro f hf
+  obtain ⟨L, hL⟩ := hconv f hf
+  rw [WeilQ_eq_of_tendsto hL]
+  exact hpos f L hf hL
+
+/-- **Weil's criterion, forward direction** (proved): RH implies `Q(f) ≥ 0` for every
+even real test function. -/
+theorem weil_criterion_mp (hRH : RiemannHypothesis) : WeilPositivityQ := by
+  intro f hf
+  unfold WeilQ
+  by_cases h : ∃ L : ℝ, IsWeilLimit f L
+  · rw [dif_pos h]
+    exact weilPositivity_of_RH hRH f (Classical.choose h) hf (Classical.choose_spec h)
+  · rw [dif_neg h]
+
+/-- **Weil's converse (1952)** — the deep direction: positivity of `Q(f)` for every even
+real test function implies the Riemann hypothesis.  This is *not* proved here; it is
+isolated as an explicit named hypothesis. -/
+def WeilConverse : Prop :=
+  WeilPositivity → RiemannHypothesis
+
+/-- **Weil's criterion** (conditional on the converse):
+`RH ↔ ∀ f, ∀ L, (symmetric zero sum converges to L) → 0 ≤ L`. -/
+theorem weil_criterion_of_converse (hconv : WeilConverse) :
+    RiemannHypothesis ↔ WeilPositivity :=
+  ⟨weilPositivity_of_RH, hconv⟩
+
+/-- **Weil's criterion in the `Q(f)` form**, conditional on the converse and on
+convergence of the zero sums for all even real test functions. -/
+theorem weil_criterion_Q_of_converse (hconv : WeilConverse) (hlim : WeilConvergence) :
+    RiemannHypothesis ↔ WeilPositivityQ := by
+  constructor
+  · exact weil_criterion_mp
+  · intro hQ
+    apply hconv
+    intro f L hf hL
+    obtain ⟨L', hL'⟩ := hlim f hf
+    have h1 : WeilQ f = L := WeilQ_eq_of_tendsto hL
+    have h2 : WeilQ f = L' := WeilQ_eq_of_tendsto hL'
+    rw [← h1]
+    exact hQ f hf
+
+/-! ## The test function `g = f * f` and the explicit formula hypothesis -/
+
+/-- For an even real test function `f`, the convolution `g = f * f` is again an even
+real `C^∞` function with compact support. -/
+lemma convSelf_contDiff {f : ℝ → ℝ} (hf : EvenRealTest f) : ContDiff ℝ ∞ (convSelf f) := by
+  have h : convSelf f = f ⋆ f := by
+    ext u
+    rw [convolution_def]
+    simp [convSelf, smul_eq_mul]
+  rw [h]
+  exact hf.compact_support.contDiff_convolution_right
+    (L := ContinuousLinearMap.lsmul ℝ ℝ) (μ := volume)
+    hf.continuous.locallyIntegrable hf.contDiff
+
+lemma convSelf_hasCompactSupport {f : ℝ → ℝ} (hf : EvenRealTest f) :
+    HasCompactSupport (convSelf f) := by
+  obtain ⟨R, hR0, hR⟩ := hf.exists_support_radius
+  refine HasCompactSupport.of_support_subset_isCompact
+    (isCompact_closedBall (0 : ℝ) (2 * R)) ?_
+  intro u hu
+  by_contra hmem
+  rw [Metric.mem_closedBall, dist_zero_right, Real.norm_eq_abs] at hmem
+  simp only [not_le] at hmem
+  apply hu
+  have hzero : (fun x : ℝ => f x * f (u - x)) = fun _ => 0 := by
+    ext x
+    by_cases hx : |x| ≤ R
+    · have hux : R < |u - x| := by
+        have h1 : |u| ≤ |x| + |u - x| := by
+          calc |u| = |x + (u - x)| := by ring_nf
+            _ ≤ |x| + |u - x| := abs_add_le _ _
+        linarith
+      rw [hR (u - x) hux, mul_zero]
+    · rw [hR x (not_le.mp hx), zero_mul]
+  simp [convSelf, hzero]
+
+lemma convSelf_evenRealTest {f : ℝ → ℝ} (hf : EvenRealTest f) :
+    EvenRealTest (convSelf f) :=
+  ⟨convSelf_contDiff hf, convSelf_hasCompactSupport hf, convSelf_even hf⟩
+
+/-- The prime-power sum `2 Σ_{n≥1} Λ(n)/√n · g(log n)` on the right of (3.2). -/
+noncomputable def primeSum (g : ℝ → ℝ) : ℝ :=
+  2 * ∑' n : ℕ, ArithmeticFunction.vonMangoldt n / Real.sqrt n * g (Real.log n)
+
+/-- The archimedean integral
+`(1/2π) ∫_ℝ φ(t) [−log π + Re ψ(1/4 + it/2)] dt` of (3.2), where
+`φ(t) = Φ_g(1/2 + it) = ∫ g(u) cos(tu) du`, and `ψ = Complex.digamma` is the
+digamma function (`ψ = Γ'/Γ`). -/
+noncomputable def archIntegral (g : ℝ → ℝ) : ℝ :=
+  (1 / (2 * Real.pi)) * ∫ t : ℝ,
+    (∫ u : ℝ, g u * Real.cos (t * u)) *
+      (-Real.log Real.pi + (Complex.digamma (1 / 4 + Complex.I * t / 2)).re)
+
+/-- The zero side of (3.2) at truncation `T`: `2Φ(1) − Σ_{|ρ|≤T, ρ≠1} Φ(ρ)`. -/
+noncomputable def zeroSide (g : ℝ → ℝ) (T : ℝ) : ℂ :=
+  2 * Phi g 1 - ∑ ρ ∈ zeroSet T, Phi g ρ
+
+/-- **Weil's explicit formula, even form (3.2)**, as a named hypothesis:
+`2Φ(1) − Σ_ρ Φ(ρ) = 2 Σ_{n≥1} Λ(n)/√n · g(log n) − (1/2π)∫ φ(t)[−log π + Re ψ(1/4+it/2)]dt`.
+The zero sum is truncated by the closed ball `|ρ| ≤ T` (see report for the comparison
+with the note's vertical truncation `|γ| ≤ T`). -/
+def ExplicitFormula : Prop :=
+  ∀ g : ℝ → ℝ, EvenRealTest g →
+    Tendsto (fun T : ℝ => zeroSide g T) atTop (𝓝 ((primeSum g - archIntegral g : ℝ) : ℂ))
+
+/-- The unsymmetrised form (3.1) of the explicit formula:
+`Φ(1) + Φ(0) − Σ_ρ Φ(ρ) = Σ_n Λ(n)/√n (g(log n) + g(−log n)) − (1/2π)∫ φ(t)[−log π + Re ψ(1/4+it/2)]dt`. -/
+noncomputable def primeSumGen (g : ℝ → ℝ) : ℝ :=
+  ∑' n : ℕ, ArithmeticFunction.vonMangoldt n / Real.sqrt n *
+    (g (Real.log n) + g (-Real.log n))
+
+noncomputable def zeroSide31 (g : ℝ → ℝ) (T : ℝ) : ℂ :=
+  Phi g 1 + Phi g 0 - ∑ ρ ∈ zeroSet T, Phi g ρ
+
+def ExplicitFormula31 : Prop :=
+  ∀ g : ℝ → ℝ, EvenRealTest g →
+    Tendsto (fun T : ℝ => zeroSide31 g T) atTop (𝓝 ((primeSumGen g - archIntegral g : ℝ) : ℂ))
+
+/-- (3.1) and (3.2) are equivalent for even real test functions. -/
+theorem explicitFormula31_iff : ExplicitFormula31 ↔ ExplicitFormula := by
+  have hzero : ∀ (g : ℝ → ℝ), EvenRealTest g → ∀ T,
+      zeroSide31 g T = zeroSide g T := by
+    intro g hg T
+    simp only [zeroSide31, zeroSide]
+    rw [Phi_one_eq_Phi_zero g hg.even]
+    ring
+  have hprime : ∀ (g : ℝ → ℝ), EvenRealTest g → primeSumGen g = primeSum g := by
+    intro g hg
+    simp only [primeSumGen, primeSum]
+    rw [← tsum_mul_left]
+    apply tsum_congr
+    intro n
+    rw [hg.even (Real.log n)]
+    ring
+  constructor
+  · intro h g hg
+    have h0 := h g hg
+    have hz : (fun T : ℝ => zeroSide31 g T) = fun T => zeroSide g T :=
+      funext (hzero g hg)
+    rw [hz, hprime g hg] at h0
+    exact h0
+  · intro h g hg
+    have h0 := h g hg
+    have hz : (fun T : ℝ => zeroSide31 g T) = fun T => zeroSide g T :=
+      funext (hzero g hg)
+    rw [hz, hprime g hg]
+    exact h0
+
+/-- The explicit formula gives the convolution identity `Φ_{f*f}(ρ) = Φ_f(ρ)^2` on the
+zero side: `zeroSide (f*f) T = 2 Φ_f(1)^2 − Qtrunc f T`. -/
+theorem zeroSide_convSelf {f : ℝ → ℝ} (hf : EvenRealTest f) (T : ℝ) :
+    zeroSide (convSelf f) T = 2 * (Phi f 1) ^ 2 - Qtrunc f T := by
+  simp only [zeroSide, Qtrunc]
+  congr 1
+  · rw [Phi_convSelf hf 1]
+  · refine Finset.sum_congr rfl ?_
+    intro ρ _
+    exact Phi_convSelf hf ρ
+
+lemma Phi_one_sq_re (f : ℝ → ℝ) :
+    ((Phi f 1) ^ 2).re = (Phi f 1).re ^ 2 := by
+  have hre : Phi f 1 = Complex.ofReal (Phi f 1).re := by
+    apply Complex.ext <;> simp [Phi_one_im f]
+  have hsq : (Phi f 1) ^ 2 = Complex.ofReal ((Phi f 1).re ^ 2) := by
+    conv_lhs => rw [hre]
+    rw [← Complex.ofReal_pow]
+  rw [hsq, Complex.ofReal_re]
+
+/-- The `x`-space expression on the right of the archimedean identity (4.3):
+`−(γ+logπ+log(1−e^{−4L})) g(0) + ∫_0^{2L} 2[e^{−2x}g(0)−e^{−x/2}g(x)]/(1−e^{−2x}) dx`. -/
+noncomputable def archX (g : ℝ → ℝ) (L : ℝ) : ℝ :=
+  - (Real.eulerMascheroniConstant + Real.log Real.pi +
+      Real.log (1 - Real.exp (-4 * L))) * g 0
+    + ∫ x in Set.Icc (0 : ℝ) (2 * L),
+        2 * (Real.exp (-2 * x) * g 0 - Real.exp (-x / 2) * g x) /
+          (1 - Real.exp (-2 * x))
+
+/-- The right-hand side of the prime-only formula (4.7):
+`2F(i/2)^2 − (γ+logπ+log(1−e^{−4L}))g(0) + ∫_0^{2L} 2[e^{−2x}g(0)−e^{−x/2}g(x)]/(1−e^{−2x}) dx
+ − 2Σ_{n≥2} Λ(n)/√n · g(log n)` with `g = f * f`. -/
+noncomputable def geometricSide (f : ℝ → ℝ) (L : ℝ) : ℝ :=
+  2 * (Phi f 1).re ^ 2 + archX (convSelf f) L - primeSum (convSelf f)
+
+/-- The exact archimedean identity (4.3)/(4.6) of the note, in the form needed for
+(4.7) (test function `g = f * f` with `supp f ⊆ [-L, L]`). -/
+def ArchimedeanIdentity : Prop :=
+  ∀ (f : ℝ → ℝ) (L : ℝ), EvenRealTest f → 0 < L →
+    (∀ u : ℝ, L < |u| → f u = 0) →
+    archIntegral (convSelf f) = archX (convSelf f) L
+
+/-- **Prime-only formula (4.7)**, conditional on the explicit formula (3.2), convergence
+of the zero sum, and the archimedean identity (4.3): for every even real `f` supported
+in `[-L, L]`,
+`Q(f) = 2F(i/2)^2 − (γ+logπ+log(1−e^{−4L}))g(0) + ∫_0^{2L} 2[e^{−2x}g(0)−e^{−x/2}g(x)]/(1−e^{−2x}) dx
+ − 2Σ_{n≥2} Λ(n)/√n · g(log n)`, with `g = f * f`. -/
+theorem weilQ_eq_geometric (hEF : ExplicitFormula) (hconv : WeilConvergence)
+    (hArch : ArchimedeanIdentity) {f : ℝ → ℝ} (hf : EvenRealTest f)
+    {L : ℝ} (hL : 0 < L) (hsupp : ∀ u : ℝ, L < |u| → f u = 0) :
+    WeilQ f = geometricSide f L := by
+  obtain ⟨M, hM⟩ := hconv f hf
+  have hf_conv : EvenRealTest (convSelf f) := convSelf_evenRealTest hf
+  have hEF' := hEF (convSelf f) hf_conv
+  -- the real parts of the zero side converge to `primeSum - archIntegral`
+  have hreal : Tendsto (fun T : ℝ => (zeroSide (convSelf f) T).re) atTop
+      (𝓝 (primeSum (convSelf f) - archIntegral (convSelf f))) := by
+    have h := (Complex.reCLM.continuous.tendsto
+      ((primeSum (convSelf f) - archIntegral (convSelf f) : ℝ) : ℂ)).comp hEF'
+    simpa [Function.comp_def, Complex.reCLM_apply] using h
+  -- rewrite the real part of `zeroSide` in terms of `Qtrunc`
+  have hrewrite : ∀ T : ℝ, (Qtrunc f T).re =
+      2 * ((Phi f 1) ^ 2).re - (zeroSide (convSelf f) T).re := by
+    intro T
+    rw [zeroSide_convSelf hf T]
+    simp
+  have hlim : Tendsto (fun T : ℝ => (Qtrunc f T).re) atTop
+      (𝓝 (2 * ((Phi f 1) ^ 2).re -
+        (primeSum (convSelf f) - archIntegral (convSelf f)))) := by
+    have h2 : Tendsto (fun T : ℝ =>
+        2 * ((Phi f 1) ^ 2).re - (zeroSide (convSelf f) T).re) atTop
+        (𝓝 (2 * ((Phi f 1) ^ 2).re -
+          (primeSum (convSelf f) - archIntegral (convSelf f)))) :=
+      tendsto_const_nhds.sub hreal
+    exact h2.congr (fun T => (hrewrite T).symm)
+  have hval : M = 2 * ((Phi f 1) ^ 2).re -
+      (primeSum (convSelf f) - archIntegral (convSelf f)) :=
+    tendsto_nhds_unique hM hlim
+  rw [WeilQ_eq_of_tendsto hM, hval, hArch f L hf hL hsupp, Phi_one_sq_re f]
+  simp only [geometricSide]
+  ring
+
+/-- The prime-side positivity statement: the right-hand side of (4.7) is nonnegative
+for every even real test function supported in `[-L, L]`. -/
+def GeometricPositivity : Prop :=
+  ∀ (f : ℝ → ℝ) (L : ℝ), EvenRealTest f → 0 < L →
+    (∀ u : ℝ, L < |u| → f u = 0) → 0 ≤ geometricSide f L
+
+/-- **Weil's criterion in the prime-only form (4.7)**, conditional on the explicit
+formula (3.2), convergence of the zero sum, the archimedean identity (4.3), and Weil's
+converse (1952): `RH ↔ ∀ f, (4.7) RHS ≥ 0`. -/
+theorem weil_criterion_geometric (hEF : ExplicitFormula) (hconv : WeilConvergence)
+    (hArch : ArchimedeanIdentity) (hconverse : WeilConverse) :
+    RiemannHypothesis ↔ GeometricPositivity := by
+  constructor
+  · intro hRH f L hf hL hsupp
+    rw [← weilQ_eq_geometric hEF hconv hArch hf hL hsupp]
+    exact weil_criterion_mp hRH f hf
+  · intro hpos
+    apply hconverse
+    intro f Lf hf hLf
+    obtain ⟨R, hR0, hR⟩ := hf.exists_support_radius
+    have hLpos : 0 < max R 1 := lt_of_lt_of_le zero_lt_one (le_max_right _ _)
+    have hsupp : ∀ u : ℝ, max R 1 < |u| → f u = 0 := by
+      intro u hu
+      exact hR u (lt_of_le_of_lt (le_max_left _ _) hu)
+    have hWeil : WeilQ f = geometricSide f (max R 1) :=
+      weilQ_eq_geometric hEF hconv hArch hf hLpos hsupp
+    have hQ : WeilQ f = Lf := WeilQ_eq_of_tendsto hLf
+    rw [← hQ, hWeil]
+    exact hpos f (max R 1) hf hLpos hsupp
+
+/-! ## Normalisation cross-checks and supplementary lemmas -/
+
+/-- `Φ(0) = f̂(i/2)` (the pole term `2F(i/2)^2` of (4.7) is `2Φ(0)^2 = 2Φ(1)^2`). -/
+lemma Phi_zero_eq_fhat (f : ℝ → ℝ) : Phi f 0 = fhat f (Complex.I / 2) := by
+  rw [Phi_eq_fhat]
+  congr 1
+  have hI : Complex.I ≠ 0 := Complex.I_ne_zero
+  field_simp [hI]
+  rw [Complex.I_sq]
+  ring
+
+/-- The Fourier transform of an even function is even: `f̂(-z) = f̂(z)`. -/
+lemma fhat_neg {f : ℝ → ℝ} (hf : Function.Even f) (z : ℂ) : fhat f (-z) = fhat f z := by
+  simp only [fhat]
+  have h : (fun u : ℝ => (f u : ℂ) * Complex.exp (Complex.I * (-z) * u))
+      = fun u : ℝ => (f (-u) : ℂ) * Complex.exp (Complex.I * z * (-u)) := by
+    ext u
+    rw [hf u]
+    congr 2
+    ring
+  rw [h]
+  simpa using (integral_neg_eq_self
+    (fun u : ℝ => (f u : ℂ) * Complex.exp (Complex.I * z * u)) volume)
+
+/-- `Φ(1) = f̂(i/2)` for even `f` (so the pole term `2Φ(1)^2 = 2F(i/2)^2` of (4.7)). -/
+lemma Phi_one_eq_fhat {f : ℝ → ℝ} (hf : Function.Even f) :
+    Phi f 1 = fhat f (Complex.I / 2) := by
+  rw [Phi_eq_fhat]
+  have h1 : ((1 : ℂ) - 1 / 2) / Complex.I = -(Complex.I / 2) := by
+    have hI : Complex.I ≠ 0 := Complex.I_ne_zero
+    field_simp [hI]
+    rw [Complex.I_sq]
+    ring
+  rw [h1, fhat_neg hf]
+
+/-- `Q_T(f)` in terms of the Fourier transform `F = f̂`:
+`Q_T(f) = ∑_{ρ ∈ zeroSet T} F((ρ - 1/2)/i)^2`, matching (4.1). -/
+theorem Qtrunc_eq_fhat_sum (f : ℝ → ℝ) (T : ℝ) :
+    Qtrunc f T = ∑ ρ ∈ zeroSet T, (fhat f ((ρ - 1 / 2) / Complex.I)) ^ 2 := by
+  simp only [Qtrunc, Phi_eq_fhat]
+
+/-- The archimedean integral of (3.2) written with `Φ` on the critical line:
+`archIntegral g = (1/2π) ∫ φ(t)[−log π + Re ψ(1/4+it/2)] dt` with
+`φ(t) = Φ_g(1/2 + it)`. -/
+lemma archIntegral_eq_Phi {g : ℝ → ℝ} (hg : EvenRealTest g) :
+    archIntegral g =
+      (1 / (2 * Real.pi)) * ∫ t : ℝ,
+        (Phi g (1 / 2 + Complex.I * t)).re *
+          (-Real.log Real.pi + (Complex.digamma (1 / 4 + Complex.I * t / 2)).re) := by
+  simp only [archIntegral]
+  congr 1
+  congr 1 with t
+  rw [Phi_critical_line hg t, Complex.ofReal_re]
+
+/-- The prime-power sum is a finite sum (its terms vanish for `n > exp R` when
+`g` is supported in `[-R, R]`). -/
+lemma summable_primeSum {g : ℝ → ℝ} (hg : EvenRealTest g) :
+    Summable (fun n : ℕ => ArithmeticFunction.vonMangoldt n / Real.sqrt n * g (Real.log n)) := by
+  obtain ⟨R, hR0, hR⟩ := hg.exists_support_radius
+  have hlog : Tendsto (fun n : ℕ => Real.log (n : ℝ)) atTop atTop :=
+    Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
+  have hev : ∀ᶠ n : ℕ in atTop, g (Real.log n) = 0 := by
+    filter_upwards [hlog.eventually (eventually_gt_atTop (max R 0))] with n hn
+    apply hR
+    have hn' : R < Real.log (n : ℝ) := lt_of_le_of_lt (le_max_left _ _) hn
+    have hn0 : 0 < Real.log (n : ℝ) := lt_of_le_of_lt (le_max_right _ _) hn
+    rwa [abs_of_pos hn0]
+  rw [Filter.eventually_atTop] at hev
+  obtain ⟨N, hN⟩ := hev
+  refine summable_of_ne_finset_zero (s := Finset.range N) ?_
+  intro n hn
+  have hge : N ≤ n := by
+    by_contra h
+    exact hn (Finset.mem_range.mpr (by omega))
+  rw [hN n hge]
+  ring
+
+/-- **RH implies the prime-side positivity of (4.7)**, conditional on the explicit
+formula (3.2), convergence, and the archimedean identity (4.3). -/
+theorem geometricSide_nonneg_of_RH (hEF : ExplicitFormula) (hconv : WeilConvergence)
+    (hArch : ArchimedeanIdentity) (hRH : RiemannHypothesis) {f : ℝ → ℝ}
+    (hf : EvenRealTest f) {L : ℝ} (hL : 0 < L) (hsupp : ∀ u : ℝ, L < |u| → f u = 0) :
+    0 ≤ geometricSide f L := by
+  rw [← weilQ_eq_geometric hEF hconv hArch hf hL hsupp]
+  exact weil_criterion_mp hRH f hf
+
+/-- Under convergence, the limit form `WeilPositivity` and the `Q(f)` form
+`WeilPositivityQ` agree. -/
+theorem weilPositivityQ_iff_weilPositivity (hconv : WeilConvergence) :
+    WeilPositivityQ ↔ WeilPositivity := by
+  constructor
+  · intro hQ f L hf hL
+    rw [← WeilQ_eq_of_tendsto hL]
+    exact hQ f hf
+  · intro hpos
+    exact weilQ_nonneg_of_WeilPositivity hconv hpos
+
+/-- Under the explicit formula (3.2), convergence of the zero sum, and the archimedean
+identity (4.3), the zero-side Weil positivity (4.8) is equivalent to positivity of the
+prime-only expression (4.7). -/
+theorem weilPositivityQ_iff_geometric (hEF : ExplicitFormula) (hconv : WeilConvergence)
+    (hArch : ArchimedeanIdentity) :
+    WeilPositivityQ ↔ GeometricPositivity := by
+  constructor
+  · intro hQ f L hf hL hsupp
+    rw [← weilQ_eq_geometric hEF hconv hArch hf hL hsupp]
+    exact hQ f hf
+  · intro hpos f hf
+    obtain ⟨R, hR0, hR⟩ := hf.exists_support_radius
+    have hLpos : 0 < max R 1 := lt_of_lt_of_le zero_lt_one (le_max_right _ _)
+    have hsupp : ∀ u : ℝ, max R 1 < |u| → f u = 0 := by
+      intro u hu
+      exact hR u (lt_of_le_of_lt (le_max_left _ _) hu)
+    rw [weilQ_eq_geometric hEF hconv hArch hf hLpos hsupp]
+    exact hpos f (max R 1) hf hLpos hsupp
+
+end WeilEF
+
+/-! ## Axiom audit -/
+
+#print axioms WeilEF.Phi_eq_fhat
+#print axioms WeilEF.Phi_conj
+#print axioms WeilEF.Phi_one_sub
+#print axioms WeilEF.Phi_one_eq_Phi_zero
+#print axioms WeilEF.Phi_critical_line
+#print axioms WeilEF.Phi_critical_line_neg
+#print axioms WeilEF.Phi_one_im
+#print axioms WeilEF.Phi_zero_im
+#print axioms WeilEF.hasDerivAt_Phi
+#print axioms WeilEF.Phi_differentiable
+#print axioms WeilEF.convSelf_even
+#print axioms WeilEF.Phi_convSelf
+#print axioms WeilEF.NontrivialZero.conj
+#print axioms WeilEF.riemannZeta_neg_odd_ne_zero
+#print axioms WeilEF.NontrivialZero.ne_neg_nat
+#print axioms WeilEF.NontrivialZero.one_sub
+#print axioms WeilEF.mem_zerosInBall
+#print axioms WeilEF.mem_zeroSet
+#print axioms WeilEF.zerosInBall_conj
+#print axioms WeilEF.Phi_sq_eq_of_RH
+#print axioms WeilEF.re_Qtrunc_nonneg_of_RH
+#print axioms WeilEF.im_Qtrunc_eq_zero_of_RH
+#print axioms WeilEF.Qtrunc_re_mono_of_RH
+#print axioms WeilEF.sum_conj_pairing
+#print axioms WeilEF.Qtrunc_pairing_of_RH
+#print axioms WeilEF.Phi_half_eq
+#print axioms WeilEF.re_Qtrunc_eq_of_RH
+#print axioms WeilEF.RH_implies_WeilSum_nonneg
+#print axioms WeilEF.weilSum_of_isWeilLimit
+#print axioms WeilEF.weilPositivity_of_RH
+#print axioms WeilEF.WeilQ_eq_of_tendsto
+#print axioms WeilEF.weilQ_nonneg_of_WeilPositivity
+#print axioms WeilEF.weil_criterion_mp
+#print axioms WeilEF.weil_criterion_of_converse
+#print axioms WeilEF.weil_criterion_Q_of_converse
+#print axioms WeilEF.convSelf_contDiff
+#print axioms WeilEF.convSelf_hasCompactSupport
+#print axioms WeilEF.convSelf_evenRealTest
+#print axioms WeilEF.explicitFormula31_iff
+#print axioms WeilEF.zeroSide_convSelf
+#print axioms WeilEF.Phi_one_sq_re
+#print axioms WeilEF.weilQ_eq_geometric
+#print axioms WeilEF.weil_criterion_geometric
+#print axioms WeilEF.Phi_zero_eq_fhat
+#print axioms WeilEF.Phi_one_eq_fhat
+#print axioms WeilEF.fhat_neg
+#print axioms WeilEF.Qtrunc_eq_fhat_sum
+#print axioms WeilEF.archIntegral_eq_Phi
+#print axioms WeilEF.summable_primeSum
+#print axioms WeilEF.geometricSide_nonneg_of_RH
+#print axioms WeilEF.weilPositivityQ_iff_weilPositivity
+#print axioms WeilEF.weilPositivityQ_iff_geometric
+
+
+
+open Real Filter MeasureTheory Complex
+open scoped Topology ContDiff
+
+noncomputable section
+
+namespace GaussianWeil
+
+open WeilEF
+
+/-! ## The Gaussian test function and its Fourier/Mellin transforms -/
+
+/-- The Gaussian test function `g_a(u) = exp(-a u^2)`. -/
+noncomputable def gauss (a : ℝ) (u : ℝ) : ℝ := Real.exp (-a * u ^ 2)
+
+lemma gauss_zero (a : ℝ) : gauss a 0 = 1 := by simp [gauss]
+
+lemma gauss_even (a : ℝ) : Function.Even (gauss a) := by
+  intro u
+  simp [gauss]
+
+lemma gauss_pos (a u : ℝ) : 0 < gauss a u := Real.exp_pos _
+
+lemma gauss_contDiff (a : ℝ) : ContDiff ℝ ∞ (gauss a) := by
+  unfold gauss
+  fun_prop
+
+lemma gauss_continuous (a : ℝ) : Continuous (gauss a) := (gauss_contDiff a).continuous
+
+lemma integrable_gauss {a : ℝ} (ha : 0 < a) : Integrable (gauss a) :=
+  integrable_exp_neg_mul_sq (b := a) ha
+
+lemma ofReal_gauss_eq (a u : ℝ) :
+    (gauss a u : ℂ) = Complex.exp (-(a : ℂ) * (u : ℂ) ^ 2) := by
+  simp only [gauss]
+  rw [Complex.ofReal_exp]
+  congr 1
+  push_cast
+  ring
+
+lemma sqrt_pi_div_eq_cpow {a : ℝ} (ha : 0 < a) :
+    ((Real.sqrt (Real.pi / a) : ℝ) : ℂ) = ((Real.pi : ℂ) / (a : ℂ)) ^ (1 / 2 : ℂ) := by
+  have hx : (0 : ℝ) ≤ Real.pi / a := (div_pos Real.pi_pos ha).le
+  rw [Real.sqrt_eq_rpow]
+  calc (((Real.pi / a : ℝ) ^ (1 / 2 : ℝ) : ℝ) : ℂ)
+      = ((Real.pi / a : ℝ) : ℂ) ^ ((1 / 2 : ℝ) : ℂ) := Complex.ofReal_cpow hx _
+    _ = ((Real.pi : ℂ) / (a : ℂ)) ^ (1 / 2 : ℂ) := by
+        congr 1
+        · push_cast
+          ring
+        · norm_num
+
+/-- The Fourier transform `fhat` of the Gaussian, in the convention of
+`WeilEF.fhat` (i.e. `∫ u, g(u) e^{i z u} du`). -/
+theorem fhat_gauss {a : ℝ} (ha : 0 < a) (z : ℂ) :
+    fhat (gauss a) z =
+      ((Real.sqrt (Real.pi / a) : ℝ) : ℂ) * Complex.exp (-z ^ 2 / (4 * (a : ℂ))) := by
+  rw [sqrt_pi_div_eq_cpow ha]
+  have hb : 0 < ((a : ℂ)).re := by simpa using ha
+  have h := fourierIntegral_gaussian (b := (a : ℂ)) hb z
+  simp only [fhat]
+  rw [← h]
+  apply integral_congr_ae
+  filter_upwards with u
+  rw [ofReal_gauss_eq, mul_comm]
+
+/-- For an even integrable real function `f`, the complex Fourier transform at a real
+frequency `t` is the real cosine transform. -/
+lemma fhat_eq_cos_of_integrable {f : ℝ → ℝ} (hfint : Integrable f)
+    (hf : Function.Even f) (t : ℝ) :
+    fhat f (t : ℂ) = ((∫ u : ℝ, f u * Real.cos (t * u)) : ℂ) := by
+  have hcos_int : Integrable (fun u : ℝ => (f u : ℂ) * (Real.cos (t * u) : ℂ)) :=
+    hfint.ofReal.mul_bdd (by fun_prop) (Eventually.of_forall fun u => by
+      rw [Complex.norm_real, Real.norm_eq_abs]
+      exact Real.abs_cos_le_one _)
+  have hsin_int : Integrable (fun u : ℝ => (f u : ℂ) * (Real.sin (t * u) : ℂ)) :=
+    hfint.ofReal.mul_bdd (by fun_prop) (Eventually.of_forall fun u => by
+      rw [Complex.norm_real, Real.norm_eq_abs]
+      exact Real.abs_sin_le_one _)
+  have h_exp : ∀ u : ℝ, (f u : ℂ) * Complex.exp (Complex.I * (t : ℂ) * (u : ℂ))
+      = (f u : ℂ) * (Real.cos (t * u) : ℂ)
+        + Complex.I * ((f u : ℂ) * (Real.sin (t * u) : ℂ)) := by
+    intro u
+    have harg : Complex.I * (t : ℂ) * (u : ℂ) = ((t * u : ℝ) : ℂ) * Complex.I := by
+      push_cast
+      ring
+    rw [harg, Complex.exp_mul_I, ← Complex.ofReal_cos, ← Complex.ofReal_sin]
+    ring_nf
+  have hsin : ∫ u : ℝ, (f u : ℂ) * (Real.sin (t * u) : ℂ) = 0 := by
+    have h2 : (fun u : ℝ => (f u : ℂ) * (Real.sin (t * u) : ℂ))
+        = fun u => ((f u * Real.sin (t * u) : ℝ) : ℂ) := by
+      ext u
+      push_cast
+      ring
+    rw [h2]
+    have hI : (∫ a : ℝ, (↑(f a * Real.sin (t * a)) : ℂ))
+        = ↑(∫ a : ℝ, f a * Real.sin (t * a)) := integral_ofReal (𝕜 := ℂ)
+    rw [hI]
+    have hzero : ∫ u : ℝ, f u * Real.sin (t * u) = 0 := by
+      have hodd : ∀ u : ℝ, f (-u) * Real.sin (t * (-u)) = -(f u * Real.sin (t * u)) := by
+        intro u
+        rw [hf u]
+        have : t * -u = -(t * u) := by ring
+        rw [this, Real.sin_neg]
+        ring
+      have h := integral_neg_eq_self (fun u : ℝ => f u * Real.sin (t * u)) volume
+      have h2' : ∫ u : ℝ, f (-u) * Real.sin (t * (-u))
+          = - ∫ u : ℝ, f u * Real.sin (t * u) := by
+        simp_rw [hodd]
+        rw [integral_neg]
+      rw [h2'] at h
+      linarith
+    rw [hzero]
+    simp
+  have hcos_cast : (fun u : ℝ => (f u : ℂ) * (Real.cos (t * u) : ℂ))
+      = fun u => ((f u * Real.cos (t * u) : ℝ) : ℂ) := by
+    ext u
+    push_cast
+    ring
+  simp only [fhat]
+  simp_rw [h_exp]
+  rw [integral_add hcos_int (hsin_int.const_mul Complex.I), integral_const_mul, hsin,
+    mul_zero, add_zero, hcos_cast]
+
+/-- The real cosine transform of the Gaussian. -/
+theorem integral_gauss_cos {a : ℝ} (ha : 0 < a) (t : ℝ) :
+    ∫ u : ℝ, gauss a u * Real.cos (t * u) =
+      Real.sqrt (Real.pi / a) * Real.exp (-t ^ 2 / (4 * a)) := by
+  have h1 := fhat_eq_cos_of_integrable (integrable_gauss ha) (gauss_even a) t
+  have h2 := fhat_gauss ha (t : ℂ)
+  rw [h1] at h2
+  have hre := congrArg Complex.re h2
+  have hcast : (fun u : ℝ => (gauss a u : ℂ) * (Real.cos (t * u) : ℂ))
+      = fun u => ((gauss a u * Real.cos (t * u) : ℝ) : ℂ) := by
+    ext u
+    push_cast
+    ring
+  have hI : (∫ u : ℝ, (↑(gauss a u * Real.cos (t * u)) : ℂ))
+      = ↑(∫ u : ℝ, gauss a u * Real.cos (t * u)) := integral_ofReal (𝕜 := ℂ)
+  rw [hcast, hI, Complex.ofReal_re] at hre
+  have harg : -((t : ℂ) ^ 2) / (4 * (a : ℂ)) = ((-(t ^ 2 / (4 * a)) : ℝ) : ℂ) := by
+    push_cast
+    ring
+  rw [harg, ← Complex.ofReal_exp, ← Complex.ofReal_mul, Complex.ofReal_re] at hre
+  simpa [neg_div] using hre
+
+/-- The `Φ` (Mellin) transform of the Gaussian:
+`Φ_a(s) = ∫ exp(-a u^2) exp((s - 1/2) u) du = sqrt(π/a) exp((s-1/2)^2/(4a))`. -/
+theorem Phi_gauss {a : ℝ} (ha : 0 < a) (s : ℂ) :
+    Phi (gauss a) s =
+      ((Real.sqrt (Real.pi / a) : ℝ) : ℂ) *
+        Complex.exp ((s - 1 / 2) ^ 2 / (4 * (a : ℂ))) := by
+  rw [Phi_eq_fhat, fhat_gauss ha]
+  congr 2
+  have hI : Complex.I ≠ 0 := Complex.I_ne_zero
+  have hsq : Complex.I ^ 2 = -1 := Complex.I_sq
+  field_simp [hI]
+  rw [hsq]
+  ring
+
+/-! ## The archimedean kernel of (4.5) and its Gaussian integrals -/
+
+/-- The archimedean kernel `2(e^{-2x} - e^{-x/2} cos(tx))/(1 - e^{-2x})` of (4.5). -/
+noncomputable def archK (t x : ℝ) : ℝ :=
+  2 * (Real.exp (-2 * x) - Real.exp (-x / 2) * Real.cos (t * x)) / (1 - Real.exp (-2 * x))
+
+/-- The real-part Gauss digamma representation (4.5) of the note, in the exact form
+needed for the Gaussian archimedean identity:
+`Re ψ(1/4 + it/2) = -γ + ∫_0^∞ archK(t,x) dx`. -/
+def GaussDigammaCosine : Prop :=
+  ∀ t : ℝ, (Complex.digamma (1 / 4 + Complex.I * t / 2)).re =
+    -Real.eulerMascheroniConstant + ∫ x : ℝ in Set.Ioi (0 : ℝ), archK t x
+
+lemma exp_neg_deriv' (z : ℝ) : deriv (fun z : ℝ => Real.exp (-z)) z = -Real.exp (-z) := by
+  have h : HasDerivAt (fun z : ℝ => Real.exp (-z)) (-Real.exp (-z)) z := by
+    have h : HasDerivAt (fun z : ℝ => -z) (-1) z := (hasDerivAt_id z).neg
+    have h2 := h.exp
+    convert h2 using 1
+    ring
+  exact h.deriv
+
+lemma exp_neg_sub_exp_neg_abs_le' {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
+    |Real.exp (-y) - Real.exp (-x)| ≤ |y - x| := by
+  have hdiff : ∀ z ∈ Set.Ici (0 : ℝ), DifferentiableAt ℝ (fun z : ℝ => Real.exp (-z)) z := by
+    intro z _
+    have h : HasDerivAt (fun z : ℝ => Real.exp (-z)) (-Real.exp (-z)) z := by
+      have h : HasDerivAt (fun z : ℝ => -z) (-1) z := (hasDerivAt_id z).neg
+      have h2 := h.exp
+      convert h2 using 1
+      ring
+    exact h.differentiableAt
+  have hbound : ∀ z ∈ Set.Ici (0 : ℝ), ‖deriv (fun z : ℝ => Real.exp (-z)) z‖ ≤ (1 : ℝ) := by
+    intro z hz
+    rw [exp_neg_deriv']
+    rw [Real.norm_eq_abs, abs_neg, abs_of_pos (Real.exp_pos _)]
+    exact Real.exp_le_one_iff.mpr (by linarith [Set.mem_Ici.mp hz])
+  have h := Convex.norm_image_sub_le_of_norm_deriv_le (f := fun z : ℝ => Real.exp (-z))
+    (s := Set.Ici (0 : ℝ)) (C := (1 : ℝ)) hdiff hbound (convex_Ici 0) hx hy
+  simpa [Real.norm_eq_abs] using h
+
+lemma one_sub_cos_le_sq_div_two' (y : ℝ) : 1 - Real.cos y ≤ y ^ 2 / 2 := by
+  have h : 1 - Real.cos y = 2 * (Real.sin (y / 2)) ^ 2 := by
+    have h2 : Real.cos (y / 2) ^ 2 + Real.sin (y / 2) ^ 2 = 1 := Real.cos_sq_add_sin_sq (y / 2)
+    have h3 := Real.cos_two_mul (y / 2)
+    rw [show 2 * (y / 2) = y by ring] at h3
+    nlinarith [h3, h2]
+  rw [h]
+  have hsin : |Real.sin (y / 2)| ≤ |y / 2| := Real.abs_sin_le_abs
+  have hsq : (Real.sin (y / 2)) ^ 2 ≤ (y / 2) ^ 2 := by
+    have := sq_le_sq.mpr hsin
+    simpa [sq_abs] using this
+  nlinarith [hsq]
+
+lemma one_sub_exp_neg_ge' {x : ℝ} (hx : 0 ≤ x) : 2 * x / (1 + 2 * x) ≤ 1 - Real.exp (-2 * x) := by
+  have h1 : 1 + 2 * x ≤ Real.exp (2 * x) := by
+    simpa [add_comm] using Real.add_one_le_exp (2 * x)
+  have hpos : 0 < 1 + 2 * x := by linarith
+  have h2 : Real.exp (-2 * x) ≤ 1 / (1 + 2 * x) := by
+    rw [show (-2 * x : ℝ) = -(2 * x) by ring, Real.exp_neg]
+    simpa only [one_div] using inv_anti₀ hpos h1
+  have h3 : 1 - 1 / (1 + 2 * x) = 2 * x / (1 + 2 * x) := by
+    field_simp
+    ring
+  linarith
+
+lemma one_sub_exp_neg2_pos {x : ℝ} (hx : 0 < x) : 0 < 1 - Real.exp (-2 * x) := by
+  have hlt : Real.exp (-2 * x) < 1 := by
+    rw [Real.exp_lt_one_iff]
+    linarith
+  linarith
+
+/-- A clean polynomial-times-exponential bound for the archimedean kernel. -/
+lemma archK_abs_le (t x : ℝ) (hx : 0 < x) :
+    |archK t x| ≤ 3 * (4 + t ^ 2) * Real.exp (-x / 2) := by
+  have hexp : 0 < Real.exp (-x / 2) := Real.exp_pos _
+  have hden : 0 < 1 - Real.exp (-2 * x) := one_sub_exp_neg2_pos hx
+  have hnum : |Real.exp (-2 * x) - Real.exp (-x / 2) * Real.cos (t * x)|
+      ≤ 2 * x + t ^ 2 * x ^ 2 / 2 := by
+    have h1 : |Real.exp (-2 * x) - Real.exp (-x / 2)| ≤ (3 / 2) * x := by
+      have h := exp_neg_sub_exp_neg_abs_le' (x := x / 2) (y := 2 * x) (by positivity) (by positivity)
+      have hsub : 2 * x - x / 2 = (3 / 2) * x := by ring
+      rw [hsub, abs_of_nonneg (by positivity : (0 : ℝ) ≤ (3 / 2) * x)] at h
+      convert h using 2 <;> ring
+    have h2 : |Real.exp (-x / 2) * (1 - Real.cos (t * x))| ≤ t ^ 2 * x ^ 2 / 2 := by
+      rw [abs_mul, abs_of_pos hexp]
+      have hcos : 0 ≤ 1 - Real.cos (t * x) := by linarith [Real.cos_le_one (t * x)]
+      rw [abs_of_nonneg hcos]
+      have hle := one_sub_cos_le_sq_div_two' (t * x)
+      have hexp_le : Real.exp (-x / 2) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
+      calc Real.exp (-x / 2) * (1 - Real.cos (t * x))
+          ≤ 1 * ((t * x) ^ 2 / 2) := by
+            exact mul_le_mul hexp_le hle hcos (by norm_num)
+        _ = t ^ 2 * x ^ 2 / 2 := by ring
+    calc |Real.exp (-2 * x) - Real.exp (-x / 2) * Real.cos (t * x)|
+        = |(Real.exp (-2 * x) - Real.exp (-x / 2)) + Real.exp (-x / 2) * (1 - Real.cos (t * x))| := by
+          congr 1; ring
+      _ ≤ |Real.exp (-2 * x) - Real.exp (-x / 2)| + |Real.exp (-x / 2) * (1 - Real.cos (t * x))| :=
+          abs_add_le _ _
+      _ ≤ (3 / 2) * x + t ^ 2 * x ^ 2 / 2 := by linarith
+      _ ≤ 2 * x + t ^ 2 * x ^ 2 / 2 := by nlinarith [sq_nonneg t, hx]
+  rw [archK, abs_div, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2), abs_of_pos hden]
+  by_cases hx1 : x ≤ 1
+  · have hden_ge : (2 / 3) * x ≤ 1 - Real.exp (-2 * x) := by
+      have h := one_sub_exp_neg_ge' hx.le
+      have h1 : (2 / 3) * x ≤ 2 * x / (1 + 2 * x) := by
+        rw [le_div_iff₀ (by positivity : (0 : ℝ) < 1 + 2 * x)]
+        nlinarith [hx, hx1]
+      linarith
+    have hexp_ge : (1 / 2 : ℝ) ≤ Real.exp (-x / 2) := by
+      have hmono : Real.exp (-(1 / 2)) ≤ Real.exp (-x / 2) :=
+        Real.exp_le_exp.mpr (by linarith)
+      have hhalf : (1 / 2 : ℝ) ≤ Real.exp (-(1 / 2)) := by
+        have := Real.add_one_le_exp (-(1 / 2 : ℝ))
+        linarith
+      linarith
+    have hcore : 2 * |Real.exp (-2 * x) - Real.exp (-x / 2) * Real.cos (t * x)|
+        / (1 - Real.exp (-2 * x)) ≤ 6 + (3 / 2) * t ^ 2 := by
+      rw [div_le_iff₀ hden]
+      have h1 : 2 * |Real.exp (-2 * x) - Real.exp (-x / 2) * Real.cos (t * x)|
+          ≤ (4 + t ^ 2) * x := by
+        have hx2 : x ^ 2 ≤ x := by nlinarith [hx, hx1]
+        nlinarith [hnum, mul_nonneg (sq_nonneg t) (sub_nonneg.mpr hx2)]
+      have h2 : (6 + (3 / 2) * t ^ 2) * ((2 / 3) * x) = (4 + t ^ 2) * x := by ring
+      have h3 := mul_le_mul_of_nonneg_left hden_ge (by positivity : (0 : ℝ) ≤ 6 + (3 / 2) * t ^ 2)
+      nlinarith [h1, h2, h3]
+    calc 2 * |Real.exp (-2 * x) - Real.exp (-x / 2) * Real.cos (t * x)|
+          / (1 - Real.exp (-2 * x)) ≤ 6 + (3 / 2) * t ^ 2 := hcore
+      _ ≤ 3 * (4 + t ^ 2) * Real.exp (-x / 2) := by
+          nlinarith [hexp_ge, sq_nonneg t, hexp]
+  · push Not at hx1
+    have hden_ge : (1 / 2 : ℝ) ≤ 1 - Real.exp (-2 * x) := by
+      have hge2 : (2 : ℝ) ≤ Real.exp (2 * x) := by
+        have h := Real.add_one_le_exp (2 * x)
+        have h1 : (0 : ℝ) ≤ 2 * x := by linarith
+        have h2 : Real.exp 0 ≤ Real.exp (2 * x) := Real.exp_le_exp.mpr h1
+        rw [Real.exp_zero] at h2
+        linarith
+      have he : Real.exp (-2 * x) = (Real.exp (2 * x))⁻¹ := by
+        rw [← Real.exp_neg]
+        congr 1
+        ring
+      rw [he]
+      have := inv_anti₀ (by norm_num : (0 : ℝ) < 2) hge2
+      norm_num at this ⊢
+      linarith
+    have hnum2 : |Real.exp (-2 * x) - Real.exp (-x / 2) * Real.cos (t * x)|
+        ≤ 2 * Real.exp (-x / 2) := by
+      calc |Real.exp (-2 * x) - Real.exp (-x / 2) * Real.cos (t * x)|
+          ≤ |Real.exp (-2 * x)| + |Real.exp (-x / 2) * Real.cos (t * x)| := abs_sub _ _
+        _ ≤ Real.exp (-x / 2) + Real.exp (-x / 2) := by
+            have h1 : |Real.exp (-2 * x)| = Real.exp (-2 * x) := abs_of_pos (Real.exp_pos _)
+            have h2 : |Real.exp (-x / 2) * Real.cos (t * x)|
+                = Real.exp (-x / 2) * |Real.cos (t * x)| := by
+              rw [abs_mul, abs_of_pos hexp]
+            rw [h1, h2]
+            have hcosle : |Real.cos (t * x)| ≤ 1 := Real.abs_cos_le_one _
+            have hle : Real.exp (-2 * x) ≤ Real.exp (-x / 2) := Real.exp_le_exp.mpr (by linarith)
+            nlinarith [hexp, hcosle, hle]
+        _ = 2 * Real.exp (-x / 2) := by ring
+    have hcore : 2 * |Real.exp (-2 * x) - Real.exp (-x / 2) * Real.cos (t * x)|
+        / (1 - Real.exp (-2 * x)) ≤ 8 * Real.exp (-x / 2) := by
+      rw [div_le_iff₀ hden]
+      nlinarith [hnum2, hden_ge, hexp]
+    calc 2 * |Real.exp (-2 * x) - Real.exp (-x / 2) * Real.cos (t * x)|
+          / (1 - Real.exp (-2 * x)) ≤ 8 * Real.exp (-x / 2) := hcore
+      _ ≤ 3 * (4 + t ^ 2) * Real.exp (-x / 2) := by
+          nlinarith [sq_nonneg t, hexp]
+
+/-- The cosine transform `φ_a(t) = ∫ g_a(u) cos(tu) du` of the Gaussian. -/
+noncomputable def phi (a : ℝ) (t : ℝ) : ℝ := ∫ u : ℝ, gauss a u * Real.cos (t * u)
+
+lemma phi_eq_exp {a : ℝ} (ha : 0 < a) :
+    phi a = fun t : ℝ => Real.sqrt (Real.pi / a) * Real.exp (-(1 / (4 * a)) * t ^ 2) := by
+  ext t
+  rw [phi, integral_gauss_cos ha]
+  congr 1
+  ring
+
+lemma integrable_phi {a : ℝ} (ha : 0 < a) : Integrable (phi a) := by
+  rw [phi_eq_exp ha]
+  exact (integrable_exp_neg_mul_sq (b := 1 / (4 * a)) (by positivity)).const_mul _
+
+lemma integrable_phi_cos {a : ℝ} (ha : 0 < a) (x : ℝ) :
+    Integrable (fun t : ℝ => phi a t * Real.cos (t * x)) := by
+  refine (integrable_phi ha).mul_bdd (c := 1) (by fun_prop) (Eventually.of_forall fun t => ?_)
+  rw [Real.norm_eq_abs]
+  exact Real.abs_cos_le_one _
+
+lemma integrable_archK (t : ℝ) :
+    Integrable (fun x : ℝ => archK t x) (volume.restrict (Set.Ioi (0 : ℝ))) := by
+  have hg : Integrable (fun x : ℝ => 3 * (4 + t ^ 2) * Real.exp (-(1 / 2) * x))
+      (volume.restrict (Set.Ioi (0 : ℝ))) := by
+    have h := exp_neg_integrableOn_Ioi (0 : ℝ) (b := (1 / 2 : ℝ)) (by norm_num)
+    exact h.const_mul (3 * (4 + t ^ 2))
+  refine hg.mono' ?_ ?_
+  · have hmeas : Measurable (fun x : ℝ => archK t x) := by
+      unfold archK
+      fun_prop
+    exact hmeas.aestronglyMeasurable
+  · filter_upwards [ae_restrict_mem measurableSet_Ioi] with x hx
+    have hx' : 0 < x := hx
+    rw [Real.norm_eq_abs]
+    calc |archK t x| ≤ 3 * (4 + t ^ 2) * Real.exp (-x / 2) := archK_abs_le t x hx'
+      _ = 3 * (4 + t ^ 2) * Real.exp (-(1 / 2) * x) := by
+          congr 1
+          ring
+
+/-- `(1/2π) ∫ φ_a(t) dt = 1` (used through `∫ φ_a = 2π`). -/
+theorem integral_phi_eq {a : ℝ} (ha : 0 < a) : ∫ t : ℝ, phi a t = 2 * Real.pi := by
+  have harg : ∀ t : ℝ, Real.exp (-t ^ 2 / (4 * a)) = Real.exp (-(1 / (4 * a)) * t ^ 2) := by
+    intro t
+    congr 1
+    ring
+  simp only [phi]
+  simp_rw [integral_gauss_cos ha, harg]
+  rw [integral_const_mul, integral_gaussian]
+  have h1 : Real.pi / (1 / (4 * a)) = 4 * a * Real.pi := by
+    field_simp
+  rw [← Real.sqrt_mul (by positivity : (0 : ℝ) ≤ Real.pi / a), h1]
+  have h2 : Real.pi / a * (4 * a * Real.pi) = (2 * Real.pi) ^ 2 := by
+    field_simp
+    ring
+  rw [h2, Real.sqrt_sq (by positivity)]
+
+/-- `(1/2π) ∫ φ_a(t) cos(tx) dt = g_a(x)`. -/
+theorem integral_phi_cos {a : ℝ} (ha : 0 < a) (x : ℝ) :
+    ∫ t : ℝ, phi a t * Real.cos (t * x) = 2 * Real.pi * gauss a x := by
+  have hb : 0 < 1 / (4 * a) := by positivity
+  have harg : ∀ t : ℝ, Real.exp (-t ^ 2 / (4 * a)) = Real.exp (-(1 / (4 * a)) * t ^ 2) := by
+    intro t
+    congr 1
+    ring
+  simp only [phi]
+  simp_rw [integral_gauss_cos ha, harg]
+  have hcongr : (fun t : ℝ => Real.sqrt (Real.pi / a) * Real.exp (-(1 / (4 * a)) * t ^ 2)
+        * Real.cos (t * x))
+      = fun t : ℝ => Real.sqrt (Real.pi / a) *
+          (Real.exp (-(1 / (4 * a)) * t ^ 2) * Real.cos (x * t)) := by
+    ext t
+    rw [mul_comm t x]
+    ring
+  rw [hcongr, integral_const_mul]
+  have hgc : (∫ t : ℝ, Real.exp (-(1 / (4 * a)) * t ^ 2) * Real.cos (x * t))
+      = Real.sqrt (Real.pi / (1 / (4 * a))) *
+          Real.exp (-x ^ 2 / (4 * (1 / (4 * a)))) := by
+    simpa [gauss] using integral_gauss_cos (a := 1 / (4 * a)) hb x
+  rw [hgc]
+  have hexp : -x ^ 2 / (4 * (1 / (4 * a))) = -a * x ^ 2 := by
+    field_simp
+  rw [hexp]
+  have hsq : Real.sqrt (Real.pi / a) * Real.sqrt (Real.pi / (1 / (4 * a))) = 2 * Real.pi := by
+    have h1 : Real.pi / (1 / (4 * a)) = 4 * a * Real.pi := by field_simp
+    rw [← Real.sqrt_mul (by positivity : (0 : ℝ) ≤ Real.pi / a), h1]
+    have h2 : Real.pi / a * (4 * a * Real.pi) = (2 * Real.pi) ^ 2 := by
+      field_simp
+      ring
+    rw [h2, Real.sqrt_sq (by positivity)]
+  calc Real.sqrt (Real.pi / a) * (Real.sqrt (Real.pi / (1 / (4 * a))) * Real.exp (-a * x ^ 2))
+      = (Real.sqrt (Real.pi / a) * Real.sqrt (Real.pi / (1 / (4 * a)))) * Real.exp (-a * x ^ 2) := by
+        ring
+    _ = 2 * Real.pi * Real.exp (-a * x ^ 2) := by rw [hsq]
+    _ = 2 * Real.pi * gauss a x := rfl
+
+/-- The inner `t`-integral against the archimedean kernel. -/
+theorem integral_archK_phi {a : ℝ} (ha : 0 < a) {x : ℝ} (hx : 0 < x) :
+    ∫ t : ℝ, phi a t * archK t x =
+      2 * Real.pi * (2 * (Real.exp (-2 * x) - Real.exp (-x / 2) * gauss a x) /
+        (1 - Real.exp (-2 * x))) := by
+  have hden : (1 : ℝ) - Real.exp (-2 * x) ≠ 0 := (one_sub_exp_neg2_pos hx).ne'
+  have hfun : (fun t : ℝ => phi a t * archK t x)
+      = fun t : ℝ => (2 / (1 - Real.exp (-2 * x))) *
+          (Real.exp (-2 * x) * phi a t
+            - Real.exp (-x / 2) * (phi a t * Real.cos (t * x))) := by
+    ext t
+    simp only [archK]
+    field_simp [hden]
+  rw [hfun, integral_const_mul]
+  have h1 : Integrable (fun t : ℝ => Real.exp (-2 * x) * phi a t) :=
+    (integrable_phi ha).const_mul _
+  have h2 : Integrable (fun t : ℝ => Real.exp (-x / 2) * (phi a t * Real.cos (t * x))) :=
+    (integrable_phi_cos ha x).const_mul _
+  rw [integral_sub h1 h2, integral_const_mul, integral_const_mul,
+    integral_phi_eq ha, integral_phi_cos ha x]
+  field_simp [hden]
+
+/-- Joint integrability of `(t,x) ↦ φ_a(t) archK(t,x)` on `ℝ × (0,∞)`. -/
+lemma integrable_phi_archK {a : ℝ} (ha : 0 < a) :
+    Integrable (Function.uncurry (fun (t x : ℝ) => phi a t * archK t x))
+      (volume.prod (volume.restrict (Set.Ioi (0 : ℝ)))) := by
+  set b : ℝ := 1 / (4 * a) with hb_def
+  have hb : 0 < b := by rw [hb_def]; positivity
+  have hsq : Integrable (fun t : ℝ => t ^ 2 * Real.exp (-b * t ^ 2)) := by
+    have h := integrable_rpow_mul_exp_neg_mul_sq (b := b) hb (s := (2 : ℝ)) (by norm_num)
+    simpa [Real.rpow_two] using h
+  have hexp : Integrable (fun t : ℝ => Real.exp (-b * t ^ 2)) :=
+    integrable_exp_neg_mul_sq (b := b) hb
+  have hg1 : Integrable (fun t : ℝ =>
+      3 * Real.sqrt (Real.pi / a) * ((4 + t ^ 2) * Real.exp (-b * t ^ 2))) := by
+    have h4 : Integrable (fun t : ℝ => (4 : ℝ) * Real.exp (-b * t ^ 2)) := hexp.const_mul 4
+    have hsum : Integrable (fun t : ℝ => (4 + t ^ 2) * Real.exp (-b * t ^ 2)) := by
+      refine (h4.add hsq).congr (Eventually.of_forall fun t => ?_)
+      simp only [Pi.add_apply]
+      ring
+    exact hsum.const_mul _
+  have hg2 : Integrable (fun x : ℝ => Real.exp (-(1 / 2) * x))
+      (volume.restrict (Set.Ioi (0 : ℝ))) :=
+    exp_neg_integrableOn_Ioi (0 : ℝ) (b := (1 / 2 : ℝ)) (by norm_num)
+  have hprod := hg1.mul_prod hg2
+  refine hprod.mono' ?_ ?_
+  · have hmeas_phi : Measurable (phi a) := by
+      rw [phi_eq_exp ha]
+      fun_prop
+    have hmeas_K : Measurable (fun p : ℝ × ℝ => archK p.1 p.2) := by
+      unfold archK
+      fun_prop
+    exact ((hmeas_phi.comp measurable_fst).mul hmeas_K).aestronglyMeasurable
+  · have hae : ∀ᵐ p : ℝ × ℝ ∂(volume.prod (volume.restrict (Set.Ioi (0 : ℝ)))), 0 < p.2 := by
+      rw [Measure.ae_prod_iff_ae_ae (measurableSet_lt measurable_const measurable_snd)]
+      exact Eventually.of_forall fun t => ae_restrict_mem measurableSet_Ioi
+    filter_upwards [hae] with p hp
+    have hp' : 0 < p.2 := hp
+    change ‖phi a p.1 * archK p.1 p.2‖ ≤ 3 * Real.sqrt (Real.pi / a) *
+      ((4 + p.1 ^ 2) * Real.exp (-b * p.1 ^ 2)) * Real.exp (-(1 / 2) * p.2)
+    rw [Real.norm_eq_abs, abs_mul, phi_eq_exp ha]
+    have hphi_abs : |Real.sqrt (Real.pi / a) * Real.exp (-(1 / (4 * a)) * p.1 ^ 2)|
+        = Real.sqrt (Real.pi / a) * Real.exp (-b * p.1 ^ 2) := by
+      rw [abs_mul, abs_of_nonneg (Real.sqrt_nonneg _), abs_of_nonneg (Real.exp_pos _).le]
+    rw [hphi_abs]
+    calc Real.sqrt (Real.pi / a) * Real.exp (-b * p.1 ^ 2) * |archK p.1 p.2|
+        ≤ Real.sqrt (Real.pi / a) * Real.exp (-b * p.1 ^ 2) *
+            (3 * (4 + p.1 ^ 2) * Real.exp (-p.2 / 2)) := by
+          gcongr
+          exact archK_abs_le p.1 p.2 hp'
+      _ = (3 * Real.sqrt (Real.pi / a) * ((4 + p.1 ^ 2) * Real.exp (-b * p.1 ^ 2))) *
+            Real.exp (-(1 / 2) * p.2) := by
+          ring
+
+/-- The full-line `x`-space archimedean expression (4.6) for a general `g`. -/
+noncomputable def archXFull (g : ℝ → ℝ) : ℝ :=
+  - (Real.eulerMascheroniConstant + Real.log Real.pi) * g 0
+    + ∫ x : ℝ in Set.Ioi (0 : ℝ),
+        2 * (Real.exp (-2 * x) * g 0 - Real.exp (-x / 2) * g x) / (1 - Real.exp (-2 * x))
+
+/-- **Gaussian archimedean identity** (the `L → ∞` version (4.6) of (4.3) for
+`g = g_a(u) = exp(-a u²)`), conditional on the real-part Gauss digamma
+representation (4.5). -/
+theorem archIntegral_gauss {a : ℝ} (ha : 0 < a) (hG : GaussDigammaCosine) :
+    archIntegral (gauss a) = archXFull (gauss a) := by
+  have hintF := integrable_phi_archK ha
+  have hinner_int : Integrable (fun t : ℝ => phi a t * ∫ x : ℝ in Set.Ioi (0 : ℝ), archK t x)
+      volume := by
+    have h := hintF.integral_prod_left
+    refine h.congr (Eventually.of_forall fun t => ?_)
+    change ∫ x : ℝ in Set.Ioi (0 : ℝ), phi a t * archK t x = _
+    rw [integral_const_mul]
+  have hsplit : ∫ t : ℝ, phi a t *
+        (-(Real.eulerMascheroniConstant + Real.log Real.pi) +
+          ∫ x : ℝ in Set.Ioi (0 : ℝ), archK t x)
+      = -(Real.eulerMascheroniConstant + Real.log Real.pi) * (∫ t : ℝ, phi a t)
+        + (∫ t : ℝ, phi a t * (∫ x : ℝ in Set.Ioi (0 : ℝ), archK t x)) := by
+    have h1 : Integrable (fun t : ℝ =>
+        (-(Real.eulerMascheroniConstant + Real.log Real.pi)) * phi a t) :=
+      (integrable_phi ha).const_mul _
+    have hfun : (fun t : ℝ => phi a t *
+          (-(Real.eulerMascheroniConstant + Real.log Real.pi) +
+            ∫ x : ℝ in Set.Ioi (0 : ℝ), archK t x))
+        = fun t : ℝ => (-(Real.eulerMascheroniConstant + Real.log Real.pi)) * phi a t
+            + phi a t * ∫ x : ℝ in Set.Ioi (0 : ℝ), archK t x := by
+      ext t
+      ring
+    rw [hfun, integral_add h1 hinner_int, integral_const_mul]
+  have hswap : ∫ t : ℝ, phi a t * ∫ x : ℝ in Set.Ioi (0 : ℝ), archK t x
+      = ∫ x : ℝ in Set.Ioi (0 : ℝ), ∫ t : ℝ, phi a t * archK t x := by
+    have h := integral_integral_swap hintF
+    -- LHS of h has the inner integral over x
+    have hlhs : (∫ t : ℝ, ∫ x : ℝ in Set.Ioi (0 : ℝ), phi a t * archK t x)
+        = ∫ t : ℝ, phi a t * ∫ x : ℝ in Set.Ioi (0 : ℝ), archK t x := by
+      congr 1 with t
+      rw [integral_const_mul]
+    rw [hlhs] at h
+    exact h
+  have hinner : ∀ x ∈ Set.Ioi (0 : ℝ), ∫ t : ℝ, phi a t * archK t x
+      = 2 * Real.pi * (2 * (Real.exp (-2 * x) - Real.exp (-x / 2) * gauss a x) /
+          (1 - Real.exp (-2 * x))) := by
+    intro x hx
+    exact integral_archK_phi ha hx
+  have harch : archIntegral (gauss a) =
+      (1 / (2 * Real.pi)) * ∫ t : ℝ, phi a t *
+        (-(Real.eulerMascheroniConstant + Real.log Real.pi) +
+          ∫ x : ℝ in Set.Ioi (0 : ℝ), archK t x) := by
+    simp only [archIntegral]
+    congr 1
+    refine integral_congr_ae (Eventually.of_forall fun t => ?_)
+    dsimp only
+    rw [hG t]
+    change phi a t * (-Real.log Real.pi +
+        (-Real.eulerMascheroniConstant + ∫ x : ℝ in Set.Ioi (0 : ℝ), archK t x))
+      = phi a t * (-(Real.eulerMascheroniConstant + Real.log Real.pi) +
+          ∫ x : ℝ in Set.Ioi (0 : ℝ), archK t x)
+    ring
+  rw [harch, hsplit, hswap]
+  rw [setIntegral_congr_fun measurableSet_Ioi hinner]
+  rw [integral_const_mul, integral_phi_eq ha]
+  simp only [archXFull, gauss_zero]
+  field_simp [Real.pi_ne_zero]
+
+/-! ## The arithmetic side and the Gaussian explicit formula -/
+
+lemma vonMangoldt_div_sqrt_le_two (n : ℕ) :
+    ArithmeticFunction.vonMangoldt n / Real.sqrt (n : ℝ) ≤ 2 := by
+  rcases Nat.eq_zero_or_pos n with hn0 | hn
+  · subst hn0
+    simp [ArithmeticFunction.vonMangoldt_apply]
+  · have hnpos : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hn
+    have hsqrtpos : 0 < Real.sqrt (n : ℝ) := Real.sqrt_pos.mpr hnpos
+    have hlog_sqrt := Real.log_le_sub_one_of_pos (Real.sqrt_pos.mpr hnpos)
+    rw [Real.log_sqrt hnpos.le] at hlog_sqrt
+    have hlog_le : Real.log (n : ℝ) ≤ 2 * Real.sqrt (n : ℝ) := by
+      have hsqrt_nonneg := Real.sqrt_nonneg (n : ℝ)
+      linarith
+    calc ArithmeticFunction.vonMangoldt n / Real.sqrt (n : ℝ)
+        ≤ Real.log (n : ℝ) / Real.sqrt (n : ℝ) := by
+          gcongr
+          exact ArithmeticFunction.vonMangoldt_le_log
+      _ ≤ 2 := by
+          rw [div_le_iff₀ hsqrtpos]
+          linarith
+
+/-- Absolute convergence of the Gaussian prime-power sum `Σ Λ(n)/√n · g_a(log n)`. -/
+lemma summable_vonMangoldt_gauss {a : ℝ} (ha : 0 < a) :
+    Summable (fun n : ℕ =>
+      ArithmeticFunction.vonMangoldt n / Real.sqrt (n : ℝ) * gauss a (Real.log n)) := by
+  have hbound1 : ∀ n : ℕ,
+      ‖ArithmeticFunction.vonMangoldt n / Real.sqrt (n : ℝ) * gauss a (Real.log n)‖
+        ≤ 2 * gauss a (Real.log n) := by
+    intro n
+    have h2 : 0 ≤ ArithmeticFunction.vonMangoldt n / Real.sqrt (n : ℝ) :=
+      div_nonneg ArithmeticFunction.vonMangoldt_nonneg (Real.sqrt_nonneg _)
+    have hg : 0 ≤ gauss a (Real.log n) := (gauss_pos a _).le
+    rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg h2, abs_of_nonneg hg]
+    exact mul_le_mul_of_nonneg_right (vonMangoldt_div_sqrt_le_two n) hg
+  have hev : ∀ᶠ n : ℕ in atTop,
+      ‖ArithmeticFunction.vonMangoldt n / Real.sqrt (n : ℝ) * gauss a (Real.log n)‖
+        ≤ 2 * (1 / (n : ℝ) ^ 2) := by
+    filter_upwards [eventually_ge_atTop (Nat.ceil (Real.exp (2 / a)))] with n hn
+    have hnN : Real.exp (2 / a) ≤ (n : ℝ) := by
+      have h1 : ((Nat.ceil (Real.exp (2 / a)) : ℕ) : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
+      exact le_trans (Nat.le_ceil _) h1
+    have hnpos : 0 < (n : ℝ) := lt_of_lt_of_le (Real.exp_pos _) hnN
+    have hlog : 2 / a ≤ Real.log (n : ℝ) := by
+      rw [← Real.log_exp (2 / a)]
+      exact Real.log_le_log (Real.exp_pos _) hnN
+    have hLpos : 0 ≤ Real.log (n : ℝ) := le_trans (by positivity) hlog
+    have hsq : 2 * Real.log (n : ℝ) ≤ a * (Real.log (n : ℝ)) ^ 2 := by
+      have h1 : 2 ≤ a * Real.log (n : ℝ) := by
+        have h := mul_le_mul_of_nonneg_left hlog ha.le
+        rwa [mul_div_cancel₀ _ ha.ne'] at h
+      nlinarith [hLpos, h1]
+    have hgauss : gauss a (Real.log (n : ℝ)) ≤ 1 / (n : ℝ) ^ 2 := by
+      simp only [gauss]
+      calc Real.exp (-a * (Real.log (n : ℝ)) ^ 2) ≤ Real.exp (-2 * Real.log (n : ℝ)) :=
+            Real.exp_le_exp.mpr (by linarith)
+        _ = 1 / (n : ℝ) ^ 2 := by
+            rw [show -2 * Real.log (n : ℝ) = -(2 * Real.log (n : ℝ)) by ring, Real.exp_neg,
+              show 2 * Real.log (n : ℝ) = (2 : ℕ) * Real.log (n : ℝ) by push_cast; ring,
+              Real.exp_nat_mul, Real.exp_log hnpos]
+            norm_num [one_div]
+    calc ‖ArithmeticFunction.vonMangoldt n / Real.sqrt (n : ℝ) * gauss a (Real.log n)‖
+        ≤ 2 * gauss a (Real.log n) := hbound1 n
+      _ ≤ 2 * (1 / (n : ℝ) ^ 2) := by gcongr
+  have hps : Summable (fun n : ℕ => 2 * (1 / (n : ℝ) ^ 2)) := by
+    have h := ((Real.summable_one_div_nat_pow (p := 2)).mpr (by norm_num)).mul_left 2
+    simpa using h
+  exact Summable.of_norm_bounded_eventually hps (by simpa [Nat.cofinite_eq_atTop] using hev)
+
+/-- Gaussian convolution: `(g_a * g_a)(u) = √(π/(2a)) exp(-a u²/2)` (note (4.9)). -/
+lemma convSelf_gauss {a : ℝ} (ha : 0 < a) (u : ℝ) :
+    convSelf (gauss a) u = Real.sqrt (Real.pi / (2 * a)) * Real.exp (-a * u ^ 2 / 2) := by
+  simp only [convSelf, gauss]
+  have hcongr : ∀ x : ℝ, Real.exp (-a * x ^ 2) * Real.exp (-a * (u - x) ^ 2)
+      = Real.exp (-a * u ^ 2 / 2) * Real.exp (-(2 * a) * (x - u / 2) ^ 2) := by
+    intro x
+    rw [← Real.exp_add, ← Real.exp_add]
+    congr 1
+    ring
+  simp_rw [hcongr]
+  rw [integral_const_mul]
+  have htrans : (∫ x : ℝ, Real.exp (-(2 * a) * (x - u / 2) ^ 2))
+      = ∫ y : ℝ, Real.exp (-(2 * a) * y ^ 2) := by
+    have h := MeasureTheory.integral_sub_right_eq_self (μ := volume)
+      (fun y : ℝ => Real.exp (-(2 * a) * y ^ 2)) (u / 2)
+    simpa using h
+  rw [htrans, integral_gaussian]
+  ring
+
+lemma Phi_const_mul (c : ℝ) (f : ℝ → ℝ) (s : ℂ) :
+    Phi (fun u => c * f u) s = (c : ℂ) * Phi f s := by
+  simp only [Phi]
+  have h : (fun u : ℝ => ((c * f u : ℝ) : ℂ) * Complex.exp ((s - 1 / 2) * u))
+      = fun u : ℝ => (c : ℂ) * ((f u : ℂ) * Complex.exp ((s - 1 / 2) * u)) := by
+    ext u
+    push_cast
+    ring
+  rw [h, integral_const_mul]
+
+/-- The Mellin transform of the Gaussian convolution is the square of `Φ_a`. -/
+lemma Phi_convSelf_gauss {a : ℝ} (ha : 0 < a) (s : ℂ) :
+    Phi (convSelf (gauss a)) s = (Phi (gauss a) s) ^ 2 := by
+  have hfun : convSelf (gauss a) = fun u => Real.sqrt (Real.pi / (2 * a)) * gauss (a / 2) u := by
+    ext u
+    rw [convSelf_gauss ha u]
+    simp only [gauss]
+    congr 1
+    ring
+  rw [hfun, Phi_const_mul, Phi_gauss (by positivity : 0 < a / 2), Phi_gauss ha]
+  have hsqrt : Real.sqrt (Real.pi / (2 * a)) * Real.sqrt (Real.pi / (a / 2)) = Real.pi / a := by
+    rw [← Real.sqrt_mul (by positivity)]
+    have h2 : Real.pi / (2 * a) * (Real.pi / (a / 2)) = (Real.pi / a) ^ 2 := by
+      field_simp
+    rw [h2, Real.sqrt_sq (by positivity)]
+  have hexp : (s - 1 / 2) ^ 2 / (4 * ((a / 2 : ℝ) : ℂ))
+      = 2 * ((s - 1 / 2) ^ 2 / (4 * (a : ℂ))) := by
+    push_cast
+    field_simp
+  have hsquare : (Complex.exp ((s - 1 / 2) ^ 2 / (4 * (a : ℂ)))) ^ 2
+      = Complex.exp (2 * ((s - 1 / 2) ^ 2 / (4 * (a : ℂ)))) := by
+    rw [sq, ← Complex.exp_add]
+    congr 1
+    ring
+  rw [hexp, ← mul_assoc, ← Complex.ofReal_mul, hsqrt, mul_pow, ← Complex.ofReal_pow,
+    Real.sq_sqrt (by positivity), hsquare]
+
+lemma primeSum_convSelf_gauss {a : ℝ} (ha : 0 < a) :
+    primeSum (convSelf (gauss a)) =
+      2 * ∑' n : ℕ, ArithmeticFunction.vonMangoldt n / Real.sqrt n *
+        (Real.sqrt (Real.pi / (2 * a)) * Real.exp (-a * (Real.log n) ^ 2 / 2)) := by
+  simp only [primeSum]
+  congr 1
+  apply tsum_congr
+  intro n
+  rw [convSelf_gauss ha (Real.log n)]
+
+/-- The Gaussian form (4.11) of the geometric side of the Weil functional. -/
+noncomputable def gaussianGeometricSide (a : ℝ) : ℝ :=
+  2 * (Phi (gauss a) 1).re ^ 2 + archXFull (convSelf (gauss a))
+    - primeSum (convSelf (gauss a))
+
+/-- The explicit formula (4.11) of the note for the Gaussian `f_a(x) = e^{-a x²}`. -/
+theorem gaussianGeometricSide_eq {a : ℝ} (ha : 0 < a) :
+    gaussianGeometricSide a =
+      2 * (Real.pi / a) * Real.exp (1 / (8 * a))
+        - (Real.eulerMascheroniConstant + Real.log Real.pi) *
+            Real.sqrt (Real.pi / (2 * a))
+        + (∫ x : ℝ in Set.Ioi (0 : ℝ),
+            2 * (Real.exp (-2 * x) * Real.sqrt (Real.pi / (2 * a))
+              - Real.exp (-x / 2) * (Real.sqrt (Real.pi / (2 * a)) *
+                  Real.exp (-a * x ^ 2 / 2))) / (1 - Real.exp (-2 * x)))
+        - 2 * ∑' n : ℕ, ArithmeticFunction.vonMangoldt n / Real.sqrt n *
+            (Real.sqrt (Real.pi / (2 * a)) * Real.exp (-a * (Real.log n) ^ 2 / 2)) := by
+  have hPhi1 : (Phi (gauss a) 1).re =
+      Real.sqrt (Real.pi / a) * Real.exp (1 / (16 * a)) := by
+    rw [Phi_gauss ha]
+    have harg : ((1 : ℂ) - 1 / 2) ^ 2 / (4 * (a : ℂ)) = ((1 / (16 * a) : ℝ) : ℂ) := by
+      push_cast
+      field_simp
+      ring
+    rw [harg, ← Complex.ofReal_exp, ← Complex.ofReal_mul, Complex.ofReal_re]
+  have hsq : 2 * (Real.sqrt (Real.pi / a) * Real.exp (1 / (16 * a))) ^ 2
+      = 2 * (Real.pi / a) * Real.exp (1 / (8 * a)) := by
+    rw [mul_pow, Real.sq_sqrt (by positivity), sq, ← Real.exp_add]
+    have harg : 1 / (16 * a) + 1 / (16 * a) = 1 / (8 * a) := by ring
+    rw [harg]
+    ring
+  have hconv : ∀ u : ℝ, convSelf (gauss a) u =
+      Real.sqrt (Real.pi / (2 * a)) * Real.exp (-a * u ^ 2 / 2) :=
+    fun u => convSelf_gauss ha u
+  rw [gaussianGeometricSide, archXFull, primeSum_convSelf_gauss ha, hPhi1, hsq]
+  simp only [hconv, mul_zero, zero_pow two_ne_zero, zero_div, neg_zero, Real.exp_zero,
+    mul_one]
+  ring
+
+/-- The Gaussian explicit formula (3.2) for `g_a(u) = exp(-a u²)`. -/
+def GaussianExplicitFormula (a : ℝ) : Prop :=
+  Tendsto (fun T : ℝ => zeroSide (gauss a) T) atTop
+    (𝓝 ((primeSum (gauss a) - archIntegral (gauss a) : ℝ) : ℂ))
+
+/-- The unsymmetrised Gaussian explicit formula (3.1) for `g_a(u) = exp(-a u²)`. -/
+def GaussianExplicitFormula31 (a : ℝ) : Prop :=
+  Tendsto (fun T : ℝ => zeroSide31 (gauss a) T) atTop
+    (𝓝 ((primeSumGen (gauss a) - archIntegral (gauss a) : ℝ) : ℂ))
+
+lemma primeSumGen_gauss (a : ℝ) : primeSumGen (gauss a) = primeSum (gauss a) := by
+  simp only [primeSumGen, primeSum]
+  rw [← tsum_mul_left]
+  apply tsum_congr
+  intro n
+  rw [gauss_even a (Real.log n)]
+  ring
+
+theorem gaussianExplicitFormula31_iff (a : ℝ) :
+    GaussianExplicitFormula31 a ↔ GaussianExplicitFormula a := by
+  have hzero : ∀ T : ℝ, zeroSide31 (gauss a) T = zeroSide (gauss a) T := by
+    intro T
+    simp only [zeroSide31, zeroSide]
+    rw [Phi_one_eq_Phi_zero (gauss a) (gauss_even a)]
+    ring
+  simp only [GaussianExplicitFormula31, GaussianExplicitFormula, hzero, primeSumGen_gauss]
+
+/-- Under the Gauss digamma representation (4.5), the Gaussian explicit formula
+(3.2) is equivalent to its `x`-space geometric form with `archXFull`. -/
+theorem gaussianExplicitFormula_iff_archXFull {a : ℝ} (ha : 0 < a)
+    (hG : GaussDigammaCosine) :
+    GaussianExplicitFormula a ↔
+      Tendsto (fun T : ℝ => zeroSide (gauss a) T) atTop
+        (𝓝 ((primeSum (gauss a) - archXFull (gauss a) : ℝ) : ℂ)) := by
+  rw [GaussianExplicitFormula, archIntegral_gauss ha hG]
+
+/-! ## Scaling and the zero-side convergence for the Gaussian `Q(f_a)` -/
+
+lemma archIntegral_const_mul (c : ℝ) (f : ℝ → ℝ) :
+    archIntegral (fun u => c * f u) = c * archIntegral f := by
+  have hinner : ∀ t : ℝ, (∫ u : ℝ, (c * f u) * Real.cos (t * u))
+      = c * ∫ u : ℝ, f u * Real.cos (t * u) := by
+    intro t
+    rw [← integral_const_mul]
+    congr 1 with u
+    ring
+  simp only [archIntegral]
+  have hfun : (fun t : ℝ => (∫ u : ℝ, (c * f u) * Real.cos (t * u)) *
+        (-Real.log Real.pi + (Complex.digamma (1 / 4 + Complex.I * t / 2)).re))
+      = fun t : ℝ => c * ((∫ u : ℝ, f u * Real.cos (t * u)) *
+        (-Real.log Real.pi + (Complex.digamma (1 / 4 + Complex.I * t / 2)).re)) := by
+    ext t
+    rw [hinner t]
+    ring
+  rw [hfun, integral_const_mul]
+  ring
+
+lemma archXFull_const_mul (c : ℝ) (f : ℝ → ℝ) :
+    archXFull (fun u => c * f u) = c * archXFull f := by
+  simp only [archXFull]
+  have hfun : (fun x : ℝ => 2 * (Real.exp (-2 * x) * (c * f 0)
+        - Real.exp (-x / 2) * (c * f x)) / (1 - Real.exp (-2 * x)))
+      = fun x : ℝ => c * (2 * (Real.exp (-2 * x) * f 0
+        - Real.exp (-x / 2) * f x) / (1 - Real.exp (-2 * x))) := by
+    ext x
+    ring
+  rw [hfun, integral_const_mul]
+  ring
+
+lemma primeSum_const_mul (c : ℝ) (f : ℝ → ℝ) :
+    primeSum (fun u => c * f u) = c * primeSum f := by
+  have h : (fun n : ℕ => ArithmeticFunction.vonMangoldt n / Real.sqrt n *
+        ((fun u => c * f u) (Real.log n)))
+      = fun n : ℕ => c * (ArithmeticFunction.vonMangoldt n / Real.sqrt n * f (Real.log n)) := by
+    ext n
+    ring
+  simp only [primeSum, h]
+  rw [tsum_mul_left]
+  ring
+
+lemma zeroSide_const_mul (c : ℝ) (f : ℝ → ℝ) (T : ℝ) :
+    zeroSide (fun u => c * f u) T = (c : ℂ) * zeroSide f T := by
+  simp only [zeroSide, Phi_const_mul]
+  rw [← Finset.mul_sum]
+  ring
+
+/-- The zero-side convergence `Q(f_a) = lim_T Q_T(f_a)` for the Gaussian `f_a(x) = e^{-a x²}`,
+conditional on the Gaussian explicit formula (3.2) at parameter `a` and the Gauss digamma
+representation (4.5). The limit is the explicit geometric side (4.11). -/
+theorem tendsto_Qtrunc_gauss {a : ℝ} (ha : 0 < a) (hG : GaussDigammaCosine)
+    (hEF : GaussianExplicitFormula a) :
+    Tendsto (fun T : ℝ => Qtrunc (gauss (2 * a)) T) atTop
+      (𝓝 (gaussianGeometricSide (2 * a) : ℂ)) := by
+  set c : ℝ := Real.sqrt (Real.pi / (4 * a)) with hc_def
+  have hconv : convSelf (gauss (2 * a)) = fun u => c * gauss a u := by
+    ext u
+    have hexp : -(2 * a) * u ^ 2 / 2 = -a * u ^ 2 := by ring
+    have hsqrt : Real.sqrt (Real.pi / (2 * (2 * a))) = Real.sqrt (Real.pi / (4 * a)) := by
+      congr 1
+      field_simp
+      norm_num
+    rw [convSelf_gauss (by positivity : 0 < 2 * a) u, hexp, hc_def, hsqrt]
+    simp only [gauss]
+  -- the explicit formula at parameter `a`, scaled by `c`
+  have hlim1 : Tendsto (fun T : ℝ => zeroSide (convSelf (gauss (2 * a))) T) atTop
+      (𝓝 ((primeSum (convSelf (gauss (2 * a)))
+        - archIntegral (convSelf (gauss (2 * a))) : ℝ) : ℂ)) := by
+    have hscale : ∀ T : ℝ, zeroSide (convSelf (gauss (2 * a))) T
+        = (c : ℂ) * zeroSide (gauss a) T := by
+      intro T
+      rw [hconv]
+      exact zeroSide_const_mul c (gauss a) T
+    have hcomp := hEF.const_mul (c : ℂ)
+    have hfun : (fun T : ℝ => (c : ℂ) * zeroSide (gauss a) T)
+        = fun T : ℝ => zeroSide (convSelf (gauss (2 * a))) T := by
+      ext T
+      exact (hscale T).symm
+    rw [hfun] at hcomp
+    convert hcomp using 1
+    simp only [hconv, primeSum_const_mul, archIntegral_const_mul, archIntegral_gauss ha hG]
+    push_cast
+    ring
+  have harchconv : archIntegral (convSelf (gauss (2 * a)))
+      = archXFull (convSelf (gauss (2 * a))) := by
+    rw [hconv, archIntegral_const_mul, archIntegral_gauss ha hG,
+      ← archXFull_const_mul c (gauss a)]
+  have hzero : ∀ T : ℝ, zeroSide (convSelf (gauss (2 * a))) T
+      = 2 * (Phi (gauss (2 * a)) 1) ^ 2 - Qtrunc (gauss (2 * a)) T := by
+    intro T
+    simp only [zeroSide, Qtrunc, Phi_convSelf_gauss (by positivity : 0 < 2 * a)]
+  have hQ : Tendsto (fun T : ℝ => Qtrunc (gauss (2 * a)) T) atTop
+      (𝓝 (2 * (Phi (gauss (2 * a)) 1) ^ 2
+        - ((primeSum (convSelf (gauss (2 * a)))
+          - archIntegral (convSelf (gauss (2 * a))) : ℝ) : ℂ))) := by
+    have h := (tendsto_const_nhds (x := (2 * (Phi (gauss (2 * a)) 1) ^ 2 : ℂ))).sub hlim1
+    refine h.congr (fun T => ?_)
+    rw [hzero T]
+    ring
+  convert hQ using 1
+  -- identify the limit with `gaussianGeometricSide (2*a)`
+  have hPhi1real : Phi (gauss (2 * a)) 1
+      = (((Phi (gauss (2 * a)) 1).re : ℝ) : ℂ) := by
+    have him : (Phi (gauss (2 * a)) 1).im = 0 := by
+      rw [Phi_gauss (by positivity : 0 < 2 * a)]
+      have harg : ((1 : ℂ) - 1 / 2) ^ 2 / (4 * ((2 * a : ℝ) : ℂ))
+          = ((1 / (16 * (2 * a)) : ℝ) : ℂ) := by
+        push_cast
+        field_simp
+        norm_num
+      rw [harg, ← Complex.ofReal_exp, ← Complex.ofReal_mul, Complex.ofReal_im]
+    exact Complex.ext rfl (by simp [him])
+  have hsq : (2 * (Phi (gauss (2 * a)) 1) ^ 2 : ℂ)
+      = ((2 * (Phi (gauss (2 * a)) 1).re ^ 2 : ℝ) : ℂ) := by
+    conv_lhs => rw [hPhi1real]
+    rw [← Complex.ofReal_pow]
+    push_cast
+    ring
+  rw [gaussianGeometricSide, harchconv, hsq, ← Complex.ofReal_sub]
+  congr 1
+  ring
+
+end GaussianWeil
+
+/-! ## Axiom audit -/
+
+#print axioms GaussianWeil.fhat_gauss
+#print axioms GaussianWeil.integral_gauss_cos
+#print axioms GaussianWeil.Phi_gauss
+#print axioms GaussianWeil.archK_abs_le
+#print axioms GaussianWeil.integrable_archK
+#print axioms GaussianWeil.integral_phi_eq
+#print axioms GaussianWeil.integral_phi_cos
+#print axioms GaussianWeil.integral_archK_phi
+#print axioms GaussianWeil.integrable_phi_archK
+#print axioms GaussianWeil.archIntegral_gauss
+#print axioms GaussianWeil.summable_vonMangoldt_gauss
+#print axioms GaussianWeil.convSelf_gauss
+#print axioms GaussianWeil.Phi_convSelf_gauss
+#print axioms GaussianWeil.gaussianGeometricSide_eq
+#print axioms GaussianWeil.gaussianExplicitFormula31_iff
+#print axioms GaussianWeil.gaussianExplicitFormula_iff_archXFull
+#print axioms GaussianWeil.tendsto_Qtrunc_gauss
+
+
+
+/-!
+# Gauss's integral representation for the digamma function via the Beta function
+
+We prove, for `0 < z.re`,
+`Complex.digamma z = -γ + ∫ x in 0..1, (1 - x ^ (z - 1)) / (1 - x)`
+by comparing the pole of the Beta integral at `w = 0` with the Gamma expansion at `0`.
+-/
+
+open Real Filter MeasureTheory Complex
+open scoped Topology
+
+namespace GaussBeta
+
+noncomputable section
+
+local notation "γ" => Real.eulerMascheroniConstant
+
+/-- Expansion of the Gamma function at `0`: `Γ(w) - 1/w → -γ`. -/
+lemma tendsto_Gamma_sub_inv :
+    Tendsto (fun w : ℂ => Complex.Gamma w - 1 / w) (𝓝[≠] (0 : ℂ))
+      (𝓝 (-(γ : ℂ))) := by
+  have h := Complex.hasDerivAt_Gamma_one.tendsto_slope_zero
+  refine h.congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with w hw
+  have hw0 : w ≠ 0 := hw
+  rw [smul_eq_mul, Complex.Gamma_one, show (1 : ℂ) + w = w + 1 by ring,
+    Complex.Gamma_add_one w hw0]
+  field_simp [hw0]
+
+/-- Derivative at `0` of `w ↦ Γ z * Γ (w+1) / Γ (z+w)`. -/
+lemma hasDerivAt_h {z : ℂ} (hz : 0 < z.re) :
+    HasDerivAt (fun w : ℂ => Complex.Gamma z * Complex.Gamma (w + 1) / Complex.Gamma (z + w))
+      (-(γ : ℂ) - Complex.digamma z) 0 := by
+  have hz' : ∀ m : ℕ, z ≠ -m := by
+    intro m hm
+    have : z.re = (-(m : ℂ)).re := by rw [hm]
+    simp at this
+    linarith
+  have hg2 : Complex.Gamma z ≠ 0 := Complex.Gamma_ne_zero_of_re_pos hz
+  have h1 : HasDerivAt (fun w : ℂ => Complex.Gamma (w + 1)) (-(γ : ℂ)) 0 := by
+    have hinner : HasDerivAt (fun w : ℂ => w + 1) (1 : ℂ) 0 :=
+      (hasDerivAt_id (0 : ℂ)).add_const 1
+    have := Complex.hasDerivAt_Gamma_one.comp_of_eq (0 : ℂ) hinner (by simp)
+    simpa [Function.comp_def] using this
+  have h2 : HasDerivAt (fun w : ℂ => Complex.Gamma (z + w)) (deriv Complex.Gamma z) 0 := by
+    have hd : DifferentiableAt ℂ Complex.Gamma z := Complex.differentiableAt_Gamma z hz'
+    have hinner : HasDerivAt (fun w : ℂ => z + w) (1 : ℂ) 0 :=
+      (hasDerivAt_id (0 : ℂ)).const_add z
+    have := hd.hasDerivAt.comp_of_eq (0 : ℂ) hinner (by simp)
+    simpa [Function.comp_def] using this
+  have hdiv : HasDerivAt (fun w : ℂ => Complex.Gamma (w + 1) / Complex.Gamma (z + w))
+      (((-↑γ) * Complex.Gamma (z + 0) - Complex.Gamma (0 + 1) * deriv Complex.Gamma z) /
+        (Complex.Gamma (z + 0)) ^ 2) 0 := by
+    exact h1.fun_div h2 (by simpa using hg2)
+  have h := hdiv.const_mul (Complex.Gamma z)
+  have hfun : (fun w : ℂ => Complex.Gamma z * (Complex.Gamma (w + 1) / Complex.Gamma (z + w)))
+      = fun w : ℂ => Complex.Gamma z * Complex.Gamma (w + 1) / Complex.Gamma (z + w) := by
+    ext w; rw [mul_div_assoc]
+  rw [hfun] at h
+  refine h.congr_deriv ?_
+  rw [Complex.digamma_def, logDeriv_apply]
+  simp only [zero_add, Complex.Gamma_one]
+  field_simp [hg2]
+  ring
+
+/-- The complex Beta quotient minus `1/w` tends to `-γ - ψ(z)` as `w → 0`. -/
+lemma tendsto_beta_sub_inv_complex {z : ℂ} (hz : 0 < z.re) :
+    Tendsto (fun w : ℂ => Complex.Gamma z * Complex.Gamma w / Complex.Gamma (z + w) - 1 / w)
+      (𝓝[≠] (0 : ℂ)) (𝓝 (-(γ : ℂ) - Complex.digamma z)) := by
+  have h := (hasDerivAt_h hz).tendsto_slope_zero
+  refine h.congr' ?_
+  have h0 : Complex.Gamma z * Complex.Gamma 1 / Complex.Gamma z = 1 := by
+    simp [Complex.Gamma_one, Complex.Gamma_ne_zero_of_re_pos hz]
+  filter_upwards [self_mem_nhdsWithin] with w hw
+  have hw0 : w ≠ 0 := hw
+  simp only [zero_add, add_zero, smul_eq_mul]
+  rw [h0, Complex.Gamma_add_one w hw0]
+  field_simp [hw0]
+
+/-- Restriction of the Beta quotient limit to positive real `w = ε`. -/
+lemma tendsto_beta_sub_inv_real {z : ℂ} (hz : 0 < z.re) :
+    Tendsto (fun ε : ℝ => Complex.Gamma z * Complex.Gamma (ε : ℂ) / Complex.Gamma (z + (ε : ℂ))
+        - 1 / (ε : ℂ)) (𝓝[>] (0 : ℝ)) (𝓝 (-(γ : ℂ) - Complex.digamma z)) := by
+  have hof : Tendsto (fun ε : ℝ => (ε : ℂ)) (𝓝[>] (0 : ℝ)) (𝓝[≠] (0 : ℂ)) := by
+    rw [tendsto_nhdsWithin_iff]
+    refine ⟨?_, ?_⟩
+    · exact (Complex.continuous_ofReal.continuousAt (x := 0)).tendsto.mono_left nhdsWithin_le_nhds
+    · filter_upwards [self_mem_nhdsWithin] with ε hε
+      simp only [Set.mem_compl_iff, Set.mem_singleton_iff]
+      exact_mod_cast (ne_of_gt hε)
+  exact (tendsto_beta_sub_inv_complex hz).comp hof
+
+/-- For `Re z > 0` and `Re w > 0`, the Beta integral minus `1/w` is the integral of
+`(x^{z-1} - 1)(1-x)^{w-1}`. -/
+lemma betaIntegral_sub_inv_eq_integral {z w : ℂ} (hz : 0 < z.re) (hw : 0 < w.re) :
+    Complex.betaIntegral z w - 1 / w =
+      ∫ x : ℝ in (0 : ℝ)..1, ((x : ℂ) ^ (z - 1) - 1) * (1 - (x : ℂ)) ^ (w - 1) := by
+  have hf1 : IntervalIntegrable (fun x : ℝ => (x : ℂ) ^ (z - 1) * (1 - (x : ℂ)) ^ (w - 1))
+      volume 0 1 := Complex.betaIntegral_convergent hz hw
+  have hf2 : IntervalIntegrable (fun x : ℝ => (1 - (x : ℂ)) ^ (w - 1)) volume 0 1 := by
+    have h := Complex.betaIntegral_convergent (u := (1 : ℂ)) (v := w) (by norm_num) hw
+    refine IntervalIntegrable.congr ?_ h
+    intro x _
+    simp
+  have hf3 : IntervalIntegrable
+      (fun x : ℝ => ((x : ℂ) ^ (z - 1) - 1) * (1 - (x : ℂ)) ^ (w - 1)) volume 0 1 := by
+    refine IntervalIntegrable.congr ?_ (hf1.sub hf2)
+    intro x _
+    ring
+  have hsplit : (∫ x : ℝ in (0 : ℝ)..1, (x : ℂ) ^ (z - 1) * (1 - (x : ℂ)) ^ (w - 1)) =
+      (∫ x : ℝ in (0 : ℝ)..1, ((x : ℂ) ^ (z - 1) - 1) * (1 - (x : ℂ)) ^ (w - 1)) +
+        ∫ x : ℝ in (0 : ℝ)..1, (1 - (x : ℂ)) ^ (w - 1) := by
+    rw [← intervalIntegral.integral_add hf3 hf2]
+    refine intervalIntegral.integral_congr ?_
+    intro x _
+    ring
+  have hB : (∫ x : ℝ in (0 : ℝ)..1, (1 - (x : ℂ)) ^ (w - 1)) = 1 / w := by
+    have h := Complex.betaIntegral_symm (1 : ℂ) w
+    rw [Complex.betaIntegral_eval_one_right (u := w) hw] at h
+    rw [h]
+    simp only [Complex.betaIntegral]
+    refine intervalIntegral.integral_congr ?_
+    intro x _
+    simp
+  show (∫ x : ℝ in (0 : ℝ)..1, (x : ℂ) ^ (z - 1) * (1 - (x : ℂ)) ^ (w - 1)) - 1 / w = _
+  rw [hsplit, hB]
+  ring
+
+/-- Near `x = 1`, `x^(z-1) - 1` is `O(1-x)`. -/
+lemma norm_cpow_sub_one_le_linear {z : ℂ} {x : ℝ} (hx : 1 / 2 ≤ x) (hx1 : x < 1) :
+    ‖(x : ℂ) ^ (z - 1) - 1‖ ≤ 2 * ‖z - 1‖ * Real.exp ‖z - 1‖ * (1 - x) := by
+  have hx0 : 0 < x := by linarith
+  have hxne : (x : ℂ) ≠ 0 := by exact_mod_cast hx0.ne'
+  have hlog : Complex.log (x : ℂ) = (Real.log x : ℂ) := (Complex.ofReal_log hx0.le).symm
+  have hcp : (x : ℂ) ^ (z - 1) = Complex.exp (Complex.log (x : ℂ) * (z - 1)) :=
+    Complex.cpow_def_of_ne_zero hxne (z - 1)
+  have hlogbound : |Real.log x| ≤ 2 * (1 - x) := by
+    rw [abs_of_nonpos (le_of_lt (Real.log_neg hx0 hx1)), ← Real.log_inv]
+    calc
+      Real.log x⁻¹ ≤ x⁻¹ - 1 := Real.log_le_sub_one_of_pos (by positivity)
+      _ = (1 - x) / x := by field_simp [hx0.ne']
+      _ ≤ 2 * (1 - x) := by
+        rw [div_le_iff₀ hx0]
+        nlinarith [hx, hx1]
+  have hu : ‖Complex.log (x : ℂ) * (z - 1)‖ ≤ 2 * ‖z - 1‖ * (1 - x) := by
+    rw [hlog, norm_mul, Complex.norm_real]
+    calc
+      |Real.log x| * ‖z - 1‖ ≤ (2 * (1 - x)) * ‖z - 1‖ := by
+        exact mul_le_mul_of_nonneg_right hlogbound (norm_nonneg _)
+      _ = 2 * ‖z - 1‖ * (1 - x) := by ring
+  have hu1 : ‖Complex.log (x : ℂ) * (z - 1)‖ ≤ ‖z - 1‖ := by
+    calc
+      ‖Complex.log (x : ℂ) * (z - 1)‖ ≤ 2 * ‖z - 1‖ * (1 - x) := hu
+      _ ≤ 2 * ‖z - 1‖ * (1 / 2) := by
+        have : 0 ≤ ‖z - 1‖ := norm_nonneg _
+        nlinarith
+      _ = ‖z - 1‖ := by ring
+  have hexp : ‖Complex.exp (Complex.log (x : ℂ) * (z - 1)) - 1‖ ≤
+      ‖Complex.log (x : ℂ) * (z - 1)‖ * Real.exp ‖Complex.log (x : ℂ) * (z - 1)‖ := by
+    have h := Complex.norm_exp_sub_sum_le_norm_mul_exp (Complex.log (x : ℂ) * (z - 1)) 1
+    simpa using h
+  rw [hcp]
+  calc
+    ‖Complex.exp (Complex.log (x : ℂ) * (z - 1)) - 1‖
+        ≤ ‖Complex.log (x : ℂ) * (z - 1)‖ * Real.exp ‖Complex.log (x : ℂ) * (z - 1)‖ := hexp
+    _ ≤ (2 * ‖z - 1‖ * (1 - x)) * Real.exp ‖z - 1‖ := by
+      gcongr
+    _ = 2 * ‖z - 1‖ * Real.exp ‖z - 1‖ * (1 - x) := by ring
+
+/-- Crude bound for `x^(z-1) - 1` on `(0,1)`. -/
+lemma norm_cpow_sub_one_le {z : ℂ} {x : ℝ} (hx0 : 0 < x) :
+    ‖(x : ℂ) ^ (z - 1) - 1‖ ≤ x ^ (z.re - 1) + 1 := by
+  calc
+    ‖(x : ℂ) ^ (z - 1) - 1‖ ≤ ‖(x : ℂ) ^ (z - 1)‖ + ‖(1 : ℂ)‖ := norm_sub_le _ _
+    _ = x ^ (z.re - 1) + 1 := by
+      rw [Complex.norm_cpow_eq_rpow_re_of_pos hx0]
+      simp
+
+/-- Uniform bound for the Beta-integral difference integrand. -/
+lemma norm_integrand_le {z : ℂ} {ε x : ℝ} (hx0 : 0 < x) (hx1 : x < 1)
+    (hε0 : 0 ≤ ε) (hε1 : ε ≤ 1) :
+    ‖((x : ℂ) ^ (z - 1) - 1) * (1 - (x : ℂ)) ^ ((ε : ℂ) - 1)‖ ≤
+      max 2 (2 * ‖z - 1‖ * Real.exp ‖z - 1‖) * (x ^ (z.re - 1) + 1) := by
+  have h1x0 : 0 < 1 - x := by linarith
+  have hpow : ‖(1 - (x : ℂ)) ^ ((ε : ℂ) - 1)‖ = (1 - x) ^ (ε - 1) := by
+    have hbase : (1 - (x : ℂ)) = ((1 - x : ℝ) : ℂ) := by push_cast; ring
+    rw [hbase, Complex.norm_cpow_eq_rpow_re_of_pos h1x0]
+    simp
+  have hpowle : (1 - x) ^ (ε - 1) ≤ (1 - x) ^ (-1 : ℝ) := by
+    rw [Real.rpow_le_rpow_left_iff_of_base_lt_one h1x0 (by linarith)]
+    linarith
+  have hpowle' : (1 - x) ^ (ε - 1) ≤ (1 - x)⁻¹ := by
+    simpa [Real.rpow_neg_one] using hpowle
+  rw [norm_mul, hpow]
+  have hpos : 0 < x ^ (z.re - 1) + 1 := by
+    have := Real.rpow_pos_of_pos hx0 (z.re - 1)
+    linarith
+  by_cases hx : x ≤ 1 / 2
+  · have hinv : (1 - x)⁻¹ ≤ 2 := by
+      calc
+        (1 - x)⁻¹ ≤ (1 / 2 : ℝ)⁻¹ := by
+          gcongr
+          linarith
+        _ = 2 := by norm_num
+    calc
+      ‖(x : ℂ) ^ (z - 1) - 1‖ * (1 - x) ^ (ε - 1)
+          ≤ (x ^ (z.re - 1) + 1) * (1 - x)⁻¹ := by
+            gcongr
+            exact norm_cpow_sub_one_le (z := z) hx0
+      _ ≤ (x ^ (z.re - 1) + 1) * 2 := by gcongr
+      _ ≤ max 2 (2 * ‖z - 1‖ * Real.exp ‖z - 1‖) * (x ^ (z.re - 1) + 1) := by
+            have hle : (2 : ℝ) ≤ max 2 (2 * ‖z - 1‖ * Real.exp ‖z - 1‖) := le_max_left _ _
+            nlinarith
+  · push_neg at hx
+    have hlin := norm_cpow_sub_one_le_linear (z := z) (le_of_lt hx) hx1
+    calc
+      ‖(x : ℂ) ^ (z - 1) - 1‖ * (1 - x) ^ (ε - 1)
+          ≤ (2 * ‖z - 1‖ * Real.exp ‖z - 1‖ * (1 - x)) * (1 - x)⁻¹ := by
+            gcongr
+      _ = 2 * ‖z - 1‖ * Real.exp ‖z - 1‖ := by
+            field_simp [ne_of_gt h1x0]
+      _ ≤ max 2 (2 * ‖z - 1‖ * Real.exp ‖z - 1‖) * (x ^ (z.re - 1) + 1) := by
+            have hle : 2 * ‖z - 1‖ * Real.exp ‖z - 1‖ ≤
+                max 2 (2 * ‖z - 1‖ * Real.exp ‖z - 1‖) := le_max_right _ _
+            have hM : 0 ≤ max 2 (2 * ‖z - 1‖ * Real.exp ‖z - 1‖) :=
+              le_trans (by norm_num) (le_max_left _ _)
+            have hB1 : 1 ≤ x ^ (z.re - 1) + 1 := by
+              have := Real.rpow_pos_of_pos hx0 (z.re - 1)
+              linarith
+            have := mul_le_mul_of_nonneg_left hB1 hM
+            nlinarith
+
+/-- The dominating function `M * (x^(Re z - 1) + 1)` is integrable on `(0,1)`. -/
+lemma integrableOn_bound {z : ℂ} (hz : 0 < z.re) :
+    IntegrableOn (fun x : ℝ => max 2 (2 * ‖z - 1‖ * Real.exp ‖z - 1‖) * (x ^ (z.re - 1) + 1))
+      (Set.Ioo (0 : ℝ) 1) := by
+  have h1 : IntegrableOn (fun x : ℝ => x ^ (z.re - 1)) (Set.Ioo (0 : ℝ) 1) :=
+    (intervalIntegral.integrableOn_Ioo_rpow_iff zero_lt_one).mpr (by linarith)
+  have h2 : IntegrableOn (fun _ : ℝ => (1 : ℝ)) (Set.Ioo (0 : ℝ) 1) := by
+    refine MeasureTheory.integrableOn_const (hs := ?_) (hC := ?_)
+    · rw [Real.volume_Ioo]; simp
+    · simp
+  have h3 : IntegrableOn (fun x : ℝ => x ^ (z.re - 1) + 1) (Set.Ioo (0 : ℝ) 1) := h1.add h2
+  exact h3.const_mul _
+
+/-- Pointwise convergence of the Beta difference integrand as `ε → 0+`. -/
+lemma tendsto_integrand_pointwise {z : ℂ} {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
+    Tendsto (fun ε : ℝ => ((x : ℂ) ^ (z - 1) - 1) * (1 - (x : ℂ)) ^ ((ε : ℂ) - 1))
+      (𝓝[>] (0 : ℝ)) (𝓝 (((x : ℂ) ^ (z - 1) - 1) / (1 - (x : ℂ)))) := by
+  have hne : (1 - (x : ℂ)) ≠ 0 := by
+    have h : (1 : ℝ) - x ≠ 0 := ne_of_gt (by linarith)
+    exact_mod_cast h
+  have hε : Tendsto (fun ε : ℝ => (ε : ℂ) - 1) (𝓝[>] (0 : ℝ)) (𝓝 (-1)) := by
+    have h1 : Tendsto (fun ε : ℝ => (ε : ℂ)) (𝓝[>] (0 : ℝ)) (𝓝 (0 : ℂ)) :=
+      (Complex.continuous_ofReal.continuousAt (x := 0)).tendsto.mono_left nhdsWithin_le_nhds
+    have := h1.sub_const (1 : ℂ)
+    simpa using this
+  have hcp := (continuousAt_const_cpow hne).tendsto.comp hε
+  have hmul := hcp.const_mul ((x : ℂ) ^ (z - 1) - 1)
+  have hneg : (1 - (x : ℂ)) ^ (-1 : ℂ) = 1 / (1 - (x : ℂ)) := by
+    rw [Complex.cpow_neg_one, one_div]
+  rw [hneg] at hmul
+  simpa [div_eq_mul_inv] using hmul
+
+/-- Continuity of the Beta difference integrand on `(0,1)`. -/
+lemma continuousOn_integrand (z : ℂ) (ε : ℝ) :
+    ContinuousOn (fun x : ℝ => ((x : ℂ) ^ (z - 1) - 1) * (1 - (x : ℂ)) ^ ((ε : ℂ) - 1))
+      (Set.Ioo (0 : ℝ) 1) := by
+  intro x hx
+  have hx0 : 0 < x := hx.1
+  have hx1 : x < 1 := hx.2
+  have h1 : ContinuousAt (fun y : ℝ => (y : ℂ) ^ (z - 1)) x :=
+    Complex.continuousAt_ofReal_cpow_const x (z - 1) (Or.inr (ne_of_gt hx0))
+  have h2 : ContinuousAt (fun y : ℝ => (1 - (y : ℂ)) ^ ((ε : ℂ) - 1)) x := by
+    have hsub : ContinuousAt (fun y : ℝ => 1 - y) x := by fun_prop
+    have hcomp := (Complex.continuousAt_ofReal_cpow_const (1 - x) ((ε : ℂ) - 1)
+      (Or.inr (by linarith))).comp hsub
+    simpa [Function.comp_def, Complex.ofReal_sub] using hcomp
+  exact ((h1.sub continuousAt_const).mul h2).continuousWithinAt
+
+/-- Dominated convergence for the Beta difference integral. -/
+lemma tendsto_betaIntegral_diff {z : ℂ} (hz : 0 < z.re) :
+    Tendsto (fun ε : ℝ => ∫ x : ℝ in (0 : ℝ)..1,
+        ((x : ℂ) ^ (z - 1) - 1) * (1 - (x : ℂ)) ^ ((ε : ℂ) - 1))
+      (𝓝[>] (0 : ℝ))
+      (𝓝 (∫ x : ℝ in (0 : ℝ)..1, ((x : ℂ) ^ (z - 1) - 1) / (1 - (x : ℂ)))) := by
+  let F : ℝ → ℝ → ℂ := fun ε x => ((x : ℂ) ^ (z - 1) - 1) * (1 - (x : ℂ)) ^ ((ε : ℂ) - 1)
+  let f : ℝ → ℂ := fun x => ((x : ℂ) ^ (z - 1) - 1) / (1 - (x : ℂ))
+  let bound : ℝ → ℝ :=
+    fun x => max 2 (2 * ‖z - 1‖ * Real.exp ‖z - 1‖) * (x ^ (z.re - 1) + 1)
+  have hDCT : Tendsto (fun ε : ℝ => ∫ x, F ε x ∂(volume.restrict (Set.Ioo (0 : ℝ) 1)))
+      (𝓝[>] (0 : ℝ)) (𝓝 (∫ x, f x ∂(volume.restrict (Set.Ioo (0 : ℝ) 1)))) := by
+    refine tendsto_integral_filter_of_dominated_convergence (bound := bound) ?_ ?_ ?_ ?_
+    · filter_upwards with ε
+      exact (continuousOn_integrand z ε).aestronglyMeasurable measurableSet_Ioo
+    · have hεev : ∀ᶠ ε : ℝ in 𝓝[>] (0 : ℝ), 0 < ε ∧ ε ≤ 1 := by
+        have hlt : ∀ᶠ ε : ℝ in 𝓝[>] (0 : ℝ), ε < 1 :=
+          eventually_nhdsWithin_of_eventually_nhds (Iio_mem_nhds zero_lt_one)
+        filter_upwards [self_mem_nhdsWithin, hlt] with ε hε hε1
+        exact ⟨hε, le_of_lt hε1⟩
+      filter_upwards [hεev] with ε hε
+      filter_upwards [ae_restrict_mem measurableSet_Ioo] with x hx
+      exact norm_integrand_le hx.1 hx.2 hε.1.le hε.2
+    · exact integrableOn_bound hz
+    · filter_upwards [ae_restrict_mem measurableSet_Ioo] with x hx
+      exact tendsto_integrand_pointwise hx.1 hx.2
+  have hconv : ∀ g : ℝ → ℂ,
+      (∫ x : ℝ in (0 : ℝ)..1, g x) = ∫ x, g x ∂(volume.restrict (Set.Ioo (0 : ℝ) 1)) := by
+    intro g
+    rw [intervalIntegral.integral_of_le zero_le_one]
+    exact integral_Ioc_eq_integral_Ioo
+  simpa only [← hconv] using hDCT
+
+/-- **Gauss's integral representation for the digamma function**, complex form:
+for `0 < Re z`,
+`ψ(z) = -γ + ∫_0^1 (1 - x^(z-1))/(1 - x) dx`. -/
+theorem gauss_digamma_complex {z : ℂ} (hz : 0 < z.re) :
+    Complex.digamma z = -(γ : ℂ) +
+      ∫ x : ℝ in (0 : ℝ)..1, (1 - (x : ℂ) ^ (z - 1)) / (1 - (x : ℂ)) := by
+  have hleft : Tendsto (fun ε : ℝ => Complex.betaIntegral z (ε : ℂ) - 1 / (ε : ℂ))
+      (𝓝[>] (0 : ℝ)) (𝓝 (-(γ : ℂ) - Complex.digamma z)) := by
+    refine (tendsto_beta_sub_inv_real hz).congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with ε hε
+    have hεpos : 0 < ((ε : ℂ)).re := by simpa using hε
+    rw [Complex.betaIntegral_eq_Gamma_mul_div z (ε : ℂ) hz hεpos]
+  have hright : Tendsto (fun ε : ℝ => Complex.betaIntegral z (ε : ℂ) - 1 / (ε : ℂ))
+      (𝓝[>] (0 : ℝ))
+      (𝓝 (∫ x : ℝ in (0 : ℝ)..1, ((x : ℂ) ^ (z - 1) - 1) / (1 - (x : ℂ)))) := by
+    refine (tendsto_betaIntegral_diff hz).congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with ε hε
+    have hεpos : 0 < ((ε : ℂ)).re := by simpa using hε
+    rw [betaIntegral_sub_inv_eq_integral hz hεpos]
+  have heq : (-(γ : ℂ) - Complex.digamma z) =
+      ∫ x : ℝ in (0 : ℝ)..1, ((x : ℂ) ^ (z - 1) - 1) / (1 - (x : ℂ)) :=
+    tendsto_nhds_unique hleft hright
+  have hneg : (∫ x : ℝ in (0 : ℝ)..1, ((x : ℂ) ^ (z - 1) - 1) / (1 - (x : ℂ)))
+      = -∫ x : ℝ in (0 : ℝ)..1, (1 - (x : ℂ) ^ (z - 1)) / (1 - (x : ℂ)) := by
+    rw [← intervalIntegral.integral_neg]
+    refine intervalIntegral.integral_congr ?_
+    intro x _
+    ring
+  rw [hneg] at heq
+  have h3 : Complex.digamma z =
+      (∫ x : ℝ in (0 : ℝ)..1, (1 - (x : ℂ) ^ (z - 1)) / (1 - (x : ℂ))) - (γ : ℂ) := by
+    have h2 := congrArg Neg.neg heq
+    simp only [neg_sub, neg_neg] at h2
+    rw [← h2]
+    ring
+  rw [h3]
+  ring
+
+/-- Real part of a complex power of a positive real number. -/
+lemma re_cpow_ofReal {w : ℂ} {s : ℝ} (hs : 0 < s) :
+    ((s : ℂ) ^ w).re = s ^ w.re * Real.cos (w.im * Real.log s) := by
+  have hsc : (s : ℂ) ≠ 0 := by exact_mod_cast hs.ne'
+  have hlog : Complex.log (s : ℂ) = (Real.log s : ℂ) := (Complex.ofReal_log hs.le).symm
+  rw [Complex.cpow_def_of_ne_zero hsc, hlog, Complex.exp_re]
+  have h1 : ((Real.log s : ℂ) * w).re = Real.log s * w.re := by
+    simp [Complex.mul_re]
+  have h2 : ((Real.log s : ℂ) * w).im = Real.log s * w.im := by
+    simp [Complex.mul_im]
+  rw [h1, h2, Real.rpow_def_of_pos hs]
+  congr 1
+  ring
+
+/-- Real part of `s^(z-1)` for `z = 1/4 + i t/2`. -/
+lemma re_cpow_fourth (t s : ℝ) (hs : 0 < s) :
+    ((s : ℂ) ^ ((1 / 4 : ℂ) + (t / 2 : ℂ) * Complex.I - 1)).re =
+      s ^ (-3 / 4 : ℝ) * Real.cos ((t / 2) * Real.log s) := by
+  have h := re_cpow_ofReal (w := (1 / 4 : ℂ) + (t / 2 : ℂ) * Complex.I - 1) hs
+  convert h using 2
+  · norm_num [Complex.sub_re, Complex.add_re]
+  · simp [Complex.sub_im, Complex.add_im]
+
+/-- Interval integrability of the Gauss integrand `(1 - x^(z-1))/(1-x)` on `(0,1)`
+for `Re z > 0`. -/
+lemma intervalIntegrable_gaussIntegrand {z : ℂ} (hz : 0 < z.re) :
+    IntervalIntegrable (fun s : ℝ => (1 - (s : ℂ) ^ (z - 1)) / (1 - (s : ℂ))) volume 0 1 := by
+  rw [intervalIntegrable_iff_integrableOn_Ioo_of_le zero_le_one]
+  have hbound := integrableOn_bound hz
+  have hmeas : AEStronglyMeasurable (fun s : ℝ => (1 - (s : ℂ) ^ (z - 1)) / (1 - (s : ℂ)))
+      (volume.restrict (Set.Ioo (0 : ℝ) 1)) := by
+    refine ContinuousOn.aestronglyMeasurable ?_ measurableSet_Ioo
+    intro x hx
+    have hx0 : 0 < x := hx.1
+    have hx1 : x < 1 := hx.2
+    have h1 : ContinuousAt (fun y : ℝ => (y : ℂ) ^ (z - 1)) x :=
+      Complex.continuousAt_ofReal_cpow_const x (z - 1) (Or.inr (ne_of_gt hx0))
+    have h2 : ContinuousAt (fun y : ℝ => (1 : ℂ) - (y : ℂ)) x := by fun_prop
+    have hden : (1 : ℂ) - (x : ℂ) ≠ 0 := by
+      have : (1 : ℝ) - x ≠ 0 := ne_of_gt (by linarith)
+      exact_mod_cast this
+    exact ((continuousAt_const.sub h1).div h2 hden).continuousWithinAt
+  refine hbound.mono' hmeas ?_
+  filter_upwards [ae_restrict_mem measurableSet_Ioo] with x hx
+  have h := norm_integrand_le (z := z) (ε := 0) hx.1 hx.2 le_rfl (by norm_num)
+  have hx1c : (1 : ℂ) - (x : ℂ) ≠ 0 := by
+    have : (1 : ℝ) - x ≠ 0 := ne_of_gt (by linarith [hx.2])
+    exact_mod_cast this
+  have heq : (1 - (x : ℂ) ^ (z - 1)) / (1 - (x : ℂ)) =
+      -(((x : ℂ) ^ (z - 1) - 1) * (1 - (x : ℂ)) ^ (-1 : ℂ)) := by
+    rw [Complex.cpow_neg_one]
+    field_simp [hx1c]
+    ring
+  rw [heq, norm_neg]
+  simpa using h
+
+/-- Real part of the Gauss integrand at `z = 1/4 + i t/2`, on `(0,1)`. -/
+lemma re_gaussIntegrand_eq {t s : ℝ} (hs0 : 0 < s) (hs1 : s < 1) :
+    ((1 - (s : ℂ) ^ ((1 / 4 : ℂ) + (t / 2 : ℂ) * Complex.I - 1)) / (1 - (s : ℂ))).re =
+      (1 - s ^ (-3 / 4 : ℝ) * Real.cos ((t / 2) * Real.log s)) / (1 - s) := by
+  have hbase : (1 : ℂ) - (s : ℂ) = ((1 - s : ℝ) : ℂ) := by push_cast; ring
+  rw [hbase, Complex.div_ofReal_re]
+  rw [Complex.sub_re, Complex.one_re]
+  rw [re_cpow_fourth t s hs0]
+
+/-- Change of variables `s = exp (-2 x)` from `(0,1)` to `(0,∞)`. -/
+lemma integral_Ioo_zero_one_eq_Ioi (G : ℝ → ℝ) :
+    ∫ s : ℝ in Set.Ioo (0 : ℝ) 1, G s =
+      ∫ x : ℝ in Set.Ioi (0 : ℝ), (2 * Real.exp (-2 * x)) * G (Real.exp (-2 * x)) := by
+  have hderiv : ∀ x ∈ Set.Ioi (0 : ℝ),
+      HasDerivWithinAt (fun x : ℝ => Real.exp (-2 * x)) (-2 * Real.exp (-2 * x)) (Set.Ioi 0) x := by
+    intro x _
+    have h1 : HasDerivAt (fun y : ℝ => -2 * y) (-2) x := by
+      simpa using ((hasDerivAt_id x).const_mul (-2 : ℝ))
+    have h2 := h1.exp
+    have h2' : HasDerivAt (fun y : ℝ => Real.exp (-2 * y)) (-2 * Real.exp (-2 * x)) x := by
+      convert h2 using 1
+      ring
+    exact h2'.hasDerivWithinAt
+  have hinj : Set.InjOn (fun x : ℝ => Real.exp (-2 * x)) (Set.Ioi 0) := by
+    intro x _ y _ hxy
+    have := Real.exp_injective hxy
+    linarith
+  have himage : (fun x : ℝ => Real.exp (-2 * x)) '' (Set.Ioi (0 : ℝ)) = Set.Ioo (0 : ℝ) 1 := by
+    ext y
+    constructor
+    · rintro ⟨x, hx, rfl⟩
+      refine ⟨Real.exp_pos _, ?_⟩
+      rw [Real.exp_lt_one_iff]
+      have : 0 < x := hx
+      linarith
+    · intro hy
+      refine ⟨-Real.log y / 2, ?_, ?_⟩
+      · have hylog : Real.log y < 0 := Real.log_neg hy.1 hy.2
+        show 0 < -Real.log y / 2
+        linarith
+      · show Real.exp (-2 * (-Real.log y / 2)) = y
+        rw [show -2 * (-Real.log y / 2) = Real.log y by ring, Real.exp_log hy.1]
+  have h := MeasureTheory.integral_image_eq_integral_abs_deriv_smul
+    (s := Set.Ioi (0 : ℝ)) (f := fun x : ℝ => Real.exp (-2 * x))
+    (f' := fun x : ℝ => -2 * Real.exp (-2 * x)) (g := G)
+    measurableSet_Ioi hderiv hinj
+  rw [himage] at h
+  rw [h]
+  refine setIntegral_congr_fun measurableSet_Ioi ?_
+  intro x _
+  have habs : |(-2 : ℝ) * Real.exp (-2 * x)| = 2 * Real.exp (-2 * x) := by
+    rw [abs_mul, abs_of_neg (by norm_num : (-2 : ℝ) < 0), abs_of_pos (Real.exp_pos _)]
+    norm_num
+  simp only [habs, smul_eq_mul]
+
+/-- **Real form of Gauss's digamma representation** at `z = 1/4 + i t/2`. -/
+theorem gaussDigamma_real (t : ℝ) :
+    (Complex.digamma (1 / 4 + (t / 2 : ℂ) * Complex.I)).re =
+      -(γ : ℝ) + ∫ x : ℝ in Set.Ioi (0 : ℝ),
+        2 * (Real.exp (-2 * x) - Real.exp (-x / 2) * Real.cos (t * x)) /
+          (1 - Real.exp (-2 * x)) := by
+  set z : ℂ := 1 / 4 + (t / 2 : ℂ) * Complex.I with hzdef
+  have hz : 0 < z.re := by
+    rw [hzdef]
+    simp [Complex.add_re, Complex.mul_re]
+  have hcomplex := gauss_digamma_complex hz
+  have hre : (Complex.digamma z).re =
+      -(γ : ℝ) + (∫ s : ℝ in (0 : ℝ)..1, (1 - (s : ℂ) ^ (z - 1)) / (1 - (s : ℂ))).re := by
+    have := congrArg Complex.re hcomplex
+    simpa [Complex.add_re, Complex.neg_re, Complex.ofReal_re] using this
+  have hint : IntervalIntegrable (fun s : ℝ => (1 - (s : ℂ) ^ (z - 1)) / (1 - (s : ℂ)))
+      volume 0 1 := intervalIntegrable_gaussIntegrand hz
+  have hre_int : (∫ s : ℝ in (0 : ℝ)..1, (1 - (s : ℂ) ^ (z - 1)) / (1 - (s : ℂ))).re =
+      ∫ s : ℝ in (0 : ℝ)..1,
+        (1 - s ^ (-3 / 4 : ℝ) * Real.cos ((t / 2) * Real.log s)) / (1 - s) := by
+    change Complex.reCLM (∫ s : ℝ in (0 : ℝ)..1,
+      (1 - (s : ℂ) ^ (z - 1)) / (1 - (s : ℂ))) = _
+    rw [← Complex.reCLM.intervalIntegral_comp_comm hint]
+    simp only [Complex.reCLM_apply]
+    refine intervalIntegral.integral_congr_ae (μ := volume) ?_
+    rw [← ae_restrict_iff' measurableSet_uIoc]
+    filter_upwards [ae_restrict_mem measurableSet_uIoc] with s hs
+    rw [Set.uIoc_of_le zero_le_one] at hs
+    have hs0 : 0 < s := hs.1
+    rcases eq_or_lt_of_le hs.2 with h1 | h1
+    · subst h1
+      simp
+    · have hzsub : z - 1 = (1 / 4 : ℂ) + (t / 2 : ℂ) * Complex.I - 1 := by rw [hzdef]
+      rw [hzsub]
+      exact re_gaussIntegrand_eq (t := t) hs0 h1
+  have hIoo : (∫ s : ℝ in (0 : ℝ)..1,
+        (1 - s ^ (-3 / 4 : ℝ) * Real.cos ((t / 2) * Real.log s)) / (1 - s)) =
+      ∫ s : ℝ in Set.Ioo (0 : ℝ) 1,
+        (1 - s ^ (-3 / 4 : ℝ) * Real.cos ((t / 2) * Real.log s)) / (1 - s) := by
+    rw [intervalIntegral.integral_of_le zero_le_one]
+    exact integral_Ioc_eq_integral_Ioo
+  have hsub := integral_Ioo_zero_one_eq_Ioi
+    (fun s : ℝ => (1 - s ^ (-3 / 4 : ℝ) * Real.cos ((t / 2) * Real.log s)) / (1 - s))
+  have harchK : ∀ x ∈ Set.Ioi (0 : ℝ),
+      (2 * Real.exp (-2 * x)) *
+          ((1 - (Real.exp (-2 * x)) ^ (-3 / 4 : ℝ) *
+              Real.cos ((t / 2) * Real.log (Real.exp (-2 * x)))) /
+            (1 - Real.exp (-2 * x)))
+      = 2 * (Real.exp (-2 * x) - Real.exp (-x / 2) * Real.cos (t * x)) /
+          (1 - Real.exp (-2 * x)) := by
+    intro x hx
+    have hx0 : 0 < x := hx
+    have hlog : Real.log (Real.exp (-2 * x)) = -2 * x := Real.log_exp _
+    have hpow : (Real.exp (-2 * x)) ^ (-3 / 4 : ℝ) = Real.exp (3 * x / 2) := by
+      rw [Real.rpow_def_of_pos (Real.exp_pos _), hlog]
+      congr 1
+      ring
+    have hcos : Real.cos ((t / 2) * Real.log (Real.exp (-2 * x))) = Real.cos (t * x) := by
+      rw [hlog]
+      have harg : (t / 2) * (-2 * x) = -(t * x) := by ring
+      rw [harg, Real.cos_neg]
+    have hexp : Real.exp (-2 * x) * Real.exp (3 * x / 2) = Real.exp (-x / 2) := by
+      rw [← Real.exp_add]
+      congr 1
+      ring
+    rw [hpow, hcos]
+    have hident : Real.exp (-2 * x) * (1 - Real.exp (3 * x / 2) * Real.cos (t * x)) =
+        Real.exp (-2 * x) - Real.exp (-x / 2) * Real.cos (t * x) := by
+      calc
+        Real.exp (-2 * x) * (1 - Real.exp (3 * x / 2) * Real.cos (t * x))
+            = Real.exp (-2 * x) - (Real.exp (-2 * x) * Real.exp (3 * x / 2)) *
+                Real.cos (t * x) := by ring
+        _ = Real.exp (-2 * x) - Real.exp (-x / 2) * Real.cos (t * x) := by rw [hexp]
+    calc
+      2 * Real.exp (-2 * x) *
+            ((1 - Real.exp (3 * x / 2) * Real.cos (t * x)) / (1 - Real.exp (-2 * x)))
+          = 2 * (Real.exp (-2 * x) *
+              (1 - Real.exp (3 * x / 2) * Real.cos (t * x))) / (1 - Real.exp (-2 * x)) := by
+            ring
+      _ = 2 * (Real.exp (-2 * x) - Real.exp (-x / 2) * Real.cos (t * x)) /
+            (1 - Real.exp (-2 * x)) := by rw [hident]
+  rw [hre, hre_int, hIoo, hsub]
+  congr 1
+  refine setIntegral_congr_fun measurableSet_Ioi harchK
+
+end
+
+end GaussBeta
+
+
+/-! ## Assembly: discharging `GaussianWeil.GaussDigammaCosine` -/
+
+noncomputable section
+
+namespace GaussBeta
+
+open Filter Real MeasureTheory Complex
+open scoped Topology
+open WeilEF GaussianWeil
+
+/-- `GaussianWeil.GaussDigammaCosine`, proved unconditionally. -/
+theorem gaussDigammaCosine_holds : GaussianWeil.GaussDigammaCosine := by
+  intro t
+  have harg : (1 / 4 : ℂ) + Complex.I * (t : ℂ) / 2 =
+      (1 / 4 : ℂ) + (t / 2 : ℂ) * Complex.I := by ring
+  rw [harg]
+  simpa [GaussianWeil.archK] using GaussBeta.gaussDigamma_real t
+
+/-- The Gaussian archimedean identity (4.6) with its Gauss hypothesis discharged. -/
+theorem archIntegral_gauss_unconditional {a : ℝ} (ha : 0 < a) :
+    WeilEF.archIntegral (GaussianWeil.gauss a) = GaussianWeil.archXFull (GaussianWeil.gauss a) :=
+  GaussianWeil.archIntegral_gauss ha gaussDigammaCosine_holds
+
+/-- Gaussian explicit formula in `x`-space form with the Gauss hypothesis discharged. -/
+theorem gaussianExplicitFormula_iff_archXFull_unconditional {a : ℝ} (ha : 0 < a) :
+    GaussianWeil.GaussianExplicitFormula a ↔
+      Tendsto (fun T : ℝ => WeilEF.zeroSide (GaussianWeil.gauss a) T) atTop
+        (𝓝 (((WeilEF.primeSum (GaussianWeil.gauss a) -
+          GaussianWeil.archXFull (GaussianWeil.gauss a) : ℝ)) : ℂ)) :=
+  GaussianWeil.gaussianExplicitFormula_iff_archXFull ha gaussDigammaCosine_holds
+
+/-- Zero-side convergence for the Gaussian with the Gauss hypothesis discharged. -/
+theorem tendsto_Qtrunc_gauss_unconditional {a : ℝ} (ha : 0 < a)
+    (hEF : GaussianWeil.GaussianExplicitFormula a) :
+    Tendsto (fun T : ℝ => WeilEF.Qtrunc (GaussianWeil.gauss (2 * a)) T) atTop
+      (𝓝 (GaussianWeil.gaussianGeometricSide (2 * a) : ℂ)) :=
+  GaussianWeil.tendsto_Qtrunc_gauss ha gaussDigammaCosine_holds hEF
+
+end GaussBeta
+
+#print axioms GaussBeta.gaussDigammaCosine_holds
+#print axioms GaussBeta.archIntegral_gauss_unconditional
+#print axioms GaussBeta.gaussianExplicitFormula_iff_archXFull_unconditional
+#print axioms GaussBeta.tendsto_Qtrunc_gauss_unconditional

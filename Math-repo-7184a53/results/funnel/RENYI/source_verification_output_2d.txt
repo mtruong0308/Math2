@@ -1,0 +1,135 @@
+=== 1. Exact algebraic identities ===
+A^2 L'' - q N = 0
+[PASS] second-derivative algebra A^2 L'' = q N
+N - (xy)^(q-1) G_{q-1}(x/y) = 0
+[PASS] factorization N=(xy)^(q-1) G_{q-1}(x/y)
+[PASS] G_{q-1} rewritten with s=q-1
+[PASS] L'' formula matches differentiation at q=1/2: difference=0
+[PASS] L'' formula matches differentiation at q=3/2: difference=0
+[PASS] L'' formula matches differentiation at q=2: difference=0
+[PASS] L'' formula matches differentiation at q=3: difference=0
+[PASS] L'' formula matches differentiation at q=7/3: difference=0
+h_1'' = 1/(r**2 - 1)
+[PASS] h_1'' = -1/(1-r^2)
+h_2 = log(2/(r**2 + 1)) ; h_2'' = 2*(r**2 - 1)/(r**4 + 2*r**2 + 1)
+[PASS] h_2 = -log((1+r^2)/2)
+[PASS] h_2'' = -2(1-r^2)/(1+r^2)^2
+
+=== 2. Sign lemma for G_s(t) ===
+PASS: 18 tests of G_s(t) <= 4s < 0 for -1<s<0
+PASS: 30 tests of G_s(t) >= 4s > 0 for 0<s<=1
+PASS: 5 tests of G_s(t) < 0 for s>1 above the explicit threshold
+
+=== 3. Sign of h_q'' and monotonicity on 0<r<1 ===
+q= 0.1: max h_q'' = -0.1000289047, max h_q' = -0.001000096343
+[PASS] h_q''<0 on the r-grid for q=0.1
+[PASS] h_q'(0)=0 for q=0.1
+[PASS] h_q'<0 on the r-grid for q=0.1
+q=0.25: max h_q'' = -0.250067198, max h_q' = -0.002500223979
+[PASS] h_q''<0 on the r-grid for q=0.25
+[PASS] h_q'(0)=0 for q=0.25
+[PASS] h_q'<0 on the r-grid for q=0.25
+q= 0.5: max h_q'' = -0.5001125156, max h_q' = -0.005000375031
+[PASS] h_q''<0 on the r-grid for q=0.5
+[PASS] h_q'(0)=0 for q=0.5
+[PASS] h_q'<0 on the r-grid for q=0.5
+q=0.75: max h_q'' = -0.7501265774, max h_q' = -0.007500421905
+[PASS] h_q''<0 on the r-grid for q=0.75
+[PASS] h_q'(0)=0 for q=0.75
+[PASS] h_q'<0 on the r-grid for q=0.75
+q= 0.9: max h_q'' = -0.9001161123, max h_q' = -0.009000387025
+[PASS] h_q''<0 on the r-grid for q=0.9
+[PASS] h_q'(0)=0 for q=0.9
+[PASS] h_q'<0 on the r-grid for q=0.9
+q= 1.1: max h_q'' = -1.100075908, max h_q' = -0.01100025302
+[PASS] h_q''<0 on the r-grid for q=1.1
+[PASS] h_q'(0)=0 for q=1.1
+[PASS] h_q'<0 on the r-grid for q=1.1
+q=1.25: max h_q'' = -1.250023443, max h_q' = -0.01250007814
+[PASS] h_q''<0 on the r-grid for q=1.25
+[PASS] h_q'(0)=0 for q=1.25
+[PASS] h_q'<0 on the r-grid for q=1.25
+q= 1.5: max h_q'' = -1.178386246, max h_q' = -0.01499962502
+[PASS] h_q''<0 on the r-grid for q=1.5
+[PASS] h_q'(0)=0 for q=1.5
+[PASS] h_q'<0 on the r-grid for q=1.5
+q=1.75: max h_q'' = -0.6010129181, max h_q' = -0.01749894278
+[PASS] h_q''<0 on the r-grid for q=1.75
+[PASS] h_q'(0)=0 for q=1.75
+[PASS] h_q'<0 on the r-grid for q=1.75
+q= 1.9: max h_q'' = -0.2427571459, max h_q' = -0.01899841047
+[PASS] h_q''<0 on the r-grid for q=1.9
+[PASS] h_q'(0)=0 for q=1.9
+[PASS] h_q'<0 on the r-grid for q=1.9
+q= 2.0: max h_q'' = -0.01015099992, max h_q' = -0.0199980002
+[PASS] h_q''<0 on the r-grid for q=2.0
+[PASS] h_q'(0)=0 for q=2.0
+[PASS] h_q'<0 on the r-grid for q=2.0
+q=   1: max h_1'' = -1.00010001, max h_1' = -0.01000033335
+[PASS] h_1''<0 on the r-grid
+[PASS] h_1'(0)=0
+[PASS] h_1'<0 on the r-grid
+
+=== 4. Convexity of h_q near r=1 for q>2 ===
+q=2.01: h_q''(0.999) = 0.03090505679
+[PASS] h_q''(0.999)>0 for q=2.01
+q= 2.1: h_q''(0.999) = 0.2315201591
+[PASS] h_q''(0.999)>0 for q=2.1
+q= 2.5: h_q''(0.999) = 0.4030673955
+[PASS] h_q''(0.999)>0 for q=2.5
+q=   3: h_q''(0.999) = 0.3749991546
+[PASS] h_q''(0.999)>0 for q=3
+q=   4: h_q''(0.999) = 0.333666666
+[PASS] h_q''(0.999)>0 for q=4
+q=   5: h_q''(0.999) = 0.3128127344
+[PASS] h_q''(0.999)>0 for q=5
+
+=== 5. Direct matrix computation and concavity for 0<q<=2 ===
+max |S_alpha(rho)-h_alpha(r(rho))| over random qubit states = 3.164e-15
+[PASS] matrix entropy equals h_alpha(rho) formula
+q= 0.2: minimum concavity slack over 150 random pairs = 1.220e-03
+[PASS] random concavity slacks >= -1e-9 for q=0.2
+q= 0.5: minimum concavity slack over 150 random pairs = 8.136e-04
+[PASS] random concavity slacks >= -1e-9 for q=0.5
+q= 0.8: minimum concavity slack over 150 random pairs = 4.616e-03
+[PASS] random concavity slacks >= -1e-9 for q=0.8
+q= 1.0: minimum concavity slack over 150 random pairs = 1.391e-03
+[PASS] random concavity slacks >= -1e-9 for q=1.0
+q= 1.2: minimum concavity slack over 150 random pairs = 3.582e-03
+[PASS] random concavity slacks >= -1e-9 for q=1.2
+q= 1.5: minimum concavity slack over 150 random pairs = 9.099e-03
+[PASS] random concavity slacks >= -1e-9 for q=1.5
+q= 1.8: minimum concavity slack over 150 random pairs = 4.536e-03
+[PASS] random concavity slacks >= -1e-9 for q=1.8
+q= 2.0: minimum concavity slack over 150 random pairs = 1.669e-03
+[PASS] random concavity slacks >= -1e-9 for q=2.0
+
+=== 6. Explicit nonconcavity family for q>2 ===
+q=2.001, eps=1e-4: E=-4.392024543e-11, D=-2.193818453e-11
+[PASS] explicit nonconcavity D<0 for q=2.001
+q= 2.01, eps=1e-4: E=-4.325715249e-10, D=-2.141443192e-10
+[PASS] explicit nonconcavity D<0 for q=2.01
+q=  2.1, eps=1e-4: E=-3.126047839e-9, D=-1.420930836e-9
+[PASS] explicit nonconcavity D<0 for q=2.1
+q=  2.5, eps=1e-4: E=-6.185959809e-9, D=-2.061986603e-9
+[PASS] explicit nonconcavity D<0 for q=2.5
+q=    3, eps=1e-4: E=-7.499999803e-9, D=-1.874999951e-9
+[PASS] explicit nonconcavity D<0 for q=3
+q=    4, eps=1e-4: E=-1.0001e-8, D=-1.666833333e-9
+[PASS] explicit nonconcavity D<0 for q=4
+q=    5, eps=1e-4: E=-1.250125011e-8, D=-1.562656264e-9
+[PASS] explicit nonconcavity D<0 for q=5
+PASS: explicit upper bound on E_q(eps) holds in 24 tests
+Archived q=3 rational check: T(7/40)^2 - T(1/10)T(1/4) = 5049/2560000
+[PASS] archived q=3 T_mid^2 - T_rho T_sigma = 5049/2560000
+S_3(mid)-average S_3 = -0.00153910044967
+[PASS] archived q=3 counterexample has D<0
+
+=== 7. Boundary order q=2 ===
+[PASS] q=2 formula at r=0.0
+[PASS] q=2 formula at r=0.2
+[PASS] q=2 formula at r=0.5
+[PASS] q=2 formula at r=0.8
+[PASS] q=2 formula at r=0.99
+
+ALL CHECKS PASSED

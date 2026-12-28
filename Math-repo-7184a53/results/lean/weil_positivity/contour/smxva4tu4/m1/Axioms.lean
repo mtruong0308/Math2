@@ -1,0 +1,26 @@
+import VerticalLine
+
+open WeilCritLineDV WeilCritLineRe
+
+#print axioms exists_norm_logDeriv_riemannZeta_le
+#print axioms exists_Phi_decay_strip
+#print axioms lineIntegralTrunc_sub_eq_integral
+#print axioms norm_lineIntegralTrunc_sub_le_const
+#print axioms tendsto_lineIntegralTrunc_sub
+#print axioms contourShiftMult_of_at_two
+#print axioms contourShiftMult_iff_at_two
+#print axioms contourShiftReal_iff_at_two
+#print axioms contourShiftMult_at_iff
+#print axioms contourShiftReal_at_iff
+#print axioms tendsto_lineIntegralTrunc_congr
+#print axioms hasDerivAt_lineIntegralTrunc
+#print axioms hasDerivAt_contourShiftMultError
+#print axioms hasDerivAt_contourShiftRealError
+#print axioms contourShiftMult_iff_zeroSum
+#print axioms contourShiftReal_iff_zeroSum
+#print axioms norm_contourShiftMultError_sub_le
+#print axioms norm_contourShiftRealError_sub_le
+#print axioms norm_horizontalIntegrand_le
+#print axioms explicitFormula31_of_at_two_mult_simple
+#print axioms explicitFormula31_of_at_two_real
+#print axioms master_equivalences

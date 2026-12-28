@@ -1,0 +1,172 @@
+=== 1. Symbolic identities ===
+[OK] symbolic Hessian formula (2.1) in dimension 4
+[OK] symbolic branch numerator identity (s=e^{tau L}, k=n-1)
+[OK] symbolic hyperbolic branch formulas for n=2,3,4
+[OK] symbolic identity Q_{2,2}(u)=Q_{1,1}(u)
+[OK] symbolic comparisons B4-B2 and B4-B3
+[OK] symbolic sign of B_n^+ - B_n^-
+
+=== 2. Endpoint system and constants ===
+[OK] 0 < tau* < 1
+[OK] L* > log 3
+[OK] psi(L*, tau*) = tau*: error = 2.926e-81
+[OK] dpsi/dL(L*, tau*) = 0: error = 6.7239e-82
+[OK] second derivative in L is negative at L*
+[OK] tau* matches 80-digit value: error = 1.2909e-81
+    L*      = 3.44494353988593347571951702342628533748958128
+    u*      = 31.341513851267012645718920018613517791838587
+    tau*    = 0.681094254245895083265576138783016896933230048
+    alpha*  = 1.68109425424589508326557613878301689693323005
+[OK] p* sums to one: error = 2.1084e-81
+[OK] Q_{alpha*}(p*) = alpha*: error = 4.2169e-81
+[OK] tau* in (1/8, 3/4)
+[OK] M(0.68109) < 0.68109
+[OK] M(0.68110) > 0.68110
+    M(0.68109)-0.68109 = -7.840721495e-6
+    M(0.68110)-0.68110 = 1.058994103e-5
+[OK] 0.68109 < tau* < 0.68110
+[OK] M(1/8) < 1/8 (small-tau sign)
+[OK] psi(4,3/4) > 3/4 (trial bound)
+[OK] M(3/4) > 3/4
+    M(3/4) = 0.906746575256647486422970499453 at L = 3.6430534963819009732
+
+=== 3. Branch comparison and branch formulas ===
+[OK] B2(2.7) <= B4(2.7)
+[OK] B3(2.7) <= B4(2.7)
+[OK] B2(3.0) <= B4(3.0)
+[OK] B3(3.0) <= B4(3.0)
+[OK] B2(6.0) <= B4(6.0)
+[OK] B3(6.0) <= B4(6.0)
+[OK] B2(31.3415) <= B4(31.3415)
+[OK] B3(31.3415) <= B4(31.3415)
+[OK] B2(100.0) <= B4(100.0)
+[OK] B3(100.0) <= B4(100.0)
+[OK] B_2^- <= B_2^+ at L=0.1
+[OK] B_2^- <= B_2^+ at L=0.7
+[OK] B_2^- <= B_2^+ at L=1.0
+[OK] B_2^- <= B_2^+ at L=3.0
+[OK] B_2^- <= B_2^+ at L=8.0
+[OK] B_3^- <= B_3^+ at L=0.1
+[OK] B_3^- <= B_3^+ at L=0.7
+[OK] B_3^- <= B_3^+ at L=1.0
+[OK] B_3^- <= B_3^+ at L=3.0
+[OK] B_3^- <= B_3^+ at L=8.0
+[OK] B_4^- <= B_4^+ at L=0.1
+[OK] B_4^- <= B_4^+ at L=0.7
+[OK] B_4^- <= B_4^+ at L=1.0
+[OK] B_4^- <= B_4^+ at L=3.0
+[OK] B_4^- <= B_4^+ at L=8.0
+[OK] lower branch n=2, tau=0.2, L=0.0
+[OK] lower branch n=3, tau=0.2, L=0.0
+[OK] lower branch n=2, tau=0.2, L=0.3
+[OK] lower branch n=3, tau=0.2, L=0.3
+[OK] lower branch n=2, tau=0.2, L=0.9
+[OK] lower branch n=3, tau=0.2, L=0.9
+[OK] lower branch n=2, tau=0.2, L=1.2
+[OK] lower branch n=3, tau=0.2, L=1.2
+[OK] lower branch n=2, tau=0.2, L=3.4
+[OK] lower branch n=3, tau=0.2, L=3.4
+[OK] lower branch n=2, tau=0.5, L=0.0
+[OK] lower branch n=3, tau=0.5, L=0.0
+[OK] lower branch n=2, tau=0.5, L=0.3
+[OK] lower branch n=3, tau=0.5, L=0.3
+[OK] lower branch n=2, tau=0.5, L=0.9
+[OK] lower branch n=3, tau=0.5, L=0.9
+[OK] lower branch n=2, tau=0.5, L=1.2
+[OK] lower branch n=3, tau=0.5, L=1.2
+[OK] lower branch n=2, tau=0.5, L=3.4
+[OK] lower branch n=3, tau=0.5, L=3.4
+[OK] lower branch n=2, tau=0.65, L=0.0
+[OK] lower branch n=3, tau=0.65, L=0.0
+[OK] lower branch n=2, tau=0.65, L=0.3
+[OK] lower branch n=3, tau=0.65, L=0.3
+[OK] lower branch n=2, tau=0.65, L=0.9
+[OK] lower branch n=3, tau=0.65, L=0.9
+[OK] lower branch n=2, tau=0.65, L=1.2
+[OK] lower branch n=3, tau=0.65, L=1.2
+[OK] lower branch n=2, tau=0.65, L=3.4
+[OK] lower branch n=3, tau=0.65, L=3.4
+[OK] lower branch n=2, tau=0.681, L=0.0
+[OK] lower branch n=3, tau=0.681, L=0.0
+[OK] lower branch n=2, tau=0.681, L=0.3
+[OK] lower branch n=3, tau=0.681, L=0.3
+[OK] lower branch n=2, tau=0.681, L=0.9
+[OK] lower branch n=3, tau=0.681, L=0.9
+[OK] lower branch n=2, tau=0.681, L=1.2
+[OK] lower branch n=3, tau=0.681, L=1.2
+[OK] lower branch n=2, tau=0.681, L=3.4
+[OK] lower branch n=3, tau=0.681, L=3.4
+[OK] Q11 tau=0.3,u=0.03: error = 2.1084e-81
+[OK] Q22 tau=0.3,u=0.03: error = 2.1084e-81
+[OK] Q1,2 (u<1) tau=0.3,u=0.03: error = 0.0
+[OK] Q1,3 (u<1) tau=0.3,u=0.03: error = 0.0
+[OK] Q11 tau=0.3,u=0.4: error = 0.0
+[OK] Q22 tau=0.3,u=0.4: error = 0.0
+[OK] Q1,2 (u<1) tau=0.3,u=0.4: error = 2.1084e-81
+[OK] Q1,3 (u<1) tau=0.3,u=0.4: error = 0.0
+[OK] Q11 tau=0.3,u=1.0: error = 0.0
+[OK] Q22 tau=0.3,u=1.0: error = 0.0
+[OK] Q1,2 tau=0.3,u=1.0: error = 0.0
+[OK] Q1,3 tau=0.3,u=1.0: error = 0.0
+[OK] Q11 tau=0.3,u=2.5: error = 2.1084e-81
+[OK] Q22 tau=0.3,u=2.5: error = 2.1084e-81
+[OK] Q1,2 tau=0.3,u=2.5: error = 2.1084e-81
+[OK] Q1,3 tau=0.3,u=2.5: error = 0.0
+[OK] Q11 tau=0.3,u=31.3: error = 4.2169e-81
+[OK] Q22 tau=0.3,u=31.3: error = 4.2169e-81
+[OK] Q1,2 tau=0.3,u=31.3: error = 2.1084e-81
+[OK] Q1,3 tau=0.3,u=31.3: error = 2.1084e-81
+[OK] Q11 tau=0.6,u=0.03: error = 0.0
+[OK] Q22 tau=0.6,u=0.03: error = 0.0
+[OK] Q1,2 (u<1) tau=0.6,u=0.03: error = 0.0
+[OK] Q1,3 (u<1) tau=0.6,u=0.03: error = 2.1084e-81
+[OK] Q11 tau=0.6,u=0.4: error = 0.0
+[OK] Q22 tau=0.6,u=0.4: error = 0.0
+[OK] Q1,2 (u<1) tau=0.6,u=0.4: error = 2.1084e-81
+[OK] Q1,3 (u<1) tau=0.6,u=0.4: error = 0.0
+[OK] Q11 tau=0.6,u=1.0: error = 0.0
+[OK] Q22 tau=0.6,u=1.0: error = 0.0
+[OK] Q1,2 tau=0.6,u=1.0: error = 0.0
+[OK] Q1,3 tau=0.6,u=1.0: error = 0.0
+[OK] Q11 tau=0.6,u=2.5: error = 2.1084e-81
+[OK] Q22 tau=0.6,u=2.5: error = 2.1084e-81
+[OK] Q1,2 tau=0.6,u=2.5: error = 0.0
+[OK] Q1,3 tau=0.6,u=2.5: error = 0.0
+[OK] Q11 tau=0.6,u=31.3: error = 2.1084e-81
+[OK] Q22 tau=0.6,u=31.3: error = 2.1084e-81
+[OK] Q1,2 tau=0.6,u=31.3: error = 2.1084e-81
+[OK] Q1,3 tau=0.6,u=31.3: error = 2.1084e-81
+
+=== 4. Hessian criterion and explicit counterexamples ===
+[OK] case 1: explicit direction formula: error = 1.186e-81
+[OK] case 1: sign(D2f) matches sign(alpha-Q)
+    case 1: Q = 1.11552757048565347, alpha = 1.5, D2f(v,v) = 0.0535403843557
+[OK] case 2: explicit direction formula: error = 1.9767e-82
+[OK] case 2: sign(D2f) matches sign(alpha-Q)
+    case 2: Q = 1.12484671402167788, alpha = 1.4, D2f(v,v) = 0.0380095884756
+[OK] case 3: explicit direction formula: error = 1.3178e-82
+[OK] case 3: sign(D2f) matches sign(alpha-Q)
+    case 3: Q = 1.50273863320654245, alpha = 1.65, D2f(v,v) = 0.0540938793537
+[OK] Q_{1.6812}(10/11,1/33,1/33,1/33) > 1.6812
+[OK] S'' along explicit direction at alpha=1.6812 > 0
+    Q_1.6812 - alpha = 0.000016002618063528882816
+[OK] q_2(p^(2)) = 9412/10000: error = 2.1084e-81
+[OK] Q_2(p^(2)) = 3.7648: error = 8.4338e-81
+[OK] Q_2(p^(2)) > 2
+[OK] S'' along explicit direction at alpha=2 > 0
+    Q_2 = 3.7648, D2f(v,v) = -0.688502294454963
+[OK] Q_{2.5}(1-3eps,eps,eps,eps) > 2.5 for eps=1e-4
+[OK] S'' along explicit direction at alpha=2.5 > 0
+    Q_2.5 = 300.77445080276870008, D2f(v,v) = -2.47097752057665
+[OK] M(0.7) > 0.7
+[OK] Q_{1.7}(p0) > 1.7 from M(0.7)>0.7
+    M(0.7) = 0.7368905276598084371397306, Q_1.7(p0)-1.7 = 0.0368905276598084
+[OK] grid maximum of Q_{1.5} <= 1.5
+    grid max Q_1.5 = 1.3016192594583841742 <= 1.5
+
+=== 5. Summary ===
+tau_4   = 0.68109425424589508326557613878301689693323004785995
+alpha_4 = 1.6810942542458950832655761387830168969332300478599
+L*      = 3.4449435398859334757195170234262853374895812833557
+p*      = (0.912642173755269192087599, 0.02911927541491026930413368, 0.02911927541491026930413368, 0.02911927541491026930413368)
+ALL CHECKS PASSED

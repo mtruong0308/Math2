@@ -1,0 +1,26 @@
+import Main
+
+#print axioms WeilRefute.tendsto_norm_logDeriv_at_analytic_zero
+#print axioms WeilRefute.analyticOrderAt_riemannZeta_ne_top
+#print axioms WeilRefute.tendsto_norm_logDeriv_riemannZeta_at_nontrivialZero
+#print axioms WeilRefute.false_of_pointwise_bound_above_zero
+#print axioms WeilRefute.not_horizontalGrowthBoundStrip_of_zero
+#print axioms WeilRefute.not_pointwise_poly_bound_of_zero
+#print axioms WeilRefute.not_weilCSM_horizontalGrowthBound_of_zero
+#print axioms WeilRefute.not_weilCSM_horizontalGrowthHalf_of_zero
+#print axioms WeilAveraged.contourErrMult_re_eq_neg_hcorr
+#print axioms WeilAveraged.exists_contourErrMult_approx_lipschitz
+#print axioms WeilAveraged.continuousOn_logDeriv_horizontal
+#print axioms WeilAveraged.norm_horizontal_integral_le_integral_good
+#print axioms WeilAveraged.norm_hcorrHalf_le_integral
+#print axioms WeilAveraged.countable_exceptionalHeight
+#print axioms WeilAveraged.zeroSum_eventually_const
+#print axioms WeilAveraged.measurable_contourErrMult
+#print axioms WeilAveraged.slabL_eq_ofReal_integral
+#print axioms WeilAveraged.ofReal_norm_contourErrMult_le
+#print axioms WeilAveraged.lintegral_contourErrMult_le_slab
+#print axioms WeilAveraged.exists_small_norm_of_lintegral_bound
+#print axioms WeilAveraged.tendsto_contourErrMult_of_localAverageLogDerivBound
+#print axioms WeilAveraged.contourShiftMult_of_localAverageLogDerivBound
+#print axioms WeilAveraged.explicitFormula31Mult_of_localAverageLogDerivBound
+#print axioms WeilAveraged.contourShiftReal_of_localAverageLogDerivBound_and_simple

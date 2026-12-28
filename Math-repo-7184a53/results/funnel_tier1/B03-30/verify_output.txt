@@ -1,0 +1,78 @@
+[PASS] digamma(1) = -gamma
+[PASS] digamma(1/2) = -gamma - 2 log 2
+[PASS] digamma(3/2) = 2 - gamma - 2 log 2
+[PASS] zeta(0) = -1/2
+[PASS] zeta(-1) = -1/12
+[PASS] zeta(-2) = 0
+[PASS] zeta(-3) = 1/120
+[PASS] Weyl eigenfunction integral I^s e^{-nt}=n^{-s}e^{-nt}: error=2.26856e-55
+[PASS] Lambert coefficient identity for r=0 to q^12
+[PASS] Lambert coefficient identity for r=1 to q^12
+[PASS] Lambert coefficient identity for r=2 to q^12
+[PASS] Lambert coefficient identity for r=3 to q^12
+[PASS] Lambert generic asympt s=1/2 at t=0.02: absdiff=1.3123e-13
+[PASS] Lambert generic asympt s=1/2 at t=0.01: absdiff=8.20979e-15
+[PASS] Lambert s=1/2 explicit digamma form: absdiff=1.3123e-13
+[PASS] Lambert generic asympt complex s=0.3+0.6i: absdiff=5.91087e-23
+[PASS] Lambert resonance s=1 at t=0.02: absdiff=1.10231e-23
+[PASS] Lambert resonance s=1 at t=0.01: absdiff=4.30585e-26
+[PASS] Lambert resonance s=2 at t=0.02: absdiff=2.44957e-26
+[PASS] Lambert resonance s=2 at t=0.01: absdiff=4.78427e-29
+[PASS] s=0 expansion k=0 coefficient = 1/4
+[PASS] s=0 expansion k=1 coefficient = -1/144
+[PASS] s=0 expansion k=2 coefficient = 0
+[PASS] s=0 expansion k=3 coefficient = -1/86400
+[PASS] Generalized Lambert r=1, s=1/2 asympt at t=0.02: absdiff=9.20762e-24
+[PASS] Generalized Lambert r=1, s=1/2 asympt at t=0.01: absdiff=3.58854e-26
+[PASS] Generalized Lambert r=2, s=1/2 asympt at t=0.02: absdiff=1.37796e-23
+[PASS] Generalized Lambert r=2, s=1/2 asympt at t=0.01: absdiff=5.3961e-26
+[PASS] Generalized Lambert r=3, s=1/2 asympt at t=0.02: absdiff=2.32625e-23
+[PASS] Generalized Lambert r=3, s=1/2 asympt at t=0.01: absdiff=9.06188e-26
+[PASS] E2/L1 exact reciprocity at t=0.2: absdiff=6.5253e-55
+[PASS] E2/L1 exact reciprocity at t=0.5: absdiff=0.0
+[PASS] E2/L1 exact reciprocity at t=1.0: absdiff=2.03916e-56
+[PASS] E_4/L_3 exact reciprocity at t=0.25: absdiff=2.0881e-53
+[PASS] E_4/L_3 exact reciprocity at t=0.5: absdiff=1.30506e-54
+[PASS] E_6/L_5 exact reciprocity at t=0.25: absdiff=1.60366e-50
+[PASS] E_6/L_5 exact reciprocity at t=0.5: absdiff=2.50572e-52
+[PASS] E_8/L_7 exact reciprocity at t=0.25: absdiff=5.47382e-48
+[PASS] E_8/L_7 exact reciprocity at t=0.5: absdiff=2.13821e-50
+[PASS] even zeta leading coefficient identity k=2
+[PASS] constant coefficient identity k=2
+[PASS] even zeta leading coefficient identity k=3
+[PASS] constant coefficient identity k=3
+[PASS] even zeta leading coefficient identity k=4
+[PASS] constant coefficient identity k=4
+[PASS] even zeta leading coefficient identity k=5
+[PASS] constant coefficient identity k=5
+[PASS] even zeta leading coefficient identity k=6
+[PASS] constant coefficient identity k=6
+[PASS] B4 = -1/30
+[PASS] B6 = 1/42
+[PASS] B8 = -1/30
+[PASS] All power-series coefficients vanish for r=3, s=0 (j=1..15)
+[PASS] All power-series coefficients vanish for r=5, s=0 (j=1..15)
+[PASS] All power-series coefficients vanish for r=7, s=0 (j=1..15)
+[PASS] r=3, s=0, j=0 coefficient = -1/240
+[PASS] r=5, s=0, j=0 coefficient = 1/504
+[PASS] Ramanujan/D L3 identity (E2E4-E6)/720 through q^15
+[PASS] r=3,s=1/2 leading coefficient Gamma(7/2)zeta(4)=pi^(9/2)/48: value=3.5969399690921582068
+[PASS] r=3,s=1/2 quoted b0 value: b0=-0.0124377353419
+[PASS] r=3,s=1/2 quoted b1 value: b1=0.000923225081614
+[PASS] r=3,s=1/2 quoted b2 value: b2=3.93959074709e-5
+[PASS] Hurwitz representation D(5.2, omega), m=2: absdiff=1.92784e-19
+[PASS] Hurwitz representation D(5.2, omega), m=3: absdiff=1.18295e-19
+[PASS] D(w,-1) closed form at w=3.5: absdiff=2.03916e-56
+[PASS] D(w,-1) closed form at w=4.2: absdiff=0.0
+[PASS] C0 for omega=-1 is 1/2
+[PASS] C1 for omega=-1 is gamma-log2: C1=(-0.11593151565841244881 + 0.0j)
+[PASS] C0=1/m for root of unity order m=2
+[PASS] C0=1/m for root of unity order m=3
+[PASS] C0=1/m for root of unity order m=4
+[PASS] C0=1/m for root of unity order m=5
+[PASS] Twisted omega=-1 asympt s=1/2 at t=0.02: absdiff=3.02692e-17
+[PASS] Twisted omega=-1 asympt s=1/2 at t=0.01: absdiff=2.38155e-19
+[PASS] Twisted primitive cube-root asympt s=1/2 at t=0.02: absdiff=8.72818e-15
+[PASS] Twisted omega=-1 explicit s=1/2 formula: absdiff=3.02692e-17
+TOTAL CHECKS PASSED: 76
+ALL CHECKS PASSED

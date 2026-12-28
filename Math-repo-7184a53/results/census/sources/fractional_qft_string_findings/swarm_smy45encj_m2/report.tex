@@ -1,0 +1,876 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\FT}{\mathcal{F}}
+\newcommand{\KL}{\mathrm{KL}}
+\newcommand{\Msum}{\operatorname*{\Sigma}}
+
+\title{\bfseries Canonical quantization and no-go theorems for\\ fractional Klein--Gordon and Dirac fields}
+\author{member \texttt{m2} of swarm \texttt{smy45encj}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study free, explicitly defined fractional fields in Minkowski space and prove exact obstruction theorems for four models:
+(i) the preferred-frame space-fractional Klein--Gordon field, obtained by second-quantizing the classical equation
+$\partial_t^2\phi+\kappa^{2-2s}(-\Delta)^s\phi+\mu^2\phi=0$ ($0<s\le 1$);
+(ii) a natural fractional Dirac Hamiltonian $H_s=\sgn(D)|D|^s+\mu\beta$;
+(iii) the Lorentz-covariant fractional scalar defined by the Euclidean covariance $(-\Delta)^{-\alpha}$, i.e.\ a generalized free field; and
+(iv) the Caputo time-fractional Klein--Gordon/Dirac field.
+For (i) and (ii) the Fock quantization is well defined, with positive Hamiltonian, mass gap $\mu$ and unitary evolution, but for every $0<s<1$ the energy--momentum spectrum leaves the forward light cone and the commutator (respectively anticommutator) has unbounded support; in the massless case we give the exact spacelike tail
+$[\phi(t,x),\phi(0,0)]\sim -\frac{i}{3}A_{d,s}\kappa^{2-2s}t^3|x|^{-d-2s}$ with $A_{d,s}>0$.
+Only $s=1$ is Poincar\'e covariant.
+For (iii) we prove the exact K\"all\'en--Lehmann weight
+$\rho_\alpha(m^2)=\frac{\sin\pi\alpha}{\pi}(m^2)^{-\alpha}$: positive for $0<\alpha<1$, giving a microcausal Wightman generalized free field with a continuum mass spectrum and no sharp mass shell, and negative for $1<\alpha<2$, giving a ghost/unitarity obstruction.
+For (iv) we prove that the Caputo propagator is not a one-parameter semigroup, admits no unitary implementation, and has no positive conserved energy; explicit single-mode Mittag--Leffler values illustrate transient energy growth and decay.
+All statements are mathematical statements about the stated operators; no claim of physical replacement for standard QFT is made. Prior art and the precise division between new results, repository results and known literature are stated in \S\ref{sec:prior}.
+\end{abstract}
+
+\tableofcontents
+
+\section{Scope, conventions, and summary}\label{sec:intro}
+
+\paragraph{Scope.}
+This report is about free fractional fields defined by explicit operators. It does not treat interacting theories, renormalization, anomalies, gauge fields, gravity or string worldsheets. We do not assume that a fractional modification is a physical replacement for quantum field theory; we determine which of the standard free-field properties survive and which fail. Fractional calculus is not identified with fractional statistics, anyons, or fractional spacetime dimension.
+
+\paragraph{Conventions.}
+For the space-fractional model in $d$ spatial dimensions, $(-\Delta)^s$ is the non-negative self-adjoint Fourier multiplier with symbol $|p|^{2s}$, $0<s\le 1$. Thus $s=1$ is the ordinary Laplacian $-\Delta$, with symbol $|p|^2$. We set $\hbar=c=1$; $\kappa>0$ has dimension of momentum (or inverse length) and renders the fractional equation dimensionally consistent for $s\ne1$, as in the repository report \texttt{fractional\_pde\_findings}, Part~V. The relation to the notation of \texttt{fractional\_quantum\_mechanics\_findings}, Part~IV, is $s=\alpha/2$ there.
+
+Fourier transforms are
+\[
+\widehat f(p)=\int_{\R^d} e^{-ip\cdot x}f(x)\dd x,\qquad
+f(x)=\int_{\R^d} e^{ip\cdot x}\widehat f(p)\frac{\dd^dp}{(2\pi)^d}.
+\]
+For Minkowski-space quantities we use signature $+-\cdots-$ and write $p^2=(p^0)^2-|p|^2$; $V_+=\{(p^0,p): p^0\ge |p|\}$ is the closed forward light cone.
+
+\paragraph{Summary of results.}
+Section~\ref{sec:kg} treats the preferred-frame space-fractional Klein--Gordon field.
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item Theorem~\ref{thm:fock}: canonical Fock quantization exists for all $0<s\le1$, with $H\ge0$, $\sigma(H)=\{0\}\cup[\mu,\infty)$ for $\mu>0$, and unitary evolution.
+\item Theorem~\ref{thm:spectrum} (spectrum-condition no-go): for every $0<s<1$ and $\mu\ge0$ there is $r_*(\mu)\ge\kappa$ such that $\omega_s(p)<|p|$ for $|p|>r_*(\mu)$; the one-particle spectrum leaves $V_+$.
+\item Theorem~\ref{thm:micro} (microcausality no-go): the vacuum commutator $[\phi(t,x),\phi(0,0)]=-2iL_s(t,x)$ has unbounded support for every $t\ne0$ and $0<s<1$; for $\mu=0$ its exact leading tail is Theorem~\ref{thm:tail}.
+\item Proposition~\ref{prop:rigidity}: Poincar\'e covariance with a sharp rotationally invariant dispersion forces $s=1$.
+\end{itemize}
+Section~\ref{sec:dirac} defines the fractional Dirac Hamiltonian $H_s=\sgn(D)|D|^s+\mu\beta$, constructs its CAR Fock quantization, and proves the same spectrum-condition and microcausality failures (Theorems~\ref{thm:dirac-spec} and \ref{thm:dirac-micro}), with exact trace tail in Corollary~\ref{cor:diractail}.
+
+Section~\ref{sec:gff} treats the Lorentz-covariant fractional scalar. For $0<\alpha<1$, Theorem~\ref{thm:KL} gives the exact K\"all\'en--Lehmann representation with positive weight $\rho_\alpha(m^2)=\frac{\sin\pi\alpha}{\pi}(m^2)^{-\alpha}$ and Wightman function $W_\alpha(t,x)=c_{n,\alpha}(|x|^2-(t-i0)^2)^{-(n/2-\alpha)}$; this is a microcausal generalized free field with continuum mass and no sharp mass shell. Theorem~\ref{thm:ghost} proves that for $1<\alpha<2$ the same analytic formula gives a negative K\"all\'en--Lehmann weight, hence a unitarity/reflection-positivity obstruction.
+
+Section~\ref{sec:caputo} proves the Caputo time-fractional no-go: the Mittag--Leffler evolution is not a semigroup, is not unitarily implementable for $\beta\ne1$, and has no positive conserved energy; Theorem~\ref{thm:caputo} gives explicit single-mode counterexamples.
+
+Section~\ref{sec:prior} separates repository results, prior literature and the precise new claims.
+
+\begin{remark}[What is and is not used from the repository]
+The classical Cauchy theory, positive energy and failure of finite propagation for the space-fractional Klein--Gordon equation, and the exact massless tail of the classical kernel $L_s$, are proved in \texttt{fractional\_pde\_findings}, Part~V (see also \texttt{fractional\_quantum\_mechanics\_findings}, Part~IV). Those reports explicitly leave quantization, fractional Dirac and fractional gauge fields open. We use their classical results as input and indicate in each place what is re-derived here for self-containedness. Nothing in the present report is taken from the repository's p-adic/adelic, fractional quantum mechanics, conformal-sphere or general-relativity volumes beyond general conventions.
+\end{remark}
+
+\section{The preferred-frame space-fractional Klein--Gordon field}\label{sec:kg}
+
+\subsection{The classical equation and its dispersion}
+
+Let $d\ge1$, $0<s\le1$, $\mu\ge0$ and $\kappa>0$. Consider
+\begin{equation}\label{eq:KGs}
+\partial_t^2\phi(t,x)+\kappa^{2-2s}(-\Delta)^s\phi(t,x)+\mu^2\phi(t,x)=0 .
+\end{equation}
+In Fourier space, with $\widehat\phi(t,p)$,
+\[
+\partial_t^2\widehat\phi+\omega_s(p)^2\widehat\phi=0,\qquad
+\omega_s(p):=\sqrt{\kappa^{2-2s}|p|^{2s}+\mu^2}.
+\]
+At $s=1$ and $\kappa=1$ this is the ordinary massive Klein--Gordon equation. For $s\ne1$, \eqref{eq:KGs} is nonlocal in space and singles out a preferred time foliation; it is not Lorentz invariant. Its classical Cauchy theory and positive conserved energy are established in \texttt{fractional\_pde\_findings}, Part~V, Theorem~1. We now second-quantize it.
+
+\subsection{Fock quantization: a well-defined nonrelativistic-type QFT}
+
+\begin{proposition}[Canonical Fock quantization]\label{thm:fock}
+Let $d\ge1$, $0<s\le1$, $\kappa>0$, $\mu\ge0$.
+Define the bosonic Fock space $\mathcal F=\bigoplus_{n\ge0}L^2_{\mathrm{sym}}(\R^{dn},\dd\mu^{\otimes n})$, with one-particle measure
+$\dd\mu(p)=\frac{\dd^dp}{(2\pi)^d\,2\omega_s(p)}$ (for $\mu=0$ and $s<d$ near $p=0$ this is integrable; for $s\ge d$ an infrared regularization is understood). Let $a(p),a^\dagger(p)$ satisfy
+\[
+[a(p),a^\dagger(q)]=(2\pi)^d\delta^{(d)}(p-q),\qquad
+[a(p),a(q)]=[a^\dagger(p),a^\dagger(q)]=0,
+\]
+and set
+\begin{align}
+\phi(t,x)&=\int_{\R^d}\frac{\dd^dp}{(2\pi)^d\sqrt{2\omega_s(p)}}
+\left(a(p)e^{-i\omega_s(p)t+ip\cdot x}+a^\dagger(p)e^{i\omega_s(p)t-ip\cdot x}\right),\label{eq:phi}\\
+\pi(t,x)&=\partial_t\phi(t,x)=
+\int_{\R^d}\frac{\dd^dp}{(2\pi)^d}\,(-i)\sqrt{\frac{\omega_s(p)}{2}}
+\left(a(p)e^{-i\omega_s(p)t+ip\cdot x}-a^\dagger(p)e^{i\omega_s(p)t-ip\cdot x}\right).\notag
+\end{align}
+Then:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1pt]
+\item The equal-time canonical commutation relations hold:
+$[\phi(t,x),\pi(t,y)]=i\delta^{(d)}(x-y)$, $[\phi(t,x),\phi(t,y)]=[\pi(t,x),\pi(t,y)]=0$.
+\item The normal-ordered Hamiltonian
+\[
+H=\int_{\R^d}\frac{\dd^dp}{(2\pi)^d}\,\omega_s(p)\,a^\dagger(p)a(p)
+\]
+is a positive self-adjoint operator on $\mathcal F$; $U(t)=e^{-itH}$ is a strongly continuous unitary one-parameter group and $\phi(t,x)=e^{itH}\phi(0,x)e^{-itH}$.
+If $\mu>0$, then $\sigma(H)=\{0\}\cup[\mu,\infty)$; if $\mu=0$, $\sigma(H)=[0,\infty)$.
+\item The vacuum $\Omega$ is the unique vector annihilated by all $a(p)$; $H\Omega=0$; for $\mu>0$ it is separated from the rest of the spectrum by the gap $\mu$.
+\item Spatial translations and rotations are implemented by unitary operators leaving $\Omega$ invariant. No unitary implementation of Lorentz boosts exists for $s\ne1$ (Theorem~\ref{thm:spectrum}).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The commutators follow from the mode expansion and the distributional identity $\int_{\R^d}e^{ip\cdot(x-y)}\frac{\dd^dp}{(2\pi)^d}=\delta^{(d)}(x-y)$. For the Hamiltonian, $[H,a(p)]=-\omega_s(p)a(p)$, so $e^{itH}a(p)e^{-itH}=e^{-i\omega_s(p)t}a(p)$ and \eqref{eq:phi} solves \eqref{eq:KGs}. The $n$-particle spectrum is the closure of $\{\sum_{j=1}^n\omega_s(p_j)\}$, which is $[n\mu,\infty)$ for $\mu>0$ and $[0,\infty)$ for $\mu=0$; the union over $n$ gives the stated spectrum. Positivity and strong continuity are standard for free bosonic Fock space. The absence of boosts is a consequence of Theorem~\ref{thm:spectrum} below.
+\end{proof}
+
+The Wightman two-point function is
+\begin{equation}\label{eq:Ws}
+W_s(t,x):=\langle\Omega|\phi(t,x)\phi(0,0)|\Omega\rangle
+=\int_{\R^d}\frac{\dd^dp}{(2\pi)^d\,2\omega_s(p)}\,e^{-i\omega_s(p)t+ip\cdot x}.
+\end{equation}
+Because its Fourier transform is the positive measure
+$\frac{\dd^dp}{(2\pi)^d\,2\omega_s(p)}\delta(p^0-\omega_s(p))$ on the positive-energy graph, $W_s$ satisfies Wightman positivity: for all $f\in\mathcal S(\R^{d+1})$,
+\[
+\int \overline{f(x)}\,W_s(x-y)\,f(y)\dd^{d+1}x\,\dd^{d+1}y
+=\int_{\R^d}\frac{\dd^dp}{(2\pi)^d\,2\omega_s(p)}\,|\widetilde f(\omega_s(p),p)|^2\ge0
+\]
+(up to the fixed Fourier convention), Hermiticity $W_s(t,x)^*=W_s(-t,-x)$, translation invariance, rotational invariance, and temperedness (because $\omega_s(p)\sim \kappa^{1-s}|p|^s$ gives polynomial growth of the measure). Cyclicity of $\Omega$ is the standard Fock-space statement. What fails for $s<1$ is precisely the relativistic spectrum condition and microcausality, as we now prove.
+
+\subsection{Spectrum-condition obstruction}
+
+Let $\Gamma_s:=\{(\omega_s(p),p):p\in\R^d\}\subset\R^{d+1}$ be the support of the one-particle energy--momentum measure. The Wightman spectrum condition requires $\Gamma_s\subset V_+$, i.e.\ $\omega_s(p)\ge|p|$ for all $p$.
+
+\begin{theorem}[Spectrum condition fails for every $0<s<1$]\label{thm:spectrum}
+Let $d\ge1$, $\kappa>0$, $\mu\ge0$ and $0<s<1$. Define $F_s(r)=r^2-\kappa^{2-2s}r^{2s}$ for $r\ge0$. Then $F_s$ has a unique zero at $r=\kappa$, is negative on $(0,\kappa)$, positive and strictly increasing on $(\kappa,\infty)$, and for every $\mu\ge0$ there is a unique $r_*(\mu)\ge\kappa$ such that
+\[
+F_s(r_*(\mu))=\mu^2
+\]
+(with $r_*(\mu)=\kappa$ when $\mu=0$). Moreover
+\begin{equation}\label{eq:outside}
+\omega_s(p)<|p|\quad\Longleftrightarrow\quad |p|>r_*(\mu).
+\end{equation}
+Consequently $\Gamma_s\not\subset V_+$ for every $0<s<1$ and every $\mu\ge0$. At $s=1$ (where $\kappa^{2-2s}=\kappa^0=1$ for every $\kappa>0$), $\omega_1(p)^2-|p|^2=\mu^2$, so $\Gamma_1=\{(p^0,p):(p^0)^2-|p|^2=\mu^2,\ p^0\ge0\}\subset V_+$.
+\end{theorem}
+
+\begin{proof}
+Since $F_s(r)=r^{2s}\big(r^{2-2s}-\kappa^{2-2s}\big)$ and $2-2s>0$, $F_s(r)$ has the sign of $r-\kappa$. On $(\kappa,\infty)$,
+$F_s'(r)=2r-2s\kappa^{2-2s}r^{2s-1}=2r\big[1-s(r/\kappa)^{2s-2}\big]>0$ because $2s-2<0$ and $r/\kappa>1$, so $F_s$ increases strictly from $0$ to $+\infty$. Hence there is a unique root $r_*\ge\kappa$ of $F_s(r_*)=\mu^2$. Finally
+\[
+\omega_s(p)^2-|p|^2=\kappa^{2-2s}|p|^{2s}+\mu^2-|p|^2=\mu^2-F_s(|p|),
+\]
+which is negative iff $|p|>r_*$ by strict monotonicity. For $s=1$, $\kappa^{2-2s}=\kappa^0=1$ and $\omega_1(p)^2-|p|^2=\mu^2$ identically.
+\end{proof}
+
+\begin{corollary}\label{cor:noboost}
+For $0<s<1$ the free field of Proposition~\ref{thm:fock} cannot be a Poincar\'e-covariant Wightman field with the stated sharp dispersion: the joint energy--momentum spectrum of the translation group is not contained in any closed forward light cone, so the Wightman axiom of positive energy in every Lorentz frame fails. Equivalently, the Boosts do not act unitarily on the Fock space in a way that preserves the vacuum and the field covariance.
+\end{corollary}
+
+\begin{proof}
+If a strongly continuous unitary representation of the restricted Poincar\'e group implemented translations with joint spectrum $\Gamma_s$, then by the Wightman spectrum condition its spectrum would lie in $\overline{V_+}$, contradicting Theorem~\ref{thm:spectrum}. More elementarily, the one-particle states $a^\dagger(p)\Omega$ have four-momenta $(\omega_s(p),p)$ outside $V_+$ when $|p|>r_*(\mu)$, so no Lorentz-invariant vacuum with positive energy in all frames can contain them.
+\end{proof}
+
+\begin{remark}[What still holds]
+Proposition~\ref{thm:fock} shows that canonical quantization is \emph{not} obstructed: one obtains a perfectly consistent free bosonic QFT with positive Hamiltonian, gap, unitary evolution, Euclidean (spatial rotations and translations) symmetry and positive Wightman function. The no-go is specifically against relativistic locality/covariance, not against the existence of a Hilbert-space theory. This is the precise sense in which the model is a nonrelativistic-type quantum field theory with superluminal high-momentum modes.
+\end{remark}
+
+\subsection{Microcausality obstruction and exact spacelike tail}
+
+Define the classical sine and cosine kernels
+\begin{equation}\label{eq:KLS}
+L_s(t,x):=\int_{\R^d}\frac{\dd^dp}{(2\pi)^d}\frac{\sin(t\omega_s(p))}{\omega_s(p)}e^{ip\cdot x},\qquad
+K_s(t,x):=\int_{\R^d}\frac{\dd^dp}{(2\pi)^d}\cos(t\omega_s(p))e^{ip\cdot x}.
+\end{equation}
+$L_s$ is the solution of \eqref{eq:KGs} with initial data $u(0)=0$, $\partial_tu(0)=\delta^{(d)}$ (for $\mu>0$; for $\mu=0$ the quotient is $t$ at $p=0$), and $K_s=\partial_tL_s$ is the solution with $u(0)=\delta^{(d)}$, $\partial_tu(0)=0$. The quantum commutator is exactly
+\begin{equation}\label{eq:comm}
+[\phi(t,x),\phi(0,0)]
+=\int_{\R^d}\frac{\dd^dp}{(2\pi)^d\,2\omega_s(p)}
+\left(e^{-i\omega_s(p)t+ip\cdot x}-e^{i\omega_s(p)t-ip\cdot x}\right)
+=-2i\,L_s(t,x).
+\end{equation}
+(The equality is distributional; at $t=0$ it vanishes.)
+
+We need a Paley--Wiener analyticity lemma.
+
+\begin{lemma}[Non-analyticity of the fractional multipliers]\label{lem:nonanalytic}
+Let $d\ge1$, $0<s<1$, $\mu\ge0$ and $t\ne0$. Let $\omega_s(p)=\sqrt{\kappa^{2-2s}|p|^{2s}+\mu^2}$. Then each of the radial functions
+\[
+p\longmapsto \frac{\sin(t\omega_s(p))}{\omega_s(p)}\quad(\text{with value }t\text{ at }p=0\text{ if }\mu=0),
+\qquad
+p\longmapsto \cos(t\omega_s(p))
+\]
+is not real-analytic in any neighbourhood of $p=0$.
+\end{lemma}
+
+\begin{proof}
+Set $w=|p|^2\ge0$. For $\mu\ge0$ define, for $V$ in a complex neighbourhood of $0$,
+\[
+F_1(V)=\frac{\sin\!\big(t\sqrt{\mu^2+V}\big)}{\sqrt{\mu^2+V}},\qquad
+F_2(V)=\cos\!\big(t\sqrt{\mu^2+V}\big).
+\]
+Both are entire functions of $V$: $z\mapsto\sin(t\sqrt z)/\sqrt z$ and $z\mapsto\cos(t\sqrt z)$ are entire in $z$, and $z=\mu^2+V$. Both are non-polynomial for $t\ne0$. All their zeros are real: $F_1(V)=0$ implies $t\sqrt{\mu^2+V}=\pi n$ ($n\in\Z\setminus\{0\}$), and $F_2(V)=0$ implies $t\sqrt{\mu^2+V}=\pi(n+\tfrac12)$ ($n\in\Z$), so $V=\pi^2n^2/t^2-\mu^2$ or $V=\pi^2(n+\tfrac12)^2/t^2-\mu^2$ respectively. Each has infinitely many positive real zeros for $|n|$ large.
+
+Suppose that $p\mapsto F_j(|p|^{2s})=F_j(w^s)$ were real-analytic near $p=0$. Being radial real-analytic, it would be a convergent power series in $w=|p|^2$ near $w=0$. Write $F_j(V)=\sum_{k=0}^\infty a_kV^k$ (convergent for all $V$). Then for $w\ge0$,
+\[
+F_j(w^s)=\sum_{k=0}^\infty a_k w^{sk}.
+\]
+If this function were analytic in $w$ near $0$, uniqueness of asymptotic power expansions at $0^+$ in the scale $\{w^{sk}\}$ would force $a_k=0$ whenever $sk\notin\N_0$.
+
+If $s$ were irrational, $sk\in\N_0$ only for $k=0$, so $F_j$ would be constant, a contradiction. Hence write $s=p/q$ in lowest terms with positive integers $p<q$, $q\ge2$. Then $sk=pk/q\in\N_0$ iff $q\mid k$, so $a_k=0$ for $q\nmid k$ and $F_j(V)=H(V^q)$ for an entire function $H$. If $V_0>0$ is a real zero of $F_j$, then for every $q$-th root of unity $\zeta$,
+$F_j(\zeta V_0)=H((\zeta V_0)^q)=H(V_0^q)=0$. For $\zeta\ne1$ this is a non-real zero, contradicting that all zeros of $F_j$ are real. Thus $q=1$, contradiction.
+\end{proof}
+
+\begin{lemma}[Paley--Wiener]\label{lem:PW}
+If a tempered distribution $v$ on $\R^d$ is compactly supported, then its Fourier transform $\widehat v$ extends to an entire function of exponential type; in particular it is real-analytic on $\R^d$. Consequently, if $\widehat v$ is not real-analytic at $p=0$, then $v$ is not compactly supported.
+\end{lemma}
+
+\begin{proof}
+This is the distributional Paley--Wiener--Schwartz theorem; see e.g.\ Rudin, Functional Analysis, Theorem~7.23. A compactly supported distribution has Fourier transform of exponential type; an entire function is real-analytic on $\R^d$.
+\end{proof}
+
+\begin{theorem}[Microcausality fails for every $0<s<1$]\label{thm:micro}
+Let $d\ge1$, $0<s<1$, $\kappa>0$, $\mu\ge0$. For every $t\ne0$, the distribution $x\mapsto L_s(t,x)$ is not compactly supported; in fact its support is unbounded. Consequently the vacuum commutator \eqref{eq:comm} does not vanish for all spacelike separated points: the Wightman locality/microcausality axiom fails. At $s=1$, $L_1(t,\cdot)$ is supported in the ball $|x|\le|t|$ (Huygens/finite propagation; \texttt{fractional\_pde\_findings}, Part~V, Theorem~2).
+\end{theorem}
+
+\begin{proof}
+The Fourier transform of $L_s(t,\cdot)$ is $\widehat L_s(t,p)=\sin(t\omega_s(p))/\omega_s(p)$, which is not real-analytic at $p=0$ by Lemma~\ref{lem:nonanalytic}. By Lemma~\ref{lem:PW}, $L_s(t,\cdot)$ is not compactly supported. Since $L_s(0,\cdot)=0$, for each $t\ne0$ its support is unbounded, hence cannot be contained in the causal ball $|x|\le |t|$. Therefore there exists a spacelike pair (in fact a test function supported in $\{|x|>|t|\}$) for which $[\phi(t,\cdot),\phi(0,0)]\ne0$ in the distributional sense.
+\end{proof}
+
+\begin{theorem}[Exact spacelike tail in the massless case]\label{thm:tail}
+Let $d\ge1$, $0<s<1$, $\mu=0$, $t\ne0$, and let $|x|\to\infty$ with $t$ fixed. Then
+\begin{equation}\label{eq:tailL}
+L_s(t,x)=\frac{A_{d,s}}{6}\,\kappa^{2-2s}t^3\,|x|^{-d-2s}\big(1+o(1)\big),
+\qquad
+A_{d,s}:=\frac{2^{2s}s\,\Gamma(\tfrac d2+s)}{\pi^{d/2}\Gamma(1-s)}>0 .
+\end{equation}
+Consequently the vacuum commutator has the exact spacelike tail
+\begin{equation}\label{eq:tailcomm}
+[\phi(t,x),\phi(0,0)]
+=-\frac{i}{3}A_{d,s}\,\kappa^{2-2s}t^3\,|x|^{-d-2s}\big(1+o(1)\big).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We first set $\kappa=1$. The multiplier is
+\[
+\widehat L_s(t,p)=\frac{\sin(t|p|^s)}{|p|^s}
+=t-\frac{t^3}{6}|p|^{2s}+O(|p|^{4s})\qquad (|p|\to0),
+\]
+and the remainder is smooth enough at $0$ to give a faster-decaying tail. We use the standard Fourier transform of homogeneous distributions (proved, e.g., by analytic continuation of the Gamma integral; see Appendix~\ref{app:FT}):
+\begin{equation}\label{eq:homFT}
+\FT\big[|p|^{2\gamma}\big](x)
+=\frac{2^{2\gamma}\Gamma(\frac d2+\gamma)}{\pi^{d/2}\Gamma(-\gamma)}\,|x|^{-d-2\gamma}
+\qquad(x\ne0)
+\end{equation}
+for $\gamma$ in a complex neighbourhood of $s$ (analytic continuation in $\gamma$). At $\gamma=s$, using $\Gamma(-s)=-\Gamma(1-s)/s$, the coefficient equals $-A_{d,s}$. The term $t$ transforms to $t\delta^{(d)}(x)$, which vanishes for $x\ne0$; the next term gives
+\[
+-\frac{t^3}{6}\FT\big[|p|^{2s}\big](x)
+=\frac{A_{d,s}}{6}t^3|x|^{-d-2s}.
+\]
+Higher terms $|p|^{2sj}$ give $|x|^{-d-2sj}$, which decay faster for $|x|\to\infty$; the remainder is handled by the same homogeneous-distribution expansion. This proves \eqref{eq:tailL} for $\kappa=1$. For general $\kappa$, the substitution $p=\kappa q$ gives
+$L_s^{(\kappa)}(t,x)=\kappa^{d-1}L_s^{(1)}(\kappa t,\kappa x)$ (as distributions), and substituting $(\kappa t)^3(\kappa|x|)^{-d-2s}$ yields exactly the factor $\kappa^{2-2s}$. Equation \eqref{eq:tailcomm} follows from $[\phi,\phi]=-2iL_s$. Since $A_{d,s}>0$, the tail is nonzero and pure imaginary.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:tail} is the quantum-field-theoretic counterpart of the classical tail theorem of \texttt{fractional\_pde\_findings}, Part~V, Theorem~4; the derivation above identifies the exact coefficient and the quantum commutator normalization. Numerically, direct oscillatory quadrature in $d=1$ confirms the ratio $L_s(t,x)/[\frac16A_{1,s}t^3x^{-1-2s}]\to1$ (Table~\ref{tab:tail} in Appendix~\ref{app:numerics}).
+\end{remark}
+
+\subsection{Poincar\'e rigidity of the dispersion}
+
+\begin{proposition}[Only $s=1$ is Poincar\'e covariant]\label{prop:rigidity}
+Let $H$ be a translation- and rotation-invariant free one-particle Hamiltonian on $L^2(\R^d)$ with rotation-invariant dispersion $\omega(p)=f(|p|)\ge0$, and suppose its one-particle states form an irreducible positive-energy representation of the orthochronous Poincar\'e group with a single mass shell (in the sense of Wigner's classification). Then either $f(|p|)=c|p|$ (massless) or $f(|p|)=\sqrt{c^2|p|^2+m^2}$ for some $c>0$, $m\ge0$. In particular, among the fractional Klein--Gordon/Dirac dispersions
+\[
+\omega_s(p)=\sqrt{\kappa^{2-2s}|p|^{2s}+\mu^2},\qquad 0<s\le1,
+\]
+only $s=1$ can be Poincar\'e covariant (at $s=1$ the factor $\kappa^{2-2s}$ equals $1$ and $\kappa$ drops out).
+\end{proposition}
+
+\begin{proof}
+By Wigner's classification of positive-energy irreducible representations of the Poincar\'e group, a massive irreducible representation is supported on a mass hyperboloid $(p^0)^2-|p|^2=m^2$, $p^0\ge0$, and a massless one on the cone $(p^0)^2=|p|^2$, $p^0\ge0$. Thus a rotation-invariant single-valued sharp dispersion must satisfy $f(r)^2-r^2=m^2$ (or $f(r)^2-r^2=0$) for all $r\ge0$. For $\omega_s$, evaluating as $r\to\infty$ gives $\omega_s(r)^2/r^2\to\kappa^{2-2s}r^{2s-2}$, which tends to $0$ for $s<1$ and to $1$ for $s=1$. In the massive or massless hyperboloid, $\omega_s(r)^2/r^2\to1$; hence $s=1$ (and $\kappa$ is immaterial at $s=1$).
+\end{proof}
+
+\begin{remark}
+The proposition is a rigidity statement at the level of the one-particle representation. It does not claim that no other modification of the dispersion can be embedded in an effective theory; it says that a sharp rotation-invariant Poincar\'e-covariant mass shell forces the relativistic form. The spectrum-condition failure of Theorem~\ref{thm:spectrum} already rules out $s<1$ without assuming full Poincar\'e covariance.
+\end{remark}
+
+\section{The fractional Dirac field}\label{sec:dirac}
+
+\subsection{A natural pseudodifferential fractional Dirac Hamiltonian}
+
+Let $d=3$ (the $d=1$ case is analogous with $2\times2$ matrices). Let $\alpha^1,\alpha^2,\alpha^3,\beta$ be the standard $4\times4$ Dirac matrices: they are Hermitian,
+\[
+\{\alpha^j,\alpha^k\}=2\delta^{jk}\mathbf 1,\qquad \{\alpha^j,\beta\}=0,\qquad \beta^2=\mathbf 1.
+\]
+Let $D=-i\sum_{j=1}^3\alpha^j\partial_j$; then $D^2=-\Delta\mathbf 1$ and in momentum space $D=\alpha\cdot p$. For $0<s\le1$ define the fractional Dirac operator
+\begin{equation}\label{eq:Ds}
+D_s:=D\,(D^2)^{(s-1)/2}=\sgn(D)|D|^s,
+\end{equation}
+i.e.\ the self-adjoint Fourier multiplier $\alpha\cdot p\,|p|^{s-1}$ for $p\ne0$ and $D_s=0$ at $p=0$. Then
+\[
+D_s^2=(-\Delta)^s\mathbf 1,\qquad D_s\beta=-\beta D_s ,
+\]
+because $\beta\alpha^j=-\alpha^j\beta$. Define the fractional Dirac Hamiltonian
+\begin{equation}\label{eq:Hs}
+H_s:=D_s+\mu\beta,\qquad \mu\ge0 .
+\end{equation}
+Then
+\begin{equation}\label{eq:Hs2}
+H_s^2=D_s^2+\mu^2=(-\Delta)^s\mathbf 1+\mu^2\mathbf 1,
+\end{equation}
+so in momentum space $h_s(p)^2=(|p|^{2s}+\mu^2)\mathbf 1$ and the eigenvalues are $\pm\omega_s(p)$ with $\omega_s(p)=\sqrt{|p|^{2s}+\mu^2}$, each of multiplicity $2$ (with $\kappa=1$; restore $\kappa^{2-2s}$ by replacing $|p|^{2s}$ with $\kappa^{2-2s}|p|^{2s}$). At $s=1$ this is the standard free Dirac Hamiltonian. $h_s(p)$ is traceless because both $\alpha\cdot p$ and $\beta$ are traceless, so the spectrum is symmetric $\pm\omega_s(p)$.
+
+\begin{remark}[Relation to other fractional Dirac equations]
+Equation \eqref{eq:Ds} is one natural pseudodifferential definition, obtained from the functional calculus of the first-order Dirac operator. Other notions in the literature (Riemann--Liouville or Caputo fractional derivatives acting on spinor components; fractional powers of $\partial/\partial x$ in $1+1$ or $1+2$ dimensions) are different operators; see Plyushchay--de Traubenberg~\cite{Plyushchay2000}, Raspini~\cite{Raspini2001}, Zavada~\cite{Zavada2002} and references therein. Our no-go statements concern the explicit model \eqref{eq:Ds}--\eqref{eq:Hs}; they are not claimed to cover every equation called ``fractional Dirac''.
+\end{remark}
+
+\subsection{CAR Fock quantization}
+
+For completeness we recall the standard free-fermion quantization of a self-adjoint one-particle Hamiltonian with a spectral gap. Let $P_\pm(p)=\frac12\big(\mathbf 1\pm h_s(p)/\omega_s(p)\big)$ for $\mu>0$ (for $\mu=0$ use $p\ne0$ and a limiting prescription at $p=0$). Let $u_{p,r}$ ($r=1,2$) be orthonormal eigenvectors of $h_s(p)$ with eigenvalue $+\omega_s(p)$ and $v_{p,r}$ be eigenvectors of $h_s(-p)$ with eigenvalue $-\omega_s(p)$, normalized so that
+$\sum_r u_{p,r}u_{p,r}^\dagger=2\omega_s(p)P_+(p)$ and
+$\sum_r v_{p,r}v_{p,r}^\dagger=2\omega_s(p)P_-(-p)$ (with the standard Dirac completion relation). Introduce CAR operators
+\[
+\{b_r(p),b_{r'}^\dagger(q)\}=\{d_r(p),d_{r'}^\dagger(q)\}=(2\pi)^3\delta_{rr'}\delta^{(3)}(p-q),
+\]
+all other anticommutators zero, and set
+\[
+\psi(t,x)=\int_{\R^3}\frac{\dd^3p}{(2\pi)^3\sqrt{2\omega_s(p)}}
+\sum_{r=1}^2\left(u_{p,r}b_r(p)e^{-i\omega_s(p)t+ip\cdot x}
++v_{p,r}d_r^\dagger(p)e^{i\omega_s(p)t-ip\cdot x}\right).
+\]
+Then $\{\psi_a(t,x),\psi_b^\dagger(t,y)\}=\delta_{ab}\delta^{(3)}(x-y)$, the normal-ordered Hamiltonian
+$H=\int\frac{\dd^3p}{(2\pi)^3}\omega_s(p)\sum_r(b_r^\dagger b_r+d_r^\dagger d_r)$
+is positive with spectrum $\{0\}\cup[\mu,\infty)$ for $\mu>0$, and $U(t)=e^{-itH}$ is unitary. The spinor two-point function is
+\begin{equation}\label{eq:diracW}
+W^{(s)}_{ab}(t,x)=\langle\Omega|\psi_a(t,x)\psi_b^\dagger(0,0)|\Omega\rangle
+=\int_{\R^3}\frac{\dd^3p}{(2\pi)^3}\,P_+(p)_{ab}\,e^{-i\omega_s(p)t+ip\cdot x},
+\end{equation}
+and its spinor trace is $\operatorname{tr}W^{(s)}(t,x)
+=2\int_{\R^3}\frac{\dd^3p}{(2\pi)^3}e^{-i\omega_s(p)t+ip\cdot x}$.
+
+\begin{lemma}[Trace of the anticommutator]\label{lem:trace}
+With the normalization above, the spinor trace of the equal-time anticommutator is
+\begin{equation}\label{eq:traceAC}
+\operatorname{tr}\big\{\psi(t,x),\psi^\dagger(0,0)\big\}
+=4\,K_s(t,x)
+=4\int_{\R^3}\frac{\dd^3p}{(2\pi)^3}\cos\!\big(t\omega_s(p)\big)e^{ip\cdot x}
+\end{equation}
+(with $\omega_s(p)=\sqrt{\kappa^{2-2s}|p|^{2s}+\mu^2}$). In particular, at $t=0$ this equals $4\delta^{(3)}(x)$.
+\end{lemma}
+
+\begin{proof}
+Using \eqref{eq:diracW}, its adjoint/reflected partner and $\operatorname{tr}P_+=\operatorname{tr}P_-=2$, the spinor-dependent terms proportional to $h_s(p)$ are traceless; the identity part gives $2\int\frac{\dd^3p}{(2\pi)^3}(e^{-i\omega t}+e^{i\omega t})e^{ipx}=4K_s$. At $t=0$ this is $4\int e^{ipx}\frac{\dd^3p}{(2\pi)^3}=4\delta^{(3)}(x)$, consistent with the canonical CAR.
+\end{proof}
+
+\subsection{The same obstructions}
+
+\begin{theorem}[Spectrum condition]\label{thm:dirac-spec}
+For every $0<s<1$, every $\kappa>0$ and every $\mu\ge0$, the one-particle energy--momentum spectrum of the fractional Dirac model \eqref{eq:Ds}--\eqref{eq:Hs} is $\Gamma_s=\{(\omega_s(p),p):p\in\R^3\}$ with $\omega_s(p)=\sqrt{\kappa^{2-2s}|p|^{2s}+\mu^2}$. It is not contained in $V_+$; precisely, $\omega_s(p)<|p|$ iff $|p|>r_*(\mu)$ with $r_*(\mu)$ as in Theorem~\ref{thm:spectrum}. At $s=1$ it is the standard Dirac mass hyperboloid and lies in $V_+$.
+\end{theorem}
+
+\begin{proof}
+Immediate from \eqref{eq:Hs2}: the eigenvalues of $h_s(p)$ are $\pm\omega_s(p)$; the positive-energy branch is $\omega_s(p)$, and Theorem~\ref{thm:spectrum} applies verbatim (with $d=3$).
+\end{proof}
+
+\begin{theorem}[Microcausality]\label{thm:dirac-micro}
+For every $0<s<1$, $\mu\ge0$ and every $t\ne0$, the distribution $K_s(t,\cdot)$ is not compactly supported. Hence the anticommutator \eqref{eq:traceAC}, and therefore the full spinor anticommutator, does not vanish on all spacelike separations; the fermionic microcausality/local-commutativity axiom fails. At $s=1$ the standard Dirac anticommutator is supported in the light cone.
+\end{theorem}
+
+\begin{proof}
+The Fourier transform of $K_s(t,\cdot)$ is $\cos(t\omega_s(p))$, which is not real-analytic at $p=0$ for $0<s<1$, $t\ne0$ by Lemma~\ref{lem:nonanalytic}. Lemma~\ref{lem:PW} then gives the conclusion. The trace is nonzero, so the matrix-valued anticommutator cannot vanish distributionally on spacelike separations.
+\end{proof}
+
+\begin{corollary}[Exact trace tail]\label{cor:diractail}
+Let $d=3$, $\mu=0$, $t\ne0$, and $|x|\to\infty$ with $t$ fixed. Then
+\begin{equation}\label{eq:diractail}
+\operatorname{tr}\big\{\psi(t,x),\psi^\dagger(0,0)\big\}
+=2A_{3,s}\,\kappa^{2-2s}t^2\,|x|^{-3-2s}\big(1+o(1)\big),
+\qquad A_{3,s}=\frac{2^{2s}s\,\Gamma(\frac32+s)}{\pi^{3/2}\Gamma(1-s)}>0.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Since $K_s=\partial_tL_s$, differentiate \eqref{eq:tailL} with respect to $t$ and use Lemma~\ref{lem:trace}: $4\cdot \frac{A_{3,s}}6\cdot 3\kappa^{2-2s}t^2|x|^{-3-2s}=2A_{3,s}\kappa^{2-2s}t^2|x|^{-3-2s}$.
+\end{proof}
+
+\begin{proposition}[Poincar\'e rigidity]
+Among the fractional Dirac Hamiltonians $H_s$ of \eqref{eq:Hs}, only $s=1$ can be Poincar\'e covariant with a sharp mass shell. Indeed the positive-energy dispersion is $\omega_s(p)=\sqrt{\kappa^{2-2s}|p|^{2s}+\mu^2}$ and Proposition~\ref{prop:rigidity} applies.
+\end{proposition}
+
+\begin{remark}[What the Dirac model adds]
+The spinor structure does not repair the obstructions: the square $H_s^2$ is scalar and the dispersion is exactly that of the scalar model. The Dirac model is nonetheless useful because it shows that the obstruction is not a bosonic artifact, and it provides the explicit trace tail \eqref{eq:diractail}. We do not construct a fractional stress tensor or anomaly; those are left open.
+\end{remark}
+
+\section{The Lorentz-covariant fractional scalar: generalized free field}\label{sec:gff}
+
+The models of Sections~\ref{sec:kg}--\ref{sec:dirac} single out a preferred frame. One may ask instead for a Lorentz-covariant nonlocal scalar. We now analyze the free Gaussian field with Euclidean covariance $(-\Delta)^{-\alpha}$ and show that its Lorentzian version is a generalized free field with an exact K\"all\'en--Lehmann weight. This section also gives the rigorous comparison needed to evaluate claims that ``a fractional scalar replaces a local scalar''.
+
+\subsection{Euclidean covariance and Wightman function}
+
+Let $n\ge2$ be the spacetime dimension (one time and $n-1$ space directions). For $0<\alpha<n/2$, put
+\[
+\Delta:=\frac n2-\alpha\in(0,\tfrac n2),\qquad
+c_{n,\alpha}:=\frac{2^{-2\alpha}\Gamma(\Delta)}{\pi^{n/2}\Gamma(\alpha)}>0.
+\]
+Define the Euclidean covariance
+\begin{equation}\label{eq:CE}
+C_\alpha(x):=c_{n,\alpha}|x|^{-2\Delta},\qquad x\in\R^n\setminus\{0\}.
+\end{equation}
+Its Fourier transform is
+\begin{equation}\label{eq:FTC}
+\widehat C_\alpha(p)=|p|^{-2\alpha}
+\end{equation}
+with the normalization of $c_{n,\alpha}$ (Appendix~\ref{app:FT}). Since $\widehat C_\alpha(p)>0$, $C_\alpha$ is a positive-definite distribution for $0<\alpha<n/2$. Define the Lorentzian boundary-value function
+\begin{equation}\label{eq:Walpha}
+W_\alpha(t,x):=c_{n,\alpha}\big(|x|^2-(t-i0)^2\big)^{-\Delta},
+\qquad (t,x)\in\R^{1,n-1},
+\end{equation}
+where the branch is the boundary value from $\operatorname{Im}t<0$ (equivalently $\operatorname{Im}(-(t-i0)^2)>0$ for $t>0$). At $n=4$, $\alpha=1$, $\Delta=1$, $c_{4,1}=1/(4\pi^2)$, and $W_1(t,x)=1/(4\pi^2)(|x|^2-(t-i0)^2)^{-1}$ is the free massless scalar Wightman function, confirming the sign and normalization.
+
+\begin{theorem}[Exact K\"all\'en--Lehmann representation]\label{thm:KL}
+Let $n\ge2$ and $0<\alpha<1$. Let $W_m$ denote the free scalar Wightman function of mass $m\ge0$ in $n$ spacetime dimensions, normalized by
+\[
+W_m(t,x)=\int_{\R^{n-1}}\frac{\dd^{n-1}p}{(2\pi)^{n-1}\,2\omega_m(p)}
+e^{-i\omega_m(p)t+ip\cdot x},\qquad \omega_m(p)=\sqrt{|p|^2+m^2}.
+\]
+Then
+\begin{equation}\label{eq:KL}
+W_\alpha(t,x)=\int_0^\infty \dd m^2\;\rho_\alpha(m^2)\,W_m(t,x),
+\qquad
+\rho_\alpha(m^2)=\frac{\sin(\pi\alpha)}{\pi}\,(m^2)^{-\alpha}.
+\end{equation}
+The weight $\rho_\alpha$ is strictly positive on $(0,\infty)$ for $0<\alpha<1$, and
+\begin{equation}\label{eq:KLmom}
+\widetilde W_\alpha(p)=2\sin(\pi\alpha)\,\theta(p^0)\,\theta(p^2)\,(p^2)^{-\alpha}
+\end{equation}
+in momentum space (with the Fourier convention of Appendix~\ref{app:FT}). As $\alpha\to1^-$ (for $n\ge3$; for $n=2$ after infrared regularization), $\rho_\alpha\to\delta(m^2)$ and $W_\alpha\to W_{m=0}$, the free massless Wightman function.
+\end{theorem}
+
+\begin{proof}
+The representation \eqref{eq:KL} is equivalent in momentum space to
+\[
+\widetilde W_\alpha(p)=2\pi\,\theta(p^0)\!\int_0^\infty\dd m^2\,\rho_\alpha(m^2)\,\delta(p^2-m^2)
+=2\pi\,\theta(p^0)\theta(p^2)\,\rho_\alpha(p^2).
+\]
+With $\rho_\alpha(p^2)=\frac{\sin\pi\alpha}{\pi}(p^2)^{-\alpha}$ this is \eqref{eq:KLmom}. Thus it suffices to check the position-space Fourier transform
+\[
+c_{n,\alpha}\big(|x|^2-(t-i0)^2\big)^{-\Delta}
+=\int_{\R^n}\frac{\dd^np}{(2\pi)^n}\,e^{-ip\cdot x}\,
+2\sin(\pi\alpha)\,\theta(p^0)\theta(p^2)(p^2)^{-\alpha}.
+\]
+This is the standard Fourier transform of the positive-frequency Riesz boundary value (Gel'fand--Shilov~\cite{GelfandShilov}; see Appendix~\ref{app:FT}). Explicitly, for $0<\alpha<1$ and $\Delta=n/2-\alpha$,
+\[
+\operatorname{FT}\!\left[(|x|^2-(t-i0)^2)^{-\Delta}\right](p)
+=2^{1+2\alpha}\sin(\pi\alpha)\,\frac{\pi^{n/2}\Gamma(\alpha)}{\Gamma(\Delta)}
+\,\theta(p^0)\theta(p^2)(p^2)^{-\alpha},
+\]
+and multiplication by $c_{n,\alpha}=2^{-2\alpha}\Gamma(\Delta)/(\pi^{n/2}\Gamma(\alpha))$ gives \eqref{eq:KLmom}. The normalization can be checked exactly in $n=2$ and $n=3$ (Lemmas~\ref{lem:n2} and \ref{lem:n3} below); as $\alpha\to1^-$ (and for $n\ge3$; for $n=2$ after infrared regularization), $2\sin(\pi\alpha)(p^2)^{-\alpha}\to2\pi\delta(p^2)$ because for $u>0$, $\sin(\pi(1-\varepsilon))u^{-1+\varepsilon}\to\pi\delta(u)$, and both sides tend to the free massless Wightman function. The formula holds initially for $0<\alpha<1$ where the momentum integral is locally integrable near $p^2=0$, and extends by analytic continuation.
+\end{proof}
+
+\begin{lemma}[Exact $n=2$ check]\label{lem:n2}
+In $n=2$, for $t>0$, $W_m(t,0)=\frac1{2\pi}K_0(i m(t-i0))$. Hence, for $0<\alpha<1$,
+\[
+\int_0^\infty\dd m^2\,\frac{\sin\pi\alpha}{\pi}(m^2)^{-\alpha}W_m(t,0)
+=\frac{\sin\pi\alpha}{\pi^2}\,2^{-2\alpha}\Gamma(1-\alpha)^2\,(it)^{2\alpha-2}
+=c_{2,\alpha}e^{-i\pi(1-\alpha)}t^{-(2-2\alpha)},
+\]
+which equals $W_\alpha(t,0)=c_{2,\alpha}(-(t-i0)^2)^{-(1-\alpha)}$.
+\end{lemma}
+
+\begin{proof}
+Using $p=m\sinh\theta$, $\omega=m\cosh\theta$, $\dd p/\omega=\dd\theta$,
+\[
+W_m(t,0)=\frac1{2\pi}\int_0^\infty e^{-imt\cosh\theta}\dd\theta
+=\frac1{2\pi}K_0(i m(t-i0)).
+\]
+Then with $u=m^2$, $\dd m^2=2m\dd m$,
+\[
+\int_0^\infty\dd m^2\,(m^2)^{-\alpha}W_m(t,0)
+=\frac1{\pi}\int_0^\infty m^{1-2\alpha}K_0(i m(t-i0))\dd m
+=\frac1{\pi}\,2^{-2\alpha}(it)^{2\alpha-2}\Gamma(1-\alpha)^2,
+\]
+where the standard integral $\int_0^\infty x^{\mu-1}K_0(ax)\dd x=2^{\mu-2}a^{-\mu}\Gamma(\mu/2)^2$ for $\Re\mu>0$, $\Re a>0$ was used with $\mu=2-2\alpha>0$ and $a=i(t-i0)$. Multiplying by $\sin\pi\alpha/\pi$ gives the first formula; the second follows from the reflection identity $\sin\pi\alpha\,\Gamma(1-\alpha)/\pi=1/\Gamma(\alpha)$ and $c_{2,\alpha}=2^{-2\alpha}\Gamma(1-\alpha)/(\pi\Gamma(\alpha))$. The phases match because $(it)^{2\alpha-2}=t^{2\alpha-2}e^{i\pi(\alpha-1)}=t^{-(2-2\alpha)}e^{-i\pi(1-\alpha)}$, and $e^{-i\pi(1-\alpha)}$ is the phase of $(-(t-i0)^2)^{-(1-\alpha)}$ for $t>0$.
+\end{proof}
+
+\begin{lemma}[Exact $n=3$ check]\label{lem:n3}
+In $n=3$, for $t>0$, $W_m(t,0)=e^{-imt}/(4\pi i t)$. Hence, for $0<\alpha<1$,
+\[
+\int_0^\infty\dd m^2\,\frac{\sin\pi\alpha}{\pi}(m^2)^{-\alpha}W_m(t,0)
+=\frac{\sin\pi\alpha\,\Gamma(2-2\alpha)}{2\pi^2}(it)^{2\alpha-3}
+=c_{3,\alpha}e^{-i\pi(3/2-\alpha)}t^{-(3-2\alpha)},
+\]
+which equals $W_\alpha(t,0)=c_{3,\alpha}(-(t-i0)^2)^{-(3/2-\alpha)}$. The identity is verified numerically in Appendix~\ref{app:numerics}.
+\end{lemma}
+
+\begin{proof}
+For $n=3$, $\int_{\R^2}\frac{\dd^2p}{(2\pi)^2 2\sqrt{|p|^2+m^2}}e^{-i\omega t}
+=\frac1{4\pi}\int_m^\infty e^{-i\omega t}\dd\omega=\frac{e^{-imt}}{4\pi i t}$.
+Then with $u=m^2$, $\dd m^2=2m\dd m$,
+\[
+\int_0^\infty\dd m^2\,(m^2)^{-\alpha}\frac{e^{-imt}}{4\pi it}
+=\frac{1}{4\pi it}\cdot 2\int_0^\infty m^{1-2\alpha}e^{-imt}\dd m
+=\frac{\Gamma(2-2\alpha)}{2\pi it}(it)^{-(2-2\alpha)},
+\]
+where $\int_0^\infty m^{\nu-1}e^{-imt}\dd m=\Gamma(\nu)(it)^{-\nu}$ was used with $\nu=2-2\alpha\in(0,2)$. Multiplying by $\sin\pi\alpha/\pi$ gives the first formula; the second is the elementary identity
+$\sin\pi\alpha\,\Gamma(2-2\alpha)/(2\pi^2)
+=2^{-2\alpha}\Gamma(3/2-\alpha)/(\pi^{3/2}\Gamma(\alpha))=c_{3,\alpha}$.
+Finally $-(t-i0)^2$ has argument $+\pi$ for $t>0$, so $(-(t-i0)^2)^{-(3/2-\alpha)}=e^{-i\pi(3/2-\alpha)}t^{-(3-2\alpha)}$.
+\end{proof}
+
+\begin{theorem}[Microcausal generalized free field for $0<\alpha<1$]\label{thm:gff}
+Let $n\ge2$ and $0<\alpha<1$. The Gaussian generalized free field $\varphi_\alpha$ with two-point function $W_\alpha$ exists on a Fock space and satisfies the Wightman axioms of positivity, Hermiticity, Poincar\'e covariance, spectrum condition, and locality/microcausality. It has the following properties:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1pt]
+\item Its K\"all\'en--Lehmann spectral measure is the positive measure $\rho_\alpha(m^2)\dd m^2$ of \eqref{eq:KL}; hence it is a continuum superposition of free massive scalars.
+\item The commutator $\langle\Omega|[\varphi_\alpha(x),\varphi_\alpha(y)]|\Omega\rangle
+=\int_0^\infty\dd m^2\,\rho_\alpha(m^2)\,[W_m(x-y)-W_m(y-x)]$
+vanishes for spacelike $x-y$, because each free massive commutator does. Thus it is local in the Wightman sense, despite the nonlocal fractional operator.
+\item It has no sharp mass shell (the spectral measure is absolutely continuous on $(0,\infty)$) and its scaling dimension is $\Delta=n/2-\alpha\in((n-2)/2,n/2)$. It is therefore not a single fractional particle and not a sharp-mass local Lagrangian field.
+\item At $\alpha=1$ (for $n\ge3$; for $n=2$ after infrared regularization) it reduces to the ordinary free massless scalar; for $0<\alpha<1$ it is a nonlocal generalized free field (mean-field-type) with a continuum mass spectrum.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Positivity and Hermiticity follow from \eqref{eq:KL} because $\rho_\alpha>0$ and each $W_m$ is positive definite and Hermitian. Poincar\'e covariance and the spectrum condition are manifest from \eqref{eq:KLmom}: the spectral measure is supported in $\theta(p^0)\theta(p^2)\subset V_+$. Locality is the computation in (ii): $[W_m(x)-W_m(y)]$ as a distribution in $x-y$ is supported in the light cone for every $m$ (standard free scalar microcausality), and integration against $\rho_\alpha(m^2)\dd m^2$ preserves spacelike vanishing. Cyclicity and the existence of the Fock space are standard for a Gaussian generalized free field with a positive K\"all\'en--Lehmann measure; one takes the symmetric Fock space over the direct integral one-particle space with measure $\rho_\alpha(m^2)\dd m^2\,\dd^{n-1}p/((2\pi)^{n-1}2\omega_m(p))$. The statements about the mass spectrum and scaling dimension are immediate from \eqref{eq:KL} and \eqref{eq:Walpha}. The $\alpha=1$ limit follows from $\rho_\alpha\to\delta(m^2)$ and $W_\alpha\to W_{m=0}$.
+\end{proof}
+
+\begin{remark}[Logarithmic/limit cases]
+At $\alpha=1$ the free massless scalar in $n=2$ has infrared issues; for $n\ge3$ it is standard. For $\alpha\downarrow0$, $\Delta\uparrow n/2$ and $\rho_\alpha\to0$ pointwise but the field tends to a white-noise-like log-correlated field after rescaling; we do not need this limit. For $\alpha\ge n/2$ the Euclidean covariance \eqref{eq:CE} is no longer a tempered distribution at $p=0$ without subtraction, so our statements are restricted to $0<\alpha<\min(2,n/2)$.
+\end{remark}
+
+\subsection{Ghost no-go for $1<\alpha<2$}
+
+\begin{theorem}[Negative K\"all\'en--Lehmann weight]\label{thm:ghost}
+Let $1<\alpha<2$ and $\alpha<n/2$. The analytic continuation of the Euclidean covariance \eqref{eq:CE} to the Lorentzian Wightman function \eqref{eq:Walpha} has the formal K\"all\'en--Lehmann density $\rho_\alpha(m^2)=\frac{\sin\pi\alpha}{\pi}(m^2)^{-\alpha}$, which is strictly negative on $(0,\infty)$. Equivalently, the Feynman propagator associated with the same Euclidean covariance has a negative discontinuity on the timelike cut. Hence:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1pt]
+\item there is no positive K\"all\'en--Lehmann representation of $W_\alpha$;
+\item the Gaussian theory with covariance $C_\alpha$ is not a unitary Wightman theory and its Euclidean measure is not reflection positive;
+\item the pure fractional operator $(-\Box)^\alpha$ with $1<\alpha<2$ is a ghost theory; restoring unitarity requires additional degrees of freedom or a split kinetic term.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $0<\alpha<1$ the identity
+\[
+-\big(-p^2-i0\big)^{-\alpha}
+=\int_0^\infty \dd m^2\,\frac{\sin\pi\alpha}{\pi}\frac{(m^2)^{-\alpha}}{p^2-m^2+i0}
+\]
+holds (rotate the contour or use $\int_0^\infty u^{-\alpha}/(p^2-u+i0)\dd u=-\pi(-p^2-i0)^{-\alpha}/\sin\pi\alpha$). The left side is the Feynman propagator of the Gaussian field with Euclidean covariance $C_\alpha$ normalized so that at $\alpha=1$ it equals $1/(p^2+i0)$; the imaginary part of the right side for $p^2=s>0$ is $-\pi\rho_\alpha(s)$ times the delta function. Hence $\rho_\alpha$ is the K\"all\'en--Lehmann density. For $1<\alpha<2$ the same analytic formula gives $\sin\pi\alpha<0$, so the discontinuity has the opposite sign. More explicitly, for $G_F^{(\alpha)}(p)=-(-p^2-i0)^{-\alpha}$ and $s=p^2>0$,
+\[
+\operatorname{disc}_{p^2=s}G_F^{(\alpha)}
+=G_F(s+i0)-G_F(s-i0)
+=-2i\sin(\pi\alpha)\,s^{-\alpha}.
+\]
+A K\"all\'en--Lehmann representation $G_F(p)=\int_0^\infty\dd m^2\,\varrho(m^2)/(p^2-m^2+i0)$ with $\varrho\ge0$ has discontinuity $-2\pi i\,\varrho(s)\le0$ (for the appropriate $i$ normalization); thus $\varrho(s)=\sin(\pi\alpha)s^{-\alpha}/\pi$ is negative for $1<\alpha<2$. Therefore no positive-$\varrho$ representation exists. The Euclidean covariance is positive definite for $\alpha<n/2$ (since $\widehat C_\alpha=|p|^{-2\alpha}>0$), but reflection positivity fails because Osterwalder--Schrader reconstruction would otherwise produce a positive Wightman function. The last statement is the standard ghost interpretation of a negative spectral weight; it agrees with the literature on fractional d'Alembertian theories~\cite{CalcagniRachwal2023}.
+\end{proof}
+
+\begin{remark}[Comparison with Sections~\ref{sec:kg}--\ref{sec:dirac}]
+The two ways of introducing a fractional scalar are inequivalent.
+In Sections~\ref{sec:kg}--\ref{sec:dirac} the spatial operator $(-\Delta)^s$ is fractional while time is ordinary: one obtains a sharp dispersion, a positive-energy unitary Fock theory, but no Lorentz invariance and no microcausality.
+In this section the Lorentz-covariant fractional operator acts in spacetime: one obtains a Poincar\'e-covariant, microcausal unitary theory for $0<\alpha<1$, but it is a generalized free field with a continuum mass spectrum and no sharp mass shell; for $1<\alpha<2$ it is not unitary at all.
+Thus neither construction yields a sharp-mass Lorentz-invariant fractional particle; the only sharp-mass Poincar\'e-covariant case is the local one.
+\end{remark}
+
+\section{Time-fractional Caputo fields: a no-go theorem}\label{sec:caputo}
+
+The models above keep the ordinary time derivative $\partial_t^2$. A different proposal replaces the time derivative itself by a fractional operator. We show that the Caputo choice, anchored at an initial time, is incompatible with autonomous unitary quantum evolution and with a positive conserved energy.
+
+\subsection{Caputo derivative and mode solutions}
+
+For $0<\beta<1$ and $f\in AC([0,T])$, the Caputo derivative is
+\[
+{}^C D_{0+}^\beta f(t)=\frac{1}{\Gamma(1-\beta)}\int_0^t(t-s)^{-\beta}f'(s)\dd s,
+\qquad \mathcal L\{{}^C D_{0+}^\beta f\}(s)=s^\beta\widehat f(s)-s^{\beta-1}f(0).
+\]
+For $1<\beta<2$ and $f\in AC^2([0,T])$,
+\[
+{}^C D_{0+}^\beta f(t)=\frac{1}{\Gamma(2-\beta)}\int_0^t(t-s)^{1-\beta}f''(s)\dd s,
+\qquad \mathcal L\{{}^C D_{0+}^\beta f\}(s)=s^\beta\widehat f(s)-s^{\beta-1}f(0)-s^{\beta-2}f'(0).
+\]
+Let $A=\kappa^{2-2s}(-\Delta)^s+\mu^2>0$ and consider the mode equation (for a single Fourier mode with eigenvalue $\lambda>0$)
+\begin{equation}\label{eq:caputo}
+{}^C D_{0+}^\beta u(t)+\lambda u(t)=0 .
+\end{equation}
+The unique solution with the stated initial data is given by the Mittag--Leffler functions $E_{\beta,\gamma}(z)=\sum_{k=0}^\infty z^k/\Gamma(\beta k+\gamma)$:
+\begin{equation}\label{eq:MLsol}
+u(t)=
+\begin{cases}
+E_{\beta,1}(-\lambda t^\beta)u(0), & 0<\beta<1,\\[2mm]
+E_{\beta,1}(-\lambda t^\beta)u(0)+tE_{\beta,2}(-\lambda t^\beta)\dot u(0), & 1<\beta<2.
+\end{cases}
+\end{equation}
+This follows by Laplace transform; at $\beta=2$ it reduces to $\cos(\sqrt\lambda t)u(0)+\sin(\sqrt\lambda t)\dot u(0)/\sqrt\lambda$, and at $\beta=1$ to $e^{-\lambda t}u(0)$.
+
+\subsection{The no-go theorem}
+
+\begin{theorem}[Caputo time-fractional no-go]\label{thm:caputo}
+Let $\lambda>0$ and $\beta\in(0,2)\setminus\{1\}$. Then:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1pt]
+\item For $0<\beta<1$ the evolution operator $U_\beta(t)=E_{\beta,1}(-At^\beta)$ does not satisfy the semigroup law:
+\[
+E_{\beta,1}(-\lambda(t+s)^\beta)\ne E_{\beta,1}(-\lambda t^\beta)E_{\beta,1}(-\lambda s^\beta)
+\]
+for all sufficiently small $t,s>0$. For $1<\beta<2$ the full phase-space solution operator $T_\beta(t)$ determined by \eqref{eq:MLsol} and its derivative is not a semigroup either: its two blocks do not commute, and for small $t\ne s$,
+\[
+\big(T_\beta(t)T_\beta(s)\big)_{11}-\big(T_\beta(s)T_\beta(t)\big)_{11}
+=-\frac{\lambda}{\Gamma(\beta)}\big(t\,s^{\beta-1}-s\,t^{\beta-1}\big)\big(1+o(1)\big)\ne0.
+\]
+Hence the Caputo equation is not time-translation covariant; it cannot be the evolution of an autonomous Hamiltonian system in the usual sense.
+\item For $0<\beta<1$, $0<E_{\beta,1}(-x)<1$ for all $x>0$. Hence for every nonzero mode $|u(t)|<|u(0)|$ for all $t>0$: the evolution is not isometric. No positive-definite inner product makes $U_\beta(t)$ unitary for all $t$: eigenvalues of a unitary operator have modulus $1$ (independently of the inner product), while the real number $E_{\beta,1}(-\lambda t^\beta)\in(0,1)$ is an eigenvalue of $U_\beta(t)$.
+\item For $1<\beta<2$, the solution with initial data $u(0)=u_0\ne0$, $\dot u(0)=0$ has energy
+\[
+\mathcal E(t)=\frac12\lambda|u(t)|^2+\frac12|\dot u(t)|^2
+\]
+which is not constant:
+\begin{equation}\label{eq:energy}
+\frac{\mathcal E(t)}{\mathcal E(0)}
+=1-\frac{2\lambda t^\beta}{\Gamma(\beta+1)}
++\frac{\lambda t^{2\beta-2}}{\Gamma(\beta)^2}
++o\big(t^{2\beta-2}\big)
+>1\qquad(t\downarrow0),
+\end{equation}
+because $2\beta-2<\beta$ for $1<\beta<2$; moreover $\mathcal E(t)\to0$ as $t\to\infty$. Thus there is no positive conserved energy, and the mode relaxes to zero.
+\item For $1<\beta<2$, $E_{\beta,1}(-x)$ changes sign for large $x$ (indeed $E_{\beta,1}(-x)\sim x^{-1}/\Gamma(1-\beta)<0$), so the ``amplitude'' is not a probability amplitude.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) For $0<\beta<1$, expand \eqref{eq:MLsol} at small $t$: $E_{\beta,1}(-\lambda t^\beta)=1-\lambda t^\beta/\Gamma(\beta+1)+O(t^{2\beta})$. Hence
+\[
+E_{\beta,1}(-\lambda(t+s)^\beta)-E_{\beta,1}(-\lambda t^\beta)E_{\beta,1}(-\lambda s^\beta)
+=\frac{\lambda}{\Gamma(\beta+1)}\big(t^\beta+s^\beta-(t+s)^\beta\big)+O((t+s)^{2\beta}),
+\]
+which is nonzero because $t^\beta+s^\beta<(t+s)^\beta$ for $0<\beta<1$ and $t,s>0$.
+For $1<\beta<2$, write $E_1(t)=E_{\beta,1}(-\lambda t^\beta)$ and $E_2(t)=E_{\beta,2}(-\lambda t^\beta)$. Then $T_{11}(t)=T_{22}(t)=E_1(t)$, $T_{12}(t)=tE_2(t)$, $T_{21}(t)=-\lambda t^{\beta-1}E_{\beta,\beta}(-\lambda t^\beta)$. Since $E_1(t)=1-\lambda t^\beta/\Gamma(\beta+1)+O(t^{2\beta})$, $tE_2(t)=t+O(t^{\beta+1})$, and $T_{21}(t)=-\lambda t^{\beta-1}/\Gamma(\beta)+O(t^{2\beta-1})$, we get $\big(T(t)T(s)\big)_{11}=E_1(t)E_1(s)+T_{12}(t)T_{21}(s)$ and the displayed antisymmetric difference; for $t\ne s$ it is nonzero because $t\,s^{\beta-1}=s\,t^{\beta-1}$ with $t,s>0$ would imply $(t/s)^{\beta-2}=1$, impossible for $\beta\ne2$ and $t\ne s$.
+
+(ii) For $0<\beta<1$, $E_{\beta,1}(-x)$ is completely monotone on $(0,\infty)$ (Pollard's theorem; it is the Laplace transform of a positive probability density), so $0<E_{\beta,1}(-x)<1$ for $x>0$. If a positive inner product made $U_\beta(t)$ unitary for every $t$, then $U_\beta(t)$ would be normal with spectrum on the unit circle; but on the eigenvector of $A$ with eigenvalue $\lambda$, $U_\beta(t)$ acts by multiplication by the real number $E_{\beta,1}(-\lambda t^\beta)\in(0,1)$, a contradiction.
+
+(iii) Differentiate \eqref{eq:MLsol} (for $g=0$):
+$u=u_0E_{\beta,1}(-\lambda t^\beta)$,
+$\dot u=-u_0\lambda t^{\beta-1}E_{\beta,\beta}(-\lambda t^\beta)$.
+Using the series $E_{\beta,1}(z)=1+z/\Gamma(\beta+1)+O(z^2)$,
+$E_{\beta,\beta}(z)=1/\Gamma(\beta)+O(z)$, and $z=-\lambda t^\beta$, we get
+\[
+|u|^2=|u_0|^2\left(1-\frac{2\lambda t^\beta}{\Gamma(\beta+1)}+O(t^{2\beta})\right),\qquad
+|\dot u|^2=|u_0|^2\frac{\lambda^2t^{2\beta-2}}{\Gamma(\beta)^2}\big(1+O(t^\beta)\big).
+\]
+Since $\mathcal E(0)=\frac12\lambda|u_0|^2$, this gives \eqref{eq:energy}. For $1<\beta<2$, $0<2\beta-2<\beta$, so the positive term dominates as $t\downarrow0$. As $t\to\infty$, the asymptotic expansion $E_{\beta,1}(-\lambda t^\beta)=-\sum_{k=1}^N(-\lambda t^\beta)^{-k}/\Gamma(1-\beta k)+O(t^{-\beta(N+1)})$ gives $E_{\beta,1}(-\lambda t^\beta)\sim (\lambda t^\beta)^{-1}/\Gamma(1-\beta)\to0$ because $\Gamma(1-\beta)<0$; and $\dot u\to0$ similarly (leading power $t^{-\beta}\cdot t^{\beta-1}=t^{-1}$ up to constants). Hence $\mathcal E(t)\to0$.
+
+(iv) The stated asymptotic formula gives $E_{\beta,1}(-x)\sim x^{-1}/\Gamma(1-\beta)<0$ for $1<\beta<2$ since $\Gamma(1-\beta)<0$; already the series at moderate $x$ shows the sign change (Appendix~\ref{app:numerics}).
+\end{proof}
+
+\begin{corollary}[Field-theoretic statement]\label{cor:caputofield}
+Apply Theorem~\ref{thm:caputo} mode by mode to the equation
+\[
+{}^C D_{0+}^\beta\phi(t,x)+\kappa^{2-2s}(-\Delta)^s\phi(t,x)+\mu^2\phi(t,x)=0
+\]
+on a finite-mode truncation (or a single Fourier mode with $\lambda=\kappa^{2-2s}|p|^{2s}+\mu^2>0$). For every $\beta\in(0,2)\setminus\{1\}$:
+\begin{enumerate}[label=(\roman*),leftmargin=1.8em,itemsep=1pt]
+\item no strongly continuous unitary group $U(t)=e^{-itH}$ satisfies the Caputo equation with positive $H$ and standard initial data (by (ii)--(iii));
+\item the norm/energy is not conserved; in particular there is no positive conserved energy in the usual sense, and the single-mode energy tends to zero;
+\item the same conclusion holds for the Caputo-Dirac equation ${}^C D_{0+}^\beta\psi=-iH_{\mathrm D}\psi$ after diagonalizing the finite-dimensional or Fourier-mode Dirac Hamiltonian, since the scalar Mittag--Leffler evolution applies to each eigenmode.
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[Relation to the repository and to formal Caputo QFT]
+The time-fractional Schr\"odinger equation of \texttt{fractional\_quantum\_mechanics\_findings}, Part~I, already exhibits the failure of unitarity/semigroup for $\beta\ne1$; the classical Caputo diffusion-wave equation is treated in \texttt{fractional\_pde\_findings}, Part~II. Theorem~\ref{thm:caputo} is the mode-by-mode field-theoretic version; it shows in particular that the formal Caputo-based canonical quantization of~\cite{AtmanSirin2022} cannot define a unitary autonomous QFT with positive conserved energy. We make no statement about other definitions of fractional time (Riemann--Liouville, spectral, etc.), which have different initial-data structures.
+\end{remark}
+
+\section{Prior art, novelty, and limitations}\label{sec:prior}
+
+\subsection{What is used from the repository}
+
+The following classical results are taken from the repository and are not claimed as new:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item Space-fractional Klein--Gordon equation \eqref{eq:KGs}: energy-space well-posedness, positive conserved energy, uniqueness, exact Fourier/torus solution, failure of finite propagation for every $0<s<1$, group-velocity thresholds and exact algebraic tails of the classical kernels $K_s,L_s$ (\texttt{fractional\_pde\_findings}, Part~V; \texttt{fractional\_quantum\_mechanics\_findings}, Part~IV). The open-points list of Part~IV explicitly states that quantization, fractional Dirac and fractional gauge systems are not covered.
+\item Time-fractional Schr\"odinger no-go for unitary/semigroup evolution and complete positivity (\texttt{fractional\_quantum\_mechanics\_findings}, Part~I); classical Caputo diffusion-wave results (\texttt{fractional\_pde\_findings}, Part~II). Our Section~\ref{sec:caputo} extends the mode argument to the Klein--Gordon/Dirac field modes and states the Caputo no-go in field-theoretic form.
+\end{itemize}
+No result of the p-adic/adelic Kaluza--Klein papers, fractional quantum mechanics Lévy-path papers, spherical conformal-fractional papers or fractional gravity papers is used as a theorem here.
+
+\subsection{Primary literature}
+
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt]
+\item \textbf{Canonical quantization of nonlocal/fractional scalar fields.}
+R.~L.~P.~G. do Amaral and E.~C. Marino, \emph{Canonical quantization of theories containing fractional powers of the d'Alembertian operator}, J.\ Phys.\ A \textbf{25} (1992) 5183--5200, DOI \href{https://doi.org/10.1088/0305-4470/25/19/026}{10.1088/0305-4470/25/19/026};
+D.~G. Barci, L.~E. Oxman and M. Rocca, \emph{Canonical quantization of non-local field equations}, Int.\ J.\ Mod.\ Phys.\ A \textbf{11} (1996) 2111--2126, arXiv:\href{https://arxiv.org/abs/hep-th/9503101}{hep-th/9503101}, DOI \href{https://doi.org/10.1142/S0217751X96001061}{10.1142/S0217751X96001061}. These quantize relativistic nonlocal kinetic terms containing fractional powers of the d'Alembertian and note reducible Poincar\'e representations.
+\item \textbf{Fractional Klein--Gordon fields, Casimir effect and stochastic/white-noise approaches.}
+S.~C. Lim and L.~P. Teo, \emph{Casimir effect associated with fractional Klein--Gordon field}, arXiv:\href{https://arxiv.org/abs/1103.1673}{1103.1673} (review, and references to S.~C. Lim, Physica A \textbf{363} (2006) 269--281; S. Albeverio, H. Gottschalk and J.-L. Wu, Rev.\ Math.\ Phys.\ \textbf{8} (1996) 763--817; M. Grothaus and L. Streit, J.\ Math.\ Phys.\ \textbf{40} (1999) 5387--5405). Their operator conventions are Euclidean/Lorentz-covariant fractional powers $(-\Box)^\alpha$ and stochastic quantization, not the second quantization of the preferred-frame equation \eqref{eq:KGs}.
+\item \textbf{Fractional Laplacian via the extension problem.}
+A.~M. Frassino and O. Panella, \emph{Quantization of nonlocal fractional field theories via the extension problem}, Phys.\ Rev.\ D \textbf{100} (2019) 116008, arXiv:\href{https://arxiv.org/abs/1907.00733}{1907.00733}, DOI \href{https://doi.org/10.1103/PhysRevD.100.116008}{10.1103/PhysRevD.100.116008}. They formulate a local bulk action in one extra spacelike dimension, quantize it canonically while giving up local commutativity in the bulk, and show that the brane/boundary limit satisfies local commutativity; the boundary field is a nonlocal generalized free field. This is consistent with our Theorem~\ref{thm:gff} for the Lorentz-covariant boundary theory; their construction is not the preferred-frame spatial-fractional equation \eqref{eq:KGs}.
+\item \textbf{Fractional powers of the d'Alembertian, unitarity, K\"all\'en--Lehmann.}
+E.~C. Marino, L.~O. Nascimento, V.~S. Alves and C. Morais Smith, \emph{Unitarity of theories containing fractional powers of the d'Alembertian operator}, Phys.\ Rev.\ D \textbf{90} (2014) 105003, arXiv:\href{https://arxiv.org/abs/1408.1637}{1408.1637}, DOI \href{https://doi.org/10.1103/PhysRevD.90.105003}{10.1103/PhysRevD.90.105003} (2+1-dimensional generalized Maxwell/PQED; unitarity only at special endpoints);
+G. Calcagni and L. Rachwa\l, \emph{Ultraviolet-complete quantum field theories with fractional operators}, JCAP \textbf{09} (2023) 003, arXiv:\href{https://arxiv.org/abs/2210.04914}{2210.04914}, DOI \href{https://doi.org/10.1088/1475-7516/2023/09/003}{10.1088/1475-7516/2023/09/003}. They study $\Box^\gamma$ scalar/gauge theories, the K\"all\'en--Lehmann representation with branch cuts, and the need for split kinetic terms to restore unitarity, in agreement with our sign obstruction in Theorem~\ref{thm:ghost}.
+\item \textbf{Time-fractional and nonlocal canonical quantization.}
+F.~T. Atman and A. \c{S}irin, \emph{Quantization of nonlocal fields via fractional calculus}, Phys.\ Scr.\ \textbf{97} (2022) 065203, DOI \href{https://doi.org/10.1088/1402-4896/ac6b60}{10.1088/1402-4896/ac6b60}. Their Caputo-based canonical quantization is formal; Theorem~\ref{thm:caputo} shows that the Caputo evolution cannot be a unitary autonomous one-parameter group or possess a positive conserved energy.
+\item \textbf{Fractional Dirac equations.}
+M.~S. Plyushchay and M. R. de Traubenberg, \emph{Cubic root of Klein--Gordon equation}, Phys.\ Lett.\ B \textbf{477} (2000) 276--284; A. Raspini, \emph{Simple solution of fractional Dirac equation of order $2/3$}, Phys.\ Scr.\ \textbf{64} (2001) 20--22; P. Zavada, \emph{Relativistic wave equations with fractional derivatives and pseudo-differential operators}, J.\ Appl.\ Math.\ \textbf{2} (2002) 163--197. These construct different fractional Dirac-type equations; our model \eqref{eq:Ds}--\eqref{eq:Hs} is the functional-calculus pseudodifferential operator, for which we prove CAR quantization and no-go theorems.
+\item \textbf{Wightman axioms, generalized free fields and Riesz distributions.}
+R.~F. Streater and A.~S. Wightman, \emph{PCT, Spin and Statistics, and All That}, Benjamin, 1964; N.~N. Bogoliubov, A.~A. Logunov, A.~I. Oksak and I.~T. Todorov, \emph{General Principles of Quantum Field Theory}, Kluwer, 1990; I.~M. Gel'fand and G.~E. Shilov, \emph{Generalized Functions, Vol.~1}, Academic Press, 1964 (Riesz distributions and Fourier transforms); W. Rudin, \emph{Functional Analysis}, 2nd ed., 1991 (Paley--Wiener--Schwartz theorem); E. Wigner, \emph{On unitary representations of the inhomogeneous Lorentz group}, Ann.\ Math.\ \textbf{40} (1939) 149--204.
+\item \textbf{Fractional Gaussian fields in Euclidean signature.}
+A. Lodhia and S. Sheffield, \emph{Fractional Gaussian fields: a survey}, arXiv:\href{https://arxiv.org/abs/1407.5598}{1407.5598} (Euclidean covariance and fractional Laplacian context; relevant to the positive-definiteness part of \S\ref{sec:gff}).
+\item \textbf{Mittag--Leffler.}
+For complete monotonicity and asymptotics of $E_{\beta,1}$, see e.g.\ R. Gorenflo, A.~A. Kilbas, F. Mainardi and S.~V. Rogosin, \emph{Mittag--Leffler Functions, Related Topics and Applications}, Springer, 2014; H. Pollard, \emph{The completely monotonic character of the Mittag--Leffler function $E_\alpha(-x)$}, Bull.\ Amer.\ Math.\ Soc.\ \textbf{54} (1948) 1115--1116.
+\end{itemize}
+
+\subsection{Precise new claims and limitations}
+
+Relative to the repository:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item All second-quantized results for the preferred-frame space-fractional Klein--Gordon and fractional Dirac models are new to the repository: the Fock construction (Proposition~\ref{thm:fock}), spectrum-condition no-go (Theorem~\ref{thm:spectrum}), microcausality no-go (Theorem~\ref{thm:micro}), exact spacelike commutator tail (Theorem~\ref{thm:tail}), fractional Dirac CAR quantization and tails (Section~\ref{sec:dirac}, Corollary~\ref{cor:diractail}), and the Poincar\'e rigidity statement (Proposition~\ref{prop:rigidity}).
+\item The exact K\"all\'en--Lehmann weight and its sign window (Theorems~\ref{thm:KL}, \ref{thm:ghost}) are new as a self-contained statement in the repository, but the existence/unitarity window and the ghost problem for fractional powers of the d'Alembertian are known in the literature (do Amaral--Marino; Barci--Oxman--Rocca; Lim--Teo; Marino et al.; Frassino--Panella; Calcagni--Rachwa\l). We claim novelty only for the exact normalization and comparison formulated here, not for the physical existence of these constructions.
+\item The Caputo field-mode no-go (Theorem~\ref{thm:caputo}, Corollary~\ref{cor:caputofield}) extends the repository's time-fractional Schr\"odinger no-go to Klein--Gordon/Dirac modes; the finite-mode Mittag--Leffler statements themselves are classical analysis.
+\end{itemize}
+Relative to the literature, the main sharp points we have not found stated in this form are: (a) the explicit threshold $|p|>r_*(\mu)$ and the resulting spectrum-condition no-go for the preferred-frame space-fractional KG/Dirac QFT; (b) the exact spacelike vacuum commutator/anticommutator tail with the constant $A_{d,s}$ (for the classical kernel, the tail is in the repository; its quantum commutator normalization and the Dirac trace version are our addition); (c) the explicit pseudodifferential fractional Dirac Hamiltonian $H_s=\sgn(D)|D|^s+\mu\beta$ with its CAR quantization and no-go; and (d) the field-mode Caputo no-go with explicit transient-energy formula \eqref{eq:energy}.
+
+\paragraph{Limitations.}
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item Only free fields are considered. No interacting fractional QFT, renormalization, anomaly, stress tensor, gauge constraint or string-worldsheet construction is treated.
+\item The space-fractional model is a preferred-frame theory (it preserves spatial rotations and translations only). It is not a physical replacement for Lorentz-invariant QFT. The Lorentz-covariant model of \S\ref{sec:gff} is a nonlocal generalized free field with a continuum mass spectrum; it is not a single fractional particle and has no sharp mass shell.
+\item The Caputo no-go concerns the Caputo derivative anchored at an initial time. Other definitions of fractional time derivatives (Riemann--Liouville, spectral fractional powers on a circle, etc.) have different memory/initial-data structures; our results do not apply to them automatically.
+\item The Paley--Wiener microcausality argument uses only non-analyticity at $p=0$ and therefore yields noncompact support; the exact leading asymptotic constant is stated for $\mu=0$. For $\mu>0$ the tail is power-law for generic $t$ but can have a vanishing leading coefficient at special $t$; a complete $\mu>0$ tail analysis is not given (the classical $\mu=0$ tail theorem is the repository input).
+\item We make no claim about the literature priority of the classical identities and no claim that the models are physically viable; they are explicit mathematical models.
+\end{itemize}
+
+\appendix
+
+\section{Fourier transforms and normalizations}\label{app:FT}
+
+\subsection{Homogeneous distributions}
+
+With $\widehat f(p)=\int_{\R^d}e^{-ipx}f(x)\dd x$ and $f(x)=\int_{\R^d}e^{ipx}\widehat f(p)\frac{\dd^dp}{(2\pi)^d}$, the standard analytic continuation of the Gamma integral gives, for $\gamma$ in a complex neighbourhood of $(0,d/2)$ and $x\ne0$,
+\begin{equation}\label{eq:apphom}
+\int_{\R^d}e^{ip\cdot x}|p|^{2\gamma}\frac{\dd^dp}{(2\pi)^d}
+=\frac{2^{2\gamma}\Gamma(\frac d2+\gamma)}{\pi^{d/2}\Gamma(-\gamma)}\,|x|^{-d-2\gamma},
+\end{equation}
+and for $0<\Delta<d/2$,
+\begin{equation}\label{eq:apphom2}
+\int_{\R^d}e^{-ip\cdot x}|x|^{-2\Delta}\dd^dx
+=\frac{\pi^{d/2}2^{d-2\Delta}\Gamma(\frac d2-\Delta)}{\Gamma(\Delta)}\,|p|^{2\Delta-d}.
+\end{equation}
+Indeed, using $\int_0^\infty s^{\nu-1}e^{-sA}\dd s=\Gamma(\nu)A^{-\nu}$ and rotating contours (Schwinger parameters) gives \eqref{eq:apphom2} for $0<2\Delta<d$; analytic continuation gives \eqref{eq:apphom}. With $\Delta=n/2-\alpha$ and $d=n$ in \eqref{eq:apphom2}, the prefactor is
+$\pi^{n/2}2^{2\alpha}\Gamma(\alpha)/\Gamma(\Delta)|p|^{-2\alpha}$; choosing $c_{n,\alpha}=2^{-2\alpha}\Gamma(\Delta)/(\pi^{n/2}\Gamma(\alpha))$ gives $\widehat C_\alpha(p)=|p|^{-2\alpha}$. With $\gamma=s$, $\Gamma(-s)=-\Gamma(1-s)/s$, and \eqref{eq:apphom} gives the negative coefficient $-A_{d,s}$ used in Theorem~\ref{thm:tail}.
+
+\subsection{Normalization of the generalized free field}
+
+The Lorentzian Wightman function \eqref{eq:Walpha} is the boundary value of the analytic continuation of $C_\alpha$. Its Fourier transform \eqref{eq:KLmom} is a positive distribution on the forward cone for $0<\alpha<1$; the K\"all\'en--Lehmann representation \eqref{eq:KL} is the standard change to the mass variable $m^2$ using
+$\int_0^\infty\dd m^2\,\delta(p^2-m^2)=\theta(p^2)$. The exact $n=3$ check of Lemma~\ref{lem:n3} confirms the coefficient $\sin\pi\alpha/\pi$.
+
+\section{Numerical verification}\label{app:numerics}
+
+All numerical checks were performed with the deterministic script \texttt{verify.py} (Python~3, \texttt{numpy}, \texttt{scipy}, \texttt{sympy}, \texttt{mpmath}); the complete output is in \texttt{verification\_output.txt}. We summarize the main tables.
+
+\begin{table}[h]
+\centering
+\caption{Massless tail check in $d=1$, $t=1$, $\kappa=1$: numerical oscillatory quadrature vs.\ prediction $\frac16A_{1,s}x^{-1-2s}$ (Theorem~\ref{thm:tail}). The quadrature error reported by \texttt{scipy.integrate.quad} is below $10^{-13}$ in all entries.}
+\label{tab:tail}
+\begin{tabular}{rrrrrrr}
+\toprule
+$s$ & $x$ & numerical $L_s(1,x)$ & predicted & ratio & quadrature error\\
+\midrule
+0.25 & 10  & $1.024967\times10^{-3}$ & $1.051305\times10^{-3}$ & 0.974947 & $1.1\times10^{-14}$\\
+0.25 & 40  & $1.297612\times10^{-4}$ & $1.314132\times10^{-4}$ & 0.987429 & $3.6\times10^{-14}$\\
+0.25 & 160 & $1.632321\times10^{-5}$ & $1.642664\times10^{-5}$ & 0.993703 & $3.1\times10^{-15}$\\
+0.50 & 10  & $5.304786\times10^{-4}$ & $5.305165\times10^{-4}$ & 0.999929 & $2.2\times10^{-15}$\\
+0.50 & 40  & $3.315713\times10^{-5}$ & $3.315728\times10^{-5}$ & 0.999996 & $1.4\times10^{-15}$\\
+0.50 & 160 & $2.072329\times10^{-6}$ & $2.072330\times10^{-6}$ & 0.9999997 & $1.7\times10^{-15}$\\
+0.75 & 10  & $1.592947\times10^{-4}$ & $1.576958\times10^{-4}$ & 1.010139 & $1.9\times10^{-14}$\\
+0.75 & 40  & $4.934214\times10^{-6}$ & $4.927993\times10^{-6}$ & 1.001262 & $4.0\times10^{-14}$\\
+0.75 & 160 & $1.540241\times10^{-7}$ & $1.539998\times10^{-7}$ & 1.000158 & $3.1\times10^{-15}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Spectral-condition threshold: root $r_*(\mu)$ of $r^2-\kappa^{2-2s}r^{2s}=\mu^2$; at $r=r_*$ one has $\omega_s(r_*)^2-r_*^2=0$, and at $r=1.0001r_*$ it is negative (Theorem~\ref{thm:spectrum}).}
+\label{tab:threshold}
+\begin{tabular}{rrrrr}
+\toprule
+$s$ & $\kappa$ & $\mu$ & $r_*(\mu)$ & $[\omega_s(1.0001r_*)^2-(1.0001r_*)^2]$\\
+\midrule
+0.25 & 1 & 0.0 & 1.000000000000 & $-1.500\times10^{-4}$\\
+0.25 & 1 & 0.5 & 1.149934846432 & $-2.109\times10^{-4}$\\
+0.50 & 1 & 1.0 & 1.618033988750 & $-3.618\times10^{-4}$\\
+0.75 & 1 & 0.3 & 1.151065720443 & $-7.976\times10^{-5}$\\
+0.75 & 2 & 1.0 & 2.691739509579 & $-5.123\times10^{-4}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Exact $n=3$ K\"all\'en--Lehmann check of Lemma~\ref{lem:n3}: absolute difference between the $m^2$-integral with $\rho_\alpha=\sin(\pi\alpha)(m^2)^{-\alpha}/\pi$ and the closed form $c_{3,\alpha}e^{-i\pi(3/2-\alpha)}t^{-(3-2\alpha)}$. The residual is quadrature error (the $\alpha=0.5$ integral is evaluated to machine precision because the oscillation is slow).}
+\label{tab:KL}
+\begin{tabular}{rrrr}
+\toprule
+$\alpha$ & $t$ & exact $W_\alpha(t,0)$ & $|$exact $-$ integral$|$\\
+\midrule
+0.2 & 1.0 & $-0.0156390240+0.0215252699i$ & $9.0\times10^{-11}$\\
+0.2 & 2.0 & $-0.0025794770+0.0035503455i$ & $1.5\times10^{-11}$\\
+0.5 & 1.0 & $-0.0506605918+5.1\times10^{-53}i$ & $9.8\times10^{-53}$\\
+0.5 & 2.0 & $-0.0126651480+1.3\times10^{-53}i$ & $2.4\times10^{-53}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Caputo/Mittag--Leffler finite-mode checks (Theorem~\ref{thm:caputo}). (a) Semigroup failure at $\lambda=2$, $t=s=1$: $E_{\beta,1}(-2(t+s)^\beta)$ vs.\ $E_{\beta,1}(-2t^\beta)E_{\beta,1}(-2s^\beta)$. (b) Energy ratio $\mathcal E(t)/\mathcal E(0)=|u|^2+|\dot u|^2/\lambda$ for $\lambda=2$, $u(0)=1$, $\dot u(0)=0$ at $\beta=1.5$; it exceeds $1$ for small $t$ and tends to $0$.}
+\label{tab:caputo}
+\begin{tabular}{rrrr}
+\toprule
+(a) $\beta$ & lhs & rhs & difference\\
+\midrule
+0.5 & 0.188821 & 0.065227 & 0.123594\\
+0.7 & 0.126120 & 0.045705 & 0.080416\\
+1.3 & $-0.133531$ & 0.002954 & $-0.136484$\\
+1.5 & $-0.294239$ & 0.000866 & $-0.295105$\\
+\midrule
+(b) $t$ & 0.01 & 0.10 & 1.00\\
+\midrule
+$\mathcal E(t)/\mathcal E(0)$, $\beta=1.5$ & 1.022414 & 1.149096 & 0.342681\\
+$\mathcal E(t)/\mathcal E(0)$, $\beta=1.3$ & 1.147106 & 1.390065 & 0.150677\\
+\midrule
+(b') $t$ & 5.00 & 0.50 & \\
+\midrule
+$\mathcal E(t)/\mathcal E(0)$, $\beta=1.5$ & 0.000597 & 0.961231 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Additional numerical checks in \texttt{verification\_output.txt}:
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt]
+\item symbolic ratio of the two Fourier coefficients in \eqref{eq:apphom} equals $-1$ (confirming the sign of $-A_{d,s}$);
+\item the $n=2$ reflection identity $\sin(\pi\alpha)\Gamma(1-\alpha)/\pi=1/\Gamma(\alpha)$ and the $n=3$ normalizations agree to more than $50$ digits;
+\item for $0<\beta<1$, sampled values $E_{\beta,1}(-x)\in(0,1)$ for $x=0.1,1,5,30,100$; for $1<\beta<2$, $E_{\beta,1}(-x)$ becomes negative at large $x$ (e.g.\ $\beta=1.3$, $x=30$: $-0.00819$; $\beta=1.7$, $x=30$: $-0.00610$);
+\item the norm obstruction $|E_{\beta,1}(-\lambda t^\beta)|<1$ for $\beta=0.5,0.7$, $\lambda=2$, $t=0.1,1,5$;
+\item energy ratios at $\beta=1.3,1.5,1.7$ confirm the transient growth formula \eqref{eq:energy} and decay.
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{Plyushchay2000} M.~S. Plyushchay and M.~R. de Traubenberg, \emph{Cubic root of Klein--Gordon equation}, Phys.\ Lett.\ B \textbf{477} (2000) 276--284.
+\bibitem{Raspini2001} A. Raspini, \emph{Simple solution of fractional Dirac equation of order $2/3$}, Phys.\ Scr.\ \textbf{64} (2001) 20--22.
+\bibitem{Zavada2002} P. Zavada, \emph{Relativistic wave equations with fractional derivatives and pseudo-differential operators}, J.\ Appl.\ Math.\ \textbf{2} (2002) 163--197.
+\bibitem{CalcagniRachwal2023} G. Calcagni and L. Rachwa\l, \emph{Ultraviolet-complete quantum field theories with fractional operators}, JCAP \textbf{09} (2023) 003, arXiv:2210.04914, DOI 10.1088/1475-7516/2023/09/003.
+\bibitem{AtmanSirin2022} F.~T. Atman and A. \c{S}irin, \emph{Quantization of nonlocal fields via fractional calculus}, Phys.\ Scr.\ \textbf{97} (2022) 065203, DOI 10.1088/1402-4896/ac6b60.
+\bibitem{GelfandShilov} I.~M. Gel'fand and G.~E. Shilov, \emph{Generalized Functions, Vol.~1: Properties and Operations}, Academic Press, New York, 1964 (Ch.~III: Fourier transforms of Riesz distributions).
+\end{thebibliography}
+
+\end{document}

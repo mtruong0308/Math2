@@ -1,0 +1,56 @@
+=== Check 1: symbolic resolvent-kernel and representation identities ===
+[PASS] h_lambda(t) = lambda/(1+lambda^2) - 1/(t+lambda) = (lambda*t-1)/((1+lambda^2)(t+lambda))
+[PASS] partial_t h_lambda(t) = 1/(t+lambda)^2
+[PASS] partial_t^2 h_lambda(t) = -2/(t+lambda)^3
+=== Check 2: derivative formula for operator-monotone functions (finite matrices) ===
+[PASS] test perturbation Y is Hermitian
+[PASS] t^0.3: Schur/Loewner derivative matches central difference (rel err 8.77e-10)
+[PASS] t^0.7: Schur/Loewner derivative matches central difference (rel err 2.18e-09)
+[PASS] log t: Schur/Loewner derivative matches central difference (rel err 5.99e-10)
+[PASS] t/(1+t): Schur/Loewner derivative matches central difference (rel err 5.33e-11)
+[PASS] (t+2)^0.4: Schur/Loewner derivative matches central difference (rel err 2.11e-09)
+[PASS] t^0.3: integral representation equals divided-difference derivative (rel err 2.10e-11)
+[PASS] t^0.7: integral representation equals divided-difference derivative (rel err 3.46e-11)
+[PASS] log t: integral representation equals divided-difference derivative (rel err 1.50e-16)
+=== Check 3: explicit derivative bound and second-order remainder bound ===
+[PASS] t^0.3: ||Phi(Y)||=0.1781 <= f'(c)||Y||=0.2562
+[PASS] t^0.3: remainder <= (2/3)t^2||Y||^2(-f''(c)) on 4 t-values (max ratio 0.354)
+[PASS] log t: ||Phi(Y)||=0.6980 <= f'(c)||Y||=1.0513
+[PASS] log t: remainder <= (2/3)t^2||Y||^2(-f''(c)) on 4 t-values (max ratio 0.342)
+[PASS] t/(1+t): ||Phi(Y)||=0.1579 <= f'(c)||Y||=0.2336
+[PASS] t/(1+t): remainder <= (2/3)t^2||Y||^2(-f''(c)) on 4 t-values (max ratio 0.377)
+=== Check 4: boundary-zero theorem at X >= 0 with 0 in spectrum ===
+[PASS] log(1+t): boundary derivative bound ||Phi|| <= f'(0)||Y||
+[PASS] log(1+t): boundary remainder <= (1/2)t^2||Y||^2(-f''(0)) (max ratio 0.250)
+[PASS] (1+t)^0.5 - 1: boundary derivative bound ||Phi|| <= f'(0)||Y||
+[PASS] (1+t)^0.5 - 1: boundary remainder <= (1/2)t^2||Y||^2(-f''(0)) (max ratio 0.354)
+[PASS] one-sided boundary derivative with Y=P_0, f=log(1+t): difference quotients converge to Phi(Y)=P_0
+[PASS] one-sided boundary remainder for log(1+t) obeys |log(1+t)-t| <= t^2/2
+=== Check 5: sharp failure at boundary when f'(0+)=infinity (t^alpha, 0<alpha<1) ===
+[PASS] t^alpha boundary quotient at t=0.01: 1.000000e+01 equals t^(alpha-1)=1.000000e+01
+[PASS] t^alpha boundary quotient at t=0.0001: 1.000000e+02 equals t^(alpha-1)=1.000000e+02
+[PASS] t^alpha boundary quotient at t=1e-06: 1.000000e+03 equals t^(alpha-1)=1.000000e+03
+[PASS] quotient norms strictly diverge as t->0+: 1.000e+01 < 1.000e+02 < 1.000e+03
+=== Check 6: superlinear power alpha>1 has unbounded difference quotient on unbounded spectrum ===
+[PASS] alpha=1.5, N=5: max difference quotient 3.354 grows like alpha*N^(alpha-1)=3.354
+[PASS] alpha=1.5, N=20: max difference quotient 6.708 grows like alpha*N^(alpha-1)=6.708
+[PASS] alpha=1.5, N=100: max difference quotient 15.000 grows like alpha*N^(alpha-1)=15.000
+[PASS] superlinear difference quotient is unbounded as spectral index grows (no bounded norm derivative)
+=== Check 7: complete positivity sanity and Schatten-type norm bound ===
+[PASS] t^0.4: Loewner matrix PSD (min eig 5.64e-04) -> CP Schur multiplier
+[PASS] t^0.4: derivative maps a positive rank-one matrix to PSD
+[PASS] log t: Loewner matrix PSD (min eig 1.43e-03) -> CP Schur multiplier
+[PASS] log t: derivative maps a positive rank-one matrix to PSD
+[PASS] t/(1+t): Loewner matrix PSD (min eig 1.89e-17) -> CP Schur multiplier
+[PASS] t/(1+t): derivative maps a positive rank-one matrix to PSD
+[PASS] t^0.4: Hilbert-Schmidt norm ratio 0.4139 <= f'(c)=0.6063
+[PASS] log t: Hilbert-Schmidt norm ratio 1.1760 <= f'(c)=2.0000
+=== Check 8: truncated-measure approximants h_n satisfy monotone domination ===
+[PASS] truncated h_n(t)-h_n(c) positive and <= full difference, n=10: 0.47227 (limit 1.00000, rel gap 0.528)
+[PASS] truncated h_n(t)-h_n(c) positive and <= full difference, n=100: 0.81196 (limit 1.00000, rel gap 0.188)
+[PASS] truncated h_n(t)-h_n(c) positive and <= full difference, n=1000: 0.93970 (limit 1.00000, rel gap 0.060)
+[PASS] h_n difference increases toward limit at step n=50
+[PASS] h_n difference increases toward limit at step n=200
+[PASS] h_n difference increases toward limit at step n=2000
+
+ALL CHECKS PASSED (46 checks)

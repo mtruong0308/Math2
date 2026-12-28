@@ -1,0 +1,974 @@
+--- a/results/proofcheck/DG-1/source_report.md
++++ b/results/proofcheck/DG-1/source_report.md
+@@ -14,7 +14,7 @@
+ 4. a sharp scaling threshold at \(\alpha=\tfrac12\), exact scaling asymptotics, and the consistency check that \(\alpha=1\) gives the classical eigenvalues \(1-m^2\);
+ 5. an exact non-normality obstruction: for \(0<\alpha<1\) the raw fractional operator applied to a slightly elliptical circle has a nonzero tangential component already at first order, whereas at \(\alpha=1\) it is exactly normal.
+ 
+-The exact computations are verified numerically in `verify.py`; the saved output is `verification_output.txt`.
++The exact computations are verified numerically in `source_verify.py`; the saved output is `source_verification_output.txt`.
+ 
+ **Status.** The circle solution, the linearization formula, and the obstruction are proved exactly below. We do not claim global existence, embeddedness preservation, or nonlinear convergence of non-circular curves; these are listed as open points. The report makes no claim of priority.
+ 
+@@ -144,12 +144,12 @@
+ \qquad q_\alpha(0,0)=0.
+ \tag{2.6}
+ \]
+-If a symmetric perturbation operator \(E\) acts by \(Ee_n=\sum_k E_{kn}e_k\) with \(n\ne0\), and the perturbation preserves the zero eigenspace (equivalently, the differentiated operator is restricted to the nonzero spectral subspace; in particular \(E_{00}=0\) and there is no first-order coupling out of the kernel), then for every \(k\in\mathbb Z\) the coefficient of \(e_k\) in \(\mathbb Df(L_0)[E]e_n\) is
++If a symmetric perturbation operator \(E\) acts by \(Ee_n=\sum_k E_{kn}e_k\) with \(n\ne0\), \(E_{00}=0\), and \(L_0+\varepsilon E\le0\) for small \(|\varepsilon|\) (for the actual metric perturbation family below, \(\widetilde\Delta_{w_\varepsilon}\) has the exact zero eigenvalue with eigenfunction \(w_\varepsilon^{1/2}\)), then for every \(k\in\mathbb Z\) the coefficient of \(e_k\) in \(\mathbb Df(L_0)[E]e_n\) is
+ \[
+ q_\alpha(k,n)\,E_{kn}.
+ \tag{2.7}
+ \]
+-(The entry \(q_\alpha(0,0)\) is irrelevant below, since the base input is \(e_1\).) For \(0<\alpha<1\), the function \(\lambda\mapsto(-\lambda)^\alpha\) is continuous but not differentiable at \(\lambda=0\); a general symmetric perturbation with \(\langle e_0,Ee_0\rangle\ne0\) therefore does not admit an operator-norm derivative at the zero eigenvalue. For the metric perturbation \(w=1+\varepsilon h\) used below, the zero eigenvalue remains exactly zero because \(\widetilde\Delta_w(w^{1/2})=w^{1/2}\Delta_g(1)=0\), so the hypothesis is automatic.
++(The entry \(q_\alpha(0,0)\) is irrelevant below, since the base input is \(e_1\).) For \(0<\alpha<1\), the function \(\lambda\mapsto(-\lambda)^\alpha\) is continuous but not differentiable at \(\lambda=0\); a general symmetric perturbation with \(\langle e_0,Ee_0\rangle\ne0\) therefore does not admit an operator-norm derivative at the zero eigenvalue. For the metric perturbation \(w=1+\varepsilon h\) used below, the zero eigenvalue remains exactly zero because \(\widetilde\Delta_w(w^{1/2})=w^{1/2}\Delta_g(1)=0\); this does **not** make the first-order perturbation \(E\) preserve the zero eigenspace: for \(E=\dot{\widetilde\Delta}_h\) and \(h=e^{im\theta}\) with \(m\ne0\) one has \(Ee_0=-\tfrac12 h_{\theta\theta}=\tfrac{m^2}{2}e^{im\theta}\ne0\), so there is first-order coupling out of the kernel. What (2.7) with \(n\ne0\) needs is only \(f(0)=0\), \(E_{00}=0\), and \(L_0+\varepsilon E\le0\) for small \(|\varepsilon|\): the divided differences \(f^{[1]}(-k^2,-n^2)=q_\alpha(k,n)\) are finite for every \(k\in\mathbb Z\), \(n\ne0\) (including \(q_\alpha(0,1)=-1\), used below), and for the actual family \(L(\varepsilon)=\widetilde\Delta_{w_\varepsilon}=L_0+\varepsilon E+O(\varepsilon^2)\) one has \(f(L(\varepsilon))=f(L(\varepsilon))P_{\ne0}(\varepsilon)\) with \(P_{\ne0}\) the projection off \(\ker L(\varepsilon)=\operatorname{span}(w_\varepsilon^{1/2})\); differentiating the resolvent representation on the invariant complement gives the coefficients \(q_\alpha(k,n)E_{kn}\). (For the complex bookkeeping perturbation \(E=\dot{\widetilde\Delta}_{e^{im\theta}}\), \(m\ge1\), the linear family \(L_0+\varepsilon E\) itself has an exact \(\ell^2\) zero eigenvector for \(|\varepsilon|<\tfrac12\).) The entries used below are \(n=1\) with \(k=m+1\) and \(k=1-m\); \(k=0\) occurs for \(m=1\), where \(q_\alpha(0,1)=-1\).
+ 
+ **Proof.** On distinct eigenvalues, the first divided difference of \(f\) is
+ \[
+@@ -161,7 +161,7 @@
+ If \(k^2=n^2\ne0\), it is the derivative
+ \[
+ f'(-n^2)=-\alpha(-(-n^2))^{\alpha-1}
+- =-\alpha n^{2\alpha-2}.
++ =-\alpha |n|^{2\alpha-2}.
+ \]
+ The derivative of spectral functional calculus is multiplication by these divided differences in an eigenbasis; see, e.g., the standard Daleckii--Krein/resolvent formula. The kernel projection is orthogonal to all \(e_n\) with \(n\ne0\), and the divided differences with \(f(0)=0\) are finite; the value \(q_\alpha(0,0)\) is never required here. ∎
+ 
+@@ -240,12 +240,12 @@
+ R(t)=\bigl(R_0^{2\alpha}-2\alpha t\bigr)^{1/(2\alpha)},
+ \tag{4.1}
+ \]
+-for \(0\le t\le T_\alpha(R_0)\), where
++for \(0\le t<T_\alpha(R_0)\) (the regular solution; it extends continuously to \(t=T_\alpha(R_0)\) with \(R=0\)), where
+ \[
+ \boxed{\ T_\alpha(R_0)=\frac{R_0^{2\alpha}}{2\alpha}\ }.
+ \tag{4.2}
+ \]
+-The circle collapses to the origin at \(t=T_\alpha(R_0)\), and in rescaled variables
++The circle collapses to the origin at \(t=T_\alpha(R_0)\), and for \(0\le t<T_\alpha(R_0)\) in rescaled variables
+ \[
+ \frac{R(t)}{(T_\alpha(R_0)-t)^{1/(2\alpha)}}
+  =(2\alpha)^{1/(2\alpha)}
+@@ -356,13 +356,13 @@
+   +f(L_0)\!\left(v_1+\frac h2v_0\right).
+ \tag{5.6}
+ \]
+-Take complex \(h=e^{im\theta}\), \(v_0=e_1=e^{i\theta}\), and \(v_1=he_1=e_{m+1}\). The three terms in (5.6) are as follows.
++Take complex \(h=e^{im\theta}\), \(v_0=e_1=e^{i\theta}\), and \(v_1=he_1=e_{m+1}\) (the complex \(h\) is bookkeeping for the two real perturbations \(\cos m\theta\), \(\sin m\theta\); the resulting multipliers for real \(h\) are the same). The three terms in (5.6) are as follows.
+ 
+ * First term: \(f(L_0)e_1=e_1\), so the contribution is \(-\tfrac12 e_{m+1}\).
+ * Third term: \(v_1+\frac h2v_0=\tfrac32 e_{m+1}\), so the contribution is \(\tfrac32|m+1|^{2\alpha}e_{m+1}\).
+ * Middle term: by (2.4),
+   \[
+-  \dot{\widetilde\Delta}_{e_{im}}e_1
++  \dot{\widetilde\Delta}_{e^{im\theta}}e_1
+    =\frac{(m+2)^2}{2}e_{m+1}.
+   \]
+   By (2.7), its contribution is
+@@ -469,7 +469,7 @@
+    \]
+    while \(\mu_0(0^+)=-1\). This matches the order-zero spectral projection onto the orthogonal complement of constants.
+ 
+-**Proof.** Positivity in (5.10) is immediate because \(m-1>0\) and \(m+1>0\). The remaining statements follow by substitution in (5.3). ∎
++**Proof.** Negativity in (5.10) is immediate because \(m-1>0\) and \(m+1>0\). The remaining statements follow by substitution in (5.3). ∎
+ 
+ **Remark 5.3 (What the linearization does and does not say).** Theorem 5.1 is an exact first-variation statement at a circle. It does not by itself prove that a noncircular smooth curve exists or converges globally; fractional quasilinear parabolic estimates are outside the scope of this report. Notice also that a circle is not a stationary solution: the radial mode is scaling, and its sign must be interpreted relative to the evolving family (Corollary 4.2 gives the exact nonlinear analogue).
+ 
+@@ -556,7 +556,7 @@
+ 
+ ## 7. Computational verification
+ 
+-The script `verify.py` performs three independent checks and prints the results saved in `verification_output.txt`.
++The script `source_verify.py` performs three independent checks and prints the results saved in `source_verification_output.txt`.
+ 
+ 1. **Divided differences and closed formula.** For \(\alpha\in\{0.1,0.25,0.5,0.75,0.9,1,1.25\}\) and \(0\le m\le12\), it verifies
+    \[
+--- a/results/proofcheck/DG-2/source_report.md
++++ b/results/proofcheck/DG-2/source_report.md
+@@ -14,7 +14,7 @@
+ 6. for a constant-curvature connection, gives a circle holonomy whose leading defect is of order \(r^{\alpha+1}\) rather than the classical area order \(r^2\);
+ 7. therefore admits no single local curvature scaling that both vanishes for flat connections and recovers ordinary curvature for curved ones. Consequently, no ordinary curvature 2-form satisfying a Bianchi identity can be reconstructed from these holonomies without additional data.
+ 
+-At \(\alpha=1\) every obstruction disappears and the ordinary theory is recovered. A general convolution-kernel theorem shows that, among linear Volterra transports with constant connection coefficient, the cocycle law forces the kernel to be constant—equivalently, up to a scale factor, ordinary first-order differentiation. All theorems below are proved here; classical background is separated in `references.md`.
++At \(\alpha=1\) every obstruction disappears and the ordinary theory is recovered. A general convolution-kernel theorem shows that, among linear Volterra transports with constant connection coefficient, the cocycle law forces the kernel to be constant—equivalently, up to a scale factor, ordinary first-order differentiation. All theorems below are proved here; classical background is separated in `references_source.md`.
+ 
+ ---
+ 
+@@ -61,7 +61,7 @@
+   (I_{0+}^{\alpha}f)(t)=\frac{1}{\Gamma(\alpha)}
+    \int_0^t (t-s)^{\alpha-1}f(s)\,ds. \tag{1.4}
+ \]
+-For (1.3) we take \(f\) absolutely continuous on compact subintervals of \((0,T]\); the matrix case is componentwise.
++For (1.3) we take \(f\) absolutely continuous on compact subintervals of \((0,T]\) and require \(s\mapsto(t-s)^{-\alpha}f'(s)\) to be integrable on \((0,t)\) (for instance \(f\in AC[0,T]\)); the matrix case is componentwise.
+ 
+ We allow \(A\in L^\infty([0,T];\mathrm{Mat}_d(\mathbb K))\) (or piecewise continuous), \(T>0\), and impose the initial condition \(U(0)=I\).
+ 
+@@ -206,7 +206,7 @@
+ \]
+ then \(k\) is constant almost everywhere. Conversely, if \(k\equiv c_0\) is constant, then \(u(t)=e^{-\kappa a c_0 t}\) and (3.3) holds.
+ 
+-*Proof.* Take the Laplace transform of (3.2) for \(\operatorname{Re}s\) sufficiently large:
++*Proof.* Take the Laplace transform of (3.2) for \(\operatorname{Re}s\) sufficiently large (legitimate because \(k\) of exponential order makes \(u\) of exponential order by a Gronwall estimate on (3.2), and \(u\ne0\) since \(u(0)=1\)):
+ \[
+   \widehat u(s)=\frac1s-\kappa a\widehat k(s)\widehat u(s),
+   \qquad\text{so}\qquad
+@@ -245,7 +245,7 @@
+ 
+ ### 3.4 Parametrization and speed dependence
+ 
+-**Theorem 3.4 (failure of reparametrization invariance).** Let \(0<\alpha<1\), \(\kappa>0\), \(L>0\), and let the trivial line bundle over \(\mathbb R\) carry the connection coefficient \(A_{\lambda}=\lambda\,dx\), \(\lambda\ne0\). For \(c\in(-1,1)\) define the strictly increasing \(C^\infty\) map
++**Theorem 3.4 (failure of reparametrization invariance).** Let \(0<\alpha<1\), \(\kappa>0\), \(L>0\), and let the trivial line bundle over \(\mathbb R\) carry the connection coefficient \(A_{\lambda}=\lambda\,dx\), \(\lambda\in\mathbb R\). For \(c\in(-1,1)\) define the strictly increasing \(C^\infty\) map
+ \[
+   \varphi_c(t)=t+c\,t(1-t),\qquad 0\le t\le1,
+ \]
+@@ -322,9 +322,9 @@
+   =\frac{2-R(\alpha)}{\Gamma(2\alpha+1)}>0. \tag{3.13}
+ \]
+ For a nonzero skew-Hermitian \(X\), \(X^2=-X^*X\) is nonzero and negative semidefinite, so \(U^*U-I\) is nonzero for small \(t>0\). This proves (3.11). The expansion for the reversed path is identical with \(X\) replaced by \(-X\), giving (3.12). For \(X=i\theta\sigma_3\), the eigenvalues of \(X\) are \(\pm i\theta\), so \(U(t)\) is unitarily equivalent to
+-\(\operatorname{diag}(E_\alpha(-i\kappa\theta t^\alpha),E_\alpha(i\kappa\theta t^\alpha))\), whose determinant is the product in (3.13) and is not \(1\) for small \(t>0\). \(\square\)
+-
+-**Proposition 3.6 (nonabelian SU(2) concatenation).** Let \(X,Y\in\mathfrak{su}(2)\) with \(X\ne0\) and \(XY\ne YX\); for example, with the Pauli matrices \(\sigma_1,\sigma_3\), take \(X=i\theta\sigma_3\), \(Y=i\theta\sigma_1\). Along \([0,1]\) let the pullback connection coefficient be \(A(t)=\lambda X\) on \((0,1/2]\) and \(A(t)=\lambda Y\) on \((1/2,1]\), with \(\lambda\in\mathbb R\). Let \(U_\lambda(1)\) be the direct solution of (1.5) on \([0,1]\), and let
++\(\operatorname{diag}(E_\alpha(-i\kappa\theta t^\alpha),E_\alpha(i\kappa\theta t^\alpha))\), whose determinant is the product in the display of item 3 and is not \(1\) for small \(t>0\). \(\square\)
++
++**Proposition 3.6 (nonabelian SU(2) concatenation).** Let \(X,Y\in\mathfrak{su}(2)\) with \(X\ne0\) (the condition \(XY\ne YX\) is inessential for (3.14); it only makes the example below genuinely non-abelian); for example, with the Pauli matrices \(\sigma_1,\sigma_3\), take \(X=i\theta\sigma_3\), \(Y=i\theta\sigma_1\). Along \([0,1]\) let the pullback connection coefficient be \(A(t)=\lambda X\) on \((0,1/2]\) and \(A(t)=\lambda Y\) on \((1/2,1]\), with \(\lambda\in\mathbb R\). Let \(U_\lambda(1)\) be the direct solution of (1.5) on \([0,1]\), and let
+ \[
+   U_{\lambda,\mathrm{concat}}
+    =E_\alpha(-\kappa\lambda 2^{-\alpha}Y)\,
+@@ -525,7 +525,7 @@
+ 
+ *Proof.* This is immediate from (5.2), (5.3), and the behavior of \(r^{\alpha-\beta}\) and \(r^{\alpha+1-\beta}\) as \(r\downarrow0\). \(\square\)
+ 
+-**Corollary 5.2 (Bianchi obstruction).** For \(0<\alpha<1\), there is no extraction of a local curvature \(2\)-form \(F_\alpha\) from the Caputo transport \(U_{\gamma,\alpha,\kappa}\) by a single loop-size normalization that (i) assigns zero to flat connections and (ii) recovers the ordinary curvature of a constant-curvature \(U(1)\) connection. Without such a tensor \(F_\alpha\), neither the equation \(d_A F_\alpha=0\) nor a fractional Bianchi identity for it is a well-defined geometric identity. Any ad hoc convention must either give a nonzero "curvature" to flat connections (for \(\beta\le\alpha\)) or diverge on flat connections while recovering curved ones (for \(\beta=\alpha+1\)).
++**Corollary 5.2 (Bianchi obstruction).** For \(0<\alpha<1\), there is no extraction of a local curvature \(2\)-form \(F_\alpha\) from the Caputo transport \(U_{\gamma,\alpha,\kappa}\) by a single loop-size normalization that (i) assigns zero to flat connections and (ii) recovers the ordinary curvature of a constant-curvature \(U(1)\) connection. Without such a tensor \(F_\alpha\), neither the equation \(d_A F_\alpha=0\) nor a fractional Bianchi identity for it is a well-defined geometric identity. In terms of the normalised defect \(r^{-\beta}(U-1)\) the full list is: for \(\beta<\alpha\) both the flat and the curved limits vanish; for \(\beta=\alpha\) the flat limit is the nonzero constant \(\kappa\lambda J_\alpha/\Gamma(\alpha)\) while the curved limit vanishes; for \(\alpha<\beta<\alpha+1\) the flat defect diverges like \(r^{\alpha-\beta}\) while the curved one vanishes; for \(\beta=\alpha+1\) the flat defect diverges like \(r^{-1}\) while the curved one tends to \(-\kappa B2^{\alpha-1}\pi^\alpha/\Gamma(\alpha+1)\ne0\); and for \(\beta>\alpha+1\) both diverge.
+ 
+ *Remark.* This does not rule out that a modified construction involving, for example, the ordinary connection in the kernel, a renormalized subtraction of the path-dependent flat term, or additional directional data could produce a nonlocal curvature-like object. Such a construction would be a different definition and would have to be checked separately; see Section 8.
+ 
+@@ -566,7 +566,7 @@
+ 
+ ## 7. Computational verification
+ 
+-The script `verification.py` (run with Python 3 and mpmath/numpy) checks the analytic formulas and solves the Volterra equation independently by product integration on a graded mesh. The saved output `verification_output.txt` records:
++The script `source_verification.py` (run with Python 3 and mpmath/numpy) checks the analytic formulas and solves the Volterra equation independently by product integration on a graded mesh. The saved output `source_verification_output.txt` records:
+ 
+ 1. the Volterra product-integration solver against the exact Mittag–Leffler formula for constant coefficients (errors of order \(10^{-8}\) at \(N=1000\) graded nodes);
+ 2. the semigroup defect \(E_\alpha(-2^\alpha)-E_\alpha(-1)^2\) for several \(\alpha\in(0,1)\), and its vanishing at \(\alpha=1\);
+--- a/results/proofcheck/GR-1/source_report.md
++++ b/results/proofcheck/GR-1/source_report.md
+@@ -99,7 +99,7 @@
+ \]
+ because \(L_2=\Delta\), which is the sign in the standard lens Poisson equation.
+ 
+-We replace (1.1c) by the fractional Poisson equation
++We replace the third relation of (1.1) by the fractional Poisson equation
+ \[
+ \boxed{\ L_s\psi_s(x):=-(-\Delta_x)^{s/2}\psi_s(x)=2\kappa_s(x) \ }
+ \tag{1.8}
+@@ -197,13 +197,13 @@
+ 
+ As \(s\to2^{-}\),
+ \[
+-c_{2,s}\sim\frac{1}{2\pi(2-s)},\qquad
++c_{2,s}=\frac{1}{2\pi(2-s)}+\frac{\log 2-\gamma_E}{2\pi}+O(2-s),\qquad
+ |x|^{s-2}=1-(2-s)\log|x|+O((2-s)^2),
+ \]
+ so
+ \[
+ -2m c_{2,s}|x|^{s-2}
+-=-\frac{m}{\pi(2-s)}+\frac{m}{\pi}\log|x|+O(2-s).
++=-\frac{m}{\pi(2-s)}+\frac{m}{\pi}\log|x|+\frac{m}{\pi}(\gamma_E-\log 2)+O(2-s).
+ \]
+ Dropping the divergent additive constant gives (2.8); differentiating gives \(\boldsymbol{\alpha}=(m/\pi)\nabla\log r=m x/(\pi r^2)\).
+ 
+@@ -265,7 +265,7 @@
+ \psi_s(r)=-2m c_{2,s}r^{s-2},\qquad
+ \psi_s'(r)=2m c_{2,s}(2-s)r^{s-3}=mK_s r^{-(3-s)},
+ \]
+-which is (3.3). The limit (3.4) was checked in Lemma 1. The solutions of the vector equation \(\boldsymbol{\beta}=\boldsymbol{\theta}-\alpha(r)\boldsymbol{\theta}/r\) must lie on the line through \(\boldsymbol{\beta}\). With \(f(r)=r-\alpha(r)=r-mK_s r^{-p}\), equation \(f(r)=\beta>0\) defines the same-side image and \(f(r)=-\beta\) the opposite-side image. Since \(f'(r)=1+pK_sm\,r^{-p-1}>0\), \(f\) is strictly increasing from \(-\infty\) to \(+\infty\) on \((0,\infty)\), so each equation has a unique root. At \(\beta=0\), the vector equation requires \(r=\alpha(r)\), i.e. \(r^{p+1}=mK_s\), yielding (3.5); by rotation this is a ring. At \(r=\theta_E\),
++which is (3.3). The limit (3.4) follows from \(K_s=2(2-s)c_{2,s}\) and \(c_{2,s}\sim1/(2\pi(2-s))\). The solutions of the vector equation \(\boldsymbol{\beta}=\boldsymbol{\theta}-\alpha(r)\boldsymbol{\theta}/r\) must lie on the line through \(\boldsymbol{\beta}\). With \(f(r)=r-\alpha(r)=r-mK_s r^{-p}\), equation \(f(r)=\beta>0\) defines the same-side image and \(f(r)=-\beta\) the opposite-side image. Since \(f'(r)=1+pK_sm\,r^{-p-1}>0\), \(f\) is strictly increasing from \(-\infty\) to \(+\infty\) on \((0,\infty)\), so each equation has a unique root. At \(\beta=0\), the vector equation requires \(r=\alpha(r)\), i.e. \(r^{p+1}=mK_s\), yielding (3.5); by rotation this is a ring. At \(r=\theta_E\),
+ \[
+ 1-\frac{\alpha(\theta_E)}{\theta_E}=0,
+ \]
+@@ -320,7 +320,7 @@
+ 
+ For the near-caustic limit, put \(y_+=1+\delta\) and \(x_-=1-\varepsilon\). Since \(f(1)=0\) and \(f'(1)=1+p=q\), \(f(1+\delta)=q\delta+O(\delta^2)\), and solving \(f(y_+)=u\), \(f(x_-)=-u\) gives \(\delta,\varepsilon=u/q+O(u^2)\). Then \(1-y^{-q}=q\delta+O(\delta^2)=u+O(u^2)\), while \(\lambda_r(1)=1+p=q\); similarly for \(x_-\). Hence each magnification is \(1/(q u)+O(1)\), giving (3.8).
+ 
+-For the far-source limit, \(y_+=u+u^{-p}+\cdots\) gives \(y_+^{-q}=u^{-q}+O(u^{-2q})\), and expanding the denominator in (3.7a) gives (3.9a). For the negative image, \(x_-^{-p}=u+x_-\), so \(x_-^{-p}\sim u\) and \(x_-\sim u^{-1/p}\). Hence \(x_-^{-q}=(x_-^{-p})^{q/p}\sim u^{q/p}\); substituting into (3.7b) gives \(|\mu_-|\sim p^{-1}u^{-2q/p}\), proving (3.9b).
++For the far-source limit, \(y_+=u+u^{-p}+\cdots\) gives \(y_+^{-q}=u^{-q}+O(u^{-2q})\), and expanding the denominator in (3.7a) gives the first formula of (3.9). For the negative image, \(x_-^{-p}=u+x_-\), so \(x_-^{-p}\sim u\) and \(x_-\sim u^{-1/p}\). Hence \(x_-^{-q}=(x_-^{-p})^{q/p}\sim u^{q/p}\); substituting into (3.7b) gives \(|\mu_-|\sim p^{-1}u^{-2q/p}\), proving the second formula of (3.9).
+ 
+ At \(s=2\), the radial equation for the same-side image is the standard \(u=y-y^{-1}\), giving \(y=(u+\sqrt{u^2+4})/2\). Substitution into (3.7) and simplification yields (3.10). The inequality follows from
+ \[
+@@ -334,7 +334,7 @@
+ 
+ 1. If \(1\le s<2\), then \(\mu_{\rm tot}(u;s)<1\) for all sufficiently large \(u\). At \(s=1\) (\(p=2\)),
+    \[
+-   \mu_{\rm tot}(u;1)=1-\frac{1}{2}u^{-3}+O(u^{-4})<1
++   \mu_{\rm tot}(u;1)=1-\frac{1}{2}u^{-3}+O(u^{-9/2})<1
+    \quad(u\to\infty).
+    \tag{3.11}
+    \]
+@@ -345,10 +345,10 @@
+ 
+ #### Proof
+ 
+-Use (3.9). If \(p<2\) (equivalently \(s>1\)) and \(p>1\), then \(2q/p>q\), so the leading correction to \(\mu_{\rm tot}-1\) as \(u\to\infty\) is \(-(p-1)u^{-q}<0\), hence \(\mu_{\rm tot}<1\) eventually. If \(p=2\) (\(s=1\)), both exponents equal \(q=3\); adding the coefficients gives
+-\[
+-\mu_{\rm tot}=1-\left[(p-1)-\frac1p\right]u^{-q}+O(u^{-2q})
+-=1-\frac12u^{-3}+O(u^{-4}).
++Use (3.9). If \(p<2\) (equivalently \(s>1\)) and \(p>1\), then \(2q/p>q\), so the leading correction to \(\mu_{\rm tot}-1\) as \(u\to\infty\) is \(-(p-1)u^{-q}<0\), hence \(\mu_{\rm tot}<1\) eventually. If \(p=2\) (\(s=1\)), both exponents equal \(q=3\); adding the coefficients gives (writing \(z=1/x_-\), \(z^2=u+1/z\) gives \(z=u^{1/2}+\tfrac12u^{-1}+O(u^{-5/2})\), so \(|\mu_-|=\tfrac12u^{-3}+O(u^{-9/2})\))
++\[
++\mu_{\rm tot}=1-\left[(p-1)-\frac1p\right]u^{-q}+O(u^{-9/2})
++=1-\frac12u^{-3}+O(u^{-9/2}).
+ \]
+ If \(p>2\) (\(s<1\)), then \(2q/p<q\), so the positive term \(p^{-1}u^{-2q/p}\) dominates and \(\mu_{\rm tot}>1\) eventually. The endpoint \(s=2\) is (3.10). ∎
+ 
+@@ -528,7 +528,7 @@
+ 
+ ### Theorem 7 (Local Hessian trace versus fractional source)
+ 
+-Let \(0<s<2\), let \(\kappa\in C_c^\infty(\mathbb R^2)\) be real-valued, and let \(\psi_s\) solve (1.8) in \(\mathcal S'(\mathbb R^2)\). Define the observable weak-lensing convergence from the image Jacobian by
++Let \(0<s<2\), let \(\kappa\in C_c^\infty(\mathbb R^2)\) be real-valued, and let \(\psi_s\) be the solution of (1.8) in \(\mathcal S'(\mathbb R^2)\) normalised by \(\psi_s(x)\to0\) as \(|x|\to\infty\), equivalently \(\psi_s(x)=-2c_{2,s}\int_{\mathbb R^2}\kappa(y)|x-y|^{s-2}\,d^2y\) (the representative used in the proof). Define the observable weak-lensing convergence from the image Jacobian by
+ \[
+ \kappa_{\rm obs}:=\frac12\Delta\psi_s.
+ \tag{5.1}
+@@ -596,7 +596,7 @@
+ \tag{6.1}
+ \]
+ and finite fourth absolute moment \(M_4:=\int_{\mathbb R^2}|y|^4|\kappa(y)|\,d^2y<\infty\) (automatic when \(\kappa\ge0\) on the disk, in which case \(M_4\le m a^4\)).
+-Then for \(R=|x|>a\), the radial deflection magnitude satisfies
++Then for \(R=|x|>a\) (as an $R\to\infty$ asymptotic, uniform for $R\ge 2a$), the radial deflection magnitude satisfies
+ \[
+ \boxed{\
+ \alpha_R(R)=K_s\left[
+@@ -637,7 +637,7 @@
+ \left(1-\frac{2n\cdot y}{R}+\frac{|y|^2}{R^2}\right)^{a_0/2}.
+ \]
+ Using \((1+u)^{a_0/2}=1+\frac{a_0}{2}u+
+-\frac{a_0(a_0-2)}{8}u^2+O(u^3)\) with \(u=-2n\cdot y/R+|y|^2/R^2\), collecting terms through order \(R^{a_0-1}=R^{s-5}\), and integrating, the \(O(R^{s-4})\) dipole term vanishes by circular symmetry. The cubic remainder is bounded by $C M_4 R^{a_0-2}=O(M_4R^{s-7})$, since $|y|\le a$ and $R>a$ give convergence of the Taylor remainder uniformly in direction. The order-\(R^{s-5}\) vector integral is
++\frac{a_0(a_0-2)}{8}u^2+O(u^3)\) with \(u=-2n\cdot y/R+|y|^2/R^2\), collecting terms through order \(R^{a_0-1}=R^{s-5}\), and integrating, the \(O(R^{s-4})\) dipole term vanishes by circular symmetry. The cubic (degree-three) terms are odd in $y$ and integrate to zero by circular symmetry; the quartic remainder is bounded by $C M_4 R^{a_0-3}=O(M_4R^{s-7})$, since $|y|\le a$ and $R>a$ give convergence of the Taylor remainder uniformly in direction. The order-\(R^{s-5}\) vector integral is
+ \[
+ \int\kappa(y)\left\{
+ n\left[\frac{a_0}{2}|y|^2+\frac{a_0(a_0-2)}{2}(n\cdot y)^2\right]
+@@ -689,7 +689,7 @@
+ 
+ ## 8. Verification performed
+ 
+-The script [`verification.py`](verification.py) was run with Python 3, SymPy 1.14, mpmath 1.3, and SciPy/NumPy. Its saved output is [`verification_output.txt`](verification_output.txt). It verifies:
++The script [`source_verification.py`](source_verification.py) was run with Python 3, SymPy 1.14, mpmath 1.3, and SciPy/NumPy. Its saved output is [`source_verification_output.txt`](source_verification_output.txt). It verifies:
+ 
+ - symbolic identities \(K_s=2(2-s)c_{2,s}=2^{2-s}\Gamma(2-s/2)/(\pi\Gamma(s/2))\), \(\lim_{s\to2}K_s=1/\pi\), \(C(2,\gamma)=-(2-\gamma)^2\), \(D(2,\gamma)=2\kappa_0/(2-\gamma)\), and \(\lim_{\gamma\to s}D=2^{2-s}\kappa_0\Gamma(1-s/2)/\Gamma(s/2)\);
+ - 50-digit root solves for the two point-lens images, exact magnification formulas, near-caustic and far-image asymptotics, the GR analytic magnification formula, and the large-source magnification sign transition at \(s=1\);
+@@ -714,4 +714,4 @@
+ 
+ ## References
+ 
+-See [`references.md`](references.md) for the separation between classical/prior material and results derived in this report.
++See [`references_source.md`](references_source.md) for the separation between classical/prior material and results derived in this report.
+--- a/results/proofcheck/PDE-2/source_report.md
++++ b/results/proofcheck/PDE-2/source_report.md
+@@ -5,7 +5,7 @@
+ 1. an exact Mittag--Leffler mode solution and its positivity/contraction (Theorem 1);
+ 2. the exact normal derivative at $x=0$ and its short-time boundary-layer asymptotics, with a limiting boundary-layer profile (Theorem 2);
+ 3. a sharp $L^p$ gradient-concentration threshold at $p=1$, with exact leading constants for every $1\le p<\infty$ (Theorem 3);
+-4. an exact classification of spatial regularity: the Caputo semigroup gains exactly one power of the Dirichlet Laplacian $A=-\partial_{xx}$ and no more, together with a sharp $H^{3/2}(\mathbb R)$ threshold for the zero extension of the constant-data solution (Theorem 4 and Corollary 4.3);
++4. an exact classification of spatial regularity: the Caputo semigroup gains exactly one power of the Dirichlet Laplacian $A=-\partial_{xx}$ and no more, together with a sharp $H^{3/2}(\mathbb R)$ threshold for the zero extension of the constant-data solution (Theorem 4 and Corollary 4.2);
+ 5. exact large-time algebraic asymptotics and a two-term boundary-derivative expansion (Theorem 5);
+ 6. an exact identity separating the Caputo and Riemann--Liouville solutions with the same spectral initial datum, with the $t^{\alpha-1}$ Riemann--Liouville initial layer (Theorem 6).
+ 
+@@ -170,7 +170,7 @@
+   \tag{2.8}
+   $$
+ 
+-*Proof sketch.* This is the one-parameter Mittag--Leffler density, uniquely characterized by its Laplace transform $E_\alpha(-\lambda)$; it is **not** the inverse $\alpha$-stable subordinator density. At $\alpha=\frac12$, for example, $p_{1/2}(s)=\pi^{-1/2}e^{-s^2/4}$ (half-normal), whereas the inverse Lévy density is $(2\sqrt\pi)^{-1}s^{-3/2}e^{-1/(4s)}$ and has Laplace transform $e^{-\sqrt\lambda}$. Existence and complete monotonicity follow from Pollard's theorem; (2.7) comes from the Taylor series of $E_\alpha(-\lambda)$ at $\lambda=0$; and the small-$s$ value $p_\alpha(0+)=1/\Gamma(1-\alpha)$ requires Pollard's density asymptotics or a Tauberian theorem, not Abelian comparison alone. For (2.8), use $e^{-c y^2/s}\le C_N(s/y^2)^N$ for $y>0$ and the finiteness of $\int s^{N-1/2}p_\alpha(s)\,ds$ (boundedness near $0$ and (2.7) for the integer moment above $N-\frac12$). $\square$
++*Proof sketch.* This is the one-parameter Mittag--Leffler density, uniquely characterized by its Laplace transform $E_\alpha(-\lambda)$; equivalently, it is the law at time $1$ of the inverse $\alpha$-stable subordinator (Laplace exponent $\lambda^\alpha$). At $\alpha=\frac12$, for example, $p_{1/2}(s)=\pi^{-1/2}e^{-s^2/4}$ (half-normal) is the inverse-subordinator density, whereas $(2\sqrt\pi)^{-1}s^{-3/2}e^{-1/(4s)}$ is the density of the $\frac12$-stable subordinator itself (Laplace transform $e^{-\sqrt\lambda}$), not of its inverse. Existence and complete monotonicity follow from Pollard's theorem; (2.7) comes from the Taylor series of $E_\alpha(-\lambda)$ at $\lambda=0$; and the small-$s$ value $p_\alpha(0+)=1/\Gamma(1-\alpha)$ requires Pollard's density asymptotics or a Tauberian theorem, not Abelian comparison alone. For (2.8), use $e^{-c y^2/s}\le C_N(s/y^2)^N$ for $y>0$ and the finiteness of $\int s^{N-1/2}p_\alpha(s)\,ds$ (boundedness near $0$ and (2.7) for the integer moment above $N-\frac12$). $\square$
+ 
+ **Lemma 2.3 (Heat equation on $(0,L)$ and its boundary layer).** Let $h_L(s,y)$ solve the classical heat equation $\partial_s h=\partial_{yy}h$ on $(0,L)$ with $h_L(s,0)=h_L(s,L)=0$ and $h_L(0,y)=1$ on $(0,L)$. Then:
+ 1. the method-of-images formula
+@@ -195,21 +195,21 @@
+ 
+ *Proof sketch.* Formula (2.9) follows by integrating the Dirichlet heat kernel against the initial datum $1$ (equivalently, odd $2L$-periodic extension). The limit (2.10) is immediate from the $k=0$ term. For (2.11), if $L\ge\sqrt s$ use $|y-kL|\ge (|k|-\frac12)L\ge \frac{|k|-1/2}{1}\sqrt s$ and
+ $\sum_{k\ge1}e^{-(k-1/2)^2 L^2/(4s)}\le C e^{-L^2/(16s)}\le C e^{-y^2/(4s)}$; if $L<\sqrt s$, use the eigenfunction series
+-$\partial_y h_L(s,y)=\sum_{m\ \mathrm{odd}}\frac{4}{L}e^{-m^2\pi^2s/L^2}\cos(m\pi y/L)$ and $e^{-y^2/(4s)}\ge e^{-1/16}$. $\square$
++$\partial_y h_L(s,y)=\sum_{m\ \mathrm{odd}}\frac{4}{L}e^{-m^2\pi^2s/L^2}\cos(m\pi y/L)$ and $e^{-y^2/(4s)}\ge e^{-1/16}$; with $u=s/L^2>1$, $\frac{4}{L}e^{-\pi^2s/L^2}=4\sqrt u\,s^{-1/2}e^{-\pi^2 u}\le Cs^{-1/2}$ absorbs the $1/L$ factor. $\square$
+ 
+ **Lemma 2.4 (Euler--Maclaurin with remainder).** Let $f\in C^4[0,\infty)$ satisfy $f^{(j)}\in L^1(0,\infty)$ for $0\le j\le4$ and $f^{(j)}(\infty)=0$. Then for $0<\delta\le1$,
+ $$
+ \sum_{n=1}^\infty f(n\delta)=\frac{1}{\delta}\int_0^\infty f(u)\,du-\frac{f(0)}{2}+O(\delta),
+ \tag{2.12}
+ $$
+-where the $O(\delta)$ constant is bounded by $\frac{\delta}{12}\int_0^\infty|f'(u)|\,du$ plus standard integrable remainder terms. Consequently, for even $f$ ($f'(0)=0$),
++where the $O(\delta)$ constant is $-\frac{\delta}{12}f'(0)$, bounded in absolute value by $\frac{\delta}{12}|f'(0)|\le\frac{\delta}{12}\int_0^\infty|f''(u)|\,du$, plus standard integrable remainder terms. Consequently, for even $f$ ($f'(0)=0$),
+ $$
+ \sum_{\substack{n\ge1\\ n\ \mathrm{odd}}} f(n\delta)
+ =\frac{1}{2\delta}\int_0^\infty f(u)\,du+O(\delta^3).
+ \tag{2.13}
+ $$
+ 
+-*Proof.* Standard Euler--Maclaurin applied to $n\ge1$ and to the even subsequence $n=2m$; subtracting cancels the endpoint constant and the $\delta f'(0)/12$ term. $\square$
++*Proof.* Standard Euler--Maclaurin applied to $n\ge1$ and to the even subsequence $n=2m$; subtracting removes the endpoint constant and leaves $+\frac{\delta}{12}f'(0)+O(\delta^3)$ (the $\delta f'(0)$ terms add: $-\frac{\delta}{12}f'(0)$ for $n\ge1$ and $-\frac{2\delta}{12}f'(0)$ for $n=2m$), which vanishes for even $f$ (then also $f'''(0)=0$). $\square$
+ 
+ ---
+ 
+@@ -313,7 +313,7 @@
+ For fixed $s>0,y\ge0$, $h_\pi(t^\alpha s,t^{\alpha/2}y)\to\operatorname{erf}(y/(2\sqrt s))$ by (2.10) (with the domain length $L_\pi=\pi/t^{\alpha/2}\to\infty$ after scaling), and the bound $0\le h\le1$ permits dominated convergence, giving the first limit in (3.7). Differentiating (3.3) (justified by (2.11) and integrability of $s^{-1/2}p_\alpha$ from (2.8)) gives
+ $$
+ \partial_x U_\alpha(t,t^{\alpha/2}y)
+-=\frac{1}{t^{\alpha/2}}\int_0^\infty \partial_y h_\pi(t^\alpha s,t^{\alpha/2}y)\,p_\alpha(s)\,ds;
++=\frac{1}{t^{\alpha/2}}\int_0^\infty \partial_y h_t(s,y)\,p_\alpha(s)\,ds;
+ \tag{3.13}
+ $$
+ by (2.10), the scaled derivative tends to $G_\alpha(y)$. Formula (3.8) follows from $E_\alpha(-u^2)=\int_0^\infty e^{-u^2s}p_\alpha(s)\,ds$ and
+@@ -397,7 +397,7 @@
+ This also agrees with the direct spectral Parseval identity
+ $\|\partial_xU_\alpha(t,\cdot)\|_{L^2}^2=\frac{8}{\pi}\sum_{n\ \mathrm{odd}}E_\alpha(-n^2t^\alpha)^2$. $\square$
+ 
+-**Remark 3.1 (Weak-$L^1$ concentration).** From (3.18)--(3.19) and $q_t\to G_\alpha$ one also obtains the distributional scaling of the boundary layer: for any $\lambda>0$,
++**Remark 3.1 (Weak-$L^1$ concentration).** From (3.18)--(3.19), the locally uniform convergence $q_t\to G_\alpha$ on $[0,\infty)$ (from (3.22) and (2.11) by dominated convergence) and the strict decrease of $G_\alpha$ (from (3.6)), one also obtains the distributional scaling of the boundary layer: for any regular value $\lambda>0$ of $G_\alpha$ (so that $\operatorname{meas}\{G_\alpha=\lambda\}=0$),
+ $$
+ \operatorname{meas}\{x\in(0,\pi):|\partial_xU_\alpha(t,x)|>t^{-\alpha/2}\lambda\}
+ \sim 2\,t^{\alpha/2}\,\operatorname{meas}\{y>0:G_\alpha(y)>\lambda\}
+@@ -589,7 +589,7 @@
+    \lim_{t\downarrow0}t^{1-\alpha}V_\alpha(t)=\frac{u_0}{\Gamma(\alpha)}.
+    \tag{3.43}
+    $$
+-   In contrast, the Caputo solution satisfies $u_\alpha(t)\to u_0$ in $L^2$ (Theorem 1). Thus the Riemann--Liouville problem with the same spectral initial datum has a singular sixfold weaker short-time behavior $t^{\alpha-1}$, while the Caputo problem is bounded at $t=0$; the exact intertwining is (3.41).
++   In contrast, the Caputo solution satisfies $u_\alpha(t)\to u_0$ in $L^2$ (Theorem 1). Thus the Riemann--Liouville problem with the same spectral initial datum has a singular short-time behavior $t^{\alpha-1}$, while the Caputo problem is bounded at $t=0$; the exact intertwining is (3.41).
+ 3. For $u_0\equiv1$ the Caputo solution has the nonzero boundary derivative (3.34) for every $t>0$, while the Riemann--Liouville solution is given by the absolutely convergent series (3.41); in particular the identity (1.5) gives the inhomogeneous relation
+    $$
+    D_{0+}^\alpha U_\alpha(t,x)=-A U_\alpha(t,x)+\frac{t^{-\alpha}}{\Gamma(1-\alpha)}.
+@@ -630,12 +630,12 @@
+ 
+ ## 5. Numerical verification
+ 
+-A complete double-precision verification is provided in [verify_fractional_caputo.py](verify_fractional_caputo.py), with saved output in [verification_output.txt](verification_output.txt). It uses the integral representation (2.5) for $E_\alpha(-x)$ (checked against the exact identity $E_{1/2}(-x)=e^{x^2}\operatorname{erfc}(x)$ to $5.6\times10^{-17}$), adaptive quadrature, and Euler--Maclaurin tail sums. The main checks are:
+-
+-1. **Mellin integral (3.10).** For $\alpha=0.25,0.5,0.75$, numerical quadrature gives $\int_0^\infty E_\alpha(-u^2)\,du$ agreeing with $\pi/(2\Gamma(1-\alpha/2))$ to $\le5.3\times10^{-15}$.
+-2. **Short-time boundary derivative (3.5).** At $\delta=t^{\alpha/2}=0.03,0.05,0.1,0.2$, the scaled series $(4/\pi)^{-1}t^{\alpha/2}\sum_{n\ \mathrm{odd}}E_\alpha(-n^2t^\alpha)$ agrees with $1/\Gamma(1-\alpha/2)$ to relative error below $2\times10^{-7}$ (and below $10^{-12}$ for several points); see [verification_output.txt](verification_output.txt), block [4].
+-3. **Boundary-layer profile (3.7)--(3.8).** The scaled Fourier series $q_t(y)$ at $y=0.5,1,2,4$ agrees with the independently quadrature-computed $G_\alpha(y)=(2/\pi)\int_0^\infty E_\alpha(-u^2)\cos(uy)\,du$ to $10^{-6}$ or better (block [5]); $G_\alpha(0)$ agrees with $1/\Gamma(1-\alpha/2)$ to $\le3.4\times10^{-15}$ (block [3]).
+-4. **Sharp $L^p$ constants.** For $p=2$, the exact spectral sum $\delta^{1/2}\sqrt{8/\pi\sum_{\mathrm{odd}}E_\alpha(-n^2\delta^2)^2}$ agrees with $2\sqrt{I_{2,\alpha}/\pi}$ to $<10^{-8}$ relative error, and the independent numerical integral $\sqrt{2\int G_\alpha^2}$ agrees with $2\sqrt{I_{2,\alpha}/\pi}$ to $<1.3\times10^{-11}$ (block [6]). For $p=1$ and $p=3$ the scaled profile integrals give $2$ and the predicted $[2\int G_\alpha^3]^{1/3}$ to about $10^{-5}$ (block [7]).
++A complete double-precision verification is provided in [source_verify_fractional_caputo.py](source_verify_fractional_caputo.py), with saved output in [source_verification_output.txt](source_verification_output.txt). It uses the integral representation (2.5) for $E_\alpha(-x)$ (checked against the exact identity $E_{1/2}(-x)=e^{x^2}\operatorname{erfc}(x)$ to $5.6\times10^{-17}$), adaptive quadrature, and Euler--Maclaurin tail sums. The main checks are:
++
++1. **Mellin integral (3.10).** For $\alpha=0.25,0.5,0.75$, numerical quadrature gives $\int_0^\infty E_\alpha(-u^2)\,du$ agreeing with $\pi/(2\Gamma(1-\alpha/2))$ to $\le5.4\times10^{-15}$.
++2. **Short-time boundary derivative (3.5).** At $\delta=t^{\alpha/2}=0.03,0.05,0.1,0.2$, the scaled series $(4/\pi)t^{\alpha/2}\sum_{n\ \mathrm{odd}}E_\alpha(-n^2t^\alpha)$ agrees with $1/\Gamma(1-\alpha/2)$ to relative error below $2\times10^{-7}$ (and below $10^{-12}$ for several points); see [source_verification_output.txt](source_verification_output.txt), block [4].
++3. **Boundary-layer profile (3.7)--(3.8).** The scaled Fourier series $q_t(y)$ at $y=0.5,1,2,4$ agrees with the independently quadrature-computed $G_\alpha(y)=(2/\pi)\int_0^\infty E_\alpha(-u^2)\cos(uy)\,du$ to $7\times10^{-6}$ or better (block [5]); $G_\alpha(0)$ agrees with $1/\Gamma(1-\alpha/2)$ to $\le3.4\times10^{-15}$ (block [3]).
++4. **Sharp $L^p$ constants.** For $p=2$, the exact spectral sum $\delta^{1/2}\sqrt{8/\pi\sum_{\mathrm{odd}}E_\alpha(-n^2\delta^2)^2}$ agrees with $2\sqrt{I_{2,\alpha}/\pi}$ to $<10^{-8}$ relative error for $\delta\le0.1$ (and to $<3\times10^{-6}$ at $\delta=0.2$), and the independent numerical integral $\sqrt{2\int G_\alpha^2}$ agrees with $2\sqrt{I_{2,\alpha}/\pi}$ to $<1.3\times10^{-11}$ (block [6]). For $p=1$ and $p=3$ the scaled profile integrals give $2$ and the predicted $[2\int G_\alpha^3]^{1/3}$ to about $3\times10^{-4}$ for $p=1$ and $10^{-5}$ for $p=3$ (block [7]).
+ 5. **Large-time expansion (3.38).** At $t=10^4$ the boundary derivative agrees with the two-term asymptotic to relative errors consistent with the $O(t^{-3\alpha})$ remainder, and $t^\alpha\partial_x U_\alpha(t,0+)\to\pi/(2\Gamma(1-\alpha))$ (block [8]).
+ 6. **One-power threshold (Corollary 4.1) and Caputo--Riemann--Liouville identity (2.3).** The odd-series partial sums $\sum_{n\ \mathrm{odd}}n^{4\gamma-2}$ show the critical exponent $\gamma=\frac14$ (block [9]); the finite-difference check of $\frac{d}{dt}E_\alpha(-\lambda t^\alpha)=-\lambda t^{\alpha-1}E_{\alpha,\alpha}(-\lambda t^\alpha)$ agrees to relative error $\le1.6\times10^{-9}$ (block [10]).
+ 7. **Exact Parseval identity (3.17).** Verified directly in the same block [6].
+--- a/results/proofcheck/QM-1/source_report.md
++++ b/results/proofcheck/QM-1/source_report.md
+@@ -30,13 +30,13 @@
+    \tag{0.2}
+    \]
+    The sharp sign theorem is \(\kappa(\alpha)<0\) for \(0<\alpha<1\), \(\kappa(1)=0\), and \(\kappa(\alpha)>0\) for \(1<\alpha\le2\) (Lemma 2.2, Theorem 2.3). Thus probability is lost to second order for \(\alpha<1\), and gained for the zero-first-derivative Caputo branch with \(\alpha>1\).
+-3. For every nonzero eigenstate \(H\phi=E\phi\), the mode ratio is \(|E_{\alpha}(-iy)|^{2}\) with \(y=\tau^{1-\alpha}Et^{\alpha}/\hbar\). For \(0<\alpha<1\) it decreases initially and tends to \(0\) as \(y\to\infty\); for \(1<\alpha\le2\) it increases initially and grows exponentially for large \(y\); only \(\alpha=1\) gives constant modulus (Corollary 2.5).
+-4. Riemann–Liouville and zero-extended Marchaud derivatives have a different natural initial datum and a singular propagator \(t^{\alpha-1}E_{\alpha,\alpha}(At^{\alpha})\). For nonzero datum it diverges as \(t\downarrow0\); its squared norm is time-integrable near \(0\) exactly when \(\alpha>1/2\) (Proposition 2.6 and 2.7).
++3. For every nonzero eigenstate \(H\phi=E\phi\), the mode ratio is \(|E_{\alpha}(-iy)|^{2}\) with \(y=\tau^{1-\alpha}Et^{\alpha}/\hbar\). For \(0<\alpha<1\) it decreases initially and tends to \(0\) as \(y\to\infty\); for \(1<\alpha\le2\) it increases initially and grows exponentially for large \(y\); only \(\alpha=1\) gives constant modulus (Corollary 2.6).
++4. Riemann–Liouville and zero-extended Marchaud derivatives have a different natural initial datum and a singular propagator \(t^{\alpha-1}E_{\alpha,\alpha}(At^{\alpha})\). For nonzero datum it diverges as \(t\downarrow0\); its squared norm is time-integrable near \(0\) exactly when \(\alpha>1/2\) (Propositions 2.7 and 2.8).
+ 5. The natural fractional flux gives an exact local continuity equation with a generally nonzero source \(S_{f}\) (Theorem 3.1). For a periodic free plane wave the source is explicit and nonzero (Proposition 3.2).
+ 6. The fractional Liouville–von Neumann equation in an energy eigenbasis has a trace-preserving Schur-multiplier solution. For \(0<\alpha\le1\) this map is completely positive, whereas for \(\alpha=3/2\) (with zero first derivative) it is not even positive: an explicit three-level determinant calculation gives a negative determinant (Theorems 4.1, 4.2 and Counterexample 4.4).
+ 7. Fractional Caputo derivatives fail the product rule; consequently the fractional Schrödinger state map and the fractional Liouville map disagree even for pure states (Proposition 4.3). The \(0<\alpha\le1\) complete-positivity result is therefore not a unitary pure-state dynamics.
+ 
+-All numerical checks quoted below are reproduced by `verify.py` and saved in `verify_output.txt`.
++All numerical checks quoted below are reproduced by `source_verify.py` and saved in `source_verify_output.txt`.
+ 
+ ---
+ 
+@@ -44,7 +44,7 @@
+ 
+ ### 1.1 Fractional operators
+ 
+-Let \(f\in AC([0,T];\mathcal H)\) for \(0<\alpha<1\), and let \(f'\in AC\) for \(1<\alpha<2\), where \(\mathcal H\) is a complex Hilbert space. The Riemann–Liouville integral is
++Let \(f\in AC([0,T];\mathcal H)\) for \(0<\alpha<1\), and let \(f'\in AC\) for \(1<\alpha\le2\), where \(\mathcal H\) is a complex Hilbert space. The Riemann–Liouville integral is
+ 
+ \[
+  I_{0+}^{\beta}f(t)=\frac{1}{\Gamma(\beta)}
+@@ -70,6 +70,8 @@
+ \tag{1.3}
+ \]
+ 
++At the endpoint \(\alpha=2\) we set \({}^{C}D_{0+}^{2}f:=f''\) and \(D_{0+}^{2}f:=f''\) (the zero-first-derivative endpoint of (1.3)).
++
+ For \(0<\alpha<1\), the zero-extended left Marchaud derivative is
+ 
+ \[
+@@ -90,7 +92,7 @@
+ \tag{1.5}
+ \]
+ 
+-and, for \(1<\alpha<2\),
++and, for \(1<\alpha\le2\),
+ 
+ \[
+  D_{0+}^{\alpha}f(t)
+@@ -113,7 +115,7 @@
+  \mathcal L[{}^{C}D_{0+}^{\alpha}f](s)
+  =\begin{cases}
+  s^{\alpha}\widehat f(s)-s^{\alpha-1}f(0),&0<\alpha<1,\\[2mm]
+- s^{\alpha}\widehat f(s)-s^{\alpha-1}f(0)-s^{\alpha-2}f'(0),&1<\alpha<2.
++ s^{\alpha}\widehat f(s)-s^{\alpha-1}f(0)-s^{\alpha-2}f'(0),&1<\alpha\le2.
+  \end{cases}
+ \tag{1.7}
+ \]
+@@ -197,7 +199,7 @@
+    {}^{C}D_{0+}^{\alpha}f=\lambda f,\qquad f(0)=1
+    \]
+    is \(f(t)=E_{\alpha}(\lambda t^{\alpha})\).
+-2. For \(1<\alpha<2\), the unique solution of
++2. For \(1<\alpha\le2\), the unique solution of
+    \[
+    {}^{C}D_{0+}^{\alpha}f=\lambda f,\qquad f(0)=1,\quad f'(0)=0
+    \]
+@@ -205,7 +207,7 @@
+ 3. If \(A\) is a bounded operator on \(\mathcal H\) and \(\psi_0\in\mathcal H\), then the unique solution of
+    \[
+    {}^{C}D_{0+}^{\alpha}\psi=A\psi,\qquad
+-   \psi(0)=\psi_0,\quad(\psi'(0)=0\text{ if }1<\alpha<2)
++   \psi(0)=\psi_0,\quad(\psi'(0)=0\text{ if }1<\alpha\le2)
+    \]
+    is
+    \[
+@@ -220,7 +222,7 @@
+ =\frac{\Gamma(\alpha k+1)}{\Gamma(\alpha k+1-\alpha)}t^{\alpha(k-1)}
+ =\frac{\Gamma(\alpha k+1)}{\Gamma(\alpha(k-1)+1)}t^{\alpha(k-1)}.
+ \]
+-The \(k=0\) term is constant and has Caputo derivative \(0\). Summing yields \({}^{C}D_{0+}^{\alpha}E_{\alpha}(\lambda t^{\alpha})=\lambda E_{\alpha}(\lambda t^{\alpha})\). The Laplace transform (1.7) gives \(\widehat f(s)=s^{\alpha-1}/(s^{\alpha}-\lambda)\) for \(0<\alpha<1\), and the same with \(f'(0)=0\) for \(1<\alpha<2\); uniqueness follows from (1.10). The bounded-operator statement follows by norm convergence of the series on compact time intervals and uniqueness of the equivalent Volterra equation \(I_{0+}^{\alpha}({}^{C}D^\alpha\psi)=\psi-\psi_0\) (plus the linear term, which vanishes here for \(1<\alpha<2\)). ∎
++The \(k=0\) term is constant and has Caputo derivative \(0\). Summing yields \({}^{C}D_{0+}^{\alpha}E_{\alpha}(\lambda t^{\alpha})=\lambda E_{\alpha}(\lambda t^{\alpha})\). The Laplace transform (1.7) gives \(\widehat f(s)=s^{\alpha-1}/(s^{\alpha}-\lambda)\) for \(0<\alpha<1\), and the same with \(f'(0)=0\) for \(1<\alpha\le2\); uniqueness follows from the equivalent Volterra equation \(I_{0+}^{\alpha}({}^{C}D_{0+}^{\alpha}f)=f-f(0)\) (equal to \(f-f(0)-tf'(0)\) when \(1<\alpha\le2\)). The bounded-operator statement follows by norm convergence of the series on compact time intervals and uniqueness of the equivalent Volterra equation \(I_{0+}^{\alpha}({}^{C}D^\alpha\psi)=\psi-\psi_0\) (plus the linear term, which vanishes here for \(1<\alpha\le2\)). ∎
+ 
+ *Remark.* For unbounded self-adjoint \(H\), (0.1) may be interpreted by spectral calculus as
+ \[
+@@ -324,7 +326,7 @@
+    U_{\alpha}(t+s)x\ne U_{\alpha}(t)U_{\alpha}(s)x.
+    \tag{2.7}
+    \]
+-   More precisely, equality \(U_{\alpha}(t+s)=U_{\alpha}(t)U_{\alpha}(s)\) for all small \(t,s\) forces \(\alpha=1\).
++   More precisely, for \(A\ne0\), equality \(U_{\alpha}(t+s)=U_{\alpha}(t)U_{\alpha}(s)\) for all small \(t,s\) forces \(\alpha=1\) (in general the conclusion is \(\alpha=1\) or \(A=0\)).
+ 
+ *Proof.* (1) The order-\(t^{\alpha}\) term in
+ \(\|U_\alpha(t)x\|^2=\|x\|^2+\frac{2t^\alpha}{\Gamma(\alpha+1)}\Re\langle x,Ax\rangle+O(t^{2\alpha})\)
+@@ -374,7 +376,7 @@
+   because \(0<\pi/(2\alpha)<\pi/2\) for \(\alpha>1\).
+ 
+ **Corollary 2.6** (fractional energy eigenstates). Let \(H\phi_E=E\phi_E\), \(E\ne0\), and set
+-\(\Omega_E=\tau^{1-\alpha}E/\hbar\). The scalar Caputo solution with \(\psi_E(0)=\phi_E\) (and zero first derivative if \(1<\alpha<2\)) is
++\(\Omega_E=\tau^{1-\alpha}E/\hbar\). The scalar Caputo solution with \(\psi_E(0)=\phi_E\) (and zero first derivative if \(1<\alpha\le2\)) is
+ \[
+  \psi_E(t)=f_{\alpha}(t)\phi_E,\qquad
+  f_{\alpha}(t)=E_{\alpha}(-i\Omega_E t^{\alpha}).
+@@ -401,7 +403,7 @@
+ 
+ More explicitly, for \(E>0\) one has \(\Omega_E t^\alpha=+y_E\) and the argument of \(E_\alpha\) is \(-iy_E\); for \(E<0\) one has \(\Omega_E t^\alpha=-y_E\) and the argument is \(+iy_E=\overline{-iy_E}\). In both branches the modulus is the same, because \(E_\alpha(\bar z)=\overline{E_\alpha(z)}\), and the exponential rate (2.13) applies without change. ∎
+ 
+-Numerical check (`verify_output.txt`, Sections 2 and 4): for \(\alpha=0.5\) and \(0.8\), \(|E_\alpha(-iy)|^2\) decreases from \(1\) (at \(y=0\)) toward \(0\), while for \(\alpha=1.2,1.5,2\) it increases without bound; for example at \(y=10\), the values are \(0.003216\) (\(\alpha=0.5\)), \(46.385\) (\(\alpha=1.5\)), and \(21.770\) (\(\alpha=2\)).
++Numerical check (`source_verify_output.txt`, Sections 2 and 4): for \(\alpha=0.5\) and \(0.8\), \(|E_\alpha(-iy)|^2\) decreases from \(1\) (at \(y=0\)) toward \(0\), while for \(\alpha=1.2,1.5,2\) it increases without bound; for example at \(y=10\), the values are \(0.003216\) (\(\alpha=0.5\)), \(46.385\) (\(\alpha=1.5\)), and \(21.770\) (\(\alpha=2\)).
+ 
+ ### 2.6 Riemann–Liouville and Marchaud derivatives
+ 
+@@ -462,7 +464,7 @@
+ \]
+ ∎
+ 
+-Numerical check (`verify_output.txt`, Section 5): for \(\alpha=0.5\), the modulus of the RL mode at \(t=10^{-7}\) is \(1784.1240\), versus the leading singularity \(t^{\alpha-1}/\Gamma(\alpha)=1784.1241\); ratios approach \(1\).
++Numerical check (`source_verify_output.txt`, Section 5): for \(\alpha=0.5\), the modulus of the RL mode at \(t=10^{-7}\) is \(1784.1240\), versus the leading singularity \(t^{\alpha-1}/\Gamma(\alpha)=1784.1241\); ratios approach \(1\).
+ 
+ ---
+ 
+@@ -605,7 +607,7 @@
+  S_f(x,t)=2\Omega_k|\phi_k(x)|^{2}
+  \operatorname{Im}\bigl(\overline{f(t)}\,g(t)\bigr)
+  =\frac{1}{L}\frac{d}{dt}|f(t)|^{2}
+- =\frac{1}{L}\frac{\partial}{\partial t}|\psi_k(x,t)|^{2}.
++ =\frac{\partial}{\partial t}|\psi_k(x,t)|^{2}.
+ \tag{3.13}
+ \]
+ For \(\alpha<1\), \(k\ne0\), and sufficiently small \(t>0\), this is nonzero and negative:
+@@ -633,7 +635,7 @@
+ \]
+ Hence (3.13). Finally, from \(|f|^{2}=1+\kappa(\alpha)\Omega_k^{2}t^{2\alpha}+O(t^{3\alpha})\), its derivative is \(2\alpha\kappa(\alpha)\Omega_k^{2}t^{2\alpha-1}+O(t^{3\alpha-1})\), giving (3.14). Also the spatial flux (3.4) is proportional to \(ik\overline f g-(-ik)f\overline g=2ik\Re(\overline f g)\), independent of \(x\), so its divergence vanishes. ∎
+ 
+-Numerical check (`verify_output.txt`, Section 6): at \(\alpha=0.5\), \(\Omega=0.5\), \(t=0.5\), the source divided by \(|\phi|^{2}\), the analytic derivative \(d|f|^{2}/dt\), and a numerical finite difference agree to \(2.2\times10^{-65}\).
++Numerical check (`source_verify_output.txt`, Section 6): at \(\alpha=0.5\), \(\Omega=0.5\), \(t=0.5\), the source divided by \(|\phi|^{2}\), the analytic derivative \(d|f|^{2}/dt\), and a numerical finite difference agree to \(2.2\times10^{-65}\).
+ 
+ ---
+ 
+@@ -652,7 +654,7 @@
+  \qquad \rho(0)=\rho_0,
+ \tag{4.1}
+ \]
+-with ordinary derivative datum \(\rho'(0)=0\) added when \(1<\alpha<2\). Since the Caputo derivative acts entrywise,
++with ordinary derivative datum \(\rho'(0)=0\) added when \(1<\alpha\le2\). Since the Caputo derivative acts entrywise,
+ \[
+  {}^{C}D_{0+}^{\alpha}\rho_{mn}
+  =-i\Omega_{mn}\rho_{mn},
+@@ -692,7 +694,7 @@
+  \qquad s\ge0.
+ \tag{4.6}
+ \]
+-Analytic continuation to the imaginary axis gives the characteristic function
++Analytic continuation to the imaginary axis (justified by dominated convergence: \(F(s):=\int e^{-s\lambda}d\mu_\alpha(\lambda)\) and \(E_\alpha(-s)\) are analytic on \(\operatorname{Re}s>0\) and agree on \((0,\infty)\), hence on \(\operatorname{Re}s>0\); putting \(s=\varepsilon+iu\), \(\varepsilon\downarrow0\), gives \(E_\alpha(-(\varepsilon+iu))\to E_\alpha(-iu)\) and \(\int e^{-(\varepsilon+iu)\lambda}d\mu_\alpha\to\int e^{-iu\lambda}d\mu_\alpha\)) gives the characteristic function
+ \[
+  \varphi_{\alpha}(u):=E_{\alpha}(-iu)
+  =\int_0^\infty e^{-iu\lambda}\,\mu_{\alpha}(d\lambda),
+@@ -760,7 +762,7 @@
+ Indeed, this follows by writing \(g(s)=g(0)+\int_0^s g'(u)\,du\) and \(f(s)=f(t)+\int_t^s f'(u)\,du\) in
+ \({}^{C}D_{0+}^{\alpha}(fg)=\Gamma(1-\alpha)^{-1}\int_0^t(f'g+fg')(t-s)^{-\alpha}ds\). The remainder vanishes termwise only in special cases (or in the \(\alpha\to1\) limit).
+ 
+-**Proposition 4.3** (the two fractional formalisms disagree). Consider a two-level system with \(H|0\rangle=0\), \(H|1\rangle=\hbar\omega|1\rangle\), \(0<\alpha<1\), and the pure initial state
++**Proposition 4.3** (the two fractional formalisms disagree). Consider a two-level system with \(H|0\rangle=0\), \(H|1\rangle=\hbar\omega|1\rangle\) with \(\omega\ne0\), \(0<\alpha<1\), and the pure initial state
+ \[
+  \psi_0=\frac{|0\rangle+|1\rangle}{\sqrt2},
+  \qquad
+@@ -789,9 +791,9 @@
+    \operatorname{Tr}\rho(t)^{2}=\frac{1+|f(t)|^{2}}2<1.
+    \tag{4.14}
+    \]
+-3. The two matrices are unequal for every \(t>0\) with \(f(t)\ne\pm1\). After normalizing (4.13), its diagonal weights are \(1/(1+|f|^{2})\) and \(|f|^{2}/(1+|f|^{2})\), whereas (4.14) has diagonal weights \(1/2,1/2\). Also the normalized state density is pure while (4.14) is mixed for \(0<|f|<1\).
+-
+-*Proof.* Componentwise scalar solutions of Proposition 2.1 give (4.13). For (4.14), the diagonal entries are constant by Theorem 4.1; the off-diagonal entries solve \({}^{C}D^{\alpha}\rho_{01}=+i\tau^{1-\alpha}\omega\rho_{01}=+i\omega_{\alpha}\rho_{01}\), giving \(\rho_{01}=\overline{f}/2\). The trace and purity statements follow from the eigenvalues \((1\pm|f|)/2\). For \(0<\alpha<1\), Theorem 2.3 (or Lemma 2.5 plus \(|f|\to0\)) gives \(|f|\ne1\) near \(t>0\): indeed \(|f|^{2}=1+\kappa(\alpha)y^{2}+O(y^{3})\) with \(\kappa(\alpha)<0\). ∎
++3. The two matrices are unequal for every \(t>0\) with \(|f(t)|\ne1\) (in fact \(|f(t)|<1\) for all \(t>0\), see the proof). After normalizing (4.13), its diagonal weights are \(1/(1+|f|^{2})\) and \(|f|^{2}/(1+|f|^{2})\), whereas (4.14) has diagonal weights \(1/2,1/2\). Also the normalized state density is pure while (4.14) is mixed for \(0<|f|<1\).
++
++*Proof.* Componentwise scalar solutions of Proposition 2.1 give (4.13). For (4.14), the diagonal entries are constant by Theorem 4.1; the off-diagonal entries solve \({}^{C}D^{\alpha}\rho_{01}=+i\tau^{1-\alpha}\omega\rho_{01}=+i\omega_{\alpha}\rho_{01}\), giving \(\rho_{01}=\overline{f}/2\). The trace and purity statements follow from the eigenvalues \((1\pm|f|)/2\). For \(0<\alpha<1\), Theorem 2.3 (or Lemma 2.5 plus \(|f|\to0\)) gives \(|f|\ne1\) near \(t>0\): indeed \(|f|^{2}=1+\kappa(\alpha)y^{2}+O(y^{3})\) with \(\kappa(\alpha)<0\). In fact \(|f(t)|<1\) for every \(t>0\): by (4.7), \(\varphi_\alpha(u)=E_\alpha(-iu)=\int_0^\infty e^{-iu\lambda}\,\mu_\alpha(d\lambda)\); if \(|\varphi_\alpha(u_0)|=1\) for some \(u_0\ne0\), then \(e^{-iu_0\lambda}\) is constant \(\mu_\alpha\)-a.e., so \(|\varphi_\alpha(nu_0)|=1\) for every \(n\ge1\) (if \(u_0<0\) use \(|\varphi_\alpha(-y)|=|\varphi_\alpha(y)|\)), contradicting \(\varphi_\alpha(y)=E_\alpha(-iy)\to0\) as \(y\to+\infty\) (Lemma 2.5, (2.8)). ∎
+ 
+ Hence the failure of the product rule (4.11) is not cosmetic: the natural fractional Schrödinger state equation and the natural fractional Liouville equation generate different dynamics already for a qubit. The CPTP property in Theorem 4.2 therefore belongs to the density-matrix equation, not to a unitary pure-state reduction of (0.1).
+ 
+@@ -860,7 +862,7 @@
+ \]
+ Since \(u^{6}=-y^{6}\), (4.17) follows. Because \(\det(C_3/3)=\det C_3/27<0\), \(\rho(t)\) has at least one negative eigenvalue for small \(y>0\). ∎
+ 
+-Numerical check (`verify_output.txt`, Section 8): at \(\alpha=3/2\), \(y=0.05\), the smallest eigenvalue of \(C_3\) is approximately \(-1.1624\times10^{-3}\) and its determinant is \(-6.90466\times10^{-12}\), agreeing with the leading term \(-4(1715\pi-5296)/(264600\pi)y^{6}=-6.90449\times10^{-12}\). For comparison, at \(\alpha=0.5, y=0.5\) the eigenvalues are \(0.009516,0.295250,2.695234\), all positive, and at \(\alpha=0.99,y=1\) all are positive, consistent with Theorem 4.2.
++Numerical check (`source_verify_output.txt`, Section 8): at \(\alpha=3/2\), \(y=0.05\), the smallest eigenvalue of \(C_3\) is approximately \(-1.1624\times10^{-3}\) and its determinant is \(-6.90466\times10^{-12}\), agreeing with the leading term \(-4(1715\pi-5296)/(264600\pi)y^{6}=-6.90449\times10^{-12}\). For comparison, at \(\alpha=0.5, y=0.5\) the eigenvalues are \(0.009516,0.295250,2.695234\), all positive, and at \(\alpha=0.99,y=1\) all are positive, consistent with Theorem 4.2.
+ 
+ ---
+ 
+@@ -888,7 +890,7 @@
+ 
+ ## 6. Open points
+ 
+-1. **Global imaginary-axis modulus.** Lemma 2.5 and Theorem 2.3 control small and large \(y\), and numerical evaluation shows \(|E_{\alpha}(-iy)|<1\) for all \(y>0\) when \(0<\alpha<1\), but a short self-contained proof or a complete characterization of extrema of \(|E_{\alpha}(-iy)|\) was not established here.
++1. **Global imaginary-axis modulus.** Lemma 2.5 and Theorem 2.3 control small and large \(y\), and numerical evaluation shows \(|E_{\alpha}(-iy)|<1\) for all \(y>0\) when \(0<\alpha<1\); Proposition 4.3(3) now gives a short self-contained proof via (4.7) and Lemma 2.5. A complete characterization of the extrema of \(|E_{\alpha}(-iy)|\) remains open.
+ 2. **Exact CP order threshold for all spectral spacings.** Theorem 4.2 is proved for \(0<\alpha\le1\), and Counterexample 4.4 disproves positivity at \(\alpha=3/2\). The behaviour for general \(\alpha\in(1,3/2)\), non-equally spaced energies, or nonzero initial derivative \(\rho'(0)\) remains to be classified.
+ 3. **Unbounded-operator regularity.** The finite-dimensional/bounded-operator expansions are complete. For unbounded \(H\), optimal Sobolev/domain conditions on \(\psi_0\) for the source identity (3.6) near \(t=0\), especially when \(1/2<\alpha<1\) where the RL singularity is square-integrable, require a separate maximal-regularity analysis.
+ 4. **Two-sided Marchaud/Weyl time operators.** Equation (2.18) treats the causal zero-extended version. Two-sided Weyl–Marchaud derivatives have no initial-value problem of the form studied here; whether they admit a different probabilistic or pseudo-unitary interpretation is outside this report.
+--- a/results/proofcheck/REL-3/source_report.md
++++ b/results/proofcheck/REL-3/source_report.md
+@@ -11,7 +11,7 @@
+ 2. covariance of the family of Cauchy problems under proper orthochronous Lorentz transformations and translations, together with stationarity and Lorentz covariance of Jüttner equilibria;
+ 3. exact finite propagation speed and domain dependence inside the future light cone, despite the algebraic long-time tail;
+ 4. positivity of the stress-energy tensor (weak energy condition) and monotone decay of the Lagrangian relative entropy to a fixed equilibrium;
+-5. a **conservation no-go theorem**: for every nonzero nonnegative initial excess $h_0=f_0-f_{\rm eq}\ge0$ (not identically zero on a positive-measure momentum set), both the particle-number current and the energy-momentum flux have strictly negative local divergence, with exact formulas; moreover, for spatially homogeneous radial compact perturbations of either sign, conservation of the particle current for all time forces the perturbation to vanish (Mellin injectivity, Corollary 7.4). Thus proper-time fractional relaxation to a fixed global equilibrium is covariant, causal and positive, but it is not a closed conservative relativistic kinetic equation;
++5. a **conservation no-go theorem**: for every nonzero nonnegative initial excess $h_0=f_0-f_{\rm eq}\ge0$ (not identically zero on a positive-measure momentum set) and every event $x$ at which $p\mapsto h_0(x_0(x,p),p)$ is strictly positive on a positive-measure set of momenta (the event condition of Corollary 7.2), the particle-number current and the energy-momentum flux have strictly negative local divergence, with exact formulas; moreover, for spatially homogeneous radial compact perturbations of either sign, conservation of the particle current for all time forces the perturbation to vanish (Mellin injectivity, Corollary 7.4). Thus proper-time fractional relaxation to a fixed global equilibrium is covariant, causal and positive, but it is not a closed conservative relativistic kinetic equation;
+ 6. the corresponding Riemann--Liouville proper-time relaxation has no nontrivial bounded nonnegative solution (singular $s^{\alpha-1}$ initial layer), and coordinate-time Caputo relaxation fails boost covariance because boosts destroy the Caputo initial cusp.
+ 
+ We also quantify the exact momentum-dependent tail and compare proper-time and coordinate-time clocks. The report states precisely what is differentiated, which hypersurface carries the initial data, and what remains open.
+@@ -131,7 +131,7 @@
+ 
+ **Remark 1.1 (What is differentiated; initial data).** The operator in (PT-C) differentiates with respect to **proper time along the worldline of each momentum mode $p$**, with lower terminal at the intersection of that worldline with the chosen spacelike Cauchy hyperplane $\Sigma_{n,a}$. Thus the equation contains no preferred coordinate frame, but the Caputo derivative does contain a base point on each worldline. The Cauchy hyperplane is part of the initial data. We prove the precise Poincaré-covariance statement in Section 4 and the obstruction to re-initializing a Caputo solution on a different hyperplane in Proposition 4.4.
+ 
+-**Remark 1.2 (Alternative past-history formulation).** One can replace the lower terminal $0$ by an entire past history $s<0$ on each worldline and use a Weyl--Marchaud derivative $\int_{-\infty}^s(s-r)^{-\alpha}\partial_r h\,dr$. This removes the base point at the cost of prescribing history in the past. The Cauchy-problem formulation (PT-C) is the natural one for laboratory initial data and is the one analyzed here.
++**Remark 1.2 (Alternative past-history formulation).** One can replace the lower terminal $0$ by an entire past history $s<0$ on each worldline and use a Weyl--Marchaud derivative $\frac{1}{\Gamma(1-\alpha)}\int_{-\infty}^s(s-r)^{-\alpha}\partial_r h\,dr$. This removes the base point at the cost of prescribing history in the past. The Cauchy-problem formulation (PT-C) is the natural one for laboratory initial data and is the one analyzed here.
+ 
+ ---
+ 
+@@ -374,7 +374,7 @@
+ 
+ **Positivity.** By Lemma 2.2, $0<\phi_\alpha(s/\tau_c)\le1$ for $s>0$. If $f_0\ge0$ and $f_{\rm eq}\ge0$, then (3.3) is a convex combination of two nonnegative numbers, hence nonnegative. (At $s=0$, $\phi_\alpha(0)=1$, giving $f_0$.)
+ 
+-**Classical regularity.** For $f_0\in C^1$, $s\mapsto f_0(x_0+(p/m)s,p)$ is $C^1$ on $[0,\infty)$ with bounded derivative. The product with $\phi_\alpha(s/\tau_c)$ is $AC_{\rm loc}$, because $\phi_\alpha'(s/\tau_c)\sim -(\alpha/\Gamma(1+\alpha)) (s/\tau_c)^{\alpha-1}/\tau_c$ is integrable near $0$; its Caputo derivative is computed by Lemma 2.1 and the product rule for Caputo with a $C^1$ factor (or directly from the Volterra identity). $\square$
++**Classical regularity.** For $f_0\in C^1$, $f_0(x_0,p)$ is constant in $s$ along the characteristic, so (3.3) has the form $f_{\rm eq}(p)+\phi_\alpha(s/\tau_c)\bigl(f_0(x_0,p)-f_{\rm eq}(p)\bigr)$; $\phi_\alpha(s/\tau_c)$ is $AC_{\rm loc}$ on $[0,\infty)$ because $\phi_\alpha'(s/\tau_c)\sim -(\alpha/\Gamma(1+\alpha)) (s/\tau_c)^{\alpha-1}/\tau_c$ is integrable near $0$, and its Caputo derivative is computed by Lemma 2.1. $\square$
+ 
+ ### Remark 3.2 (Momentum-dependent tail and effective clock)
+ 
+@@ -387,7 +387,7 @@
+ \qquad \mathbf v_p=\frac{\mathbf p}{p^0}.
+ \tag{3.9}
+ $$
+-Thus each momentum mode relaxes on the proper-time scale $\tau_c$, which in laboratory time is stretched by $\gamma_p=p^0/m$. For $p^0\gg m$, the mode relaxes much more slowly in laboratory time. For fixed $p$ and $t\to\infty$, Corollary 2.3 gives
++Thus each momentum mode relaxes on the proper-time scale $\tau_c$, which in laboratory time is stretched by $\gamma_p=p^0/m$. For $p^0\gg m$, the mode relaxes much more slowly in laboratory time. For fixed $p$ and $t\to\infty$, if $f_0(\cdot,p)$ is bounded along the characteristic (e.g. globally bounded on $\Sigma_{n,a}$, as for compactly supported data), Corollary 2.3 gives
+ $$
+ f_\alpha(t,\mathbf x,p)-f_{\rm eq}(p)
+ =
+@@ -397,7 +397,7 @@
+ +O(t^{-2\alpha}),
+ \tag{3.10}
+ $$
+-and for $\alpha=1$ the tail is exponential in $mt/(p^0\tau_c)$. This algebraic tail is a property of the proper-time clock, not of a spatial operator; Section 5 shows that it does not produce superluminal spatial tails.
++where the absolute $O(t^{-2\alpha})$ uses the boundedness of $f_0(\cdot,p)$ along the characteristic; without it the remainder is only $O(t^{-2\alpha})[f_0(0,\mathbf x-\mathbf v_pt,p)-f_{\rm eq}(p)]$. For $\alpha=1$ the tail is exponential in $mt/(p^0\tau_c)$. This algebraic tail is a property of the proper-time clock, not of a spatial operator; Section 5 shows that it does not produce superluminal spatial tails.
+ 
+ ---
+ 
+@@ -431,7 +431,7 @@
+ 
+ ### Theorem 4.1 (Poincaré covariance of the family of initial-value problems)
+ 
+-Let $0<\alpha\le1$. A distribution $f$ solves (PT-C) on the future of $\Sigma_{n,a}$ if and only if $f'$ defined by (4.3) solves (PT-C) on the future of $\Sigma_{n',a'}$ with the corresponding transformed initial data.
++Let $0<\alpha\le1$. A distribution $f$ solves (PT-C) on the future of $\Sigma_{n,a}$ if and only if $f'$ defined by (4.3) solves (PT-C) on the future of $\Sigma_{n',a'}$ with the corresponding transformed initial data $f_0'(x',p')=f_0(x,p)$ and the correspondingly transformed equilibrium profile $f_{\rm eq}'(p')=f_{\rm eq}(\Lambda^{-1}p')$ (i.e. $f_{\rm eq}'(\Lambda p)=f_{\rm eq}(p)$).
+ 
+ **Proof.** Let $(x',p')$ be on the future side of $\Sigma_{n',a'}$, and set
+ $$
+@@ -755,7 +755,7 @@
+ $$
+ s^{\alpha-1}E_{\alpha,\alpha}(-(s/\tau_c)^\alpha)
+ =s^{\alpha-1}z^{1-\alpha}\int_0^\infty r e^{-zr}K_\alpha(r)\,dr
+-=\tau_c^{1-\alpha}\int_0^\infty r e^{-zr}K_\alpha(r)\,dr>0.
++=\tau_c^{\alpha-1}\int_0^\infty r e^{-zr}K_\alpha(r)\,dr>0.
+ \tag{7.8}
+ $$
+ Therefore $s^{\alpha-1}E_{\alpha,\alpha}(-(s/\tau_c)^\alpha)>0$ for all $s>0$. Equivalently $\phi_\alpha'(s/\tau_c)<0$. The integrands in (7.1) and (7.3) are then nonpositive when $h_0\ge0$, and strictly negative on a set of positive measure under the stated hypothesis. For $T^{\mu0}$, the extra factor $p^0>0$ preserves the strict sign. For $\alpha=1$, $e^{-s/\tau_c}>0$ gives the same conclusion. $\square$
+@@ -809,13 +809,13 @@
+ \phi_\alpha\!\left(\frac{mt}{p^0\tau_c}\right)f_J(p)\,d\mu_m(p).
+ \tag{7.15}
+ $$
+-Differentiating under the integral for $t>0$ (on any compact interval $[t_0,T]\subset(0,\infty)$, the argument $mt/(p^0\tau_c)$ lies in a compact subset of $(0,\infty)$ where $\phi_\alpha'$ is bounded, so the integrand is dominated by an integrable multiple of $f_J$), and using $\partial_t\phi_\alpha(mt/(p^0\tau_c))=\frac{m}{p^0\tau_c}\phi_\alpha'$, gives (7.13); the resulting derivative behaves like $t^{\alpha-1}$ as $t\downarrow0$ (which is integrable since $\alpha>0$), so $Q_{\rm ex}$ is strictly decreasing on $(0,\infty)$ by integrating (7.13) from any $t_0>0$ to $t$. Since $\phi_\alpha'<0$ and $f_J>0$, $Q_{\rm ex}'(t)<0$. The argument for $E_{\rm ex}$ is identical with an extra factor $p^0$. Finally $\phi_\alpha(z)\to0$ as $z\to\infty$; for every fixed $p$, $mt/(p^0\tau_c)\to\infty$ as $t\to\infty$, and dominated convergence with $\phi_\alpha\le1$ and integrability of $p^0f_J$ and $(p^0)^2f_J$ gives both limits zero. $\square$
++Differentiating under the integral for $t>0$ (on $[t_0,T]\subset(0,\infty)$, $|\phi_\alpha'(mt/(p^0\tau_c))|\le C(mt/(p^0\tau_c))^{\alpha-1}\le C'(p^0)^{1-\alpha}$, so the integrand is dominated by an integrable multiple of $f_J$ since $\int (p^0)^{1-\alpha}f_J\,d\mu_m<\infty$), and using $\partial_t\phi_\alpha(mt/(p^0\tau_c))=\frac{m}{p^0\tau_c}\phi_\alpha'$, gives (7.13); the resulting derivative behaves like $t^{\alpha-1}$ as $t\downarrow0$ (which is integrable since $\alpha>0$), so $Q_{\rm ex}$ is strictly decreasing on $(0,\infty)$ by integrating (7.13) from any $t_0>0$ to $t$. Since $\phi_\alpha'<0$ and $f_J>0$, $Q_{\rm ex}'(t)<0$. The argument for $E_{\rm ex}$ is identical with an extra factor $p^0$. Finally $\phi_\alpha(z)\to0$ as $z\to\infty$; for every fixed $p$, $mt/(p^0\tau_c)\to\infty$ as $t\to\infty$, and dominated convergence with $\phi_\alpha\le1$ and integrability of $p^0f_J$ and $(p^0)^2f_J$ gives both limits zero. $\square$
+ 
+ ### Corollary 7.4 (Mellin injectivity: no nonzero radial compact perturbation conserves the current)
+ 
+ Consider the laboratory frame $n=(1,\mathbf0)$, $a=0$ and a spatially homogeneous, rotationally invariant perturbation $h_0(p)=h(p^0)$ supported in a compact interval $p^0\in[m,P]$ (and all spatial momenta on the sphere). Let $0<\alpha\le1$, and suppose the moment integrability needed for (7.1) holds (positivity of $f$ is not needed for the divergence identity). If the corresponding solution (3.2) satisfies $\partial_\mu N^\mu(t)=0$ for all $t>0$, then $h=0$ a.e.
+ 
+-**Proof.** Since $h_0$ is isotropic and independent of $\mathbf x$, $N^i=0$ and $\partial_\mu N^\mu=\partial_tN^0$ depends only on $t$. Set $c=m/\tau_c$ and $u=1/p^0\in[1/P,1/m]$. After integrating over angular variables, the exact divergence identity (7.1) has the form
++**Proof.** Since $h_0$ is independent of $\mathbf x$, $N^i$ is independent of $\mathbf x$ (and $N^i=0$ if $f_{\rm eq}$ is lab-isotropic); hence $\partial_\mu N^\mu=\partial_tN^0$ depends only on $t$. Set $c=m/\tau_c$ and $u=1/p^0\in[1/P,1/m]$. After integrating over angular variables, the exact divergence identity (7.1) has the form
+ $$
+ \partial_\mu N^\mu(t)
+ =\frac{m}{\tau_c}\int_{1/P}^{1/m}\phi_\alpha'(c t u)\,g(u)\,du,
+@@ -956,7 +956,7 @@
+ $$
+ Then:
+ 
+-(i) for $0<\alpha<1$, at every event with $a=\gamma\beta x_0'^1>0$ and $h_0(p)\ne0$, $\widetilde h$ does **not** satisfy the primed coordinate-time (material) Caputo equation ${}^CD_{t'}^\alpha\widetilde h=-\tau_c^{-\alpha}\widetilde h$ with Caputo base $t'=0$. At events with $a<0$, the point $t'=0$ maps to negative laboratory time $t=a<0$, outside the forward solution domain, so the fixed-$x'^1$ formulation is ill-posed there. At $a=0$, $\widetilde h$ solves the primed homogeneous equation with rate $(\lambda/\tau_c)^\alpha$; it coincides with $-\tau_c^{-\alpha}\widetilde h$ only when $\lambda=1$;
++(i) for $0<\alpha<1$, when $a=\gamma\beta x_0'^1>0$ and $h_0(p)\ne0$, $\widetilde h$ does **not** satisfy the primed coordinate-time (material) Caputo equation ${}^CD_{t'}^\alpha\widetilde h=-\tau_c^{-\alpha}\widetilde h$ with Caputo base $t'=0$ on any right neighbourhood of $t'=0$: the residual tends to $\tau_c^{-\alpha}\widetilde h|_{t'=0}\ne0$ as $t'\downarrow0$, so the equation fails for all sufficiently small $t'>0$ (it may still hold at isolated $t'>0$). At events with $a<0$, the point $t'=0$ maps to negative laboratory time $t=a<0$, outside the forward solution domain, so the fixed-$x'^1$ formulation is ill-posed there. At $a=0$, $\widetilde h$ solves the primed homogeneous equation with rate $(\lambda/\tau_c)^\alpha$; it coincides with $-\tau_c^{-\alpha}\widetilde h$ only when $\lambda=1$;
+ 
+ (ii) for $\alpha=1$, the material residual is
+ $$
+@@ -989,7 +989,7 @@
+ h_{CT}(t,p)=\phi_\alpha\!\left(\frac{t}{\tau_c}\right)h_0(p).
+ \tag{8.18}
+ $$
+-They differ for every moving momentum $p^0>m$. Near $t=0$,
++They differ for every moving momentum $p^0>m$. Near $t=0$ (with $h_0(p)\ne0$, so that the ratio below is defined),
+ $$
+ \frac{h_{PT}(t,p)-h_0(p)}{h_{CT}(t,p)-h_0(p)}
+ \longrightarrow
+@@ -1017,7 +1017,7 @@
+ | Relative entropy | decays along characteristics (Thm. 6.2) | not applicable to sign-changing/negative distributions | decays along characteristics |
+ | Current / stress-energy conservation | **fails** for positive perturbations (Thm. 7.1, Cor. 7.2); explicit excess decay (Cor. 7.3) | fails | fails |
+ | Long-time tail at fixed $p$ | $t^{-\alpha}/\Gamma(1-\alpha)$ (Cor. 2.3, (3.10)) | different singular class | $t^{-\alpha}/\Gamma(1-\alpha)$ |
+-| Momentum-dependent clock | present: $\gamma_p^{-1/\alpha}$ short-time factor (8.19) | present | absent |
++| Momentum-dependent clock | present: $\gamma_p^{-\alpha}$ short-time factor (8.19) | present | absent |
+ 
+ The table summarizes the main map. The proper-time Caputo equation is the only one in this list that combines manifest Poincaré covariance (as a Cauchy-problem family), bounded positivity for all $0<\alpha\le1$, finite propagation, and a covariant Jüttner equilibrium. The price is the conservation no-go theorem of Section 7; the fractional order additionally creates a base-point/history dependence and a momentum-dependent relaxation clock.
+ 
+@@ -1038,7 +1038,7 @@
+ 
+ ## 11. Verification materials
+ 
+-The symbolic and numerical checks of the identities are collected in `verify_kinetic.py`; the saved output is `verify_output.txt`. The script checks, at multiple orders $\alpha$:
++The numerical checks of the identities are collected in `verify_kinetic.py`; the saved output is `verify_output.txt`. The script checks, at multiple orders $\alpha$:
+ 
+ - agreement of the spectral integral (2.6) with the Mittag-Leffler series (2.1);
+ - positivity of $K_\alpha$ and the derivative identity (2.4);
+@@ -1054,4 +1054,4 @@
+ 
+ ## References and prior inputs
+ 
+-See `references.md` for the separation between classical relativity/kinetic-theory tools, fractional-calculus tools, accepted prior project inputs used here, and the results proved in this report.
++See `references_source.md` for the separation between classical relativity/kinetic-theory tools, fractional-calculus tools, accepted prior project inputs used here, and the results proved in this report.
+--- a/results/proofcheck/REL-4/source_report.md
++++ b/results/proofcheck/REL-4/source_report.md
+@@ -19,7 +19,7 @@
+ 3. For $1<\alpha<2$ the memory kernel is active at high frequency ($\operatorname{Re}\widehat G_\alpha(i\omega)<0$ for large $\omega$), and both sectors possess roots with $\operatorname{Re}s>0$ at high wavenumber; the fluid is linearly unstable.  For shear the growth rate is $O(k^{2/(1+\alpha)})$; for sound it is $O(k^{2-\alpha})$ around the sound cone.
+ 4. A coordinate-time fractional constitutive law is not Lorentz covariant: under a boost the symbol $(s')^\alpha$ is replaced by $\gamma^\alpha(s'-iVk')^\alpha$.  We give an explicit scalar shear model in which the boosted rest-frame dispersion has a spurious nonzero root at $k'=0$ that the covariant material-derivative law forbids.
+ 
+-All statements **proved here** are indicated as theorems, propositions, lemmas or corollaries; classical or prior-project inputs are identified in Section 10 and in `references.md`.  Numerical checks are in `verify.py` and `verification_output.txt`.
++All statements **proved here** are indicated as theorems, propositions, lemmas or corollaries; classical or prior-project inputs are identified in Section 10 and in `references_source.md`.  Numerical checks are in `source_verify.py` and `source_verification_output.txt`.
+ 
+ ---
+ 
+@@ -106,7 +106,7 @@
+ $$
+ on the half line, with the Caputo derivative; the initial-data defect of Caputo versus Riemann--Liouville is separate from the dispersion calculation because we take the causal convolution (1.4) with zero prehistory as the primary definition.
+ 
+-When $c$ is restored, the dimensionless combinations below are $\eta/(w\tau)$ and $c_s/c$; see Remark 5.4.
++When $c$ is restored, the dimensionless combinations below are $\eta/(w\tau)$ and $c_s/c$; see Section 9.
+ 
+ ---
+ 
+@@ -267,7 +267,7 @@
+ **Theorem 4.1 (stability for $0<\alpha\le1$).**  Let $0<\alpha\le1$, $c_s,\eta_L,w,\tau>0$, $k\in\mathbb R\setminus\{0\}$.  Every root of (L$_\alpha$) in the cut plane satisfies $\operatorname{Re}s<0$.
+ 
+ *Proof.*  Suppose $\operatorname{Re}s\ge0$.  If $s$ is real and $\ge0$, all terms in (L$_\alpha$) are nonnegative and the constant term is $c_s^2k^2>0$, so no root.  If $s=\sigma+i\omega$ with $\omega>0$ and $\sigma\ge0$, let $\theta=\arg s\in(0,\pi/2]$ (for $\sigma=0$, $\theta=\pi/2$).  For $\alpha\in(0,1]$,
+-$\alpha\theta\in(0,\pi/2]$, so $s^\alpha$ has positive real part and strictly positive imaginary part.  Hence $g:=1+\tau^\alpha s^\alpha$ has $\operatorname{Im}g>0$ and $\arg g=:\varphi\in(0,\alpha\theta)$ (adding the positive real number $1$ reduces the argument below that of $\tau^\alpha s^\alpha$; for $\alpha\theta=\pi/2$ the same holds since $1$ makes the real part positive).  Therefore
++$\alpha\theta\in(0,\pi/2]$, so $s^\alpha$ has nonnegative real part (positive unless $\alpha=1$ and $\operatorname{Re}s=0$) and strictly positive imaginary part.  Hence $g:=1+\tau^\alpha s^\alpha$ has $\operatorname{Im}g>0$ and $\arg g=:\varphi\in(0,\alpha\theta)$ (adding the positive real number $1$ reduces the argument below that of $\tau^\alpha s^\alpha$; for $\alpha\theta=\pi/2$ the same holds since $1$ makes the real part positive).  Therefore
+ $$
+ \arg\frac{s}{1+\tau^\alpha s^\alpha}=\theta-\varphi\in(0,\theta)\subset(0,\pi/2),
+ $$
+@@ -341,7 +341,7 @@
+ v_L^2=c_s^2+\frac{\eta_L}{w\tau}.
+ \tag{4.6}
+ $$
+-The system is strictly hyperbolic, stable for $k\neq0$ (all roots of its dispersion cubic
++The system is strictly hyperbolic, stable for $k\in\mathbb R\setminus\{0\}$ (all roots of its dispersion cubic
+ $\tau s^3+s^2+(c_s^2\tau+\eta_L/w)k^2s+c_s^2k^2=0$ have $\operatorname{Re}s<0$), and has finite propagation speed exactly $v_L$. At $k=0$ the cubic factors as $s^2(\tau s+1)$, so there is a neutral double root $s=0$; the strict negativity statement is therefore literal for $k\neq0$.  In units $c=1$, it is subluminal (causal in the sense of a finite characteristic speed $\le1$) iff
+ $$
+ c_s^2+\frac{\eta_L}{w\tau}\le1,
+@@ -359,7 +359,7 @@
+ $$
+ \det(\lambda I-A)=\lambda\left(\lambda^2-c_s^2-\frac{\eta_L}{w\tau}\right),
+ $$
+-computed directly (and verified symbolically in `verify.py`).  The three eigenvalues are real and distinct (since $c_s^2+\eta_L/(w\tau)>0$), so $A$ is diagonalisable over $\mathbb R$ and the first-order system is strictly hyperbolic; the lower-order relaxation term $-\Pi/\tau$ does not change the characteristic speeds.  The standard energy/characteristic energy estimate for a constant-coefficient strictly hyperbolic system gives finite propagation speed at most $\max|\lambda|=v_L$; the high-$k$ roots $s\approx\pm iv_Lk$ of the dispersion relation show that $v_L$ is attained, so it is exact.  Stability: the dispersion cubic is
++computed directly (and verified symbolically in `source_verify.py`).  The three eigenvalues are real and distinct (since $c_s^2+\eta_L/(w\tau)>0$), so $A$ is diagonalisable over $\mathbb R$ and the first-order system is strictly hyperbolic; the lower-order relaxation term $-\Pi/\tau$ does not change the characteristic speeds.  The standard energy/characteristic energy estimate for a constant-coefficient strictly hyperbolic system gives finite propagation speed at most $\max|\lambda|=v_L$; the high-$k$ roots $s\approx\pm iv_Lk$ of the dispersion relation show that $v_L$ is attained, so it is exact.  Stability: the dispersion cubic is
+ $$
+ \tau s^3+s^2+\Big(c_s^2\tau+\frac{\eta_L}{w}\Big)k^2s+c_s^2k^2=0
+ $$
+@@ -407,7 +407,7 @@
+ On the other hand, as $s\to+\infty$, $\widehat G_\alpha(s)=\eta\tau^{-\alpha}s^{-\alpha}(1+O(s^{-\alpha}))$, so
+ $$
+ \sqrt{\frac{w s}{\widehat G_\alpha(s)}}
+-=\sqrt{\frac{w\tau^\alpha}{\eta}}\;s^{(1+\alpha)/2}(1+O(s^{-\alpha/2})),
++=\sqrt{\frac{w\tau^\alpha}{\eta}}\;s^{(1+\alpha)/2}\bigl(1+\tfrac12\tau^{-\alpha}s^{-\alpha}+O(s^{-2\alpha})\bigr),
+ \qquad
+ \frac{1+\alpha}{2}<1 .
+ \tag{5.4}
+@@ -416,7 +416,8 @@
+ $$
+ \log|\widehat E(s,x)|
+ =-|x|\sqrt{\frac{w\tau^\alpha}{\eta}}\,s^{(1+\alpha)/2}
+-+O(\log s)
++-\frac{|x|}{2}\sqrt{\frac{w\tau^\alpha}{\eta}}\,\tau^{-\alpha}s^{(1-\alpha)/2}
+++\frac{\alpha-1}{2}\log s+O(1)+O\bigl(s^{(1-3\alpha)/2}\bigr)
+ \qquad (s\to+\infty,\ x\ne0).
+ \tag{5.5}
+ $$
+@@ -535,4 +536,4 @@
+ 
+ ## 10. Sources and status
+ 
+-Classical inputs used: special-relativistic perfect-fluid stress-energy tensor and linearisation (Landau--Lifshitz fluid mechanics); Cattaneo and Israel--Stewart relaxation hydrodynamics; fractional Maxwell/Scott--Blair viscoelasticity (Mainardi; Bagley--Torvik).  Prior accepted project inputs used: the survey warnings on dimensional bookkeeping and on the non-uniqueness of coordinate-directed fractional vector calculus; the Sonine-kernel/Laplace/complete-monotonicity results of the Open Problems 7.2 and 7.3 volumes; and the work-passivity/positive-real criteria in the friction findings.  The results numbered Proposition 2.1--2.2, Corollary 2.3, Theorems 3.1--3.2, 4.1--4.3, Corollary 4.4, Theorem 5.1, Lemma 6.1, Proposition 6.2 and Counterexample 6.3 are proved in this report.  No literature-priority claim is made; web search was unavailable during this investigation, so classical attribution is limited to standard textbook/known results and the local project files.  Numerical identities and root checks are reproducible with `python3 verify.py > verification_output.txt`.
++Classical inputs used: special-relativistic perfect-fluid stress-energy tensor and linearisation (Landau--Lifshitz fluid mechanics); Cattaneo and Israel--Stewart relaxation hydrodynamics; fractional Maxwell/Scott--Blair viscoelasticity (Mainardi; Bagley--Torvik).  Prior accepted project inputs used: the survey warnings on dimensional bookkeeping and on the non-uniqueness of coordinate-directed fractional vector calculus; the Sonine-kernel/Laplace/complete-monotonicity results of the Open Problems 7.2 and 7.3 volumes; and the work-passivity/positive-real criteria in the friction findings.  The results numbered Proposition 2.1--2.2, Corollary 2.3, Theorems 3.1--3.2, 4.1--4.3, Corollary 4.4, Theorem 5.1, Lemma 6.1, Proposition 6.2 and Counterexample 6.3 are proved in this report.  No literature-priority claim is made; web search was unavailable during this investigation, so classical attribution is limited to standard textbook/known results and the local project files.  Numerical identities and root checks are reproducible with `python3 source_verify.py > source_verification_output.txt`.
+--- a/results/proofcheck/RH-2/source_report.md
++++ b/results/proofcheck/RH-2/source_report.md
+@@ -260,7 +260,7 @@
+ \]
+ In particular, if $g(t)=I_{0+}^{\alpha}f(t)$ has the endpoint asymptotics
+ $g(t)\sim c_0t^{\alpha}$ as $t\downarrow0$ and
+-$g(t)\sim c_\infty t^{\alpha-1}$ as $t\to\infty$, then the absolute convergence strip of $\mathcal M g(z)$ is exactly $-\alpha<\Re z<1-\alpha$.
++$g(t)\sim c_\infty t^{\alpha-1}$ as $t\to\infty$ with $c_0\ne0$ and $c_\infty\ne0$, then the absolute convergence strip of $\mathcal M g(z)$ is exactly $-\alpha<\Re z<1-\alpha$.
+ 
+ **Proof.** Insert (1.2) into (1.1) and apply Fubini's theorem, justified by absolute convergence in the strip (3.1):
+ \[
+@@ -535,7 +535,7 @@
+ \[
+ \text{“RH holds if and only if every zero of }H_\alpha\text{ in }0<\Re s<1\text{ lies on }\Re s=1/2\text{ for every }\alpha>0\text{”}
+ \]
+-is false independently of RH. The correct statement must remove or explicitly account for the forced zero $s_0=2(1-\{\alpha\})$. The integral case $G_\alpha$ has no such defect, because its denominator is $\Gamma(1+\alpha-s/2)$ whose reciprocal zeros lie at real part $>2$.
++cannot hold: its right-hand side is unconditionally false (witness $\alpha=2/3$, $s_0=2/3$), so the displayed biconditional is equivalent to $\neg\mathrm{RH}$. The correct statement must remove or explicitly account for the forced zero $s_0=2(1-\{\alpha\})$. The integral case $G_\alpha$ has no such defect, because its denominator is $\Gamma(1+\alpha-s/2)$ whose reciprocal zeros lie at real part $>2$.
+ 
+ ### 4.2 Caputo derivative versus Riemann–Liouville derivative: disjoint Mellin strips
+ 
+@@ -633,7 +633,7 @@
+ A_c(s)=\sum_{j=1}^{N}c_jA_{\alpha_j}(s).
+ \tag{4.14}
+ \]
+-Each $A_{\alpha_j}$ is holomorphic and nonvanishing in $0<\Re s<2$, and the finite sum $A_c$ is holomorphic there. Therefore every nontrivial zero $\rho$ of $\zeta$ forces $\mathcal G(\rho)=0$ (with at least the same multiplicity); it can never be “removed” by cancellation of a pole. A finite linear combination can only **add** spurious zeros, at zeros of $A_c$. The same argument applies to finite linear combinations of $H_{\alpha_j}$: every combination carries the factor $\eta(s)$ and can only add zeros from the combined reciprocal-gamma sum.
++Each $A_{\alpha_j}$ is holomorphic and nonvanishing in $0<\Re s<2$, and the finite sum $A_c$ is holomorphic there. Therefore every nontrivial zero $\rho$ of $\zeta$ forces $\mathcal G(\rho)=0$ (with at least the same multiplicity); it can never be “removed” by cancellation of a pole. A finite linear combination with $A_c\not\equiv0$ can only **add** spurious zeros, at zeros of $A_c$ (if $A_c\equiv0$ then $\mathcal G\equiv0$ identically). The same argument applies to finite linear combinations of $H_{\alpha_j}$: every combination carries the factor $\eta(s)$ and can only add zeros from the combined reciprocal-gamma sum.
+ 
+ Thus no finite linear combination of these fractional integrals or derivatives can replace analysis of $\eta$ by a different zero factor; the fractional order changes the prefactor, not the zeros.
+ 
+@@ -698,7 +698,7 @@
+ 
+ For $0<\alpha<1$,
+ \[
+-\psi'(t)=-\frac14t^{-3/2}+O(t^{-2}),\qquad t\downarrow0,
++\psi'(t)=-\frac14t^{-3/2}+O(t^{N})\ \text{for every }N>0,\qquad t\downarrow0,
+ \]
+ so $\psi'\notin L^1(0,\varepsilon)$. For every fixed $t>0$,
+ \[
+@@ -749,7 +749,7 @@
+ \quad\text{or}\quad
+ \text{“}G_\alpha(s)>0\text{ for all real }s\in(0,2)\text{”}
+ \]
+-are automatically true and cannot be equivalent to RH. The zeros of $G_\alpha$ occur only for complex $s$; their real parts are not controlled by the sign of the time-domain kernel.
++are automatically true and cannot be equivalent to RH. Within the strip $0<\Re s<2$ (in particular in the critical strip) the zeros of $G_\alpha$ have nonzero imaginary part (real zeros exist only at $s=2(1+\alpha+k)>2$ for noninteger $\alpha>0$); their real parts are not controlled by the sign of the time-domain kernel.
+ 
+ ### Counterexample 6.1 (a strictly positive kernel with off-critical Mellin zeros)
+ 
+@@ -812,7 +812,7 @@
+ 
+ ## 7. Numerical corroboration
+ 
+-The companion script `verify.py` checks, to approximately $10^{-7}$ or better where quadrature is involved, the following:
++The companion script `source_verify.py` checks, to approximately $3.6\times10^{-7}$ or better where quadrature is involved, the following:
+ 
+ 1. the modular theta formulas (2.1)–(2.2) and the moments (2.7);
+ 2. the fractional-integral identity (3.3) for several $\alpha>0$ and several real and complex $s$ in $0<\Re s<2$;
+@@ -820,7 +820,7 @@
+ 4. the derivative identity (4.2), via the integration-by-parts reduction (4.5) and numerical evaluation of the fractional integral of order $n-\alpha$;
+ 5. the forced zero $H_{2/3}(2/3)=0$ of Counterexample 4.3 and the off-critical zero (6.5) of $h_{3/2}$.
+ 
+-The saved output is in `verification_output.txt`. These computations corroborate the formulas symbolically/algebraically proved above; they are not part of the proofs.
++The saved output is in `source_verification_output.txt`. These computations corroborate the formulas symbolically/algebraically proved above; they are not part of the proofs.
+ 
+ ---
+ 
+@@ -855,4 +855,4 @@
+ 
+ ## References and prior inputs
+ 
+-See `references.md` for the classification into classical external tools, prior accepted project inputs consulted, and results proved independently in this report.
++See `references_source.md` for the classification into classical external tools, prior accepted project inputs consulted, and results proved independently in this report.
+--- a/results/proofcheck/RH-3/source_report_m3.md
++++ b/results/proofcheck/RH-3/source_report_m3.md
+@@ -26,7 +26,7 @@
+  H^s(\mathbb R)=\left\{u\in L^2(\mathbb R):
+    \int_{\mathbb R}(1+\xi^2)^s|\widehat u(\xi)|^2\,d\xi<\infty\right\},
+ \]
+-and for general $s\ge 0$ the same definition. When $0<s<1$, its homogeneous Slobodeckij seminorm is equivalent to
++and for general $s\ge 0$ the same definition. When $0<s<1$, the norm is equivalent to $\bigl(\|u\|_{L^2}^2+[u]_{H^s}^2\bigr)^{1/2}$ with homogeneous Slobodeckij seminorm
+ \[
+  [u]_{H^s}^2=\int_{\mathbb R}\int_{\mathbb R}
+    \frac{|u(x)-u(y)|^2}{|x-y|^{1+2s}}\,dx\,dy .
+@@ -42,7 +42,7 @@
+ 
+ The main conclusions are:
+ 
+-1. For compactly supported even test functions $g$ in the logarithmic variable, the separated Riemann–Weil identity has a canonical continuous extension to $H^s$ exactly for $s>1/2$. At $s=1/2$ and below the prime evaluation functional is unbounded; an explicit compactly supported even function in $H^{1/2}$ with singularities at $\pm\log 2$ gives a counterexample.
++1. For compactly supported even test functions $g$ in the logarithmic variable, the separated Riemann–Weil identity has a canonical continuous extension to $H^s$ for $s>1/2$. At $s=1/2$ and below, the prime evaluation functional is unbounded on supports with $L>\log 2$ (Theorem 2.3(2)); an explicit compactly supported even function in $H^{1/2}$ with singularities at $\pm\log 2$ gives a counterexample.
+ 2. If compact support is replaced by exponential decay of the analytic strip width $a$, the prime tail and the boundary terms converge exactly for $a>1/2$. The value $a=1/2$ is sharp and gives simultaneous boundary and prime divergence.
+ 3. No unweighted global Sobolev scale $H^s(\mathbb R)$, for any finite $s$, controls the prime functional: translations to infinity carry fixed $H^s$ norm but pair against an exponentially growing prime measure. Even a single function in $\bigcap_{s\ge0}H^s(\mathbb R)$ can have divergent prime series.
+ 4. Fractional Bessel integration by parts gives an exact $L^2$ representation of the pairing with a finite atomic measure precisely for $s>1/2$, with logarithmic divergence at $s=1/2$. This is the analytic obstruction behind (1).
+@@ -78,7 +78,7 @@
+ \[
+  \frac1{2\pi i}\oint_{\mathcal R_T}h(z)\frac{\Xi'(z)}{\Xi(z)}\,dz
+ \]
+-over the counterclockwise rectangle $|x|\le T$, $|y|\le R$, where $h$ is represented by $z=x+iy$. For $1/2<R<5/2$ this rectangle contains all zeros $z_\rho$ in $|z|\le T$ except those with $|\operatorname{Re}z_\rho|>T$, and no trivial zeros. The vertical edges vanish as $T\to\infty$. On the bottom $z=x-iR$ we have $s=\frac12-R+ix$, while on the top $z=x+iR$ we have $s=\frac12+R+ix$. Thus, after the substitution $s=\frac12+iz$ and using $\Xi'(z)\,dz=\xi'(s)\,ds$,
++over the counterclockwise rectangle $|x|\le T$, $|y|\le R$, where $h$ is represented by $z=x+iy$. For $1/2<R<5/2$ this rectangle contains all zeros $z_\rho$ with $|\operatorname{Re}z_\rho|\le T$, and no trivial zeros. The vertical edges vanish as $T\to\infty$. On the bottom $z=x-iR$ we have $s=\frac12+R+ix$, while on the top $z=x+iR$ we have $s=\frac12-R+ix$. Thus, after the substitution $s=\frac12+iz$ and using $\Xi'(z)\,dz=\xi'(s)\,ds$,
+ \[
+  \sum_{\rho}h(z_\rho)
+  =
+@@ -102,7 +102,7 @@
+ \[
+  \frac1{2\pi i}\int_{c_+ -i\infty}^{c_+ +i\infty}
+  h\!\left(\frac{s-\frac12}{i}\right)n^{-s}\,ds
+- =\frac{1}{2\pi}\widehat h(\log n).
++ =\frac{1}{2\pi\sqrt n}\,\widehat h(\log n).
+ \]
+ Both the bottom and the doubled top contribution therefore give the factor $1/\pi=2\cdot1/(2\pi)$ in the displayed formula, and the sum of $\widehat h(\log n)+\widehat h(-\log n)$ appears symmetrically. The decay assumptions justify the contour shifts and termwise passage. This proves (1.1). $\square$
+ 
+@@ -340,11 +340,11 @@
+ 
+ #### Theorem 2.4 (exponential tail threshold and equality case)
+ 
+-Let $g$ be even, real, and assume that for some $a>1/2$ and $s>1/2$ it belongs to $H^s(\mathbb R)$ and all its derivatives satisfy $|g^{(k)}(x)|\le C_k e^{-a|x|}$. Then the entire extension $\widehat g(z)$ is holomorphic in the strip $|\operatorname{Im}z|<a$, the boundary terms $\widehat g(\pm i/2)$ and the prime series converge absolutely, the zero sum converges absolutely, and identity (1.5) holds.
++Let $g$ be even, real, and assume that for some $a>1/2$ and $s>1/2$ it belongs to $H^s(\mathbb R)$ and all its derivatives satisfy $|g^{(k)}(x)|\le C_k e^{-a|x|}$. Then the extension $\widehat g(z)$ of the Fourier transform is holomorphic in the strip $|\operatorname{Im}z|<a$ (it is not entire in general), the boundary terms $\widehat g(\pm i/2)$ and the prime series converge absolutely, the zero sum converges absolutely, and identity (1.5) holds.
+ 
+ The exponent $a>1/2$ is sharp. For $g=g_a$:
+ 
+-* If $a>1/2$, the prime series $\sum_{n\ge2}\Lambda(n)n^{-1/2-a}$ converges absolutely and all terms in (1.5) are finite.
++* If $a>1/2$, the comparison series $\sum_{n\ge2}\Lambda(n)n^{-1/2-a}$ converges absolutely (the prime series of (1.5) has terms $2\Lambda(n)n^{-1/2}g_a(\log n)$ with $g_a(\log n)=n^{-a}(1+O(1/\log n))$ and is comparable to it), and all terms in (1.5) are finite.
+ * If $0<a\le1/2$, the prime series diverges to $+\infty$ and the boundary integral
+   \[
+   \widehat g_a(i/2)=\int_{\mathbb R}g_a(x)e^{x/2}\,dx
+@@ -365,7 +365,7 @@
+  \sum_{n\ge2}\frac{\Lambda(n)}{\sqrt n}\,e^{-a\log n}(1+o(1))
+  =\sum_{n\ge2}\frac{\Lambda(n)}{n^{1/2+a}}(1+o(1)),
+ \]
+-which converges absolutely for $1/2+a>1$. The archimedean term converges by the weighted $L^2$ estimate on horizontal lines and $s>1/2$ exactly as in the proof of Theorem 2.3. For fixed $|v|<a$, the derivatives of $g(x)e^{vx}$ still decay exponentially, so $g(x)e^{vx}\in H^s$; the zero sum therefore converges by the mean-value/sampling argument of Lemma 2.2 (with a constant depending on $g$). Approximation by compactly supported cutoffs and dominated convergence gives (1.5).
++which converges absolutely for $1/2+a>1$. The archimedean term converges by the weighted $L^2$ estimate on horizontal lines and $s>1/2$ exactly as in the proof of Theorem 2.3. For fixed $|v|<a$, the derivatives of $g(x)e^{vx}$ still decay exponentially, so $g(x)e^{vx}\in H^s$; the zero sum therefore converges by the mean-value/sampling argument of Lemma 2.2, run with the strip $|v|\le a'$ and $r_0<a'-1/2$ for some $a'\in(1/2,a)$ (with a constant depending on $g$). Approximation by compactly supported cutoffs and dominated convergence gives (1.5).
+ 
+ For $g_a$ and $a\le1/2$, positivity of the coefficients shows that the prime series is
+ \[
+@@ -555,7 +555,7 @@
+ **Genuine contributions.**
+ 
+ * Fractional Sobolev regularity gives exact critical thresholds $s>1/2$ and $a>1/2$ for the separated Weil formula.
+-* The sampling lemma (Lemma 2.2) exhibits the logarithmic zeta-zero density and shows precisely why $s>1/2$ is sufficient and why at $s=1/2$ the harmless-looking sum over $k$ diverges logarithmically.
++* The sampling lemma (Lemma 2.2) exhibits the logarithmic zeta-zero density and shows precisely why $s>1/2$ is sufficient and why at $s=1/2$ the harmless-looking sum over $k$ diverges like $(\log K)^3$.
+ * Bessel-potential integration by parts (Proposition 3.1) gives an exact $L^2$ representation and explains the universal atomic barrier: a nonzero Dirac atom has Sobolev order exactly $1/2$.
+ * The counterexample $\Phi(x)=\chi(x)\log\log(e^2/|x|)$ is an explicit $H^{1/2}$ function with a point singularity at $\log2$, proving sharpness at the critical exponent rather than merely observing failure for $H^s$ with $s<1/2$.
+ * The exponential function $g_a(x)=e^{-a\sqrt{1+x^2}}$ proves the sharp tail threshold $a=1/2$, with simultaneous failure of the prime series and boundary integrals.
+@@ -569,7 +569,7 @@
+ 
+ ## 6. Numerical corroboration
+ 
+-A Python script `verify.py` accompanies this report and saves its output in `verify_output.txt`. It performs four independent checks.
++A Python script `source_verify_m3.py` accompanies this report and saves its output in `source_verify_m3_output.txt`. It performs four independent checks.
+ 
+ 1. **Explicit formula.** For $h_a(t)=e^{-at^2}$ with $a=0.03$, it evaluates the right-hand side of (1.1) using 40 positive zeros (paired with their conjugates, so all zeros), a finite prime sum over $n\le10^4$, and numerical quadrature for the digamma integral. It compares it with $2\sum_{\gamma_k>0}e^{-a\gamma_k^2}$. The residual is at the level of floating-point/mpmath precision, corroborating all signs, factors $1/(2\pi)$, and the factor of two from pairing $\pm\gamma$.
+ 2. **Tail threshold.** With a sieve for $\Lambda(n)$, it computes partial sums $\sum_{n\le N}\Lambda(n)n^{-1/2-a}$ for $a=0.75$, $0.5$, and $0.25$, showing convergence only for $a>1/2$, logarithmic growth at $a=1/2$, and power growth below. It also compares the convergent case with $-\zeta'/\zeta(1.25)$.
+@@ -588,4 +588,4 @@
+ 
+ ## References
+ 
+-See `references.md` for the separation into classical external tools, prior project inputs consulted, and results independently proved in this report.
++See `references_source_m3.md` for the separation into classical external tools, prior project inputs consulted, and results independently proved in this report.
+--- a/results/proofcheck/RH-3/source_report_m7.md
++++ b/results/proofcheck/RH-3/source_report_m7.md
+@@ -286,7 +286,7 @@
+  =-\Gamma(\beta)\cos\!\left(\frac{\pi\beta}{2}\right).
+ \tag{2.9}
+ \]
+-This proves (2.3) away from \(0\). Both sides have the same homogeneity degree \(-\beta\). The left side has no distribution supported at \(0\) (the pointwise integral defines a locally integrable function on a neighbourhood of each point except \(0\), and under dilation a possible point mass would have degree \(-1\ne-\beta\)); hence the identity holds in \(\mathcal D'(\mathbb R)\). ∎
++This proves (2.3) away from \(0\). Both sides have the same homogeneity degree \(-\beta\). The left side has no distribution supported at \(0\) (the pointwise integral defines a locally integrable function on a neighbourhood of each point except \(0\), and under dilation the difference, being supported at \(0\) and homogeneous of degree \(-\beta\in(-1,0)\), must vanish (distributions supported at \(0\) are finite combinations of \(\delta^{(k)}\), of degrees \(-(k+1)\))); hence the identity holds in \(\mathcal D'(\mathbb R)\). ∎
+ 
+ ### Corollary 4 (local \(L^p\) threshold for the Riesz derivative)
+ 
+@@ -395,7 +395,7 @@
+ where \(m\ge1\) and \(w\) is \(C^\infty\). Applying Lemma 1 with \(n=2\) and \(\alpha p\ge2\) shows that \(\log|s-\rho_0|\notin W^{\alpha,p}\) near \(\rho_0\); adding the smooth function \(w\) cannot repair this because \(w\in W^{\alpha,p}_{\rm loc}\). Thus \(\log|\zeta|\notin W^{\alpha,p}_{\rm loc}(\Omega)\). This proves (3.4).
+ 
+ For \((\alpha,p)=(1,2)\), the direct argument is simpler: near \(\rho_0\),
+-\(\nabla\log|s-\rho_0|=1/(s-\rho_0)\) has modulus \(1/|s-\rho_0|\), and
++\(\nabla\log|s-\rho_0|=1/\overline{(s-\rho_0)}\) has modulus \(1/|s-\rho_0|\), and
+ \[
+ \int_{|s-\rho_0|<\varepsilon}\frac{d\sigma\,dt}{(\sigma-\beta)^2+(t-\gamma)^2}
+  =2\pi\int_0^\varepsilon\frac{dr}{r}=\infty,
+@@ -421,10 +421,9 @@
+ 
+ #### Proof
+ 
+-Choose the support of \(\chi\) in a small interval containing no other zero of
+-\(\zeta(\sigma+i\cdot)\) except possibly at \(\gamma\), and in the analyticity domain of \(\zeta\). If there is no zero, \(\chi u_\sigma\in C_c^\infty\), and \(D_R^\beta(\chi u_\sigma)\) is \(C^\infty\) near \(\gamma\). If there is a zero of multiplicity \(m\), write
+-\[
+-\chi u_\sigma=m\chi\log|t-\gamma|+\chi v(t),
++For a cutoff \(\chi\) as in the statement, split \(\chi=\chi_1+\chi_2\) with \(\chi_1\in C_c^\infty\) equal to \(1\) near \(\gamma\) and supported in a small interval containing no other zero of \(\zeta(\sigma+i\cdot)\) and lying in the analyticity domain of \(\zeta\), and \(\chi_2=\chi-\chi_1\). The term \(\chi_2 u_\sigma\) has no singularity near \(\gamma\), and \(D_R^\beta\) is pseudolocal, so \(D_R^\beta(\chi_2u_\sigma)\) is \(C^\infty\) near \(\gamma\); it therefore suffices to treat \(\chi_1\), for which the argument below applies. If there is no zero, \(\chi_1 u_\sigma\in C_c^\infty\), and \(D_R^\beta(\chi_1 u_\sigma)\) is \(C^\infty\) near \(\gamma\). If there is a zero of multiplicity \(m\), write
++\[
++\chi_1 u_\sigma=m\chi_1\log|t-\gamma|+\chi_1 v(t),
+ \]
+ with \(v\) smooth near \(\gamma\). The first term differs from \(\log|t-\gamma|\) by a smooth term supported away from \(\gamma\); by Proposition 3 and pseudolocality of \(D_R^\beta\), its singular part is (3.5). The second term gives a smooth contribution. The \(L^p\)-alternatives follow since \(\Gamma(\beta)\cos(\pi\beta/2)\ne0\). ∎
+ 
+@@ -502,7 +501,7 @@
+ 
+ ### Corollary 10 (blow-up at an off-critical zero)
+ 
+-Let \(\rho=\beta+i\gamma\) be a zero of \(\zeta\) of multiplicity \(m\ge1\), with \(\beta\in(1/2,1)\). Let \(I\) be a small interval around \(\gamma\), and let
++Let \(\rho=\beta+i\gamma\) be a zero of \(\zeta\) of multiplicity \(m\ge1\), with \(\beta\in(1/2,1)\). Let \(I\) be a small interval around \(0\), and let
+ \(u_\sigma(t)=\log|\zeta(\sigma+it)|\). Then for \(0<\alpha<1\), \(1<p<\infty\), as \(\sigma\to\beta\),
+ \[
+ \mathcal E_{\alpha,p}\big(u_\sigma;\gamma+I\big)
+@@ -580,7 +579,7 @@
+ \beta_0\pm iM,\qquad 1-\beta_0\pm iM,
+ \]
+ so \(P_1\) has zeros off the critical line. Yet on each line \(\Re s=\sigma_j\), neither polynomial has a zero, so both
+-\(\log|P_0(\sigma_j+it)|\) and \(\log|P_1(\sigma_j+it)|\) are real analytic in \(t\in\mathbb R\) and belong to every local Sobolev space. If one only checks the compact time window \(|t|\le T\), even taking \(\sigma_j=\beta_0\) would leave the singularities of \(P_1\) at \(t=\pm M\), outside the window.
++\(\log|P_0(\sigma_j+it)|\) and \(\log|P_1(\sigma_j+it)|\) are real analytic in \(t\in\mathbb R\) and belong to every local Sobolev space. If one only checks the compact time window \(|t|\le T\), the singularities of \(P_1\) at \(t=\pm M\) still lie outside the window even if one additionally examines the line \(\operatorname{Re}s=\beta_0\).
+ 
+ This model is not \(\zeta\), and it does **not** contradict the exact equivalence for actual \(\zeta\). It proves that a method based solely on Sobolev regularity on finitely many vertical lines or a bounded time window cannot by itself be a proof of RH across analytic functions: the same finite regularity data are compatible with off-critical zeros placed elsewhere. To prove RH for \(\zeta\), global arithmetic/analytic information about all zeros is unavoidable.
+ 
+@@ -605,13 +604,13 @@
+ The limitation is equally exact:
+ 
+ - below the threshold, fractional regularity is blind to zeros and the criterion collapses;
+-- the criterion is global in the complex argument, so finite-line or finite-height data are insufficient (Counterexample 4.3);
++- the criterion is global in the complex argument, so finite-line or finite-height data are insufficient (§4.3);
+ - the critical line itself violates the regularity condition under RH, so including it is impossible;
+ - the equivalence does not by itself prove RH or provide an independent route to the critical line; it reformulates the zero-free statement in the language of fractional Sobolev spaces. RH remains an open hypothesis.
+ 
+ ## 5. Numerical verification
+ 
+-The script `verify.py` performs independent numerical checks of the analytic formulas; its output is saved in `verify_output.txt`. It checks:
++The script `source_verify_m7.py` performs independent numerical checks of the analytic formulas; its output is saved in `source_verify_m7_output.txt`. It checks:
+ 
+ 1. The evaluation (2.8)–(2.9) of
+    \(J(\beta)=-\int_{\mathbb R}\log|t|\,|1-t|^{-1-\beta}\,dt\)
+@@ -641,4 +640,4 @@
+ 
+ ## References
+ 
+-See `references.md` for the separated list of external background, prior project inputs, and results proved here.
++See `references_source_m7.md` for the separated list of external background, prior project inputs, and results proved here.

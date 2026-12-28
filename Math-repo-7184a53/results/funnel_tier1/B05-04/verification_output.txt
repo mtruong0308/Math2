@@ -1,0 +1,174 @@
+
+=== 1. Continuum circle truncated to |n|<=N: N=2 algebra and index ===
+PASS circle algebra s=0.25: self=0.0e+00 R=0.0e+00 Q2=0.0e+00 H=0.0e+00
+PASS circle spectrum s=0.25: err=0.00e+00
+PASS circle supertrace s=0.25: W(100)=1.0000000000
+PASS circle algebra s=0.5: self=0.0e+00 R=0.0e+00 Q2=0.0e+00 H=0.0e+00
+PASS circle spectrum s=0.5: err=0.00e+00
+PASS circle supertrace s=0.5: W(100)=1.0000000000
+PASS circle algebra s=1.0: self=0.0e+00 R=0.0e+00 Q2=0.0e+00 H=0.0e+00
+PASS circle spectrum s=1.0: err=0.00e+00
+PASS circle supertrace s=1.0: W(100)=1.0000000000
+PASS circle algebra s=1.5: self=0.0e+00 R=0.0e+00 Q2=0.0e+00 H=0.0e+00
+PASS circle spectrum s=1.5: err=0.00e+00
+PASS circle supertrace s=1.5: W(100)=1.0000000000
+PASS circle algebra s=2.0: self=0.0e+00 R=0.0e+00 Q2=0.0e+00 H=0.0e+00
+PASS circle spectrum s=2.0: err=0.00e+00
+PASS circle supertrace s=2.0: W(100)=1.0000000000
+PASS circle algebra s=3.0: self=0.0e+00 R=0.0e+00 Q2=0.0e+00 H=0.0e+00
+PASS circle spectrum s=3.0: err=0.00e+00
+PASS circle supertrace s=3.0: W(100)=1.0000000000
+
+=== 2. Odd superpotential deformation: index rigidity ===
+PASS deformed s=0.5 a=0 algebra: R=0.0e+00 alg=0.0e+00
+PASS deformed s=0.5 a=0 supertrace: W20=1.000000000 W100=1.000000000
+PASS deformed s=0.5 a=0 even zero mode: kernel=[(0.0, 1.0)]
+PASS deformed s=0.5 sin x algebra: R=0.0e+00 alg=0.0e+00
+PASS deformed s=0.5 sin x supertrace: W20=1.000000000 W100=1.000000000
+PASS deformed s=0.5 sin x even zero mode: kernel=[(-0.0, 1.0)]
+PASS deformed s=0.5 0.7 sin x + 0.3 sin 2x algebra: R=0.0e+00 alg=4.4e-16
+PASS deformed s=0.5 0.7 sin x + 0.3 sin 2x supertrace: W20=1.000000000 W100=1.000000000
+PASS deformed s=0.5 0.7 sin x + 0.3 sin 2x even zero mode: kernel=[(-0.0, 1.0)]
+PASS deformed s=0.5 0.5 sin x - 0.4 sin 3x algebra: R=0.0e+00 alg=7.1e-15
+PASS deformed s=0.5 0.5 sin x - 0.4 sin 3x supertrace: W20=1.000000000 W100=1.000000000
+PASS deformed s=0.5 0.5 sin x - 0.4 sin 3x even zero mode: kernel=[(0.0, 1.0)]
+PASS deformed s=1.0 a=0 algebra: R=0.0e+00 alg=0.0e+00
+PASS deformed s=1.0 a=0 supertrace: W20=1.000000000 W100=1.000000000
+PASS deformed s=1.0 a=0 even zero mode: kernel=[(0.0, 1.0)]
+PASS deformed s=1.0 sin x algebra: R=0.0e+00 alg=0.0e+00
+PASS deformed s=1.0 sin x supertrace: W20=1.000000000 W100=1.000000000
+PASS deformed s=1.0 sin x even zero mode: kernel=[(-0.0, 1.0)]
+PASS deformed s=1.0 0.7 sin x + 0.3 sin 2x algebra: R=0.0e+00 alg=3.6e-15
+PASS deformed s=1.0 0.7 sin x + 0.3 sin 2x supertrace: W20=1.000000000 W100=1.000000000
+PASS deformed s=1.0 0.7 sin x + 0.3 sin 2x even zero mode: kernel=[(0.0, 1.0)]
+PASS deformed s=1.0 0.5 sin x - 0.4 sin 3x algebra: R=0.0e+00 alg=1.8e-15
+PASS deformed s=1.0 0.5 sin x - 0.4 sin 3x supertrace: W20=1.000000000 W100=1.000000000
+PASS deformed s=1.0 0.5 sin x - 0.4 sin 3x even zero mode: kernel=[(-0.0, 1.0)]
+PASS deformed s=1.5 a=0 algebra: R=0.0e+00 alg=0.0e+00
+PASS deformed s=1.5 a=0 supertrace: W20=1.000000000 W100=1.000000000
+PASS deformed s=1.5 a=0 even zero mode: kernel=[(0.0, 1.0)]
+PASS deformed s=1.5 sin x algebra: R=0.0e+00 alg=0.0e+00
+PASS deformed s=1.5 sin x supertrace: W20=1.000000000 W100=1.000000000
+PASS deformed s=1.5 sin x even zero mode: kernel=[(0.0, 1.0)]
+PASS deformed s=1.5 0.7 sin x + 0.3 sin 2x algebra: R=0.0e+00 alg=1.4e-14
+PASS deformed s=1.5 0.7 sin x + 0.3 sin 2x supertrace: W20=1.000000000 W100=1.000000000
+PASS deformed s=1.5 0.7 sin x + 0.3 sin 2x even zero mode: kernel=[(-0.0, 1.0)]
+PASS deformed s=1.5 0.5 sin x - 0.4 sin 3x algebra: R=0.0e+00 alg=1.4e-14
+PASS deformed s=1.5 0.5 sin x - 0.4 sin 3x supertrace: W20=1.000000000 W100=1.000000000
+PASS deformed s=1.5 0.5 sin x - 0.4 sin 3x even zero mode: kernel=[(-0.0, 1.0)]
+PASS deformed s=2.0 a=0 algebra: R=0.0e+00 alg=0.0e+00
+PASS deformed s=2.0 a=0 supertrace: W20=1.000000000 W100=1.000000000
+PASS deformed s=2.0 a=0 even zero mode: kernel=[(0.0, 1.0)]
+PASS deformed s=2.0 sin x algebra: R=0.0e+00 alg=0.0e+00
+PASS deformed s=2.0 sin x supertrace: W20=1.000000000 W100=1.000000000
+PASS deformed s=2.0 sin x even zero mode: kernel=[(-0.0, 1.0)]
+PASS deformed s=2.0 0.7 sin x + 0.3 sin 2x algebra: R=0.0e+00 alg=1.1e-13
+PASS deformed s=2.0 0.7 sin x + 0.3 sin 2x supertrace: W20=1.000000000 W100=1.000000000
+PASS deformed s=2.0 0.7 sin x + 0.3 sin 2x even zero mode: kernel=[(-0.0, 1.0)]
+PASS deformed s=2.0 0.5 sin x - 0.4 sin 3x algebra: R=0.0e+00 alg=2.8e-14
+PASS deformed s=2.0 0.5 sin x - 0.4 sin 3x supertrace: W20=1.000000000 W100=1.000000000
+PASS deformed s=2.0 0.5 sin x - 0.4 sin 3x even zero mode: kernel=[(-0.0, 1.0)]
+
+=== 3. s=1 pure gauge zero mode: compare with exp(i a cos x) ===
+PASS s=1 zero mode = exp(i a cos x): |overlap|=1.000000000000
+PASS s=1 spectrum unchanged: err=4.44e-16
+
+=== 4. Second-order spectral shift for s != 1 (f = a sin x) ===
+Predicted c2(s) = (2^s - 2)/(2(2^s - 1));  E_1(a)=1 + a^2 c2 + O(a^4)
+PASS second-order shift s=0.25: c2_num=-2.14258411 c2_exact=-2.14260675
+PASS second-order shift s=0.5: c2_num=-0.70710518 c2_exact=-0.70710678
+PASS second-order shift s=0.75: c2_num=-0.23336040 c2_exact=-0.23336060
+PASS second-order shift s=1.0: c2_num=-0.00000001 c2_exact=0.00000000
+PASS second-order shift s=1.5: c2_num=0.22654076 c2_exact=0.22654092
+PASS second-order shift s=2.0: c2_num=0.33333393 c2_exact=0.33333333
+PASS second-order shift s=3.0: c2_num=0.42857499 c2_exact=0.42857143
+
+=== 5. High-temperature asymptotics of Z_s(beta) ===
+  s=0.5: exact=100.0033333111 lead=100.0000000000 approx2=100.0033333333 relerr=2.22e-10
+PASS high-T asymptotic s=0.5: relerr=2.22e-10
+  s=0.75: exact=24.5053000145 lead=24.5042772648 approx2=24.5053000063 relerr=3.36e-10
+PASS high-T asymptotic s=0.75: relerr=3.36e-10
+  s=1.0: exact=12.5331413732 lead=12.5331413732 approx2=12.5331413732 relerr=1.42e-16
+PASS high-T asymptotic s=1.0: relerr=1.42e-16
+  s=1.5: exact=6.5791959834 lead=6.5795292965 approx2=6.5791959632 relerr=3.07e-09
+PASS high-T asymptotic s=1.5: relerr=3.07e-09
+PASS s=1/2 Z=coth(beta/2): exact=6.716591827020 coth=6.716591827020
+
+=== 6. Finite odd cycle lattice model ===
+PASS cycle N=5 s=0.5 algebra: res=2.2e-16
+PASS cycle N=5 s=0.5 index: W=1.0000000000
+PASS cycle N=5 s=0.5 det: prod_lam=25.00000000 N^2=25 det_s=5.00000000 N^(2s)=5.00000000
+PASS cycle N=5 s=1.0 algebra: res=4.4e-16
+PASS cycle N=5 s=1.0 index: W=1.0000000000
+PASS cycle N=5 s=1.0 det: prod_lam=25.00000000 N^2=25 det_s=25.00000000 N^(2s)=25.00000000
+PASS cycle N=5 s=1.5 algebra: res=1.8e-15
+PASS cycle N=5 s=1.5 index: W=1.0000000000
+PASS cycle N=5 s=1.5 det: prod_lam=25.00000000 N^2=25 det_s=125.00000000 N^(2s)=125.00000000
+PASS cycle N=5 s=2.0 algebra: res=3.6e-15
+PASS cycle N=5 s=2.0 index: W=1.0000000000
+PASS cycle N=5 s=2.0 det: prod_lam=25.00000000 N^2=25 det_s=625.00000000 N^(2s)=625.00000000
+PASS cycle N=7 s=0.5 algebra: res=2.2e-16
+PASS cycle N=7 s=0.5 index: W=1.0000000000
+PASS cycle N=7 s=0.5 det: prod_lam=49.00000000 N^2=49 det_s=7.00000000 N^(2s)=7.00000000
+PASS cycle N=7 s=1.0 algebra: res=4.4e-16
+PASS cycle N=7 s=1.0 index: W=1.0000000000
+PASS cycle N=7 s=1.0 det: prod_lam=49.00000000 N^2=49 det_s=49.00000000 N^(2s)=49.00000000
+PASS cycle N=7 s=1.5 algebra: res=8.9e-16
+PASS cycle N=7 s=1.5 index: W=1.0000000000
+PASS cycle N=7 s=1.5 det: prod_lam=49.00000000 N^2=49 det_s=343.00000000 N^(2s)=343.00000000
+PASS cycle N=7 s=2.0 algebra: res=2.7e-15
+PASS cycle N=7 s=2.0 index: W=1.0000000000
+PASS cycle N=7 s=2.0 det: prod_lam=49.00000000 N^2=49 det_s=2401.00000000 N^(2s)=2401.00000000
+PASS cycle N=9 s=0.5 algebra: res=4.4e-16
+PASS cycle N=9 s=0.5 index: W=1.0000000000
+PASS cycle N=9 s=0.5 det: prod_lam=81.00000000 N^2=81 det_s=9.00000000 N^(2s)=9.00000000
+PASS cycle N=9 s=1.0 algebra: res=6.7e-16
+PASS cycle N=9 s=1.0 index: W=1.0000000000
+PASS cycle N=9 s=1.0 det: prod_lam=81.00000000 N^2=81 det_s=81.00000000 N^(2s)=81.00000000
+PASS cycle N=9 s=1.5 algebra: res=1.3e-15
+PASS cycle N=9 s=1.5 index: W=1.0000000000
+PASS cycle N=9 s=1.5 det: prod_lam=81.00000000 N^2=81 det_s=729.00000000 N^(2s)=729.00000000
+PASS cycle N=9 s=2.0 algebra: res=3.6e-15
+PASS cycle N=9 s=2.0 index: W=1.0000000000
+PASS cycle N=9 s=2.0 det: prod_lam=81.00000000 N^2=81 det_s=6561.00000000 N^(2s)=6561.00000000
+PASS cycle N=15 s=0.5 algebra: res=4.4e-16
+PASS cycle N=15 s=0.5 index: W=1.0000000000
+PASS cycle N=15 s=0.5 det: prod_lam=225.00000000 N^2=225 det_s=15.00000000 N^(2s)=15.00000000
+PASS cycle N=15 s=1.0 algebra: res=1.3e-15
+PASS cycle N=15 s=1.0 index: W=1.0000000000
+PASS cycle N=15 s=1.0 det: prod_lam=225.00000000 N^2=225 det_s=225.00000000 N^(2s)=225.00000000
+PASS cycle N=15 s=1.5 algebra: res=2.7e-15
+PASS cycle N=15 s=1.5 index: W=1.0000000000
+PASS cycle N=15 s=1.5 det: prod_lam=225.00000000 N^2=225 det_s=3375.00000000 N^(2s)=3375.00000000
+PASS cycle N=15 s=2.0 algebra: res=5.3e-15
+PASS cycle N=15 s=2.0 index: W=1.0000000000
+PASS cycle N=15 s=2.0 det: prod_lam=225.00000000 N^2=225 det_s=50625.00000000 N^(2s)=50625.00000000
+PASS cycle N=21 s=0.5 algebra: res=4.4e-16
+PASS cycle N=21 s=0.5 index: W=1.0000000000
+PASS cycle N=21 s=0.5 det: prod_lam=441.00000000 N^2=441 det_s=21.00000000 N^(2s)=21.00000000
+PASS cycle N=21 s=1.0 algebra: res=7.8e-16
+PASS cycle N=21 s=1.0 index: W=1.0000000000
+PASS cycle N=21 s=1.0 det: prod_lam=441.00000000 N^2=441 det_s=441.00000000 N^(2s)=441.00000000
+PASS cycle N=21 s=1.5 algebra: res=1.1e-15
+PASS cycle N=21 s=1.5 index: W=1.0000000000
+PASS cycle N=21 s=1.5 det: prod_lam=441.00000000 N^2=441 det_s=9261.00000000 N^(2s)=9261.00000000
+PASS cycle N=21 s=2.0 algebra: res=3.6e-15
+PASS cycle N=21 s=2.0 index: W=1.0000000000
+PASS cycle N=21 s=2.0 det: prod_lam=441.00000000 N^2=441 det_s=194481.00000000 N^(2s)=194481.00000000
+
+=== 7. Locality/symbol checks ===
+  s=0.5: Leibniz defect for n=m=1 = 0.585786 (nonzero)
+  s=1.0: Leibniz defect for n=m=1 = 0.0e+00 (zero only here)
+  s=1.5: Leibniz defect for n=m=1 = 0.828427 (nonzero)
+  s=2.0: Leibniz defect for n=m=1 = 2.000000 (nonzero)
+  s=3.0: Leibniz defect for n=m=1 = 6.000000 (nonzero)
+PASS Leibniz only s=1
+  s=2 symbol p_2(-1) = -1 vs polynomial (-1)^2=1 -> not local
+PASS even integer s nonlocal symbol
+
+=== 8. Symbolic second-order effective operator ===
+PASS symbolic Heff2 = c2(s) I_2: SymPy exact reduction on modes -3..3; c2(s)=(2^s-2)/(2(2^s-1))
+
+=== 9. Summary ===
+Total checks: 143, passed: 143, failed: 0
+ALL CHECKS PASSED
